@@ -57,6 +57,17 @@ _PERIOD_DATE_RE = re.compile(
     r"^(.+?)(?<!\b[A-Z][a-z])(?<!\b[A-Z][a-z]{2})\.\s+(?=\d{1,2}\b|[A-Z][a-z]{2,8}\.?\s+\d{1,2}\b|(?:1[4-9]\d{2}|20\d{2})\b)([^.]*\b(?:1[4-9]\d{2}|20\d{2})\b.*)$"
 )
 _HEADER_SKIP_PREFIX_RE = re.compile(r"^(?:letter|lettre|epistle|epistola|brief|carta|dispatch)\b", re.IGNORECASE)
+_PRE_HEADER_STOP_TYPES = frozenset({"body", "verse", "salutation", "dateline", "blockquote", "postscript"})
+
+
+def _leading_heading_blocks(outer: list[BlockIR]) -> list[BlockIR]:
+    out: list[BlockIR] = []
+    for blk in outer:
+        if blk.type in _PRE_HEADER_STOP_TYPES:
+            break
+        if blk.type == "heading":
+            out.append(blk)
+    return out
 
 
 def _strip_folio_markers(text: str) -> str:
@@ -278,16 +289,19 @@ def extract_epistolary_metadata(
     *,
     enclosure_block_ids: set[str] | None = None,
     explicit_override: dict[str, Any] | None = None,
+    trust_header_correspondents: bool = True,
 ) -> EpistolaryMetadata:
     """Extract diplomatic `EpistolaryMetadata` strictly from block types and Unicode scripts."""
     outer, has_enc = _partition_outer_and_enclosed(blocks, enclosure_block_ids)
-    headers = [b for b in outer if b.type == "letter_header"]
+    headers = [b for b in outer if b.type == "letter_header"] or _leading_heading_blocks(outer)
     datelines = [b for b in outer if b.type == "dateline"]
     salutations = [b for b in outer if b.type == "salutation"]
     valedictions = [b for b in outer if b.type == "valediction"]
     signatures = [b for b in outer if b.type == "signature"]
     addresses = [b for b in outer if b.type == "address_block"]
     hdr_sender, hdr_recipient, hdr_dateline = parse_header_metadata_lines([b.tagged_text for b in headers])
+    if not trust_header_correspondents:
+        hdr_sender = hdr_recipient = None
 
     combined_plain = "\n".join(_strip_folio_markers(b.plain_text) for b in blocks)
     meta = EpistolaryMetadata(

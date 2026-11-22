@@ -46,6 +46,7 @@ from lanterns.core.unicode_norm import (
     normalize_printed_folio,
     strip_control_chars,
     strip_scanline_markers,
+    unescape_literal_newlines,
 )
 from lanterns.extraction.line_wraps import starts_lowercase
 
@@ -823,15 +824,21 @@ def propagate_page_folios(pages: list[PageIR]) -> list[PageIR]:
 
 def _reparse_block_entities(blk: BlockIR) -> BlockIR:
     updates: dict[str, Any] = {}
-    if has_unescapable_html_entity(blk.tagged_text) or has_unescapable_html_entity(blk.plain_text):
-        ct, cp, csp = parse_tagged_text(blk.tagged_text)
+    needs_text = (
+        "\\n" in blk.tagged_text
+        or "\\n" in blk.plain_text
+        or has_unescapable_html_entity(blk.tagged_text)
+        or has_unescapable_html_entity(blk.plain_text)
+    )
+    if needs_text:
+        ct, cp, csp = parse_tagged_text(unescape_literal_newlines(blk.tagged_text))
         updates["tagged_text"] = ct
         updates["plain_text"] = cp
         updates["spans"] = csp
-    if blk.cells and any(has_unescapable_html_entity(c.text) for c in blk.cells):
+    if blk.cells and any("\\n" in c.text or has_unescapable_html_entity(c.text) for c in blk.cells):
         updates["cells"] = [
-            c.model_copy(update={"text": parse_tagged_text(c.text)[0].strip()})
-            if has_unescapable_html_entity(c.text)
+            c.model_copy(update={"text": parse_tagged_text(unescape_literal_newlines(c.text))[0].strip()})
+            if ("\\n" in c.text or has_unescapable_html_entity(c.text))
             else c
             for c in blk.cells
         ]

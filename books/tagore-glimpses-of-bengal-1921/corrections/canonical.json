@@ -1,0 +1,106 @@
+{
+  "version": "correction-v2",
+  "book_id": "tagore-glimpses-of-bengal-1921",
+  "run_id": "canonical-hydrogen-batch-v1",
+  "reviewer": "native-vision-blackbox-audit",
+  "generated_by": "blackbox-pixel-audit",
+  "created_at": "2026-11-22T07:55:00+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-p0019-b0004-set_text",
+      "page_number": 19,
+      "block_id": "p0019-b0004",
+      "anchor_text": "I sent off an invitation; then after investigation I found",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened physical line-wrap inside hyphenated compound ('pack-\\ning-cases' -> 'packing-cases').",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "I sent off an invitation; then after investigation I found the only spare room encumbered with a platform of planks hanging from the beams, piled with dirty old quilts and bolsters. Servants’ belongings, an excessively grimy mat, hubble - bubble pipes, tobacco, tinder, and two wooden chests littered the floor, besides sundry packing-cases full of useless odds and ends, such as a rusty kettle lid, a bottomless iron stove, a discoloured old nickel teapot, a soup-plate full of treacle blackened with dust. In a corner was a tub for washing dishes, and from nails in the wall hung moist dish-clouts and the cook’s livery and skull-cap. The only piece of furniture was a rickety dressing-table with water stains,"
+    },
+    {
+      "correction_id": "corr-p0034-b0006-set_text",
+      "page_number": 34,
+      "block_id": "p0034-b0006",
+      "anchor_text": "still non-chalantly engaged",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened physical line-wrap ('non-\\nchalantly' -> 'nonchalantly') on rescued fallback page.",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "bundles, pigs, and children. But there is no sign of it yet. They are still nonchalantly engaged in splitting bamboos, cooking food, or completing a toilet."
+    },
+    {
+      "correction_id": "corr-p0045-b0004-set_text",
+      "page_number": 45,
+      "block_id": "p0045-b0004",
+      "anchor_text": "untimely world-renuncia-tion",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened physical line-wrap inside compound ('world-renuncia-\\ntion' -> 'world-renunciation').",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "The eldest boy, unable to bear the idea of such untimely world-renunciation, ran up to the disconsolate one and taking his head on his own knees repentantly coaxed him. “Come, my little brother ! Do get up, little brother ! Have we hurt you, little brother ?” And before long I found them playing, like two pups, at catching and snatching away each other’s hands ! Two minutes had hardly passed before the little fellow was swinging again."
+    },
+    {
+      "correction_id": "corr-p0137-b0004-set_text",
+      "page_number": 137,
+      "block_id": "p0137-b0004",
+      "anchor_text": "feel over-enthusi-astic",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened physical line-wrap inside compound ('over-enthusi-\\nastic' -> 'over-enthusiastic').",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "This morning, however, it was quite cold—almost like a cold-weather morning; in fact, I did not feel over-enthusiastic for my bath. It is so difficult to account for what veritably happens in this big thing called Nature. Some obscure cause turns up in some unknown corner, and all of a sudden things look completely different."
+    },
+    {
+      "correction_id": "corr-p0153-b0003-set_text",
+      "page_number": 153,
+      "block_id": "p0153-b0003",
+      "anchor_text": "ways, files of camels, wandering horsemen, crystal springs",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened physical line-wrap inside compound ('gold-em-\\nbroidered' -> 'gold-embroidered').",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "ways, files of camels, wandering horsemen, crystal springs, welling up under the shade of feathery date groves; their wilderness of roses, songs of nightingales, wines of Shiraz; their narrow bazaar paths with bright overhanging canopies, the men, in loose robes and multi-coloured turbans, selling dates and nuts and melons; their palaces, fragrant with incense, luxurious with kincob-covered divans and bolsters by the window-side; their Zobedia or Amina or Sufia with gaily decorated jacket, wide trousers, and gold-embroidered slippers, a long narghilah pipe curled up at her feet, with gorgeously liveried eunuchs on guard,—and all the possible and impossible tales of human deeds and desires, and the laughter and wailing, of that distant mysterious region."
+    },
+    {
+      "correction_id": "corr-p0176-b0006-set_text",
+      "page_number": 176,
+      "block_id": "p0176-b0006",
+      "anchor_text": "disputations about Poetry. Art, Beauty,",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Diagonal paper scratch over comma on folio 164; scan pixels clearly read 'Poetry, Art, Beauty,'.",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "The other evening I was reading an English book of criticisms, full of all manner of disputations about Poetry, Art, Beauty, and so forth and so on. As I plodded through these artificial dis-"
+    },
+    {
+      "correction_id": "corr-p0179-b0004-set_text",
+      "page_number": 179,
+      "block_id": "p0179-b0004",
+      "anchor_text": "GITANJALI AND FRUIT-GATHERING. In One Volume, with Illustrations in Colour",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened ALL-CAPS line-wrap ('<sc>ABANIN</sc>-\\n<sc>DRANATH TAGORE</sc>' -> '<sc>ABANINDRANATH TAGORE</sc>').",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "GITANJALI AND FRUIT-GATHERING. In One Volume, with Illustrations in Colour and Half-Tone by <sc>NANDALAL BOSE</sc>, <sc>SURENDRANATH KAR</sc>, <sc>ABANINDRANATH TAGORE</sc>, and <sc>NABINDRANATH TAGORE</sc>. Crown 8vo. 10s. net."
+    },
+    {
+      "correction_id": "corr-p0180-b0015-set_text",
+      "page_number": 180,
+      "block_id": "p0180-b0015",
+      "anchor_text": "AUTOBIOGRAPHY OF MAHAR-SHI DEVENDRANATH",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Pre-fix flattened ALL-CAPS line-wrap ('MAHAR-\\nSHI' -> 'MAHARSHI').",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "THE AUTOBIOGRAPHY OF MAHARSHI DEVENDRANATH TAGORE. [Father of Sir Rabindranath Tagore.] Translated by <sc>Satyendranath Tagore</sc> and <sc>Indira Devi</sc>. With Introduction by <sc>Evelyn Underhill</sc>, and Portrait. Extra Crown 8vo. 7s. 6d. net."
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from lanterns.core.display_text import format_letter_heading_lines
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit
 from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.html_utils import (
@@ -49,8 +50,7 @@ _index_blocks_by_id = index_ast_blocks
 
 def _letter_header_label(letter: LetterUnit) -> str:
     raw = strip_constrained_tags(letter.metadata.header_tagged or "")
-    parts = [" ".join(ln.split()) for ln in raw.splitlines() if ln.strip()]
-    return " · ".join(parts)
+    return format_letter_heading_lines(raw.splitlines(), letter.metadata.letter_number_label)
 
 
 def _letter_display_title(letter: LetterUnit) -> str:

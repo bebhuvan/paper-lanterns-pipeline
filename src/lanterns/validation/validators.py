@@ -28,6 +28,7 @@ from lanterns.extraction.normalize import repair_transposed_page_bboxes
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x80-\x9f]")
 _PUA_CHAR_RE = re.compile(r"[\ue000-\uf8ff]")
 _SCANLINE_LEAK_RE = re.compile(r"\[L\d{2,3}\]")
+_LITERAL_ESCAPED_NEWLINE_RE = re.compile(r"\\n")
 _FOLIO_PREFIX_RE = re.compile(r"^\[p\.\s+[^\]]+\]\s*")
 _FOLIO_WORD_PREFIX_RE = re.compile(r"^(?:page|p\.?)\s*", re.IGNORECASE)
 _BARE_PAGE_NUM_RE = re.compile(r"^(?:[—–\-]\s*)?\d{1,4}(?:\s*[—–\-])?$")
@@ -234,6 +235,17 @@ def _check_single_text_corruption(
                 block_id=block_id,
                 message=f"Leaked scanline prefix {leak.group(0)!r} found in block {block_id}.",
                 evidence={"kind": "leaked_scanline_prefix", "token": leak.group(0)},
+            )
+        )
+    if _LITERAL_ESCAPED_NEWLINE_RE.search(text):
+        out.append(
+            ValidationFinding(
+                code="control_char_or_mojibake",
+                severity="blocker",
+                page_number=page_number,
+                block_id=block_id,
+                message=f"Literal escaped newline '\\n' found in block {block_id}.",
+                evidence={"kind": "literal_escaped_newline"},
             )
         )
     return out

@@ -21,6 +21,7 @@ from typing import Any
 from lanterns.core.atomic import atomic_write_json, atomic_write_text
 from lanterns.core.display_text import (
     clip_words,
+    format_letter_heading_lines,
     is_valid_calendar_date_iso,
     letter_page_title,
     opening_headline,
@@ -249,8 +250,7 @@ def _editorial_payload(
 
 def _letter_heading(letter: LetterUnit) -> str:
     header_lines = [strip_footnote_callouts_plain(x) for x in split_tagged_lines_balanced(letter.metadata.header_tagged or "")]
-    parts = [x for x in header_lines if x]
-    return " · ".join(parts) or f"Letter {letter.sequence_index}"
+    return format_letter_heading_lines(header_lines, letter.metadata.letter_number_label) or f"Letter {letter.sequence_index}"
 
 
 def _period_for(date_iso: str, periods: tuple[LifePeriod, ...]) -> str:
@@ -329,7 +329,7 @@ def build_letter_front_matter(
         for ch in letter.children
     ]
     date = format_letter_date(md.date_iso)
-    pages = sorted({b["page"] for b in blocks} | {letter.start_page})
+    pages = sorted({b.page_number for b in letter.blocks} | {letter.start_page})
     folio_by_page = {p.page_number: p.printed_folio or "" for p in ast.pages}
     paragraphs = sum(1 for b in coalesced_blocks if b.type in _PARAGRAPH_COUNT_TYPES)
     return {
@@ -413,7 +413,7 @@ def build_book_front_matter(ast: CollectionAST, meta: HugoEditionMeta) -> dict[s
     periods = meta.overlay.periods
     period_counts = Counter(_period_for(d, periods) for d in dates)
     year_counts = Counter(d[:4] for d in dates if d)
-    title_page = _first_page_with(ast, {"imprint"})
+    title_page = _first_page_with(ast, {"heading", "imprint"}) or _first_page_with(ast, {"imprint"})
     proof = ast.proof_summary
     return {
         "title": ast.title,

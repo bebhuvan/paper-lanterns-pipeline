@@ -473,7 +473,9 @@ def strip_redundant_leading_label(tagged_text: str, norm_label: str) -> str:
     head_folded = tagged_text[: len(norm_label)].translate(_STAR_GLYPH_TRANSLATE)
     if norm_label in SYMBOL_NOTE_LABELS and head_folded == norm_label and tagged_text[len(norm_label) : len(norm_label) + 1].isspace():
         return tagged_text[len(norm_label) :].lstrip()
-    return re.sub(rf"^\s*\(\s*{re.escape(norm_label)}\s*\)\s*", "", tagged_text) or tagged_text
+    bare_pat = rf"^\s*(?:\(\s*{re.escape(norm_label)}\s*\)|{re.escape(norm_label)}[.)]?)\s+"
+    stripped = re.sub(bare_pat, "", tagged_text, count=1)
+    return stripped if stripped.strip() else tagged_text
 
 
 _INLINE_TOKEN_RE = re.compile(r"(</?(?:i|b|sc|fnref|sup|sub|unclear)>)")

@@ -40,6 +40,16 @@ _UNIT_KIND_BY_TYPE: dict[str, StructuralUnitKind] = {
     "illustration": "apparatus",
     "editorial": "editorial_bridge",
 }
+_LEADING_PLATE_TYPES = frozenset({"illustration", "facsimile_plate", "caption"})
+
+
+def _split_leading_unnumbered_plates(ublks: list[BlockIR]) -> tuple[list[BlockIR], list[BlockIR]]:
+    split_i = 0
+    while split_i < len(ublks) and ublks[split_i].type in _LEADING_PLATE_TYPES and not ublks[split_i].printed_folio:
+        split_i += 1
+    if 0 < split_i < len(ublks) and ublks[split_i].page_number > ublks[split_i - 1].page_number:
+        return ublks[:split_i], ublks[split_i:]
+    return [], ublks
 
 
 def _block_unit_kind(btype: str, sec_kind: str) -> StructuralUnitKind:
@@ -411,10 +421,23 @@ def compile_from_structure_plan(
         sec_units: list[StructuralUnit] = []
         sec_letters: dict[str, LetterUnit] = {}
         for usp in u_spans:
-            u_seq += 1
             ublks = sec_blocks[int(usp["start_idx"]) : int(usp["end_idx"]) + 1]
-            ubids = {b.block_id for b in ublks}
             ukind = cast(StructuralUnitKind, str(usp.get("kind") or "narrative"))
+            lead_plates, ublks = _split_leading_unnumbered_plates(ublks) if ukind == "letter" else ([], ublks)
+            if lead_plates:
+                u_seq += 1
+                sec_units.append(
+                    StructuralUnit(
+                        unit_id=f"unit-{u_seq:04d}",
+                        kind="apparatus",
+                        start_anchor=make_boundary_anchor(lead_plates[0]),
+                        end_anchor=make_boundary_anchor(lead_plates[-1]),
+                        block_ids=[b.block_id for b in lead_plates],
+                    )
+                )
+                sec_items.append(SectionItem(kind="blocks", blocks=lead_plates))
+            u_seq += 1
+            ubids = {b.block_id for b in ublks}
             unit_extra_encs = [e for bid in ubids for e in encs_by_start_bid.get(bid, [])]
             children, c_seq = _build_rebased_children([*(usp.get("children") or []), *unit_extra_encs], ublks, c_seq)
             senders = [CorrespondentRef.model_validate(c) for c in (usp.get("senders") or [])]
@@ -439,7 +462,11 @@ def compile_from_structure_plan(
             if ukind == "letter":
                 l_seq += 1
                 lid = f"letter-{l_seq:04d}"
-                meta = extract_epistolary_metadata(ublks, enclosure_block_ids={bid for ch in children for bid in ch.block_ids})
+                meta = extract_epistolary_metadata(
+                    ublks,
+                    enclosure_block_ids={bid for ch in children for bid in ch.block_ids},
+                    trust_header_correspondents=False,
+                )
                 meta = meta.model_copy(
                     update={
                         "letter_number_label": usp.get("label") or meta.letter_number_label,
@@ -449,7 +476,7 @@ def compile_from_structure_plan(
                         "recipients": recipients or meta.recipients,
                         "place": usp.get("place") or meta.place,
                         "date_iso": usp.get("date_iso") or meta.date_iso,
-                        "dateline_plain": usp.get("date_raw") or meta.dateline_plain,
+                        "dateline_plain": meta.dateline_plain or usp.get("date_raw"),
                         "has_enclosure": meta.has_enclosure or bool(children),
                     }
                 )

@@ -21,7 +21,8 @@ from urllib.parse import unquote
 
 from lanterns.core.models import CollectionAST, ValidationFinding
 
-_LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):|&lt;/?(?:i|b|sc|fnref|sup|sub|unclear)&gt;")
+_LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):|&lt;/?(?:i|b|sc|fnref|sup|sub|unclear)&gt;|\\n")
+_HUGO_JSON_LEAK_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):|&lt;/?(?:i|b|sc|fnref|sup|sub|unclear)&gt;|\\\\n")
 _UNSAFE_DOM_SINK_RE = re.compile(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b")
 _PROOFING_HASH_RE = re.compile(r"^(?:page|leaf|p)-?\d+$")
 _EXTERNAL_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:")
@@ -737,7 +738,8 @@ def _validate_hugo_edition(root: Path, errors: list[dict[str, Any]]) -> None:
                 f"Missing or invalid YAML/JSON frontmatter in {rel_h}",
                 rel_h,
             )
-        if _LEAKED_PLACEHOLDER_RE.search(txt) or "\ufffd" in txt or "\x00" in txt:
+        leak_re = _HUGO_JSON_LEAK_RE if txt.lstrip().startswith("{") else _LEAKED_PLACEHOLDER_RE
+        if leak_re.search(txt) or "\ufffd" in txt or "\x00" in txt:
             _record_err(errors, "hugo", "corrupted_hugo_markdown", f"Placeholder or mojibake in {rel_h}", rel_h)
 
 

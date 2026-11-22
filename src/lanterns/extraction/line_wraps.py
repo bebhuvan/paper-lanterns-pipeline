@@ -15,6 +15,7 @@ from typing import Any
 
 from lanterns.core.models import FURNITURE_BLOCK_TYPES, BlockIR, PageIR
 from lanterns.core.tags import parse_tagged_text
+from lanterns.core.unicode_norm import unescape_literal_newlines
 
 CONTINUABLE_PROSE_TYPES = frozenset(
     {"body", "blockquote", "editorial", "postscript", "list_item", "index_entry", "salutation"}
@@ -150,7 +151,8 @@ def judge_hyphen_wrap(
     is_comp, reason = _is_structural_compound(left, right)
     if is_comp:
         return "keep", reason
-    if _is_alpha_with_marks(left) and _is_alpha_with_marks(right) and len(left) >= 2 and len(right) >= 2 and right.islower():
+    case_ok = right.islower() or (left.isupper() and right.isupper())
+    if _is_alpha_with_marks(left) and _is_alpha_with_marks(right) and len(left) >= 2 and len(right) >= 2 and case_ok:
         return "join", "morphological_soft_wrap"
     return "keep", "conservative_retain"
 
@@ -187,17 +189,21 @@ def _resolve_single_block(
 ) -> BlockIR:
     if blk.line_breaks_preserved or blk.type not in DEHYPHENATABLE_PROSE_TYPES:
         return blk
-    if not any(ch in blk.tagged_text for ch in ("\n", "-", "‐", "\xad", "⸗")):
+    if not any(ch in blk.tagged_text for ch in ("\n", "-", "‐", "\xad", "⸗")) and "\\n" not in blk.tagged_text:
         return blk
 
-    prepped = _HYPHEN_INSIDE_CLOSE_TAG_RE.sub(r"\1\3\2", blk.tagged_text)
+    prepped = _HYPHEN_INSIDE_CLOSE_TAG_RE.sub(r"\1\3\2", unescape_literal_newlines(blk.tagged_text))
 
     def _repl(match: re.Match[str]) -> str:
         left = match.group(1)
         close_t = match.group(2) or ""
         open_t = match.group(4) or ""
         right = match.group(5)
-        if _has_adjacent_compound_hyphen(prepped, match.start(), match.end()):
+        if (
+            _has_adjacent_compound_hyphen(prepped, match.start(), match.end())
+            and joined_counts[left.casefold()] > 0
+            and joined_counts[right.casefold()] > 0
+        ):
             verdict, basis = "keep", "multi_hyphen_compound"
         else:
             verdict, basis = judge_hyphen_wrap(left, right, joined_counts, hyphen_counts)
@@ -307,13 +313,14 @@ def dedup_or_join_cross_page_tagged(
     r_raw = right_tagged.lstrip()
     hyph_m = re.search(rf"({_LETTERS}){_HYPHENS}((?:</{_INLINE_TAG_NAME}>)*)\s*$", l_raw, re.IGNORECASE)
     word_m = re.match(
-        rf"^((?:<{_INLINE_TAG_NAME}>)*)(?:[“\"‘']\s*)?({_LETTERS})(.*)$",
+        rf"^((?:<{_INLINE_TAG_NAME}>)*)(?:[“\"‘']\s*)?({_LETTERS})([.,;:!?)”’\"'\]]*)(.*)$",
         r_raw,
         re.DOTALL | re.IGNORECASE,
     )
     if hyph_m and word_m and len(hyph_m.group(1)) >= 2 and word_m.group(2)[0].islower():
         left_frag = hyph_m.group(1)
         right_frag = word_m.group(2)
+        trail_punct = word_m.group(3) or ""
         if (
             len(left_frag) >= 4
             and len(right_frag) > len(left_frag)
@@ -328,8 +335,8 @@ def dedup_or_join_cross_page_tagged(
             joiner,
             hyph_m.group(2) or "",
             word_m.group(1) or "",
-            right_frag,
-            word_m.group(3) or "",
+            f"{right_frag}{trail_punct}",
+            word_m.group(4) or "",
         )
 
     if not hyph_m and l_raw and r_raw:

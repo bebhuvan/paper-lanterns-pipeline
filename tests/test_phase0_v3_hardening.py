@@ -604,9 +604,9 @@ def test_m2_unicode_cross_page_joins_fraktur_hyphen_and_index_wraps() -> None:
     l_sa, r_sa = dedup_or_join_cross_page_tagged("spoke of mahākṛ-", "ṣṇa today.", counts, Counter())
     assert "mahākṛṣṇa" in l_sa and r_sa == "today."
     l_el, r_el = dedup_or_join_cross_page_tagged("περὶ φιλοσο-", "φίας.", counts, Counter())
-    assert l_el == "περὶ φιλοσοφίας" and r_el == "."
+    assert l_el == "περὶ φιλοσοφίας." and r_el == ""
     l_ru, r_ru = dedup_or_join_cross_page_tagged("читал пись-", "мо.", counts, Counter())
-    assert l_ru == "читал письмо" and r_ru == "."
+    assert l_ru == "читал письмо." and r_ru == ""
 
 
 def test_m3_bare_symbol_promotion_guards_ciphers_and_satisfied_footnotes() -> None:

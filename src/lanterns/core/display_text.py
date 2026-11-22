@@ -37,6 +37,19 @@ ELLIPSIS = "…"
 _SENTENCE_END_RE = re.compile(r"[.!?](?=\s+[\"“‘(\[]*\S)")
 _CLAUSE_BREAK_RE = re.compile(r"\s*(?:[,;:]|—|–|\s-\s)\s*")
 _SPACE_RE = re.compile(r"\s+")
+_HEADING_LABEL_LINE_RE = re.compile(r"^(?:[^\W\d_]+\.?\s+)?[(\[]?(?:\d{1,4}[a-z]?|[IVXLCDM]{1,9})[.)\]]?$")
+
+
+def format_letter_heading_lines(lines: list[str], fallback_label: str | None = None) -> str:
+    """Join multi-line letter header lines with `' · '` after a label/numeral line and `' '` for wrapped title lines."""
+    parts = [_normalise(ln) for ln in lines if _normalise(ln)]
+    if not parts:
+        return _normalise(fallback_label or "")
+    out = parts[0]
+    for prev, cur in zip(parts, parts[1:], strict=False):
+        sep = " · " if _HEADING_LABEL_LINE_RE.match(prev) else " "
+        out = f"{out}{sep}{cur}"
+    return out
 
 
 def _normalise(text: str) -> str:

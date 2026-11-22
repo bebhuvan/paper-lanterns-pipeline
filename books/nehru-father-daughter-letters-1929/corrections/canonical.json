@@ -1,0 +1,22 @@
+{
+  "version": "correction-v2",
+  "book_id": "nehru-father-daughter-letters-1929",
+  "run_id": "canonical-hydrogen-batch-v1",
+  "reviewer": "native-vision-blackbox-audit",
+  "generated_by": "blackbox-pixel-audit",
+  "created_at": "2026-11-22T07:55:00+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-p0070-b0002-set_text",
+      "page_number": 70,
+      "block_id": "p0070-b0002",
+      "anchor_text": "about 10 ffet",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Broken DLI bitonal glyph on unnumbered tip-in plate; scan pixels clearly read 'ABOUT 10 FEET'.",
+      "created_at": "2026-11-22T07:55:00+00:00",
+      "replacement_tagged_text": "A<sc>n extinct</sc> R<sc>eptile—the</sc> I<sc>guanodon</sc>\n<sc>(restored).</sc> H<sc>eight of shoulder</sc>\n<sc>about 10 feet</sc>"
+    }
+  ]
+}

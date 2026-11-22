@@ -4,6 +4,19 @@ Read this file completely before modifying any prompt, schema, compiler pass, re
 
 ---
 
+## 0. Chief-Architect Discipline: The Pipeline Is Sacrosanct (Anti-Cruft & Monotonic Progress Law)
+
+Paper Lanterns is a long-term archival preservation system—never trade architectural purity for quick wins, lazy workarounds, or creeping complexity:
+
+1. **Evidence Only — Zero Guesses:** Before proposing or editing any code in `src/lanterns/`, trace the exact upstream root cause in raw IR/AST/scans and verify your hypothesis empirically across the compiled corpus (`library/`) and `benchmarks/epistolary_exam/`. Never guess, hand-wave, or patch symptoms downstream.
+2. **Strict Binary Triage (100% Generalizable or Plane-2 Deferral):** Every audit or book defect must be classified upfront into one of two buckets—never a brittle middle ground:
+   - **(A) Generalizable Pipeline Fix:** Solvable cleanly via structural geometry, typed IR, Pass-2/AST contracts, or corpus attestation with zero `book_id` branches, zero natural-language content-word regexes, zero gimmicks, and zero brittle heuristics.
+   - **(B) Plane-2 Book State:** Single-page OCR/scan-damage slips, physical page defects, or post-flattening artifacts belong strictly in `books/<book_id>/corrections/`, `scan_overrides/`, or `structure_overrides.json`—never as ad-hoc rules in `src/lanterns/`.
+3. **Fix Upstream Contracts, Never Layer Band-Aids:** Prefer fixing or tightening the upstream contract (e.g., normalizing wire artifacts in `extraction/normalize.py` and gating them in `validators.py` + `compiled_gate.py`, or trusting Pass-2's explicit `senders: []` over prose regexes) rather than adding defensive special cases in 6 renderers.
+4. **Monotonic Forward Progress & Test-First Proof:** The main pipeline is sacrosanct—every change must move extraction and assembly quality **strictly forward**, never backward. Every pipeline fix must begin with a failing unit test reproducing the root cause, prove zero regressions across the full test suite (`./verify`), `benchmarks/epistolary_exam/`, and `validate-edition --external-tools`, and stay strictly inside all AST McCabe/branch budgets.
+
+---
+
 ## 1. The Archival North Star: 100% Diplomatic Fidelity
 
 Paper Lanterns is archival preservation work—**never** modernization, copy-editing, or summarization:

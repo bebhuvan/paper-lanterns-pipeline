@@ -42,8 +42,16 @@ _VLM_UTF8_PERCENT_RE = re.compile(
 _C0_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _INLINE_SCANLINE_MARKER_RE = re.compile(r"(?<!\n)[ \t]*\[L\d{1,3}\][ \t]*")
 _LEADING_SCANLINE_MARKER_RE = re.compile(r"(?m)^[ \t]*\[L\d{1,3}\][ \t]*")
+_LITERAL_NEWLINE_RE = re.compile(r"(?:\\r)?\\n\n?")
 
 CONTROL_CHARS_WARNING = "control_chars_stripped"
+
+
+def unescape_literal_newlines(text: str) -> str:
+    """Decode VLM JSON double-escaped literal `\\n` sequences into real newlines."""
+    if "\\n" not in text:
+        return text
+    return _LITERAL_NEWLINE_RE.sub("\n", text)
 
 
 def strip_scanline_markers(text: str) -> str:
@@ -81,7 +89,7 @@ def normalize_diplomatic_text(text: str) -> str:
     """Return canonical diplomatic NFC text with ONLY U+FB00..U+FB06 presentation ligatures decomposed."""
     if not text:
         return ""
-    cleaned = _decode_vlm_utf8_percent_escapes(text).translate(PRESENTATION_LIGATURE_MAP)
+    cleaned = unescape_literal_newlines(_decode_vlm_utf8_percent_escapes(text)).translate(PRESENTATION_LIGATURE_MAP)
     return unicodedata.normalize("NFC", cleaned)
 
 
