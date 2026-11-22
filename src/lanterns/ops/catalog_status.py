@@ -171,7 +171,10 @@ def _compute_book_row(
         or _default_tier_from_runs(canon_runs, exp_runs)
     )
     hotspots = int(rubric_doc.get("hotspot_count") or manifest.get("hotspot_count") or 0)
-    blockers = int(rubric_doc.get("blocker_count") or 1)
+    raw_blockers = rubric_doc.get("blocker_count")
+    if raw_blockers is None:
+        raw_blockers = manifest.get("blocker_count")
+    blockers = int(raw_blockers or 0)
 
     ledger_pages = proof_doc.get("pages") if isinstance(proof_doc.get("pages"), dict) else {}
     verified_cnt = sum(

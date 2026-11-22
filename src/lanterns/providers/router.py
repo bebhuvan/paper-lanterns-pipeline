@@ -21,6 +21,7 @@ from PIL import Image
 from lanterns.core.cost import CostCeilingExceeded, CostLedger
 from lanterns.core.models import PageIR
 from lanterns.core.pricing import conservative_call_reservation_usd, parse_model_route
+from lanterns.core.unicode_norm import strip_scanline_markers
 from lanterns.providers.anthropic import AnthropicProvider
 from lanterns.providers.base import (
     MockProvider,
@@ -120,37 +121,104 @@ def _with_scanline_prefix(request: ProviderRequest) -> ProviderRequest:
     return cloned
 
 
-def _for_non_gemini_family(request: ProviderRequest, prompt_fallback: str) -> ProviderRequest:
+def _without_cached_content(request: ProviderRequest, prompt_fallback: str) -> ProviderRequest:
     cloned = copy.deepcopy(request)
     cloned.settings.pop("cached_content", None)
-    cloned.settings.pop("service_tier", None)
     if not cloned.prompt and prompt_fallback:
         cloned.prompt = prompt_fallback
     return cloned
 
 
-def split_image_two_horizontal_bands(image_path: str | Path, work_dir: Path, tag: str) -> tuple[Path, Path]:
-    """Split a page image horizontally into overlapping top (`0..540`) and bottom (`460..1000`) PNG bands."""
+def _for_non_gemini_family(request: ProviderRequest, prompt_fallback: str) -> ProviderRequest:
+    cloned = _without_cached_content(request, prompt_fallback)
+    cloned.settings.pop("service_tier", None)
+    return cloned
+
+
+def _band_dark_cutoff(gray: Image.Image) -> int:
+    hist = gray.histogram()
+    target = int((sum(hist) or 1) * 0.90)
+    acc, p90 = 0, 255
+    for val, cnt in enumerate(hist):
+        acc += cnt
+        if acc >= target:
+            p90 = val
+            break
+    return max(40, min(175, p90 - 42))
+
+
+def find_two_band_split_seams(image: Image.Image) -> tuple[int, int]:
+    """Return `(top_y1, bottom_y0)` (`0..1000`) cutting along inter-line horizontal whitespace valleys."""
+    w, h = image.size
+    if w < 20 or h < 40:
+        return BAND_TOP_Y1, BAND_BOTTOM_Y0
+    tx = int(w * 0.08)
+    inner = image.convert("L").crop((tx, 0, max(tx + 1, w - tx), h))
+    bins_x, bins_y = 120, 200
+    thumb = inner.resize((bins_x, bins_y), Image.Resampling.BILINEAR)
+    cutoff = _band_dark_cutoff(thumb)
+    raw = thumb.tobytes()
+    row_ink = [
+        sum(1 for c in range(bins_x) if raw[r * bins_x + c] < cutoff) / float(bins_x)
+        for r in range(bins_y)
+    ]
+    bot_bin = min(range(86, 98), key=lambda r: (round(row_ink[r], 4), abs(r - 92)))
+    top_bin = min(range(102, 115), key=lambda r: (round(row_ink[r], 4), abs(r - 108)))
+    bottom_y0 = bot_bin * 5
+    top_y1 = max(bottom_y0 + 30, top_bin * 5)
+    return min(980, top_y1), max(20, bottom_y0)
+
+
+def split_image_two_horizontal_bands_with_seams(
+    image_path: str | Path,
+    work_dir: Path,
+    tag: str,
+) -> tuple[Path, Path, int, int]:
+    """Split a page image horizontally along dynamic whitespace seams into overlapping top and bottom PNG bands."""
     work_dir.mkdir(parents=True, exist_ok=True)
     top_path = work_dir / f"{tag}_band_top.png"
     bot_path = work_dir / f"{tag}_band_bottom.png"
     with Image.open(image_path) as raw:
         w, h = raw.size
-        top_crop = raw.crop((0, 0, w, max(1, round(h * BAND_TOP_Y1 / 1000.0))))
-        bot_crop = raw.crop((0, round(h * BAND_BOTTOM_Y0 / 1000.0), w, h))
+        top_y1, bottom_y0 = find_two_band_split_seams(raw)
+        top_crop = raw.crop((0, 0, w, max(1, round(h * top_y1 / 1000.0))))
+        bot_crop = raw.crop((0, min(h - 1, round(h * bottom_y0 / 1000.0)), w, h))
         top_crop.save(top_path, format="PNG")
         bot_crop.save(bot_path, format="PNG")
-    return top_path, bot_path
+    return top_path, bot_path, top_y1, bottom_y0
 
 
-def merge_two_band_wires(top_data: dict[str, Any], bot_data: dict[str, Any]) -> dict[str, Any]:
-    """Remap 2-band y-coordinates back to full-page `0..1000` and deduplicate seam overlap."""
+def split_image_two_horizontal_bands(image_path: str | Path, work_dir: Path, tag: str) -> tuple[Path, Path]:
+    """Split a page image horizontally into overlapping top and bottom PNG bands."""
+    top_p, bot_p, _, _ = split_image_two_horizontal_bands_with_seams(image_path, work_dir, tag)
+    return top_p, bot_p
+
+
+def _strip_block_scanlines_inplace(b_copy: dict[str, Any]) -> None:
+    if "text" in b_copy:
+        b_copy["text"] = strip_scanline_markers(str(b_copy.get("text") or ""))
+    if isinstance(b_copy.get("cells"), list):
+        for cell in b_copy["cells"]:
+            if isinstance(cell, dict) and "text" in cell:
+                cell["text"] = strip_scanline_markers(str(cell.get("text") or ""))
+
+
+def merge_two_band_wires(
+    top_data: dict[str, Any],
+    bot_data: dict[str, Any],
+    *,
+    top_y1: int = BAND_TOP_Y1,
+    bottom_y0: int = BAND_BOTTOM_Y0,
+) -> dict[str, Any]:
+    """Strip `[L01]` markers, remap 2-band y-coordinates to `0..1000`, and deduplicate seam overlap."""
     merged_blocks: list[dict[str, Any]] = []
-    top_span = BAND_TOP_Y1
-    bot_span = 1000 - BAND_BOTTOM_Y0
+    top_span = max(1, int(top_y1))
+    bot_start = max(0, min(999, int(bottom_y0)))
+    bot_span = max(1, 1000 - bot_start)
 
     for blk in top_data.get("blocks") or []:
         b_copy = copy.deepcopy(blk)
+        _strip_block_scanlines_inplace(b_copy)
         box = b_copy.get("bbox") or [0, 0, 1000, 1000]
         y0 = round(int(box[1]) * top_span / 1000.0)
         y1 = round(int(box[3]) * top_span / 1000.0)
@@ -159,13 +227,14 @@ def merge_two_band_wires(top_data: dict[str, Any], bot_data: dict[str, Any]) -> 
 
     for blk in bot_data.get("blocks") or []:
         b_copy = copy.deepcopy(blk)
+        _strip_block_scanlines_inplace(b_copy)
         box = b_copy.get("bbox") or [0, 0, 1000, 1000]
-        y0 = BAND_BOTTOM_Y0 + round(int(box[1]) * bot_span / 1000.0)
-        y1 = BAND_BOTTOM_Y0 + round(int(box[3]) * bot_span / 1000.0)
+        y0 = bot_start + round(int(box[1]) * bot_span / 1000.0)
+        y1 = bot_start + round(int(box[3]) * bot_span / 1000.0)
         b_copy["bbox"] = [int(box[0]), min(1000, y0), int(box[2]), min(1000, max(y0 + 1, y1))]
         text_norm = " ".join(str(b_copy.get("text") or "").split())
         if text_norm and any(
-            abs(int(prev["bbox"][1]) - b_copy["bbox"][1]) <= 45
+            abs(int(prev["bbox"][1]) - b_copy["bbox"][1]) <= 55
             and " ".join(str(prev.get("text") or "").split()) == text_norm
             for prev in merged_blocks
         ):
@@ -180,6 +249,16 @@ def merge_two_band_wires(top_data: dict[str, Any], bot_data: dict[str, Any]) -> 
         "warning_codes": warnings,
         "blocks": merged_blocks,
     }
+
+
+def _has_degenerate_repetition(err: ProviderError) -> bool:
+    if not err.raw_response:
+        return False
+    tail = str(err.raw_response)[-2400:]
+    if len(tail) < 320:
+        return False
+    probe = tail[-120:-88]
+    return len(probe.strip()) >= 16 and tail.count(probe) >= 8
 
 
 class FallbackRouter:
@@ -306,7 +385,7 @@ class FallbackRouter:
         ledger: CostLedger | None,
         attempts: list[RouterAttempt],
     ) -> tuple[RouterOutcome | None, float]:
-        if t1_err.kind != ProviderErrorKind.MAX_TOKENS:
+        if t1_err.kind != ProviderErrorKind.MAX_TOKENS or _has_degenerate_repetition(t1_err):
             return None, 0.0
         cur_max = int((request.settings or {}).get("max_output_tokens") or 16384)
         spent = 0.0
@@ -326,9 +405,49 @@ class FallbackRouter:
                     RouterOutcome(success=res, failed_closed=False, rescued=True, tier_reached=2, attempts=attempts),
                     spent,
                 )
-            if not isinstance(res, ProviderError) or res.kind != ProviderErrorKind.MAX_TOKENS:
+            if (
+                not isinstance(res, ProviderError)
+                or res.kind != ProviderErrorKind.MAX_TOKENS
+                or _has_degenerate_repetition(res)
+            ):
                 break
         return None, spent
+
+    def _prepare_same_family_req(self, request: ProviderRequest, family: str) -> ProviderRequest:
+        if family == "gemini":
+            return _without_cached_content(request, self.prompt_fallback_text)
+        return _for_non_gemini_family(request, self.prompt_fallback_text)
+
+    def _try_batch_sync_primary_retry(
+        self,
+        request: ProviderRequest,
+        t1_err: ProviderError,
+        page_number: int,
+        ledger: CostLedger | None,
+        attempts: list[RouterAttempt],
+    ) -> tuple[RouterOutcome | None, float, ProviderError]:
+        is_from_batch = bool(attempts and attempts[0].strategy == "tier1_batch")
+        if not is_from_batch or t1_err.kind in {
+            ProviderErrorKind.AUTH,
+            ProviderErrorKind.RECITATION,
+            ProviderErrorKind.MAX_TOKENS,
+            ProviderErrorKind.SAFETY,
+        }:
+            return None, 0.0, t1_err
+        sync_req = _with_scanline_prefix(request) if self.use_scanline_prefix else request
+        if not sync_req.prompt and self.prompt_fallback_text and not sync_req.settings.get("cached_content"):
+            sync_req = copy.deepcopy(sync_req)
+            sync_req.prompt = self.prompt_fallback_text
+        res, c = self._call_tracked(
+            self.primary_provider, sync_req, page_number, ledger, "tier2_sync_primary_retry", 2, attempts
+        )
+        if isinstance(res, ProviderSuccess):
+            return (
+                RouterOutcome(success=res, failed_closed=False, rescued=True, tier_reached=2, attempts=attempts),
+                c,
+                t1_err,
+            )
+        return None, c, res
 
     def _run_tier2(
         self,
@@ -338,48 +457,66 @@ class FallbackRouter:
         ledger: CostLedger | None,
         attempts: list[RouterAttempt],
     ) -> tuple[RouterOutcome | None, float]:
+        if t1_err.kind == ProviderErrorKind.AUTH:
+            return None, 0.0
         spent = 0.0
         primary_family = getattr(self.primary_provider, "name", "gemini")
 
-        # 2a: If MAX_TOKENS hit below 32k/65k ceiling, retry on same primary up through 65536 BEFORE splitting
+        # 2.0: If Tier 1 failed in async batch queue (EXPIRED/FAILED/SCHEMA_INVALID), try sync primary once first
+        sync_out, sync_c, t1_err = self._try_batch_sync_primary_retry(request, t1_err, page_number, ledger, attempts)
+        spent += sync_c
+        if sync_out is not None or t1_err.kind == ProviderErrorKind.AUTH:
+            return sync_out, spent
+
+        # 2a: If MAX_TOKENS hit without degenerate repetition, retry on same primary up through 65536 BEFORE splitting
         mt_out, mt_c = self._try_max_tokens_retry(request, t1_err, page_number, ledger, attempts)
         spent += mt_c
         if mt_out is not None:
             return mt_out, spent
 
-        # 2b: If RECITATION hit without scanline prefix, retry with `[L01]` scanline prefix first
+        # 2b: If RECITATION hit without scanline prefix, retry with `[L01]` scanline prefix first (preserving flex tier)
         if t1_err.kind == ProviderErrorKind.RECITATION and not self.use_scanline_prefix:
-            sl_req = _with_scanline_prefix(_for_non_gemini_family(request, self.prompt_fallback_text))
+            sl_req = _with_scanline_prefix(self._prepare_same_family_req(request, primary_family))
             res, c = self._call_tracked(
                 self.primary_provider, sl_req, page_number, ledger, "tier2_scanline_retry", 2, attempts
             )
             spent += c
             if isinstance(res, ProviderSuccess):
                 return RouterOutcome(success=res, failed_closed=False, rescued=True, tier_reached=2, attempts=attempts), spent
+            if isinstance(res, ProviderError) and res.kind == ProviderErrorKind.AUTH:
+                return None, spent
 
         # 2c: Same-tier 2-band horizontal split on primary BEFORE downgrading to alternate models
+        tried_band_split = False
         if (
             t1_err.kind in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS}
             and len(request.image_paths) == 1
             and self.band_split_dir is not None
             and Path(request.image_paths[0]).is_file()
         ):
+            tried_band_split = True
             band_res, band_c = self._try_two_band_split(request, page_number, ledger, attempts)
             spent += band_c
             if band_res is not None:
                 return RouterOutcome(success=band_res, failed_closed=False, rescued=True, tier_reached=2, attempts=attempts), spent
 
+        # Skip redundant full-page same-family alt at default 16k cap if 65k + band split already exhausted MAX_TOKENS
+        if t1_err.kind == ProviderErrorKind.MAX_TOKENS and tried_band_split:
+            return None, spent
+
         # 2d: Same-family alternate models in fallback_chain
         for alt in self._resolved_fallbacks():
             if getattr(alt, "name", "") != primary_family:
                 continue
-            alt_req = _for_non_gemini_family(request, self.prompt_fallback_text)
+            alt_req = self._prepare_same_family_req(request, primary_family)
             if t1_err.kind == ProviderErrorKind.RECITATION or self.use_scanline_prefix:
                 alt_req = _with_scanline_prefix(alt_req)
             res, c = self._call_tracked(alt, alt_req, page_number, ledger, "tier2_same_family_alt", 2, attempts)
             spent += c
             if isinstance(res, ProviderSuccess):
                 return RouterOutcome(success=res, failed_closed=False, rescued=True, tier_reached=2, attempts=attempts), spent
+            if isinstance(res, ProviderError) and res.kind == ProviderErrorKind.AUTH:
+                break
 
         return None, spent
 
@@ -391,10 +528,11 @@ class FallbackRouter:
         attempts: list[RouterAttempt],
     ) -> tuple[ProviderSuccess | None, float]:
         assert self.band_split_dir is not None
-        top_png, bot_png = split_image_two_horizontal_bands(
+        primary_family = getattr(self.primary_provider, "name", "gemini")
+        top_png, bot_png, top_y1, bottom_y0 = split_image_two_horizontal_bands_with_seams(
             request.image_paths[0], self.band_split_dir, f"p{page_number:04d}"
         )
-        base_req = _with_scanline_prefix(_for_non_gemini_family(request, self.prompt_fallback_text))
+        base_req = _with_scanline_prefix(self._prepare_same_family_req(request, primary_family))
         top_req = copy.deepcopy(base_req)
         top_req.image_paths = [str(top_png)]
         bot_req = copy.deepcopy(base_req)
@@ -407,7 +545,7 @@ class FallbackRouter:
         if not isinstance(bot_res, ProviderSuccess):
             return None, c1 + c2
 
-        merged_wire = merge_two_band_wires(top_res.data, bot_res.data)
+        merged_wire = merge_two_band_wires(top_res.data, bot_res.data, top_y1=top_y1, bottom_y0=bottom_y0)
         merged_prov = dict(top_res.provenance)
         merged_prov["strategy"] = "two_band_horizontal_split"
         merged_prov["cost_estimate_usd"] = round(c1 + c2, 8)
@@ -431,14 +569,21 @@ class FallbackRouter:
         cross_req = _for_non_gemini_family(request, self.prompt_fallback_text)
         if t1_err is not None and t1_err.kind == ProviderErrorKind.RECITATION:
             cross_req = _with_scanline_prefix(cross_req)
+        elif t1_err is not None and t1_err.kind == ProviderErrorKind.MAX_TOKENS:
+            cur_max = int((cross_req.settings or {}).get("max_output_tokens") or 16384)
+            cross_req.settings = {**(cross_req.settings or {}), "max_output_tokens": max(cur_max, 32768)}
 
+        auth_failed_families: set[str] = set()
         for backup in self._resolved_fallbacks():
-            if getattr(backup, "name", "") == primary_family:
+            fam = str(getattr(backup, "name", ""))
+            if fam == primary_family or fam in auth_failed_families:
                 continue
             res, c = self._call_tracked(backup, cross_req, page_number, ledger, "tier3_cross_family", 3, attempts)
             spent += c
             if isinstance(res, ProviderSuccess):
                 return RouterOutcome(success=res, failed_closed=False, rescued=True, tier_reached=3, attempts=attempts), spent
+            if isinstance(res, ProviderError) and res.kind == ProviderErrorKind.AUTH:
+                auth_failed_families.add(fam)
             if ledger is not None and ledger.cancelled_event.is_set():
                 break
         return None, spent

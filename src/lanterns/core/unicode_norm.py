@@ -40,8 +40,19 @@ _VLM_UTF8_PERCENT_RE = re.compile(
     r"|%F[0-4](?:%[89ABab][0-9A-Fa-f]){3})+"
 )
 _C0_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_INLINE_SCANLINE_MARKER_RE = re.compile(r"(?<!\n)[ \t]*\[L\d{1,3}\][ \t]*")
+_LEADING_SCANLINE_MARKER_RE = re.compile(r"(?m)^[ \t]*\[L\d{1,3}\][ \t]*")
 
 CONTROL_CHARS_WARNING = "control_chars_stripped"
+
+
+def strip_scanline_markers(text: str) -> str:
+    """Strip anti-recitation `[L01]`..`[L999]` markers while preserving `\\n` line breaks."""
+    if "[L" not in text:
+        return text
+    cleaned = _LEADING_SCANLINE_MARKER_RE.sub("", text)
+    cleaned = _INLINE_SCANLINE_MARKER_RE.sub("\n", cleaned)
+    return _LEADING_SCANLINE_MARKER_RE.sub("", cleaned).strip("\n")
 
 
 def _decode_vlm_utf8_percent_escapes(text: str) -> str:
@@ -131,27 +142,56 @@ def strip_control_chars(value: Any) -> tuple[Any, bool]:
     return value, False
 
 
-_BINDER_SIG_RE = re.compile(
-    r"^(?:[A-HJ-UWYZ]\*?|[a-hj-uwyz]\*?|\d+[A-Za-z]|[A-Za-z]\s*[*]?\s*\d+|\*+\d*|(?:[A-Z]\.){1,3}\s*[–—-]\s*\d+)$"
+_FOLIO_PREFIX_STRIP_RE = re.compile(r"^(?:page|p\.?)\s*", re.IGNORECASE)
+_ROMAN_FOLIO_RE = re.compile(
+    r"^(?=[ivxlcdm]+$)m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})$",
+    re.IGNORECASE,
 )
 
 
-def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:
-    """Return True when a bottom-margin token (`A*`, `B`, `B 2`, `G.C.–4`) is a printer's gathering mark."""
+_CANCEL_FOLIO_RE = re.compile(r"^[1-9]\d{0,3}(?:[a-d*]|\*[a-d]?|[rv])\.?$", re.IGNORECASE)
+_SPREAD_FOLIO_SPLIT_RE = re.compile(r"\s*[-–—/]\s*")
+
+
+def _is_valid_single_folio_token(cleaned: str, page_number: int) -> bool:
+    if not cleaned or len(cleaned) > 12:
+        return False
+    if cleaned.isascii() and cleaned.isdigit():
+        return 1 <= int(cleaned) <= 9999
+    if _CANCEL_FOLIO_RE.fullmatch(cleaned):
+        return True
+    if _ROMAN_FOLIO_RE.fullmatch(cleaned) and (cleaned.isupper() or cleaned.islower()):
+        return not (len(cleaned) == 1 and cleaned in {"C", "D", "L", "M"} and page_number < 85)
+    return False
+
+
+def is_valid_printed_folio(folio_text: str | None, page_number: int = 1) -> bool:
+    """Return True strictly when `folio_text` matches a valid printed Arabic (`1..9999`), cancel/recto-verso, Roman, or facing-spread page number."""
     if not folio_text:
         return False
-    cleaned = folio_text.strip().strip("[]().")
-    if not cleaned or len(cleaned) > 12:
+    stripped = folio_text.strip().strip(" []().—–-")
+    cleaned = _FOLIO_PREFIX_STRIP_RE.sub("", stripped).strip(" []().—–-")
+    if not cleaned or len(cleaned) > 25:
+        return False
+    if _is_valid_single_folio_token(cleaned, page_number):
         return True
-    if _BINDER_SIG_RE.match(cleaned):
-        return True
-    if len(cleaned) == 1 and cleaned in {"C", "D", "L", "M"} and page_number < 85:
+    parts = _SPREAD_FOLIO_SPLIT_RE.split(cleaned)
+    if len(parts) == 2 and all(_is_valid_single_folio_token(p, page_number) for p in parts):
+        if parts[0].isascii() and parts[0].isdigit() and parts[1].isascii() and parts[1].isdigit():
+            return 0 < int(parts[1]) - int(parts[0]) <= 3
         return True
     return False
 
 
+def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:
+    """Return True when a bottom-margin token (`A*`, `B`, `B 2`, `G.C.–4`) is not a valid printed folio."""
+    if not folio_text:
+        return False
+    return not is_valid_printed_folio(folio_text, page_number)
+
+
 IAST_CODEPOINTS = frozenset(
-    "āĀīĪūŪṛṚṝṜḷḶḹḸṁṀṃṂḥḤṅṄṭṬḍḌṇṆśŚṣṢ"
+    "āĀīĪūŪṛṚṝṜḷḶḹḸṁṀṃṂḥḤṅṄñÑṭṬḍḌṇṆśŚṣṢ"
     "ḏḎḫḪẖḳḲḵḴḻḺṟṞṯṮẓẒẕẔʿʾ"
 )
 
@@ -164,7 +204,10 @@ _SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("Greek", 0x0370, 0x03FF),
     ("Greek", 0x1F00, 0x1FFF),
     ("Cyrillic", 0x0400, 0x052F),
+    ("Armenian", 0x0530, 0x058F),
+    ("Hebrew", 0x0590, 0x05FF),
     ("Arabic/Perso-Arabic", 0x0600, 0x06FF),
+    ("Syriac", 0x0700, 0x074F),
     ("Arabic/Perso-Arabic", 0x0750, 0x077F),
     ("Arabic/Perso-Arabic", 0x08A0, 0x08FF),
     ("Arabic/Perso-Arabic", 0xFB50, 0xFDFF),
@@ -180,6 +223,15 @@ _SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("Kannada", 0x0C80, 0x0CFF),
     ("Malayalam", 0x0D00, 0x0D7F),
     ("Sinhala", 0x0D80, 0x0DFF),
+    ("Thai", 0x0E00, 0x0E7F),
+    ("Tibetan", 0x0F00, 0x0FFF),
+    ("Georgian", 0x10A0, 0x10FF),
+    ("Georgian", 0x1C90, 0x1CBF),
+    ("Ethiopic", 0x1200, 0x137F),
+    ("CJK", 0x3040, 0x30FF),
+    ("CJK", 0x3400, 0x4DBF),
+    ("CJK", 0x4E00, 0x9FFF),
+    ("CJK", 0xAC00, 0xD7AF),
     ("Modi", 0x11600, 0x1165F),
 )
 
@@ -197,8 +249,16 @@ _SCRIPT_ORDER: tuple[str, ...] = (
     "Malayalam",
     "Sinhala",
     "Modi",
+    "Tibetan",
+    "Thai",
     "Greek",
     "Cyrillic",
+    "Hebrew",
+    "Syriac",
+    "Armenian",
+    "Georgian",
+    "Ethiopic",
+    "CJK",
     "IAST",
     "European diacritics",
 )

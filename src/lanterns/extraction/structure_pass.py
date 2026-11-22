@@ -11,11 +11,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from PIL import Image
 
 from lanterns.core.atomic import atomic_write_json
 from lanterns.core.config import BookConfig, load_prompt, validate_data
@@ -28,8 +31,13 @@ from lanterns.core.pricing import (
     estimate_cost_usd,
     parse_model_route,
 )
+from lanterns.core.tags import extract_inline_markers
 from lanterns.extraction.line_wraps import apply_cross_page_prose_joins, resolve_page_ir_line_wraps
-from lanterns.extraction.normalize import promote_page_symbol_callouts, propagate_page_folios
+from lanterns.extraction.normalize import (
+    promote_page_symbol_callouts,
+    repair_pages_for_compile,
+    split_note_label_markers,
+)
 from lanterns.extraction.pdf_ingest import crop_normalized_bbox
 from lanterns.extraction.pipeline import resolve_compile_pages
 from lanterns.extraction.proof_overlay import apply_corrections_and_proof_overlay
@@ -48,6 +56,35 @@ UNIT_KINDS = ("letter", "letter_excerpt", "narrative", "editorial_bridge", "docu
 CHILD_KINDS = ("enclosure", "letter_excerpt", "verse_insert")
 PASS2C_VERDICTS = ("starts_new_letter", "starts_enclosure", "narrative_or_document", "continuation")
 _QUOTE_OPEN_CHARS = ('"', "“", "'", "‘", "«", "„")
+_NON_SUBSTANTIVE_OPENER_TYPES = frozenset(
+    {
+        "dateline",
+        "letter_header",
+        "margin_note",
+        "ornamental_break",
+        "salutation",
+        "address_block",
+        "heading",
+        "illustration",
+        "facsimile_plate",
+        "caption",
+    }
+)
+_FRAMING_ONLY_LETTER_TYPES = frozenset(
+    {
+        "dateline",
+        "letter_header",
+        "margin_note",
+        "ornamental_break",
+        "salutation",
+        "address_block",
+        "heading",
+    }
+)
+
+
+def _has_substantive_content(blks: list[BlockIR]) -> bool:
+    return any(b.type not in _NON_SUBSTANTIVE_OPENER_TYPES for b in blks)
 
 _PASS2A_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -120,6 +157,28 @@ _PASS2B_TUPLE_SCHEMA: dict[str, Any] = {
     },
 }
 
+_CORR_OBJECT_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["name", "kind"],
+    "properties": {
+        "name": {"type": "string"},
+        "kind": {"type": "string", "enum": ["person", "org"]},
+    },
+}
+
+_CHILD_OBJECT_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["kind", "start_block_id", "end_block_id", "title"],
+    "properties": {
+        "kind": {"type": "string", "enum": list(CHILD_KINDS)},
+        "start_block_id": {"type": "string"},
+        "end_block_id": {"type": "string"},
+        "title": {"type": ["string", "null"]},
+    },
+}
+
 _PASS2B_OBJECT_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
@@ -136,17 +195,26 @@ _PASS2B_OBJECT_SCHEMA: dict[str, Any] = {
                     "start_block_id": {"type": "string"},
                     "end_block_id": {"type": "string"},
                     "label": {"type": ["string", "null"]},
-                    "senders": {"type": "array", "items": _CORR_TUPLE_SCHEMA},
-                    "recipients": {"type": "array", "items": _CORR_TUPLE_SCHEMA},
+                    "senders": {"type": "array", "items": _CORR_OBJECT_SCHEMA},
+                    "recipients": {"type": "array", "items": _CORR_OBJECT_SCHEMA},
                     "place": {"type": ["string", "null"]},
                     "date_raw": {"type": ["string", "null"]},
                     "date_iso": {"type": ["string", "null"]},
-                    "children": {"type": "array", "items": _CHILD_TUPLE_SCHEMA},
+                    "children": {"type": "array", "items": _CHILD_OBJECT_SCHEMA},
                 },
             },
         }
     },
 }
+
+_OBJECT_SCHEMA_FORMAT_NOTE = (
+    "\n\nIMPORTANT OUTPUT FORMAT: Return JSON objects inside `units` (not arrays/tuples): "
+    "`{\"kind\", \"start_block_id\", \"end_block_id\", \"label\", \"senders\": [{\"name\", \"kind\"}], "
+    "\"recipients\": [{\"name\", \"kind\"}], \"place\", \"date_raw\", \"date_iso\", "
+    "\"children\": [{\"kind\", \"start_block_id\", \"end_block_id\", \"title\"}]}`."
+)
+_GLOSS_ELIGIBLE_TYPES = frozenset({"letter_header", "salutation", "dateline", "heading", "signature"})
+_PRINTED_YEAR_RE = re.compile(r"\b(1[4-9]\d{2}|20[0-2]\d)\b")
 
 _PASS2C_ESCALATION_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -170,6 +238,66 @@ def load_structure_auto(run_dir: str | Path | None) -> dict[str, Any] | None:
     return json.loads(cand.read_text(encoding="utf-8"))
 
 
+def _build_header_footnote_glosses(pages: list[PageIR]) -> dict[str, str]:
+    """Attach compact attested footnote snippets onto header/opener blocks for Pass 2A/2B/2C metadata visibility."""
+    glosses: dict[str, str] = {}
+    for page in pages:
+        if page.failed_closed:
+            continue
+        fn_by_label: dict[str, str] = {}
+        for blk in page.blocks:
+            if blk.type == "footnote":
+                snippet = " ".join(blk.plain_text.split())
+                if len(snippet) > 120:
+                    snippet = f"{snippet[:117]}..."
+                for lbl in split_note_label_markers(blk.note_label):
+                    fn_by_label.setdefault(lbl, snippet)
+        if not fn_by_label:
+            continue
+        for blk in page.blocks:
+            if blk.type not in _GLOSS_ELIGIBLE_TYPES:
+                continue
+            notes = [
+                f"[fn {m}: {fn_by_label[m]}]"
+                for m in dict.fromkeys(extract_inline_markers(blk.tagged_text))
+                if m in fn_by_label
+            ]
+            if notes:
+                glosses[blk.block_id] = " ".join(notes[:2])
+    return glosses
+
+
+def prepare_structure_blocks_with_glosses(
+    pages: list[PageIR] | None = None,
+    *,
+    book_id: str = "",
+    active_run_id: str = "manual",
+    run_dir: str | Path | None = None,
+    repo_root: str | Path | None = None,
+    corrections: list[dict[str, Any]] | None = None,
+    proof_ledger: dict[str, Any] | None = None,
+) -> tuple[list[BlockIR], Path | None, dict[str, str]]:
+    """Run deterministic pre-segmentation block pipeline plus header-footnote gloss extraction."""
+    raw_pages, resolved_run_dir = resolve_compile_pages(pages, run_dir, book_id, active_run_id, repo_root)
+    overlaid, proof_summary = apply_corrections_and_proof_overlay(
+        raw_pages,
+        book_id=book_id,
+        repo_root=repo_root,
+        corrections=corrections,
+        proof_ledger=proof_ledger,
+    )
+    witness_dir = resolved_run_dir / "witnesses" if resolved_run_dir else None
+    dehyphenated, _ = resolve_page_ir_line_wraps(overlaid, witness_dir=witness_dir)
+    normalized = promote_page_symbol_callouts(
+        repair_pages_for_compile(
+            dehyphenated,
+            locked_note_label_block_ids=proof_summary.get("locked_note_label_block_ids"),
+        )
+    )
+    glosses = _build_header_footnote_glosses(normalized)
+    return apply_cross_page_prose_joins(normalized, witness_dir=witness_dir), resolved_run_dir, glosses
+
+
 def prepare_structure_blocks(
     pages: list[PageIR] | None = None,
     *,
@@ -181,25 +309,25 @@ def prepare_structure_blocks(
     proof_ledger: dict[str, Any] | None = None,
 ) -> tuple[list[BlockIR], Path | None]:
     """Run the deterministic pre-segmentation block pipeline matching `compile_collection_ast`."""
-    raw_pages, resolved_run_dir = resolve_compile_pages(pages, run_dir, book_id, active_run_id, repo_root)
-    overlaid, _ = apply_corrections_and_proof_overlay(
-        raw_pages,
+    content_blocks, resolved_run_dir, _ = prepare_structure_blocks_with_glosses(
+        pages,
         book_id=book_id,
+        active_run_id=active_run_id,
+        run_dir=run_dir,
         repo_root=repo_root,
         corrections=corrections,
         proof_ledger=proof_ledger,
     )
-    witness_dir = resolved_run_dir / "witnesses" if resolved_run_dir else None
-    dehyphenated, _ = resolve_page_ir_line_wraps(overlaid, witness_dir=witness_dir)
-    normalized = promote_page_symbol_callouts(propagate_page_folios(dehyphenated))
-    return apply_cross_page_prose_joins(normalized, witness_dir=witness_dir), resolved_run_dir
+    return content_blocks, resolved_run_dir
 
 
-def _format_skeleton_line(blk: BlockIR) -> str:
+def _format_skeleton_line(blk: BlockIR, fn_glosses: dict[str, str] | None = None) -> str:
     txt = " ".join(blk.plain_text.split())
-    cap = 110 if blk.type == "body" else 160
+    cap = 110 if blk.type == "body" else 240
     if len(txt) > cap:
         txt = f"{txt[: cap - 3]}..."
+    if fn_glosses and blk.block_id in fn_glosses:
+        txt = f"{txt} {fn_glosses[blk.block_id]}"
     hl = f" h={blk.heading_level}" if blk.heading_level is not None else ""
     tr = f" trans={blk.epistolary_transition}" if blk.epistolary_transition != "none" else ""
     al = f" align={blk.alignment}" if blk.alignment != "left" else ""
@@ -207,7 +335,7 @@ def _format_skeleton_line(blk: BlockIR) -> str:
     return f"{blk.block_id} p={blk.page_number} fol={fol} type={blk.type}{hl}{al}{tr} | {txt}"
 
 
-def build_section_skeleton(blocks: list[BlockIR]) -> str:
+def build_section_skeleton(blocks: list[BlockIR], fn_glosses: dict[str, str] | None = None) -> str:
     """Build compact volume-level Pass 2A skeleton highlighting headings, TOC, and boundaries."""
     ep_indices = [
         i for i, b in enumerate(blocks) if b.type == "letter_header" or b.epistolary_transition == "starts_new_letter"
@@ -223,7 +351,7 @@ def build_section_skeleton(blocks: list[BlockIR]) -> str:
             idx == 0 or blocks[idx - 1].type != "index_entry" or idx == len(blocks) - 1 or blocks[idx + 1].type != "index_entry"
         )
         if is_edge or is_struct or is_index_edge or idx in first_last_ep:
-            lines.append(_format_skeleton_line(blk))
+            lines.append(_format_skeleton_line(blk, fn_glosses))
     return "\n".join(lines)
 
 
@@ -240,7 +368,7 @@ def _is_compressible_body(blocks: list[BlockIR], idx: int) -> bool:
     return True
 
 
-def build_unit_skeleton(sec_blocks: list[BlockIR]) -> list[str]:
+def build_unit_skeleton(sec_blocks: list[BlockIR], fn_glosses: dict[str, str] | None = None) -> list[str]:
     """Render Pass 2B skeleton lines, never omitting quoted or colon-preceded body blocks."""
     out: list[str] = []
     idx = 0
@@ -251,12 +379,15 @@ def build_unit_skeleton(sec_blocks: list[BlockIR]) -> list[str]:
                 run_end += 1
             run_len = run_end - idx + 1
             if run_len >= 3:
-                out.append(_format_skeleton_line(sec_blocks[idx]))
-                out.append(f"[... {run_len - 2} interior body paragraphs omitted ({sec_blocks[idx + 1].block_id}..{sec_blocks[run_end - 1].block_id}) ...]")
-                out.append(_format_skeleton_line(sec_blocks[run_end]))
+                out.append(_format_skeleton_line(sec_blocks[idx], fn_glosses))
+                out.append(
+                    f"[... {run_len - 2} interior body paragraphs omitted "
+                    f"({sec_blocks[idx + 1].block_id}..{sec_blocks[run_end - 1].block_id}) ...]"
+                )
+                out.append(_format_skeleton_line(sec_blocks[run_end], fn_glosses))
                 idx = run_end + 1
                 continue
-        out.append(_format_skeleton_line(sec_blocks[idx]))
+        out.append(_format_skeleton_line(sec_blocks[idx], fn_glosses))
         idx += 1
     return out
 
@@ -290,6 +421,11 @@ def _call_structured_llm(
             if stage == "structure_pass2c_escalation" or prov_name != "gemini"
             else (("flex", 75_000), ("standard", 90_000))
         )
+        eff_suffix = (
+            f"{dynamic_suffix}{_OBJECT_SCHEMA_FORMAT_NOTE}"
+            if active_schema is _PASS2B_OBJECT_SCHEMA
+            else dynamic_suffix
+        )
         for tier, timeout_ms in tier_plans:
             settings = {
                 "service_tier": tier,
@@ -299,7 +435,7 @@ def _call_structured_llm(
             }
             req = ProviderRequest(
                 prompt=prompt_text,
-                dynamic_suffix=dynamic_suffix,
+                dynamic_suffix=eff_suffix,
                 image_paths=list(image_paths or []),
                 schema_dict=active_schema,
                 settings=settings,
@@ -333,9 +469,13 @@ def _run_single_provider_call(
     is_mock = getattr(provider, "name", prov_name) == "mock"
     if ledger is not None and not is_mock:
         est = conservative_call_reservation_usd(prov_name, model_name, root=str(repo_root) if repo_root else None)
-        slot_cap = 0.015 if (prov_name == "gemini" and "flash" in model_name) else min(est, 0.04)
-        reserved = ledger.acquire_slot(min(est, slot_cap))
-    res = provider.generate(req)
+        reserved = ledger.acquire_slot(min(est, 0.08))
+    try:
+        res = provider.generate(req)
+    except Exception:
+        if ledger is not None and not is_mock and reserved > 0.0:
+            ledger.release_without_spend(reserved)
+        raise
     prov_meta = res.provenance or {}
     call_cost = _resolve_call_cost(prov_name, model_name, prov_meta, req.settings.get("service_tier"), repo_root)
     out_tok = int(prov_meta.get("output_tokens") or 0)
@@ -385,6 +525,14 @@ def _resolve_call_cost(
     )
 
 
+def _lookup_block_idx(raw_id: Any, id_to_idx: dict[str, int], norm_to_idx: dict[str, int]) -> int | None:
+    s = str(raw_id or "")
+    if s in id_to_idx:
+        return id_to_idx[s]
+    norm = re.sub(r"\s+", "", s).lower()
+    return norm_to_idx.get(norm)
+
+
 def _snap_contiguous_spans(
     raw_spans: list[dict[str, Any]],
     blocks: list[BlockIR],
@@ -396,14 +544,20 @@ def _snap_contiguous_spans(
     if not blocks:
         return []
     id_to_idx = {b.block_id: idx for idx, b in enumerate(blocks)}
+    norm_to_idx = {re.sub(r"\s+", "", b.block_id).lower(): idx for idx, b in enumerate(blocks)}
     resolved: list[tuple[int, int, dict[str, Any]]] = []
     seen_starts: set[int] = set()
+    next_avail = 0
     for item in raw_spans:
-        s_i = id_to_idx.get(str(item.get("start_block_id") or ""))
-        e_i = id_to_idx.get(str(item.get("end_block_id") or ""))
+        s_i = _lookup_block_idx(item.get("start_block_id"), id_to_idx, norm_to_idx)
+        e_i = _lookup_block_idx(item.get("end_block_id"), id_to_idx, norm_to_idx)
+        if s_i is None and e_i is not None and next_avail <= e_i:
+            s_i = next_avail
         if s_i is not None and s_i not in seen_starts:
             seen_starts.add(s_i)
-            resolved.append((s_i, max(s_i, e_i if e_i is not None else s_i), dict(item)))
+            eff_end = max(s_i, e_i if e_i is not None else s_i)
+            resolved.append((s_i, eff_end, dict(item)))
+            next_avail = max(next_avail, eff_end + 1)
     resolved.sort(key=lambda t: (t[0], t[1]))
 
     if not resolved:
@@ -428,10 +582,12 @@ def run_pass_2a(
     pass2a_model: str = DEFAULT_PASS2A_MODEL,
     fallback_model: str | None = DEFAULT_FALLBACK_MODEL,
     ledger: CostLedger | None = None,
-    provider_factory: Callable[[str], Any] = build_provider,
+    provider_factory: Callable[[str], Any] | None = None,
     repo_root: str | Path | None = None,
+    fn_glosses: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, str], int]:
     """Partition `blocks` into contiguous top-level `BookSection` spans (Pass 2A)."""
+    eff_factory = provider_factory or build_provider
     if not blocks:
         return [], {}, 0
     page_set = {b.page_number for b in blocks}
@@ -443,7 +599,7 @@ def run_pass_2a(
             0,
         )
 
-    skeleton = build_section_skeleton(blocks)
+    skeleton = build_section_skeleton(blocks, fn_glosses)
     dyn = f"## Task: Pass 2A Section Partition\nPartition all blocks into contiguous sections.\n\n{skeleton}"
     data, used_model, out_tok = _call_structured_llm(
         route_spec=pass2a_model,
@@ -454,7 +610,7 @@ def run_pass_2a(
         fallback_schema_dict=_PASS2A_SCHEMA,
         stage="structure_pass2a",
         ledger=ledger,
-        provider_factory=provider_factory,
+        provider_factory=eff_factory,
         repo_root=repo_root,
     )
     snapped = _snap_contiguous_spans(
@@ -466,34 +622,82 @@ def run_pass_2a(
     return snapped, {"pass2a": used_model}, out_tok
 
 
+def _is_subbatch_split_candidate(
+    blk: BlockIR,
+    in_enclosure: bool,
+    has_epistolary_openers: bool,
+    cur_openers: int,
+    span_len: int,
+    max_openers: int,
+    max_lines: int,
+) -> bool:
+    if in_enclosure or blk.epistolary_transition == "starts_enclosure":
+        return False
+    opener_target = max(1, int(max_openers * 0.75))
+    line_target = max(1, int(max_lines * 0.75))
+    if blk.epistolary_transition == "starts_new_letter" or blk.type == "letter_header":
+        return cur_openers >= opener_target or span_len >= line_target
+    if not has_epistolary_openers and span_len >= line_target and blk.type in {"heading", "ornamental_break"}:
+        return True
+    return (
+        not has_epistolary_openers
+        and span_len >= max_lines
+        and not blk.continues_from_prev
+        and blk.epistolary_transition == "none"
+    )
+
+
 def _split_section_subbatches(
     sec_blocks: list[BlockIR],
     max_openers: int = 160,
     max_lines: int = 420,
 ) -> list[list[BlockIR]]:
-    """Split huge sections strictly on letter_header / starts_new_letter boundaries."""
+    """Split huge sections strictly outside enclosures on top-level letter or structural boundaries."""
     skeleton = build_unit_skeleton(sec_blocks)
     opener_count = sum(
-        1 for b in sec_blocks if b.epistolary_transition != "none" or b.type in {"letter_header", "salutation", "dateline", "heading"}
+        1
+        for b in sec_blocks
+        if b.epistolary_transition != "none" or b.type in {"letter_header", "salutation", "dateline", "heading"}
     )
     if opener_count <= max_openers and len(skeleton) <= max_lines:
         return [sec_blocks]
 
+    has_epistolary_openers = any(
+        b.epistolary_transition == "starts_new_letter"
+        or (b.type == "letter_header" and b.epistolary_transition != "starts_enclosure")
+        for b in sec_blocks
+    )
     batches: list[list[BlockIR]] = []
     start_i = 0
     cur_openers = 0
+    in_enclosure = False
     for idx, blk in enumerate(sec_blocks):
+        if blk.epistolary_transition == "starts_enclosure":
+            in_enclosure = True
         if blk.epistolary_transition != "none" or blk.type in {"letter_header", "salutation", "dateline"}:
             cur_openers += 1
-        is_clean_split = blk.epistolary_transition == "starts_new_letter" or blk.type == "letter_header"
         span_len = idx - start_i
-        if idx > start_i and is_clean_split and (cur_openers >= 120 or span_len >= 320):
+        if idx > start_i and _is_subbatch_split_candidate(
+            blk, in_enclosure, has_epistolary_openers, cur_openers, span_len, max_openers, max_lines
+        ):
             batches.append(sec_blocks[start_i:idx])
             start_i = idx
             cur_openers = 1
+        if blk.epistolary_transition == "ends_enclosure":
+            in_enclosure = False
     if start_i < len(sec_blocks):
         batches.append(sec_blocks[start_i:])
     return batches
+
+
+def _extract_prior_year_hint(sec_blocks: list[BlockIR], stop_idx: int) -> str | None:
+    """Scan preceding blocks in the section for the most recent explicit 4-digit chronology year."""
+    for blk in reversed(sec_blocks[:stop_idx]):
+        if blk.type in {"dateline", "letter_header", "heading", "margin_note"}:
+            matches = _PRINTED_YEAR_RE.findall(blk.plain_text)
+            if matches:
+                return matches[-1]
+    return None
 
 
 def _normalize_corrs(raw_list: Any) -> list[dict[str, str]]:
@@ -606,11 +810,19 @@ def _run_pass2b_subbatch(
     ledger: CostLedger | None,
     provider_factory: Callable[[str], Any],
     repo_root: str | Path | None,
+    fn_glosses: dict[str, str] | None = None,
+    prior_year_hint: str | None = None,
 ) -> tuple[list[dict[str, Any]], str, int]:
-    skel_lines = build_unit_skeleton(batch_blocks)
+    skel_lines = build_unit_skeleton(batch_blocks, fn_glosses)
+    year_note = (
+        f"Prior section chronology hint: active printed year preceding this sub-batch is `{prior_year_hint}` "
+        "(apply only when a printed dateline omits the year and no new year intervenes).\n"
+        if prior_year_hint
+        else ""
+    )
     dyn = (
-        f"## Task: Pass 2B Section Unit Partition\nSection: `{sec_title}` (kind=`{sec_kind}`)\n\n"
-        + "\n".join(skel_lines)
+        f"## Task: Pass 2B Section Unit Partition\nSection: `{sec_title}` (kind=`{sec_kind}`)\n"
+        f"{year_note}\n" + "\n".join(skel_lines)
     )
     data, used_model, out_tok = _call_structured_llm(
         route_spec=pass2b_model,
@@ -672,14 +884,21 @@ def _find_boundary_candidates(
 ) -> list[dict[str, Any]]:
     idx_by_id = {b.block_id: i for i, b in enumerate(blocks)}
     unit_by_start = {u["start_block_id"]: u for u in units}
+    unit_by_bid = {u_bid: u for u in units for u_bid in (u.get("block_ids") or ())}
     child_starts = {c["start_block_id"] for u in units for c in u.get("children") or []}
     cands: list[dict[str, Any]] = []
 
     for idx, blk in enumerate(blocks):
         bid = blk.block_id
         in_units_start = bid in unit_by_start
+        enc_u = unit_by_bid.get(bid)
+        has_left_body = True
+        if enc_u is not None and bid in (enc_u.get("block_ids") or ()) and not in_units_start:
+            split_pos = enc_u["block_ids"].index(bid)
+            left_slice = [blocks[idx_by_id[ub]] for ub in enc_u["block_ids"][:split_pos] if ub in idx_by_id]
+            has_left_body = _has_substantive_content(left_slice)
         is_enc = blk.epistolary_transition == "starts_enclosure" or bid in child_starts
-        is_missed_p1 = blk.epistolary_transition == "starts_new_letter" and not in_units_start and idx > 0
+        is_missed_p1 = blk.epistolary_transition == "starts_new_letter" and not in_units_start and idx > 0 and has_left_body
         u = unit_by_start.get(bid)
         is_unanchored_split = (
             u is not None
@@ -690,10 +909,42 @@ def _find_boundary_candidates(
         )
         if is_enc or is_missed_p1 or is_unanchored_split:
             reason = "enclosure" if is_enc else ("missed_p1" if is_missed_p1 else "unanchored_split")
-            cands.append({"block_idx": idx_by_id[bid], "block": blk, "reason": reason, "priority": 0 if is_enc else 1})
+            cands.append(
+                {
+                    "block_idx": idx_by_id[bid],
+                    "block": blk,
+                    "reason": reason,
+                    "priority": 0 if is_enc else 1,
+                    "unit": enc_u,
+                }
+            )
 
     cands.sort(key=lambda c: (int(c["priority"]), int(c["block_idx"])))
     return cands[:max_boundaries]
+
+
+def _build_boundary_context(
+    cand: dict[str, Any],
+    blocks: list[BlockIR],
+    fn_glosses: dict[str, str] | None = None,
+) -> str:
+    idx = int(cand["block_idx"])
+    blk: BlockIR = cand["block"]
+    idx_by_id = {b.block_id: i for i, b in enumerate(blocks)}
+    lines: list[str] = ["Boundary Context:"]
+    unit = cand.get("unit")
+    if isinstance(unit, dict):
+        s_bid = str(unit.get("start_block_id") or "")
+        s_lbl = unit.get("label") or "(unlabelled)"
+        lines.append(f"Enclosing Unit: kind={unit.get('kind')} label={s_lbl!r}")
+        if s_bid in idx_by_id:
+            lines.append(f"  Unit start: {_format_skeleton_line(blocks[idx_by_id[s_bid]], fn_glosses)}")
+    for pb in blocks[max(0, idx - 2) : idx]:
+        lines.append(f"  Prev: {_format_skeleton_line(pb, fn_glosses)}")
+    lines.append(f"  TARGET -> {_format_skeleton_line(blk, fn_glosses)}")
+    for nb in blocks[idx + 1 : idx + 3]:
+        lines.append(f"  Next: {_format_skeleton_line(nb, fn_glosses)}")
+    return "\n".join(lines)
 
 
 def _resolve_page_render_or_pdf(
@@ -709,9 +960,21 @@ def _resolve_page_render_or_pdf(
     return source_pdf if (source_pdf is not None and source_pdf.is_file()) else None
 
 
+def _stitch_two_page_seam_strips(top_p: Path, bot_p: Path, out_p: Path) -> None:
+    with Image.open(top_p) as im_top, Image.open(bot_p) as im_bot:
+        w = max(im_top.width, im_bot.width)
+        canvas = Image.new("RGB", (w, im_top.height + 4 + im_bot.height), (120, 120, 120))
+        canvas.paste(im_top.convert("RGB"), (0, 0))
+        canvas.paste(im_bot.convert("RGB"), (0, im_top.height + 4))
+        canvas.save(out_p, format="PNG")
+    top_p.unlink(missing_ok=True)
+    bot_p.unlink(missing_ok=True)
+
+
 def _crop_boundary_strip(
     blk: BlockIR,
     *,
+    prev_blk: BlockIR | None = None,
     run_dir: Path | None,
     source_pdf: Path | None,
     crop_dir: Path,
@@ -719,9 +982,24 @@ def _crop_boundary_strip(
     src = _resolve_page_render_or_pdf(blk.page_number, run_dir, source_pdf)
     if src is None or len(blk.bbox) != 4:
         return None
-    y0 = max(0, int(blk.bbox[1]) - 140)
-    y1 = min(1000, int(blk.bbox[3]) + 140)
     out_p = crop_dir / f"strip_{blk.block_id}.png"
+    y1 = min(1000, int(blk.bbox[3]) + 140)
+    if prev_blk is not None and prev_blk.page_number == blk.page_number - 1 and len(prev_blk.bbox) == 4:
+        prev_src = _resolve_page_render_or_pdf(prev_blk.page_number, run_dir, source_pdf)
+        if prev_src is not None:
+            top_tmp = crop_dir / f"strip_{blk.block_id}_prev.png"
+            bot_tmp = crop_dir / f"strip_{blk.block_id}_curr.png"
+            py0 = max(0, int(prev_blk.bbox[1]) - 90)
+            crop_normalized_bbox(
+                prev_src, [40, py0, 960, 1000], top_tmp, page_number=prev_blk.page_number, dpi=200, pad_norm=0
+            )
+            crop_normalized_bbox(
+                src, [40, 0, 960, max(120, y1)], bot_tmp, page_number=blk.page_number, dpi=200, pad_norm=0
+            )
+            if top_tmp.is_file() and bot_tmp.is_file():
+                _stitch_two_page_seam_strips(top_tmp, bot_tmp, out_p)
+                return str(out_p) if out_p.is_file() else None
+    y0 = max(0, int(blk.bbox[1]) - 140)
     crop_normalized_bbox(src, [40, y0, 960, max(y0 + 20, y1)], out_p, page_number=blk.page_number, dpi=200, pad_norm=0)
     return str(out_p) if out_p.is_file() else None
 
@@ -740,16 +1018,15 @@ def _adjudicate_single_boundary(
     ledger: CostLedger | None,
     provider_factory: Callable[[str], Any],
     repo_root: str | Path | None,
+    fn_glosses: dict[str, str] | None = None,
 ) -> tuple[str | None, bool, bool]:
-    idx = int(cand["block_idx"])
     blk: BlockIR = cand["block"]
-    prev_blk = blocks[idx - 1] if idx > 0 else None
-    next_blks = blocks[idx + 1 : idx + 3]
-    ctx_lines = ([_format_skeleton_line(prev_blk)] if prev_blk else []) + [_format_skeleton_line(blk)] + [
-        _format_skeleton_line(nb) for nb in next_blks
-    ]
-    context = "Boundary Context:\n" + "\n".join(ctx_lines)
-    strip_path = _crop_boundary_strip(blk, run_dir=run_dir, source_pdf=source_pdf, crop_dir=crop_dir)
+    b_idx = int(cand["block_idx"])
+    prev_blk = blocks[b_idx - 1] if b_idx > 0 else None
+    context = _build_boundary_context(cand, blocks, fn_glosses)
+    strip_path = _crop_boundary_strip(
+        blk, prev_blk=prev_blk, run_dir=run_dir, source_pdf=source_pdf, crop_dir=crop_dir
+    )
     img_args = [strip_path] if strip_path else None
 
     _, dec_mod_name = parse_model_route(decision_model)
@@ -761,12 +1038,12 @@ def _adjudicate_single_boundary(
         {
             "boundary": {
                 "type": "choice",
-                "instructions": "Inspect the scan strip and context. Classify the structural role at the target boundary block.",
+                "instructions": "Inspect the scan strip and enclosing unit context. Classify the structural role at the target boundary block.",
                 "criteria": {
-                    "starts_new_letter": "Begins a distinct new top-level letter, postcard, or dispatch.",
+                    "starts_new_letter": "Begins a distinct new top-level letter, postcard, or dispatch (never merely a parallel translation/transliteration of the enclosing letter).",
                     "starts_enclosure": "Begins an inner letter or document enclosed inside an active parent letter.",
                     "narrative_or_document": "Begins non-letter biographical narrative, editorial bridge, or standalone report.",
-                    "continuation": "Continues the current unit (including postscripts, diary sub-dates, and bottom datelines).",
+                    "continuation": "Continues the enclosing unit (including parallel translations/transliterations, postscripts, diary sub-dates, and bottom datelines).",
                 },
             }
         },
@@ -792,8 +1069,9 @@ def _adjudicate_single_boundary(
         ledger.release_without_spend(reserved)
 
     esc_prompt = (
-        "Classify the epistolary boundary at the target block into one of: "
-        "`starts_new_letter`, `starts_enclosure`, `narrative_or_document`, `continuation`."
+        "Classify the epistolary boundary at the TARGET block into one of: "
+        "`starts_new_letter`, `starts_enclosure`, `narrative_or_document`, `continuation`. "
+        "Keep parallel translations or transliterations of the enclosing unit as `continuation`."
     )
     esc_data, _, _ = _call_structured_llm(
         route_spec=escalation_model,
@@ -812,6 +1090,47 @@ def _adjudicate_single_boundary(
     return (verdict if verdict in PASS2C_VERDICTS else None), True, True
 
 
+def _split_unit_for_new_letter(
+    unit: dict[str, Any],
+    left_blks: list[BlockIR],
+    right_blks: list[BlockIR],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    left_ids = {b.block_id for b in left_blks}
+    right_ids = {b.block_id for b in right_blks}
+    left_unit = {
+        **unit,
+        "end_block_id": left_blks[-1].block_id,
+        "end_anchor": make_boundary_anchor(left_blks[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in left_blks],
+        "children": [c for c in unit.get("children", []) if set(c["block_ids"]) <= left_ids],
+        "boundary_confidence": "adjudicated",
+    }
+    r_label: str | None = None
+    if right_blks[0].type == "letter_header":
+        hdr = " ".join(right_blks[0].plain_text.split())
+        if 0 < len(hdr) <= 80:
+            r_label = hdr
+    right_unit = {
+        "unit_id": f"{unit['unit_id']}-b",
+        "kind": "letter",
+        "start_block_id": right_blks[0].block_id,
+        "end_block_id": right_blks[-1].block_id,
+        "start_anchor": make_boundary_anchor(right_blks[0]).model_dump(mode="json"),
+        "end_anchor": make_boundary_anchor(right_blks[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in right_blks],
+        "children": [c for c in unit.get("children", []) if set(c["block_ids"]) <= right_ids],
+        "label": r_label,
+        "title": None,
+        "senders": [],
+        "recipients": [],
+        "place": None,
+        "date_raw": None,
+        "date_iso": None,
+        "boundary_confidence": "adjudicated",
+    }
+    return left_unit, right_unit
+
+
 def _apply_boundary_verdict(
     sec_units: list[dict[str, Any]],
     sec_blocks: list[BlockIR],
@@ -819,8 +1138,7 @@ def _apply_boundary_verdict(
     verdict: str,
 ) -> list[dict[str, Any]]:
     idx_by_id = {b.block_id: i for i, b in enumerate(sec_blocks)}
-    t_idx = idx_by_id.get(target_bid)
-    if t_idx is None:
+    if target_bid not in idx_by_id:
         return sec_units
 
     u_pos = next((ui for ui, u in enumerate(sec_units) if target_bid in u["block_ids"]), None)
@@ -830,8 +1148,7 @@ def _apply_boundary_verdict(
 
     if verdict == "continuation" and target_bid == unit["start_block_id"] and u_pos > 0:
         prev = sec_units[u_pos - 1]
-        merged_ids = [*prev["block_ids"], *unit["block_ids"]]
-        prev["block_ids"] = merged_ids
+        prev["block_ids"] = [*prev["block_ids"], *unit["block_ids"]]
         prev["end_block_id"] = unit["end_block_id"]
         prev["end_anchor"] = unit["end_anchor"]
         prev["children"] = [*prev.get("children", []), *unit.get("children", [])]
@@ -850,34 +1167,50 @@ def _apply_boundary_verdict(
         split_at = unit["block_ids"].index(target_bid)
         left_blks = [sec_blocks[idx_by_id[bid]] for bid in unit["block_ids"][:split_at]]
         right_blks = [sec_blocks[idx_by_id[bid]] for bid in unit["block_ids"][split_at:]]
-        left_unit = {
-            **unit,
-            "end_block_id": left_blks[-1].block_id,
-            "end_anchor": make_boundary_anchor(left_blks[-1]).model_dump(mode="json"),
-            "block_ids": [b.block_id for b in left_blks],
-            "children": [c for c in unit.get("children", []) if set(c["block_ids"]) <= {b.block_id for b in left_blks}],
-            "boundary_confidence": "adjudicated",
-        }
-        right_unit = {
-            "unit_id": f"{unit['unit_id']}-b",
-            "kind": "letter",
-            "start_block_id": right_blks[0].block_id,
-            "end_block_id": right_blks[-1].block_id,
-            "start_anchor": make_boundary_anchor(right_blks[0]).model_dump(mode="json"),
-            "end_anchor": make_boundary_anchor(right_blks[-1]).model_dump(mode="json"),
-            "block_ids": [b.block_id for b in right_blks],
-            "children": [],
-            "label": None,
-            "title": None,
-            "senders": [],
-            "recipients": [],
-            "place": None,
-            "date_raw": None,
-            "date_iso": None,
-            "boundary_confidence": "adjudicated",
-        }
+        if not _has_substantive_content(left_blks) or not _has_substantive_content(right_blks):
+            return sec_units
+        left_unit, right_unit = _split_unit_for_new_letter(unit, left_blks, right_blks)
         return [*sec_units[:u_pos], left_unit, right_unit, *sec_units[u_pos + 1 :]]
     return sec_units
+
+
+_ENCLOSURE_OPENER_TYPES = frozenset({"letter_header", "dateline", "salutation"})
+_ENCLOSURE_FLOW_TYPES = frozenset(
+    {"dateline", "salutation", "body", "blockquote", "verse", "valediction", "signature", "postscript", "address_block"}
+)
+_ENCLOSURE_CLOSER_TYPES = frozenset({"valediction", "signature", "address_block"})
+
+
+def _find_implicit_enclosure_end(
+    unit_bids: list[str],
+    pos_in_unit: int,
+    target_type: str,
+    sec_blocks: list[BlockIR],
+    idx_by_id: dict[str, int],
+) -> int:
+    end_pos = pos_in_unit
+    if target_type in {"blockquote", "editorial", "verse"}:
+        while end_pos + 1 < len(unit_bids):
+            nxt = sec_blocks[idx_by_id[unit_bids[end_pos + 1]]]
+            if nxt.type == target_type and nxt.epistolary_transition == "none":
+                end_pos += 1
+            else:
+                break
+        return end_pos
+    if target_type not in _ENCLOSURE_OPENER_TYPES:
+        return end_pos
+
+    seen_closer = False
+    while end_pos + 1 < len(unit_bids):
+        nxt = sec_blocks[idx_by_id[unit_bids[end_pos + 1]]]
+        if nxt.epistolary_transition == "starts_new_letter" or nxt.type not in _ENCLOSURE_FLOW_TYPES:
+            break
+        if seen_closer and nxt.type not in (_ENCLOSURE_CLOSER_TYPES | {"postscript"}):
+            break
+        end_pos += 1
+        if nxt.type in _ENCLOSURE_CLOSER_TYPES:
+            seen_closer = True
+    return end_pos
 
 
 def _apply_enclosure_verdict(
@@ -902,24 +1235,23 @@ def _apply_enclosure_verdict(
     if any(target_bid in c["block_ids"] for c in unit.get("children") or []):
         return sec_units
 
-    pos_in_unit = unit["block_ids"].index(target_bid)
-    has_explicit_end = any(
-        sec_blocks[idx_by_id[bid]].epistolary_transition == "ends_enclosure"
-        for bid in unit["block_ids"][pos_in_unit:]
+    unit_bids = list(unit["block_ids"])
+    pos_in_unit = unit_bids.index(target_bid)
+    explicit_end = next(
+        (
+            i
+            for i in range(pos_in_unit, len(unit_bids))
+            if sec_blocks[idx_by_id[unit_bids[i]]].epistolary_transition == "ends_enclosure"
+        ),
+        None,
     )
-    end_pos = pos_in_unit
     target_type = sec_blocks[idx_by_id[target_bid]].type
-    while end_pos + 1 < len(unit["block_ids"]):
-        nxt_b = sec_blocks[idx_by_id[unit["block_ids"][end_pos + 1]]]
-        if has_explicit_end:
-            end_pos += 1
-            if nxt_b.epistolary_transition == "ends_enclosure":
-                break
-        elif nxt_b.type in {"blockquote", "editorial"} and nxt_b.type == target_type:
-            end_pos += 1
-        else:
-            break
-    enc_blks = [sec_blocks[idx_by_id[bid]] for bid in unit["block_ids"][pos_in_unit : end_pos + 1]]
+    end_pos = (
+        explicit_end
+        if explicit_end is not None
+        else _find_implicit_enclosure_end(unit_bids, pos_in_unit, target_type, sec_blocks, idx_by_id)
+    )
+    enc_blks = [sec_blocks[idx_by_id[bid]] for bid in unit_bids[pos_in_unit : end_pos + 1]]
     child = _build_enclosure_child(enc_blks, f"child-enc-{len(unit.get('children', [])) + 1}")
     unit["children"] = [*unit.get("children", []), child]
     unit["boundary_confidence"] = "adjudicated"
@@ -947,6 +1279,222 @@ def _resequence_section_units(sections_out: list[dict[str, Any]]) -> None:
             unit["unit_id"] = f"unit-{u_seq:04d}"
 
 
+_FORWARD_HEADNOTE_TYPES = _FRAMING_ONLY_LETTER_TYPES | frozenset(
+    {"editorial", "illustration", "caption", "epigraph"}
+)
+
+
+def _is_framing_only_letter_unit(
+    unit: dict[str, Any],
+    by_id: dict[str, BlockIR],
+    *,
+    allow_illustrated_headnote: bool = False,
+) -> bool:
+    if unit.get("kind") not in {"letter", "letter_excerpt"}:
+        return False
+    ublks = [by_id[bid] for bid in (unit.get("block_ids") or ()) if bid in by_id]
+    if not ublks:
+        return False
+    has_epistolary_frame = any(
+        b.type in {"letter_header", "dateline", "salutation", "address_block", "margin_note"} for b in ublks
+    )
+    allowed = _FORWARD_HEADNOTE_TYPES if allow_illustrated_headnote else (_FRAMING_ONLY_LETTER_TYPES | {"editorial"})
+    return all(b.type in allowed for b in ublks) and (
+        has_epistolary_frame or all(b.type in _FRAMING_ONLY_LETTER_TYPES for b in ublks)
+    )
+
+
+def _merge_unit_pair(
+    first: dict[str, Any],
+    second: dict[str, Any],
+    *,
+    primary_is_second: bool,
+) -> dict[str, Any]:
+    primary = second if primary_is_second else first
+    secondary = first if primary_is_second else second
+    merged: dict[str, Any] = {**primary}
+    merged["start_block_id"] = first["start_block_id"]
+    merged["end_block_id"] = second["end_block_id"]
+    if "start_anchor" in first:
+        merged["start_anchor"] = first["start_anchor"]
+    if "end_anchor" in second:
+        merged["end_anchor"] = second["end_anchor"]
+    merged["block_ids"] = [*(first.get("block_ids") or ()), *(second.get("block_ids") or ())]
+    merged["children"] = [*(first.get("children") or ()), *(second.get("children") or ())]
+    for key in ("label", "title", "senders", "recipients", "place", "date_raw", "date_iso"):
+        if not merged.get(key) and secondary.get(key):
+            merged[key] = secondary[key]
+    return merged
+
+
+_EDITORIAL_ONLY_LETTER_TYPES = frozenset(
+    {"editorial", "heading", "ornamental_break", "illustration", "facsimile_plate", "caption", "epigraph"}
+)
+_EPISTOLARY_MARKER_TYPES = frozenset({"letter_header", "salutation", "dateline", "valediction"})
+_NON_EPISTOLARY_SECTION_KINDS = frozenset(
+    {"frontmatter", "backmatter", "index", "toc", "preface", "introduction", "bibliography", "glossary"}
+)
+
+
+def _split_leading_editorial_stub(
+    unit: dict[str, Any],
+    sec_kind: str,
+    by_id: dict[str, BlockIR],
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    bids = list(unit.get("block_ids") or ())
+    ublks = [by_id[bid] for bid in bids if bid in by_id]
+    split_i = 0
+    while split_i < len(ublks) and ublks[split_i].type in {"editorial", "heading", "ornamental_break"}:
+        split_i += 1
+    if split_i == 0 or split_i >= len(ublks):
+        return None, unit
+    lead = ublks[:split_i]
+    tail = ublks[split_i:]
+    lead_kind = "narrative" if sec_kind in _NON_EPISTOLARY_SECTION_KINDS else "editorial_bridge"
+    lead_unit = {
+        "unit_id": f"{unit.get('unit_id', 'unit')}-ed",
+        "kind": lead_kind,
+        "start_block_id": lead[0].block_id,
+        "end_block_id": lead[-1].block_id,
+        "start_anchor": make_boundary_anchor(lead[0]).model_dump(mode="json"),
+        "end_anchor": make_boundary_anchor(lead[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in lead],
+        "children": [],
+    }
+    tail_unit = {
+        **unit,
+        "start_block_id": tail[0].block_id,
+        "end_block_id": tail[-1].block_id,
+        "start_anchor": make_boundary_anchor(tail[0]).model_dump(mode="json"),
+        "end_anchor": make_boundary_anchor(tail[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in tail],
+    }
+    return lead_unit, tail_unit
+
+
+def _normalize_plan_units_hygiene(
+    units: list[dict[str, Any]],
+    sec_kind: str,
+    by_id: dict[str, BlockIR],
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for raw_u in units:
+        u = dict(raw_u)
+        if u.get("boundary_confidence") == "human_mapped" or u.get("kind") not in {"letter", "letter_excerpt"}:
+            out.append(u)
+            continue
+        ublks = [by_id[bid] for bid in (u.get("block_ids") or ()) if bid in by_id]
+        if not ublks:
+            out.append(u)
+            continue
+        if all(b.type in _EDITORIAL_ONLY_LETTER_TYPES for b in ublks):
+            u["kind"] = "narrative" if sec_kind in _NON_EPISTOLARY_SECTION_KINDS else "editorial_bridge"
+            out.append(u)
+        elif sec_kind in _NON_EPISTOLARY_SECTION_KINDS and not any(b.type in _EPISTOLARY_MARKER_TYPES for b in ublks):
+            u["kind"] = "narrative"
+            out.append(u)
+        else:
+            out.append(u)
+    return out
+
+
+def _coalesce_section_units(
+    units: list[dict[str, Any]],
+    by_id: dict[str, BlockIR],
+    *,
+    sec_kind: str = "epistolary_part",
+) -> list[dict[str, Any]]:
+    work = _normalize_plan_units_hygiene(units, sec_kind, by_id)
+    idx = 0
+    while idx < len(work):
+        curr = work[idx]
+        if curr.get("boundary_confidence") == "human_mapped":
+            idx += 1
+            continue
+        has_prev = (
+            idx > 0
+            and work[idx - 1].get("kind") in {"letter", "letter_excerpt"}
+            and work[idx - 1].get("boundary_confidence") != "human_mapped"
+        )
+        has_next = (
+            idx + 1 < len(work)
+            and work[idx + 1].get("kind") in {"letter", "letter_excerpt"}
+            and work[idx + 1].get("boundary_confidence") != "human_mapped"
+        )
+        is_basic_frame = _is_framing_only_letter_unit(curr, by_id, allow_illustrated_headnote=False)
+        is_illus_headnote = has_next and _is_framing_only_letter_unit(curr, by_id, allow_illustrated_headnote=True)
+        if not is_basic_frame and not is_illus_headnote:
+            idx += 1
+            continue
+        ublks = [by_id[bid] for bid in (curr.get("block_ids") or ()) if bid in by_id]
+        is_closing_addr = all(b.type == "address_block" for b in ublks)
+        if (is_closing_addr and has_prev) or (is_basic_frame and has_prev and not has_next):
+            work[idx - 1 : idx + 1] = [_merge_unit_pair(work[idx - 1], curr, primary_is_second=False)]
+            idx = max(0, idx - 1)
+        elif has_next and not is_closing_addr:
+            lead_unit, tail_unit = _split_leading_editorial_stub(curr, sec_kind, by_id)
+            merged_next = _merge_unit_pair(tail_unit, work[idx + 1], primary_is_second=True)
+            work[idx : idx + 2] = [lead_unit, merged_next] if lead_unit is not None else [merged_next]
+            if lead_unit is not None:
+                idx += 1
+        elif is_closing_addr and not has_prev:
+            work[idx] = {**curr, "kind": "document"}
+            idx += 1
+        else:
+            idx += 1
+    return work
+
+
+def _reunite_cross_section_trailing_openers(
+    sections: list[dict[str, Any]],
+    by_id: dict[str, BlockIR],
+) -> None:
+    for si in range(len(sections) - 1):
+        curr_units = sections[si].get("units") or []
+        next_units = sections[si + 1].get("units") or []
+        if len(curr_units) < 2 or not next_units:
+            continue
+        tail_u = curr_units[-1]
+        head_u = next_units[0]
+        if (
+            tail_u.get("boundary_confidence") == "human_mapped"
+            or head_u.get("boundary_confidence") == "human_mapped"
+            or head_u.get("kind") not in {"letter", "letter_excerpt"}
+            or not _is_framing_only_letter_unit(tail_u, by_id, allow_illustrated_headnote=True)
+        ):
+            continue
+        tail_blks = [by_id[bid] for bid in (tail_u.get("block_ids") or ()) if bid in by_id]
+        if not tail_blks or all(b.type == "address_block" for b in tail_blks):
+            continue
+        curr_units.pop()
+        new_curr_end = by_id.get(curr_units[-1]["end_block_id"])
+        sections[si]["end_block_id"] = curr_units[-1]["end_block_id"]
+        if new_curr_end is not None:
+            sections[si]["end_anchor"] = make_boundary_anchor(new_curr_end).model_dump(mode="json")
+
+        merged_head = _merge_unit_pair(tail_u, head_u, primary_is_second=True)
+        next_units[0] = merged_head
+        sections[si + 1]["start_block_id"] = merged_head["start_block_id"]
+        sections[si + 1]["start_anchor"] = make_boundary_anchor(tail_blks[0]).model_dump(mode="json")
+
+
+def coalesce_phantom_plan_units(plan: dict[str, Any], content_blocks: list[BlockIR]) -> dict[str, Any]:
+    """Deterministically normalize mistagged framing/editorial units without mutating human_mapped spans."""
+    by_id = {b.block_id: b for b in content_blocks}
+    raw_sections = [dict(s, units=list(s.get("units") or ())) for s in (plan.get("sections") or ())]
+    _reunite_cross_section_trailing_openers(raw_sections, by_id)
+    new_sections: list[dict[str, Any]] = []
+    for sec in raw_sections:
+        sec_copy = dict(sec)
+        sec_copy["units"] = _coalesce_section_units(
+            list(sec.get("units") or ()),
+            by_id,
+            sec_kind=str(sec.get("kind") or "epistolary_part"),
+        )
+        new_sections.append(sec_copy)
+    return {**plan, "sections": new_sections}
+
+
 def _run_pass2b_sections(
     content_blocks: list[BlockIR],
     snapped_sections: list[dict[str, Any]],
@@ -960,14 +1508,18 @@ def _run_pass2b_sections(
     max_concurrency: int,
     models_used: dict[str, str],
     max_out_tok: int,
+    fn_glosses: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
-    tasks: list[tuple[int, int, str, str, list[BlockIR]]] = []
+    tasks: list[tuple[int, int, str, str, list[BlockIR], str | None]] = []
     for sec_i, sp in enumerate(snapped_sections):
         sec_blks = content_blocks[int(sp["start_idx"]) : int(sp["end_idx"]) + 1]
         title_p = str(sp.get("title_plain") or f"Section {sec_i + 1}")
         skind = str(sp.get("kind") or "chapter")
+        offset = 0
         for sub_i, sub_blks in enumerate(_split_section_subbatches(sec_blks)):
-            tasks.append((sec_i, sub_i, title_p, skind, sub_blks))
+            yr_hint = _extract_prior_year_hint(sec_blks, offset) if sub_i > 0 else None
+            tasks.append((sec_i, sub_i, title_p, skind, sub_blks, yr_hint))
+            offset += len(sub_blks)
 
     subbatch_results: dict[tuple[int, int], tuple[list[dict[str, Any]], list[BlockIR], str]] = {}
     with ThreadPoolExecutor(max_workers=max(1, max_concurrency)) as pool:
@@ -983,8 +1535,10 @@ def _run_pass2b_sections(
                 ledger=ledger,
                 provider_factory=provider_factory,
                 repo_root=repo_root,
+                fn_glosses=fn_glosses,
+                prior_year_hint=yr_hint,
             ): (sec_i, sub_i, sub_blks)
-            for sec_i, sub_i, title_p, skind, sub_blks in tasks
+            for sec_i, sub_i, title_p, skind, sub_blks, yr_hint in tasks
         }
         for fut in as_completed(futs):
             sec_i, sub_i, sub_blks = futs[fut]
@@ -1034,6 +1588,7 @@ def _run_pass2c_verification(
     provider_factory: Callable[[str], Any],
     repo_root: Path,
     models_used: dict[str, str],
+    fn_glosses: dict[str, str] | None = None,
 ) -> tuple[int, int]:
     all_units = [u for sec in sections_out for u in sec["units"]]
     cands = _find_boundary_candidates(content_blocks, all_units, max_boundaries=max_boundaries)
@@ -1043,9 +1598,15 @@ def _run_pass2c_verification(
 
     verified, escalated = 0, 0
     for cand in cands:
+        bid = cand["block"].block_id
+        live_unit = next(
+            (u for sec in sections_out for u in sec["units"] if bid in (u.get("block_ids") or ())),
+            cand.get("unit"),
+        )
+        live_cand = {**cand, "unit": live_unit}
         try:
             verdict, did_verify, did_esc = _adjudicate_single_boundary(
-                cand=cand,
+                cand=live_cand,
                 blocks=content_blocks,
                 decision_provider=dec_provider,
                 decision_model=decision_model,
@@ -1057,9 +1618,12 @@ def _run_pass2c_verification(
                 ledger=ledger,
                 provider_factory=provider_factory,
                 repo_root=repo_root,
+                fn_glosses=fn_glosses,
             )
         except CostCeilingExceeded:
             break
+        except RuntimeError:
+            continue
         if did_verify:
             verified += 1
             models_used.setdefault("pass2c_decision", decision_model)
@@ -1067,7 +1631,6 @@ def _run_pass2c_verification(
             escalated += 1
             models_used.setdefault("pass2c_escalation", escalation_model)
         if verdict:
-            bid = cand["block"].block_id
             for sec in sections_out:
                 sec_ids = {u_bid for u in sec["units"] for u_bid in u["block_ids"]}
                 if bid in sec_ids:
@@ -1096,16 +1659,17 @@ def run_structure_pass(
     escalation_model: str = DEFAULT_ESCALATION_MODEL,
     fallback_model: str | None = DEFAULT_FALLBACK_MODEL,
     ledger: CostLedger | None = None,
-    provider_factory: Callable[[str], Any] = build_provider,
+    provider_factory: Callable[[str], Any] | None = None,
 ) -> dict[str, Any]:
     """Execute Pass 2A -> Pass 2B -> Pass 2C and write schema-validated `structure_auto.json`."""
+    eff_factory = provider_factory or build_provider
     repo = RepoPaths.from_root(repo_root)
     routes = [r for r in (pass2a_model, pass2b_model, decision_model, escalation_model, fallback_model) if r]
     non_mock_routes = [r for r in routes if parse_model_route(r)[0] != "mock"]
     if non_mock_routes:
         ensure_priced_routes(non_mock_routes, root=str(repo.root))
 
-    content_blocks, resolved_run_dir = prepare_structure_blocks(
+    content_blocks, resolved_run_dir, fn_glosses = prepare_structure_blocks_with_glosses(
         pages,
         book_id=book_id,
         active_run_id=active_run_id,
@@ -1142,8 +1706,9 @@ def run_structure_pass(
         pass2a_model=pass2a_model,
         fallback_model=fallback_model,
         ledger=eff_ledger,
-        provider_factory=provider_factory,
+        provider_factory=eff_factory,
         repo_root=repo.root,
+        fn_glosses=fn_glosses,
     )
     sections_out, max_out_tok = _run_pass2b_sections(
         content_blocks,
@@ -1152,11 +1717,12 @@ def run_structure_pass(
         pass2b_model=pass2b_model,
         fallback_model=fallback_model,
         ledger=eff_ledger,
-        provider_factory=provider_factory,
+        provider_factory=eff_factory,
         repo_root=repo.root,
         max_concurrency=max_concurrency,
         models_used=models_used,
         max_out_tok=max_out_tok,
+        fn_glosses=fn_glosses,
     )
     decisions_verified, escalated_count = (
         (0, 0)
@@ -1172,12 +1738,12 @@ def run_structure_pass(
             source_pdf=_resolve_pdf_hint(book_id, source_pdf, repo),
             crop_dir=target_out.parent / "_boundary_strips",
             ledger=eff_ledger,
-            provider_factory=provider_factory,
+            provider_factory=eff_factory,
             repo_root=repo.root,
             models_used=models_used,
+            fn_glosses=fn_glosses,
         )
     )
-    _resequence_section_units(sections_out)
     eff_ledger.flush()
     plan: dict[str, Any] = {
         "schema_version": "1.0.0",
@@ -1190,6 +1756,8 @@ def run_structure_pass(
         "total_cost_usd": round(max(0.0, eff_ledger.total_spent_usd - spend_before), 6),
         "sections": sections_out,
     }
+    plan = coalesce_phantom_plan_units(plan, content_blocks)
+    _resequence_section_units(plan["sections"])
     validate_data("structure_plan", plan, root=str(repo.root))
     atomic_write_json(target_out, plan)
     return plan

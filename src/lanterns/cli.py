@@ -22,6 +22,7 @@ from lanterns.core.hashes import sha256_file
 from lanterns.core.paths import RepoPaths
 from lanterns.ops import garbage_collect_workspace, generate_catalog_status, run_doctor
 from lanterns.renderers import (
+    render_book_web,
     render_complete_edition,
     render_edition_report,
     render_proofing_studio,
@@ -244,6 +245,17 @@ def _cmd_compile(args: argparse.Namespace, repo: RepoPaths) -> int:
     rubric = score_collection_rubric(ast, proof_ledger=proof_ledger, compiled_gate_result=gate_res)
     if rubric != prelim_rubric:
         ast = ast.model_copy(update={"rubric": rubric})
+        has_local_scans = bool(final_info["proofing"].get("bundled_scans", 0) > 0)
+        render_book_web(
+            ast,
+            out_dir,
+            has_letters_edition=True,
+            has_epub=True,
+            has_markdown=True,
+            has_tei=True,
+            has_proofing=True,
+            has_local_scans=has_local_scans,
+        )
         atomic_write_json(out_dir / "collection_ast.json", ast.model_dump(mode="json"))
         atomic_write_json(out_dir / "rubric_score.json", rubric.model_dump(mode="json"))
         manifest = {

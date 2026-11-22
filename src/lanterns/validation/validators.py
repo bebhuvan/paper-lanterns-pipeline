@@ -11,22 +11,41 @@ import unicodedata
 from collections import Counter, defaultdict
 from typing import Any
 
+from lanterns.core.display_text import is_valid_calendar_date_iso
 from lanterns.core.models import (
     FURNITURE_BLOCK_TYPES,
     BlockIR,
     CollectionAST,
     ValidationFinding,
 )
-from lanterns.core.tags import extract_inline_markers
-from lanterns.epistolary.compiler import normalize_note_label
+from lanterns.core.tags import book_uses_numeric_fnref
+from lanterns.core.unicode_norm import is_valid_printed_folio
+from lanterns.epistolary.compiler import _block_callout_markers, normalize_note_label
 from lanterns.epistolary.corrections import is_human_protected_page
+from lanterns.extraction.line_wraps import starts_lowercase
+from lanterns.extraction.normalize import repair_transposed_page_bboxes
 
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x80-\x9f]")
 _PUA_CHAR_RE = re.compile(r"[\ue000-\uf8ff]")
 _SCANLINE_LEAK_RE = re.compile(r"\[L\d{2,3}\]")
 _FOLIO_PREFIX_RE = re.compile(r"^\[p\.\s+[^\]]+\]\s*")
+_FOLIO_WORD_PREFIX_RE = re.compile(r"^(?:page|p\.?)\s*", re.IGNORECASE)
 _BARE_PAGE_NUM_RE = re.compile(r"^(?:[—–\-]\s*)?\d{1,4}(?:\s*[—–\-])?$")
 _WORD_TOKEN_RE = re.compile(r"[^\W\d_]{4,}")
+_NON_SUBSTANTIVE_OPENER_TYPES = frozenset(
+    {
+        "dateline",
+        "letter_header",
+        "margin_note",
+        "ornamental_break",
+        "salutation",
+        "address_block",
+        "heading",
+        "illustration",
+        "facsimile_plate",
+        "caption",
+    }
+)
 
 
 def _strip_folio_prefix(text: str) -> str:
@@ -244,6 +263,14 @@ def control_char_or_mojibake(ast: CollectionAST) -> list[ValidationFinding]:
 
 _EDGE_FOLIO_BLOCK_TYPES = frozenset({"body", "editorial", "signature", "dateline"})
 _TOP_HEADER_BLOCK_TYPES = frozenset({"body", "editorial", "heading", "letter_header", "dateline"})
+_TRAIL_HEADER_COUNTER_RE = re.compile(r"\s+(?:[IVXLCDM]{1,7}|\d{1,4}|[—–\-]\s*\d{1,4})$")
+_SUBSTANTIVE_LETTER_BODY_TYPES = frozenset({"body", "blockquote", "verse", "postscript", "table_row", "list_item"})
+_EPISTOLARY_FRAME_MARKER_TYPES = frozenset({"letter_header", "salutation", "dateline", "valediction"})
+_NON_EPISTOLARY_SEC_KINDS = frozenset({"frontmatter", "backmatter", "index"})
+_ALLOWED_EMPTY_CONTENT_TYPES = frozenset({"facsimile_plate", "illustration", "ornamental_break"})
+_COMPILER_PRESERVED_FINDING_CODES = frozenset(
+    {"unmatched_correction", "unrestored_human_snapshot", "unanchored_structure_override"}
+)
 
 
 def _check_edge_folio_leak(
@@ -273,18 +300,30 @@ def _check_edge_folio_leak(
     )
 
 
+def _top_header_cluster_key(blk: BlockIR, raw_txt: str) -> str:
+    if blk.type != "letter_header":
+        stem = _TRAIL_HEADER_COUNTER_RE.sub("", raw_txt).strip()
+        if len(stem.split()) >= 2 and len(stem) >= 12:
+            return stem.casefold()
+    return raw_txt.casefold()
+
+
 def _collect_top_header_candidate(
     page_number: int,
     blk: BlockIR,
     idx: int,
     top_headers: dict[str, list[tuple[int, str]]],
+    *,
+    top_furn_y1: int = 0,
 ) -> None:
     if idx != 0 or blk.type not in _TOP_HEADER_BLOCK_TYPES:
         return
     txt = _strip_folio_prefix(blk.plain_text)
     y0 = blk.bbox[1] if len(blk.bbox) >= 4 else 500
+    if top_furn_y1 > 0 and y0 >= top_furn_y1 - 2:
+        return
     if y0 <= 120 and "\n" not in txt and 3 <= len(txt) <= 80 and not _BARE_PAGE_NUM_RE.match(txt):
-        top_headers[txt.casefold()].append((page_number, blk.block_id))
+        top_headers[_top_header_cluster_key(blk, txt)].append((page_number, blk.block_id))
 
 
 def furniture_leak(
@@ -300,15 +339,25 @@ def furniture_leak(
     for page in ast.pages:
         if page.failed_closed:
             continue
+        top_furn_y1 = max(
+            (
+                b.bbox[3]
+                for b in page.blocks
+                if b.type in {"running_header", "folio"} and len(b.bbox) >= 4 and b.bbox[3] <= 200
+            ),
+            default=0,
+        )
         content = [b for b in page.blocks if b.type not in FURNITURE_BLOCK_TYPES]
         for idx, blk in enumerate(content):
             leak = _check_edge_folio_leak(page.page_number, blk, idx, len(content), confirmed)
             if leak is not None:
                 findings.append(leak)
-            _collect_top_header_candidate(page.page_number, blk, idx, top_headers)
+            _collect_top_header_candidate(page.page_number, blk, idx, top_headers, top_furn_y1=top_furn_y1)
 
     for norm_hdr, locs in top_headers.items():
-        if len(locs) >= 3:
+        pnums = sorted({p for p, _ in locs})
+        min_gap = min((b - a for a, b in zip(pnums, pnums[1:])), default=999)
+        if len(locs) >= 3 and min_gap <= 5:
             for pnum, bid in locs:
                 sev = "info" if bid in confirmed else "warning"
                 findings.append(
@@ -335,6 +384,7 @@ def footnote_parity(
     """Verify inline callout-to-footnote parity and dual-projection consistency."""
     confirmed = set(confirmed_block_ids or ())
     findings: list[ValidationFinding] = []
+    allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
     notes_by_block: dict[str, list[str]] = defaultdict(list)
     for fn in ast.footnotes.values():
         for bid in fn.referenced_in_block_ids:
@@ -349,7 +399,7 @@ def footnote_parity(
             if blk.type in FURNITURE_BLOCK_TYPES or blk.type in {"footnote", "toc_entry"}:
                 continue
             matched_labels = set(notes_by_block.get(blk.block_id, [])) | page_margin_labels
-            for raw_marker in extract_inline_markers(blk.tagged_text):
+            for raw_marker in _block_callout_markers(blk, allow_legacy_sup=allow_legacy_sup):
                 m_norm = normalize_note_label(raw_marker)
                 if m_norm not in matched_labels:
                     findings.append(
@@ -461,6 +511,120 @@ def epistolary_boundary_anomalies(
                     evidence={"signature_block_ids": [b.block_id for b in sig_blocks]},
                 )
             )
+        if not any(b.type in _SUBSTANTIVE_LETTER_BODY_TYPES for b in lu.blocks) and lu.blocks:
+            ph_sev = "info" if (first_bid and first_bid in confirmed) else "warning"
+            findings.append(
+                ValidationFinding(
+                    code="phantom_letter_unit",
+                    severity=ph_sev,
+                    page_number=lu.start_page,
+                    block_id=first_bid,
+                    letter_id=lu.letter_id,
+                    message=(
+                        f"Letter {lu.letter_id} contains only opener/framing blocks "
+                        f"({[b.type for b in lu.blocks]}) without substantive body prose."
+                    ),
+                    evidence={"block_types": [b.type for b in lu.blocks]},
+                )
+            )
+    findings.extend(_check_frontmatter_and_salutation_dates(ast, confirmed))
+    return findings
+
+
+_is_valid_calendar_date_iso = is_valid_calendar_date_iso
+
+
+def _check_frontmatter_and_salutation_dates(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    findings: list[ValidationFinding] = []
+    by_lid = {lu.letter_id: lu for lu in ast.letters}
+    for sec in ast.sections:
+        if sec.kind not in _NON_EPISTOLARY_SEC_KINDS:
+            continue
+        for item in sec.items:
+            if item.kind != "letter" or item.letter_id not in by_lid:
+                continue
+            lu = by_lid[item.letter_id]
+            if not any(b.type in _EPISTOLARY_FRAME_MARKER_TYPES for b in lu.blocks):
+                first_bid = lu.block_ids[0] if lu.block_ids else None
+                findings.append(
+                    ValidationFinding(
+                        code="frontmatter_letter_unit",
+                        severity="info" if (first_bid and first_bid in confirmed) else "warning",
+                        page_number=lu.start_page,
+                        block_id=first_bid,
+                        letter_id=lu.letter_id,
+                        message=f"Letter {lu.letter_id} inside {sec.kind} section lacks letter header/salutation/dateline/valediction cues.",
+                        evidence={"section_kind": sec.kind},
+                    )
+                )
+
+    for lu in ast.letters:
+        first_bid = lu.block_ids[0] if lu.block_ids else None
+        for a, b in zip(lu.blocks, lu.blocks[1:]):
+            a_plain = a.plain_text.rstrip()
+            if (
+                a.type == "salutation"
+                and b.type == "body"
+                and b.epistolary_transition != "starts_new_letter"
+                and starts_lowercase(b.plain_text)
+                and a_plain
+                and not a_plain.endswith((",", ":", "!", ";"))
+            ):
+                findings.append(
+                    ValidationFinding(
+                        code="torn_runin_salutation",
+                        severity="info" if b.block_id in confirmed else "warning",
+                        page_number=a.page_number,
+                        block_id=a.block_id,
+                        letter_id=lu.letter_id,
+                        message=f"Torn run-in salutation {a.block_id} continues mid-sentence into lowercase body {b.block_id}.",
+                    )
+                )
+        for iso_val in [lu.metadata.date_iso, *(c.date_iso for c in lu.children)]:
+            if iso_val and not _is_valid_calendar_date_iso(iso_val):
+                findings.append(
+                    ValidationFinding(
+                        code="malformed_date_iso",
+                        severity="warning",
+                        page_number=lu.start_page,
+                        block_id=first_bid,
+                        letter_id=lu.letter_id,
+                        message=f"Letter {lu.letter_id} carries invalid ISO calendar date {iso_val!r}.",
+                        evidence={"date_iso": iso_val},
+                    )
+                )
+    return findings
+
+
+def _check_layout_and_empty_blocks(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    findings: list[ValidationFinding] = []
+    for page in ast.pages:
+        if page.failed_closed:
+            continue
+        if repair_transposed_page_bboxes(page.blocks)[1]:
+            findings.append(
+                ValidationFinding(
+                    code="transposed_page_bbox",
+                    severity="warning",
+                    page_number=page.page_number,
+                    message=f"Page {page.page_number} retains transposed [y0, x0, y1, x1] bounding boxes.",
+                )
+            )
+        for blk in page.blocks:
+            if blk.type in FURNITURE_BLOCK_TYPES or blk.type in _ALLOWED_EMPTY_CONTENT_TYPES:
+                continue
+            has_cell_text = blk.type == "table_row" and bool(blk.cells) and any(c.text.strip() for c in blk.cells or ())
+            if not blk.plain_text.strip() and not has_cell_text:
+                findings.append(
+                    ValidationFinding(
+                        code="empty_content_block",
+                        severity="info" if blk.block_id in confirmed else "warning",
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Non-furniture block {blk.block_id} ({blk.type}) on page {page.page_number} is empty.",
+                        evidence={"block_type": blk.type},
+                    )
+                )
     return findings
 
 
@@ -509,7 +673,7 @@ def _detect_diacritic_drift(
             continue
         acc_total = sum(cap_acc.values())
         bare_total = sum(cap_bare.values())
-        if acc_total >= 3 and bare_total <= 2 and acc_total >= bare_total * 2:
+        if acc_total >= 3 and acc_total >= bare_total * 2:
             dom = max(cap_acc.items(), key=lambda kv: kv[1])[0]
             for b_form in cap_bare:
                 for pnum, bid in locs[(stem, b_form)]:
@@ -597,6 +761,104 @@ def diacritic_and_script_integrity(
     return findings
 
 
+_TABLE_DATA_ROLES = frozenset({"data", "subtotal", "total"})
+
+
+def _row_col_count(blk: BlockIR) -> int:
+    return sum(c.colspan for c in blk.cells) if blk.cells else len(blk.tagged_text.split("|"))
+
+
+def _iter_table_row_runs(ast: CollectionAST) -> list[list[BlockIR]]:
+    runs: list[list[BlockIR]] = []
+    cur: list[BlockIR] = []
+    for page in ast.pages:
+        if page.failed_closed:
+            continue
+        for blk in page.blocks:
+            if blk.type in FURNITURE_BLOCK_TYPES or blk.type == "footnote":
+                continue
+            if blk.type == "table_row":
+                cur.append(blk)
+            elif cur:
+                runs.append(cur)
+                cur = []
+    if cur:
+        runs.append(cur)
+    return runs
+
+
+def table_integrity(
+    ast: CollectionAST,
+    *,
+    confirmed_block_ids: set[str] | None = None,
+) -> list[ValidationFinding]:
+    """Flag data/subtotal/total rows and multi-column headers missing columns inside multi-column tables."""
+    confirmed = set(confirmed_block_ids or ())
+    findings: list[ValidationFinding] = []
+    for run in _iter_table_row_runs(ast):
+        data_rows = [b for b in run if (b.table_role or "data") in _TABLE_DATA_ROLES]
+        max_cols = max((_row_col_count(b) for b in data_rows), default=0)
+        if max_cols < 2:
+            continue
+        for blk in run:
+            role = blk.table_role or "data"
+            cols = _row_col_count(blk)
+            bad_data = role in _TABLE_DATA_ROLES and cols < max_cols
+            bad_header = role == "header" and 1 < cols < max_cols
+            if bad_data or bad_header:
+                findings.append(
+                    ValidationFinding(
+                        code="table_column_mismatch",
+                        severity="info" if blk.block_id in confirmed else "warning",
+                        page_number=blk.page_number,
+                        block_id=blk.block_id,
+                        message=(
+                            f"Table row {blk.block_id} ({role}) has {cols} column(s) in a "
+                            f"{max_cols}-column table; verify cells/column alignment."
+                        ),
+                        evidence={"row_columns": cols, "expected_columns": max_cols, "table_role": role},
+                    )
+                )
+    return findings
+
+
+def folio_non_monotonic(ast: CollectionAST) -> list[ValidationFinding]:
+    """Advisory check flagging printed Arabic folio regressions or unexpected single-page jumps."""
+    findings: list[ValidationFinding] = []
+    prev_p: int | None = None
+    prev_f: int | None = None
+    for page in ast.pages:
+        if page.failed_closed or not page.printed_folio or not is_valid_printed_folio(page.printed_folio, page.page_number):
+            continue
+        cleaned = _FOLIO_WORD_PREFIX_RE.sub("", page.printed_folio.strip()).strip(" []().—–-")
+        if not cleaned.isdigit():
+            continue
+        fval = int(cleaned)
+        if prev_p is not None and prev_f is not None:
+            if fval < prev_f:
+                findings.append(
+                    ValidationFinding(
+                        code="folio_non_monotonic",
+                        severity="info",
+                        page_number=page.page_number,
+                        message=f"Printed folio {fval} on page {page.page_number} regresses below previous folio {prev_f} (page {prev_p}).",
+                        evidence={"prev_page": prev_p, "prev_folio": prev_f, "folio": fval},
+                    )
+                )
+            elif page.page_number - prev_p == 1 and abs((fval - prev_f) - 1) > 1:
+                findings.append(
+                    ValidationFinding(
+                        code="folio_non_monotonic",
+                        severity="info",
+                        page_number=page.page_number,
+                        message=f"Printed folio jumps from {prev_f} (page {prev_p}) to {fval} (page {page.page_number}).",
+                        evidence={"prev_page": prev_p, "prev_folio": prev_f, "folio": fval},
+                    )
+                )
+        prev_p, prev_f = page.page_number, fval
+    return findings
+
+
 def run_ast_validators(
     ast: CollectionAST,
     *,
@@ -625,5 +887,17 @@ def run_ast_validators(
     findings.extend(footnote_parity(ast, confirmed_block_ids=human_confirmed))
     findings.extend(epistolary_boundary_anomalies(ast, confirmed_block_ids=human_confirmed))
     findings.extend(diacritic_and_script_integrity(ast, confirmed_block_ids=confirmed))
-    ast.findings = findings
-    return findings
+    findings.extend(table_integrity(ast, confirmed_block_ids=confirmed))
+    findings.extend(folio_non_monotonic(ast))
+    findings.extend(_check_layout_and_empty_blocks(ast, human_confirmed))
+    preserved = [f for f in (ast.findings or ()) if f.code in _COMPILER_PRESERVED_FINDING_CODES]
+    findings.extend(preserved)
+    seen_keys: set[tuple[Any, ...]] = set()
+    deduped: list[ValidationFinding] = []
+    for f in findings:
+        key = (f.code, f.severity, f.page_number, f.block_id, f.letter_id, f.message)
+        if key not in seen_keys:
+            seen_keys.add(key)
+            deduped.append(f)
+    ast.findings = deduped
+    return deduped

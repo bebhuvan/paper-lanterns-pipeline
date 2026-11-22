@@ -55,6 +55,7 @@ class _HtmlInspector(HTMLParser):
         self.headings: list[int] = []
         self.has_li_doc_footnote = False
         self.has_csp = False
+        self.csp_contents: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t_low = tag.lower()
@@ -66,8 +67,10 @@ class _HtmlInspector(HTMLParser):
         if t_low == "li" and attr_map.get("role", "").strip() == "doc-footnote":
             self.has_li_doc_footnote = True
         if t_low == "meta" and attr_map.get("http-equiv", "").lower() == "content-security-policy":
-            if attr_map.get("content", "").strip():
+            csp_val = attr_map.get("content", "").strip()
+            if csp_val:
                 self.has_csp = True
+                self.csp_contents.append(csp_val)
         for attr in ("href", "src"):
             val = attr_map.get(attr, "").strip()
             if val:
@@ -169,6 +172,14 @@ def _validate_html_group(
             _record_err(errors, surface, "leaked_placeholder_or_mojibake", f"Corrupted token in {rel_hp}", rel_hp)
         for dup in dups:
             _record_err(errors, surface, "duplicate_html_id", f"Duplicate id={dup!r} in {rel_hp}", rel_hp)
+        if surface in {"web", "letters"}:
+            if not insp.has_csp:
+                _record_err(errors, surface, "missing_csp", f"Missing Content-Security-Policy meta tag in {rel_hp}", rel_hp)
+            elif strict_standards:
+                for csp_val in insp.csp_contents:
+                    m_sc = re.search(r"script-src\s+([^;]+)", csp_val, re.IGNORECASE)
+                    if m_sc and "'unsafe-inline'" in m_sc.group(1).lower():
+                        _record_err(errors, surface, "unsafe_csp_script_src", f"Disallowed unsafe-inline in script-src of {rel_hp}", rel_hp)
         if strict_standards:
             _check_heading_hierarchy(insp.headings, surface, rel_hp, errors)
             if insp.has_li_doc_footnote:
@@ -193,6 +204,10 @@ def _validate_web_edition(
     _validate_html_group(
         root, [index_path, *section_htmls, *chapter_htmls], "web", require_proofing, strict_standards, id_cache, errors
     )
+    for js_file in sorted(web_dir.rglob("*.js")):
+        if _UNSAFE_DOM_SINK_RE.search(js_file.read_text(encoding="utf-8")):
+            rel_js = str(js_file.relative_to(root))
+            _record_err(errors, "web", "unsafe_dom_sink", f"Disallowed innerHTML/outerHTML in {rel_js}", rel_js)
 
 
 def _extract_expected_slugs(index_payload: Any, ast: CollectionAST | None) -> list[str]:
@@ -689,6 +704,43 @@ def _validate_proofing_studio(
             _record_err(errors, "proofing", "non_image_scan_url", f"Non-image scan_url={scan_url!r} in {rel_sp}", rel_sp)
 
 
+def _has_valid_hugo_frontmatter(txt: str) -> bool:
+    stripped = txt.lstrip()
+    if stripped.startswith("{"):
+        try:
+            obj = json.loads(stripped)
+        except json.JSONDecodeError:
+            return False
+        return isinstance(obj, dict)
+    return txt.startswith("---\n") and "\n---\n" in txt[4:]
+
+
+def _validate_hugo_edition(root: Path, errors: list[dict[str, Any]]) -> None:
+    hugo_dir = root / "hugo"
+    if not hugo_dir.is_dir():
+        return
+    md_files = sorted(hugo_dir.rglob("*.md"))
+    if not md_files:
+        _record_err(errors, "hugo", "empty_hugo_dir", "Hugo directory contains no Markdown files", "hugo")
+        return
+    for md_p in md_files:
+        rel_h = str(md_p.relative_to(root))
+        txt = md_p.read_text(encoding="utf-8")
+        if not txt.strip():
+            _record_err(errors, "hugo", "empty_hugo_markdown", f"Empty Hugo file {rel_h}", rel_h)
+            continue
+        if not _has_valid_hugo_frontmatter(txt):
+            _record_err(
+                errors,
+                "hugo",
+                "invalid_hugo_frontmatter",
+                f"Missing or invalid YAML/JSON frontmatter in {rel_h}",
+                rel_h,
+            )
+        if _LEAKED_PLACEHOLDER_RE.search(txt) or "\ufffd" in txt or "\x00" in txt:
+            _record_err(errors, "hugo", "corrupted_hugo_markdown", f"Placeholder or mojibake in {rel_h}", rel_h)
+
+
 def _resolve_strict_standards_flag(
     root: Path,
     strict_standards: bool | None,
@@ -731,6 +783,7 @@ def validate_compiled_edition(
     _validate_epub_edition(root, strict_active, run_external_tools, errors)
     _validate_markdown_edition(root, errors)
     _validate_tei_edition(root, ast, strict_active, run_external_tools, errors)
+    _validate_hugo_edition(root, errors)
     if require_proofing:
         _validate_proofing_studio(root, ast, errors)
 

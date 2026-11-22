@@ -71,8 +71,16 @@ export default {
       return jsonResponse({ ok: true, book_id: bookId, pages: rows.results || [] }, 200, cors);
     }
 
+    if (request.method === "GET" && url.pathname === "/api/page") {
+      return handleGetPage(env, url, cors);
+    }
+
     if (request.method === "GET" && url.pathname === "/api/export") {
       return handleDailyExport(request, env, url, cors);
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/flags") {
+      return handleGetFlags(request, env, url, cors);
     }
 
     if (request.method !== "POST") {
@@ -246,6 +254,67 @@ async function handleClaimLease(request, env, payload, cors) {
   );
 }
 
+async function handleGetPage(env, url, cors) {
+  const bookId = url.searchParams.get("book_id") || "";
+  const pageNumber = Number(url.searchParams.get("page_number"));
+  if (!BOOK_SLUG_RE.test(bookId) || !Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > 10000) {
+    return jsonResponse({ error: "Invalid book_id or page_number" }, 400, cors);
+  }
+  const row = await env.DB.prepare(
+    "SELECT status, version, source_page_sha256, page_text_sha256, p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at FROM page_states WHERE book_id = ? AND page_number = ?"
+  )
+    .bind(bookId, pageNumber)
+    .first();
+  if (!row) {
+    return jsonResponse(
+      {
+        ok: true,
+        book_id: bookId,
+        page_number: pageNumber,
+        status: "unproofed",
+        version: 0,
+        p1_reviewer_id: null,
+        p2_verifier_id: null,
+        proposal: null,
+        p1_proposal: null,
+      },
+      200,
+      cors
+    );
+  }
+  let proposal = null;
+  let p1Proposal = null;
+  try {
+    proposal = row.proposal_json ? JSON.parse(row.proposal_json) : null;
+  } catch {
+    proposal = null;
+  }
+  try {
+    p1Proposal = row.p1_proposal_json ? JSON.parse(row.p1_proposal_json) : null;
+  } catch {
+    p1Proposal = null;
+  }
+  return jsonResponse(
+    {
+      ok: true,
+      book_id: bookId,
+      page_number: pageNumber,
+      status: row.status,
+      version: row.version,
+      source_page_sha256: row.source_page_sha256,
+      page_text_sha256: row.page_text_sha256,
+      p1_reviewer_id: row.p1_reviewer_id,
+      p2_verifier_id: row.p2_verifier_id,
+      updated_at: row.updated_at,
+      proposal,
+      p1_proposal: p1Proposal,
+    },
+    200,
+    cors
+  );
+}
+
+
 async function handleSaveOrVerify(request, env, payload, cors) {
   const validationErr = validateProposalPayload(payload);
   if (validationErr) return jsonResponse({ error: validationErr }, 422, cors);
@@ -259,21 +328,6 @@ async function handleSaveOrVerify(request, env, payload, cors) {
   const pageNumber = signoff.page_number;
   const nowMs = Date.now();
   const dayKey = new Date(nowMs).toISOString().slice(0, 10);
-
-  const acctCounterKey = `saves:${actor.account_id}`;
-  await env.DB.prepare(
-    "INSERT INTO daily_counters (day_key, counter_name, count_value) VALUES (?, ?, 1) ON CONFLICT(day_key, counter_name) DO UPDATE SET count_value = count_value + 1"
-  )
-    .bind(dayKey, acctCounterKey)
-    .run();
-  const acctCount = await env.DB.prepare(
-    "SELECT count_value FROM daily_counters WHERE day_key = ? AND counter_name = ?"
-  )
-    .bind(dayKey, acctCounterKey)
-    .first();
-  if (acctCount && acctCount.count_value > DAILY_ACCOUNT_SAVE_CAP) {
-    return jsonResponse({ error: "Daily submission cap reached for this account." }, 429, cors);
-  }
 
   const lease = await env.DB.prepare(
     "SELECT account_id, lease_token, claimed_at, expires_at FROM page_leases WHERE book_id = ? AND page_number = ?"
@@ -298,9 +352,9 @@ async function handleSaveOrVerify(request, env, payload, cors) {
     .first();
 
   const baseVersion = Number(payload.base_version ?? 0);
-  if (current && current.version !== baseVersion) {
+  if ((current ? current.version : 0) !== baseVersion) {
     return jsonResponse(
-      { error: "Version conflict: page was updated since checkout.", current_version: current.version },
+      { error: "Version conflict: page was updated since checkout.", current_version: current ? current.version : 0 },
       409,
       cors
     );
@@ -321,11 +375,11 @@ async function handleSaveOrVerify(request, env, payload, cors) {
     if (actor.role !== "trusted" && actor.role !== "maintainer") {
       return jsonResponse({ error: "Only trusted proofreaders may mark a page verified (P2)." }, 403, cors);
     }
-    const priorP1 = current?.p1_reviewer_id || signoff.p1_reviewer_id || signoff.p1_reviewer || "";
-    if (!priorP1) {
+    if (!current || current.status !== "p1_proofed" || !current.p1_reviewer_id) {
       return jsonResponse({ error: "Page must complete Round 1 (p1_proofed) before Round 2 verification." }, 422, cors);
     }
-    if (priorP1 === actor.account_id) {
+    const priorP1 = String(current.p1_reviewer_id);
+    if (priorP1.toLowerCase() === String(actor.account_id).toLowerCase()) {
       return jsonResponse(
         { error: "Two-person rule violation: P2 verifier must differ from P1 proofreader." },
         422,
@@ -343,9 +397,26 @@ async function handleSaveOrVerify(request, env, payload, cors) {
       nextP2 = actor.account_id;
     }
   } else {
+    if (prevStatus === "verified" && actor.role !== "maintainer") {
+      return jsonResponse(
+        { error: "Page is already P2-verified; only maintainers may reopen verified pages." },
+        409,
+        cors
+      );
+    }
     nextStatus = "p1_proofed";
     nextP1 = actor.account_id;
     nextP2 = null;
+  }
+
+  const acctCounterKey = `saves:${actor.account_id}`;
+  const acctRow = await env.DB.prepare(
+    "SELECT count_value FROM daily_counters WHERE day_key = ? AND counter_name = ?"
+  )
+    .bind(dayKey, acctCounterKey)
+    .first();
+  if (acctRow && acctRow.count_value >= DAILY_ACCOUNT_SAVE_CAP) {
+    return jsonResponse({ error: "Daily submission cap reached for this account." }, 429, cors);
   }
 
   const nextVersion = (current ? current.version : 0) + 1;
@@ -388,34 +459,59 @@ async function handleSaveOrVerify(request, env, payload, cors) {
     ? proposalJsonStr
     : (current?.p1_proposal_json || current?.proposal_json || proposalJsonStr);
 
+  let writeRes;
+  if (!current) {
+    writeRes = await env.DB.prepare(
+      `INSERT OR IGNORE INTO page_states
+        (book_id, page_number, status, version, source_page_sha256, page_text_sha256, p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at, exported_version)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
+    )
+      .bind(
+        bookId,
+        pageNumber,
+        nextStatus,
+        nextVersion,
+        signoff.source_page_sha256,
+        signoff.page_text_sha256,
+        nextP1,
+        nextP2,
+        proposalJsonStr,
+        p1ProposalJsonStr,
+        nowIso
+      )
+      .run();
+  } else {
+    writeRes = await env.DB.prepare(
+      `UPDATE page_states SET
+        status = ?, version = ?, source_page_sha256 = ?, page_text_sha256 = ?,
+        p1_reviewer_id = ?, p2_verifier_id = ?, proposal_json = ?, p1_proposal_json = ?, updated_at = ?
+       WHERE book_id = ? AND page_number = ? AND version = ?`
+    )
+      .bind(
+        nextStatus,
+        nextVersion,
+        signoff.source_page_sha256,
+        signoff.page_text_sha256,
+        nextP1,
+        nextP2,
+        proposalJsonStr,
+        p1ProposalJsonStr,
+        nowIso,
+        bookId,
+        pageNumber,
+        baseVersion
+      )
+      .run();
+  }
+
+  if (Number(writeRes?.meta?.changes ?? 0) !== 1) {
+    return jsonResponse({ error: "Concurrent update conflict on page; please reload and retry." }, 409, cors);
+  }
+
   await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO page_states
-        (book_id, page_number, status, version, source_page_sha256, page_text_sha256, p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at, exported_version)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
-       ON CONFLICT(book_id, page_number) DO UPDATE SET
-        status = excluded.status,
-        version = excluded.version,
-        source_page_sha256 = excluded.source_page_sha256,
-        page_text_sha256 = excluded.page_text_sha256,
-        p1_reviewer_id = excluded.p1_reviewer_id,
-        p2_verifier_id = excluded.p2_verifier_id,
-        proposal_json = excluded.proposal_json,
-        p1_proposal_json = excluded.p1_proposal_json,
-        updated_at = excluded.updated_at`
-    ).bind(
-      bookId,
-      pageNumber,
-      nextStatus,
-      nextVersion,
-      signoff.source_page_sha256,
-      signoff.page_text_sha256,
-      nextP1,
-      nextP2,
-      proposalJsonStr,
-      p1ProposalJsonStr,
-      nowIso
-    ),
+      "INSERT INTO daily_counters (day_key, counter_name, count_value) VALUES (?, ?, 1) ON CONFLICT(day_key, counter_name) DO UPDATE SET count_value = count_value + 1"
+    ).bind(dayKey, acctCounterKey),
     env.DB.prepare(
       `INSERT INTO proof_events
         (book_id, page_number, actor_id, from_status, to_status, source_page_sha256, page_text_sha256, note, created_at)
@@ -454,11 +550,27 @@ async function handleDailyExport(request, env, url, cors) {
     return jsonResponse({ error: "Forbidden: valid EXPORT_BEARER_TOKEN required." }, 403, cors);
   }
   const onlyVerified = url.searchParams.get("verified_only") === "1";
-  const sql = onlyVerified
-    ? "SELECT book_id, page_number, status, version, proposal_json, updated_at FROM page_states WHERE version > exported_version AND status = 'verified' ORDER BY book_id, page_number LIMIT 500"
-    : "SELECT book_id, page_number, status, version, proposal_json, updated_at FROM page_states WHERE version > exported_version AND status IN ('p1_proofed', 'verified') ORDER BY book_id, page_number LIMIT 500";
-  const rows = await env.DB.prepare(sql).all();
-  const items = (rows.results || []).map((r) => ({
+  const reqLimit = Number(url.searchParams.get("limit") || 500);
+  const limit = Number.isInteger(reqLimit) ? Math.max(1, Math.min(500, reqLimit)) : 500;
+  const afterBook = url.searchParams.get("after_book_id") || "";
+  const afterPage = Number(url.searchParams.get("after_page_number") || 0);
+  const statusCond = onlyVerified ? "status = 'verified'" : "status IN ('p1_proofed', 'verified')";
+  const hasCursor = Boolean(afterBook) && Number.isInteger(afterPage);
+  const rows = hasCursor
+    ? await env.DB.prepare(
+        `SELECT book_id, page_number, status, version, proposal_json, updated_at FROM page_states WHERE version > exported_version AND ${statusCond} AND (book_id > ? OR (book_id = ? AND page_number > ?)) ORDER BY book_id, page_number LIMIT ?`
+      )
+        .bind(afterBook, afterBook, afterPage, limit + 1)
+        .all()
+    : await env.DB.prepare(
+        `SELECT book_id, page_number, status, version, proposal_json, updated_at FROM page_states WHERE version > exported_version AND ${statusCond} ORDER BY book_id, page_number LIMIT ?`
+      )
+        .bind(limit + 1)
+        .all();
+  const rawList = rows.results || [];
+  const hasMore = rawList.length > limit;
+  const sliced = hasMore ? rawList.slice(0, limit) : rawList;
+  const items = sliced.map((r) => ({
     book_id: r.book_id,
     page_number: r.page_number,
     status: r.status,
@@ -466,7 +578,36 @@ async function handleDailyExport(request, env, url, cors) {
     updated_at: r.updated_at,
     proposal: JSON.parse(r.proposal_json),
   }));
-  return jsonResponse({ ok: true, count: items.length, items }, 200, cors);
+  const nextCursor =
+    hasMore && items.length > 0
+      ? { book_id: items[items.length - 1].book_id, page_number: items[items.length - 1].page_number }
+      : null;
+  return jsonResponse({ ok: true, count: items.length, has_more: hasMore, next_cursor: nextCursor, items }, 200, cors);
+}
+
+async function handleGetFlags(request, env, url, cors) {
+  if (!verifyExportToken(request, env)) {
+    return jsonResponse({ error: "Forbidden: valid EXPORT_BEARER_TOKEN required." }, 403, cors);
+  }
+  const bookId = url.searchParams.get("book_id") || "";
+  if (bookId && !BOOK_SLUG_RE.test(bookId)) {
+    return jsonResponse({ error: "Invalid book_id" }, 400, cors);
+  }
+  const reqLimit = Number(url.searchParams.get("limit") || 200);
+  const limit = Number.isInteger(reqLimit) ? Math.max(1, Math.min(500, reqLimit)) : 200;
+  const rows = bookId
+    ? await env.DB.prepare(
+        "SELECT flag_id, book_id, page_number, reason, note, created_day, created_at FROM page_flags WHERE book_id = ? ORDER BY flag_id ASC LIMIT ?"
+      )
+        .bind(bookId, limit)
+        .all()
+    : await env.DB.prepare(
+        "SELECT flag_id, book_id, page_number, reason, note, created_day, created_at FROM page_flags ORDER BY flag_id ASC LIMIT ?"
+      )
+        .bind(limit)
+        .all();
+  const flags = rows.results || [];
+  return jsonResponse({ ok: true, count: flags.length, flags }, 200, cors);
 }
 
 async function handleAckExport(request, env, payload, cors) {

@@ -235,20 +235,36 @@ class FakeDB {{
         }} else if (sql.includes("INSERT INTO page_leases")) {{
           const [book_id, page_number, account_id, lease_token, claimed_at, expires_at] = this.args;
           db.leases.set(`${{book_id}}:${{page_number}}`, {{ book_id, page_number, account_id, lease_token, claimed_at, expires_at }});
-        }} else if (sql.includes("INSERT INTO page_states")) {{
+        }} else if (sql.includes("INSERT OR IGNORE INTO page_states") || sql.includes("INSERT INTO page_states")) {{
           const [book_id, page_number, status, version, source_page_sha256, page_text_sha256, p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at] = this.args;
           const prev = db.pageStates.get(`${{book_id}}:${{page_number}}`);
+          if (sql.includes("OR IGNORE") && prev) {{
+            return {{ success: true, meta: {{ changes: 0 }} }};
+          }}
           db.pageStates.set(`${{book_id}}:${{page_number}}`, {{
             book_id, page_number, status, version, source_page_sha256, page_text_sha256,
             p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at,
             exported_version: prev ? prev.exported_version : 0,
           }});
+          return {{ success: true, meta: {{ changes: 1 }} }};
+        }} else if (sql.includes("UPDATE page_states SET")) {{
+          const [status, version, source_page_sha256, page_text_sha256, p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at, book_id, page_number, expectedVer] = this.args;
+          const prev = db.pageStates.get(`${{book_id}}:${{page_number}}`);
+          if (!prev || prev.version !== expectedVer) {{
+            return {{ success: true, meta: {{ changes: 0 }} }};
+          }}
+          db.pageStates.set(`${{book_id}}:${{page_number}}`, {{
+            ...prev,
+            status, version, source_page_sha256, page_text_sha256,
+            p1_reviewer_id, p2_verifier_id, proposal_json, p1_proposal_json, updated_at,
+          }});
+          return {{ success: true, meta: {{ changes: 1 }} }};
         }} else if (sql.includes("DELETE FROM page_leases")) {{
           db.leases.delete(`${{this.args[0]}}:${{this.args[1]}}`);
         }} else if (sql.includes("INSERT INTO proof_events")) {{
           db.events.push(this.args);
         }}
-        return {{ success: true }};
+        return {{ success: true, meta: {{ changes: 1 }} }};
       }},
     }};
   }}

@@ -7,6 +7,6 @@ You are examining a high-resolution (450 DPI) isolated crop from a historical co
 2. Check closely for:
    - Subtle diacritics (macrons, underdots, acutes, graves, circumflexes, umlauts, breathings) vs paper speckle or bleed-through flecks.
    - Medial long-s (`ſ`) vs `f` or `s`, and lexical ligatures (`æ`, `œ`) vs separate letters.
-   - Superscript footnote or variant callout glyphs (`<sup>1</sup>`, `<sup>*</sup>`, `<sup>†</sup>`, `<sup>a</sup>`) and distinct physical footnote lines in apparatus bands (never merge separate footnote lines; leave `note_label: null` if a line has no printed lead marker).
+   - Footnote, endnote, or variant callout markers (`<fnref>1</fnref>`, `<fnref>*</fnref>`, `<fnref>†</fnref>`, `<fnref>a</fnref>`) vs non-footnote typographic superscripts (`y<sup>e</sup>`, `S<sup>r</sup>`, `5<sup>th</sup>`), and distinct physical footnote lines in apparatus bands (never merge separate footnote lines; leave `note_label: null` if a line has no printed lead marker).
    - Exact digits, punctuation, cipher dashes (`——`), and editorial brackets (`[...]`).
-3. Use only the constrained inline tags `<i>`, `<b>`, `<sc>`, `<sup>`, `<sub>`, `<unclear>`.
+3. Use only the constrained inline tags `<i>`, `<b>`, `<sc>`, `<fnref>`, `<sup>`, `<sub>`, `<unclear>`.

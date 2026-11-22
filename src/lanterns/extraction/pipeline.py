@@ -7,6 +7,7 @@ Writes run artifacts exclusively under:
 
 from __future__ import annotations
 
+import copy
 import fcntl
 import json
 import time
@@ -28,14 +29,27 @@ from lanterns.extraction.batch_runner import execute_batch_candidate_pages
 from lanterns.extraction.line_wraps import resolve_page_ir_line_wraps
 from lanterns.extraction.normalize import normalize_wire_to_page_ir, solve_monotonic_folios
 from lanterns.extraction.pdf_ingest import (
+    NON_UPRIGHT_ORIENTATIONS,
     PagePreflight,
     compute_pdf_sha256,
     inspect_and_render_page,
+    inverse_project_upright_wire_bboxes,
+    merge_two_page_spread_wires,
     pdf_page_count,
+    render_upright_page_image,
+    split_spread_two_halves,
     triage_pdf,
 )
+from lanterns.providers.base import ProviderSuccess
 from lanterns.providers.gemini import GeminiProvider, gemini_supports_explicit_cache
-from lanterns.providers.router import FallbackRouter, ProviderRequest, build_provider, make_failed_closed_page_ir
+from lanterns.providers.gemini_cli_harness import load_native_scan_check
+from lanterns.providers.router import (
+    FallbackRouter,
+    ProviderRequest,
+    RouterOutcome,
+    build_provider,
+    make_failed_closed_page_ir,
+)
 
 SYSTEM_INSTRUCTION = (
     "You are a diplomatic archival correspondence transcription engine. "
@@ -277,9 +291,14 @@ def _build_page_provider_request(
         "media_resolution": settings.get("media_resolution", "MEDIA_RESOLUTION_HIGH"),
         "thinking_level": settings.get("thinking_level", "low"),
         "max_output_tokens": int(settings.get("max_output_tokens") or 16384),
+        "enable_context_cache": bool(settings.get("enable_context_cache", True)),
         "page_number": pnum,
         "book_dir": str(book_dir),
     }
+    if settings.get("service_tier"):
+        req_settings["service_tier"] = settings["service_tier"]
+    if settings.get("timeout_ms"):
+        req_settings["timeout_ms"] = int(settings["timeout_ms"])
     if cache_name:
         req_settings["cached_content"] = cache_name
         prompt_text = ""
@@ -445,7 +464,15 @@ def _execute_extraction_locked(
 
     extract_prompt = load_prompt("extract_epistolary_v1", root=str(repo.root))
     dossier_hint = _format_observational_dossier_hint(observational_dossier)
-    cache_name = _maybe_create_cache(primary_provider, settings, extract_prompt, len(to_extract), book.book_id)
+    cache_name = _maybe_create_cache(
+        primary_provider,
+        settings,
+        extract_prompt,
+        len(to_extract),
+        book.book_id,
+        is_batch=batch,
+        scanline_flag=scanline_flag,
+    )
 
     router = FallbackRouter(
         primary_provider,
@@ -459,43 +486,74 @@ def _execute_extraction_locked(
         repo_root=str(repo.root),
     )
 
+    batch_cleanly_finished = False
     try:
         if batch:
-            execute_batch_candidate_pages(
-                to_extract=to_extract,
-                primary_provider=primary_provider,
-                build_request_fn=lambda pnum: _build_page_provider_request(
-                    png_path=renders_dir / f"page_{pnum:04d}.png",
-                    pnum=pnum,
+            spread_pages = [
+                p for p in to_extract if preflights[p].spread_gutter_x is not None
+            ]
+            batch_only_pages = [
+                p for p in to_extract if preflights[p].spread_gutter_x is None
+            ]
+            if batch_only_pages:
+                execute_batch_candidate_pages(
+                    to_extract=batch_only_pages,
+                    primary_provider=primary_provider,
+                    build_request_fn=lambda pnum: _build_page_provider_request(
+                        png_path=renders_dir / f"page_{pnum:04d}.png",
+                        pnum=pnum,
+                        total_pdf_pages=total_pdf_pages,
+                        settings=settings,
+                        extract_prompt=extract_prompt,
+                        cache_name=cache_name,
+                        dossier_hint=dossier_hint,
+                        book_dir=repo.book_dir(book.book_id),
+                    ),
+                    router=router,
+                    ledger=ledger,
+                    preflights=preflights,
+                    run_root=run_root,
+                    raw_wire_dir=raw_wire_dir,
+                    pages_out_dir=pages_out_dir,
+                    page_map=page_map,
+                    resume=resume,
+                    chunk_size=batch_chunk_size,
+                    poll_interval_s=batch_poll_seconds,
+                )
+            batch_cleanly_finished = True
+            if spread_pages:
+                _extract_candidate_pages(
+                    to_extract=spread_pages,
+                    workers=workers,
+                    renders_dir=renders_dir,
+                    bands_dir=bands_dir,
                     total_pdf_pages=total_pdf_pages,
                     settings=settings,
                     extract_prompt=extract_prompt,
                     cache_name=cache_name,
                     dossier_hint=dossier_hint,
                     book_dir=repo.book_dir(book.book_id),
-                ),
-                router=router,
-                ledger=ledger,
-                preflights=preflights,
-                run_root=run_root,
-                raw_wire_dir=raw_wire_dir,
-                pages_out_dir=pages_out_dir,
-                page_map=page_map,
-                resume=resume,
-                chunk_size=batch_chunk_size,
-                poll_interval_s=batch_poll_seconds,
-            )
+                    prefer_scan_checks=prefer_scan_checks,
+                    router=router,
+                    ledger=ledger,
+                    preflights=preflights,
+                    raw_wire_dir=raw_wire_dir,
+                    pages_out_dir=pages_out_dir,
+                    page_map=page_map,
+                )
         else:
             _extract_candidate_pages(
                 to_extract=to_extract,
                 workers=workers,
                 renders_dir=renders_dir,
+                bands_dir=bands_dir,
                 total_pdf_pages=total_pdf_pages,
                 settings=settings,
                 extract_prompt=extract_prompt,
                 cache_name=cache_name,
                 dossier_hint=dossier_hint,
                 book_dir=repo.book_dir(book.book_id),
+                prefer_scan_checks=prefer_scan_checks,
                 router=router,
                 ledger=ledger,
                 preflights=preflights,
@@ -504,8 +562,11 @@ def _execute_extraction_locked(
                 page_map=page_map,
             )
     finally:
-        if isinstance(primary_provider, GeminiProvider) and cache_name:
+        if isinstance(primary_provider, GeminiProvider) and cache_name and ((not batch) or batch_cleanly_finished):
             primary_provider.delete_context_cache(cache_name)
+        close_fn = getattr(primary_provider, "close", None)
+        if callable(close_fn):
+            close_fn()
         ledger.flush()
 
     _hydrate_existing_untargeted_pages(run_root, pages_out_dir, page_map)
@@ -568,9 +629,13 @@ def _maybe_create_cache(
     extract_prompt: str,
     candidate_count: int,
     book_id: str,
+    *,
+    is_batch: bool = False,
+    scanline_flag: bool = False,
 ) -> str | None:
     if (
-        candidate_count >= 4
+        not scanline_flag
+        and candidate_count >= 4
         and isinstance(primary_provider, GeminiProvider)
         and bool(settings.get("enable_context_cache", True))
         and gemini_supports_explicit_cache(primary_provider.model)
@@ -578,10 +643,99 @@ def _maybe_create_cache(
         return primary_provider.create_context_cache(
             system_instruction=SYSTEM_INSTRUCTION,
             static_prompt_text=extract_prompt,
-            ttl_seconds=3600,
+            ttl_seconds=8100 if is_batch else 3600,
             display_name=f"lanterns-{book_id}",
         )
     return None
+
+
+def _maybe_reextract_upright(
+    outcome: RouterOutcome,
+    *,
+    base_req: ProviderRequest,
+    png_path: Path,
+    bands_dir: Path,
+    pnum: int,
+    router: FallbackRouter,
+    ledger: CostLedger,
+) -> RouterOutcome:
+    if outcome.failed_closed or outcome.success is None or outcome.tier_reached == 0:
+        return outcome
+    orient = str(outcome.success.data.get("page_orientation") or "upright").strip()
+    if orient not in NON_UPRIGHT_ORIENTATIONS:
+        return outcome
+    upright_png = render_upright_page_image(png_path, orient, bands_dir / f"p{pnum:04d}_upright.png")
+    up_req = copy.deepcopy(base_req)
+    up_req.image_paths = [str(upright_png)]
+    up_router = copy.copy(router)
+    up_router.prefer_scan_checks = False
+    up_out = up_router.execute_page(up_req, page_number=pnum, ledger=ledger)
+    if up_out.failed_closed or up_out.success is None:
+        return outcome
+    projected_wire = inverse_project_upright_wire_bboxes(up_out.success.data, orient)
+    merged_prov = {**(up_out.success.provenance or {}), "auto_uprighted_from": orient}
+    return RouterOutcome(
+        success=ProviderSuccess(data=projected_wire, raw_response=up_out.success.raw_response, provenance=merged_prov),
+        failed_closed=False,
+        rescued=outcome.rescued or up_out.rescued,
+        tier_reached=max(outcome.tier_reached, up_out.tier_reached),
+        total_cost_usd=round(outcome.total_cost_usd + up_out.total_cost_usd, 8),
+        attempts=[*outcome.attempts, *up_out.attempts],
+    )
+
+
+def _execute_spread_page(
+    *,
+    base_req: ProviderRequest,
+    png_path: Path,
+    gutter_x: int,
+    bands_dir: Path,
+    book_dir: Path,
+    prefer_scan_checks: bool,
+    pnum: int,
+    router: FallbackRouter,
+    ledger: CostLedger,
+) -> RouterOutcome:
+    if prefer_scan_checks and (checked := load_native_scan_check(book_dir, pnum)) is not None:
+        return RouterOutcome(success=checked, failed_closed=False, rescued=False, tier_reached=0, attempts=[])
+    left_png, right_png, left_x1, right_x0 = split_spread_two_halves(
+        png_path, gutter_x, bands_dir, f"p{pnum:04d}"
+    )
+    no_scan_router = copy.copy(router)
+    no_scan_router.prefer_scan_checks = False
+    l_req = copy.deepcopy(base_req)
+    l_req.image_paths = [str(left_png)]
+    l_out = no_scan_router.execute_page(l_req, page_number=pnum, ledger=ledger)
+    if l_out.failed_closed or l_out.success is None:
+        return l_out
+    r_req = copy.deepcopy(base_req)
+    r_req.image_paths = [str(right_png)]
+    r_out = no_scan_router.execute_page(r_req, page_number=pnum, ledger=ledger)
+    if r_out.failed_closed or r_out.success is None:
+        r_out.total_cost_usd = round(l_out.total_cost_usd + r_out.total_cost_usd, 8)
+        r_out.attempts = [*l_out.attempts, *r_out.attempts]
+        return r_out
+    merged_wire = merge_two_page_spread_wires(
+        l_out.success.data, r_out.success.data, left_x1=left_x1, right_x0=right_x0
+    )
+    merged_cost = round(l_out.total_cost_usd + r_out.total_cost_usd, 8)
+    merged_prov = {
+        **(l_out.success.provenance or {}),
+        "strategy": "two_page_spread_split",
+        "cost_estimate_usd": merged_cost,
+    }
+    return RouterOutcome(
+        success=ProviderSuccess(
+            data=merged_wire,
+            raw_response={"left": l_out.success.raw_response, "right": r_out.success.raw_response},
+            provenance=merged_prov,
+        ),
+        failed_closed=False,
+        rescued=l_out.rescued or r_out.rescued,
+        tier_reached=max(l_out.tier_reached, r_out.tier_reached),
+        total_cost_usd=merged_cost,
+        attempts=[*l_out.attempts, *r_out.attempts],
+    )
 
 
 def _extract_candidate_pages(
@@ -589,12 +743,14 @@ def _extract_candidate_pages(
     to_extract: list[int],
     workers: int,
     renders_dir: Path,
+    bands_dir: Path,
     total_pdf_pages: int,
     settings: dict[str, Any],
     extract_prompt: str,
     cache_name: str | None,
     dossier_hint: str,
     book_dir: Path,
+    prefer_scan_checks: bool,
     router: FallbackRouter,
     ledger: CostLedger,
     preflights: dict[int, PagePreflight],
@@ -613,8 +769,9 @@ def _extract_candidate_pages(
                 f"Skipped because cost ceiling (${ledger.ceiling_usd or 0.0:.4f}) was reached.",
                 source_page_sha256=pf.source_page_sha256,
             )
+        png_path = renders_dir / f"page_{pnum:04d}.png"
         req = _build_page_provider_request(
-            png_path=renders_dir / f"page_{pnum:04d}.png",
+            png_path=png_path,
             pnum=pnum,
             total_pdf_pages=total_pdf_pages,
             settings=settings,
@@ -623,7 +780,29 @@ def _extract_candidate_pages(
             dossier_hint=dossier_hint,
             book_dir=book_dir,
         )
-        outcome = router.execute_page(req, page_number=pnum, ledger=ledger)
+        if pf.spread_gutter_x is not None:
+            outcome = _execute_spread_page(
+                base_req=req,
+                png_path=png_path,
+                gutter_x=pf.spread_gutter_x,
+                bands_dir=bands_dir,
+                book_dir=book_dir,
+                prefer_scan_checks=prefer_scan_checks,
+                pnum=pnum,
+                router=router,
+                ledger=ledger,
+            )
+        else:
+            outcome = router.execute_page(req, page_number=pnum, ledger=ledger)
+            outcome = _maybe_reextract_upright(
+                outcome,
+                base_req=req,
+                png_path=png_path,
+                bands_dir=bands_dir,
+                pnum=pnum,
+                router=router,
+                ledger=ledger,
+            )
         if outcome.failed_closed or outcome.success is None:
             failed_ir = make_failed_closed_page_ir(
                 pnum,

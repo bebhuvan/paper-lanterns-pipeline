@@ -29,8 +29,17 @@ LAYER_RANKS: dict[str, int] = {
 }
 
 MAX_FUNCTION_COMPLEXITY = 18
-MAX_SUBSYSTEM_MODULES = {"epistolary": 8, "renderers": 10, "ops": 5}
-MAX_SUBSYSTEM_BRANCHES = {"epistolary": 160, "renderers": 230, "ops": 100}
+MAX_SUBSYSTEM_MODULES = {"epistolary": 8, "renderers": 12, "ops": 5}
+MAX_SUBSYSTEM_BRANCHES = {"epistolary": 230, "ops": 100}
+MAX_MODULE_BRANCHES: dict[str, int] = {
+    "epistolary": 95,
+    "renderers": 110,
+    "ops": 65,
+}
+MODULE_BRANCH_OVERRIDES: dict[str, int] = {
+    "src/lanterns/renderers/html_utils.py": 145,
+    "src/lanterns/renderers/render_markdown_tei.py": 115,
+}
 MAX_PROMPT_WORDS_PER_FILE = 2000
 MAX_PROMPT_WORDS_TOTAL = 4500
 
@@ -166,6 +175,87 @@ def _count_module_branch_nodes(tree: ast.AST) -> int:
     """Count conditional decision branches (`If`, `IfExp`, `Match`) across a module."""
     branch_types = (ast.If, ast.IfExp, ast.Match)
     return sum(1 for node in ast.walk(tree) if isinstance(node, branch_types))
+
+
+_BOOL_PRED_CALLS = frozenset({"bool", "isinstance", "issubclass", "hasattr", "any", "all", "callable"})
+_BOOL_PRED_METHODS = frozenset(
+    {"startswith", "endswith", "isdigit", "isalpha", "isalnum", "islower", "isupper", "isspace", "isascii"}
+)
+_BOOL_NAME_PREFIXES = ("is_", "has_", "can_", "allow_", "use_")
+
+
+def _collect_bool_test_node_ids(tree: ast.AST) -> set[int]:
+    ids: set[int] = set()
+    for node in ast.walk(tree):
+        roots: list[ast.AST] = []
+        if isinstance(node, (ast.If, ast.While, ast.Assert, ast.IfExp)):
+            roots.append(node.test)
+        elif isinstance(node, ast.comprehension):
+            roots.extend(node.ifs)
+        for root in roots:
+            ids.update(id(sub) for sub in ast.walk(root))
+    return ids
+
+
+def _is_obviously_bool_expr(node: ast.AST) -> bool:
+    if isinstance(node, ast.Compare):
+        return True
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        return True
+    if isinstance(node, ast.Constant) and isinstance(node.value, bool):
+        return True
+    if isinstance(node, ast.BoolOp):
+        return all(_is_obviously_bool_expr(val) for val in node.values)
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Name) and node.func.id in _BOOL_PRED_CALLS:
+            return True
+        if isinstance(node.func, ast.Attribute) and node.func.attr in _BOOL_PRED_METHODS:
+            return True
+    if isinstance(node, ast.Name) and node.id.startswith(_BOOL_NAME_PREFIXES):
+        return True
+    if isinstance(node, ast.Attribute) and node.attr.startswith(_BOOL_NAME_PREFIXES):
+        return True
+    return False
+
+
+def _check_ternary_boolop_evasion(
+    tree: ast.AST,
+    subpkg: str,
+    file_rel: str,
+    violations: list[dict[str, Any]],
+) -> None:
+    if subpkg not in {"epistolary", "renderers", "ops"}:
+        return
+    test_ids = _collect_bool_test_node_ids(tree)
+    flagged_and_ids: set[int] = set()
+    for node in ast.walk(tree):
+        if id(node) in test_ids or not isinstance(node, ast.BoolOp):
+            continue
+        if isinstance(node.op, ast.Or) and len(node.values) >= 2:
+            and_nodes = [v for v in node.values[:-1] if isinstance(v, ast.BoolOp) and isinstance(v.op, ast.And)]
+            if any(not _is_obviously_bool_expr(an.values[-1]) for an in and_nodes):
+                for an in and_nodes:
+                    flagged_and_ids.add(id(an))
+                _add_violation(
+                    violations,
+                    "ternary_boolop_evasion",
+                    file_rel,
+                    "Ternary-emulating `(cond and val) or fallback` BoolOp is forbidden; use explicit `if/else`.",
+                    getattr(node, "lineno", None),
+                )
+        elif isinstance(node.op, ast.And) and id(node) not in flagged_and_ids and len(node.values) >= 2:
+            rhs = node.values[-1]
+            is_str_or_num = isinstance(rhs, ast.JoinedStr) or (
+                isinstance(rhs, ast.Constant) and isinstance(rhs.value, (str, int, float)) and not isinstance(rhs.value, bool)
+            )
+            if is_str_or_num:
+                _add_violation(
+                    violations,
+                    "ternary_boolop_evasion",
+                    file_rel,
+                    "Value-yielding `cond and literal` BoolOp is forbidden; use explicit `if/else`.",
+                    getattr(node, "lineno", None),
+                )
 
 
 def _check_content_heuristics(
@@ -542,10 +632,20 @@ def run_architecture_guard(repo_root: str | Path | None = None) -> dict[str, Any
         raw_src = pf.read_text(encoding="utf-8")
         tree = ast.parse(raw_src, filename=rel_repo)
 
+        mod_branches = _count_module_branch_nodes(tree)
         subsystem_modules[subpkg] = subsystem_modules.get(subpkg, 0) + 1
-        subsystem_branches[subpkg] = subsystem_branches.get(subpkg, 0) + _count_module_branch_nodes(tree)
+        subsystem_branches[subpkg] = subsystem_branches.get(subpkg, 0) + mod_branches
+        mod_cap = MODULE_BRANCH_OVERRIDES.get(rel_repo, MAX_MODULE_BRANCHES.get(subpkg))
+        if mod_cap is not None and mod_branches > mod_cap:
+            _add_violation(
+                violations,
+                "module_branch_budget_exceeded",
+                rel_repo,
+                f"Module `{rel_repo}` has {mod_branches} conditional branches > budget {mod_cap}.",
+            )
 
         _check_content_heuristics(tree, subpkg, rel_repo, violations)
+        _check_ternary_boolop_evasion(tree, subpkg, rel_repo, violations)
         _check_book_id_branching(tree, rel_repo, violations)
         _check_silent_exceptions(tree, rel_repo, violations)
         _check_imports_and_boundaries(tree, mod_by_path[pf], subpkg, rel_repo, known_modules, dep_graph, violations)

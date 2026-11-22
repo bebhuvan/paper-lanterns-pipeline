@@ -8,11 +8,33 @@ INVARIANT: Routing is on punctuation and length only; no natural-language word l
 
 from __future__ import annotations
 
+import datetime
 import re
 
+_YEAR_RE = re.compile(r"^\d{4}$")
+_YEAR_MONTH_RE = re.compile(r"^(\d{4})-(\d{2})$")
+_YEAR_MONTH_DAY_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+
+
+def is_valid_calendar_date_iso(val: str) -> bool:
+    """Return True if `val` is a valid calendar ISO partial/full date (`YYYY`, `YYYY-MM`, or `YYYY-MM-DD`)."""
+    s = val.strip()
+    if _YEAR_RE.fullmatch(s):
+        return 1 <= int(s) <= 9999
+    if m_ym := _YEAR_MONTH_RE.fullmatch(s):
+        return 1 <= int(m_ym.group(1)) <= 9999 and 1 <= int(m_ym.group(2)) <= 12
+    m_ymd = _YEAR_MONTH_DAY_RE.fullmatch(s)
+    if not m_ymd:
+        return False
+    try:
+        datetime.date(int(m_ymd.group(1)), int(m_ymd.group(2)), int(m_ymd.group(3)))
+    except ValueError:
+        return False
+    return True
+
 ELLIPSIS = "…"
-# A sentence ends at . ! or ? followed by whitespace and a capital (optionally after an opening quote or bracket).
-_SENTENCE_END_RE = re.compile(r"[.!?](?=\s+[\"“‘(\[]?[A-Z])")
+# A sentence ends at . ! or ? followed by whitespace and a Unicode uppercase capital (after optional quote/bracket).
+_SENTENCE_END_RE = re.compile(r"[.!?](?=\s+[\"“‘(\[]*\S)")
 _CLAUSE_BREAK_RE = re.compile(r"\s*(?:[,;:]|—|–|\s-\s)\s*")
 _SPACE_RE = re.compile(r"\s+")
 
@@ -26,6 +48,11 @@ def _word_before(text: str, end: int) -> str:
     return text[start:end]
 
 
+def _starts_with_upper_after(text: str, idx: int) -> bool:
+    rest = text[idx:].lstrip(" \t\r\n\"“‘([«")
+    return bool(rest and rest[0].isupper())
+
+
 def opening_headline(text: str, limit: int = 90, minimum: int = 20) -> str:
     """The letter's own opening words: the first sentence if it fits, else up to a clause break, else whole words.
 
@@ -35,7 +62,11 @@ def opening_headline(text: str, limit: int = 90, minimum: int = 20) -> str:
     if len(flat) <= limit:
         return flat
     for m in _SENTENCE_END_RE.finditer(flat, 0, limit + 1):
-        if m.end() >= minimum and len(_word_before(flat, m.start()).strip("\"“”‘’()[]")) >= 3:
+        if (
+            m.end() >= minimum
+            and _starts_with_upper_after(flat, m.end())
+            and len(_word_before(flat, m.start()).strip("\"“”‘’()[]")) >= 4
+        ):
             return flat[: m.end()]
     breaks = [m.start() for m in _CLAUSE_BREAK_RE.finditer(flat, 0, limit) if m.start() >= minimum]
     if breaks:

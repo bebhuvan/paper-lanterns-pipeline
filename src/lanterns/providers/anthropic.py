@@ -214,12 +214,18 @@ def encode_claude_page_image(image_path: str) -> tuple[dict[str, Any], dict[str,
     downscaled = (fit_w, fit_h) != (width, height)
     target = page.resize((fit_w, fit_h), Image.Resampling.LANCZOS) if downscaled else page
     buf = io.BytesIO()
-    target.save(buf, format="WEBP", quality=94, method=3)
+    target.save(buf, format="WEBP", lossless=True, method=4)
     b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    is_lossless = True
+    if len(b64) > MAX_IMAGE_BASE64_BYTES:
+        fallback_buf = io.BytesIO()
+        target.save(fallback_buf, format="WEBP", quality=95, method=4)
+        b64 = base64.b64encode(fallback_buf.getvalue()).decode("ascii")
+        is_lossless = False
     if len(b64) > MAX_IMAGE_BASE64_BYTES:
         raise ValueError(f"Encoded WebP image ({len(b64)} base64 bytes) exceeds 10 MB limit")
     block = {"type": "image", "source": {"type": "base64", "media_type": "image/webp", "data": b64}}
-    meta = {"source_px": [width, height], "sent_px": [fit_w, fit_h], "downscaled": downscaled}
+    meta = {"source_px": [width, height], "sent_px": [fit_w, fit_h], "downscaled": downscaled, "lossless": is_lossless}
     return block, meta
 
 
@@ -313,14 +319,37 @@ class AnthropicProvider:
         self.max_retries = max_retries
         self.base_backoff_s = base_backoff_s
         self._client = client
+        self._clients_by_timeout: dict[float, anthropic.Anthropic] = {}
 
     def _get_client(self, timeout_s: float) -> anthropic.Anthropic:
         if self._client is not None:
             return self._client
-        return anthropic.Anthropic(api_key=self.api_key, timeout=timeout_s, max_retries=0)
+        key = round(float(timeout_s), 3)
+        if key not in self._clients_by_timeout:
+            if self._clients_by_timeout:
+                base = next(iter(self._clients_by_timeout.values()))
+                self._clients_by_timeout[key] = base.with_options(timeout=key, max_retries=0)
+            else:
+                self._clients_by_timeout[key] = anthropic.Anthropic(
+                    api_key=self.api_key, timeout=key, max_retries=0
+                )
+        return self._clients_by_timeout[key]
+
+    def close(self) -> None:
+        """Close any internally created `anthropic.Anthropic` HTTP connection pools."""
+        seen: set[int] = set()
+        for cli in self._clients_by_timeout.values():
+            if id(cli) not in seen and hasattr(cli, "close"):
+                seen.add(id(cli))
+                cli.close()
+        self._clients_by_timeout.clear()
 
     def build_payload(
-        self, request: ProviderRequest, *, use_structured_format: bool = True
+        self,
+        request: ProviderRequest,
+        *,
+        use_structured_format: bool = True,
+        is_batch: bool = False,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         level = str(request.settings.get("thinking_level") or "low").strip().lower()
         effort, thinking_param, min_tokens = resolve_claude_thinking_and_effort(self.api_model, level)
@@ -343,7 +372,12 @@ class AnthropicProvider:
         content: list[dict[str, Any]] = []
         if prompt_text:
             text_part: dict[str, Any] = {"type": "text", "text": prompt_text}
-            if request.settings.get("enable_context_cache", True):
+            use_cache = (
+                bool(request.settings.get("enable_batch_context_cache", False))
+                if is_batch
+                else bool(request.settings.get("enable_context_cache", True))
+            )
+            if use_cache:
                 text_part["cache_control"] = {"type": "ephemeral"}
             content.append(text_part)
 
@@ -427,7 +461,7 @@ class AnthropicProvider:
         client = self._get_client(120.0)
         items: list[dict[str, Any]] = []
         for custom_id, req in batch_requests:
-            params, _ = self.build_payload(req, use_structured_format=True)
+            params, _ = self.build_payload(req, use_structured_format=True, is_batch=True)
             items.append({"custom_id": custom_id, "params": params})
         batch = client.messages.batches.create(requests=items)  # type: ignore[arg-type]
         return batch.model_dump() if hasattr(batch, "model_dump") else {"id": getattr(batch, "id", "")}

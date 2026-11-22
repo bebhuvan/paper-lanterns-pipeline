@@ -20,7 +20,7 @@ Inside a single section, partition every block exhaustively and contiguously in 
 `[kind, start_block_id, end_block_id, label, senders, recipients, place, date_raw, date_iso, children]`
 
 1. **`kind` Taxonomy:**
-   - `"letter"`: a standalone letter (typically opening with a `letter_header`, `dateline`, `salutation`, or clear editorial header announcing correspondence, through its closing `signature`/`postscript`/`address_block` or trailing body before the next item).
+   - `"letter"`: a standalone letter (typically opening with a `letter_header`, `dateline`, `salutation`, or clear editorial header announcing correspondence, through its closing `signature`/`postscript`/`address_block` or trailing body before the next item). Keep bilingual or dual-script letters (e.g., original or transliteration paired with its translation, whether sequential or on facing pages) together inside ONE single `"letter"` unit rather than splitting the translation into a second letter.
    - `"letter_excerpt"`: a short quoted letter extract embedded inline within biographical narrative (`Life & Letters`), often introduced by a colon or narrative bridge and delimited by quotation marks or indentation.
    - `"narrative"`: continuous biographical, historical, or literary narration by an editor/biographer that is not itself a letter.
    - `"editorial_bridge"`: brief editorial note, connective paragraph, or headnote/endnote introducing or linking letters.

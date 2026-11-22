@@ -174,7 +174,7 @@ def _build_map_directives(blocks: list[BlockIR], letter_map: dict[str, Any] | No
     directives.explicit_by_seq = {int(exp["sequence_index"]): exp for exp in exps if exp.get("sequence_index") is not None}
     for exp in exps:
         span_ids = _resolve_span_ids(exp, blocks, id_to_idx)
-        s_id = (span_ids and span_ids[0]) or str(exp.get("start_block_id") or "")
+        s_id = span_ids[0] if span_ids else str(exp.get("start_block_id") or "")
         if s_id:
             directives.force_split.add(s_id)
             directives.explicit_by_start_block[s_id] = exp
@@ -477,6 +477,25 @@ def _handle_inactive_block(
     state.pending_non_letter.append(blk)
 
 
+def _is_post_head_boundary(
+    state: _StreamState,
+    sec_blocks: list[BlockIR],
+    idx: int,
+    next_blk: BlockIR | None,
+    directives: _MapDirectives,
+) -> bool:
+    blk = sec_blocks[idx]
+    if blk.type not in {"heading", "illustration", "facsimile_plate", "caption"}:
+        return False
+    if blk.heading_level == 1:
+        return True
+    if state.has_closer and _editorial_run_precedes_boundary(sec_blocks, idx, directives):
+        return True
+    if state.has_body and blk.type == "heading" and next_blk is not None and next_blk.type == "editorial":
+        return _editorial_run_precedes_boundary(sec_blocks, idx + 1, directives)
+    return False
+
+
 def _handle_active_block(
     state: _StreamState,
     sec_blocks: list[BlockIR],
@@ -486,19 +505,7 @@ def _handle_active_block(
 ) -> None:
     blk = sec_blocks[idx]
     next_blk = sec_blocks[idx + 1] if idx + 1 < len(sec_blocks) else None
-
-    is_post_head = blk.type in {"heading", "illustration", "facsimile_plate", "caption"} and (
-        blk.heading_level == 1
-        or (state.has_closer and _editorial_run_precedes_boundary(sec_blocks, idx, directives))
-        or (
-            state.has_body
-            and blk.type == "heading"
-            and next_blk is not None
-            and next_blk.type == "editorial"
-            and _editorial_run_precedes_boundary(sec_blocks, idx + 1, directives)
-        )
-    )
-    if is_post_head:
+    if _is_post_head_boundary(state, sec_blocks, idx, next_blk, directives):
         state.close_active_letter()
         state.pending_non_letter.append(blk)
         return

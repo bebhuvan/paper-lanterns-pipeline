@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import html
 import re
-from collections.abc import Mapping
-from typing import Any, Literal, cast
+from collections.abc import Mapping, Sequence
+from typing import Any, Literal
 
-from lanterns.core.models import StyleSpan
+from lanterns.core.models import FURNITURE_BLOCK_TYPES, StyleSpan
 from lanterns.core.unicode_norm import normalize_diplomatic_text
 
 TagLiteral = Literal["i", "b", "sc", "fnref", "sup", "sub", "unclear"]
@@ -45,6 +45,34 @@ _SMALL_CAPS_SPAN_RE = re.compile(r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>(
 _BARE_SPAN_TAG_RE = re.compile(r"</?span(?:\s[^>]*)?>", re.IGNORECASE)
 SYMBOL_NOTE_LABELS = frozenset({"*", "**", "†", "‡", "§", "‖", "||", "¶"})
 _LEADING_NOTE_SUP_RE = re.compile(r"^\s*<(?:sup|fnref)>\s*([^<]+?)\s*</(?:sup|fnref)>\s*")
+_STAR_GLYPH_TRANSLATE = str.maketrans("★✱✳﹡＊☆", "******")
+_NUMERIC_FNREF_RE = re.compile(r"<fnref>\s*\d+\s*</fnref>", re.IGNORECASE)
+_HTML_ENTITY_SAFE_RE = re.compile(
+    r"&(?!(?:lt|gt|#0*60|#0*62|#x0*3[ce]);)(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#x[0-9A-Fa-f]{1,6});",
+    re.IGNORECASE,
+)
+
+
+def has_unescapable_html_entity(text: str) -> bool:
+    """Return True when `text` contains HTML character entities other than `<`/`>` escapes."""
+    return bool(text and "&" in text and _HTML_ENTITY_SAFE_RE.search(text))
+
+
+def _unescape_html_entities_safe(text: str) -> str:
+    if not text or "&" not in text:
+        return text
+    out = text
+    for _ in range(2):
+        nxt = _HTML_ENTITY_SAFE_RE.sub(
+            lambda m: m.group(0)
+            if (ch := html.unescape(m.group(0))) in {"<", ">"}
+            else ch.replace("\u00a0", " "),
+            out,
+        )
+        if nxt == out:
+            break
+        out = nxt
+    return out
 
 
 def escape_html(text: str, *, quote: bool = True) -> str:
@@ -69,7 +97,7 @@ def validate_constrained_tags(raw_text: str) -> list[str]:
 
 
 def _preprocess_tag_synonyms(raw_text: str) -> str:
-    source = normalize_diplomatic_text(raw_text or "")
+    source = normalize_diplomatic_text(_unescape_html_entities_safe(raw_text or ""))
     if "<" not in source:
         return source
     source = _HTML_BR_RE.sub("\n", source)
@@ -151,17 +179,26 @@ def _coerce_span_tuple(item: StyleSpan | dict[str, Any], text_len: int) -> tuple
 def _filter_non_crossing_spans(spans: list[StyleSpan], text_len: int) -> list[StyleSpan]:
     accepted: list[StyleSpan] = []
     seen: set[tuple[str, int, int]] = set()
-    for span in spans:
-        coerced = _coerce_span_tuple(span, text_len)
+    work: list[StyleSpan | dict[str, Any]] = list(reversed(spans))
+    while work:
+        item = work.pop()
+        coerced = _coerce_span_tuple(item, text_len)
         if coerced is None:
             continue
         tag, start, end = coerced
         if (tag, start, end) in seen:
             continue
-        if any((start < a.start < end < a.end) or (a.start < start < a.end < end) for a in accepted):
+        splitter = next(
+            (a for a in accepted if (start < a.start < end < a.end) or (a.start < start < a.end < end)),
+            None,
+        )
+        if splitter is not None:
+            cut = splitter.end if (splitter.start < start < splitter.end < end) else splitter.start
+            work.append(StyleSpan(tag=tag, start=cut, end=end))
+            work.append(StyleSpan(tag=tag, start=start, end=cut))
             continue
         seen.add((tag, start, end))
-        accepted.append(StyleSpan(tag=cast(TagLiteral, tag), start=start, end=end))
+        accepted.append(StyleSpan(tag=tag, start=start, end=end))
     return accepted
 
 
@@ -233,19 +270,19 @@ def _is_non_callout_superscript(
         return True
     if plain_text[span_end:].lstrip(" ").startswith(("/", "\u2044", "\u2215")):
         return True
+    if (span_start == 0 or plain_text[span_start - 1] == "\n") and plain_text[span_end : span_end + 1] == "[":
+        return True
     if spans and cleaned.isdigit() and any(s.tag == "sub" and (s.end == span_start or s.start == span_end) for s in spans):
         return True
     alpha = cleaned.rstrip(".")
     if alpha.isalpha():
-        if len(alpha) >= 2:
-            return True
-        if span_start > 0 and (plain_text[span_start - 1].isalnum() or plain_text[span_start - 1] in "./"):
-            return True
+        return True
     return False
 
 
 _SIDE_BY_SIDE_FN_SPLIT_RE = re.compile(
-    r"(?:\s{2,}|\n|(?<=[.!?])\s+)\s*(?=<(?:sup|fnref)>\s*(?:\d+|[a-zA-Z]|[*†‡§‖¶]+)\s*</(?:sup|fnref)>)"
+    r"(?:\s{2,}|\n|(?<!\b[A-Za-z]\.)(?<!\b[A-Za-z]{2}\.)(?<!\b[A-Za-z]{3}\.)(?<=[.!?])\s+)"
+    r"\s*(?=<sup>\s*(?:\d+|[a-zA-Z]|[*†‡§‖¶]+)\s*</sup>)"
 )
 _PLAIN_NOTE_LEAD_SUP_RE = re.compile(r"^\s*<(?:sup|fnref)>\s*([^<]+?)\s*</(?:sup|fnref)>")
 
@@ -263,8 +300,16 @@ def split_side_by_side_footnote_tagged(tagged_text: str) -> list[tuple[str | Non
     return out
 
 
-def _callout_label_for_span(plain_text: str, span: StyleSpan, spans: list[StyleSpan]) -> str | None:
+def _callout_label_for_span(
+    plain_text: str,
+    span: StyleSpan,
+    spans: list[StyleSpan],
+    *,
+    allow_legacy_sup: bool = True,
+) -> str | None:
     if span.tag not in {"fnref", "sup"}:
+        return None
+    if span.tag == "sup" and not allow_legacy_sup:
         return None
     cleaned = plain_text[span.start : span.end].strip().strip("()[]")
     if not cleaned:
@@ -274,10 +319,26 @@ def _callout_label_for_span(plain_text: str, span: StyleSpan, spans: list[StyleS
     return cleaned
 
 
-def extract_inline_markers(tagged_text: str) -> list[str]:
-    """Extract inline `<fnref>` and eligible legacy `<sup>` footnote callout labels."""
+def extract_inline_markers(tagged_text: str, *, allow_legacy_sup: bool = True) -> list[str]:
+    """Extract inline `<fnref>` and (when `allow_legacy_sup` is True) eligible legacy `<sup>` callout labels."""
     _, plain_text, spans = parse_tagged_text(tagged_text)
-    return [lbl for s in spans if (lbl := _callout_label_for_span(plain_text, s, spans)) is not None]
+    return [
+        lbl
+        for s in spans
+        if (lbl := _callout_label_for_span(plain_text, s, spans, allow_legacy_sup=allow_legacy_sup)) is not None
+    ]
+
+
+def book_uses_numeric_fnref(pages: Sequence[Any]) -> bool:
+    """Return True when non-furniture content blocks use explicit `<fnref>N</fnref>` tags."""
+    return any(
+        getattr(b, "type", None) not in FURNITURE_BLOCK_TYPES
+        and getattr(b, "type", None) != "footnote"
+        and bool(_NUMERIC_FNREF_RE.search(getattr(b, "tagged_text", "") or ""))
+        for p in pages
+        if not getattr(p, "failed_closed", False)
+        for b in getattr(p, "blocks", ())
+    )
 
 
 def strip_footnote_callouts_plain(tagged_text: str) -> str:
@@ -305,13 +366,24 @@ _GLUED_DIGITS_PERIOD_RE = re.compile(r"(?<=[A-Za-z\u00C0-\u024F][a-z\u00DF-\u00F
 _GLUED_DIGITS_YEAR_RE = re.compile(r"(?<=\b(?:1[4-9]\d{2}|20\d{2})\.)[1-9]\d?(?=\s|$|[)\],;!?])")
 
 
+_DATE_MONTH_DAY_YEAR_RE = re.compile(r"^[A-Z][a-z]{2,4}\.(?:[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?,?\s+(?:1[4-9]\d{2}|20\d{2})\b")
+
+
 def strip_glued_footnote_digits(text: str) -> str:
-    """Strip untagged footnote callout digits glued to words, clause punct, or 4-digit years (preserving postal/formula codes)."""
+    """Strip untagged footnote callout digits glued to words, clause punct, or 4-digit years (preserving postal/formula codes and dates)."""
     if not text:
         return text
     out = _GLUED_DIGITS_ALPHA_RE.sub("", text)
     out = _GLUED_DIGITS_PUNCT_RE.sub("", out)
-    out = _GLUED_DIGITS_PERIOD_RE.sub("", out)
+
+    def _repl_period(m: re.Match[str]) -> str:
+        word_start = max(out.rfind(" ", 0, m.start()), out.rfind("\n", 0, m.start())) + 1
+        snippet = out[word_start : m.end() + 12].lstrip("\"'([")
+        if _DATE_MONTH_DAY_YEAR_RE.match(snippet):
+            return m.group(0)
+        return ""
+
+    out = _GLUED_DIGITS_PERIOD_RE.sub(_repl_period, out)
     out = _GLUED_DIGITS_YEAR_RE.sub("", out)
     return re.sub(r"[ \t]{2,}", " ", out).strip()
 
@@ -336,7 +408,7 @@ def promote_bare_symbol_in_tagged(
     esc = re.escape(sym)
     first_ch = re.escape(sym[0])
     pat = re.compile(
-        rf"(?:[\w.,;:!?'\"“”‘’)\]]|</(?:i|b|sc|unclear)>)[ \t]?({esc})(?!{first_ch})(?![ \t]*{first_ch})"
+        rf"(?:[\w.,;:!?'\"“”‘’)\]]|</(?:i|b|sc|unclear)>)[ \t]?({esc})(?!{first_ch})(?![ \t]*{first_ch})(?!\w)"
     )
     masked = _SUP_TAG_MASK_RE.sub(lambda m: " " * len(m.group(0)), tagged_text)
     out: list[str] = []
@@ -384,7 +456,7 @@ def normalize_note_label(raw_label: str | None) -> str:
     """Normalize printed footnote marker for deterministic callout-to-note pairing."""
     if raw_label is None:
         return ""
-    cleaned = str(raw_label).strip().strip("()[]")
+    cleaned = str(raw_label).strip().strip("()[]").translate(_STAR_GLYPH_TRANSLATE)
     if cleaned.endswith(".") and len(cleaned) > 1 and cleaned[:-1].isalnum():
         cleaned = cleaned[:-1]
     return cleaned.strip()
@@ -398,7 +470,8 @@ def strip_redundant_leading_label(tagged_text: str, norm_label: str) -> str:
     if match and normalize_note_label(match.group(1)) == norm_label:
         rest = tagged_text[match.end() :].lstrip()
         return rest or tagged_text
-    if norm_label in SYMBOL_NOTE_LABELS and tagged_text.startswith(f"{norm_label} "):
+    head_folded = tagged_text[: len(norm_label)].translate(_STAR_GLYPH_TRANSLATE)
+    if norm_label in SYMBOL_NOTE_LABELS and head_folded == norm_label and tagged_text[len(norm_label) : len(norm_label) + 1].isspace():
         return tagged_text[len(norm_label) :].lstrip()
     return re.sub(rf"^\s*\(\s*{re.escape(norm_label)}\s*\)\s*", "", tagged_text) or tagged_text
 

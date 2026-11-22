@@ -23,6 +23,7 @@ from lanterns.core.models import (
     SectionKind,
     StructuralUnit,
     StructuralUnitKind,
+    ValidationFinding,
     make_boundary_anchor,
 )
 from lanterns.epistolary.corrections import rebase_boundary_anchor
@@ -112,10 +113,12 @@ def populate_section_units_from_items(
         sec_units: list[StructuralUnit] = []
         for item in sec.items:
             blks = item.blocks
-            lu = (blks and by_first_bid.get(blks[0].block_id)) or letters_by_id.get(str(item.letter_id or ""))
+            lu = by_first_bid.get(blks[0].block_id) if blks else None
+            if lu is None:
+                lu = letters_by_id.get(str(item.letter_id or ""))
             if item.kind == "letter" and blks:
                 u_seq += 1
-                meta = (lu and lu.metadata) or EpistolaryMetadata()
+                meta = lu.metadata if lu is not None else EpistolaryMetadata()
                 children, c_seq = (
                     (lu.children, c_seq) if (lu is not None and lu.children) else _derive_enclosure_children(blks, c_seq)
                 )
@@ -135,7 +138,7 @@ def populate_section_units_from_items(
                         place=meta.place,
                         date_raw=meta.dateline_plain,
                         date_iso=meta.date_iso,
-                        footnote_ids=list((lu and lu.footnote_ids) or ()),
+                        footnote_ids=list(lu.footnote_ids if lu is not None else ()),
                     )
                 )
             elif blks:
@@ -174,29 +177,53 @@ def _clamp_indexed_spans(
     return out
 
 
+def _unanchored_warning(raw_anchor: Any, role: str) -> ValidationFinding:
+    anc = raw_anchor if isinstance(raw_anchor, dict) else {}
+    raw_p = int(anc.get("page_number") or 1)
+    pnum = max(1, raw_p)
+    bid = str(anc.get("block_id") or "") or None
+    return ValidationFinding(
+        code="unanchored_structure_override",
+        severity="warning",
+        page_number=pnum,
+        block_id=bid,
+        message=f"Human structure override ({role}) could not anchor to live blocks ({bid or 'unknown'} on p. {pnum}).",
+        evidence={"role": role, "anchor": anc},
+    )
+
+
 def _index_overrides(
     overrides: dict[str, Any] | None,
     content_blocks: list[BlockIR],
+    findings_out: list[ValidationFinding] | None = None,
 ) -> tuple[set[str], dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     ovr = overrides or {}
-    forbid_ids = {
-        bid
-        for anc in (ovr.get("forbid_unit_splits") or [])
-        if (bid := rebase_boundary_anchor(BoundaryAnchor.model_validate(anc), content_blocks))
-    }
+    forbid_ids: set[str] = set()
+    for anc in ovr.get("forbid_unit_splits") or []:
+        bid = rebase_boundary_anchor(BoundaryAnchor.model_validate(anc), content_blocks)
+        if bid:
+            forbid_ids.add(bid)
+        elif findings_out is not None:
+            findings_out.append(_unanchored_warning(anc, "forbid_unit_splits"))
+
     force_by_bid: dict[str, dict[str, Any]] = {}
     for fs in ovr.get("force_unit_starts") or []:
         bid = rebase_boundary_anchor(BoundaryAnchor.model_validate(fs["anchor"]), content_blocks)
         if bid:
             force_by_bid[bid] = {**fs, "boundary_confidence": "human_mapped"}
+        elif findings_out is not None:
+            findings_out.append(_unanchored_warning(fs.get("anchor"), "force_unit_starts"))
+
     encs_by_start_bid: dict[str, list[dict[str, Any]]] = {}
     for enc in ovr.get("enclosure_spans") or []:
         s_bid = rebase_boundary_anchor(BoundaryAnchor.model_validate(enc["start_anchor"]), content_blocks)
         e_bid = rebase_boundary_anchor(BoundaryAnchor.model_validate(enc["end_anchor"]), content_blocks)
         if s_bid:
             encs_by_start_bid.setdefault(s_bid, []).append(
-                {**enc, "start_block_id": s_bid, "end_block_id": e_bid or s_bid}
+                {**enc, "start_block_id": s_bid, "end_block_id": e_bid or s_bid, "_source": "human"}
             )
+        elif findings_out is not None:
+            findings_out.append(_unanchored_warning(enc.get("start_anchor"), "enclosure_spans"))
     return forbid_ids, force_by_bid, encs_by_start_bid
 
 
@@ -207,10 +234,26 @@ def _apply_override_directives(
     force_by_bid: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
     forbid_starts = {sec_id_to_idx[bid] for bid in forbid_ids if bid in sec_id_to_idx}
-    filtered = [sp for sp in unit_specs if sp["start_idx"] == 0 or int(sp["start_idx"]) not in forbid_starts]
+    ai_by_start = {int(sp["start_idx"]): sp for sp in unit_specs}
+    forced_specs: list[dict[str, Any]] = []
+    human_starts: set[int] = set()
     for bid, fs in force_by_bid.items():
-        if bid in sec_id_to_idx:
-            filtered.append({**fs, "start_idx": sec_id_to_idx[bid]})
+        if bid not in sec_id_to_idx:
+            continue
+        s_i = sec_id_to_idx[bid]
+        human_starts.add(s_i)
+        merged = {**fs, "start_idx": s_i}
+        if base := ai_by_start.get(s_i):
+            for key in ("senders", "recipients", "place", "date_raw", "date_iso", "label", "title", "children"):
+                if not merged.get(key) and base.get(key):
+                    merged[key] = base[key]
+        forced_specs.append(merged)
+    filtered = [
+        sp
+        for sp in unit_specs
+        if int(sp["start_idx"]) not in human_starts and (sp["start_idx"] == 0 or int(sp["start_idx"]) not in forbid_starts)
+    ]
+    filtered.extend(forced_specs)
     return filtered
 
 
@@ -220,19 +263,29 @@ def _build_rebased_children(
     child_seq: int,
 ) -> tuple[list[ChildSpan], int]:
     u_idx = {b.block_id: i for i, b in enumerate(unit_blocks)}
-    spans: list[tuple[int, int, dict[str, Any]]] = []
+    human_spans: list[tuple[int, int, dict[str, Any]]] = []
+    ai_spans: list[tuple[int, int, dict[str, Any]]] = []
     for rc in raw_children:
         s_i = _rebase_spec_anchor(rc.get("start_anchor"), str(rc.get("start_block_id") or ""), unit_blocks, u_idx)
         e_i = _rebase_spec_anchor(rc.get("end_anchor"), str(rc.get("end_block_id") or ""), unit_blocks, u_idx)
         if s_i is not None:
-            spans.append((s_i, max(s_i, e_i if e_i is not None else s_i), rc))
-    spans.sort(key=lambda t: (t[0], t[1]))
+            tup = (s_i, max(s_i, e_i if e_i is not None else s_i), rc)
+            if rc.get("_source") == "human":
+                human_spans.append(tup)
+            else:
+                ai_spans.append(tup)
+
+    chosen: list[tuple[int, int, dict[str, Any]]] = []
+    for s_i, e_i, rc in sorted(human_spans, key=lambda t: (t[0], t[1])):
+        if not any(s_i <= c_end and e_i >= c_start for c_start, c_end, _ in chosen):
+            chosen.append((s_i, e_i, rc))
+    for s_i, e_i, rc in sorted(ai_spans, key=lambda t: (t[0], t[1])):
+        if not any(s_i <= c_end and e_i >= c_start for c_start, c_end, _ in chosen):
+            chosen.append((s_i, e_i, rc))
+    chosen.sort(key=lambda t: (t[0], t[1]))
+
     out: list[ChildSpan] = []
-    last_end = -1
-    for s_i, e_i, rc in spans:
-        if s_i <= last_end:
-            continue
-        last_end = e_i
+    for s_i, e_i, rc in chosen:
         span = unit_blocks[s_i : e_i + 1]
         child_seq += 1
         out.append(
@@ -253,6 +306,52 @@ def _build_rebased_children(
     return out, child_seq
 
 
+def _merge_section_specs(
+    plan_secs: list[dict[str, Any]],
+    ovr_secs: list[dict[str, Any]],
+    content_blocks: list[BlockIR],
+    id_to_idx: dict[str, int],
+    *,
+    replace_all: bool = False,
+    findings_out: list[ValidationFinding] | None = None,
+) -> list[dict[str, Any]]:
+    plan_cands: list[tuple[int, int, dict[str, Any]]] = []
+    for rs in plan_secs:
+        s_i = _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)
+        if s_i is None:
+            continue
+        e_i = _rebase_spec_anchor(rs.get("end_anchor"), str(rs.get("end_block_id") or ""), content_blocks, id_to_idx)
+        plan_cands.append((s_i, max(s_i, e_i if e_i is not None else len(content_blocks) - 1), rs))
+
+    human_cands: list[tuple[int, int | None, dict[str, Any]]] = []
+    for rs in ovr_secs:
+        s_i = _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)
+        if s_i is None:
+            if findings_out is not None:
+                findings_out.append(_unanchored_warning(rs.get("start_anchor"), "section_overrides"))
+            continue
+        e_i = _rebase_spec_anchor(rs.get("end_anchor"), str(rs.get("end_block_id") or ""), content_blocks, id_to_idx)
+        human_cands.append((s_i, max(s_i, e_i) if e_i is not None else None, rs))
+
+    if not ovr_secs:
+        return [{**rs, "start_idx": s_i} for s_i, _, rs in plan_cands]
+    if replace_all or not plan_cands:
+        return [{**rs, "start_idx": s_i} for s_i, _, rs in human_cands]
+
+    merged: dict[int, dict[str, Any]] = {s_i: {**rs, "start_idx": s_i} for s_i, _, rs in plan_cands}
+    for hs_i, he_i, hrs in human_cands:
+        if he_i is not None:
+            for k in [k for k in merged if hs_i <= k <= he_i]:
+                merged.pop(k, None)
+            if he_i + 1 < len(content_blocks) and (he_i + 1) not in merged:
+                enclosing = next(((ps, pe, prs) for ps, pe, prs in plan_cands if ps < hs_i and he_i < pe), None)
+                if enclosing is not None:
+                    _, _, prs = enclosing
+                    merged[he_i + 1] = {**prs, "units": [], "start_idx": he_i + 1}
+        merged[hs_i] = {**hrs, "start_idx": hs_i}
+    return list(merged.values())
+
+
 def compile_from_structure_plan(
     content_blocks: list[BlockIR],
     *,
@@ -261,19 +360,22 @@ def compile_from_structure_plan(
     failed_pages: set[int],
     structure_plan: dict[str, Any],
     structure_overrides: dict[str, Any] | None = None,
+    findings_out: list[ValidationFinding] | None = None,
 ) -> tuple[list[BookSection], list[LetterUnit]]:
     """Materialize conserved `BookSection`s (`items` + `units`) and `LetterUnit`s from `structure_plan`."""
     if not content_blocks:
         return [], []
     id_to_idx = {b.block_id: i for i, b in enumerate(content_blocks)}
     ovr = structure_overrides or {}
-    forbid_ids, force_by_bid, encs_by_start_bid = _index_overrides(ovr, content_blocks)
-    raw_secs = list(ovr.get("section_overrides") or structure_plan.get("sections") or [])
-    sec_candidates = [
-        {**rs, "start_idx": s_i}
-        for rs in raw_secs
-        if (s_i := _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)) is not None
-    ]
+    forbid_ids, force_by_bid, encs_by_start_bid = _index_overrides(ovr, content_blocks, findings_out=findings_out)
+    sec_candidates = _merge_section_specs(
+        list(structure_plan.get("sections") or []),
+        list(ovr.get("section_overrides") or []),
+        content_blocks,
+        id_to_idx,
+        replace_all=bool(ovr.get("replace_all_sections")),
+        findings_out=findings_out,
+    )
     sec_spans = _clamp_indexed_spans(sec_candidates, len(content_blocks), "epistolary_part", book_title or "Correspondence")
 
     sections: list[BookSection] = []

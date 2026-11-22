@@ -79,3 +79,13 @@ def test_overlay_survives_book_config_save(tmp_path: Path) -> None:
     BookConfig.load("save-test-1900", paths=repo).save(paths=repo)
     assert "life_periods" not in (book_dir / "book.toml").read_text(encoding="utf-8")
     assert load_edition_overlay(book_dir / "edition.toml").periods[0].label == "A"
+
+
+def test_headline_does_not_cut_at_three_letter_titles_and_supports_unicode_capitals() -> None:
+    text = "Yesterday I visited Mme. Stael in Geneva and we talked for hours about the future of Europe."
+    head = opening_headline(text)
+    assert head != "Yesterday I visited Mme."
+    assert "Mme. Stael" in head
+
+    fr = "Il écrivit la lettre. À Paris tout le monde parlait déjà de cette affaire très importante pour l'avenir."
+    assert opening_headline(fr) == "Il écrivit la lettre."

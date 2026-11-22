@@ -101,14 +101,16 @@ def load_book_json(
 
 
 def load_book_corrections(book_id: str, *, repo_root: str | Path | None = None) -> list[dict[str, Any]]:
-    """Load all anchor-matched corrections from `books/<book_id>/corrections/*.json`."""
+    """Load all anchor-matched corrections from `books/<book_id>/corrections/*.json`, preferring human on ID ties."""
     if not book_id:
         return []
     repo = RepoPaths.from_root(repo_root)
     corr_dir = repo.corrections_dir(book_id)
     if not corr_dir.is_dir():
         return []
-    merged: list[dict[str, Any]] = []
+    by_id: dict[str, dict[str, Any]] = {}
+    ordered_ids: list[str] = []
+    anonymous: list[dict[str, Any]] = []
     for path in sorted(corr_dir.glob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         validate_if_schema_present("correction_v2", doc, repo)
@@ -117,8 +119,17 @@ def load_book_corrections(book_id: str, *, repo_root: str | Path | None = None) 
             item = dict(raw_item)
             if doc_gen and item.get("source") != "human":
                 item["source"] = "machine"
-            merged.append(item)
-    return merged
+            cid = str(item.get("correction_id") or "")
+            if not cid:
+                anonymous.append(item)
+                continue
+            item_human = str(item.get("source") or "human") == "human"
+            if cid not in by_id:
+                ordered_ids.append(cid)
+                by_id[cid] = item
+            elif item_human and str(by_id[cid].get("source") or "human") != "human":
+                by_id[cid] = item
+    return [by_id[cid] for cid in ordered_ids] + anonymous
 
 
 def save_book_corrections(
@@ -290,18 +301,17 @@ def _apply_single_op(blocks: list[BlockIR], idx: int, corr: dict[str, Any]) -> l
 def _restore_human_snapshot_if_present(
     page: PageIR,
     page_rec: dict[str, Any] | None,
-) -> tuple[PageIR, set[str], bool]:
+) -> tuple[PageIR, set[str], bool, bool, bool]:
     if not is_human_protected_page(page_rec):
-        return page, set(), False
+        return page, set(), False, False, False
     rec = page_rec or {}
     att = rec.get("attestation") or {}
     rec_scan = str(rec.get("source_page_sha256") or "")
-    if rec_scan and page.source_page_sha256 and rec_scan != page.source_page_sha256:
-        return page, set(), False
+    scan_mismatch = bool(rec_scan and page.source_page_sha256 and rec_scan != page.source_page_sha256)
     baked_ids = {str(cid) for cid in (att.get("applied_correction_ids") or [])}
     snap_raw = att.get("accepted_blocks")
     if not isinstance(snap_raw, list) or (not snap_raw and page.blocks):
-        return page, baked_ids, True
+        return page, baked_ids, True, scan_mismatch, bool(page.blocks)
     restored_blocks = [BlockIR.model_validate(item) for item in snap_raw]
     restored_page = page.model_copy(
         update={
@@ -310,7 +320,7 @@ def _restore_human_snapshot_if_present(
             "failure_reason": None,
         }
     )
-    return restored_page, baked_ids, True
+    return restored_page, baked_ids, True, scan_mismatch, False
 
 
 def _build_proof_summary(
@@ -319,6 +329,10 @@ def _build_proof_summary(
     applied: int,
     unmatched: int,
     skipped_human: int,
+    *,
+    unrestored_pages: set[int] | None = None,
+    scan_mismatches: set[int] | None = None,
+    protected_pages: set[int] | None = None,
 ) -> dict[str, Any]:
     counts = {
         "unproofed": 0,
@@ -327,18 +341,21 @@ def _build_proof_summary(
         "machine_reread": 0,
         "needs_review": 0,
     }
+    unrestored = unrestored_pages or set()
     confirmed_block_ids: set[str] = set()
     for page in pages:
         rec = ledger_pages.get(str(page.page_number)) or {}
         status = str(rec.get("status") or "unproofed")
         if status == "verified" and not is_p2_human_verified_page(rec):
             status = "p1_proofed" if is_human_protected_page(rec) else "unproofed"
+        if page.page_number in unrestored and status == "verified":
+            status = "needs_review"
         bucket = status if status in counts else "unproofed"
         counts[bucket] += 1
         ev = rec.get("evidence") or {}
         for bid in ev.get("confirmed_block_ids") or []:
             confirmed_block_ids.add(str(bid))
-        if is_human_protected_page(rec):
+        if is_human_protected_page(rec) and page.page_number not in unrestored:
             for blk in page.blocks:
                 if blk.type not in FURNITURE_BLOCK_TYPES:
                     confirmed_block_ids.add(blk.block_id)
@@ -354,6 +371,9 @@ def _build_proof_summary(
         "unmatched_corrections": unmatched,
         "skipped_human_protected": skipped_human,
         "confirmed_block_ids": sorted(confirmed_block_ids),
+        "protected_pages": sorted(protected_pages or ()),
+        "scan_hash_mismatches": sorted(scan_mismatches or ()),
+        "unrestored_human_snapshots": sorted(unrestored),
     }
 
 
@@ -373,23 +393,38 @@ def apply_corrections_and_proof_overlay(
     pages_by_num: dict[int, PageIR] = {}
     baked_by_page: dict[int, set[str]] = {}
     protected_pages: set[int] = set()
+    scan_mismatches: set[int] = set()
+    unrestored_pages: set[int] = set()
     for page in pages:
-        restored, baked, is_prot = _restore_human_snapshot_if_present(
+        restored, baked, is_prot, scan_mis, unrest = _restore_human_snapshot_if_present(
             page.model_copy(deep=True), ledger_pages.get(str(page.page_number))
         )
         pages_by_num[page.page_number] = restored
         baked_by_page[page.page_number] = baked
         if is_prot:
             protected_pages.add(page.page_number)
+        if scan_mis:
+            scan_mismatches.add(page.page_number)
+        if unrest:
+            unrestored_pages.add(page.page_number)
 
     applied = 0
     unmatched = 0
     skipped_human = 0
+    applied_ids_by_page: dict[int, list[str]] = {pnum: sorted(cids) for pnum, cids in baked_by_page.items() if cids}
+    unmatched_details: list[dict[str, Any]] = []
+    locked_note_label_block_ids: set[str] = {
+        b.block_id
+        for pnum in protected_pages
+        for b in pages_by_num[pnum].blocks
+        if b.type == "footnote"
+    }
     for corr in eff_corrs:
         pnum = int(corr["page_number"])
         cid = str(corr.get("correction_id") or "")
         if pnum not in pages_by_num:
             unmatched += 1
+            unmatched_details.append({"correction_id": cid, "page_number": pnum, "block_id": corr.get("block_id")})
             continue
         if cid and cid in baked_by_page.get(pnum, set()):
             continue
@@ -401,13 +436,37 @@ def apply_corrections_and_proof_overlay(
         idx = _locate_target_block_index(target_page.blocks, corr)
         if idx is None:
             unmatched += 1
+            unmatched_details.append(
+                {
+                    "correction_id": cid,
+                    "page_number": pnum,
+                    "block_id": corr.get("block_id"),
+                    "anchor_text": corr.get("anchor_text"),
+                }
+            )
             continue
+        if corr.get("op") == "set_note_label" or "replacement_note_label" in corr:
+            locked_note_label_block_ids.add(target_page.blocks[idx].block_id)
         new_blocks = _apply_single_op(target_page.blocks, idx, corr)
         pages_by_num[pnum] = target_page.model_copy(update={"blocks": new_blocks})
         applied += 1
+        if cid:
+            applied_ids_by_page.setdefault(pnum, []).append(cid)
 
     ordered_pages = [pages_by_num[p.page_number] for p in sorted(pages, key=lambda item: item.page_number)]
-    summary = _build_proof_summary(ordered_pages, ledger_pages, applied, unmatched, skipped_human)
+    summary = _build_proof_summary(
+        ordered_pages,
+        ledger_pages,
+        applied,
+        unmatched,
+        skipped_human,
+        unrestored_pages=unrestored_pages,
+        scan_mismatches=scan_mismatches,
+        protected_pages=protected_pages,
+    )
+    summary["locked_note_label_block_ids"] = sorted(locked_note_label_block_ids)
+    summary["applied_ids_by_page"] = applied_ids_by_page
+    summary["unmatched_correction_details"] = unmatched_details
     return ordered_pages, summary
 
 
@@ -434,12 +493,17 @@ def record_page_proof(
     prev = pages_map.get(str(page.page_number)) or {}
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    p1_id = str(prev.get("p1_reviewer_id") or p1_reviewer_hint or "").strip() or None
+    prior_p1_ok = is_human_protected_page(prev) and bool(str(prev.get("p1_reviewer_id") or "").strip())
+    p1_id = str(prev.get("p1_reviewer_id") or "").strip() if prior_p1_ok else None
     p1_at = str(prev.get("p1_verified_at") or "").strip() or None
     p2_id: str | None = None
     p2_at: str | None = None
 
     if status == "p1_proofed":
+        if is_p2_human_verified_page(prev):
+            raise ValueError(
+                f"Cannot downgrade already P2-verified page {page.page_number} back to 'p1_proofed'."
+            )
         p1_id = clean_rev
         p1_at = now_iso
     elif status == "verified":
@@ -454,7 +518,8 @@ def record_page_proof(
         p2_id = clean_rev
         p2_at = now_iso
 
-    prev_baked = set((prev.get("attestation") or {}).get("applied_correction_ids") or [])
+    prev_att = prev.get("attestation") or {}
+    prev_baked = set(prev_att.get("applied_correction_ids") or [])
     baked_all = sorted(prev_baked | set(applied_correction_ids or []))
     attestation: dict[str, Any] = {
         "channel": "community_proposal",
@@ -462,8 +527,13 @@ def record_page_proof(
         "proposal_file": proposal_file,
         "applied_correction_ids": baked_all,
     }
-    if status in HUMAN_PROTECTED_STATUSES and page.blocks:
-        attestation["accepted_blocks"] = [b.model_dump(mode="json") for b in page.blocks]
+    eff_accepted = (
+        [b.model_dump(mode="json") for b in page.blocks]
+        if page.blocks
+        else prev_att.get("accepted_blocks")
+    )
+    if status in HUMAN_PROTECTED_STATUSES and eff_accepted:
+        attestation["accepted_blocks"] = eff_accepted
 
     rec: dict[str, Any] = {
         "page_number": page.page_number,
@@ -475,8 +545,8 @@ def record_page_proof(
         "p2_verified_at": p2_at,
         "reviewer": clean_rev,
         "verified_at": now_iso,
-        "source_page_sha256": page.source_page_sha256 or None,
-        "page_text_sha256": compute_page_text_sha256(page.blocks),
+        "source_page_sha256": page.source_page_sha256 or prev.get("source_page_sha256") or None,
+        "page_text_sha256": compute_page_text_sha256(page.blocks) if page.blocks else prev.get("page_text_sha256"),
         "attestation": attestation,
         "evidence": prev.get("evidence"),
         "notes": note,
@@ -686,12 +756,17 @@ def intake_page_overlay_proposal(
     if doc.get("letter_map_patch") and on_letter_map_patch is not None:
         on_letter_map_patch(book_id, dict(doc["letter_map_patch"]), repo_root)
 
-    overlay_pages, _ = apply_corrections_and_proof_overlay(
+    overlay_pages, ovr_summary = apply_corrections_and_proof_overlay(
         list(pages_by_num.values()), book_id=book_id, repo_root=repo_root, corrections=existing
     )
     if overlay_pages:
-        overlay_pages, _ = resolve_page_ir_line_wraps(overlay_pages, witness_dir=witness_dir)
+        overlay_pages, _ = resolve_page_ir_line_wraps(
+            overlay_pages,
+            witness_dir=witness_dir,
+            protected_pages=set(ovr_summary.get("protected_pages") or ()),
+        )
     overlay_by_num = {p.page_number: p for p in overlay_pages}
+    applied_by_page = ovr_summary.get("applied_ids_by_page") or {}
     proposal_sha = sha256_bytes(raw_bytes)
     recorded_signoffs: list[dict[str, Any]] = []
     for s_item in signoffs:
@@ -701,8 +776,14 @@ def intake_page_overlay_proposal(
             source_page_sha256=str(s_item.get("source_page_sha256") or ""),
             blocks=[],
         )
+        matched_ids = set(applied_by_page.get(pnum, []))
         page_corr_ids = [
-            str(c["correction_id"]) for c in existing if int(c["page_number"]) == pnum and c.get("source", "human") == "human"
+            str(c["correction_id"])
+            for c in existing
+            if pages_by_num
+            and int(c["page_number"]) == pnum
+            and c.get("source", "human") == "human"
+            and str(c["correction_id"]) in matched_ids
         ]
         rec = record_page_proof(
             book_id,

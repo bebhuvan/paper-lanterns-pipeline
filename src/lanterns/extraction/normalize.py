@@ -11,8 +11,9 @@ Handles:
 
 from __future__ import annotations
 
+from bisect import bisect_right
+from collections.abc import Iterable
 import re
-from collections import Counter
 from typing import Any, cast
 
 from lanterns.core.models import (
@@ -30,7 +31,9 @@ from lanterns.core.models import (
 )
 from lanterns.core.tags import (
     SYMBOL_NOTE_LABELS,
+    book_uses_numeric_fnref,
     extract_inline_markers,
+    has_unescapable_html_entity,
     normalize_note_label,
     parse_tagged_text,
     promote_bare_symbol_in_tagged,
@@ -38,30 +41,27 @@ from lanterns.core.tags import (
 from lanterns.core.unicode_norm import (
     CONTROL_CHARS_WARNING,
     is_binder_signature,
+    is_valid_printed_folio,
     normalize_diplomatic_text,
     strip_control_chars,
+    strip_scanline_markers,
 )
+from lanterns.extraction.line_wraps import starts_lowercase
 
-_INLINE_SCANLINE_MARKER_RE = re.compile(r"(?<!\n)[ \t]*\[L\d{1,3}\][ \t]*")
-_LEADING_SCANLINE_MARKER_RE = re.compile(r"(?m)^[ \t]*\[L\d{1,3}\][ \t]*")
-_TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
-_LEADING_PLAIN_SYMBOL_RE = re.compile(r"^\s*([*†‡§‖¶]{1,2})\s+\S")
+_TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶", "★", "✱", "✳", "﹡", "＊", "☆"})
+_LEADING_PLAIN_SYMBOL_RE = re.compile(r"^\s*([*†‡§‖¶★✱✳﹡＊☆]{1,2})\s+\S")
 _LEADING_NOTE_MARKER_RE = re.compile(
-    r"^\s*(?:<(?:sup|fnref)>\s*([*†‡§‖¶]+|\d+|[a-zA-Z])\s*</(?:sup|fnref)>|([*†‡§‖¶]+|\d+[.)](?=\s)|[a-zA-Z]\)))\s*"
+    r"^\s*(?:<(?:sup|fnref)>\s*([*†‡§‖¶★✱✳﹡＊☆]+|\d+|[a-zA-Z])\s*</(?:sup|fnref)>"
+    r"|\(\s*([*†‡§‖¶★✱✳﹡＊☆]+|\d+|[a-zA-Z])\s*\)"
+    r"|\[\s*([*†‡§‖¶★✱✳﹡＊☆]+|\d+|[a-zA-Z])\s*\]"
+    r"|([*†‡§‖¶★✱✳﹡＊☆]+|\d+[.)](?=\s)|[a-zA-Z]\)))\s*"
 )
 _LABEL_TAG_RE = re.compile(r"</?(?:fnref|sup|sub|i|b|sc|unclear)>", re.IGNORECASE)
+_FOLIO_NUM_PREFIX_RE = re.compile(r"^(?:page|p\.?)\s*", re.IGNORECASE)
+_UNNUMBERED_LEAF_TYPES = frozenset({"illustration", "facsimile_plate", "caption"})
 _LINE_BREAK_EPISTOLARY_TYPES = frozenset(
     {"dateline", "salutation", "valediction", "signature", "address_block", "verse", "epigraph"}
 )
-
-
-def strip_scanline_markers(text: str) -> str:
-    """Strip anti-recitation `[L01]`..`[L999]` markers while preserving `\\n` line breaks."""
-    if "[L" not in text:
-        return text
-    cleaned = _LEADING_SCANLINE_MARKER_RE.sub("", text)
-    cleaned = _INLINE_SCANLINE_MARKER_RE.sub("\n", cleaned)
-    return _LEADING_SCANLINE_MARKER_RE.sub("", cleaned).strip("\n")
 
 
 def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
@@ -74,7 +74,8 @@ def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
     if "," in raw:
         parts = [p.strip().strip("()[]").rstrip(".") for p in raw.split(",") if p.strip()]
         if len(parts) >= 2 and all(
-            p in _TYPO_FN_SYMBOLS or (p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha()) for p in parts
+            p in _TYPO_FN_SYMBOLS or (p.isascii() and p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha())
+            for p in parts
         ):
             return tuple(dict.fromkeys(parts))
     cleaned = raw.strip("()[]").rstrip(".")
@@ -92,28 +93,197 @@ def canonicalize_footnote_label(
     if continues_from_prev and not note_label:
         return None
     bare = _LABEL_TAG_RE.sub("", normalize_diplomatic_text(str(note_label or ""))).strip().strip("\"'“”‘’")
-    bare = bare.strip("()[]").rstrip(".")
+    bare = normalize_note_label(bare.strip("()[]").rstrip("."))
     txt = (plain_text or "").strip()
     m_sym = _LEADING_PLAIN_SYMBOL_RE.match(txt)
     if m_sym and not txt.startswith("* *"):
-        lead_sym = m_sym.group(1)
+        lead_sym = normalize_note_label(m_sym.group(1))
         if not bare or (bare != lead_sym and not bare.isdigit()):
             return lead_sym
     if bare:
         return bare
-    if not continues_from_prev and tagged_text:
-        m_lead = _LEADING_NOTE_MARKER_RE.match(tagged_text)
+    if not continues_from_prev and (tagged_text or txt):
+        m_lead = _LEADING_NOTE_MARKER_RE.match(tagged_text or txt)
         if m_lead:
-            inferred = (m_lead.group(1) or m_lead.group(2) or "").strip("(). ")
-            return inferred or None
+            inferred = next((g for g in m_lead.groups() if g), "").strip("().[] ")
+            return normalize_note_label(inferred) or None
     return None
+
+
+def _clamp_axis_pair(lo: int, hi: int) -> tuple[int, int]:
+    a, b = min(lo, hi), max(lo, hi)
+    if b > a:
+        return a, b
+    return (a, a + 1) if b < 1000 else (999, 1000)
 
 
 def _normalize_bbox(raw_bbox: Any) -> list[int]:
     if isinstance(raw_bbox, list) and len(raw_bbox) == 4:
         vals = [max(0, min(1000, int(v))) for v in raw_bbox]
-        return [min(vals[0], vals[2]), min(vals[1], vals[3]), max(vals[0], vals[2]), max(vals[1], vals[3])]
+        x0, x1 = _clamp_axis_pair(vals[0], vals[2])
+        y0, y1 = _clamp_axis_pair(vals[1], vals[3])
+        return [x0, y0, x1, y1]
     return [0, 0, 1000, 1000]
+
+
+def _two_column_axis_vote(blocks: list[BlockIR]) -> str | None:
+    left = [b for b in blocks if b.alignment == "two_column_left" and b.bbox != [0, 0, 1000, 1000]]
+    right = [b for b in blocks if b.alignment == "two_column_right" and b.bbox != [0, 0, 1000, 1000]]
+    if len(left) < 2 or len(right) < 2:
+        return None
+    mx_l = sum((b.bbox[0] + b.bbox[2]) / 2 for b in left) / len(left)
+    mx_r = sum((b.bbox[0] + b.bbox[2]) / 2 for b in right) / len(right)
+    my_l = sum((b.bbox[1] + b.bbox[3]) / 2 for b in left) / len(left)
+    my_r = sum((b.bbox[1] + b.bbox[3]) / 2 for b in right) / len(right)
+    if (my_r - my_l) > 220 and (my_r - my_l) > abs(mx_r - mx_l) * 1.5:
+        return "transposed"
+    if (mx_r - mx_l) > 220 and (mx_r - mx_l) > abs(my_r - my_l) * 1.5:
+        return "upright"
+    return None
+
+
+def _single_line_aspect_counts(blocks: list[BlockIR]) -> tuple[int, int]:
+    upright_lines, transposed_lines = 0, 0
+    for blk in blocks:
+        if blk.bbox == [0, 0, 1000, 1000] or "\n" in blk.plain_text:
+            continue
+        if blk.type in {"running_header", "folio", "margin_note", "illustration", "facsimile_plate", "table_row"}:
+            continue
+        if not (20 <= len(blk.plain_text.strip()) <= 95):
+            continue
+        w = max(1, blk.bbox[2] - blk.bbox[0])
+        h = max(1, blk.bbox[3] - blk.bbox[1])
+        if w > h * 2.5 and w >= 150:
+            upright_lines += 1
+        elif h > w * 2.5 and h >= 150:
+            transposed_lines += 1
+    return upright_lines, transposed_lines
+
+
+def _strip_aspect_counts(blocks: list[BlockIR]) -> tuple[int, int]:
+    upright_strips, transposed_strips = 0, 0
+    for blk in blocks:
+        if blk.bbox == [0, 0, 1000, 1000] or len(blk.bbox) != 4:
+            continue
+        if blk.type in {"running_header", "folio", "margin_note", "illustration", "facsimile_plate", "table_row"}:
+            continue
+        w = max(1, blk.bbox[2] - blk.bbox[0])
+        h = max(1, blk.bbox[3] - blk.bbox[1])
+        if h <= 200 and w >= 250 and w >= h * 2.0:
+            upright_strips += 1
+        elif w <= 200 and h >= 250 and h >= w * 2.0:
+            transposed_strips += 1
+    return upright_strips, transposed_strips
+
+
+def _is_unambiguously_upright_furniture(blk: BlockIR) -> bool:
+    if len(blk.bbox) != 4 or blk.bbox == [0, 0, 1000, 1000]:
+        return False
+    x0, y0, x1, y1 = blk.bbox
+    w, h = max(1, x1 - x0), max(1, y1 - y0)
+    if blk.type == "running_header":
+        return y1 <= 200 and w > h * 1.5
+    if blk.type == "folio":
+        return (y1 <= 160 or y0 >= 840) and w >= h
+    return False
+
+
+def _furniture_axis_vote(blocks: list[BlockIR]) -> tuple[int, int]:
+    upright_furn, transposed_furn = 0, 0
+    for blk in blocks:
+        if blk.bbox == [0, 0, 1000, 1000] or len(blk.bbox) != 4:
+            continue
+        x0, y0, x1, y1 = blk.bbox
+        w, h = max(1, x1 - x0), max(1, y1 - y0)
+        if blk.type == "running_header":
+            if y1 <= 200 and w > h * 1.5:
+                upright_furn += 1
+            elif x1 <= 200 and h > w * 1.5:
+                transposed_furn += 1
+        elif blk.type == "footnote":
+            if y0 >= 550 and w >= 150 and w > h * 1.5:
+                upright_furn += 1
+            elif x0 >= 550 and h >= 150 and h > w * 1.5 and y0 < 400:
+                transposed_furn += 1
+        elif blk.type == "folio":
+            if (y1 <= 160 or y0 >= 840) and (x1 > 180 and x0 < 820):
+                upright_furn += 1
+            elif (x1 <= 160 or x0 >= 840) and (180 < y0 < 820):
+                transposed_furn += 1
+    return upright_furn, transposed_furn
+
+
+def _reading_order_axis_vote(blocks: list[BlockIR]) -> tuple[bool, bool]:
+    seq = [
+        b
+        for b in blocks
+        if b.bbox != [0, 0, 1000, 1000]
+        and b.type not in {"margin_note", "illustration", "facsimile_plate", "folio", "running_header"}
+        and b.alignment not in {"two_column_left", "two_column_right"}
+    ]
+    if len(seq) < 4:
+        return False, False
+    x0s = [b.bbox[0] for b in seq]
+    y0s = [b.bbox[1] for b in seq]
+    pairs = len(seq) - 1
+    x_adv = sum(1 for i in range(pairs) if x0s[i + 1] - x0s[i] > 15)
+    x_rev = sum(1 for i in range(pairs) if x0s[i + 1] - x0s[i] < -20)
+    y_adv = sum(1 for i in range(pairs) if y0s[i + 1] - y0s[i] > 15)
+    y_rev = sum(1 for i in range(pairs) if y0s[i + 1] - y0s[i] < -20)
+    x_rng, y_rng = max(x0s) - min(x0s), max(y0s) - min(y0s)
+    transposed = x_adv >= 3 and x_adv >= y_adv * 2 and x_rev <= 1 and x_rng >= 300 and y_rng <= 260
+    upright = y_adv >= 3 and y_adv >= x_adv * 2 and y_rev <= 1 and y_rng >= 300 and x_rng <= 260
+    return upright, transposed
+
+
+def repair_transposed_page_bboxes(blocks: list[BlockIR]) -> tuple[list[BlockIR], bool]:
+    """Detect and repair page-wide `[y0, x0, y1, x1]` transposed bboxes with near-zero false positives."""
+    valid = [b for b in blocks if len(b.bbox) == 4 and b.bbox != [0, 0, 1000, 1000]]
+    if len(valid) < 2:
+        return blocks, False
+    two_col = _two_column_axis_vote(blocks)
+    if two_col == "upright":
+        return blocks, False
+    up_lines, tr_lines = _single_line_aspect_counts(blocks)
+    if up_lines > 0:
+        return blocks, False
+    up_strips, tr_strips = _strip_aspect_counts(blocks)
+    if up_strips > 0:
+        return blocks, False
+    up_furn, tr_furn = _furniture_axis_vote(blocks)
+    up_order, tr_order = _reading_order_axis_vote(blocks)
+    if up_order and not tr_order:
+        return blocks, False
+    strong_content_tr = (
+        two_col == "transposed"
+        or (tr_lines >= 2 and up_lines == 0)
+        or (tr_strips >= 2 and up_strips == 0)
+        or tr_order
+    )
+    if up_furn > 0 and tr_furn == 0 and not strong_content_tr:
+        return blocks, False
+    ev_score = (
+        int(tr_furn > up_furn)
+        + int(tr_furn >= 2 and up_furn == 0)
+        + int(tr_order)
+        + int(tr_lines >= 1)
+        + int(tr_lines >= 2 and up_lines == 0)
+        + int(tr_strips >= 1)
+        + int(tr_strips >= 2 and up_strips == 0)
+    )
+    if not (two_col == "transposed" or ev_score >= 3 or (ev_score >= 2 and (tr_furn > up_furn or tr_order or tr_lines >= 2))):
+        return blocks, False
+    swapped = [
+        b
+        if _is_unambiguously_upright_furniture(b)
+        else (
+            b.model_copy(update={"bbox": _normalize_bbox([b.bbox[1], b.bbox[0], b.bbox[3], b.bbox[2]])})
+            if len(b.bbox) == 4 and b.bbox != [0, 0, 1000, 1000]
+            else b
+        )
+        for b in blocks
+    ]
+    return swapped, True
 
 
 def _normalize_cells(raw_cells: Any, btype: str) -> list[TableCell] | None:
@@ -134,7 +304,22 @@ def _normalize_cells(raw_cells: Any, btype: str) -> list[TableCell] | None:
     return cells or None
 
 
-def sort_two_column_blocks(blocks: list[BlockIR]) -> list[BlockIR]:
+def _column_divider_side(blk: BlockIR) -> str | None:
+    if blk.alignment in {"two_column_left", "two_column_right"}:
+        return blk.alignment
+    if blk.type in FURNITURE_BLOCK_TYPES or len(blk.bbox) != 4 or blk.bbox == [0, 0, 1000, 1000]:
+        return None
+    stripped = blk.plain_text.strip()
+    is_short_divider = len(stripped) <= 4 or (blk.type == "heading" and len(stripped) <= 24)
+    if not is_short_divider:
+        return None
+    x0, _, x1, _ = blk.bbox
+    if (x1 - x0) >= 420 or (x0 < 450 and x1 > 550):
+        return None
+    return "two_column_left" if (x0 + x1) / 2 < 500 else "two_column_right"
+
+
+def sort_two_column_blocks(blocks: list[BlockIR], *, preserve_ids: bool = False) -> list[BlockIR]:
     """Order `two_column_left` runs before `two_column_right` runs ONLY when explicit two-column alignments appear.
 
     Single-column pages (including right-aligned datelines, cascading valedictions, and signatures)
@@ -152,15 +337,17 @@ def sort_two_column_blocks(blocks: list[BlockIR]) -> list[BlockIR]:
             idx += 1
             continue
         end = idx
-        while end < total and blocks[end].alignment in {"two_column_left", "two_column_right"}:
+        while end < total and _column_divider_side(blocks[end]) is not None:
             end += 1
+        while end > idx + 1 and blocks[end - 1].alignment not in {"two_column_left", "two_column_right"}:
+            end -= 1
         col_slice = blocks[idx:end]
         left_col = sorted(
-            (b for b in col_slice if b.alignment == "two_column_left"),
+            (b for b in col_slice if _column_divider_side(b) == "two_column_left"),
             key=lambda b: (b.bbox[1], b.reading_order),
         )
         right_col = sorted(
-            (b for b in col_slice if b.alignment == "two_column_right"),
+            (b for b in col_slice if _column_divider_side(b) == "two_column_right"),
             key=lambda b: (b.bbox[1], b.reading_order),
         )
         reordered.extend(left_col)
@@ -169,15 +356,10 @@ def sort_two_column_blocks(blocks: list[BlockIR]) -> list[BlockIR]:
 
     final_blocks: list[BlockIR] = []
     for order_idx, blk in enumerate(reordered):
-        page_num = blk.page_number
-        final_blocks.append(
-            blk.model_copy(
-                update={
-                    "reading_order": order_idx,
-                    "block_id": f"p{page_num:04d}-b{order_idx + 1:04d}",
-                }
-            )
-        )
+        updates: dict[str, Any] = {"reading_order": order_idx}
+        if not preserve_ids:
+            updates["block_id"] = f"p{blk.page_number:04d}-b{order_idx + 1:04d}"
+        final_blocks.append(blk.model_copy(update=updates))
     return final_blocks
 
 
@@ -354,7 +536,8 @@ def normalize_wire_to_page_ir(
         if w not in warnings:
             warnings.append(w)
 
-    ordered_blocks = _promote_bare_symbol_callouts(sort_two_column_blocks(built_blocks))
+    repaired_blocks, _ = repair_transposed_page_bboxes(built_blocks)
+    ordered_blocks = _promote_bare_symbol_callouts(sort_two_column_blocks(repaired_blocks))
     return PageIR(
         page_number=page_number,
         printed_folio=printed_folio,
@@ -372,54 +555,187 @@ def normalize_wire_to_page_ir(
     )
 
 
+def _parse_arabic_folio(folio_text: str | None, page_number: int) -> int | None:
+    if not folio_text or not is_valid_printed_folio(folio_text, page_number):
+        return None
+    stripped = folio_text.strip().strip(" []().—–-")
+    cleaned = _FOLIO_NUM_PREFIX_RE.sub("", stripped).strip(" []().—–-")
+    return int(cleaned) if cleaned.isascii() and cleaned.isdigit() else None
+
+
+def _outlier_anchor_pnums(anchors: list[tuple[int, int]]) -> set[int]:
+    bad: set[int] = set()
+    n = len(anchors)
+    if n < 3:
+        return bad
+    # Pass 1: Bracketed continuity check catches 1-3 consecutive misread anchors without blaming clean endpoints
+    for l_idx in range(n - 2):
+        p_l, f_l = anchors[l_idx]
+        for r_idx in range(l_idx + 2, min(n, l_idx + 5)):
+            p_r, f_r = anchors[r_idx]
+            if f_l < f_r and (p_r - p_l) <= 16 and (f_r - f_l) == (p_r - p_l):
+                for m_idx in range(l_idx + 1, r_idx):
+                    p_m, f_m = anchors[m_idx]
+                    if f_m != f_l + (p_m - p_l):
+                        bad.add(p_m)
+    rem = [a for a in anchors if a[0] not in bad]
+    m = len(rem)
+    if m < 3:
+        return bad
+    # Pass 2: Local 3-point monotonicity check over remaining anchors
+    for i, (pnum, fv) in enumerate(rem):
+        if 0 < i < m - 1:
+            f_prev, f_next = rem[i - 1][1], rem[i + 1][1]
+            if f_prev < f_next and (fv <= f_prev or fv >= f_next):
+                bad.add(pnum)
+        elif i == 0 and rem[1][1] < rem[2][1] and fv >= rem[1][1]:
+            bad.add(pnum)
+        elif i == m - 1 and rem[-3][1] < rem[-2][1] and fv <= rem[-2][1]:
+            bad.add(pnum)
+    return bad
+
+
+def _book_uses_top_folios(pages: list[PageIR]) -> bool:
+    top_n, bot_n = 0, 0
+    for p in pages:
+        if p.failed_closed:
+            continue
+        for b in p.blocks:
+            if b.type == "folio" and len(b.bbox) == 4 and _parse_arabic_folio(b.plain_text, p.page_number) is not None:
+                if b.bbox[1] < 250:
+                    top_n += 1
+                elif b.bbox[1] >= 850:
+                    bot_n += 1
+    return top_n >= 3 and top_n > bot_n * 2
+
+
+def _has_grounded_arabic_folio(page: PageIR, fval: int, *, ignore_bottom_sig: bool = False) -> bool:
+    return any(
+        b.type == "folio"
+        and _parse_arabic_folio(b.plain_text, page.page_number) == fval
+        and not (ignore_bottom_sig and len(b.bbox) == 4 and b.bbox[1] >= 850)
+        for b in page.blocks
+    )
+
+
+def _is_unnumbered_leaf(page: PageIR) -> bool:
+    if "blank_page" in page.warning_codes:
+        return True
+    content = [b for b in page.blocks if b.type not in FURNITURE_BLOCK_TYPES]
+    return not content or all(b.type in _UNNUMBERED_LEAF_TYPES for b in content)
+
+
+def _set_page_folio(page: PageIR, folio_str: str | None) -> PageIR:
+    upd_blocks = [
+        b.model_copy(update={"printed_folio": folio_str}) if b.printed_folio != folio_str else b for b in page.blocks
+    ]
+    return page.model_copy(update={"printed_folio": folio_str, "blocks": upd_blocks})
+
+
+def _is_contradicted_ungrounded_folio(
+    pnum: int,
+    fval: int,
+    anchor_pnums: list[int],
+    anchors: list[tuple[int, int]],
+) -> bool:
+    pos = bisect_right(anchor_pnums, pnum)
+    left = anchors[pos - 1] if pos > 0 else None
+    right = anchors[pos] if pos < len(anchors) else None
+    if left is not None and right is not None and left[1] < right[1]:
+        p_l, f_l = left
+        p_r, f_r = right
+        if (p_r - p_l) <= 16 and (f_r - f_l) == (p_r - p_l) and fval != f_l + (pnum - p_l):
+            return True
+        if fval <= f_l or fval >= f_r:
+            return True
+    if left is None and right is not None and fval >= right[1]:
+        return True
+    if right is None and left is not None and fval <= left[1]:
+        return True
+    return False
+
+
 def solve_monotonic_folios(pages: list[PageIR]) -> list[PageIR]:
-    """Interpolate missing Arabic folios on unnumbered chapter/part openings while preserving printed Roman/Arabic folios."""
-    arabic_obs: dict[int, int] = {}
+    """Sanitize invalid/ungrounded outlier folios and interpolate unnumbered gaps strictly via local brackets."""
+    ignore_bottom_sig = _book_uses_top_folios(pages)
+    sanitized: list[PageIR] = []
     for page in pages:
         if page.failed_closed or not page.printed_folio:
+            sanitized.append(page)
             continue
-        clean = re.sub(r"^(?:p\.?|page)\s*", "", page.printed_folio.strip(), flags=re.IGNORECASE).strip(" []().—–-")
-        if clean.isdigit():
-            arabic_obs[page.page_number] = int(clean)
-
-    if len(arabic_obs) < 3:
-        return pages
-
-    offsets = Counter(pnum - fval for pnum, fval in arabic_obs.items())
-    dominant_offset, dom_count = offsets.most_common(1)[0]
-    if dom_count < 2:
-        return pages
-    first_arabic = min(arabic_obs)
-    last_arabic = max(arabic_obs)
-
-    updated_pages: list[PageIR] = []
-    for page in pages:
-        has_content = any(b.type not in FURNITURE_BLOCK_TYPES for b in page.blocks)
-        if (
-            page.failed_closed
-            or page.printed_folio
-            or page.page_number < first_arabic
-            or page.page_number > last_arabic
-            or "blank_page" in page.warning_codes
-            or not has_content
+        if not is_valid_printed_folio(page.printed_folio, page.page_number):
+            sanitized.append(_set_page_folio(page, None))
+            continue
+        fval = _parse_arabic_folio(page.printed_folio, page.page_number)
+        if fval is not None and _is_unnumbered_leaf(page) and not _has_grounded_arabic_folio(
+            page, fval, ignore_bottom_sig=ignore_bottom_sig
         ):
-            updated_pages.append(page)
+            sanitized.append(_set_page_folio(page, None))
             continue
-        inferred = page.page_number - dominant_offset
-        if inferred < 1:
-            updated_pages.append(page)
-            continue
-        folio_str = str(inferred)
-        upd_blocks = [b.model_copy(update={"printed_folio": folio_str}) for b in page.blocks]
-        updated_pages.append(page.model_copy(update={"printed_folio": folio_str, "blocks": upd_blocks}))
-    return updated_pages
+        sanitized.append(page)
+
+    raw_anchors = sorted(
+        (p.page_number, fv)
+        for p in sanitized
+        if not p.failed_closed
+        and (fv := _parse_arabic_folio(p.printed_folio, p.page_number)) is not None
+        and _has_grounded_arabic_folio(p, fv, ignore_bottom_sig=ignore_bottom_sig)
+    )
+    outlier_pnums = _outlier_anchor_pnums(raw_anchors)
+    anchors = [a for a in raw_anchors if a[0] not in outlier_pnums]
+    if anchors:
+        anchor_pnums = [pnum for pnum, _ in anchors]
+        cleared: list[PageIR] = []
+        for page in sanitized:
+            fv = _parse_arabic_folio(page.printed_folio, page.page_number)
+            if (
+                not page.failed_closed
+                and fv is not None
+                and not _has_grounded_arabic_folio(page, fv, ignore_bottom_sig=ignore_bottom_sig)
+                and _is_contradicted_ungrounded_folio(page.page_number, fv, anchor_pnums, anchors)
+            ):
+                cleared.append(_set_page_folio(page, None))
+            else:
+                cleared.append(page)
+        sanitized = cleared
+
+    obs = sorted(
+        (p.page_number, fv)
+        for p in sanitized
+        if not p.failed_closed
+        and p.page_number not in outlier_pnums
+        and (fv := _parse_arabic_folio(p.printed_folio, p.page_number)) is not None
+    )
+    inferred_map: dict[int, str] = {}
+    for (p_l, f_l), (p_r, f_r) in zip(obs, obs[1:]):
+        if 1 < (p_r - p_l) <= 16 and (f_r - f_l) == (p_r - p_l):
+            for p_i in range(p_l + 1, p_r):
+                inferred_map[p_i] = str(f_l + (p_i - p_l))
+
+    out: list[PageIR] = []
+    for page in sanitized:
+        if (
+            not page.failed_closed
+            and not page.printed_folio
+            and not _is_unnumbered_leaf(page)
+            and page.page_number in inferred_map
+        ):
+            out.append(_set_page_folio(page, inferred_map[page.page_number]))
+        else:
+            out.append(page)
+    return out
 
 
-def promote_page_symbol_callouts(pages: list[PageIR]) -> list[PageIR]:
+def promote_page_symbol_callouts(
+    pages: list[PageIR],
+    *,
+    protected_pages: set[int] | None = None,
+) -> list[PageIR]:
     """Promote bare page-level symbol callouts (`*`, `†`, `‡`, ...) matching attested footnotes."""
+    protected = frozenset(protected_pages or ())
     promoted_pages: list[PageIR] = []
     for page in pages:
-        if page.failed_closed:
+        if page.failed_closed or page.page_number in protected:
             promoted_pages.append(page)
             continue
         existing_sups: set[str] = set()
@@ -484,17 +800,357 @@ def propagate_page_folios(pages: list[PageIR]) -> list[PageIR]:
         ]
         updated_pages.append(page.model_copy(update={"printed_folio": folio, "blocks": eff_blocks}))
     for idx, pg in enumerate(updated_pages[:-1]):
-        if not pg.printed_folio and (updated_pages[idx + 1].printed_folio or "").strip() == "2":
+        if (
+            not pg.printed_folio
+            and (updated_pages[idx + 1].printed_folio or "").strip() == "2"
+            and not _is_unnumbered_leaf(pg)
+            and not any(b.type == "imprint" for b in pg.blocks)
+            and any(
+                b.type in {"body", "heading", "letter_header", "salutation", "dateline", "editorial", "blockquote", "verse"}
+                for b in pg.blocks
+            )
+        ):
             eff_blks = [b.model_copy(update={"printed_folio": "1"}) for b in pg.blocks]
             updated_pages[idx] = pg.model_copy(update={"printed_folio": "1", "blocks": eff_blks})
     return updated_pages
 
 
+def _reparse_block_entities(blk: BlockIR) -> BlockIR:
+    updates: dict[str, Any] = {}
+    if has_unescapable_html_entity(blk.tagged_text) or has_unescapable_html_entity(blk.plain_text):
+        ct, cp, csp = parse_tagged_text(blk.tagged_text)
+        updates["tagged_text"] = ct
+        updates["plain_text"] = cp
+        updates["spans"] = csp
+    if blk.cells and any(has_unescapable_html_entity(c.text) for c in blk.cells):
+        updates["cells"] = [
+            c.model_copy(update={"text": parse_tagged_text(c.text)[0].strip()})
+            if has_unescapable_html_entity(c.text)
+            else c
+            for c in blk.cells
+        ]
+    return blk.model_copy(update=updates) if updates else blk
+
+
+_COMPLETE_SENTENCE_SALUTATION_RE = re.compile(
+    r"(?:[—–]|--)\s*[^\W\d_]+(?:"
+    r"(?:\s+(?:[^\W\d_]|[,;:.!?()'\"“”‘’—–-])+){6,}[.!?][\"'”’)]*"
+    r"|[\s\S]*?[.!?]\s+[^\W\d_]+(?:\s+(?:[^\W\d_]|[,;:.!?()'\"“”‘’—–-])+){4,}[,;:]"
+    r")\s*$"
+)
+_CLOSER_OR_BOUNDARY_TYPES = frozenset(
+    {"valediction", "signature", "postscript", "address_block", "ornamental_break", "editorial", "letter_header"}
+)
+
+
+def _promote_runin_sentence_salutations(blocks: list[BlockIR]) -> list[BlockIR]:
+    non_furn = [(i, b) for i, b in enumerate(blocks) if b.type not in FURNITURE_BLOCK_TYPES and b.type != "footnote"]
+    to_promote: set[int] = set()
+    for pos, (orig_i, blk) in enumerate(non_furn):
+        if blk.type != "salutation" or not _COMPLETE_SENTENCE_SALUTATION_RE.search(blk.plain_text):
+            continue
+        nxt = non_furn[pos + 1][1] if pos + 1 < len(non_furn) else None
+        if nxt is None or nxt.epistolary_transition == "starts_new_letter" or nxt.type in _CLOSER_OR_BOUNDARY_TYPES:
+            to_promote.add(orig_i)
+    if not to_promote:
+        return blocks
+    return [
+        b.model_copy(update={"type": "body", "line_breaks_preserved": False}) if i in to_promote else b
+        for i, b in enumerate(blocks)
+    ]
+
+
+def _repair_page_geometry_and_entities(page: PageIR) -> PageIR:
+    if page.failed_closed:
+        return page
+    normed = [
+        b.model_copy(update={"bbox": _normalize_bbox(b.bbox)}) if _normalize_bbox(b.bbox) != b.bbox else b
+        for b in page.blocks
+    ]
+    repaired_blks, was_transposed = repair_transposed_page_bboxes(normed)
+    if was_transposed and any(b.alignment in {"two_column_left", "two_column_right"} for b in repaired_blks):
+        repaired_blks = sort_two_column_blocks(repaired_blks, preserve_ids=True)
+    final_blks = _promote_runin_sentence_salutations([_reparse_block_entities(b) for b in repaired_blks])
+    return page.model_copy(update={"blocks": final_blks})
+
+
+def _infer_explicit_leading_note_label(tagged_text: str) -> str | None:
+    if not tagged_text:
+        return None
+    m_lead = _LEADING_NOTE_MARKER_RE.match(tagged_text)
+    if not m_lead:
+        return None
+    inferred = next((g for g in m_lead.groups() if g), "").strip("().[] ")
+    return normalize_note_label(inferred) or None
+
+
+def _repair_page_footnote_labels(
+    page: PageIR,
+    *,
+    allow_legacy_sup: bool,
+    locked_note_label_block_ids: frozenset[str] = frozenset(),
+) -> PageIR:
+    if page.failed_closed:
+        return page
+    page_callouts = {
+        normalize_note_label(m)
+        for blk in page.blocks
+        if blk.type not in FURNITURE_BLOCK_TYPES and blk.type != "footnote"
+        for m in extract_inline_markers(blk.tagged_text, allow_legacy_sup=allow_legacy_sup)
+    }
+    new_blocks: list[BlockIR] = []
+    changed = False
+    for blk in page.blocks:
+        if blk.type != "footnote" or blk.block_id in locked_note_label_block_ids:
+            new_blocks.append(blk)
+            continue
+        new_lbl = normalize_note_label(blk.note_label) if blk.note_label else blk.note_label
+        if not new_lbl and not blk.continues_from_prev:
+            new_lbl = _infer_explicit_leading_note_label(blk.tagged_text)
+        elif new_lbl and new_lbl.isdigit() and new_lbl not in page_callouts:
+            txt = (blk.plain_text or "").strip()
+            m_sym = _LEADING_PLAIN_SYMBOL_RE.match(txt)
+            if m_sym and not txt.startswith("* *"):
+                sym_norm = normalize_note_label(m_sym.group(1))
+                if sym_norm in page_callouts:
+                    new_lbl = sym_norm
+        if new_lbl != blk.note_label:
+            changed = True
+            new_blocks.append(blk.model_copy(update={"note_label": new_lbl}))
+        else:
+            new_blocks.append(blk)
+    return page.model_copy(update={"blocks": new_blocks}) if changed else page
+
+
+_OPEN_STREAM_TERM_RE = re.compile(r'[.!?…:;—–]["\'”’)\]\s]*$')
+_NON_TEXT_FOOTNOTE_TAIL_TYPES = frozenset({"footnote", "ornamental_break", "illustration", "facsimile_plate", "caption"})
+_DUAL_STREAM_MAIN_TYPES = frozenset({"body", "editorial", "blockquote"})
+
+
+def _ends_open_stream(blk: BlockIR) -> bool:
+    if blk.continues_to_next:
+        return True
+    txt = blk.plain_text.strip() if blk.plain_text else ""
+    if not txt:
+        return False
+    return not bool(_OPEN_STREAM_TERM_RE.search(txt))
+
+
+def _reconcile_same_page_footnote_tail(page: PageIR) -> PageIR:
+    if any(b.alignment in {"two_column_left", "two_column_right"} for b in page.blocks):
+        return page
+    content_idx = [i for i, b in enumerate(page.blocks) if b.type not in FURNITURE_BLOCK_TYPES and b.type != "margin_note"]
+    first_fn_pos = next((pos for pos, i in enumerate(content_idx) if page.blocks[i].type == "footnote"), None)
+    if first_fn_pos is None or first_fn_pos == 0:
+        return page
+    above_last = page.blocks[content_idx[first_fn_pos - 1]]
+    if not above_last.continues_to_next:
+        return page
+    tail_targets = {
+        i for i in content_idx[first_fn_pos + 1 :] if page.blocks[i].type not in _NON_TEXT_FOOTNOTE_TAIL_TYPES
+    }
+    if not tail_targets:
+        return page
+    updated = [
+        b.model_copy(update={"type": "footnote", "note_label": None, "epistolary_transition": "none"})
+        if i in tail_targets
+        else b
+        for i, b in enumerate(page.blocks)
+    ]
+    return page.model_copy(update={"blocks": updated})
+
+
+def _find_dual_stream_split_pos(content: list[BlockIR]) -> int | None:
+    for k in range(len(content) - 1):
+        bk, bk1 = content[k], content[k + 1]
+        if bk.type not in _DUAL_STREAM_MAIN_TYPES:
+            continue
+        gap = (bk1.bbox[1] - bk.bbox[3]) if (len(bk.bbox) == 4 and len(bk1.bbox) == 4) else 0
+        if gap >= 20 and (bk1.continues_from_prev or starts_lowercase(bk1.plain_text)):
+            return k
+    return None
+
+
+def _reconcile_cross_page_footnote_spill(page: PageIR) -> PageIR:
+    if any(b.alignment in {"two_column_left", "two_column_right"} for b in page.blocks):
+        return page
+    content_idx = [i for i, b in enumerate(page.blocks) if b.type not in FURNITURE_BLOCK_TYPES and b.type != "margin_note"]
+    content = [page.blocks[i] for i in content_idx]
+    if len(content) < 2 or any(b.type == "footnote" for b in content):
+        return page
+    split_pos = _find_dual_stream_split_pos(content)
+    if split_pos is None:
+        return page
+    main_tail_i = content_idx[split_pos]
+    first_spill_i = content_idx[split_pos + 1]
+    spill_set = {
+        i for i in content_idx[split_pos + 1 :] if page.blocks[i].type not in _NON_TEXT_FOOTNOTE_TAIL_TYPES
+    }
+    new_blocks: list[BlockIR] = []
+    for i, blk in enumerate(page.blocks):
+        if i == main_tail_i and not blk.continues_to_next and _ends_open_stream(blk):
+            new_blocks.append(blk.model_copy(update={"continues_to_next": True}))
+        elif i in spill_set:
+            cont_prev = True if i == first_spill_i else blk.continues_from_prev
+            new_blocks.append(
+                blk.model_copy(
+                    update={
+                        "type": "footnote",
+                        "note_label": None,
+                        "epistolary_transition": "none",
+                        "continues_from_prev": cont_prev,
+                    }
+                )
+            )
+        else:
+            new_blocks.append(blk)
+    return page.model_copy(update={"blocks": new_blocks})
+
+
+def _page_has_dual_open_streams(page: PageIR) -> bool:
+    content = [b for b in page.blocks if b.type not in FURNITURE_BLOCK_TYPES and b.type != "margin_note"]
+    fn_blocks = [b for b in content if b.type == "footnote"]
+    main_blocks = [b for b in content if b.type != "footnote"]
+    return bool(fn_blocks and _ends_open_stream(fn_blocks[-1]) and main_blocks and _ends_open_stream(main_blocks[-1]))
+
+
+def reconcile_dual_stream_footnotes(
+    pages: list[PageIR],
+    *,
+    protected_pages: frozenset[int] = frozenset(),
+) -> list[PageIR]:
+    """Reconcile bottom-zone footnote continuations and unruled multi-page dual-stream footnote spills."""
+    out: list[PageIR] = []
+    prev_pnum: int | None = None
+    prev_dual_open = False
+    for page in pages:
+        if page.failed_closed:
+            out.append(page)
+            prev_pnum = page.page_number
+            prev_dual_open = False
+            continue
+        curr = page
+        if page.page_number not in protected_pages:
+            curr = _reconcile_same_page_footnote_tail(curr)
+            if prev_dual_open and prev_pnum is not None and page.page_number == prev_pnum + 1:
+                curr = _reconcile_cross_page_footnote_spill(curr)
+        out.append(curr)
+        prev_pnum = curr.page_number
+        prev_dual_open = _page_has_dual_open_streams(curr)
+    return out
+
+
+def repair_pages_for_compile(
+    pages: list[PageIR],
+    *,
+    locked_note_label_block_ids: Iterable[str] | None = None,
+    protected_pages: set[int] | None = None,
+) -> list[PageIR]:
+    """Deterministically normalize stored run pages (geometry, entities, fn labels, folios) while keeping human pages immutable."""
+    prot = frozenset(protected_pages or ())
+    locked = frozenset(locked_note_label_block_ids or ())
+    geom_pages = [p if p.page_number in prot else _repair_page_geometry_and_entities(p) for p in pages]
+    allow_legacy_sup = not book_uses_numeric_fnref(geom_pages)
+    labeled_pages = [
+        p
+        if p.page_number in prot
+        else _repair_page_footnote_labels(
+            p,
+            allow_legacy_sup=allow_legacy_sup,
+            locked_note_label_block_ids=locked,
+        )
+        for p in geom_pages
+    ]
+    reconciled = reconcile_dual_stream_footnotes(labeled_pages, protected_pages=prot)
+    solved = solve_monotonic_folios(propagate_page_folios(reconciled))
+    if not prot:
+        return solved
+    orig_by_num = {p.page_number: p for p in pages}
+    return [orig_by_num[p.page_number] if p.page_number in prot else p for p in solved]
+
+
+def _page_has_note_label(notes: list[Any], marker_norm: str) -> bool:
+    return any(normalize_note_label(getattr(fn, "label", None)) == marker_norm for fn in notes)
+
+
+def _match_adjacent_numeric_footnote(
+    marker_norm: str,
+    page_num: int,
+    notes_by_page: dict[int, list[Any]],
+    both_reset: bool,
+) -> Any:
+    if not (marker_norm.isascii() and marker_norm.isdigit() and int(marker_norm) > 1):
+        return None
+    for adj in (page_num - 1, page_num + 1):
+        adj_notes = notes_by_page.get(adj, [])
+        if both_reset and _page_has_note_label(adj_notes, "1"):
+            continue
+        hit = next((fn for fn in adj_notes if normalize_note_label(fn.label) == marker_norm), None)
+        if hit is not None and not (_page_has_note_label(adj_notes, "1") and getattr(hit, "referenced_in_block_ids", None)):
+            return hit
+    return None
+
+
+def match_shared_or_same_page_footnote(
+    marker_norm: str,
+    page_num: int,
+    notes_by_page: dict[int, list[Any]],
+    page_callout_labels: dict[int, Any],
+) -> Any:
+    """Match an already-claimed same-page note or unambiguous adjacent shared note without masking drops."""
+    curr_notes = notes_by_page.get(page_num, [])
+    same_hit = next((fn for fn in curr_notes if normalize_note_label(fn.label) == marker_norm), None)
+    if same_hit is not None:
+        return same_hit
+
+    curr_note_labels = {normalize_note_label(fn.label) for fn in curr_notes if getattr(fn, "label", None)}
+    curr_callouts = set(page_callout_labels.get(page_num, ()))
+    if (num_hit := _match_adjacent_numeric_footnote(marker_norm, page_num, notes_by_page, "1" in curr_note_labels)) is not None:
+        return num_hit
+
+    for adj in (page_num - 1, page_num + 1):
+        adj_notes = notes_by_page.get(adj, [])
+        adj_labels = {normalize_note_label(fn.label) for fn in adj_notes if getattr(fn, "label", None)}
+        if len((curr_callouts - curr_note_labels) & adj_labels) >= 2:
+            hit = next((fn for fn in adj_notes if normalize_note_label(fn.label) == marker_norm), None)
+            if hit is not None:
+                return hit
+
+    if marker_norm in SYMBOL_NOTE_LABELS and not curr_notes:
+        for adj in (page_num + 1, page_num - 1):
+            hit = next((fn for fn in notes_by_page.get(adj, []) if normalize_note_label(fn.label) == marker_norm), None)
+            if hit is not None:
+                return hit
+    return None
+
+
+_SCRIBAL_BASE_RE = re.compile(r"(?:^|[\s(\[\"“‘>])([yYdDsSmMlLnNcC])$")
+
+
+def _is_scribal_contraction_sup(preceding: str, sup_label: str) -> bool:
+    sup_l = sup_label.lower()
+    m = _SCRIBAL_BASE_RE.search(preceding)
+    if m is not None:
+        base = m.group(1)
+        if base in {"y", "Y"} and sup_l in {"e", "t", "u"}:
+            return True
+        if base in {"d", "D"} and sup_l == "o":
+            return True
+        if base in {"S", "M", "L", "N", "C", "D"} and sup_l in {"r", "d", "o", "c"}:
+            return True
+    if sup_l in {"d", "e", "o", "a"} and preceding and preceding[-1].isdigit():
+        return True
+    return False
+
+
 def promote_attested_legacy_sup_callouts(
     pages: list[PageIR],
     footnotes: dict[str, FootnoteItem],
+    *,
+    protected_pages: set[int] | None = None,
 ) -> list[PageIR]:
     """Promote single-letter legacy `<sup>` callouts to `<fnref>` when attested by same/adjacent footnotes."""
+    protected = frozenset(protected_pages or ())
     fns_by_page: dict[int, set[str]] = {}
     for fn in footnotes.values():
         if lbl := normalize_note_label(fn.label):
@@ -513,15 +1169,27 @@ def promote_attested_legacy_sup_callouts(
             for m in extract_inline_markers(b.tagged_text)
         }
         missing = [lbl for lbl in sorted(window - present) if len(lbl) == 1 and lbl.isalpha()]
-        if page.failed_closed or not missing:
+        if page.failed_closed or page.page_number in protected or not missing:
             out.append(page)
             continue
         pat = re.compile(r"<sup>\s*(" + "|".join(re.escape(x) for x in missing) + r")\s*</sup>")
         new_blocks: list[BlockIR] = []
         for blk in page.blocks:
             if blk.type not in FURNITURE_BLOCK_TYPES and blk.type != "footnote" and pat.search(blk.tagged_text):
-                t_str, p_str, sp_list = parse_tagged_text(pat.sub(r"<fnref>\1</fnref>", blk.tagged_text))
-                blk = blk.model_copy(update={"tagged_text": t_str, "plain_text": p_str, "spans": sp_list})
+                raw_text = blk.tagged_text
+                changed = False
+
+                def _repl_sup(m: re.Match[str], src: str = raw_text) -> str:
+                    nonlocal changed
+                    if _is_scribal_contraction_sup(src[: m.start()], m.group(1)):
+                        return m.group(0)
+                    changed = True
+                    return f"<fnref>{m.group(1)}</fnref>"
+
+                replaced = pat.sub(_repl_sup, raw_text)
+                if changed:
+                    t_str, p_str, sp_list = parse_tagged_text(replaced)
+                    blk = blk.model_copy(update={"tagged_text": t_str, "plain_text": p_str, "spans": sp_list})
             new_blocks.append(blk)
         out.append(page.model_copy(update={"blocks": new_blocks}))
     return out

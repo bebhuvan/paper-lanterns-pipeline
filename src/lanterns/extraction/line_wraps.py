@@ -20,7 +20,7 @@ CONTINUABLE_PROSE_TYPES = frozenset(
     {"body", "blockquote", "editorial", "postscript", "list_item", "index_entry", "salutation"}
 )
 FLOAT_BLOCK_TYPES = frozenset({"illustration", "facsimile_plate", "caption", "margin_note"})
-_COMPAT_PROSE_TYPES = frozenset({"body", "editorial"})
+_COMPAT_PROSE_TYPES = frozenset({"body", "blockquote", "editorial"})
 
 DEHYPHENATABLE_PROSE_TYPES: frozenset[str] = frozenset(
     {"body", "blockquote", "editorial", "postscript", "footnote", "margin_note", "list_item", "index_entry", "toc_entry"}
@@ -34,7 +34,6 @@ _PRODUCTIVE_COMPOUND_PREFIXES = frozenset(
         "self",
         "well",
         "half",
-        "all",
         "vice",
         "quasi",
         "anglo",
@@ -52,11 +51,11 @@ _HYPHENS = r"[-‐­⸗]"
 _INLINE_TAG_NAME = r"(?:i|b|sc|unclear)"
 _TOKEN_RE = re.compile(rf"{_LETTERS}(?:[-‐⸗]{_LETTERS})*")
 _HYPHEN_INSIDE_CLOSE_TAG_RE = re.compile(
-    rf"({_LETTERS})({_HYPHENS})(</{_INLINE_TAG_NAME}>)(?=[ \t]*(?:\n|[ \t]+{_LETTERS}))",
+    rf"({_LETTERS})({_HYPHENS})(</{_INLINE_TAG_NAME}>)(?=[ \t]*\n)",
     re.IGNORECASE,
 )
 _TAGGED_HYPHEN_WRAP_RE = re.compile(
-    rf"({_LETTERS})(</{_INLINE_TAG_NAME}>)?({_HYPHENS})[ \t]*(?:\n[ \t]*|[ \t]+)(<{_INLINE_TAG_NAME}>)?({_LETTERS})",
+    rf"({_LETTERS})(</{_INLINE_TAG_NAME}>)?({_HYPHENS})[ \t]*\n[ \t]*(<{_INLINE_TAG_NAME}>)?({_LETTERS})",
     re.IGNORECASE,
 )
 _ADJACENT_LEFT_HYPHEN_RE = re.compile(rf"{_LETTERS}[-‐⸗](?:</?{_INLINE_TAG_NAME}>)*$", re.IGNORECASE)
@@ -90,7 +89,7 @@ def count_corpus_word_forms(
                     cf = tok.casefold().replace("‐", "-").replace("⸗", "-")
                     if "-" in cf:
                         hyphenated[cf] += 1
-                    elif len(cf) >= 4:
+                    elif len(cf) >= 2:
                         joined[cf] += 1
     if witness_dir is not None:
         wpath_dir = Path(witness_dir)
@@ -100,7 +99,9 @@ def count_corpus_word_forms(
                     clean_line = re.sub(rf"{_LETTERS}{_HYPHENS}\s*$", "", line.rstrip())
                     for tok in _TOKEN_RE.findall(clean_line):
                         cf = tok.casefold().replace("‐", "-").replace("⸗", "-")
-                        if "-" not in cf and len(cf) >= 4:
+                        if "-" in cf:
+                            hyphenated[cf] += 1
+                        elif len(cf) >= 2:
                             joined[cf] += 1
     return joined, hyphenated
 
@@ -111,7 +112,9 @@ def _is_structural_compound(left: str, right: str) -> tuple[bool, str]:
         return True, "cardinal_compound"
     if l_cf in _PRODUCTIVE_COMPOUND_PREFIXES and r_cf not in {"teenth", "tieth"}:
         return True, "prefix_compound"
-    if r_cf in _CLITIC_PARTICLES or l_cf in {"al", "el", "ul", "ud", "mir", "shah"}:
+    if (r_cf in _CLITIC_PARTICLES and (left[:1].isupper() or len(r_cf) == 1)) or (
+        l_cf in {"al", "el", "ul", "ud", "mir", "shah"} and left[:1].isupper()
+    ):
         return True, "clitic_compound"
     if right[:1].isupper() and not left.isupper():
         return True, "capitalized_second_element"
@@ -194,9 +197,6 @@ def _resolve_single_block(
         close_t = match.group(2) or ""
         open_t = match.group(4) or ""
         right = match.group(5)
-        is_inline_space = "\n" not in match.group(0)
-        if is_inline_space and right.casefold() in _SUSPENDED_CONJUNCTIONS:
-            return match.group(0)
         if _has_adjacent_compound_hyphen(prepped, match.start(), match.end()):
             verdict, basis = "keep", "multi_hyphen_compound"
         else:
@@ -215,12 +215,11 @@ def _resolve_single_block(
             if _same_style_boundary(close_t, open_t):
                 return f"{left}{right}"
             return f"{left}{close_t}{open_t}{right}"
-        if is_inline_space and right[:1].isupper():
-            return match.group(0)
         return f"{left}{close_t}-{open_t}{right}"
 
     dehyphenated = _TAGGED_HYPHEN_WRAP_RE.sub(_repl, prepped)
-    unwrapped = re.sub(r"[ \t]*\n[ \t]*", " ", dehyphenated).replace("\xad", "")
+    norm_breaks = re.sub(r"[ \t]*\n(?:[ \t]*\n)+[ \t]*", "\n\n", dehyphenated)
+    unwrapped = re.sub(r"(?<!\n)[ \t]*\n[ \t]*(?!\n)", " ", norm_breaks).replace("\xad", "")
     unwrapped = _resolve_inline_soft_wraps(unwrapped, joined_counts, hyphen_counts)
     if unwrapped == blk.tagged_text:
         return blk
@@ -246,17 +245,20 @@ def _resolve_inline_soft_wraps(
         open_t = match.group("open") or ""
         right = match.group("right")
         if (
-            len(left) < 2
-            or len(right) < 2
+            len(left) < 3
+            or len(right) < 3
             or not left[0].isalpha()
             or not right.islower()
             or _has_adjacent_compound_hyphen(text, match.start(), match.end())
             or _is_structural_compound(left, right)[0]
         ):
             return match.group(0)
-        j_uses = joined_counts[f"{left.casefold()}{right.casefold()}"]
-        h_uses = hyphen_counts[f"{left.casefold()}-{right.casefold()}"]
-        if j_uses >= max(2, h_uses * 2 + 1):
+        l_cf, r_cf = left.casefold(), right.casefold()
+        if joined_counts[l_cf] >= 2 and joined_counts[r_cf] >= 2:
+            return match.group(0)
+        j_uses = joined_counts[f"{l_cf}{r_cf}"]
+        h_uses = hyphen_counts[f"{l_cf}-{r_cf}"]
+        if h_uses <= 1 and j_uses >= max(3, h_uses * 2 + 1):
             if _same_style_boundary(close_t, open_t):
                 return f"{left}{right}"
             return f"{left}{close_t}{open_t}{right}"
@@ -265,29 +267,70 @@ def _resolve_inline_soft_wraps(
     return _INLINE_SOFT_WRAP_RE.sub(_repl_inline, text)
 
 
+def _join_cross_page_hyphen_tags(
+    prefix: str,
+    left_frag: str,
+    joiner: str,
+    closes: str,
+    opens: str,
+    right_frag: str,
+    r_rest: str,
+) -> tuple[str, str]:
+    if _same_style_boundary(closes, opens):
+        matched_close = re.match(rf"^(\s*{re.escape(closes)})(.*)$", r_rest, re.DOTALL | re.IGNORECASE)
+        if matched_close:
+            return f"{prefix}{left_frag}{joiner}{right_frag}{closes}", matched_close.group(2).lstrip()
+        return f"{prefix}{left_frag}{joiner}{right_frag}{closes}", f"{opens}{r_rest.lstrip()}"
+    if closes and not opens:
+        return f"{prefix}{left_frag}{joiner}{closes}{right_frag}", r_rest.lstrip()
+    if opens and not closes:
+        expected_close = f"</{opens[1:-1]}>"
+        matched_close = re.match(rf"^(\s*{re.escape(expected_close)})(.*)$", r_rest, re.DOTALL | re.IGNORECASE)
+        if matched_close:
+            return (
+                f"{prefix}{left_frag}{joiner}{opens}{right_frag}{expected_close}",
+                matched_close.group(2).lstrip(),
+            )
+    return f"{prefix}{left_frag}{joiner}{right_frag}{closes}", f"{opens}{r_rest.lstrip()}"
+
+
 def dedup_or_join_cross_page_tagged(
     left_tagged: str,
     right_tagged: str,
     joined_counts: Counter[str],
     hyphen_counts: Counter[str],
+    *,
+    allow_bare_lowercase: bool = False,
 ) -> tuple[str, str]:
     """Resolve cross-page hyphen joins via `judge_hyphen_wrap` or deduplicate printed catchwords."""
     l_raw = left_tagged.rstrip()
     r_raw = right_tagged.lstrip()
-    hyph_m = re.search(rf"({_LETTERS}){_HYPHENS}((?:</[a-z]+>)*)\s*$", l_raw)
+    hyph_m = re.search(rf"({_LETTERS}){_HYPHENS}((?:</{_INLINE_TAG_NAME}>)*)\s*$", l_raw, re.IGNORECASE)
     word_m = re.match(
-        rf"^((?:<[a-z]+>)*)(?:[“\"‘']\s*)?({_LETTERS})(.*)$",
+        rf"^((?:<{_INLINE_TAG_NAME}>)*)(?:[“\"‘']\s*)?({_LETTERS})(.*)$",
         r_raw,
         re.DOTALL | re.IGNORECASE,
     )
     if hyph_m and word_m and len(hyph_m.group(1)) >= 2 and word_m.group(2)[0].islower():
         left_frag = hyph_m.group(1)
         right_frag = word_m.group(2)
+        if (
+            len(left_frag) >= 4
+            and len(right_frag) > len(left_frag)
+            and right_frag.casefold().startswith(left_frag.casefold())
+        ):
+            return l_raw[: hyph_m.start()].rstrip(), r_raw
         verdict, _ = judge_hyphen_wrap(left_frag, right_frag, joined_counts, hyphen_counts)
         joiner = "" if verdict == "join" else "-"
-        l_new = f"{l_raw[: hyph_m.start()]}{left_frag}{joiner}{right_frag}{hyph_m.group(2)}"
-        r_new = f"{word_m.group(1)}{(word_m.group(3) or '').lstrip()}"
-        return l_new, r_new
+        return _join_cross_page_hyphen_tags(
+            l_raw[: hyph_m.start()],
+            left_frag,
+            joiner,
+            hyph_m.group(2) or "",
+            word_m.group(1) or "",
+            right_frag,
+            word_m.group(3) or "",
+        )
 
     if not hyph_m and l_raw and r_raw:
         l_parts = l_raw.rsplit(None, 1)
@@ -298,10 +341,16 @@ def dedup_or_join_cross_page_tagged(
             if len(r_parts) >= 2 and re.fullmatch(r"[.,;:!?)]+", re.sub(r"</?[a-z]+>", "", r_parts[1])):
                 first_tok = f"{first_tok}{re.sub(r'</?[a-z]+>', '', r_parts[1])}"
             clean_tok = last_tok.strip(".,;:!?()[]\"'“”‘’")
+            tagged_tok = "</" in l_parts[1] and "</" in r_parts[0]
             if (
                 len(clean_tok) >= 4
                 and last_tok == first_tok
-                and (clean_tok[0].isupper() or last_tok != clean_tok or len(clean_tok) >= 5)
+                and (
+                    clean_tok[0].isupper()
+                    or last_tok != clean_tok
+                    or tagged_tok
+                    or (allow_bare_lowercase and len(clean_tok) >= 5)
+                )
             ):
                 return l_parts[0], r_raw
 
@@ -312,14 +361,16 @@ def resolve_page_ir_line_wraps(
     pages: list[PageIR],
     *,
     witness_dir: str | Path | None = None,
+    protected_pages: set[int] | None = None,
 ) -> tuple[list[PageIR], dict[str, Any]]:
     """Resolve end-of-line hyphens across `pages`, returning `(updated_pages, wrap_report)`."""
     joined_counts, hyphen_counts = count_corpus_word_forms(pages, witness_dir=witness_dir)
+    protected = frozenset(protected_pages or ())
     decisions: list[dict[str, Any]] = []
     out_pages: list[PageIR] = []
 
     for page in pages:
-        if page.failed_closed or not page.blocks:
+        if page.failed_closed or not page.blocks or page.page_number in protected:
             out_pages.append(page)
             continue
         new_blocks = [_resolve_single_block(blk, joined_counts, hyphen_counts, decisions) for blk in page.blocks]
@@ -336,9 +387,9 @@ def resolve_page_ir_line_wraps(
 
 
 def starts_lowercase(text: str) -> bool:
-    """Return True if the first alphabetic character in `text` is lowercase."""
-    alpha = next((ch for ch in text if ch.isalpha()), "")
-    return bool(alpha and alpha.islower())
+    """Return True if the first alphanumeric character in `text` is a lowercase letter (never `'28th'`/`'2d.'`)."""
+    first = next((ch for ch in text if ch.isalnum()), "")
+    return bool(first and first.isalpha() and first.islower())
 
 
 def _boundary_prose_index(blocks: list[BlockIR], *, from_end: bool) -> int | None:
@@ -351,12 +402,16 @@ def _join_cross_page_pair(
     right_blk: BlockIR,
     joined_counts: Counter[str],
     hyphen_counts: Counter[str],
+    *,
+    allow_bare_lowercase: bool = False,
 ) -> tuple[BlockIR, BlockIR]:
+    compat_type = {left_blk.type, right_blk.type} <= _COMPAT_PROSE_TYPES or (
+        left_blk.type == "postscript" and right_blk.type in _COMPAT_PROSE_TYPES
+    )
     can_harmonize = (
-        left_blk.continues_to_next
-        and right_blk.continues_from_prev
-        and {left_blk.type, right_blk.type} <= _COMPAT_PROSE_TYPES
-        and left_blk.type != right_blk.type
+        left_blk.type != right_blk.type
+        and compat_type
+        and ((left_blk.continues_to_next and right_blk.continues_from_prev) or starts_lowercase(right_blk.plain_text))
     )
     target_type = left_blk.type if can_harmonize else right_blk.type
     l_raw, r_raw = dedup_or_join_cross_page_tagged(
@@ -364,6 +419,7 @@ def _join_cross_page_pair(
         right_blk.tagged_text,
         joined_counts,
         hyphen_counts,
+        allow_bare_lowercase=allow_bare_lowercase,
     )
     lt, lp, lsp = parse_tagged_text(l_raw)
     new_left = left_blk.model_copy(
@@ -382,13 +438,38 @@ def _join_cross_page_pair(
     return new_left, new_right
 
 
+def _is_bridgeable_pair(
+    p_curr: int,
+    p_next: int,
+    left_blk: BlockIR,
+    right_blk: BlockIR,
+    failed_pnums: set[int],
+    protected: set[int],
+) -> bool:
+    if not (0 < p_next - p_curr <= 4):
+        return False
+    if any(p_curr < fp < p_next for fp in failed_pnums):
+        return False
+    if p_curr in protected or p_next in protected:
+        return False
+    return (
+        left_blk.type in CONTINUABLE_PROSE_TYPES
+        and right_blk.type in CONTINUABLE_PROSE_TYPES
+        and right_blk.epistolary_transition != "starts_new_letter"
+        and (left_blk.continues_to_next or right_blk.continues_from_prev)
+    )
+
+
 def apply_cross_page_prose_joins(
     pages: list[PageIR],
     *,
     witness_dir: str | Path | None = None,
+    protected_pages: set[int] | None = None,
 ) -> list[BlockIR]:
     """Filter non-furniture/non-footnote blocks and join cross-page continuations/catchwords."""
     joined_counts, hyphen_counts = count_corpus_word_forms(pages, witness_dir=witness_dir)
+    failed_pnums = {p.page_number for p in pages if p.failed_closed}
+    protected = set(protected_pages or ())
     page_blocks_map: dict[int, list[BlockIR]] = {}
     for page in pages:
         if not page.failed_closed:
@@ -408,23 +489,39 @@ def apply_cross_page_prose_joins(
         and (last_i := _boundary_prose_index(page_blocks_map[pnum], from_end=True)) is not None
     ]
 
+    strict_cw_hits = 0
+    for idx in range(len(prose_pages) - 1):
+        p_curr, _, left_idx = prose_pages[idx]
+        p_next, right_idx, _ = prose_pages[idx + 1]
+        lb = page_blocks_map[p_curr][left_idx]
+        rb = page_blocks_map[p_next][right_idx]
+        if _is_bridgeable_pair(p_curr, p_next, lb, rb, failed_pnums, protected) and not (
+            rb.alignment == "indented" and not starts_lowercase(rb.plain_text)
+        ):
+            l_trimmed = lb.tagged_text.rstrip()
+            if not re.search(rf"{_LETTERS}{_HYPHENS}(?:</{_INLINE_TAG_NAME}>)*\s*$", l_trimmed):
+                l_cw, _ = dedup_or_join_cross_page_tagged(l_trimmed, rb.tagged_text, joined_counts, hyphen_counts)
+                if l_cw != l_trimmed:
+                    strict_cw_hits += 1
+    is_catchword_book = strict_cw_hits >= 2
+
     for idx in range(len(prose_pages) - 1):
         p_curr, _, left_idx = prose_pages[idx]
         p_next, right_idx, _ = prose_pages[idx + 1]
         left_blk = page_blocks_map[p_curr][left_idx]
         right_blk = page_blocks_map[p_next][right_idx]
-        if (
-            0 < p_next - p_curr <= 4
-            and left_blk.type in CONTINUABLE_PROSE_TYPES
-            and right_blk.type in CONTINUABLE_PROSE_TYPES
-            and right_blk.epistolary_transition != "starts_new_letter"
-            and (left_blk.continues_to_next or right_blk.continues_from_prev)
-        ):
+        if _is_bridgeable_pair(p_curr, p_next, left_blk, right_blk, failed_pnums, protected):
             if right_blk.alignment == "indented" and not starts_lowercase(right_blk.plain_text):
                 page_blocks_map[p_curr][left_idx] = left_blk.model_copy(update={"continues_to_next": False})
                 page_blocks_map[p_next][right_idx] = right_blk.model_copy(update={"continues_from_prev": False})
             else:
-                new_l, new_r = _join_cross_page_pair(left_blk, right_blk, joined_counts, hyphen_counts)
+                new_l, new_r = _join_cross_page_pair(
+                    left_blk,
+                    right_blk,
+                    joined_counts,
+                    hyphen_counts,
+                    allow_bare_lowercase=is_catchword_book,
+                )
                 page_blocks_map[p_curr][left_idx] = new_l
                 page_blocks_map[p_next][right_idx] = new_r
 

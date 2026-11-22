@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -10,10 +11,13 @@ import pymupdf as fitz
 from PIL import Image
 
 from lanterns.core.hashes import sha256_bytes, sha256_file
+from lanterns.core.unicode_norm import strip_scanline_markers
 
 INK_DARK_THRESHOLD = 175
 BLANK_GLOBAL_INK_MAX = 0.0025
 BLANK_LOCAL_TILE_MAX = 0.035
+BLANK_FINE_PEAK_MAX = 0.030
+NON_UPRIGHT_ORIENTATIONS: frozenset[str] = frozenset({"rotated_cw_90", "rotated_ccw_90", "upside_down"})
 
 
 @dataclass(frozen=True)
@@ -31,6 +35,7 @@ class PagePreflight:
     source_page_sha256: str
     render_px: tuple[int, int] = (0, 0)
     native_optical_dpi: float | None = None
+    spread_gutter_x: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -46,65 +51,120 @@ class PagePreflight:
             "source_page_sha256": self.source_page_sha256,
             "render_px": list(self.render_px),
             "native_optical_dpi": round(self.native_optical_dpi, 1) if self.native_optical_dpi else None,
+            "spread_gutter_x": self.spread_gutter_x,
         }
 
 
-def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
-    """Return True when the visible scan layer or its soft mask uses lossy-capable JBIG2 compression."""
-    if xref <= 0:
+def _xref_uses_jbig2(doc: Any, xref: int, visited: set[int] | None = None) -> bool:
+    """Return True when `xref` or any linked `/SMask` or 1-bit `/Mask` stream uses `/JBIG2Decode`."""
+    seen = visited if visited is not None else set()
+    if xref <= 0 or xref in seen:
         return False
-    doc = page.parent
-    if doc.xref_get_key(xref, "Filter")[1] == "/JBIG2Decode":
+    seen.add(xref)
+    if "JBIG2Decode" in str(doc.xref_get_key(xref, "Filter")[1] or ""):
         return True
-    kind, smask = doc.xref_get_key(xref, "SMask")
-    if kind != "xref":
-        return False
-    smask_xref = int(smask.split()[0])
-    return doc.xref_get_key(smask_xref, "Filter")[1] == "/JBIG2Decode"
+    for mask_key in ("SMask", "Mask"):
+        kind, mask_val = doc.xref_get_key(xref, mask_key)
+        if kind == "xref" and mask_val:
+            head = str(mask_val).split()[0]
+            if head.isdigit() and _xref_uses_jbig2(doc, int(head), seen):
+                return True
+    return False
 
 
-def _extract_spanning_images(page: Any) -> list[dict[str, Any]]:
+def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
+    """Backward-compatible wrapper checking JBIG2 across `xref` and its masks."""
+    return _xref_uses_jbig2(page.parent, xref)
+
+
+def _grid_union_coverage(rasters: list[dict[str, Any]], rect: Any, bins: int = 20) -> float:
+    w_pt = max(1.0, float(rect.width))
+    h_pt = max(1.0, float(rect.height))
+    x0_base, y0_base = float(rect.x0), float(rect.y0)
+    covered: set[tuple[int, int]] = set()
+    for r in rasters:
+        bx0, by0, bx1, by1 = r["bbox"]
+        gx0 = max(0, min(bins, int((bx0 - x0_base) / w_pt * bins)))
+        gy0 = max(0, min(bins, int((by0 - y0_base) / h_pt * bins)))
+        gx1 = max(gx0, min(bins, int(((bx1 - x0_base) / w_pt * bins) + 0.999)))
+        gy1 = max(gy0, min(bins, int(((by1 - y0_base) / h_pt * bins) + 0.999)))
+        for gx in range(gx0, gx1):
+            for gy in range(gy0, gy1):
+                covered.add((gx, gy))
+    return len(covered) / float(bins * bins)
+
+
+def _extract_page_rasters(page: Any) -> tuple[list[dict[str, Any]], set[int]]:
     rect = page.rect
     page_area_pt = max(1.0, float(rect.width)) * max(1.0, float(rect.height))
     infos = page.get_image_info(xrefs=True) or []
-    spanning: list[dict[str, Any]] = []
+    rasters: list[dict[str, Any]] = []
+    all_xrefs: set[int] = set()
+    for img_tup in page.get_images(full=True) or []:
+        if img_tup and int(img_tup[0] or 0) > 0:
+            all_xrefs.add(int(img_tup[0]))
+        if len(img_tup) > 1 and int(img_tup[1] or 0) > 0:
+            all_xrefs.add(int(img_tup[1]))
     for info in infos:
         iw, ih = int(info.get("width") or 0), int(info.get("height") or 0)
+        xref = int(info.get("xref") or 0)
+        if xref > 0:
+            all_xrefs.add(xref)
         bbox = info.get("bbox") or (0, 0, 0, 0)
-        bw = max(0.0, float(bbox[2]) - float(bbox[0]))
-        bh = max(0.0, float(bbox[3]) - float(bbox[1]))
-        if iw > 0 and ih > 0 and ((bw * bh) / page_area_pt) >= 0.45:
-            eff_long_in = max(bw, bh, 1.0) / 72.0
-            spanning.append(
+        cx0, cy0 = max(float(rect.x0), float(bbox[0])), max(float(rect.y0), float(bbox[1]))
+        cx1, cy1 = min(float(rect.x1), float(bbox[2])), min(float(rect.y1), float(bbox[3]))
+        bw, bh = max(0.0, cx1 - cx0), max(0.0, cy1 - cy0)
+        if iw > 0 and ih > 0 and bw > 1.0 and bh > 1.0:
+            dpi_x = iw / max(bw / 72.0, 1.0 / 72.0)
+            dpi_y = ih / max(bh / 72.0, 1.0 / 72.0)
+            rasters.append(
                 {
                     "width_px": iw,
                     "height_px": ih,
-                    "optical_dpi": max(iw, ih) / eff_long_in,
+                    "bbox": (cx0, cy0, cx1, cy1),
+                    "area_pt": bw * bh,
+                    "area_ratio": (bw * bh) / page_area_pt,
+                    "optical_dpi": max(dpi_x, dpi_y),
                     "bpc": int(info.get("bpc") or 8),
-                    "xref": int(info.get("xref") or 0),
+                    "xref": xref,
                 }
             )
-    return spanning
+    return rasters, all_xrefs
 
 
 def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
-    """Inspect embedded raster images on `page` for true optical DPI, MRC layers, and JBIG2 risk."""
-    spanning = _extract_spanning_images(page)
+    """Inspect embedded raster images on `page` for true optical DPI, strip tiles, MRC layers, and JBIG2 risk."""
+    rasters, all_xrefs = _extract_page_rasters(page)
+    uses_jbig2 = any(_xref_uses_jbig2(page.parent, xr) for xr in all_xrefs)
+    spanning = [r for r in rasters if r["area_ratio"] >= 0.45]
     if not spanning:
+        if not rasters or _grid_union_coverage(rasters, page.rect) < 0.45:
+            return {
+                "has_full_page_scan": False,
+                "native_long_px": None,
+                "optical_dpi": None,
+                "is_mrc_derivative": False,
+                "is_bitonal_1bit": False,
+                "uses_jbig2": uses_jbig2,
+            }
+        high_tiles = [r for r in rasters if r["bpc"] > 1] or rasters
+        tot_area = sum(r["area_pt"] for r in high_tiles) or 1.0
+        weighted_dpi = sum(r["optical_dpi"] * r["area_pt"] for r in high_tiles) / tot_area
+        pt_long = max(1.0, float(page.rect.width), float(page.rect.height))
         return {
-            "has_full_page_scan": False,
-            "native_long_px": None,
-            "optical_dpi": None,
+            "has_full_page_scan": True,
+            "native_long_px": round(weighted_dpi * (pt_long / 72.0)),
+            "optical_dpi": round(float(weighted_dpi), 1),
             "is_mrc_derivative": False,
-            "is_bitonal_1bit": False,
-            "uses_jbig2": False,
+            "is_bitonal_1bit": all(r["bpc"] == 1 for r in rasters),
+            "uses_jbig2": uses_jbig2,
         }
 
     high_bpc = [s for s in spanning if s["bpc"] > 1]
     best = max(high_bpc or spanning, key=lambda s: s["width_px"] * s["height_px"])
     has_1bit_mask = any(s["bpc"] == 1 for s in spanning)
     low_res_bg = any(s["bpc"] > 1 and s["optical_dpi"] < 190 for s in spanning)
-    top_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240
+    top_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240 and not uses_jbig2
     is_mrc = len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_sharp
 
     return {
@@ -113,7 +173,7 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
         "optical_dpi": round(float(best["optical_dpi"]), 1),
         "is_mrc_derivative": is_mrc,
         "is_bitonal_1bit": all(s["bpc"] == 1 for s in spanning),
-        "uses_jbig2": _top_layer_uses_jbig2(page, spanning[-1]["xref"]),
+        "uses_jbig2": uses_jbig2,
     }
 
 
@@ -158,18 +218,7 @@ def _paper_dark_cutoff(gray_inner: Image.Image) -> int:
     return max(40, min(INK_DARK_THRESHOLD, p90 - 42))
 
 
-def measure_ink_density(image: Image.Image, grid: int = 8) -> tuple[float, float]:
-    """Return `(global_ink_ratio, max_grid_tile_ink_ratio)` after 5% frame trim."""
-    gray = image.convert("L")
-    w, h = gray.size
-    tx, ty = int(w * 0.05), int(h * 0.05)
-    inner = gray.crop((tx, ty, max(tx + 1, w - tx), max(ty + 1, h - ty)))
-    iw, ih = inner.size
-    dark_cutoff = _paper_dark_cutoff(inner)
-    binary = inner.point(lambda v: 1 if v < dark_cutoff else 0)
-    hist = binary.histogram()
-    global_ink = (hist[1] / max(1, iw * ih)) if len(hist) > 1 else 0.0
-
+def _max_grid_ink_ratio(binary: Image.Image, iw: int, ih: int, grid: int) -> float:
     max_tile = 0.0
     tw, th = max(1, iw // grid), max(1, ih // grid)
     for gx in range(grid):
@@ -179,7 +228,167 @@ def measure_ink_density(image: Image.Image, grid: int = 8) -> tuple[float, float
             ratio = (t_hist[1] / max(1, tile.width * tile.height)) if len(t_hist) > 1 else 0.0
             if ratio > max_tile:
                 max_tile = ratio
+    return max_tile
+
+
+def _measure_ink_metrics(image: Image.Image, grid: int = 8) -> tuple[float, float, float]:
+    gray = image.convert("L")
+    w, h = gray.size
+    tx, ty = int(w * 0.05), int(h * 0.05)
+    inner = gray.crop((tx, ty, max(tx + 1, w - tx), max(ty + 1, h - ty)))
+    iw, ih = inner.size
+    dark_cutoff = _paper_dark_cutoff(inner)
+    binary = inner.point(lambda v: 1 if v < dark_cutoff else 0)
+    hist = binary.histogram()
+    global_ink = (hist[1] / max(1, iw * ih)) if len(hist) > 1 else 0.0
+    return global_ink, _max_grid_ink_ratio(binary, iw, ih, grid), _max_grid_ink_ratio(binary, iw, ih, 32)
+
+
+def measure_ink_density(image: Image.Image, grid: int = 8) -> tuple[float, float]:
+    """Return `(global_ink_ratio, max_grid_tile_ink_ratio)` after 5% frame trim."""
+    global_ink, max_tile, _ = _measure_ink_metrics(image, grid=grid)
     return global_ink, max_tile
+
+
+def detect_two_page_spread_gutter(image: Image.Image) -> int | None:
+    """Return normalized gutter `x` (`430..570`) when `image` is a 2-page facing landscape spread, else `None`."""
+    w, h = image.size
+    if w < h * 1.18 or w < 300 or h < 200:
+        return None
+    ty = int(h * 0.10)
+    band = image.convert("L").crop((0, ty, w, max(ty + 1, h - ty)))
+    bins_x, bins_y = 200, 120
+    thumb = band.resize((bins_x, bins_y), Image.Resampling.BILINEAR)
+    cutoff = _paper_dark_cutoff(thumb)
+    raw = thumb.tobytes()
+    col_ink = [
+        sum(1 for r in range(bins_y) if raw[r * bins_x + c] < cutoff) / float(bins_y)
+        for c in range(bins_x)
+    ]
+    left_mean = sum(col_ink[20:82]) / 62.0
+    right_mean = sum(col_ink[118:180]) / 62.0
+    if left_mean < 0.015 or right_mean < 0.015:
+        return None
+    body_ref = min(left_mean, right_mean)
+    win = [
+        (col_ink[max(0, i - 1)] + col_ink[i] + col_ink[min(bins_x - 1, i + 1)]) / 3.0
+        for i in range(bins_x)
+    ]
+    center_min_idx = min(range(88, 113), key=lambda i: (round(win[i], 4), abs(i - 100)))
+    if win[center_min_idx] <= min(0.010, body_ref * 0.18):
+        return center_min_idx * 5
+    left_valley = min(win[84:97])
+    right_valley = min(win[104:117])
+    if left_valley <= min(0.012, body_ref * 0.22) and right_valley <= min(0.012, body_ref * 0.22):
+        spine_idx = max(range(94, 107), key=lambda i: (round(win[i], 4), -abs(i - 100)))
+        return spine_idx * 5
+    return None
+
+
+def split_spread_two_halves(
+    image_path: str | Path,
+    gutter_x: int,
+    work_dir: Path,
+    tag: str,
+    *,
+    overlap_norm: int = 12,
+) -> tuple[Path, Path, int, int]:
+    """Crop a 2-page spread into verso (`0..left_x1`) and recto (`right_x0..1000`) PNG images."""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    left_x1 = min(1000, max(450, int(gutter_x) + overlap_norm))
+    right_x0 = max(0, min(550, int(gutter_x) - overlap_norm))
+    left_p = work_dir / f"{tag}_spread_left.png"
+    right_p = work_dir / f"{tag}_spread_right.png"
+    with Image.open(image_path) as raw:
+        w, h = raw.size
+        raw.crop((0, 0, max(1, round(w * left_x1 / 1000.0)), h)).save(left_p, format="PNG")
+        raw.crop((min(w - 1, round(w * right_x0 / 1000.0)), 0, w, h)).save(right_p, format="PNG")
+    return left_p, right_p, left_x1, right_x0
+
+
+def merge_two_page_spread_wires(
+    left_wire: dict[str, Any],
+    right_wire: dict[str, Any],
+    *,
+    left_x1: int,
+    right_x0: int,
+) -> dict[str, Any]:
+    """Merge verso + recto `PageExtractWire` dicts back onto `[0..1000]` full-spread coordinates."""
+    merged: list[dict[str, Any]] = []
+    for blk in left_wire.get("blocks") or []:
+        bc = copy.deepcopy(blk)
+        box = bc.get("bbox") or [0, 0, 1000, 1000]
+        x0 = round(int(box[0]) * left_x1 / 1000.0)
+        x1 = round(int(box[2]) * left_x1 / 1000.0)
+        bc["bbox"] = [max(0, min(999, x0)), int(box[1]), max(x0 + 1, min(1000, x1)), int(box[3])]
+        bc["text"] = strip_scanline_markers(str(bc.get("text") or ""))
+        merged.append(bc)
+
+    r_span = max(1, 1000 - right_x0)
+    for blk in right_wire.get("blocks") or []:
+        bc = copy.deepcopy(blk)
+        box = bc.get("bbox") or [0, 0, 1000, 1000]
+        x0 = right_x0 + round(int(box[0]) * r_span / 1000.0)
+        x1 = right_x0 + round(int(box[2]) * r_span / 1000.0)
+        bc["bbox"] = [max(0, min(999, x0)), int(box[1]), max(x0 + 1, min(1000, x1)), int(box[3])]
+        bc["text"] = strip_scanline_markers(str(bc.get("text") or ""))
+        merged.append(bc)
+
+    lf = str(left_wire.get("printed_folio") or "").strip()
+    rf = str(right_wire.get("printed_folio") or "").strip()
+    folio = f"{lf}-{rf}" if (lf and rf and lf != rf) else (lf or rf or None)
+    warns = list(
+        dict.fromkeys(["two_page_spread", *(left_wire.get("warning_codes") or []), *(right_wire.get("warning_codes") or [])])
+    )
+    return {
+        "printed_folio": folio,
+        "page_orientation": "upright",
+        "warning_codes": warns,
+        "blocks": merged,
+    }
+
+
+def render_upright_page_image(image_path: str | Path, orientation: str, out_path: Path) -> Path:
+    """Rotate a sideways/inverted scan PNG upright for high-accuracy VLM re-extraction."""
+    transpose_map = {
+        "rotated_cw_90": Image.Transpose.ROTATE_90,
+        "rotated_ccw_90": Image.Transpose.ROTATE_270,
+        "upside_down": Image.Transpose.ROTATE_180,
+    }
+    if orientation not in transpose_map:
+        raise ValueError(f"Unsupported non-upright orientation: {orientation!r}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(image_path) as raw:
+        raw.transpose(transpose_map[orientation]).save(out_path, format="PNG")
+    return out_path
+
+
+def _inverse_project_single_bbox(box: list[int], orientation: str) -> list[int]:
+    ux0, uy0, ux1, uy1 = [max(0, min(1000, int(v))) for v in box]
+    if orientation == "rotated_cw_90":
+        ox0, oy0, ox1, oy1 = 1000 - uy1, ux0, 1000 - uy0, ux1
+    elif orientation == "rotated_ccw_90":
+        ox0, oy0, ox1, oy1 = uy0, 1000 - ux1, uy1, 1000 - ux0
+    elif orientation == "upside_down":
+        ox0, oy0, ox1, oy1 = 1000 - ux1, 1000 - uy1, 1000 - ux0, 1000 - uy0
+    else:
+        return [ux0, uy0, ux1, uy1]
+    return [min(999, ox0), min(999, oy0), max(min(999, ox0) + 1, ox1), max(min(999, oy0) + 1, oy1)]
+
+
+def inverse_project_upright_wire_bboxes(wire_data: dict[str, Any], original_orientation: str) -> dict[str, Any]:
+    """Map upright `0..1000` bboxes back onto the original scan leaf's coordinate frame."""
+    out = copy.deepcopy(wire_data)
+    for blk in out.get("blocks") or []:
+        if isinstance(blk, dict) and isinstance(blk.get("bbox"), list) and len(blk["bbox"]) == 4:
+            blk["bbox"] = _inverse_project_single_bbox(blk["bbox"], original_orientation)
+    warns = list(out.get("warning_codes") or [])
+    tag = f"auto_uprighted:{original_orientation}"
+    if tag not in warns:
+        warns.append(tag)
+    out["warning_codes"] = warns
+    out["page_orientation"] = "upright"
+    return out
 
 
 def _is_nearly_grayscale(img: Image.Image) -> bool:
@@ -197,6 +406,16 @@ def _is_nearly_grayscale(img: Image.Image) -> bool:
             if colorful > max(2, int(total * 0.015)):
                 return False
     return True
+
+
+def _cached_png_matches_zoom(out_png: Path, expected_w: int, expected_h: int) -> bool:
+    if not out_png.is_file() or out_png.stat().st_size == 0:
+        return False
+    try:
+        with Image.open(out_png) as existing:
+            return abs(existing.width - expected_w) <= 2 and abs(existing.height - expected_h) <= 2
+    except OSError:
+        return False
 
 
 def inspect_and_render_page(
@@ -219,10 +438,11 @@ def inspect_and_render_page(
         if page_number < 1 or page_number > active_doc.page_count:
             raise IndexError(f"Page {page_number} out of range 1..{active_doc.page_count}")
         page = active_doc[page_number - 1]
-        witness_text = page.get_text("text") or ""
+        witness_text = page.get_text("text", sort=True) or ""
         zoom, opt_info = compute_optimal_render_zoom(page, dpi=dpi)
         width_pt, height_pt = float(page.rect.width), float(page.rect.height)
-        if reuse_existing and out_png.is_file() and out_png.stat().st_size > 0:
+        exp_w, exp_h = max(1, round(width_pt * zoom)), max(1, round(height_pt * zoom))
+        if reuse_existing and _cached_png_matches_zoom(out_png, exp_w, exp_h):
             png_bytes = out_png.read_bytes()
             render_dims = (0, 0)
         else:
@@ -245,10 +465,16 @@ def inspect_and_render_page(
     with Image.open(out_png) as img:
         if render_dims == (0, 0):
             render_dims = (int(img.width), int(img.height))
-        global_ink, max_tile_ink = measure_ink_density(img)
+        global_ink, max_tile_ink, fine_peak_ink = _measure_ink_metrics(img)
+        spread_gutter = detect_two_page_spread_gutter(img)
 
     clean_witness_chars = sum(1 for ch in witness_text if not ch.isspace())
-    is_blank = global_ink <= BLANK_GLOBAL_INK_MAX and max_tile_ink <= BLANK_LOCAL_TILE_MAX and clean_witness_chars < 12
+    is_blank = (
+        global_ink <= BLANK_GLOBAL_INK_MAX
+        and max_tile_ink <= BLANK_LOCAL_TILE_MAX
+        and fine_peak_ink <= BLANK_FINE_PEAK_MAX
+        and clean_witness_chars < 12
+    )
     return PagePreflight(
         page_number=page_number,
         width_pt=width_pt,
@@ -263,6 +489,7 @@ def inspect_and_render_page(
         source_page_sha256=sha256_bytes(png_bytes),
         render_px=render_dims,
         native_optical_dpi=opt_info.get("optical_dpi"),
+        spread_gutter_x=spread_gutter,
     )
 
 
@@ -334,7 +561,7 @@ def triage_pdf(pdf_path: str | Path, *, sample_pages: list[int] | None = None) -
         for pnum in indices:
             page = doc[pnum - 1]
             opt = inspect_page_optical_dpi(page)
-            wit = (page.get_text("text") or "").strip()
+            wit = (page.get_text("text", sort=True) or "").strip()
             if len(wit) >= 20:
                 ocr_pages += 1
             if opt["uses_jbig2"]:
@@ -393,12 +620,10 @@ _ALLOWED_SCAN_EXTS: frozenset[str] = frozenset({".png", ".webp", ".jpg", ".jpeg"
 
 
 def collect_existing_local_scans(scans_dir: Path) -> dict[int, str]:
-    """Collect image-only `scans/page_NNNN.*` entries while purging stale `.json` artifacts."""
+    """Collect image-only `scans/page_NNNN.*` entries without deleting sibling non-image files."""
     found: dict[int, str] = {}
     if not scans_dir.is_dir():
         return found
-    for stale in scans_dir.glob("*.json"):
-        stale.unlink()
     for img_p in sorted(scans_dir.glob("page_*.*")):
         if img_p.suffix.lower() in _ALLOWED_SCAN_EXTS:
             digits = "".join(ch for ch in img_p.stem if ch.isdigit())
@@ -415,10 +640,13 @@ def bundle_local_scans(
     run_dir: Path | None,
     source_pdf: Path | None,
 ) -> dict[int, str]:
-    """Copy existing rendered page scans or render 150-DPI previews from `source_pdf` into `scans_dir`."""
+    """Copy existing rendered page scans or render 150-DPI previews from `source_pdf` for any missing pages."""
     import shutil
 
     scans_dir.mkdir(parents=True, exist_ok=True)
+    for stale_page_json in scans_dir.glob("page_*.json"):
+        if stale_page_json.stem.removeprefix("page_").isdigit():
+            stale_page_json.unlink()
     bundled = collect_existing_local_scans(scans_dir)
     if run_dir is not None:
         for cand_sub in (run_dir / "renders", run_dir / "evidence" / "renders"):
@@ -435,10 +663,11 @@ def bundle_local_scans(
                 if not dest.exists():
                     shutil.copy2(img_p, dest)
                 bundled[pnum] = f"scans/{dest.name}"
-    if not bundled and source_pdf is not None and source_pdf.is_file():
-        targets = page_numbers or set(range(1, total_pages + 1))
+    targets = page_numbers or set(range(1, total_pages + 1))
+    missing = sorted(targets - set(bundled))
+    if missing and source_pdf is not None and source_pdf.is_file():
         with fitz.open(source_pdf) as pdf_doc:
-            for pnum in sorted(targets):
+            for pnum in missing:
                 if 1 <= pnum <= len(pdf_doc):
                     pix = pdf_doc[pnum - 1].get_pixmap(dpi=150)
                     dest = scans_dir / f"page_{pnum:04d}.png"

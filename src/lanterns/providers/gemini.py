@@ -207,7 +207,8 @@ class GeminiProvider:
         except ImportError as exc:
             return ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, f"google-genai unavailable: {exc}")
 
-        client = self._get_client(genai, self.api_version)
+        req_timeout_ms = int(request.settings.get("timeout_ms") or 180_000)
+        client = self._get_client(genai, self.api_version, timeout_ms=req_timeout_ms)
         contents = _materialize_contents(types, request)
         requested_tier = normalize_service_tier(request.settings.get("service_tier"))
         config_dict = self._config_args(types, request)
@@ -246,20 +247,32 @@ class GeminiProvider:
         except ImportError as exc:
             return ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, f"google-genai unavailable: {exc}")
 
-        client = self._get_client(genai, "v1")
+        req_timeout_ms = int(request.settings.get("timeout_ms") or 180_000)
+        client = self._get_client(genai, "v1", timeout_ms=req_timeout_ms)
         started = time.time()
         kwargs = self._build_interaction_kwargs(request)
+        last_err: ProviderError | None = None
 
-        try:
-            interaction = client.interactions.create(api_version="v1", **kwargs)
-        except genai_errors.APIError as exc:
-            return _error_from_api_exception(exc)
-        except Exception as exc:
-            if isinstance(exc, (KeyboardInterrupt, SystemExit)):
-                raise
-            return ProviderError(_exception_kind(exc), _safe_message(exc))
+        for attempt in range(self.max_retries + 1):
+            try:
+                interaction = client.interactions.create(api_version="v1", **kwargs)
+                return self._parse_interaction_response(request, interaction, started)
+            except genai_errors.APIError as exc:
+                last_err = _error_from_api_exception(exc)
+                if _is_retryable_kind(last_err.kind) and attempt < self.max_retries:
+                    time.sleep(self.base_backoff_s * (2**attempt) + random.uniform(0.05, 0.5))
+                    continue
+                break
+            except Exception as exc:
+                if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                    raise
+                last_err = ProviderError(_exception_kind(exc), _safe_message(exc))
+                if _is_retryable_kind(last_err.kind) and attempt < self.max_retries:
+                    time.sleep(self.base_backoff_s * (2**attempt))
+                    continue
+                break
 
-        return self._parse_interaction_response(request, interaction, started)
+        return last_err or ProviderError(ProviderErrorKind.UNKNOWN, "Exhausted Gemini interaction retries")
 
     def _build_interaction_kwargs(self, request: ProviderRequest) -> dict[str, Any]:
         input_items: list[dict[str, Any]] = []
@@ -287,6 +300,7 @@ class GeminiProvider:
 
         kwargs: dict[str, Any] = {
             "model": self.model,
+            "store": bool(request.settings.get("store", False)),
             "input": input_items,
             "safety_settings": [
                 {"category": cat.removeprefix("HARM_CATEGORY_").lower(), "threshold": "block_none"}
@@ -337,6 +351,7 @@ class GeminiProvider:
         *,
         image_paths: list[str] | None = None,
         model: str = "gemini-decision-1",
+        timeout_ms: int = 120_000,
     ) -> DecisionBatchResult | ProviderError:
         """Evaluate calibrated `noul` / `choice` questions via `client.decisions.create` (`v1beta`, 0 output tokens)."""
         if not self.api_key:
@@ -348,25 +363,36 @@ class GeminiProvider:
         except ImportError as exc:
             return ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, f"google-genai unavailable: {exc}")
 
-        client = self._get_client(genai, "v1beta")
+        client = self._get_client(genai, "v1beta", timeout_ms=int(timeout_ms))
         started = time.time()
         input_payload = _build_decision_input(input_text, image_paths)
+        last_err: ProviderError | None = None
 
-        try:
-            resp = client.decisions.create(
-                api_version="v1beta",
-                model=f"models/{clean_model}",
-                input=input_payload,
-                questions=questions,
-            )
-        except genai_errors.APIError as exc:
-            return _error_from_api_exception(exc)
-        except Exception as exc:
-            if isinstance(exc, (KeyboardInterrupt, SystemExit)):
-                raise
-            return ProviderError(_exception_kind(exc), _safe_message(exc))
+        for attempt in range(self.max_retries + 1):
+            try:
+                resp = client.decisions.create(
+                    api_version="v1beta",
+                    model=f"models/{clean_model}",
+                    input=input_payload,
+                    questions=questions,
+                )
+                return _parse_decision_batch_response(resp, clean_model, started)
+            except genai_errors.APIError as exc:
+                last_err = _error_from_api_exception(exc)
+                if _is_retryable_kind(last_err.kind) and attempt < self.max_retries:
+                    time.sleep(self.base_backoff_s * (2**attempt) + random.uniform(0.05, 0.5))
+                    continue
+                break
+            except Exception as exc:
+                if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                    raise
+                last_err = ProviderError(_exception_kind(exc), _safe_message(exc))
+                if _is_retryable_kind(last_err.kind) and attempt < self.max_retries:
+                    time.sleep(self.base_backoff_s * (2**attempt))
+                    continue
+                break
 
-        return _parse_decision_batch_response(resp, clean_model, started)
+        return last_err or ProviderError(ProviderErrorKind.UNKNOWN, "Exhausted Gemini decision retries")
 
     def create_context_cache(
         self,
@@ -508,17 +534,19 @@ class GeminiProvider:
         job_name: str,
         requests_by_key: dict[str, ProviderRequest],
     ) -> dict[str, ProviderResult]:
-        """Download and validate JSONL output of a succeeded Gemini Batch job at 50% batch rates."""
+        """Download and validate JSONL output of a Gemini Batch job at 50% batch rates."""
         if not self.api_key:
             raise RuntimeError("GEMINI_API_KEY is not set")
         from google import genai
 
-        client = self._get_client(genai, self.api_version)
+        client = self._get_client(genai, self.api_version, timeout_ms=180_000)
         job = client.batches.get(name=job_name)
+        state_obj = getattr(job, "state", "")
+        state_str = str(getattr(state_obj, "name", state_obj) or "")
         dest = getattr(job, "dest", None)
         dest_file = getattr(dest, "file_name", None)
-        if not dest_file:
-            raise RuntimeError(f"Gemini batch job {job_name!r} has no output file_name")
+        if state_str.upper() in {"JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED", "FAILED", "CANCELLED", "EXPIRED"} or not dest_file:
+            return _classify_batch_job_failure(job_name, state_str or "NO_OUTPUT_FILE", requests_by_key)
         raw_bytes = client.files.download(file=dest_file)
         text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, (bytes, bytearray)) else str(raw_bytes)
         results: dict[str, ProviderResult] = {}
@@ -532,21 +560,23 @@ class GeminiProvider:
             if req is None:
                 continue
             if row.get("error"):
-                results[key] = ProviderError(ProviderErrorKind.UNKNOWN, f"Gemini batch error: {row['error']}")
+                results[key] = _classify_batch_row_error(row["error"])
             else:
                 resp_dict = row.get("response") or {}
                 results[key] = self._parse_sdk_response(req, resp_dict, started, is_batch=True)
         return results
 
-    def _get_client(self, genai: Any, api_version: str) -> Any:
-        cache: dict[str, Any] = getattr(self._thread_clients, "clients", {})
-        if api_version not in cache:
-            cache[api_version] = genai.Client(
+    def _get_client(self, genai: Any, api_version: str, *, timeout_ms: int = 180_000) -> Any:
+        cache: dict[tuple[str, int], Any] = getattr(self._thread_clients, "clients", {})
+        eff_timeout = max(5_000, int(timeout_ms))
+        cache_key = (api_version, eff_timeout)
+        if cache_key not in cache:
+            cache[cache_key] = genai.Client(
                 api_key=self.api_key,
-                http_options={"api_version": api_version, "timeout": 90_000},
+                http_options={"api_version": api_version, "timeout": eff_timeout},
             )
             self._thread_clients.clients = cache
-        return cache[api_version]
+        return cache[cache_key]
 
     def _config_args(self, types: Any, request: ProviderRequest) -> dict[str, Any]:
         cfg: dict[str, Any] = {}
@@ -746,6 +776,41 @@ def _extract_text(sdk_response: Any, raw: dict[str, Any]) -> str:
         if isinstance(txt, str) and txt:
             return txt
     return ""
+
+
+def _classify_batch_job_failure(
+    job_name: str,
+    state_str: str,
+    requests_by_key: dict[str, ProviderRequest],
+) -> dict[str, ProviderResult]:
+    upper = state_str.upper()
+    kind = ProviderErrorKind.TIMEOUT if "EXPIRED" in upper else ProviderErrorKind.PROVIDER_UNAVAILABLE
+    msg = f"Gemini batch job {job_name!r} ended without output (state={state_str})"
+    return {key: ProviderError(kind, msg) for key in requests_by_key}
+
+
+def _classify_batch_row_error(err_obj: Any) -> ProviderError:
+    if isinstance(err_obj, dict):
+        code = int(err_obj.get("code") or 0) if str(err_obj.get("code") or "").isdigit() else 0
+        status_txt = f"{err_obj.get('status', '')} {err_obj.get('message', '')}".upper()
+    else:
+        code = 0
+        status_txt = str(err_obj).upper()
+    if code in {401, 403} or "PERMISSION_DENIED" in status_txt or "UNAUTHENTICATED" in status_txt:
+        kind = ProviderErrorKind.AUTH
+    elif code == 429 or "RESOURCE_EXHAUSTED" in status_txt or "RATE_LIMIT" in status_txt:
+        kind = ProviderErrorKind.RATE_LIMITED
+    elif code in {408, 504} or "DEADLINE_EXCEEDED" in status_txt or "TIMEOUT" in status_txt:
+        kind = ProviderErrorKind.TIMEOUT
+    elif "RECITATION" in status_txt:
+        kind = ProviderErrorKind.RECITATION
+    elif "SAFETY" in status_txt or "PROHIBITED" in status_txt:
+        kind = ProviderErrorKind.SAFETY
+    elif code >= 500 or "UNAVAILABLE" in status_txt or "INTERNAL" in status_txt:
+        kind = ProviderErrorKind.PROVIDER_UNAVAILABLE
+    else:
+        kind = ProviderErrorKind.UNKNOWN
+    return ProviderError(kind, f"Gemini batch error: {err_obj}")
 
 
 def _is_retryable_kind(kind: ProviderErrorKind) -> bool:

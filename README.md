@@ -85,11 +85,11 @@ uv run lanterns doctor
 
 Enforced mechanically by `uv run lanterns doctor`:
 
-- [README.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/README.md) — Overview, 5-plane layout, CLI quickstart, and documentation map.
-- [AGENTS.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/AGENTS.md) — Single constitutional rulebook and documentation philosophy.
-- [DECISIONS.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/DECISIONS.md) — Architectural Decision Records (`D1`+) and falsified hypotheses.
-- [CATALOG_STATUS.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/CATALOG_STATUS.md) — Auto-generated master edition & spend ledger (`uv run lanterns status`).
-- [docs/FOUNDER_INTENT_AND_MANIFESTO.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/docs/FOUNDER_INTENT_AND_MANIFESTO.md) — Philosophical and historical mission of Paper Lanterns.
-- [docs/ARCHITECTURE.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/docs/ARCHITECTURE.md) — Unified technical specification (compiler pipeline, diplomatic standards, 100-Point Rubric, `P1 -> P2` proofing, and adversarial audit checklist).
-- [docs/LAB_NOTEBOOK.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/docs/LAB_NOTEBOOK.md) — Reproducible cross-book R&D benchmarks and empirical falsification experiments.
-- [docs/reference/gemini-api/INDEX.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/docs/reference/gemini-api/INDEX.md) & [docs/reference/claude-api/INDEX.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/docs/reference/claude-api/INDEX.md) — Active VLM SDK reference snapshots.
+- [README.md](README.md) — Overview, 5-plane layout, CLI quickstart, and documentation map.
+- [AGENTS.md](AGENTS.md) — Single constitutional rulebook and documentation philosophy.
+- [DECISIONS.md](DECISIONS.md) — Architectural Decision Records (`D1`+) and falsified hypotheses.
+- [CATALOG_STATUS.md](CATALOG_STATUS.md) — Auto-generated master edition & spend ledger (`uv run lanterns status`).
+- [docs/FOUNDER_INTENT_AND_MANIFESTO.md](docs/FOUNDER_INTENT_AND_MANIFESTO.md) — Philosophical and historical mission of Paper Lanterns.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Unified technical specification (compiler pipeline, diplomatic standards, 100-Point Rubric, `P1 -> P2` proofing, and adversarial audit checklist).
+- [docs/LAB_NOTEBOOK.md](docs/LAB_NOTEBOOK.md) — Reproducible cross-book R&D benchmarks and empirical falsification experiments.
+- [docs/reference/gemini-api/INDEX.md](docs/reference/gemini-api/INDEX.md) & [docs/reference/claude-api/INDEX.md](docs/reference/claude-api/INDEX.md) — Active VLM SDK reference snapshots.

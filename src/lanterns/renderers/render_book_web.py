@@ -14,12 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from lanterns.core.models import BlockIR, BookSection, CollectionAST, FootnoteItem
+from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.html_utils import (
     EDITORIAL_SHARED_CSS,
     READER_STRICT_CSP,
     atomic_write_json,
     atomic_write_text,
     collect_section_footnotes,
+    count_redundant_leading_headings,
     fold_diacritics_for_search,
     footnotes_by_block_map,
     html_lang_dir_attrs,
@@ -99,11 +101,17 @@ def _render_section_item_html(
     folio_to_page: dict[str, int],
     proof_href: str | None,
     has_letters_edition: bool,
-) -> str:
+    allow_legacy_sup: bool = True,
+) -> tuple[str, list[FootnoteItem]]:
     parts: list[str] = []
     unavail_sorted = sorted(p for p in section.unavailable_pages if p not in seen_page_ids)
     unavail_idx = 0
     render_units = iter_section_render_units(section, ast, block_lookup)
+
+    title_footnotes: list[FootnoteItem] = []
+    if render_units and render_units[0][2] is None:
+        lead_skip = count_redundant_leading_headings(render_units[0][1], section.title_plain)
+        title_footnotes = [fn for blk in render_units[0][1][:lead_skip] for fn in fn_by_block.get(blk.block_id, [])]
 
     for unit_idx, (u_kind, blks, ltr, u_obj) in enumerate(render_units):
         first_page = blks[0].page_number if blks else section.end_page + 1
@@ -132,6 +140,7 @@ def _render_section_item_html(
                 proof_href_prefix=proof_href,
                 heading_base=2,
                 children=ltr.children,
+                allow_legacy_sup=allow_legacy_sup,
             )
             parts.append(
                 f'<article id="{dom_id}" class="letter-unit">'
@@ -148,8 +157,9 @@ def _render_section_item_html(
                 folio_to_page=folio_to_page,
                 proof_href_prefix=proof_href,
                 heading_base=2,
-                leading_section_title=(unit_idx == 0 and section.title_plain) or "",
-                children=(u_obj and u_obj.children) or None,
+                leading_section_title=section.title_plain if unit_idx == 0 else "",
+                children=u_obj.children if u_obj is not None else None,
+                allow_legacy_sup=allow_legacy_sup,
             )
             if u_obj is not None:
                 u_dom = html.escape(sanitize_xml_id(u_obj.unit_id, "unit"), quote=True)
@@ -162,7 +172,7 @@ def _render_section_item_html(
         seen_page_ids.add(upage)
         parts.append(render_unavailable_page_banner(upage, proof_href_prefix=proof_href))
         unavail_idx += 1
-    return "\n".join(parts)
+    return "\n".join(parts), title_footnotes
 
 
 def _render_section_page(
@@ -176,14 +186,15 @@ def _render_section_page(
     has_proofing: bool,
     has_letters_edition: bool,
     has_local_scans: bool = False,
+    allow_legacy_sup: bool = True,
 ) -> str:
     ordered_fn_ids, sec_footnotes = _collect_section_footnotes(section, ast)
     fn_by_block = footnotes_by_block_map(sec_footnotes)
     ref_registry: dict[str, list[str]] = {}
     seen_page_ids: set[int] = set()
-    proof_href = (has_proofing and "../../proofing/index.html") or None
+    proof_href = "../../proofing/index.html" if has_proofing else None
 
-    body_html = _render_section_item_html(
+    body_html, title_footnotes = _render_section_item_html(
         section,
         ast,
         block_lookup,
@@ -194,6 +205,7 @@ def _render_section_page(
         folio_to_page=folio_to_page,
         proof_href=proof_href,
         has_letters_edition=has_letters_edition,
+        allow_legacy_sup=allow_legacy_sup,
     )
     apparatus_html = render_footnotes_apparatus_html(
         ordered_fn_ids,
@@ -203,20 +215,27 @@ def _render_section_page(
         folio_to_page=folio_to_page,
         proof_href_prefix=proof_href,
         heading_label="Section Apparatus & Footnotes",
+        allow_legacy_sup=allow_legacy_sup,
     )
 
-    sec_title_html = render_inline_html(section.title_tagged or section.title_plain)
+    sec_title_html = render_inline_html(
+        section.title_tagged or section.title_plain,
+        block_footnotes=title_footnotes or None,
+        available_footnotes=sec_footnotes,
+        ref_registry=ref_registry,
+        allow_legacy_sup=allow_legacy_sup,
+    )
     prev_link = render_pager_slot(
-        prev_sec and f"{section_filename_stem(prev_sec.section_id)}.html",
-        prev_sec and f"← {prev_sec.title_plain}",
+        f"{section_filename_stem(prev_sec.section_id)}.html" if prev_sec else None,
+        f"← {prev_sec.title_plain}" if prev_sec else None,
     )
     next_link = render_pager_slot(
-        next_sec and f"{section_filename_stem(next_sec.section_id)}.html",
-        next_sec and f"{next_sec.title_plain} →",
+        f"{section_filename_stem(next_sec.section_id)}.html" if next_sec else None,
+        f"{next_sec.title_plain} →" if next_sec else None,
     )
     letters_nav = render_optional_links(((has_letters_edition, '<a href="../../letters/index.html">Letters Catalog</a>'),))
     proof_nav = render_optional_links(((has_proofing, '<a href="../../proofing/index.html">Proofing Studio</a>'),))
-    tier = (ast.rubric and ast.rubric.provenance_tier) or "community"
+    tier = ast.rubric.provenance_tier if ast.rubric is not None else "community"
     archive_attr = html.escape(ast.archive_id or "", quote=True)
     csp_escaped = html.escape(READER_STRICT_CSP, quote=True)
     lang_attrs = html_lang_dir_attrs(ast)
@@ -258,60 +277,96 @@ def _render_section_page(
 """
 
 
+def _letter_search_title(ltr: Any) -> str:
+    corr = " → ".join(p for p in (ltr.metadata.sender_display, ltr.metadata.recipient_display) if p)
+    return f"Letter #{ltr.sequence_index}: {corr}" if corr else f"Letter #{ltr.sequence_index}"
+
+
+def _footnote_texts_for_ids(ast: CollectionAST, fn_ids: list[str], covered_fn_ids: set[str]) -> str:
+    parts: list[str] = []
+    for fid in fn_ids:
+        if fid in ast.footnotes:
+            covered_fn_ids.add(fid)
+            parts.append(strip_constrained_tags(ast.footnotes[fid].tagged_text))
+    return " ".join(parts).strip()
+
+
 def _build_search_entries(ast: CollectionAST, block_lookup: dict[str, BlockIR] | None = None) -> list[dict[str, Any]]:
     lookup = block_lookup or index_ast_blocks(ast)
     entries: list[dict[str, Any]] = []
     seen_letter_ids: set[str] = set()
+    covered_fn_ids: set[str] = set()
     for sec in ast.sections:
         sec_stem = section_filename_stem(sec.section_id)
         for u_kind, blks, ltr, u_obj in iter_section_render_units(sec, ast, lookup):
             if ltr is not None:
                 seen_letter_ids.add(ltr.letter_id)
-                plain_body = " ".join(strip_constrained_tags(b.tagged_text) for b in blks).strip()
-                corr = " → ".join(p for p in (ltr.metadata.sender_display, ltr.metadata.recipient_display) if p)
-                title = (corr and f"Letter #{ltr.sequence_index}: {corr}") or f"Letter #{ltr.sequence_index}"
+                body_txt = " ".join(strip_constrained_tags(b.tagged_text) for b in blks).strip()
+                fn_txt = _footnote_texts_for_ids(ast, ltr.footnote_ids, covered_fn_ids)
+                searchable = f"{body_txt} {fn_txt}".strip()
                 entries.append(
                     {
                         "kind": "letter",
-                        "title": title,
+                        "title": _letter_search_title(ltr),
                         "href": f"sections/{sec_stem}.html#{letter_dom_anchor(ltr.letter_id)}",
                         "page": ltr.start_page,
                         "folio": ltr.start_folio or str(ltr.start_page),
-                        "snippet": plain_body[:400],
-                        "folded": fold_diacritics_for_search(plain_body),
+                        "snippet": body_txt[:400],
+                        "folded": fold_diacritics_for_search(searchable),
                     }
                 )
             elif blks:
-                plain_body = " ".join(strip_constrained_tags(b.tagged_text) for b in blks).strip()
-                if not plain_body:
+                body_txt = " ".join(strip_constrained_tags(b.tagged_text) for b in blks).strip()
+                fn_ids = list(u_obj.footnote_ids) if u_obj is not None else []
+                fn_txt = _footnote_texts_for_ids(ast, fn_ids, covered_fn_ids)
+                searchable = f"{body_txt} {fn_txt}".strip()
+                if not searchable:
                     continue
-                frag = (u_obj and f"#{sanitize_xml_id(u_obj.unit_id, 'unit')}") or ""
+                frag = f"#{sanitize_xml_id(u_obj.unit_id, 'unit')}" if u_obj is not None else ""
                 entries.append(
                     {
                         "kind": u_kind,
-                        "title": (u_obj and u_obj.title) or sec.title_plain,
+                        "title": (u_obj.title if u_obj is not None else None) or sec.title_plain,
                         "href": f"sections/{sec_stem}.html{frag}",
                         "page": blks[0].page_number,
                         "folio": blks[0].printed_folio or str(blks[0].page_number),
-                        "snippet": plain_body[:400],
-                        "folded": fold_diacritics_for_search(plain_body),
+                        "snippet": (body_txt or fn_txt)[:400],
+                        "folded": fold_diacritics_for_search(searchable),
                     }
                 )
+        for fid in sec.footnote_ids:
+            if fid not in covered_fn_ids and fid in ast.footnotes:
+                covered_fn_ids.add(fid)
+                fn = ast.footnotes[fid]
+                fn_plain = strip_constrained_tags(fn.tagged_text).strip()
+                if fn_plain:
+                    entries.append(
+                        {
+                            "kind": "footnote",
+                            "title": f"{sec.title_plain} — Note {fn.label}",
+                            "href": f"sections/{sec_stem}.html#fn-{fn.footnote_id}",
+                            "page": fn.origin_page,
+                            "folio": fn.origin_folio or str(fn.origin_page),
+                            "snippet": fn_plain[:400],
+                            "folded": fold_diacritics_for_search(fn_plain),
+                        }
+                    )
     sec_stem_by_id = {s.section_id: section_filename_stem(s.section_id) for s in ast.sections}
     for ltr in ast.letters:
         if ltr.letter_id in seen_letter_ids:
             continue
-        plain_body = " ".join(strip_constrained_tags(b.tagged_text) for b in ltr.blocks).strip()
-        corr = " → ".join(p for p in (ltr.metadata.sender_display, ltr.metadata.recipient_display) if p)
+        body_txt = " ".join(strip_constrained_tags(b.tagged_text) for b in ltr.blocks).strip()
+        fn_txt = _footnote_texts_for_ids(ast, ltr.footnote_ids, covered_fn_ids)
+        searchable = f"{body_txt} {fn_txt}".strip()
         entries.append(
             {
                 "kind": "letter",
-                "title": (corr and f"Letter #{ltr.sequence_index}: {corr}") or f"Letter #{ltr.sequence_index}",
+                "title": _letter_search_title(ltr),
                 "href": f"sections/{sec_stem_by_id.get(ltr.section_id, 'sec')}.html#{letter_dom_anchor(ltr.letter_id)}",
                 "page": ltr.start_page,
                 "folio": ltr.start_folio or str(ltr.start_page),
-                "snippet": plain_body[:400],
-                "folded": fold_diacritics_for_search(plain_body),
+                "snippet": body_txt[:400],
+                "folded": fold_diacritics_for_search(searchable),
             }
         )
     return entries
@@ -326,8 +381,8 @@ def _render_landing_page(
     has_tei: bool,
     has_proofing: bool,
 ) -> str:
-    tier = (ast.rubric and ast.rubric.provenance_tier) or "community"
-    score_str = (ast.rubric and f"{ast.rubric.total_score:.1f} / 100") or "Pending"
+    tier = ast.rubric.provenance_tier if ast.rubric is not None else "community"
+    score_str = f"{ast.rubric.total_score:.1f} / 100" if ast.rubric is not None else "Pending"
     sec_rows: list[str] = []
     for sec in ast.sections:
         stem = html.escape(section_filename_stem(sec.section_id), quote=True)
@@ -366,13 +421,13 @@ def _render_landing_page(
     )
     downloads_html = " · ".join(link for enabled, link in download_specs if enabled)
 
-    year_txt = (ast.year and f" ({ast.year})") or ""
+    year_txt = f" ({ast.year})" if ast.year else ""
     byline = html.escape(f"{ast.author_or_editor}{year_txt}".strip() or "Public Domain Archival Correspondence")
     letters_section = render_optional_links(
         (
             (
                 bool(letter_rows),
-                '<section style="margin-top:2.8rem;">'
+                '<section class="landing-section">'
                 "<h2>Sequential Table of Letters</h2>"
                 '<table class="catalog-table">'
                 "<thead><tr><th>#</th><th>Correspondents</th><th>Dateline</th><th>Folio</th><th>Incipit</th><th>Standalone</th></tr></thead>"
@@ -401,13 +456,13 @@ def _render_landing_page(
   <main class="edition-container">
     <section>
       <h1>{html.escape(ast.title)}</h1>
-      <p style="font-size:1.25rem;color:var(--ink-secondary);">{byline}</p>
-      <p style="font-family:var(--font-sans);font-size:0.84rem;color:var(--ink-muted);">
+      <p class="edition-byline">{byline}</p>
+      <p class="edition-stats">
         Pages: {ast.total_pages} · Letters: {len(ast.letters)} · Footnotes: {len(ast.footnotes)} · Rubric: {html.escape(score_str)}
       </p>
-      <p style="font-family:var(--font-sans);font-size:0.86rem;">{downloads_html}</p>
+      <p class="edition-downloads">{downloads_html}</p>
     </section>
-    <section style="margin-top:2.4rem;">
+    <section class="landing-section">
       <h2>Search Edition (Diacritic-Insensitive)</h2>
       <div class="catalog-filters">
         <label>Find word, correspondent, or passage
@@ -416,7 +471,7 @@ def _render_landing_page(
       </div>
       <ul id="book-search-results" class="archival-list"></ul>
     </section>
-    <section style="margin-top:2.4rem;">
+    <section class="landing-section">
       <h2>Table of Contents</h2>
       <table class="catalog-table">
         <thead><tr><th>Kind</th><th>Section</th><th>Leaves</th></tr></thead>
@@ -439,6 +494,9 @@ READER_JS = """/* Paper Lanterns v2 — Safe-DOM Facsimile Drawer & Diacritic-In
     return String(str || "")
       .replace(/[æÆ]/g, "ae")
       .replace(/[œŒ]/g, "oe")
+      .replace(/[øØ]/g, "o")
+      .replace(/[łŁ]/g, "l")
+      .replace(/[đĐ]/g, "d")
       .replace(/ſ/g, "s")
       .replace(/ß/g, "ss")
       .normalize("NFD")
@@ -476,19 +534,26 @@ READER_JS = """/* Paper Lanterns v2 — Safe-DOM Facsimile Drawer & Diacritic-In
         titleEl.textContent = "Source Leaf " + page + " (Printed p. " + folio + ")";
         proofLink.setAttribute("href", link.getAttribute("href") || "#");
         fallbackEl.textContent = "";
-        var localSrc = scanPrefix + "/page_" + padPage(page) + ".png";
+        var localExts = [".png", ".jpg", ".webp"];
+        var extIdx = 0;
         var iaSrc = archiveId
           ? "https://archive.org/download/" + encodeURIComponent(archiveId) + "/page/n" + Math.max(0, page - 1) + "_w1400.jpg"
           : "";
         imgEl.onerror = function () {
-          if (iaSrc && imgEl.src !== iaSrc) {
+          if (hasLocalScans && extIdx + 1 < localExts.length) {
+            extIdx += 1;
+            imgEl.src = scanPrefix + "/page_" + padPage(page) + localExts[extIdx];
+          } else if (iaSrc && imgEl.src !== iaSrc) {
+            imgEl.onerror = function () {
+              fallbackEl.textContent = "Local scan preview not bundled; open in Proofing Studio to inspect.";
+            };
             imgEl.src = iaSrc;
           } else {
             fallbackEl.textContent = "Local scan preview not bundled; open in Proofing Studio to inspect.";
           }
         };
         if (hasLocalScans) {
-          imgEl.src = localSrc;
+          imgEl.src = scanPrefix + "/page_" + padPage(page) + localExts[0];
         } else if (iaSrc) {
           imgEl.src = iaSrc;
         } else {
@@ -579,12 +644,13 @@ def render_book_web(
 
     block_lookup = index_ast_blocks(ast)
     folio_to_page = build_folio_to_page_map(ast)
+    allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
     search_entries = _build_search_entries(ast, block_lookup)
     atomic_write_json(web_dir / "search_index.json", {"book_id": ast.book_id, "entries": search_entries})
 
     for idx, sec in enumerate(ast.sections):
-        prev_sec = (idx > 0 and ast.sections[idx - 1]) or None
-        next_sec = (idx + 1 < len(ast.sections) and ast.sections[idx + 1]) or None
+        prev_sec = ast.sections[idx - 1] if idx > 0 else None
+        next_sec = ast.sections[idx + 1] if idx + 1 < len(ast.sections) else None
         sec_html = _render_section_page(
             ast,
             sec,
@@ -595,6 +661,7 @@ def render_book_web(
             has_proofing=has_proofing,
             has_letters_edition=has_letters_edition,
             has_local_scans=local_scans_flag,
+            allow_legacy_sup=allow_legacy_sup,
         )
         stem = section_filename_stem(sec.section_id)
         atomic_write_text(sec_dir / f"{stem}.html", sec_html)

@@ -266,3 +266,237 @@ class TestFootnotesAndCompiler:
         assert "Second paragraph" in fn.plain_text
         assert not any(f.code in {"unmatched_callout", "unlinked_footnote"} for f in ast.findings)
         assert not any(f.code in {"unmatched_callout", "unlinked_footnote"} for f in _run_validators(ast))
+
+    def test_facing_page_sequential_shared_notes_and_negative_anti_masking(self) -> None:
+        # Facing-page spread (p.10 {1,2,3} notes <-> p.11 {1,2,3} callouts),
+        # sequential overflow (p.11 '8' -> p.12 '8' note + callout; p.13 '29' -> p.12 '29' while p.13 has '30'),
+        # shared adjacent symbol (p.14 '*' empty footnotes -> p.15 '*' footnote), and (*) parenthesized label
+        pages = [
+            make_page(
+                10,
+                [
+                    make_block("p0010-b0001", 10, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                    make_block("p0010-b0002", 10, "body", "A<fnref>1</fnref> B<fnref>2</fnref> C<fnref>3</fnref>."),
+                    make_block("p0010-b0003", 10, "footnote", "Note one.", note_label="1"),
+                    make_block("p0010-b0004", 10, "footnote", "Note two.", note_label="2"),
+                    make_block("p0010-b0005", 10, "footnote", "Note three.", note_label="3"),
+                ],
+                printed_folio="10",
+            ),
+            make_page(
+                11,
+                [
+                    make_block("p0011-b0001", 11, "body", "Trans<fnref>1</fnref> two<fnref>2</fnref> three<fnref>3</fnref> and<fnref>8</fnref>."),
+                ],
+                printed_folio="11",
+            ),
+            make_page(
+                12,
+                [
+                    make_block("p0012-b0001", 12, "body", "Eight<fnref>8</fnref> and twenty-nine<fnref>29</fnref>."),
+                    make_block("p0012-b0002", 12, "footnote", "Note eight.", note_label="8"),
+                    make_block("p0012-b0003", 12, "footnote", "Note twenty-nine.", note_label="29"),
+                ],
+                printed_folio="12",
+            ),
+            make_page(
+                13,
+                [
+                    make_block("p0013-b0001", 13, "body", "Still twenty-nine<fnref>29</fnref> and thirty<fnref>30</fnref>."),
+                    make_block("p0013-b0002", 13, "footnote", "Note thirty.", note_label="30"),
+                ],
+                printed_folio="13",
+            ),
+            make_page(
+                14,
+                [
+                    make_block("p0014-b0001", 14, "body", "Shared star<fnref>*</fnref>."),
+                ],
+                printed_folio="14",
+            ),
+            make_page(
+                15,
+                [
+                    make_block("p0015-b0001", 15, "body", "Another ref<fnref>*</fnref> and Pope (<fnref>*</fnref>) and<fnref>31</fnref>."),
+                    make_block("p0015-b0002", 15, "footnote", "(*) Shared star note."),
+                    make_block("p0015-b0003", 15, "footnote", "* Genuine fn 31 starting with star.", note_label="31"),
+                ],
+                printed_folio="15",
+            ),
+        ]
+        ast = _compile_pages(pages, book_id="facing-shared-test")
+        warns = [f for f in _run_validators(ast) if f.code in {"unmatched_callout", "unlinked_footnote"}]
+        assert warns == []
+        # Negative check inside p.15: genuine fn '31' starting with '* ' KEPT note_label='31' because callout '31' exists!
+        fn31 = next(fn for fn in ast.footnotes.values() if fn.origin_page == 15 and fn.label == "31")
+        assert fn31.label == "31"
+
+        # Adversarial negative 1 & 2: dropped single footnote '1' (or dropped '2' in per-page resetting book) MUST NOT be masked!
+        resetting_pages = [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0002", 1, "body", "One<sup>1</sup> and two<sup>2</sup>."),
+                    make_block("p0001-b0003", 1, "footnote", "First p.1 note.", note_label="1"),
+                    make_block("p0001-b0004", 1, "footnote", "Second p.1 note.", note_label="2"),
+                ],
+                printed_folio="1",
+            ),
+            make_page(
+                2,
+                [
+                    make_block("p0002-b0001", 2, "body", "Dropped note one<sup>1</sup> here."),
+                ],
+                printed_folio="2",
+            ),
+            make_page(
+                3,
+                [
+                    make_block("p0003-b0001", 3, "body", "Reset one<sup>1</sup> and dropped two<sup>2</sup>."),
+                    make_block("p0003-b0002", 3, "footnote", "Page 3 note 1.", note_label="1"),
+                ],
+                printed_folio="3",
+            ),
+            make_page(
+                4,
+                [
+                    make_block("p0004-b0001", 4, "body", "Ref one<sup>1</sup> and two<sup>2</sup>."),
+                    make_block("p0004-b0002", 4, "footnote", "Page 4 note 1.", note_label="1"),
+                    make_block("p0004-b0003", 4, "footnote", "Page 4 note 2.", note_label="2"),
+                ],
+                printed_folio="4",
+            ),
+        ]
+        ast_neg = _compile_pages(resetting_pages, book_id="anti-mask-test")
+        unmatched_pages = {f.page_number for f in _run_validators(ast_neg) if f.code == "unmatched_callout"}
+        assert unmatched_pages == {2, 3}
+
+        # Wrong numeric note_label on '* text' overrides to '*' ONLY when digit absent & '*' present in page callouts
+        override_page = make_page(
+            5,
+            [
+                make_block("p0005-b0001", 5, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                make_block("p0005-b0002", 5, "body", "Text with star<fnref>*</fnref>."),
+                make_block("p0005-b0003", 5, "footnote", "* Mislabelled star note.", note_label="4"),
+            ],
+            printed_folio="5",
+        )
+        ast_ovr = _compile_pages([override_page], book_id="star-override-test")
+        assert [f for f in _run_validators(ast_ovr) if f.code in {"unmatched_callout", "unlinked_footnote"}] == []
+
+        # Sacred human provenance + sub-marker preservation: explicit set_note_label=None and '*<sub>*</sub> ...'
+        # second paragraph stays unlabelled and coalesces onto fn-1 without re-creating an unlinked '**' note
+        coalesce_page = make_page(
+            6,
+            [
+                make_block("p0006-b0001", 6, "letter_header", "XII.", epistolary_transition="starts_new_letter"),
+                make_block("p0006-b0002", 6, "body", "Main argument<sup>*</sup> here."),
+                make_block("p0006-b0003", 6, "footnote", "French Editor's note.", note_label="*"),
+                make_block("p0006-b0004", 6, "footnote", "*<sub>*</sub> Translator's added remark.", note_label="*,*"),
+            ],
+            printed_folio="236",
+        )
+        corrs = [
+            {
+                "correction_id": "corr-p6",
+                "page_number": 6,
+                "op": "set_note_label",
+                "block_id": "p0006-b0004",
+                "anchor_text": "Translator's added remark",
+                "replacement_note_label": None,
+                "source": "human",
+            }
+        ]
+        ast_coal = compile_collection_ast([coalesce_page], book_id="coalesce-substar", corrections=corrs, structure_plan={})
+        assert len(ast_coal.footnotes) == 1
+        assert "Translator's added remark" in next(iter(ast_coal.footnotes.values())).plain_text
+        assert [f for f in _run_validators(ast_coal) if f.code in {"unmatched_callout", "unlinked_footnote"}] == []
+
+    def test_phase_a3_callout_resolution_long_footnotes_tables_legend_and_sacred_protection(self) -> None:
+        from lanterns.core.models import FootnoteItem, TableCell
+        from lanterns.epistolary.compiler import resolve_block_callout_targets
+
+        # 1. resolve_block_callout_targets respects allow_legacy_sup=False in <fnref> book
+        tblk = make_block("p0001-b0002", 1, "body", "2<sup>1</sup> squared and claim<fnref>1</fnref>.")
+        fn1 = FootnoteItem(
+            footnote_id="fn-p0001-1",
+            label="1",
+            origin_page=1,
+            tagged_text="Ref.",
+            plain_text="Ref.",
+            referenced_in_block_ids=["p0001-b0002"],
+        )
+        assert resolve_block_callout_targets(tblk, {"fn-p0001-1": fn1}, allow_legacy_sup=False) == [
+            ("1", "fn-p0001-1")
+        ]
+
+        # 2. Multi-page footnote >4p, N+1 unlabelled guard, table_row.cells, scoped legend_by_sym, transitive sub-footnotes, sacred p1_proofed immunity
+        pages = [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "dateline", "1849.<fnref>*</fnref>", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0002", 1, "body", "Human sac-red\ntext stays untouched.<fnref>1</fnref>"),
+                    make_block("p0001-b0003", 1, "footnote", "* Dateline legend.", note_label="*"),
+                    make_block("p0001-b0004", 1, "footnote", "Start long note.", note_label="1"),
+                ],
+                printed_folio="1",
+            ),
+            make_page(2, [make_block("p0002-b0001", 2, "footnote", "cont p2.", continues_from_prev=True)], printed_folio="2"),
+            make_page(3, [make_block("p0003-b0001", 3, "footnote", "cont p3.", continues_from_prev=True)], printed_folio="3"),
+            make_page(4, [make_block("p0004-b0001", 4, "footnote", "cont p4.", continues_from_prev=True)], printed_folio="4"),
+            make_page(5, [make_block("p0005-b0001", 5, "footnote", "cont p5.", continues_from_prev=True)], printed_folio="5"),
+            make_page(6, [make_block("p0006-b0001", 6, "footnote", "cont p6<fnref>2</fnref>.", continues_from_prev=True)], printed_folio="6"),
+            make_page(7, [make_block("p0007-b0001", 7, "footnote", "Sub-note two<fnref>3</fnref>.", note_label="2")], printed_folio="7"),
+            make_page(8, [make_block("p0008-b0001", 8, "footnote", "Transitive hop-3 note.", note_label="3")], printed_folio="8"),
+            make_page(
+                20,
+                [
+                    make_block("p0020-b0001", 20, "letter_header", "XX.", epistolary_transition="starts_new_letter"),
+                    make_block("p0020-b0002", 20, "dateline", "Far later letter<fnref>*</fnref>"),
+                    make_block(
+                        "p0020-b0003",
+                        20,
+                        "table_row",
+                        "Item",
+                        cells=[TableCell(text="Ledger entry<fnref>4</fnref>")],
+                    ),
+                    make_block("p0020-b0004", 20, "footnote", "Table cell note.", note_label="4"),
+                    make_block("p0020-b0005", 20, "footnote", "5. Unlabelled N+1 separate note.", note_label=None),
+                ],
+                printed_folio="20",
+            ),
+        ]
+        # Page 1 is human P1 protected with an accepted_blocks snapshot; wrap/repair must NOT rewrite it
+        snap = [b.model_dump(mode="json") for b in pages[0].blocks]
+        ledger = {
+            "version": "proof-ledger-v2",
+            "book_id": "a3-fn-book",
+            "pages": {
+                "1": {
+                    "page_number": 1,
+                    "status": "p1_proofed",
+                    "signoff_method": "human",
+                    "p1_reviewer_id": "alice",
+                    "source_page_sha256": pages[0].source_page_sha256,
+                    "attestation": {"accepted_blocks": snap, "applied_correction_ids": []},
+                }
+            },
+        }
+        ast = compile_collection_ast(pages, book_id="a3-fn-book", proof_ledger=ledger, structure_plan={})
+        # Sacred page 1 preserved verbatim including literal newline / hyphenated 'sac-red'
+        assert ast.pages[0].blocks[1].plain_text == "Human sac-red\ntext stays untouched.1"
+        # Long footnote stitched across p.1..p.6
+        long_fn = ast.footnotes["fn-p0001-2"]
+        assert "cont p6" in long_fn.plain_text and len(long_fn.block_ids) == 6
+        # Transitive 2-hop sub-footnote projected onto letter-0001 and section
+        assert "fn-p0008-1" in ast.letters[0].footnote_ids
+        assert "fn-p0008-1" in ast.sections[0].footnote_ids
+        # Scoped legend_by_sym: p.20 '*' must NOT silently reuse p.1 '*'!
+        assert any(f.code == "unmatched_callout" and f.page_number == 20 for f in ast.findings)
+        # Table cell fnref 4 linked (not orphan)
+        assert ast.footnotes["fn-p0020-1"].is_orphan is False
+        # Unlabelled N+1 note '5. Unlabelled...' was NOT glued onto note 4!
+        assert "Unlabelled" not in ast.footnotes["fn-p0020-1"].plain_text
+        assert len([fn for fn in ast.footnotes.values() if fn.origin_page == 20]) == 2

@@ -8,7 +8,14 @@ from pathlib import Path
 import pytest
 
 from lanterns.core.edition_overlay import EditionOverlay, LifePeriod
-from lanterns.core.models import FootnoteItem, RubricBreakdown
+from lanterns.core.models import (
+    ChildSpan,
+    CorrespondentRef,
+    FootnoteItem,
+    RubricBreakdown,
+    TableCell,
+    make_boundary_anchor,
+)
 from lanterns.epistolary.compiler import compile_collection_ast
 from lanterns.renderers.render_hugo import (
     HugoEditionMeta,
@@ -210,3 +217,140 @@ def test_page_title_uses_full_names_and_default_writer_only_in_the_letters_secti
     assert second["page_title"] == ("Fyodor Dostoevsky, 1854" if in_letters_part else "Letter, 1854")
     book = json.loads(files["_index.md"])
     assert book["translators"] == ["Ethel Colburn Mayne"]
+
+
+def test_phase_a5_hugo_coalescing_framing_enclosures_cells_and_dates() -> None:
+    """Stage A5a: Hugo coalesces continued blocks, rejects Feb 30, emits framing/children/cells/levels & FIFO callouts."""
+    with pytest.raises(HugoRenderError):
+        format_letter_date("1849-02-30")
+
+    pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "heading", "LETTERS", heading_level=1),
+                make_block("p0001-b0002", 1, "editorial", "Editorial preface before Letter I."),
+                make_block("p0001-b0003", 1, "letter_header", "I", epistolary_transition="starts_new_letter"),
+                make_block(
+                    "p0001-b0004",
+                    1,
+                    "dateline",
+                    "Petersburg,\n22 Dec. 1849.",
+                    alignment="right",
+                    line_breaks_preserved=False,
+                ),
+                make_block(
+                    "p0001-b0005",
+                    1,
+                    "body",
+                    "First half continues",
+                    continues_to_next=True,
+                ),
+            ],
+            printed_folio="10",
+        ),
+        make_page(
+            2,
+            [
+                make_block(
+                    "p0002-b0001",
+                    2,
+                    "body",
+                    "second half with two callouts.<fnref>1</fnref> Repeat:<fnref>1</fnref> Typo 2<sup>e</sup>.",
+                    continues_from_prev=True,
+                    continues_to_next=False,
+                ),
+                make_block("p0002-b0002", 2, "heading", "Subhead inside enclosure", heading_level=2),
+                make_block(
+                    "p0002-b0003",
+                    2,
+                    "table_row",
+                    "Col A | Col B",
+                    table_role="header",
+                    cells=[TableCell(text="Col A"), TableCell(text="Col B")],
+                ),
+                make_block("p0002-b0004", 2, "footnote", "1 First note.", note_label="1"),
+                make_block("p0002-b0005", 2, "footnote", "1 Second note.", note_label="1"),
+                make_block("p0002-b0006", 2, "footnote", "e Unrelated note.", note_label="e"),
+                make_block("p0002-b0007", 2, "editorial", "Editorial bridge after Letter I."),
+            ],
+            printed_folio="11",
+        ),
+    ]
+    ast = compile_collection_ast(pages, book_id="hugo-a5", title="Hugo A5 Test")
+    ltr = ast.letters[0]
+    ltr.preceding_editorial_block_ids = ["p0001-b0002"]
+    ltr.following_editorial_block_ids = ["p0002-b0007"]
+    b_sub = next(b for b in ltr.blocks if b.block_id == "p0002-b0002")
+    b_tbl = next(b for b in ltr.blocks if b.block_id == "p0002-b0003")
+    ltr.children.append(
+        ChildSpan(
+            child_id="enc-h1",
+            kind="enclosure",
+            start_anchor=make_boundary_anchor(b_sub),
+            end_anchor=make_boundary_anchor(b_tbl),
+            block_ids=["p0002-b0002", "p0002-b0003"],
+            title="Enclosed Table",
+            senders=[CorrespondentRef(name="Clerk", kind="person")],
+        )
+    )
+    ast.footnotes = {
+        "fn-p0002-1a": FootnoteItem(
+            footnote_id="fn-p0002-1a",
+            label="1",
+            origin_page=2,
+            block_ids=["p0002-b0004"],
+            tagged_text="First note.",
+            plain_text="First note.",
+            referenced_in_block_ids=["p0002-b0001"],
+            referenced_in_letter_ids=[ltr.letter_id],
+        ),
+        "fn-p0002-1b": FootnoteItem(
+            footnote_id="fn-p0002-1b",
+            label="1",
+            origin_page=2,
+            block_ids=["p0002-b0005"],
+            tagged_text="Second note.",
+            plain_text="Second note.",
+            referenced_in_block_ids=["p0002-b0001"],
+            referenced_in_letter_ids=[ltr.letter_id],
+        ),
+        "fn-p0002-e": FootnoteItem(
+            footnote_id="fn-p0002-e",
+            label="e",
+            origin_page=2,
+            block_ids=["p0002-b0006"],
+            tagged_text="Unrelated note.",
+            plain_text="Unrelated note.",
+            referenced_in_block_ids=["p0002-b0001"],
+            referenced_in_letter_ids=[ltr.letter_id],
+        ),
+    }
+    ltr.footnote_ids = ["fn-p0002-1a", "fn-p0002-1b", "fn-p0002-e"]
+
+    files = build_hugo_bundle(ast, HugoEditionMeta(overlay=OVERLAY))
+    doc = json.loads(files["1.md"])
+
+    # Cross-page body coalesced into 1 block & 1 paragraph, opening uses full coalesced sentence
+    body_blocks = [b for b in doc["blocks"] if b["type"] == "body"]
+    assert len(body_blocks) == 1
+    assert doc["paragraphs"] == 1
+    assert "continues second half" in doc["description"]
+
+    # FIFO footnote callouts & typographic <sup> left unlinked in numeric-<fnref> book
+    body_runs = [r for ln in body_blocks[0]["lines"] for r in ln]
+    fn_links = [r["fn"] for r in body_runs if "fn" in r]
+    assert fn_links == ["fn-p0002-1a", "fn-p0002-1b"]
+
+    # Implicit dateline line breaks preserved even when line_breaks_preserved=False
+    dl = next(b for b in doc["blocks"] if b["type"] == "dateline")
+    assert len(dl["lines"]) == 2
+
+    # Structured block fields, framing editorial, and enclosure metadata preserved
+    sub = next(b for b in doc["blocks"] if b["id"] == "p0002-b0002")
+    assert sub["heading_level"] == 2
+    tbl = next(b for b in doc["blocks"] if b["type"] == "table_row")
+    assert len(tbl["cells"]) == 2
+    assert doc["preceding_editorial"] and "Editorial preface" in doc["preceding_editorial"][0]["lines"][0][0]["t"]
+    assert doc["following_editorial"] and "Editorial bridge" in doc["following_editorial"][0]["lines"][0][0]["t"]
+    assert doc["children"] and doc["children"][0]["title"] == "Enclosed Table"

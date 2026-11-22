@@ -19,11 +19,17 @@ from pathlib import Path
 from typing import Any
 
 from lanterns.core.atomic import atomic_write_json, atomic_write_text
-from lanterns.core.display_text import clip_words, letter_page_title, opening_headline
+from lanterns.core.display_text import (
+    clip_words,
+    is_valid_calendar_date_iso,
+    letter_page_title,
+    opening_headline,
+)
 from lanterns.core.edition_overlay import EditionOverlay, LifePeriod
 from lanterns.core.hashes import sha256_file
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit, RubricBreakdown
 from lanterns.core.tags import (
+    book_uses_numeric_fnref,
     fn_anchor_id,
     normalize_note_label,
     split_tagged_lines_balanced,
@@ -31,7 +37,11 @@ from lanterns.core.tags import (
     strip_footnote_callouts_plain,
     tokenize_tagged_text,
 )
-from lanterns.renderers.html_utils import footnotes_by_block_map
+from lanterns.renderers.html_utils import (
+    coalesce_continued_blocks_with_map,
+    footnotes_by_block_map,
+    index_ast_blocks,
+)
 
 HUGO_RENDERER_VERSION = "1.0.0"
 SCAN_URL_BASE = "https://archive.org/download"
@@ -88,15 +98,16 @@ def format_letter_date(date_iso: str | None) -> dict[str, str]:
     """Return `{iso, display, short}` for full or partial ISO dates; empty strings when undated."""
     if not date_iso:
         return {"iso": "", "display": "", "short": ""}
-    m = _ISO_DATE_RE.fullmatch(date_iso.strip())
+    clean = date_iso.strip()
+    if not is_valid_calendar_date_iso(clean):
+        raise HugoRenderError(f"Letter date {date_iso!r} is not a valid calendar ISO 8601 date")
+    m = _ISO_DATE_RE.fullmatch(clean)
     if m is None:
         raise HugoRenderError(f"Letter date {date_iso!r} is not ISO 8601 (YYYY, YYYY-MM or YYYY-MM-DD)")
     year, month, day = m.group(1), m.group(2), m.group(3)
     if month is None:
         return {"iso": year, "display": year, "short": year}
     mi = int(month) - 1
-    if not 0 <= mi < 12 or (day is not None and not 1 <= int(day) <= 31):
-        raise HugoRenderError(f"Letter date {date_iso!r} has an impossible month or day")
     head = f"{int(day)} " if day else ""
     short_head = f"{int(day)} · " if day else ""
     return {
@@ -106,7 +117,25 @@ def format_letter_date(date_iso: str | None) -> dict[str, str]:
     }
 
 
-def _runs_for_line(line: str, callouts: dict[str, FootnoteItem]) -> list[dict[str, str]]:
+_IMPLICIT_LINEBREAK_TYPES: frozenset[str] = frozenset(
+    {"verse", "dateline", "salutation", "valediction", "signature", "address_block"}
+)
+_PARAGRAPH_COUNT_TYPES: frozenset[str] = frozenset({"body", "editorial", "blockquote", "postscript"})
+
+
+def _build_hugo_callout_queue(block_footnotes: list[FootnoteItem] | None) -> dict[str, list[FootnoteItem]]:
+    queue: dict[str, list[FootnoteItem]] = {}
+    for fn in block_footnotes or []:
+        queue.setdefault(normalize_note_label(fn.label), []).append(fn)
+    return queue
+
+
+def _runs_for_line(
+    line: str,
+    callouts: dict[str, Any],
+    *,
+    allow_legacy_sup: bool = True,
+) -> list[dict[str, str]]:
     runs: list[dict[str, str]] = []
     stack: list[str] = []
     for kind, val in tokenize_tagged_text(line):
@@ -115,18 +144,26 @@ def _runs_for_line(line: str, callouts: dict[str, FootnoteItem]) -> list[dict[st
         elif kind == "close":
             stack.pop()
         else:
-            runs.append(_make_run(val, stack, callouts))
+            runs.append(_make_run(val, stack, callouts, allow_legacy_sup=allow_legacy_sup))
     return runs
 
 
-def _make_run(text: str, stack: list[str], callouts: dict[str, FootnoteItem]) -> dict[str, str]:
+def _make_run(
+    text: str,
+    stack: list[str],
+    callouts: dict[str, Any],
+    *,
+    allow_legacy_sup: bool = True,
+) -> dict[str, str]:
     run: dict[str, str] = {"t": text}
     classes = sorted({_STYLE_CLASSES[t] for t in stack if t in _STYLE_CLASSES})
     elements = [_ELEMENT_TAGS[t] for t in stack if t in _ELEMENT_TAGS]
     if classes:
         run["c"] = " ".join(classes)
-    # Legacy runs tag callouts as <sup>; like compiler.py, link a <sup> only when this block attests that note.
-    fn = callouts.get(normalize_note_label(text)) if ("fnref" in stack or "sup" in stack) else None
+    # Legacy runs tag callouts as <sup>; like compiler.py, link a <sup> only in pre-fnref books.
+    is_callout = "fnref" in stack or (allow_legacy_sup and "sup" in stack)
+    raw_hit = callouts.get(normalize_note_label(text)) if is_callout else None
+    fn = raw_hit.pop(0) if isinstance(raw_hit, list) and raw_hit else (raw_hit if isinstance(raw_hit, FootnoteItem) else None)
     if fn is not None:
         run["tag"] = "sup"
         run["fn"] = fn_anchor_id(fn.footnote_id)
@@ -137,15 +174,28 @@ def _make_run(text: str, stack: list[str], callouts: dict[str, FootnoteItem]) ->
     return run
 
 
-def tagged_to_lines(tagged_text: str, *, keep_line_breaks: bool, callouts: dict[str, FootnoteItem] | None = None) -> list[list[dict[str, str]]]:
+def tagged_to_lines(
+    tagged_text: str,
+    *,
+    keep_line_breaks: bool,
+    callouts: dict[str, Any] | None = None,
+    allow_legacy_sup: bool = True,
+) -> list[list[dict[str, str]]]:
     """Split diplomatic tagged text into lines of style runs the Hugo templates escape and wrap."""
     lookup = callouts or {}
     lines = split_tagged_lines_balanced(tagged_text) if keep_line_breaks else [tagged_text]
-    return [_runs_for_line(line, lookup) for line in lines]
+    return [_runs_for_line(line, lookup, allow_legacy_sup=allow_legacy_sup) for line in lines]
 
 
-def _block_payload(block: BlockIR, callouts: dict[str, FootnoteItem]) -> dict[str, Any]:
-    return {
+def _block_payload(
+    block: BlockIR,
+    block_footnotes: list[FootnoteItem] | None,
+    *,
+    allow_legacy_sup: bool = True,
+) -> dict[str, Any]:
+    queue = _build_hugo_callout_queue(block_footnotes)
+    keep_lb = block.line_breaks_preserved or block.type in _IMPLICIT_LINEBREAK_TYPES
+    payload: dict[str, Any] = {
         "id": block.block_id,
         "type": block.type,
         "align": block.alignment,
@@ -153,8 +203,48 @@ def _block_payload(block: BlockIR, callouts: dict[str, FootnoteItem]) -> dict[st
         "leaf": block.page_number - 1,
         "folio": block.printed_folio or "",
         "bbox": list(block.bbox),
-        "lines": tagged_to_lines(block.tagged_text, keep_line_breaks=block.line_breaks_preserved, callouts=callouts),
+        "lines": tagged_to_lines(
+            block.tagged_text,
+            keep_line_breaks=keep_lb,
+            callouts=queue,
+            allow_legacy_sup=allow_legacy_sup,
+        ),
     }
+    if block.heading_level is not None:
+        payload["heading_level"] = block.heading_level
+    if block.note_label:
+        payload["note_label"] = block.note_label
+    if block.type == "table_row":
+        cell_queue = _build_hugo_callout_queue(block_footnotes)
+        payload["table_role"] = block.table_role or "body"
+        payload["cells"] = [
+            {
+                "colspan": cell.colspan,
+                "rowspan": cell.rowspan,
+                "lines": tagged_to_lines(
+                    cell.text,
+                    keep_line_breaks=False,
+                    callouts=cell_queue,
+                    allow_legacy_sup=allow_legacy_sup,
+                ),
+            }
+            for cell in (block.cells or ())
+        ]
+    return payload
+
+
+def _editorial_payload(
+    block_ids: list[str],
+    block_lookup: dict[str, BlockIR],
+    all_fn_by_block: dict[str, list[FootnoteItem]],
+    *,
+    allow_legacy_sup: bool,
+) -> list[dict[str, Any]]:
+    raw = [block_lookup[bid] for bid in block_ids if bid in block_lookup]
+    if not raw:
+        return []
+    coalesced, merged_fns, _ = coalesce_continued_blocks_with_map(raw, all_fn_by_block, include_folio_tokens=False)
+    return [_block_payload(b, merged_fns.get(b.block_id), allow_legacy_sup=allow_legacy_sup) for b in coalesced]
 
 
 def _letter_heading(letter: LetterUnit) -> str:
@@ -191,23 +281,57 @@ def _full_sender(letter: LetterUnit, ast: CollectionAST, overlay: EditionOverlay
     return overlay.full_name(letter.metadata.sender_display) or (overlay.default_sender if in_main_part else "")
 
 
-def build_letter_front_matter(letter: LetterUnit, ast: CollectionAST, meta: HugoEditionMeta) -> dict[str, Any]:
+def build_letter_front_matter(
+    letter: LetterUnit,
+    ast: CollectionAST,
+    meta: HugoEditionMeta,
+    *,
+    block_lookup: dict[str, BlockIR] | None = None,
+    all_fn_by_block: dict[str, list[FootnoteItem]] | None = None,
+    allow_legacy_sup: bool | None = None,
+) -> dict[str, Any]:
     md = letter.metadata
     overlay = meta.overlay
+    eff_legacy = (not book_uses_numeric_fnref(ast.pages)) if allow_legacy_sup is None else allow_legacy_sup
+    by_block = footnotes_by_block_map(ast.footnotes, set(letter.footnote_ids))
+    coalesced_blocks, coalesced_fns, id_remap = coalesce_continued_blocks_with_map(
+        letter.blocks,
+        by_block,
+        include_folio_tokens=False,
+    )
     opening = next(
-        (strip_footnote_callouts_plain(b.tagged_text) for b in letter.blocks if b.type == "body"), md.incipit
+        (strip_footnote_callouts_plain(b.tagged_text) for b in coalesced_blocks if b.type == "body"),
+        md.incipit,
     )
     heading = _letter_heading(letter)
     sender_full = _full_sender(letter, ast, overlay)
     recipient_full = overlay.full_name(md.recipient_display)
-    by_block = footnotes_by_block_map(ast.footnotes, set(letter.footnote_ids))
     blocks = [
-        _block_payload(b, {normalize_note_label(fn.label): fn for fn in by_block.get(b.block_id, [])})
-        for b in letter.blocks
+        _block_payload(b, coalesced_fns.get(b.block_id), allow_legacy_sup=eff_legacy)
+        for b in coalesced_blocks
+    ]
+    lookup = block_lookup if block_lookup is not None else index_ast_blocks(ast)
+    fn_all = all_fn_by_block if all_fn_by_block is not None else footnotes_by_block_map(ast.footnotes)
+    prec_ed = _editorial_payload(letter.preceding_editorial_block_ids, lookup, fn_all, allow_legacy_sup=eff_legacy)
+    foll_ed = _editorial_payload(letter.following_editorial_block_ids, lookup, fn_all, allow_legacy_sup=eff_legacy)
+    children_meta = [
+        {
+            "child_id": ch.child_id,
+            "kind": ch.kind,
+            "title": ch.title or "",
+            "senders": [r.name for r in ch.senders],
+            "recipients": [r.name for r in ch.recipients],
+            "place": ch.place or "",
+            "date_raw": ch.date_raw or "",
+            "date_iso": ch.date_iso or "",
+            "block_ids": list(dict.fromkeys(id_remap.get(bid, bid) for bid in ch.block_ids)),
+        }
+        for ch in letter.children
     ]
     date = format_letter_date(md.date_iso)
     pages = sorted({b["page"] for b in blocks} | {letter.start_page})
     folio_by_page = {p.page_number: p.printed_folio or "" for p in ast.pages}
+    paragraphs = sum(1 for b in coalesced_blocks if b.type in _PARAGRAPH_COUNT_TYPES)
     return {
         "title": opening_headline(opening) or heading,
         "heading": heading,
@@ -234,6 +358,7 @@ def build_letter_front_matter(letter: LetterUnit, ast: CollectionAST, meta: Hugo
         "recipient_full": recipient_full,
         "salutation": strip_footnote_callouts_plain(md.salutation_tagged or ""),
         "incipit": md.incipit,
+        "paragraphs": paragraphs,
         "start_page": letter.start_page,
         "end_page": letter.end_page,
         "start_folio": letter.start_folio or "",
@@ -241,7 +366,10 @@ def build_letter_front_matter(letter: LetterUnit, ast: CollectionAST, meta: Hugo
         "pages": [{"page": p, "leaf": p - 1, "folio": folio_by_page.get(p, "")} for p in pages],
         "archive_id": ast.archive_id or "",
         "boundary_confidence": letter.boundary_confidence,
+        "preceding_editorial": prec_ed,
         "blocks": blocks,
+        "following_editorial": foll_ed,
+        "children": children_meta,
         "footnotes": _letter_footnotes(letter, ast),
     }
 
@@ -374,12 +502,24 @@ def _quality(rubric: RubricBreakdown | None) -> dict[str, Any] | None:
 def build_hugo_bundle(ast: CollectionAST, meta: HugoEditionMeta) -> dict[str, str]:
     """Pure projection: relative path -> file text for the whole book bundle."""
     files = {"_index.md": dump_front_matter(build_book_front_matter(ast, meta))}
+    block_lookup = index_ast_blocks(ast)
+    all_fn_by_block = footnotes_by_block_map(ast.footnotes)
+    allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
     for letter in ast.letters:
         # Letter pages are addressed by their sequence number (/collections/<book_id>/<n>/), frozen once published.
         name = f"{letter.sequence_index}.md"
         if name in files:
             raise HugoRenderError(f"Duplicate letter number {letter.sequence_index} would overwrite another page")
-        files[name] = dump_front_matter(build_letter_front_matter(letter, ast, meta))
+        files[name] = dump_front_matter(
+            build_letter_front_matter(
+                letter,
+                ast,
+                meta,
+                block_lookup=block_lookup,
+                all_fn_by_block=all_fn_by_block,
+                allow_legacy_sup=allow_legacy_sup,
+            )
+        )
     return files
 
 

@@ -137,23 +137,30 @@ class OpenAICompatProvider:
             return ProviderError(ProviderErrorKind.AUTH, f"API key missing for {self.name}")
 
         started = time.time()
-        payload = self._build_payload(request, include_response_format=True)
+        has_schema = bool(request.schema_name or request.schema_dict)
+        mode_order = ["json_schema", "json_object", "plain"] if has_schema else ["plain"]
+        mode_idx = 0
+        payload = self._build_payload(request, response_mode=mode_order[mode_idx])
         headers = self._build_headers()
         timeout_s = max(30.0, float(request.settings.get("timeout_ms", 240_000)) / 1000.0)
 
         for attempt in range(self.max_retries + 1):
             resp_or_err = self._post_once(headers, payload, timeout_s)
             if isinstance(resp_or_err, ProviderError):
-                if resp_or_err.kind == ProviderErrorKind.TIMEOUT and attempt < self.max_retries:
-                    time.sleep(1.5 * (2**attempt))
+                if (
+                    resp_or_err.kind in {ProviderErrorKind.TIMEOUT, ProviderErrorKind.PROVIDER_UNAVAILABLE}
+                    and attempt < self.max_retries
+                ):
+                    time.sleep(1.5 * (2**attempt) + random.uniform(0.05, 0.35))
                     continue
                 return resp_or_err
 
             resp = resp_or_err
             if resp.status_code in {401, 403}:
                 return ProviderError(ProviderErrorKind.AUTH, f"{self.name} auth error ({resp.status_code})")
-            if resp.status_code == 400 and "response_format" in payload:
-                payload = self._build_payload(request, include_response_format=False)
+            if resp.status_code == 400 and mode_idx + 1 < len(mode_order):
+                mode_idx += 1
+                payload = self._build_payload(request, response_mode=mode_order[mode_idx])
                 continue
             if resp.status_code == 429 or resp.status_code >= 500:
                 if attempt < self.max_retries:
@@ -197,7 +204,18 @@ class OpenAICompatProvider:
         except httpx.HTTPError as exc:
             return ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, self._redact(str(exc)))
 
-    def _build_payload(self, request: ProviderRequest, *, include_response_format: bool) -> dict[str, Any]:
+    def _build_payload(
+        self,
+        request: ProviderRequest,
+        *,
+        include_response_format: bool | None = None,
+        response_mode: str = "json_schema",
+    ) -> dict[str, Any]:
+        eff_mode = (
+            ("json_schema" if include_response_format else "plain")
+            if include_response_format is not None
+            else response_mode
+        )
         messages: list[dict[str, Any]] = []
         sys_inst = request.settings.get("system_instruction")
         if sys_inst:
@@ -205,8 +223,9 @@ class OpenAICompatProvider:
 
         prompt_text = request.prompt
         schema_obj = request.schema_dict or (load_schema(request.schema_name) if request.schema_name else None)
-        if schema_obj is not None:
-            schema_json = json.dumps(gemini_clean_schema(schema_obj), ensure_ascii=False)
+        cleaned_schema = gemini_clean_schema(schema_obj) if schema_obj is not None else None
+        if cleaned_schema is not None and eff_mode != "json_schema":
+            schema_json = json.dumps(cleaned_schema, ensure_ascii=False)
             prompt_text = f"{prompt_text}\n\nReturn ONLY a single valid JSON object matching this schema:\n{schema_json}"
 
         text_part: dict[str, Any] = {"type": "text", "text": prompt_text}
@@ -229,7 +248,15 @@ class OpenAICompatProvider:
             "model": self.model,
             "messages": messages,
         }
-        if include_response_format and (request.schema_name or request.schema_dict):
+        if cleaned_schema is not None and eff_mode == "json_schema":
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": str(request.schema_name or "structured_output"),
+                    "schema": cleaned_schema,
+                },
+            }
+        elif cleaned_schema is not None and eff_mode == "json_object":
             body["response_format"] = {"type": "json_object"}
         if "temperature" in request.settings and request.settings["temperature"] is not None:
             body["temperature"] = float(request.settings["temperature"])

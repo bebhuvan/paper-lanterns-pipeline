@@ -1,6 +1,6 @@
 # Paper Lanterns — Empirical R&D & Falsification Lab Notebook
 
-> **Scope Rule (`AGENTS.md` §6):** This notebook records **only** cross-cutting R&D experiments, model evaluations, and architectural falsification benchmarks. Routine per-book canonical extraction counts, rubric scores, and USD spend live strictly in machine-readable `books/*/`, `library/*/*/edition_manifest.json`, and auto-generated [CATALOG_STATUS.md](file:///home/bebhuvan/Documents/Akshara%20wokspace/Paper%20Lanterns%20New/CATALOG_STATUS.md).
+> **Scope Rule (`AGENTS.md` §6):** This notebook records **only** cross-cutting R&D experiments, model evaluations, and architectural falsification benchmarks. Routine per-book canonical extraction counts, rubric scores, and USD spend live strictly in machine-readable `books/*/`, `library/*/*/edition_manifest.json`, and auto-generated [CATALOG_STATUS.md](../CATALOG_STATUS.md).
 
 ---
 
@@ -58,4 +58,16 @@ Artifacts preserved in gitignored `workspace/experiments/_phase1_gate_canary/` (
 | `tipu-sultan-select-letters-1811` (*670p scale*) | `670` | `5` / `638` | `434` (+`174` `editorial_bridge`, `14` `document`) | `6,440` (`<10%` of `65,536`) | `1` / `0` | `$0.422587` | Zero output-token truncation on 670-page volume via `60`-page section sub-batching |
 
 3. **5-Flagship Official `tei_all.rng` + `EPUBCheck v5.1.0` + `DPUB-ARIA` + `WCAG` + `NAV-011` Gate (`$0.00` compile spend):** Across `toru-dutt-life-letters-1921` (`408`p), `newton-bentley-1756` (`38`p), `tipu-sultan-select-letters-1811` (`670`p, `1,300` footnotes), `bapu-mira-letters` (`406`p), and `mill-letters-vol1-1910` (`378`p) — **`1,900` pages, `1,402` units, `1,070` letters, `1,639` footnotes**: **`5/5` passed `xmllint --noout --relaxng tei_all.rng` and W3C `EPUBCheck v5.1.0` (`0 fatals / 0 errors / 0 warnings`)**.
+
+---
+
+## 5. Phase B Pre-Wave-2 Hardening Canary (`2026-11-22`, `11` Calls, `$0.275240`, `D27`)
+
+Experiment runs, raw wires, `ir/structure_auto.json`, and `cost_ledger.jsonl` preserved in gitignored `workspace/experiments/{rammohun-roy-life-letters-1914,anandabai-joshee-life-letters-1888,emily-dickinson-letters-1894}/phase-b-canary-v{1,2}/`:
+
+| Target Archetype & Pages | Route(s) Tested | Calls / Spend | Verified Architectural Invariant |
+| :--- | :--- | ---: | :--- |
+| `rammohun-roy-life-letters-1914` pp. `72, 73, 135` (`v1` + `v2`) | `gemini/gemini-4-hydrogen` (`MEDIA_RESOLUTION_ULTRA_HIGH`) | `5` / `$0.168663` | **Single-source `table_row.cells` (`p. 135`):** 6-division, 15-column Suttee ledger emitted `"text": ""` on every row (`~50%` table wire token savings) with `colspan: 5` headers intact and lossless `normalize.py` `plain_text`/`tagged_text` derivation. **Unruled 4-page dual-stream footnote (`pp. 72–75`):** `v2` prompt sharpening typed all 5 quoted-letter blocks on `p. 72` (`p0072-b0004..b0008`) as `footnote`, while `p. 73` exposed the single-page VLM horizon limit on unruled continuation pages—resolved deterministically by `reconcile_dual_stream_footnotes` (`13/13` blocks stitched into `fn-p0072-1`, `0` false positives across all `44` canonical volumes). |
+| `anandabai-joshee-life-letters-1888` p. `123` (`v1`) | `anthropic/claude-sonnet-5-5` (lossless WebP) | `1` / `$0.055214` | **Lossless WebP + Claude `table_row.cells`:** Confirmed `1.000x` lossless pixel intensity round-trip and `"text": ""` wire compliance on subscription ledger tables under `claude-sonnet-5-5`. |
+| `emily-dickinson-letters-1894` pp. `155–156` (`v1` + Pass 2) | `claude-sonnet-5-5` + `gemini-3.8-flash` / `gemini-decision-1` | `5` / `$0.051363` | **Per-page `--resume`, inline run-in salutations & stepped verse:** `--resume` skipped `p. 155` and extracted only `p. 156`; `"Mr Bowdoin,—If all these leaves were altars..."` stayed unified in `body`; alternating 4-space verse indentation (`\n    hopeless swain,`) and tuple-free Pass-2 `ChildSpan(kind="verse_insert")` verified cleanly. |
 

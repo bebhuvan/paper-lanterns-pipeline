@@ -36,11 +36,15 @@ _LABEL_NUMERAL_LINE_RE = re.compile(
     r"^(?:(?:letter|lettre|epistle|epistola|brief|carta|dispatch)(?:\s+no\.?)?|no\.?|num\.?|number(?:\s+[a-z]+)?)[:\s]+([IVXLCDM]{1,9}|\d{1,4}[a-z]?)[.)]?$",
     re.IGNORECASE,
 )
-_LEADING_NUMERAL_RE = re.compile(r"^[(\[]?(\d{1,4}|[IVXLCDM]{1,9})[.)\]]?(?:\s|[—–:\-]|$)")
+_LEADING_NUMERAL_RE = re.compile(
+    r"^[(\[]?(\d{1,4}|[IVXLCDM]{2,9}|[IVXLCDM](?!\.\s*(?:[A-Z]\.|[a-z]{1,3}\s+[A-Z]|d'|l')))[.)\]]?(?:\s|[—–:\-]|$)"
+)
 _SLUG_NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
 _ALPHA_TOK_RE = re.compile(r"[^\W\d_]+")
 _BARE_PAREN_NUM_RE = re.compile(r"\(\d{1,2}\)")
-_LEADING_HDR_NUM_RE = re.compile(r"^(?:[IVXLCDM]{1,7}|\d{1,4}[a-z]?)\.?\s+(?=[A-Za-z\[“\"'])")
+_LEADING_HDR_NUM_RE = re.compile(
+    r"^(?:[IVXLCDM]{2,7}|[IVXLCDM](?!\.\s*(?:[A-Z]\.|[a-z]{1,3}\s+[A-Z]|d'|l'))|\d{1,4}[a-z]?)\.?\s+(?=[A-Za-z\[“\"'])"
+)
 _ONLY_HDR_NUM_RE = re.compile(
     r"^(?:(?:letter|lettre|epistle|epistola|brief|carta|dispatch)\s+(?:no\.?\s*)?(?:[ivxlcdm]+|\d+[a-z]?)|[ivxlcdm]{1,7}|\d{1,4}[a-z]?)\.?\s*$",
     re.IGNORECASE,
@@ -91,7 +95,7 @@ def _extract_letter_number(header_blocks: list[BlockIR]) -> str | None:
                 or _LEADING_NUMERAL_RE.match(line)
             )
             if match:
-                return (match.lastindex and match.group(1)) or line.strip("()[]").rstrip(".")
+                return match.group(1) if match.lastindex else line.strip("()[]").rstrip(".")
     return None
 
 
@@ -318,7 +322,7 @@ def extract_epistolary_metadata(
         )
         if (explicit_override or {}).get(key) is not None
     }
-    return cast(EpistolaryMetadata, (patch and meta.model_copy(update=patch)) or meta)
+    return cast(EpistolaryMetadata, meta.model_copy(update=patch) if patch else meta)
 
 
 def build_letter_slug(
@@ -331,13 +335,16 @@ def build_letter_slug(
     """Build a deterministic, URL-safe, collision-free slug for a `LetterUnit`."""
     taken = used_slugs if used_slugs is not None else set()
     sender_tok = (
-        metadata.sender_display
-        and _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(metadata.sender_display)).strip("-")[:24].rstrip("-")
-    ) or ""
+        _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(metadata.sender_display)).strip("-")[:24].rstrip("-")
+        if metadata.sender_display
+        else ""
+    )
     auto_parts = [p for p in (f"letter-{sequence_index:04d}", sender_tok) if p]
     base_cand = (
-        explicit_slug and _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(explicit_slug)).strip("-")
-    ) or "-".join(auto_parts)
+        _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(explicit_slug)).strip("-")
+        if explicit_slug
+        else "-".join(auto_parts)
+    )
     slug = base_cand or f"letter-{sequence_index:04d}"
     if slug not in taken:
         taken.add(slug)

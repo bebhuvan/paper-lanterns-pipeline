@@ -280,3 +280,115 @@ class TestConstrainedInlineTags:
 
         assert escape_html("<script>&\"") == "&lt;script&gt;&amp;&quot;"
         assert "\x00" not in escape_xml("text\x00<tag>")
+
+    def test_positive_folio_grammar_safe_entities_star_folding_and_fnref_mode(self) -> None:
+        from lanterns.core.tags import book_uses_numeric_fnref, normalize_note_label
+        from lanterns.core.unicode_norm import is_binder_signature, is_valid_printed_folio
+        from tests.conftest import make_block, make_page
+
+        # Positive folio grammar accepts valid Arabic (with Page/[ ] wrappers) & Roman folios
+        for valid, pnum in [
+            ("1", 5),
+            ("Page 382", 390),
+            ("[ 14 ]", 20),
+            ("[v]", 5),
+            ("xvii", 18),
+            ("IV", 6),
+            ("C", 100),
+        ]:
+            assert is_valid_printed_folio(valid, pnum) is True, valid
+            assert is_binder_signature(valid, pnum) is False, valid
+
+        # Rejects binder signatures, prose fragments, Vol headings, dots, and out-of-range Roman/Arabic
+        for invalid, pnum in [
+            ("M.B.", 27),
+            ("Vol. I.—I", 5),
+            ("I am", 12),
+            ("Of", 12),
+            ("“ year", 12),
+            ("3•5", 12),
+            ("B 2", 20),
+            ("Y 2", 373),
+            ("G.C.–4", 40),
+            ("C", 10),
+            ("0", 1),
+        ]:
+            assert is_valid_printed_folio(invalid, pnum) is False, invalid
+            assert is_binder_signature(invalid, pnum) is True, invalid
+
+        # Safe HTML entity unescaping decodes double-escaped &amp;amp; and &eacute; while preserving &lt;/&gt; literal
+        ct, cp, spans = parse_tagged_text("Smith &amp;amp; Jones&nbsp;&eacute; lit &lt;i&gt;x&lt;/i&gt;")
+        assert cp == "Smith & Jones é lit &lt;i&gt;x&lt;/i&gt;"
+        assert ct == cp
+        assert spans == []
+
+        # Star glyph folding & line-start cuneiform superscript exclusion
+        assert normalize_note_label("★") == "*"
+        assert normalize_note_label("✱") == "*"
+        assert normalize_note_label("★★") == "**"
+        assert extract_inline_markers("<sup>1</sup>[a-na] text\n<sup>2</sup>[bi-tu] <fnref>1</fnref>", allow_legacy_sup=True) == ["1"]
+        assert extract_inline_markers("note<sup>2</sup> and real<fnref>3</fnref>", allow_legacy_sup=False) == ["3"]
+
+        # book_uses_numeric_fnref must stay False when only symbol <fnref>*</fnref> + legacy <sup>N</sup> appear
+        legacy_pages = [
+            make_page(1, [make_block("p0001-b0001", 1, "body", "Quote<fnref>*</fnref> and note<sup>1</sup>.")], printed_folio="1")
+        ]
+        assert book_uses_numeric_fnref(legacy_pages) is False
+        native_pages = [
+            make_page(1, [make_block("p0001-b0001", 1, "body", "Line<sup>1</sup>[x] and note<fnref>1</fnref>.")], printed_folio="1")
+        ]
+        assert book_uses_numeric_fnref(native_pages) is True
+
+
+class TestPhaseA2CoreTagsAndUnicodeHardening:
+    def test_crossing_inline_tags_split_instead_of_dropping_spans(self) -> None:
+        canonical, plain, spans = parse_tagged_text("<b>one <i>two</b> three</i>")
+        assert plain == "one two three"
+        assert canonical == "<b>one <i>two</i></b><i> three</i>"
+        by_tag_text = {(s.tag, plain[s.start : s.end]) for s in spans}
+        assert ("b", "one two") in by_tag_text
+        assert ("i", "two") in by_tag_text
+        assert ("i", " three") in by_tag_text
+
+    def test_strip_glued_footnote_digits_preserves_dates(self) -> None:
+        from lanterns.core.tags import strip_glued_footnote_digits
+
+        assert strip_glued_footnote_digits("Jan.15, 1849") == "Jan.15, 1849"
+        assert strip_glued_footnote_digits("Dec.3rd, 1881") == "Dec.3rd, 1881"
+        assert strip_glued_footnote_digits("Sackea1 in 1616.1, I610") == "Sackea in 1616., I610"
+
+    def test_promote_bare_symbol_ignores_word_internal_redactions(self) -> None:
+        from lanterns.core.tags import promote_bare_symbol_in_tagged
+
+        out, changed = promote_bare_symbol_in_tagged("He swore d*mn it all.", "*")
+        assert changed is False
+        assert out == "He swore d*mn it all."
+
+    def test_split_side_by_side_footnote_preserves_abbreviations_and_sub_callouts(self) -> None:
+        from lanterns.core.tags import split_side_by_side_footnote_tagged
+
+        assert split_side_by_side_footnote_tagged("See Vol. <sup>2</sup> p. 14.") == [
+            (None, "See Vol. <sup>2</sup> p. 14.")
+        ]
+        assert split_side_by_side_footnote_tagged("Note text. <fnref>a</fnref> Sub-note.") == [
+            (None, "Note text. <fnref>a</fnref> Sub-note.")
+        ]
+        assert split_side_by_side_footnote_tagged("<sup>3</sup> Gujárāti merchants. <sup>4</sup> Spaight.") == [
+            ("3", "<sup>3</sup> Gujárāti merchants."),
+            ("4", "<sup>4</sup> Spaight."),
+        ]
+
+    def test_unicode_superscript_folios_do_not_crash_and_scripts_include_extended_ranges(self) -> None:
+        from lanterns.core.unicode_norm import (
+            IAST_CODEPOINTS,
+            detect_scripts_and_orthography,
+            is_valid_printed_folio,
+        )
+
+        for bad_tok in ("²", "³", "①"):
+            assert is_valid_printed_folio(bad_tok) is False
+        for cancel_tok in ("12a", "12*", "12r", "12v"):
+            assert is_valid_printed_folio(cancel_tok, 12) is True
+        assert "ñ" in IAST_CODEPOINTS and "Ñ" in IAST_CODEPOINTS
+        scripts = detect_scripts_and_orthography("שלום 日本語 Հայ քართული")
+        assert {"Hebrew", "CJK", "Armenian", "Georgian"} <= set(scripts)

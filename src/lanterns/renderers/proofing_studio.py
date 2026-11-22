@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 
 from lanterns.core.models import BlockIR, CollectionAST, PageIR
 from lanterns.extraction.pdf_ingest import bundle_local_scans, collect_existing_local_scans
-from lanterns.renderers.html_utils import atomic_write_json, atomic_write_text
+from lanterns.renderers.html_utils import atomic_write_json, atomic_write_text, html_lang_dir_attrs
 from lanterns.source.archive_org import build_iiif_page_url
 
 DIACRITIC_PALETTE: tuple[str, ...] = (
@@ -245,6 +245,8 @@ button.primary-btn { background: var(--accent); color: #fff; border-color: var(-
   width: 100%; min-height: 4.2rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5;
   padding: 0.45rem; border: 1px solid var(--border); background: #fff; color: var(--ink); resize: vertical;
 }
+.block-ops-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.block-dropped { opacity: 0.55; border-style: dashed; }
 
 .epistolary-panel, .signoff-panel {
   border-top: 1px solid var(--border); padding: 0.75rem 1.1rem; background: var(--panel);
@@ -266,6 +268,8 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     activeBlockIndex: -1,
     activeTextarea: null,
     editsByBlock: {},
+    structuralOps: [],
+    droppedBlocks: {},
     forceSplits: {},
     forbidSplits: {},
     leaseToken: null,
@@ -273,6 +277,15 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     zoomIndex: 0
   };
   var ZOOM_CLASSES = ["zoom-100", "zoom-150", "zoom-200", "zoom-275"];
+
+  function hasUnsavedChanges() {
+    return (
+      Object.keys(state.editsByBlock).length > 0 ||
+      state.structuralOps.length > 0 ||
+      Object.keys(state.forceSplits).length > 0 ||
+      Object.keys(state.forbidSplits).length > 0
+    );
+  }
 
   function clearChildren(node) {
     while (node && node.firstChild) {
@@ -400,6 +413,9 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
 
     shard.blocks.forEach(function (blk, idx) {
       var card = makeEl("div", "block-card");
+      if (state.droppedBlocks[blk.block_id] || blk.type === "scanner_residue") {
+        card.classList.add("block-dropped");
+      }
       var head = makeEl("div", "block-card-head");
       head.appendChild(makeEl("span", null, blk.block_id + " · #" + blk.reading_order));
 
@@ -481,12 +497,108 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       noteInput.addEventListener("input", recordChange);
 
       card.appendChild(ta);
+
+      var opsBar = makeEl("div", "block-ops-bar");
+      var splitBtn = makeEl("button", null, "Split at cursor");
+      splitBtn.type = "button";
+      splitBtn.addEventListener("click", function () {
+        var pos = typeof ta.selectionStart === "number" ? ta.selectionStart : Math.floor(ta.value.length / 2);
+        var left = ta.value.slice(0, pos).trim();
+        var right = ta.value.slice(pos).trim();
+        var msg = document.getElementById("signoff-feedback");
+        if (!left || !right) {
+          if (msg) msg.textContent = "Place cursor inside block text to split into two non-empty parts.";
+          return;
+        }
+        state.structuralOps = state.structuralOps.filter(function (c) {
+          return !(c.block_id === blk.block_id && c.op === "split_block");
+        });
+        state.structuralOps.push({
+          correction_id: "corr-split-" + blk.block_id + "-" + Date.now(),
+          page_number: shard.page_number,
+          block_id: blk.block_id,
+          anchor_text: (blk.plain_text || "").slice(0, 120),
+          op: "split_block",
+          split_blocks: [
+            {
+              block_id: blk.block_id + "-s1",
+              tagged_text: left,
+              type: typeSel.value,
+              alignment: alignSel.value,
+              epistolary_transition: transSel.value
+            },
+            {
+              block_id: blk.block_id + "-s2",
+              tagged_text: right,
+              type: typeSel.value,
+              alignment: alignSel.value,
+              epistolary_transition: "none"
+            }
+          ],
+          source: "human"
+        });
+        if (msg) msg.textContent = "Queued split_block on " + blk.block_id + ".";
+      });
+      opsBar.appendChild(splitBtn);
+
+      if (idx + 1 < shard.blocks.length) {
+        var mergeBtn = makeEl("button", null, "Merge ↓");
+        mergeBtn.type = "button";
+        mergeBtn.addEventListener("click", function () {
+          state.structuralOps = state.structuralOps.filter(function (c) {
+            return !(c.block_id === blk.block_id && c.op === "merge_with_next");
+          });
+          state.structuralOps.push({
+            correction_id: "corr-merge-" + blk.block_id + "-" + Date.now(),
+            page_number: shard.page_number,
+            block_id: blk.block_id,
+            anchor_text: (blk.plain_text || "").slice(0, 120),
+            op: "merge_with_next",
+            source: "human"
+          });
+          var msg = document.getElementById("signoff-feedback");
+          if (msg) msg.textContent = "Queued merge_with_next on " + blk.block_id + ".";
+        });
+        opsBar.appendChild(mergeBtn);
+      }
+
+      var dropBtn = makeEl("button", null, "Drop residue");
+      dropBtn.type = "button";
+      dropBtn.addEventListener("click", function () {
+        typeSel.value = "scanner_residue";
+        card.classList.add("block-dropped");
+        state.droppedBlocks[blk.block_id] = true;
+        state.structuralOps = state.structuralOps.filter(function (c) {
+          return !(c.block_id === blk.block_id && c.op === "drop_residue");
+        });
+        state.structuralOps.push({
+          correction_id: "corr-drop-" + blk.block_id + "-" + Date.now(),
+          page_number: shard.page_number,
+          block_id: blk.block_id,
+          anchor_text: (blk.plain_text || "").slice(0, 120),
+          op: "drop_residue",
+          source: "human"
+        });
+        var msg = document.getElementById("signoff-feedback");
+        if (msg) msg.textContent = "Marked " + blk.block_id + " as scanner_residue (drop_residue).";
+      });
+      opsBar.appendChild(dropBtn);
+      card.appendChild(opsBar);
       container.appendChild(card);
     });
   }
 
-  function loadPage(pageNumber) {
+  function loadPage(pageNumber, forceDiscard) {
+    if (!forceDiscard && state.shard && hasUnsavedChanges()) {
+      if (!window.confirm("Discard unsaved proofreading edits on leaf " + state.currentPage + "?")) {
+        var selKeep = document.getElementById("page-selector");
+        if (selKeep) selKeep.value = String(state.currentPage);
+        return;
+      }
+    }
     state.currentPage = pageNumber;
+    state.structuralOps = [];
+    state.droppedBlocks = {};
     state.forceSplits = {};
     state.forbidSplits = {};
     state.leaseToken = null;
@@ -505,6 +617,9 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         renderHotspotBanner(shard);
         renderBlocksEditor(shard);
         renderEpistolaryBoundaryCheck(shard);
+        if (state.manifest && state.manifest.relay_url) {
+          syncRelayPageVersion(state.manifest.relay_url.replace(/\\/$/, ""));
+        }
       })
       .catch(function () {
         var msg = document.getElementById("signoff-feedback");
@@ -538,9 +653,10 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     var shard = state.shard;
     if (!shard) return null;
 
-    var corrections = [];
+    var corrections = state.structuralOps.slice();
     var currentBlocksJoined = [];
     shard.blocks.forEach(function (blk) {
+      if (state.droppedBlocks[blk.block_id]) return;
       var edit = state.editsByBlock[blk.block_id];
       var curText = edit ? edit.tagged_text : blk.tagged_text;
       var curType = edit ? edit.type : blk.type;
@@ -637,21 +753,40 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     return headers;
   }
 
+  function applyLiveRelayProposal(shard, proposal) {
+    if (!proposal || !Array.isArray(proposal.corrections) || !Array.isArray(shard.blocks)) return;
+    var byId = {};
+    shard.blocks.forEach(function (b) { byId[b.block_id] = b; });
+    proposal.corrections.forEach(function (c) {
+      var blk = byId[c.block_id];
+      if (!blk) return;
+      if (typeof c.replacement_tagged_text === "string") blk.tagged_text = c.replacement_tagged_text;
+      if (typeof c.replacement_type === "string") blk.type = c.replacement_type;
+      if (typeof c.replacement_alignment === "string") blk.alignment = c.replacement_alignment;
+      if (typeof c.replacement_transition === "string") blk.epistolary_transition = c.replacement_transition;
+      if (c.replacement_note_label !== undefined) blk.note_label = c.replacement_note_label;
+      if (c.op === "drop_residue") blk.type = "scanner_residue";
+    });
+  }
+
   async function syncRelayPageVersion(baseUrl) {
     try {
-      var stResp = await fetch(baseUrl + "/api/status?book_id=" + encodeURIComponent(state.manifest.book_id));
-      if (!stResp.ok) return;
-      var stData = await stResp.json();
-      var hit = (stData.pages || []).find(function (p) { return Number(p.page_number) === Number(state.currentPage); });
-      if (hit) {
-        state.baseVersion = Number(hit.version || 0);
-        if (state.shard) {
-          state.shard.version = state.baseVersion;
-          if (hit.p1_reviewer_id) state.shard.p1_reviewer = hit.p1_reviewer_id;
-          if (hit.p2_verifier_id) state.shard.p2_verifier = hit.p2_verifier_id;
-          if (hit.status) state.shard.proof_status = hit.status;
-          renderHotspotBanner(state.shard);
+      var pgResp = await fetch(
+        baseUrl + "/api/page?book_id=" + encodeURIComponent(state.manifest.book_id) + "&page_number=" + state.currentPage
+      );
+      if (!pgResp.ok) return;
+      var pgData = await pgResp.json();
+      state.baseVersion = Number(pgData.version || 0);
+      if (state.shard) {
+        state.shard.version = state.baseVersion;
+        if (pgData.p1_reviewer_id) state.shard.p1_reviewer = pgData.p1_reviewer_id;
+        if (pgData.p2_verifier_id) state.shard.p2_verifier = pgData.p2_verifier_id;
+        if (pgData.status) state.shard.proof_status = pgData.status;
+        if (pgData.proposal && !hasUnsavedChanges()) {
+          applyLiveRelayProposal(state.shard, pgData.proposal);
+          renderBlocksEditor(state.shard);
         }
+        renderHotspotBanner(state.shard);
       }
     } catch (_err) {
       // Offline or relay unavailable; handled on claim/submit
@@ -719,6 +854,8 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       if (!proposal) return;
       if (!state.leaseToken) {
         await claimCurrentPage();
+        feedback.textContent = "Leaf checked out (v" + state.baseVersion + "). Inspect the scan against the transcription (minimum 5s), then click Save/Verify again.";
+        return;
       }
       proposal.lease_token = state.leaseToken;
       proposal.base_version = state.baseVersion;
@@ -734,6 +871,11 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         return;
       }
       state.leaseToken = null;
+      state.editsByBlock = {};
+      state.structuralOps = [];
+      state.droppedBlocks = {};
+      state.forceSplits = {};
+      state.forbidSplits = {};
       state.baseVersion = Number(res.version || state.baseVersion + 1);
       feedback.textContent = "Submitted to relay: status=" + res.status + " (v" + state.baseVersion + ")";
     } catch (err) {
@@ -798,9 +940,20 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         if (manifest.pages && manifest.pages.length > 0) {
           var knownNums = manifest.pages.map(function (x) { return x.page_number; });
           if (knownNums.indexOf(startP) === -1) startP = knownNums[0];
-          loadPage(startP);
+          loadPage(startP, true);
         }
+      })
+      .catch(function () {
+        var msg = document.getElementById("signoff-feedback");
+        if (msg) msg.textContent = "Unable to load manifest.json (serve Proofing Studio over HTTP to edit & sign off).";
       });
+
+    window.addEventListener("beforeunload", function (ev) {
+      if (hasUnsavedChanges()) {
+        ev.preventDefault();
+        ev.returnValue = "";
+      }
+    });
 
     document.getElementById("page-selector").addEventListener("change", function (ev) {
       loadPage(parseInt(ev.target.value, 10));
@@ -855,8 +1008,9 @@ def _build_studio_index_html(
     page_ids_hidden = "".join(
         f'<span id="page-{p.page_number}" hidden="hidden"></span>' for p in ast.pages
     )
+    lang_attrs = html_lang_dir_attrs(ast)
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html {lang_attrs}>
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="{html.escape(_build_proofing_csp(relay_url), quote=True)}" />

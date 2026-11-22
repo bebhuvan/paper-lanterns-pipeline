@@ -136,3 +136,167 @@ class TestDoctorMarkdownCapAndInnerHTMLBan:
         (fake_repo3 / ".agents" / "rules" / "duplicate.md").write_text("# Duplicate rule\n", encoding="utf-8")
         res3 = run_doctor(fake_repo3)
         assert res3["ok"] is False, "lanterns doctor failed to catch duplicate .agents/rules/*.md sprawl!"
+
+
+class TestPhaseA1HygieneAndGuardReform:
+    def test_catches_planted_ternary_boolop_evasion(self, tmp_path: Path) -> None:
+        fake_repo = _copy_minimal_repo_tree(tmp_path / "repo_evasion")
+        bad_file = fake_repo / "src" / "lanterns" / "renderers" / "_planted_evasion.py"
+        bad_file.write_text(
+            'def fmt(flag: bool, name: str | None) -> str:\n'
+            '    a = (flag and "yes") or "no"\n'
+            '    b = name and f"/{name}"\n'
+            '    return f"{a}:{b}"\n',
+            encoding="utf-8",
+        )
+        res = run_architecture_guard(fake_repo)
+        assert res["ok"] is False, "architecture_guard failed to catch BoolOp ternary evasion!"
+        assert any(v["rule"] == "ternary_boolop_evasion" for v in res["violations"])
+
+    def test_core_env_no_hardcoded_user_path_and_opt_in_donor_and_quotes(self, tmp_path: Path, monkeypatch) -> None:
+        from lanterns.core import env as env_mod
+
+        env_src = (REPO_ROOT / "src" / "lanterns" / "core" / "env.py").read_text(encoding="utf-8")
+        assert "/home/" not in env_src, "core/env.py must not hardcode developer home paths!"
+
+        donor = tmp_path / "donor.env"
+        donor.write_text(
+            'GEMINI_API_KEY="gem-key-1" # inline comment\n'
+            "ANTHROPIC_API_KEY='\"nested\"'\n"
+            "UNRELATED_SECRET=ignored\n",
+            encoding="utf-8",
+        )
+        local = tmp_path / "local.env"
+        local.write_text("# empty local\n", encoding="utf-8")
+
+        monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+        monkeypatch.delenv("UNRELATED_SECRET", raising=False)
+        monkeypatch.setenv("LANTERNS_DONOR_ENV_FILE", str(donor))
+
+        applied = env_mod.load_env(local)
+        assert "GEMINI_API_KEY" in applied
+        assert env_mod.os.environ["GEMINI_API_KEY"] == "gem-key-1"
+        assert env_mod.os.environ["ANTHROPIC_API_KEY"] == '"nested"'
+        assert "UNRELATED_SECRET" not in env_mod.os.environ
+
+    def test_tracked_source_books_and_docs_have_no_personal_paths(self) -> None:
+        for check_path in [
+            *(REPO_ROOT / "src" / "lanterns").rglob("*.py"),
+            *(REPO_ROOT / "books").glob("*/book.toml"),
+            REPO_ROOT / "README.md",
+            REPO_ROOT / "AGENTS.md",
+            REPO_ROOT / "docs" / "LAB_NOTEBOOK.md",
+            REPO_ROOT / "docs" / "reference" / "gemini-api" / "INDEX.md",
+        ]:
+            if check_path.is_file():
+                txt = check_path.read_text(encoding="utf-8")
+                assert "/home/bebhuvan" not in txt, f"Hardcoded personal path found in {check_path}"
+
+    def test_edition_manifest_formats_are_relative_paths(self, tmp_path: Path) -> None:
+        from lanterns.epistolary.compiler import compile_collection_ast
+        from lanterns.renderers import render_complete_edition
+        from tests.conftest import make_block, make_page
+
+        fake_repo = tmp_path / "repo"
+        ed_dir = fake_repo / "library" / "test-coll" / "rel-manifest-test"
+        pages = [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "letter_header", "LETTER I.", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0002", 1, "body", "Dear friend, hello."),
+                ],
+                printed_folio="1",
+            )
+        ]
+        ast = compile_collection_ast(pages, book_id="rel-manifest-test", title="Manifest Rel Test", collection="test-coll", repo_root=fake_repo)
+        res = render_complete_edition(ast, ed_dir, include_proofing=False)
+        for fmt_key, fmt_val in res["manifest"]["formats"].items():
+            if fmt_val is not None:
+                assert not Path(fmt_val).is_absolute(), f"Manifest format {fmt_key!r} is absolute: {fmt_val!r}"
+                assert not fmt_val.startswith("/"), fmt_val
+
+    def test_catalog_status_preserves_zero_blocker_count(self, tmp_path: Path) -> None:
+        from lanterns.core.atomic import atomic_write_json
+        from lanterns.core.config import BookConfig
+        from lanterns.core.paths import RepoPaths
+        from lanterns.ops.catalog_status import generate_catalog_status
+
+        repo = RepoPaths.from_root(tmp_path)
+        (tmp_path / "books" / "zero-blk").mkdir(parents=True)
+        BookConfig(book_id="zero-blk", title="Zero Blockers", collection="test-coll").save(paths=repo)
+        ed_dir = repo.edition_dir("test-coll", "zero-blk")
+        ed_dir.mkdir(parents=True)
+        atomic_write_json(
+            ed_dir / "rubric_score.json",
+            {
+                "total_score": 65.0,
+                "provenance_tier": "blocked",
+                "blocker_count": 0,
+                "hotspot_count": 2,
+            },
+        )
+        res = generate_catalog_status(tmp_path, write_markdown=False)
+        assert res["books"][0]["next_action"] == "Resolve blockers (`0`) and re-compile"
+
+    def test_cli_compile_rerenders_web_when_gate_downgrades_rubric(self, tmp_path: Path, monkeypatch) -> None:
+        import argparse
+        from lanterns import cli as cli_mod
+        from lanterns.core.atomic import atomic_write_json
+        from lanterns.core.config import BookConfig
+        from lanterns.core.paths import RepoPaths
+        from tests.conftest import make_block, make_page
+
+        repo = RepoPaths.from_root(tmp_path)
+        (tmp_path / "collections").mkdir(parents=True)
+        (tmp_path / "collections" / "test-coll.toml").write_text('slug = "test-coll"\nname = "Test Coll"\n', encoding="utf-8")
+        BookConfig(
+            book_id="cli-badge-test",
+            title="CLI Badge Test",
+            collection="test-coll",
+            active_run_id="canon-1",
+        ).save(paths=repo)
+        run_dir = repo.run_dir("cli-badge-test", "canon-1", kind="canonical")
+        (run_dir / "ir").mkdir(parents=True)
+        pg = make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "letter_header", "LETTER I.", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0002", 1, "body", "Hello world."),
+            ],
+            printed_folio="1",
+        )
+        atomic_write_json(run_dir / "ir" / "pages.json", {"pages": [pg.model_dump(mode="json")]})
+
+        import lanterns.validation as val_mod
+
+        def _fake_gate(*args, **kwargs):
+            return {
+                "ok": False,
+                "valid": False,
+                "error_count": 1,
+                "errors": [{"code": "fake_err", "surface": "epub", "message": "Simulated gate failure"}],
+                "findings": [],
+            }
+
+        monkeypatch.setattr(val_mod, "validate_compiled_edition", _fake_gate)
+        args = argparse.Namespace(
+            book_id="cli-badge-test",
+            run_id="canon-1",
+            output_dir=None,
+            set_active=False,
+            publish_preview_to_library=False,
+            source_pdf=None,
+            bundle_scans=False,
+            relay_url="",
+        )
+        rc = cli_mod._cmd_compile(args, repo)
+        assert rc == 1
+        ed_dir = repo.edition_dir("test-coll", "cli-badge-test")
+        web_index = (ed_dir / "web" / "index.html").read_text(encoding="utf-8")
+        sec_html = (ed_dir / "web" / "sections" / "sec-01.html").read_text(encoding="utf-8")
+        assert "Blocked" in web_index
+        assert "Blocked" in sec_html
+        assert "Machine-Checked Edition" not in web_index
+        assert "Machine-Checked Edition" not in sec_html

@@ -916,3 +916,268 @@ def test_archaic_ye_superscript_and_folio_prefixed_endnote_rows() -> None:
     assert fn_by_label["2"].is_orphan is False
 
 
+def test_bbox_transposition_monotonic_folios_table_header_and_postscript_joins() -> None:
+    from lanterns.core.models import TableCell
+    from lanterns.epistolary.compiler import compile_collection_ast
+    from lanterns.extraction.normalize import repair_pages_for_compile, repair_transposed_page_bboxes, solve_monotonic_folios
+    from lanterns.validation.validators import epistolary_boundary_anomalies, folio_non_monotonic, table_integrity
+    from tests.conftest import make_page
+
+    # 1. Two-column transposed page (Hydrogen [y0, x0, y1, x1]) re-sorts S->T->U->V->W->Y while preserving block_ids
+    transposed_2col = make_page(
+        366,
+        [
+            make_block("p0366-b0001", 366, "heading", "S", bbox=[90, 220, 120, 250], alignment="two_column_left"),
+            make_block("p0366-b0002", 366, "index_entry", "Smith, John, 12", bbox=[140, 80, 165, 450], alignment="two_column_left"),
+            make_block("p0366-b0003", 366, "index_entry", "Thomas, A., 44", bbox=[300, 80, 325, 450], alignment="two_column_left"),
+            make_block("p0366-b0004", 366, "heading", "T", bbox=[240, 220, 270, 250], alignment="two_column_left"),
+            make_block("p0366-b0005", 366, "index_entry", "Young, B., 90", bbox=[400, 520, 425, 890], alignment="two_column_right"),
+            make_block("p0366-b0006", 366, "heading", "Y", bbox=[340, 720, 370, 750], alignment="two_column_right"),
+        ],
+        printed_folio="350",
+    )
+    repaired_pages = repair_pages_for_compile([transposed_2col])
+    headings_order = [b.plain_text for b in repaired_pages[0].blocks]
+    assert headings_order.index("T") < headings_order.index("Thomas, A., 44")
+    assert headings_order.index("Y") < headings_order.index("Young, B., 90")
+    # Preserve original block_ids across compile-time repair!
+    assert {b.block_id for b in repaired_pages[0].blocks} == {f"p0366-b000{i}" for i in range(1, 7)}
+    assert repaired_pages[0].blocks[0].bbox[0] > 150  # now x0
+
+    # Negative: normal upright single-column & two-column pages are NEVER transposed
+    upright_p = make_page(
+        5,
+        [
+            make_block("p0005-b0001", 5, "running_header", "LETTERS OF ERA", bbox=[250, 45, 750, 68], alignment="center"),
+            make_block("p0005-b0002", 5, "folio", "5", bbox=[880, 45, 920, 68]),
+            make_block("p0005-b0003", 5, "dateline", "Rome, May 1.", bbox=[600, 120, 900, 145], alignment="right"),
+            make_block("p0005-b0004", 5, "body", "Single line of prose inside a portrait leaf.", bbox=[100, 170, 880, 198]),
+        ],
+        printed_folio="5",
+    )
+    _, hit_up = repair_transposed_page_bboxes(upright_p.blocks)
+    assert hit_up is False
+
+    # 2. Local bracket solve_monotonic_folios clears ungrounded blank/plate + outlier while keeping grounded typo
+    p_bracket = [
+        make_page(10, [make_block("p0010-b0001", 10, "folio", "10"), make_block("p0010-b0002", 10, "body", "A.")], printed_folio="10"),
+        make_page(11, [make_block("p0011-b0001", 11, "heading", "PART II", heading_level=1)]).model_copy(update={"printed_folio": "339"}),
+        make_page(12, [make_block("p0012-b0001", 12, "folio", "12"), make_block("p0012-b0002", 12, "body", "B.")], printed_folio="12"),
+        make_page(13, [make_block("p0013-b0001", 13, "illustration", "[Plate]")]).model_copy(update={"printed_folio": "2"}),
+        make_page(14, [make_block("p0014-b0001", 14, "folio", "261"), make_block("p0014-b0002", 14, "body", "Grounded typo.")], printed_folio="261"),
+        make_page(15, [make_block("p0015-b0001", 15, "folio", "15"), make_block("p0015-b0002", 15, "body", "C.")], printed_folio="15"),
+    ]
+    solved_f = solve_monotonic_folios(p_bracket)
+    assert solved_f[1].printed_folio == "11"  # ungrounded 339 healed to 11
+    assert solved_f[3].printed_folio is None  # plate leaf cleared
+    assert solved_f[4].printed_folio == "261"  # grounded top-margin typo preserved!
+
+    # 3. Shifted 2-col table header in 3-col table flagged; 1-col banner header allowed
+    tbl_ast = compile_collection_ast(
+        [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "table_row", "Banner Header", table_role="header", cells=[TableCell(text="Banner Header")]),
+                    make_block("p0001-b0002", 1, "table_row", "Left | Right", table_role="header", cells=[TableCell(text="Left"), TableCell(text="Right")]),
+                    make_block("p0001-b0003", 1, "table_row", "1 | 2 | 3", table_role="data", cells=[TableCell(text="1"), TableCell(text="2"), TableCell(text="3")]),
+                ],
+                printed_folio="1",
+            )
+        ],
+        book_id="tbl-hdr-test",
+        structure_plan={},
+    )
+    tbl_findings = table_integrity(tbl_ast)
+    assert [f.block_id for f in tbl_findings] == ["p0001-b0002"]
+
+    # 4. Phantom letter validator, folio_non_monotonic info check, and postscript->body harmonization
+    ph_ast = compile_collection_ast(
+        [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "dateline", "Florence, May 1.", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0002", 1, "body", "Letter two begins.", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0003", 1, "postscript", "P.S.—I forgot", continues_to_next=True),
+                ],
+                printed_folio="10",
+            ),
+            make_page(
+                2,
+                [
+                    make_block("p0002-b0001", 2, "body", "about that book.", continues_from_prev=False),
+                ],
+                printed_folio="8",
+            ),
+        ],
+        book_id="phantom-ps-test",
+        structure_plan={},
+    )
+    ph_findings = epistolary_boundary_anomalies(ph_ast)
+    assert any(f.code == "phantom_letter_unit" for f in ph_findings)
+    assert any(f.code == "folio_non_monotonic" and f.severity == "info" for f in folio_non_monotonic(ph_ast))
+    assert ph_ast.letters[1].blocks[-1].type == "postscript"
+
+
+def test_phase_a2_line_wraps_diplomatic_preservation_and_cross_page_hygiene(tmp_path: Path) -> None:
+    from collections import Counter
+
+    from lanterns.extraction.line_wraps import (
+        apply_cross_page_prose_joins,
+        count_corpus_word_forms,
+        dedup_or_join_cross_page_tagged,
+        judge_hyphen_wrap,
+        resolve_page_ir_line_wraps,
+    )
+    from tests.conftest import make_page
+
+    # 1. Inline space after hyphen ("London- which") is NOT a line wrap
+    p1 = make_page(1, [make_block("p0001-b0001", 1, "body", "He went to London- which was cold.")])
+    out1, _ = resolve_page_ir_line_wraps([p1])
+    assert out1[0].blocks[0].plain_text == "He went to London- which was cold."
+
+    # 2. Historical compounds (`to-day`, `deer-skins`, `broad-cloth`) preserved; genuine forgotten wraps (`commodi-ties`? -> `commo-dities`) still healed;
+    # witness OCR harvests hyphenated forms symmetrically.
+    wdir = tmp_path / "witnesses"
+    wdir.mkdir()
+    (wdir / "page_0001.txt").write_text(
+        "I saw him today and also today and today. To day has to and day words. "
+        "I wear deer skins? No, deer and skins separately. "
+        "All commodities arrived; three commodities shipped; good commodities.",
+        encoding="utf-8",
+    )
+    (wdir / "page_0002.txt").write_text("to-day to-day deer-skins", encoding="utf-8")
+    p_comp = make_page(
+        1,
+        [
+            make_block("p0001-b0001", 1, "body", "I saw him to-day in deer-skins carrying commo-dities."),
+            make_block("p0001-b0002", 1, "footnote", "Para one.\n\nPara two."),
+        ],
+    )
+    jc, hc = count_corpus_word_forms([p_comp], witness_dir=wdir)
+    assert hc["to-day"] >= 2
+    assert hc["deer-skins"] >= 1
+    out_comp, _ = resolve_page_ir_line_wraps([p_comp], witness_dir=wdir)
+    assert out_comp[0].blocks[0].plain_text == "I saw him to-day in deer-skins carrying commodities."
+    # 3. Preserve \n\n paragraph breaks inside multi-paragraph footnotes
+    assert out_comp[0].blocks[1].plain_text == "Para one.\n\nPara two."
+
+    # 4. all-owed, gener-al, chap-el join; Koh-i / Abd-al retain
+    assert judge_hyphen_wrap("all", "owed", Counter(), Counter())[0] == "join"
+    assert judge_hyphen_wrap("gener", "al", Counter(), Counter())[0] == "join"
+    assert judge_hyphen_wrap("chap", "el", Counter(), Counter())[0] == "join"
+    assert judge_hyphen_wrap("Koh", "i", Counter(), Counter())[0] == "keep"
+    assert judge_hyphen_wrap("Abd", "al", Counter(), Counter())[0] == "keep"
+
+    # 5. Cross-page partial catchword (`corres-` | `correspondence`), rhetorical repetition (`never` | `never`), and inline italic tags
+    assert dedup_or_join_cross_page_tagged("The corres-", "correspondence was long.", Counter(), Counter()) == (
+        "The",
+        "correspondence was long.",
+    )
+    assert dedup_or_join_cross_page_tagged("I say never", "never again.", Counter(), Counter()) == (
+        "I say never",
+        "never again.",
+    )
+    l_it, r_it = dedup_or_join_cross_page_tagged("<i>mahākṛ-</i>", "<i>ṣṇa</i> today.", Counter(), Counter())
+    assert l_it == "<i>mahākṛṣṇa</i>" and r_it == "today."
+    l_it2, r_it2 = dedup_or_join_cross_page_tagged("<i>mahākṛ-</i>", "ṣṇa today.", Counter(), Counter())
+    assert l_it2 == "<i>mahākṛ</i>ṣṇa" and r_it2 == "today."
+
+    # 6. Never bridge across failed_closed pages or coerce uppercase body via stray flag
+    p_a = make_page(1, [make_block("p0001-b0001", 1, "editorial", "Editor wrote.", continues_to_next=True)])
+    p_fail = make_page(2, [], failed_closed=True)
+    p_b = make_page(3, [make_block("p0003-b0001", 3, "body", "Dear Sir, I write.", continues_from_prev=False)])
+    joined = apply_cross_page_prose_joins([p_a, p_fail, p_b])
+    assert joined[1].type == "body" and joined[1].continues_from_prev is False
+
+
+def test_phase_a2_normalize_sparse_transposed_bboxes_divider_sort_folios_and_sup(tmp_path: Path) -> None:
+    from lanterns.epistolary.compiler import compile_collection_ast
+    from lanterns.extraction.normalize import (
+        match_shared_or_same_page_footnote,
+        propagate_page_folios,
+        repair_transposed_page_bboxes,
+        solve_monotonic_folios,
+        sort_two_column_blocks,
+    )
+    from tests.conftest import make_page
+
+    # 1. Sparse transposed page (`bapu-mira` p. 399 archetype: 5 blocks, signature + dateline + folio) & 2-block plate
+    sparse_tr = [
+        make_block("p0399-b0001", 399, "dateline", "26-1-48", bbox=[61, 551, 135, 822]),
+        make_block("p0399-b0002", 399, "salutation", "My dear,", bbox=[65, 18, 125, 246]),
+        make_block("p0399-b0003", 399, "body", "Your note. All anxiety is over and I hope you got my letter.", bbox=[142, 36, 407, 928]),
+        make_block("p0399-b0004", 399, "signature", "Love Bapu", bbox=[404, 604, 454, 928]),
+        make_block("p0399-b0005", 399, "folio", "385", bbox=[898, 405, 914, 455]),
+    ]
+    fixed_sparse, hit_sparse = repair_transposed_page_bboxes(sparse_tr)
+    assert hit_sparse is True
+    assert fixed_sparse[2].bbox == [36, 142, 928, 407]
+    assert fixed_sparse[4].bbox == [405, 898, 455, 914]
+
+    # Mixed upright running_header + transposed content must NOT drop upright header
+    mixed_tr = [
+        make_block("p0481-b0001", 481, "folio", "466", bbox=[125, 76, 169, 94]),
+        make_block("p0481-b0002", 481, "running_header", "LETTERS OF SWAMI", bbox=[293, 79, 718, 94]),
+        make_block("p0481-b0003", 481, "body", "First paragraph across page width.", bbox=[118, 123, 159, 886]),
+        make_block("p0481-b0004", 481, "body", "Second single line inside portrait page.", bbox=[252, 178, 270, 646]),
+    ]
+    fixed_mixed, hit_mixed = repair_transposed_page_bboxes(mixed_tr)
+    assert hit_mixed is True
+    assert fixed_mixed[1].bbox == [293, 79, 718, 94]
+    assert fixed_mixed[2].bbox == [123, 118, 886, 159]
+
+    # 2. Centered alphabetical divider inside two-column index must stay inside its column slice
+    idx_blks = [
+        make_block("p0010-b0001", 10, "index_entry", "Adams, 1", bbox=[80, 100, 450, 130], alignment="two_column_left"),
+        make_block("p0010-b0002", 10, "heading", "B", bbox=[240, 150, 280, 180], alignment="center"),
+        make_block("p0010-b0003", 10, "index_entry", "Brown, 2", bbox=[80, 190, 450, 220], alignment="two_column_left"),
+        make_block("p0010-b0004", 10, "index_entry", "Young, 9", bbox=[520, 100, 900, 130], alignment="two_column_right"),
+    ]
+    sorted_idx = sort_two_column_blocks(idx_blks)
+    assert [b.plain_text for b in sorted_idx] == ["Adams, 1", "B", "Brown, 2", "Young, 9"]
+
+    # 3. Do NOT stamp folio "1" onto frontmatter plate/title before folio "2"; reject extreme grounded outlier (50 -> 500 -> 52)
+    p_front = make_page(1, [make_block("p0001-b0001", 1, "imprint", "LONDON, 1848")]).model_copy(update={"printed_folio": None})
+    p_two = make_page(2, [make_block("p0002-b0001", 2, "folio", "2"), make_block("p0002-b0002", 2, "body", "Start")], printed_folio="2")
+    prop = propagate_page_folios([p_front, p_two])
+    assert prop[0].printed_folio is None
+
+    p_49 = make_page(49, [make_block("p0049-b0001", 49, "folio", "49"), make_block("p0049-b0002", 49, "body", "A")], printed_folio="49")
+    p_50_bad = make_page(50, [make_block("p0050-b0001", 50, "folio", "500"), make_block("p0050-b0002", 50, "body", "B")], printed_folio="500")
+    p_51_un = make_page(51, [make_block("p0051-b0001", 51, "body", "C")]).model_copy(update={"printed_folio": None})
+    p_52_un = make_page(52, [make_block("p0052-b0001", 52, "body", "D")], printed_folio="52")
+    p_53 = make_page(53, [make_block("p0053-b0001", 53, "folio", "53"), make_block("p0053-b0002", 53, "body", "E")], printed_folio="53")
+    solved_outlier = solve_monotonic_folios([p_49, p_50_bad, p_51_un, p_52_un, p_53])
+    assert solved_outlier[1].printed_folio == "500"
+    assert solved_outlier[2].printed_folio == "51"
+    assert solved_outlier[3].printed_folio == "52"
+    # Ungrounded outlier is cleared and interpolated cleanly
+    p_50_un_bad = make_page(50, [make_block("p0050-b0001", 50, "body", "B")], printed_folio="500")
+    p_51_g = make_page(51, [make_block("p0051-b0001", 51, "folio", "51"), make_block("p0051-b0002", 51, "body", "C")], printed_folio="51")
+    solved_ungrounded = solve_monotonic_folios([p_49, p_50_un_bad, p_51_g])
+    assert solved_ungrounded[1].printed_folio == "50"
+
+    # 4. Do NOT convert y<sup>e</sup>, d<sup>o</sup>, S<sup>r</sup> to <fnref> even when `e`/`o` footnotes exist
+    ye_page = make_page(
+        1,
+        [
+            make_block("p0001-b0001", 1, "body", "Pay y<sup>e</sup> same d<sup>o</sup> to S<sup>r</sup> John<sup>e</sup>."),
+            make_block("p0001-b0002", 1, "footnote", "Variant reading.", note_label="e"),
+        ],
+    )
+    ast_ye = compile_collection_ast([ye_page], book_id="ye-sup-guard", structure_plan={})
+    out_txt = ast_ye.pages[0].blocks[0].tagged_text
+    assert "y<sup>e</sup>" in out_txt and "d<sup>o</sup>" in out_txt and "S<sup>r</sup>" in out_txt
+    assert "<fnref>e</fnref>" in out_txt
+
+    # 5. Do not crash on Unicode superscript `²` or steal already-referenced adjacent numeric footnotes
+    from lanterns.core.models import FootnoteItem
+
+    fn1_p1 = FootnoteItem(footnote_id="fn-p0001-1", label="1", origin_page=1, tagged_text="A", plain_text="A", referenced_in_block_ids=["p0001-b0001"])
+    fn2_p1 = FootnoteItem(footnote_id="fn-p0001-2", label="2", origin_page=1, tagged_text="B", plain_text="B", referenced_in_block_ids=["p0001-b0001"])
+    assert match_shared_or_same_page_footnote("²", 2, {1: [fn1_p1, fn2_p1]}, {}) is None
+    assert match_shared_or_same_page_footnote("2", 2, {1: [fn1_p1, fn2_p1]}, {}) is None
+
+

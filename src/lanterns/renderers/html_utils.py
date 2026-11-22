@@ -32,7 +32,7 @@ ALLOWED_INLINE_TAGS: frozenset[str] = frozenset({"i", "b", "sc", "fnref", "sup",
 READER_STRICT_CSP = (
     "default-src 'self'; "
     "script-src 'self'; "
-    "style-src 'self' 'unsafe-inline'; "
+    "style-src 'self'; "
     "img-src 'self' data: https://iiif.archive.org https://archive.org; "
     "connect-src 'self'; "
     "font-src 'self'; "
@@ -171,8 +171,8 @@ def _build_callout_queue(block_footnotes: list[FootnoteItem] | None) -> dict[str
 def html_lang_dir_attrs(ast: Any, *, xhtml: bool = False) -> str:
     """Build `lang`/`xml:lang` and optional `dir="rtl"` root `<html>` attributes from `CollectionAST`."""
     lang_esc = html.escape((getattr(ast, "language", None) or "en").strip() or "en", quote=True)
-    dir_attr = (getattr(ast, "text_direction", "ltr") == "rtl" and ' dir="rtl"') or ""
-    xml_attr = (xhtml and f'xml:lang="{lang_esc}" ') or ""
+    dir_attr = ' dir="rtl"' if getattr(ast, "text_direction", "ltr") == "rtl" else ""
+    xml_attr = f'xml:lang="{lang_esc}" ' if xhtml else ""
     return f'{xml_attr}lang="{lang_esc}"{dir_attr}'
 
 
@@ -180,7 +180,7 @@ def _format_fnref_html(fn_id: str, label_text: str, ref_registry: dict[str, list
     target_id = html.escape(fn_anchor_id(fn_id), quote=True)
     ref_id = html.escape(alloc_fnref_id(fn_id, ref_registry), quote=True)
     lbl_esc = html.escape(label_text, quote=True)
-    epub_attr = (epub and ' epub:type="noteref"') or ""
+    epub_attr = ' epub:type="noteref"' if epub else ""
     return f'<sup class="fn-ref"><a id="{ref_id}"{epub_attr} role="doc-noteref" href="#{target_id}">{lbl_esc}</a></sup>'
 
 
@@ -198,8 +198,12 @@ def _format_folio_html(
         seen_page_ids.add(page_number)
     id_attr = f' id="page-{page_number}"' if is_new_id else ""
     if epub:
-        pb_attrs = f' epub:type="pagebreak" role="doc-pagebreak" title="{fol_esc}"' if id_attr else ""
-        return f'<span{id_attr} class="folio-marker"{pb_attrs}>[p. {fol_esc}]</span>'
+        if not is_new_id:
+            return ""
+        return (
+            f'<span id="page-{page_number}" class="epub-pagebreak" '
+            f'epub:type="pagebreak" role="doc-pagebreak" aria-label="Page {fol_esc}" title="{fol_esc}"></span>'
+        )
     if proof_href_prefix and page_number is not None:
         href = html.escape(f"{proof_href_prefix}#page-{page_number}", quote=True)
         return (
@@ -264,6 +268,7 @@ def _render_single_line_html(
     default_page: int | None,
     proof_href_prefix: str | None,
     epub: bool,
+    allow_legacy_sup: bool = True,
 ) -> str:
     tokens = tokenize_tagged_text(line_tagged)
     out: list[str] = []
@@ -272,7 +277,7 @@ def _render_single_line_html(
         kind, val = tokens[idx]
         if (
             kind == "open"
-            and val in {"fnref", "sup"}
+            and (val == "fnref" or (allow_legacy_sup and val == "sup"))
             and idx + 2 < len(tokens)
             and tokens[idx + 1][0] == "text"
             and tokens[idx + 2] == ("close", val)
@@ -315,6 +320,7 @@ def render_inline_html(
     tagged_text: str,
     *,
     block_footnotes: list[FootnoteItem] | None = None,
+    callout_queue: dict[str, list[FootnoteItem]] | None = None,
     available_footnotes: dict[str, FootnoteItem] | None = None,
     ref_registry: dict[str, list[str]] | None = None,
     seen_page_ids: set[int] | None = None,
@@ -324,10 +330,11 @@ def render_inline_html(
     preserve_line_breaks: bool = False,
     cascading: bool = False,
     epub: bool = False,
+    allow_legacy_sup: bool = True,
 ) -> str:
     """Convert constrained `tagged_text` into valid XHTML/HTML5 with bidirectional `#fnref` and folio links."""
     registry = ref_registry if ref_registry is not None else {}
-    queue = _build_callout_queue(block_footnotes)
+    queue = callout_queue if callout_queue is not None else _build_callout_queue(block_footnotes)
     is_multi = (cascading or preserve_line_breaks) and "\n" in tagged_text
     lines = split_tagged_lines_balanced(tagged_text) if is_multi else [tagged_text]
     if cascading and is_multi:
@@ -343,11 +350,12 @@ def render_inline_html(
             default_page=default_page,
             proof_href_prefix=proof_href_prefix,
             epub=epub,
+            allow_legacy_sup=allow_legacy_sup,
         )
         for ln in lines
     ]
     if cascading and is_multi:
-        rendered = [f'<span class="cascade-line" style="--cascade-step: {i};">{s}</span>' for i, s in enumerate(rendered)]
+        rendered = [f'<span class="cascade-line cascade-step-{min(5, i)}">{s}</span>' for i, s in enumerate(rendered)]
     return "<br />\n".join(rendered)
 
 
@@ -393,7 +401,7 @@ def iter_section_render_units(
         out: list[tuple[str, list[BlockIR], LetterUnit | None, StructuralUnit | None]] = []
         for unit in section.units:
             blks = [block_lookup[bid] for bid in unit.block_ids if bid in block_lookup]
-            lu = (blks and by_start.get(blks[0].block_id)) or None
+            lu = by_start.get(blks[0].block_id) if blks else None
             out.append((unit.kind, blks, lu, unit))
         return out
     fallback: list[tuple[str, list[BlockIR], LetterUnit | None, StructuralUnit | None]] = []
@@ -425,6 +433,18 @@ def format_markdown_footnote(fn: FootnoteItem, *, include_orphan_prefix: bool = 
     return "\n\n    ".join([first, *indented_paras[1:]])
 
 
+def format_markdown_block(text_md: str, prefix: str, *, preserve_line_breaks: bool = False) -> str:
+    """Format a Markdown block safely under ATX headings (`#`), blockquotes (`>`), or plain prose."""
+    if "#" in prefix:
+        one_line = " ".join(line.strip() for line in text_md.splitlines() if line.strip())
+        return f"{prefix}{one_line}\n"
+    if prefix == "> ":
+        sep = "  \n> " if preserve_line_breaks else "\n> "
+        return f"> {sep.join(text_md.split(chr(10)))}\n"
+    body = "  \n".join(text_md.split("\n")) if preserve_line_breaks else text_md
+    return f"{prefix}{body}\n"
+
+
 def footnotes_by_block_map(
     footnotes: dict[str, FootnoteItem],
     allowed_ids: set[str] | None = None,
@@ -451,18 +471,36 @@ def render_unavailable_page_banner(page_number: int, *, proof_href_prefix: str |
     return f'<div id="page-{page_number}" class="page-unavailable" role="alert">{html.escape(msg)}</div>'
 
 
-def render_inline_markdown(tagged_text: str, block_footnotes: list[FootnoteItem] | None = None) -> str:
-    """Convert constrained inline tags + footnotes into Scholarly Markdown text."""
+def build_md_callout_queue(block_footnotes: list[FootnoteItem] | None) -> dict[str, list[str]]:
+    """Build normalized-label FIFO footnote ID queue for Markdown cell/block inline rendering."""
     fn_queue: dict[str, list[str]] = {}
     for fn in block_footnotes or []:
-        fn_queue.setdefault(fn.label.strip().strip("[]()"), []).append(fn.footnote_id)
+        fn_queue.setdefault(_normalize_note_label(fn.label), []).append(fn.footnote_id)
+    return fn_queue
+
+
+def render_inline_markdown(
+    tagged_text: str,
+    block_footnotes: list[FootnoteItem] | None = None,
+    *,
+    callout_queue: dict[str, list[str]] | None = None,
+    allow_legacy_sup: bool = True,
+) -> str:
+    """Convert constrained inline tags + footnotes into Scholarly Markdown text."""
+    fn_queue = callout_queue if callout_queue is not None else build_md_callout_queue(block_footnotes)
     tokens = tokenize_tagged_text(tagged_text)
     out: list[str] = []
     idx = 0
     while idx < len(tokens):
         kind, val = tokens[idx]
-        is_fn = kind == "open" and val in {"fnref", "sup"} and idx + 2 < len(tokens) and tokens[idx + 1][0] == "text" and tokens[idx + 2] == ("close", val)
-        bucket = fn_queue.get(tokens[idx + 1][1].strip().strip("[]()")) if is_fn else None
+        is_fn = (
+            kind == "open"
+            and (val == "fnref" or (allow_legacy_sup and val == "sup"))
+            and idx + 2 < len(tokens)
+            and tokens[idx + 1][0] == "text"
+            and tokens[idx + 2] == ("close", val)
+        )
+        bucket = fn_queue.get(_normalize_note_label(tokens[idx + 1][1])) if is_fn else None
         if bucket:
             out.append(f"[^{bucket.pop(0)}]")
             idx += 3
@@ -485,6 +523,64 @@ def _count_leading_table_headers(row_blocks: list[BlockIR]) -> int:
     return 0
 
 
+def _build_table_fragment_html(cap_html: str, head_rows: list[str], body_rows: list[str]) -> str:
+    thead = f"<thead>{''.join(head_rows)}</thead>" if head_rows else ""
+    tbody = f"<tbody>{''.join(body_rows)}</tbody>" if body_rows else ""
+    return f'<div class="archival-table-wrap"><table class="archival-table">{cap_html}{thead}{tbody}</table></div>'
+
+
+def _render_table_row_html(
+    r_blk: BlockIR,
+    row_idx: int,
+    lead_hdr_count: int,
+    *,
+    fn_by_block: dict[str, list[FootnoteItem]],
+    available_footnotes: dict[str, FootnoteItem],
+    ref_registry: dict[str, list[str]],
+    seen_page_ids: set[int],
+    folio_to_page: dict[str, int],
+    proof_href_prefix: str | None,
+    epub: bool,
+    allow_legacy_sup: bool,
+) -> str:
+    is_hdr = r_blk.table_role == "header"
+    cell_tag = "th" if is_hdr else "td"
+    row_fol = ""
+    if not epub and r_blk.page_number not in seen_page_ids:
+        row_fol = (
+            _format_folio_html(
+                r_blk.page_number,
+                r_blk.printed_folio or str(r_blk.page_number),
+                seen_page_ids=seen_page_ids,
+                proof_href_prefix=proof_href_prefix,
+                epub=False,
+            )
+            + " "
+        )
+    cells = r_blk.cells or [TableCell(text=p.strip()) for p in r_blk.tagged_text.split("|")]
+    row_queue = _build_callout_queue(fn_by_block.get(r_blk.block_id))
+    rendered_cells: list[str] = []
+    for cell_idx, cell in enumerate(cells):
+        cs = f' colspan="{cell.colspan}"' if cell.colspan > 1 else ""
+        rs = f' rowspan="{cell.rowspan}"' if cell.rowspan > 1 else ""
+        c_inner = render_inline_html(
+            cell.text,
+            callout_queue=row_queue,
+            available_footnotes=available_footnotes,
+            ref_registry=ref_registry,
+            seen_page_ids=seen_page_ids,
+            folio_to_page=folio_to_page,
+            default_page=r_blk.page_number,
+            proof_href_prefix=proof_href_prefix,
+            epub=epub,
+            allow_legacy_sup=allow_legacy_sup,
+        )
+        prefix = row_fol if cell_idx == 0 else ""
+        rendered_cells.append(f"<{cell_tag}{cs}{rs}>{prefix}{c_inner}</{cell_tag}>")
+    sub_cls = ' class="table-subheader"' if (is_hdr and row_idx >= lead_hdr_count) else ""
+    return f"<tr{sub_cls}>{''.join(rendered_cells)}</tr>"
+
+
 def _render_table_group_html(
     caption_block: BlockIR | None,
     row_blocks: list[BlockIR],
@@ -496,9 +592,23 @@ def _render_table_group_html(
     folio_to_page: dict[str, int],
     proof_href_prefix: str | None,
     epub: bool,
+    allow_legacy_sup: bool = True,
 ) -> str:
+    parts: list[str] = []
     cap_html = ""
     if caption_block is not None:
+        if epub and caption_block.page_number not in seen_page_ids:
+            parts.append(
+                '<div class="page-locus">'
+                + _format_folio_html(
+                    caption_block.page_number,
+                    caption_block.printed_folio or str(caption_block.page_number),
+                    seen_page_ids=seen_page_ids,
+                    proof_href_prefix=proof_href_prefix,
+                    epub=True,
+                )
+                + "</div>"
+            )
         inner = render_inline_html(
             caption_block.tagged_text,
             block_footnotes=fn_by_block.get(caption_block.block_id),
@@ -509,52 +619,50 @@ def _render_table_group_html(
             default_page=caption_block.page_number,
             proof_href_prefix=proof_href_prefix,
             epub=epub,
+            allow_legacy_sup=allow_legacy_sup,
         )
         cap_html = f"<caption>{inner}</caption>"
 
     lead_hdr_count = _count_leading_table_headers(row_blocks)
     head_rows: list[str] = []
     body_rows: list[str] = []
+    pending_cap = cap_html
     for row_idx, r_blk in enumerate(row_blocks):
-        is_hdr = r_blk.table_role == "header"
-        cell_tag = (is_hdr and "th") or "td"
-        row_fol = ""
-        if r_blk.page_number not in seen_page_ids:
-            row_fol = (
-                _format_folio_html(
+        if epub and r_blk.page_number not in seen_page_ids:
+            if head_rows or body_rows:
+                parts.append(_build_table_fragment_html(pending_cap, head_rows, body_rows))
+                pending_cap = ""
+                head_rows = []
+                body_rows = []
+            parts.append(
+                '<div class="page-locus">'
+                + _format_folio_html(
                     r_blk.page_number,
                     r_blk.printed_folio or str(r_blk.page_number),
                     seen_page_ids=seen_page_ids,
                     proof_href_prefix=proof_href_prefix,
-                    epub=epub,
+                    epub=True,
                 )
-                + " "
+                + "</div>"
             )
-        cells = r_blk.cells or [TableCell(text=p.strip()) for p in r_blk.tagged_text.split("|")]
-        rendered_cells: list[str] = []
-        for cell_idx, cell in enumerate(cells):
-            cs = (cell.colspan > 1 and f' colspan="{cell.colspan}"') or ""
-            rs = (cell.rowspan > 1 and f' rowspan="{cell.rowspan}"') or ""
-            c_inner = render_inline_html(
-                cell.text,
-                block_footnotes=fn_by_block.get(r_blk.block_id),
-                available_footnotes=available_footnotes,
-                ref_registry=ref_registry,
-                seen_page_ids=seen_page_ids,
-                folio_to_page=folio_to_page,
-                default_page=r_blk.page_number,
-                proof_href_prefix=proof_href_prefix,
-                epub=epub,
-            )
-            prefix = (cell_idx == 0 and row_fol) or ""
-            rendered_cells.append(f"<{cell_tag}{cs}{rs}>{prefix}{c_inner}</{cell_tag}>")
-        sub_cls = (is_hdr and row_idx >= lead_hdr_count and ' class="table-subheader"') or ""
-        row_html = f"<tr{sub_cls}>{''.join(rendered_cells)}</tr>"
+        row_html = _render_table_row_html(
+            r_blk,
+            row_idx,
+            lead_hdr_count,
+            fn_by_block=fn_by_block,
+            available_footnotes=available_footnotes,
+            ref_registry=ref_registry,
+            seen_page_ids=seen_page_ids,
+            folio_to_page=folio_to_page,
+            proof_href_prefix=proof_href_prefix,
+            epub=epub,
+            allow_legacy_sup=allow_legacy_sup,
+        )
         (head_rows if row_idx < lead_hdr_count else body_rows).append(row_html)
 
-    thead = (head_rows and f"<thead>{''.join(head_rows)}</thead>") or ""
-    tbody = f"<tbody>{''.join(body_rows)}</tbody>"
-    return f'<div class="archival-table-wrap"><table class="archival-table">{cap_html}{thead}{tbody}</table></div>'
+    if head_rows or body_rows or pending_cap:
+        parts.append(_build_table_fragment_html(pending_cap, head_rows, body_rows))
+    return "\n".join(parts)
 
 
 def _compute_heading_level(block: BlockIR, heading_base: int, max_heading_level: int) -> int:
@@ -574,6 +682,7 @@ def render_single_block_html(
     epub: bool = False,
     heading_base: int = 2,
     max_heading_level: int = 6,
+    allow_legacy_sup: bool = True,
 ) -> str:
     """Render one non-table, non-list `BlockIR` to semantic HTML5/XHTML."""
     cls = block_css_classes(block)
@@ -598,6 +707,7 @@ def render_single_block_html(
         preserve_line_breaks=preserve_lb,
         cascading=(block.alignment == "cascading"),
         epub=epub,
+        allow_legacy_sup=allow_legacy_sup,
     )
     if block.type == "ornamental_break":
         return f'<div id="{bid}" class="{cls}" role="separator">{inner.strip() or "* * *"}</div>'
@@ -605,10 +715,10 @@ def render_single_block_html(
         lvl = _compute_heading_level(block, heading_base, max_heading_level)
         return f'<h{lvl} id="{bid}" class="{cls}">{inner}</h{lvl}>'
     if block.type == "margin_note":
-        side_cls = (block.bbox and block.bbox[0] >= 500 and "margin-right") or "margin-left"
+        side_cls = "margin-right" if (block.bbox and block.bbox[0] >= 500) else "margin-left"
         return f'<aside id="{bid}" class="{cls} {side_cls}" role="note">{inner}</aside>'
     if block.type in {"illustration", "facsimile_plate"}:
-        label = (block.type == "facsimile_plate" and "Facsimile plate") or "Illustration"
+        label = "Facsimile plate" if block.type == "facsimile_plate" else "Illustration"
         desc = inner or html.escape(f"[{label} on p. {block.printed_folio or block.page_number}]")
         return f'<figure id="{bid}" class="{cls}"><figcaption>{desc}</figcaption></figure>'
     tag = _HTML_INLINE_TAG_MAP.get(block.type, "p")
@@ -616,7 +726,7 @@ def render_single_block_html(
 
 
 _LEADING_BRACKET_FOLIO_RE = re.compile(r"^\s*\[p\.\s*([^\]]+?)\]\s*")
-_COALESCE_TYPES: frozenset[str] = frozenset({"body", "blockquote", "editorial"})
+_COALESCE_TYPES: frozenset[str] = frozenset({"body", "blockquote", "editorial", "postscript"})
 _COMPAT_PROSE_TYPES: frozenset[str] = frozenset({"body", "editorial"})
 _FLOAT_TYPES: frozenset[str] = frozenset({"illustration", "facsimile_plate", "caption", "margin_note"})
 _SKIP_STREAM_TYPES: frozenset[str] = frozenset({"running_header", "folio", "scanner_residue", "noise", "footnote"})
@@ -639,6 +749,7 @@ def _find_continuation_index(
     visible: list[BlockIR],
     start_idx: int,
     acc_type: str,
+    acc_page: int,
 ) -> int | None:
     k = start_idx
     while k < len(visible) and visible[k].type in _FLOAT_TYPES:
@@ -648,7 +759,11 @@ def _find_continuation_index(
     cand = visible[k]
     if not cand.continues_from_prev or cand.epistolary_transition == "starts_new_letter":
         return None
-    if cand.type == acc_type or {acc_type, cand.type} <= _COMPAT_PROSE_TYPES:
+    if (
+        cand.type == acc_type
+        or {acc_type, cand.type} <= _COMPAT_PROSE_TYPES
+        or (cand.page_number > acc_page and {acc_type, cand.type} <= _COALESCE_TYPES)
+    ):
         return k
     return None
 
@@ -668,16 +783,17 @@ def _intermediate_float_folio_tokens(
     return " ".join(toks)
 
 
-def coalesce_continued_blocks(
+def coalesce_continued_blocks_with_map(
     blocks: list[BlockIR],
     fn_by_block: dict[str, list[FootnoteItem]],
     *,
     include_folio_tokens: bool = True,
-) -> tuple[list[BlockIR], dict[str, list[FootnoteItem]]]:
-    """Merge cross-page continued `body`/`blockquote`/`editorial` blocks into single paragraphs for rendering."""
+) -> tuple[list[BlockIR], dict[str, list[FootnoteItem]], dict[str, str]]:
+    """Merge cross-page continued `body`/`blockquote`/`editorial` blocks and return absorbed->head `id_remap`."""
     visible = [b for b in blocks if b.type not in _SKIP_STREAM_TYPES]
     merged_blocks: list[BlockIR] = []
     merged_fns: dict[str, list[FootnoteItem]] = dict(fn_by_block)
+    id_remap: dict[str, str] = {}
     idx = 0
     while idx < len(visible):
         acc = visible[idx]
@@ -687,12 +803,13 @@ def coalesce_continued_blocks(
         deferred_floats: list[BlockIR] = []
         idx += 1
         while acc.type in _COALESCE_TYPES and acc.continues_to_next:
-            k = _find_continuation_index(visible, idx, acc.type)
+            k = _find_continuation_index(visible, idx, acc.type, cur_max_page)
             if k is None:
                 break
             span_floats = visible[idx:k]
             deferred_floats.extend(span_floats)
             nxt = visible[k]
+            id_remap[nxt.block_id] = acc.block_id
             rhs = nxt.tagged_text.lstrip()
             if include_folio_tokens and nxt.page_number > cur_max_page:
                 mid_toks = _intermediate_float_folio_tokens(span_floats, cur_max_page, nxt.page_number)
@@ -715,6 +832,21 @@ def coalesce_continued_blocks(
         merged_fns[acc.block_id] = acc_fns
         merged_blocks.append(acc)
         merged_blocks.extend(deferred_floats)
+    return merged_blocks, merged_fns, id_remap
+
+
+def coalesce_continued_blocks(
+    blocks: list[BlockIR],
+    fn_by_block: dict[str, list[FootnoteItem]],
+    *,
+    include_folio_tokens: bool = True,
+) -> tuple[list[BlockIR], dict[str, list[FootnoteItem]]]:
+    """Merge cross-page continued `body`/`blockquote`/`editorial` blocks into single paragraphs for rendering."""
+    merged_blocks, merged_fns, _ = coalesce_continued_blocks_with_map(
+        blocks,
+        fn_by_block,
+        include_folio_tokens=include_folio_tokens,
+    )
     return merged_blocks, merged_fns
 
 
@@ -737,20 +869,95 @@ def count_redundant_leading_headings(blocks: list[BlockIR], section_title_plain:
 def _resolve_child_spans_html(
     blocks: list[BlockIR],
     children: list[Any] | None,
+    id_remap: dict[str, str] | None = None,
 ) -> dict[int, int]:
     """Return non-overlapping `start_idx -> end_idx_exclusive` over `blocks` for `ChildSpan` enclosures."""
     if not children:
         return {}
     pos = {b.block_id: i for i, b in enumerate(blocks)}
+    remap = id_remap or {}
     spans: dict[int, int] = {}
     last_end = 0
     for ch in children:
-        s_i = pos.get(ch.start_anchor.block_id)
-        e_i = pos.get(ch.end_anchor.block_id)
+        s_i = pos.get(remap.get(ch.start_anchor.block_id, ch.start_anchor.block_id))
+        e_i = pos.get(remap.get(ch.end_anchor.block_id, ch.end_anchor.block_id))
         if s_i is not None and e_i is not None and last_end <= s_i <= e_i:
             spans[s_i] = e_i + 1
             last_end = e_i + 1
     return spans
+
+
+def _collect_group_with_floats(
+    blocks: list[BlockIR],
+    start: int,
+    target_types: frozenset[str],
+) -> tuple[list[BlockIR], list[BlockIR], int]:
+    grouped: list[BlockIR] = []
+    deferred: list[BlockIR] = []
+    idx = start
+    while idx < len(blocks):
+        btype = blocks[idx].type
+        if btype in target_types:
+            grouped.append(blocks[idx])
+            idx += 1
+        elif btype in _FLOAT_TYPES:
+            k = idx
+            while k < len(blocks) and blocks[k].type in _FLOAT_TYPES:
+                k += 1
+            if k < len(blocks) and blocks[k].type in target_types:
+                deferred.extend(blocks[idx:k])
+                idx = k
+            else:
+                break
+        else:
+            break
+    return grouped, deferred, idx
+
+
+def _render_deferred_floats_html(
+    floats: list[BlockIR],
+    *,
+    fn_by_block: dict[str, list[FootnoteItem]],
+    available_footnotes: dict[str, FootnoteItem],
+    ref_registry: dict[str, list[str]],
+    seen_page_ids: set[int],
+    folio_to_page: dict[str, int],
+    proof_href_prefix: str | None,
+    epub: bool,
+    heading_base: int,
+    max_heading_level: int,
+    allow_legacy_sup: bool,
+) -> list[str]:
+    out: list[str] = []
+    for flt in floats:
+        if flt.page_number not in seen_page_ids:
+            out.append(
+                '<div class="page-locus">'
+                + _format_folio_html(
+                    flt.page_number,
+                    flt.printed_folio or str(flt.page_number),
+                    seen_page_ids=seen_page_ids,
+                    proof_href_prefix=proof_href_prefix,
+                    epub=epub,
+                )
+                + "</div>"
+            )
+        out.append(
+            render_single_block_html(
+                flt,
+                fn_by_block=fn_by_block,
+                available_footnotes=available_footnotes,
+                ref_registry=ref_registry,
+                seen_page_ids=seen_page_ids,
+                folio_to_page=folio_to_page,
+                proof_href_prefix=proof_href_prefix,
+                epub=epub,
+                heading_base=heading_base,
+                max_heading_level=max_heading_level,
+                allow_legacy_sup=allow_legacy_sup,
+            )
+        )
+    return out
 
 
 def _render_list_group_html(
@@ -763,21 +970,20 @@ def _render_list_group_html(
     folio_to_page: dict[str, int],
     proof_href_prefix: str | None,
     epub: bool,
+    allow_legacy_sup: bool = True,
 ) -> str:
     items_html: list[str] = []
     for cur in list_blocks:
         fol_prefix = ""
         if cur.page_number not in seen_page_ids:
-            fol_prefix = (
-                _format_folio_html(
-                    cur.page_number,
-                    cur.printed_folio or str(cur.page_number),
-                    seen_page_ids=seen_page_ids,
-                    proof_href_prefix=proof_href_prefix,
-                    epub=epub,
-                )
-                + " "
+            fol_mark = _format_folio_html(
+                cur.page_number,
+                cur.printed_folio or str(cur.page_number),
+                seen_page_ids=seen_page_ids,
+                proof_href_prefix=proof_href_prefix,
+                epub=epub,
             )
+            fol_prefix = fol_mark if epub else (f"{fol_mark} " if fol_mark else "")
         li_inner = render_inline_html(
             cur.tagged_text,
             block_footnotes=fn_by_block.get(cur.block_id),
@@ -789,6 +995,7 @@ def _render_list_group_html(
             proof_href_prefix=proof_href_prefix,
             preserve_line_breaks=cur.line_breaks_preserved,
             epub=epub,
+            allow_legacy_sup=allow_legacy_sup,
         )
         items_html.append(f'<li id="{html.escape(sanitize_xml_id(cur.block_id, "blk"))}">{fol_prefix}{li_inner}</li>')
     return f'<ul class="archival-list">{"".join(items_html)}</ul>'
@@ -807,10 +1014,11 @@ def render_block_stream_html(
     heading_base: int = 2,
     leading_section_title: str = "",
     children: list[Any] | None = None,
+    allow_legacy_sup: bool = True,
 ) -> str:
     """Render an ordered sequence of `BlockIR`s, preserving page anchors, tables, lists, enclosures, and heading hierarchy."""
-    blocks, fn_by_block = coalesce_continued_blocks(blocks, fn_by_block)
-    child_spans = _resolve_child_spans_html(blocks, children)
+    blocks, fn_by_block, id_remap = coalesce_continued_blocks_with_map(blocks, fn_by_block)
+    child_spans = _resolve_child_spans_html(blocks, children, id_remap=id_remap)
     skip_n = count_redundant_leading_headings(blocks, leading_section_title)
     out: list[str] = []
     if skip_n > 0 and blocks[0].page_number not in seen_page_ids:
@@ -840,6 +1048,7 @@ def render_block_stream_html(
                 proof_href_prefix=proof_href_prefix,
                 epub=epub,
                 heading_base=max_next_h,
+                allow_legacy_sup=allow_legacy_sup,
             )
             out.append(f'<div class="enclosure-span">{enc_html}</div>')
             idx = end_c
@@ -861,12 +1070,10 @@ def render_block_stream_html(
                 + "</div>"
             )
         if blk.type == "list_item":
-            end_li = idx + 1
-            while end_li < len(blocks) and blocks[end_li].type == "list_item":
-                end_li += 1
+            li_blks, deferred, idx = _collect_group_with_floats(blocks, idx, frozenset({"list_item"}))
             out.append(
                 _render_list_group_html(
-                    blocks[idx:end_li],
+                    li_blks,
                     fn_by_block=fn_by_block,
                     available_footnotes=available_footnotes,
                     ref_registry=ref_registry,
@@ -874,17 +1081,29 @@ def render_block_stream_html(
                     folio_to_page=folio_to_page,
                     proof_href_prefix=proof_href_prefix,
                     epub=epub,
+                    allow_legacy_sup=allow_legacy_sup,
                 )
             )
-            idx = end_li
+            out.extend(
+                _render_deferred_floats_html(
+                    deferred,
+                    fn_by_block=fn_by_block,
+                    available_footnotes=available_footnotes,
+                    ref_registry=ref_registry,
+                    seen_page_ids=seen_page_ids,
+                    folio_to_page=folio_to_page,
+                    proof_href_prefix=proof_href_prefix,
+                    epub=epub,
+                    heading_base=heading_base,
+                    max_heading_level=max_next_h,
+                    allow_legacy_sup=allow_legacy_sup,
+                )
+            )
             continue
         if blk.type in {"table_caption", "table_row"}:
             cap_blk = blk if blk.type == "table_caption" else None
             idx += int(cap_blk is not None)
-            row_blks: list[BlockIR] = []
-            while idx < len(blocks) and blocks[idx].type == "table_row":
-                row_blks.append(blocks[idx])
-                idx += 1
+            row_blks, deferred, idx = _collect_group_with_floats(blocks, idx, frozenset({"table_row"}))
             if row_blks:
                 out.append(
                     _render_table_group_html(
@@ -897,6 +1116,7 @@ def render_block_stream_html(
                         folio_to_page=folio_to_page,
                         proof_href_prefix=proof_href_prefix,
                         epub=epub,
+                        allow_legacy_sup=allow_legacy_sup,
                     )
                 )
             elif cap_blk is not None:
@@ -912,8 +1132,24 @@ def render_block_stream_html(
                         epub=epub,
                         heading_base=heading_base,
                         max_heading_level=max_next_h,
+                        allow_legacy_sup=allow_legacy_sup,
                     )
                 )
+            out.extend(
+                _render_deferred_floats_html(
+                    deferred,
+                    fn_by_block=fn_by_block,
+                    available_footnotes=available_footnotes,
+                    ref_registry=ref_registry,
+                    seen_page_ids=seen_page_ids,
+                    folio_to_page=folio_to_page,
+                    proof_href_prefix=proof_href_prefix,
+                    epub=epub,
+                    heading_base=heading_base,
+                    max_heading_level=max_next_h,
+                    allow_legacy_sup=allow_legacy_sup,
+                )
+            )
             continue
         if (
             blk.alignment == "two_column_left"
@@ -931,6 +1167,7 @@ def render_block_stream_html(
                 epub=epub,
                 heading_base=heading_base,
                 max_heading_level=max_next_h,
+                allow_legacy_sup=allow_legacy_sup,
             )
             right_html = render_single_block_html(
                 blocks[idx + 1],
@@ -943,6 +1180,7 @@ def render_block_stream_html(
                 epub=epub,
                 heading_base=heading_base,
                 max_heading_level=max_next_h,
+                allow_legacy_sup=allow_legacy_sup,
             )
             out.append(f'<div class="two-col-pair">{left_html}{right_html}</div>')
             idx += 2
@@ -961,6 +1199,7 @@ def render_block_stream_html(
                     epub=epub,
                     heading_base=heading_base,
                     max_heading_level=max_next_h,
+                    allow_legacy_sup=allow_legacy_sup,
                 )
             )
             max_next_h = min(6, used_lvl + 1)
@@ -978,6 +1217,7 @@ def render_block_stream_html(
                 epub=epub,
                 heading_base=heading_base,
                 max_heading_level=max_next_h,
+                allow_legacy_sup=allow_legacy_sup,
             )
         )
         idx += 1
@@ -994,6 +1234,7 @@ def render_footnotes_apparatus_html(
     proof_href_prefix: str | None = None,
     epub: bool = False,
     heading_label: str = "Editorial & Authorial Notes",
+    allow_legacy_sup: bool = True,
 ) -> str:
     """Render DPUB-ARIA 1.1 compliant bidirectional `#fn-...` <-> `#fnref-...` multi-paragraph apparatus."""
     items_out: list[str] = []
@@ -1004,9 +1245,10 @@ def render_footnotes_apparatus_html(
         dom_id = html.escape(fn_anchor_id(fn.footnote_id), quote=True)
         lbl_esc = html.escape(fn.label or "*", quote=False)
         orphan_badge = (
-            fn.is_orphan
-            and f'<span class="fn-orphan-tag">[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}]</span> '
-        ) or ""
+            f'<span class="fn-orphan-tag">[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}]</span> '
+            if fn.is_orphan
+            else ""
+        )
         raw_paras = [p for p in split_tagged_paragraphs_balanced(fn.tagged_text) if p.strip()] or [fn.tagged_text]
         rendered_paras = [
             render_inline_html(
@@ -1018,21 +1260,25 @@ def render_footnotes_apparatus_html(
                 default_page=fn.origin_page,
                 proof_href_prefix=proof_href_prefix,
                 epub=epub,
+                allow_legacy_sup=allow_legacy_sup,
             )
             for p in raw_paras
         ]
         refs = ref_registry.get(fn.footnote_id) or []
         backlinks = "".join(
             f' <a class="fn-backlink" role="doc-backlink" href="#{html.escape(r, quote=True)}" '
-            f'aria-label="Return to citation {i}">↩{(len(refs) > 1 and f"<sup>{i}</sup>") or ""}</a>'
+            f'aria-label="Return to citation {i}">↩{f"<sup>{i}</sup>" if len(refs) > 1 else ""}</a>'
             for i, r in enumerate(refs, start=1)
         )
         p_tags: list[str] = []
         for p_idx, p_html in enumerate(rendered_paras):
-            lead = (p_idx == 0 and epub and f'<span class="fn-label">{lbl_esc}.</span> {orphan_badge}') or (
-                p_idx == 0 and orphan_badge
-            ) or ""
-            tail = (p_idx == len(rendered_paras) - 1 and backlinks) or ""
+            if p_idx == 0 and epub:
+                lead = f'<span class="fn-label">{lbl_esc}.</span> {orphan_badge}'
+            elif p_idx == 0:
+                lead = orphan_badge
+            else:
+                lead = ""
+            tail = backlinks if p_idx == len(rendered_paras) - 1 else ""
             p_tags.append(f"<p>{lead}{p_html}{tail}</p>")
         joined_p = "".join(p_tags)
         items_out.append(
@@ -1245,10 +1491,22 @@ a:hover { color: var(--ink-primary); }
 .align-indented { padding-left: 2.4rem; }
 .align-inline { display: inline; margin-right: 0.6rem; }
 .align-cascading { text-align: left; }
-.align-cascading .cascade-line {
-  display: inline-block;
-  padding-left: calc(var(--cascade-step, 0) * 2.2rem);
+.align-cascading .cascade-line { display: inline-block; }
+.align-cascading .cascade-step-0 { padding-left: 0; }
+.align-cascading .cascade-step-1 { padding-left: 2.2rem; }
+.align-cascading .cascade-step-2 { padding-left: 4.4rem; }
+.align-cascading .cascade-step-3 { padding-left: 6.6rem; }
+.align-cascading .cascade-step-4 { padding-left: 8.8rem; }
+.align-cascading .cascade-step-5 { padding-left: 11rem; }
+
+.edition-byline { font-size: 1.25rem; color: var(--ink-secondary); }
+.edition-stats, .letters-count-summary {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
 }
+.edition-downloads { font-family: var(--font-sans); font-size: 0.86rem; }
+.landing-section { margin-top: 2.4rem; }
 
 .two-col-pair {
   display: grid;
@@ -1459,18 +1717,91 @@ dialog.scan-drawer::backdrop { background: rgba(26, 24, 22, 0.55); }
 }
 """
 
-EDITORIAL_EPUB_CSS = """/* Paper Lanterns v3 — Dark-Mode-Safe EPUB 3.3 Stylesheet */
+EDITORIAL_EPUB_CSS = """/* Paper Lanterns v3 — Dark-Mode-Safe Standard Ebooks Tier EPUB 3.3 Stylesheet */
 body {
-  line-height: 1.65;
+  font-family: "Liberation Serif", "EB Garamond", Georgia, serif;
+  line-height: 1.62;
   margin: 0;
   padding: 0;
+  orphans: 2;
+  widows: 2;
 }
 
 .small-caps { font-variant: small-caps; letter-spacing: 0.04em; }
 .unclear { border-bottom: 1px dotted currentColor; }
 
-.archival-block { margin: 0 0 0.95em; }
-.block-heading { font-weight: 600; line-height: 1.28; margin: 1.9em 0 0.85em; }
+.cover-page {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.cover-figure {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.cover-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+.titlepage {
+  text-align: center;
+  margin: 22% auto 0;
+  padding: 0 8%;
+}
+.titlepage-kicker {
+  font-size: 0.78em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 0 0 1.4em;
+}
+.titlepage-title {
+  font-size: 1.85em;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.75em;
+}
+.titlepage-author {
+  font-size: 1.15em;
+  font-style: italic;
+  margin: 0 0 0.4em;
+}
+.titlepage-meta {
+  font-size: 0.9em;
+  opacity: 0.8;
+  margin: 2em 0 0;
+}
+.colophon {
+  margin: 12% auto 0;
+  padding: 0 8%;
+  font-size: 0.92em;
+  line-height: 1.65;
+}
+.colophon h1 {
+  font-size: 1.3em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 1.2em;
+  text-align: center;
+}
+.colophon p {
+  text-align: justify;
+  margin: 0 0 0.9em;
+}
+
+.archival-block { margin: 0 0 0.9em; }
+.block-heading {
+  font-weight: 600;
+  line-height: 1.28;
+  margin: 1.9em 0 0.85em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
 .block-letter-header {
   font-weight: 600;
   font-size: 1.08em;
@@ -1478,10 +1809,21 @@ body {
   margin: 1.8em 0 0.65em;
   padding-top: 0.95em;
   border-top: 1px solid rgba(128, 128, 128, 0.3);
+  break-after: avoid;
+  page-break-after: avoid;
 }
 .block-dateline { font-variant-numeric: oldstyle-nums; opacity: 0.88; margin: 0.4em 0 0.75em; }
-.block-salutation { margin: 0.55em 0 0.7em; }
-.block-body, .block-editorial { text-align: justify; hyphens: auto; }
+.block-salutation { margin: 0.55em 0 0.7em; break-after: avoid; page-break-after: avoid; }
+.block-body, .block-editorial {
+  text-align: justify;
+  hyphens: auto;
+  margin: 0;
+}
+.block-body + .block-body,
+.block-editorial + .block-editorial {
+  text-indent: 1.5em;
+}
+.block-body + .block-body { margin-top: 0; }
 .block-blockquote, .block-epigraph, .unit-letter-excerpt, .enclosure-span {
   margin: 1em 1.4em;
   padding-left: 0.9em;
@@ -1491,6 +1833,10 @@ body {
   margin: 1em 1.6em;
   white-space: pre-wrap;
   line-height: 1.58;
+}
+.block-valediction, .block-signature, .block-address, .block-illustration, .block-facsimile-plate {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 .block-valediction { margin: 0.85em 0 0.3em; }
 .block-signature { letter-spacing: 0.03em; margin: 0.2em 0 1.1em; }
@@ -1525,9 +1871,16 @@ body {
 .align-indented { padding-left: 2em; }
 .align-inline { display: inline; margin-right: 0.5em; }
 .align-cascading { text-align: left; }
-.align-cascading .cascade-line { display: inline-block; padding-left: 1.5em; }
+.align-cascading .cascade-line { display: inline-block; }
+.align-cascading .cascade-step-0 { padding-left: 0; }
+.align-cascading .cascade-step-1 { padding-left: 1.5em; }
+.align-cascading .cascade-step-2 { padding-left: 3em; }
+.align-cascading .cascade-step-3 { padding-left: 4.5em; }
+.align-cascading .cascade-step-4 { padding-left: 6em; }
+.align-cascading .cascade-step-5 { padding-left: 7.5em; }
 
-.page-locus { margin: 0.75em 0 0.25em; text-align: right; font-size: 0.75em; }
+.page-locus { margin: 0; padding: 0; height: 0; overflow: hidden; }
+.epub-pagebreak { display: inline; font-size: 0; line-height: 0; }
 .folio-marker { font-size: 0.78em; opacity: 0.72; }
 .page-unavailable {
   margin: 1.2em 0;

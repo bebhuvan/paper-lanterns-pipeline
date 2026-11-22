@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from lanterns.core.display_text import is_valid_calendar_date_iso
 from lanterns.core.models import (
     BlockIR,
     ChildSpan,
@@ -22,18 +23,26 @@ from lanterns.core.models import (
     CorrespondentRef,
     FootnoteItem,
     LetterUnit,
+    TableCell,
 )
-from lanterns.core.tags import split_tagged_lines_balanced, split_tagged_paragraphs_balanced
+from lanterns.core.tags import (
+    book_uses_numeric_fnref,
+    normalize_note_label,
+    split_tagged_lines_balanced,
+    split_tagged_paragraphs_balanced,
+)
 from lanterns.renderers.html_utils import (
     TEI_TAG_CLOSE,
     TEI_TAG_OPEN,
     alloc_fnref_id,
     atomic_write_text,
-    coalesce_continued_blocks,
+    build_md_callout_queue,
+    coalesce_continued_blocks_with_map,
     collect_section_footnotes,
     count_redundant_leading_headings,
     fn_anchor_id,
     footnotes_by_block_map,
+    format_markdown_block,
     format_markdown_footnote,
     index_ast_blocks,
     iter_section_render_units,
@@ -46,7 +55,9 @@ _TEI_TEXT_MARKER_RE = re.compile(
     r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]"
     r"|\[\[(?:FN)?FOLIO:(\d+):([^\]]*)\]\]"
 )
-_W3C_DATE_RE = re.compile(r"^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$")
+
+_TEI_FRONT_KINDS: frozenset[str] = frozenset({"frontmatter", "front_matter", "toc", "introduction"})
+_TEI_BACK_KINDS: frozenset[str] = frozenset({"appendix", "endnotes", "index", "backmatter"})
 
 _MD_LINE_PREFIX = {
     "heading": "### ",
@@ -103,6 +114,7 @@ class _TeiCtx:
     ref_registry: dict[str, list[str]]
     seen_pb_pages: set[int]
     used_ids: set[str]
+    allow_legacy_sup: bool = True
 
 
 @dataclass(frozen=True)
@@ -123,18 +135,31 @@ def _md_render_table_group(
     blocks: list[BlockIR],
     start_idx: int,
     fn_by_block: dict[str, list[FootnoteItem]],
+    *,
+    allow_legacy_sup: bool = True,
 ) -> tuple[list[str], int]:
     out: list[str] = []
     idx = start_idx
     if blocks[idx].type == "table_caption":
         cap = blocks[idx]
-        out.append(f"**{render_inline_markdown(cap.tagged_text, fn_by_block.get(cap.block_id))}**\n")
+        cap_md = " ".join(
+            render_inline_markdown(cap.tagged_text, fn_by_block.get(cap.block_id), allow_legacy_sup=allow_legacy_sup).split()
+        )
+        out.append(f"**{cap_md}**\n")
         idx += 1
     rows: list[list[str]] = []
     while idx < len(blocks) and blocks[idx].type == "table_row":
         rblk = blocks[idx]
         raw_parts = [c.text for c in (rblk.cells or ())] or rblk.tagged_text.split("|")
-        rows.append([render_inline_markdown(p, fn_by_block.get(rblk.block_id)).replace("\n", " ").strip() for p in raw_parts])
+        row_queue = build_md_callout_queue(fn_by_block.get(rblk.block_id))
+        rows.append(
+            [
+                render_inline_markdown(p, callout_queue=row_queue, allow_legacy_sup=allow_legacy_sup)
+                .replace("\n", " ")
+                .strip()
+                for p in raw_parts
+            ]
+        )
         idx += 1
     if rows:
         width = max(len(r) for r in rows)
@@ -150,8 +175,9 @@ def _md_block_lines(
     fn_by_block: dict[str, list[FootnoteItem]],
     *,
     leading_section_title: str = "",
+    allow_legacy_sup: bool = True,
 ) -> list[str]:
-    blocks, fn_by_block = coalesce_continued_blocks(blocks, fn_by_block, include_folio_tokens=False)
+    blocks, fn_by_block, _ = coalesce_continued_blocks_with_map(blocks, fn_by_block, include_folio_tokens=False)
     lines: list[str] = []
     idx = count_redundant_leading_headings(blocks, leading_section_title)
     while idx < len(blocks):
@@ -160,13 +186,14 @@ def _md_block_lines(
             idx += 1
             continue
         if blk.type in {"table_caption", "table_row"}:
-            tbl_lines, idx = _md_render_table_group(blocks, idx, fn_by_block)
+            tbl_lines, idx = _md_render_table_group(blocks, idx, fn_by_block, allow_legacy_sup=allow_legacy_sup)
             lines.extend(tbl_lines)
             continue
 
-        txt = render_inline_markdown(blk.tagged_text, fn_by_block.get(blk.block_id))
+        txt = render_inline_markdown(blk.tagged_text, fn_by_block.get(blk.block_id), allow_legacy_sup=allow_legacy_sup)
         if blk.type == "list_item":
-            lines.append(f"- {txt}")
+            cont_sep = "  \n  " if blk.line_breaks_preserved else "\n  "
+            lines.append(f"- {cont_sep.join(txt.split(chr(10)))}")
         elif blk.type == "ornamental_break":
             lines.append("* * *\n")
         elif blk.type == "margin_note":
@@ -175,8 +202,13 @@ def _md_block_lines(
             lines.append(f"*[{_PLATE_LABELS[blk.type]}, p. {blk.printed_folio or blk.page_number}]*\n")
         else:
             prefix = _MD_LINE_PREFIX.get(blk.type, "")
-            body = "  \n".join(txt.split("\n")) if (not prefix and (blk.line_breaks_preserved or blk.type == "verse")) else txt
-            lines.append(f"{prefix}{body}\n")
+            lines.append(
+                format_markdown_block(
+                    txt,
+                    prefix,
+                    preserve_line_breaks=blk.line_breaks_preserved or blk.type == "verse",
+                )
+            )
         idx += 1
     return lines
 
@@ -189,9 +221,10 @@ def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> di
 
     block_lookup = index_ast_blocks(ast)
     fn_by_block = footnotes_by_block_map(ast.footnotes)
+    allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
 
     lines: list[str] = [
-        f"# {ast.title}",
+        f"# {' '.join(ast.title.split())}",
         "",
         f"- **Author / Editor**: {ast.author_or_editor or 'Public Domain'}",
         f"- **Year**: {ast.year or 'n.d.'}",
@@ -201,21 +234,23 @@ def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> di
     ]
 
     for sec in ast.sections:
-        lines.append(f"## {sec.title_plain}\n")
+        lines.append(f"## {' '.join(sec.title_plain.split())}\n")
         for upage in sorted(sec.unavailable_pages):
             lines.append(f"> **[Page {upage} unavailable — inspect source scan]**\n")
         sec_fn_ids, sec_fns = collect_section_footnotes(sec, ast)
         for u_idx, (ukind, ublks, lu, _) in enumerate(iter_section_render_units(sec, ast, block_lookup)):
             if ukind == "letter" and lu is not None:
                 corr = " → ".join(p for p in (lu.metadata.sender_display, lu.metadata.recipient_display) if p)
-                lines.append(f"### Letter {lu.sequence_index}{(corr and ': ' + corr) or ''}\n")
-                lines.extend(_md_block_lines(ublks, fn_by_block))
+                suffix = f": {corr}" if corr else ""
+                lines.append(f"### Letter {lu.sequence_index}{suffix}\n")
+                lines.extend(_md_block_lines(ublks, fn_by_block, allow_legacy_sup=allow_legacy_sup))
             elif ublks:
                 lines.extend(
                     _md_block_lines(
                         ublks,
                         fn_by_block,
-                        leading_section_title=(u_idx == 0 and sec.title_plain) or "",
+                        leading_section_title=sec.title_plain if u_idx == 0 else "",
+                        allow_legacy_sup=allow_legacy_sup,
                     )
                 )
 
@@ -281,15 +316,24 @@ def _tei_escape_chunk(chunk: str, ctx: _TeiCtx) -> str:
     return "".join(out)
 
 
+def _build_tei_callout_queue(block_footnotes: list[FootnoteItem] | None) -> dict[str, list[FootnoteItem]]:
+    queue: dict[str, list[FootnoteItem]] = {}
+    for fn in block_footnotes or []:
+        queue.setdefault(normalize_note_label(fn.label), []).append(fn)
+    return queue
+
+
 def _render_tei_inline(
     tagged_text: str,
     block_footnotes: list[FootnoteItem] | None = None,
     ctx: _TeiCtx | None = None,
     *,
+    callout_queue: dict[str, list[FootnoteItem]] | None = None,
     available_footnotes: dict[str, FootnoteItem] | None = None,
     ref_registry: dict[str, list[str]] | None = None,
     seen_pb_pages: set[int] | None = None,
     preserve_lb: bool = False,
+    allow_legacy_sup: bool | None = None,
 ) -> str:
     active_ctx = ctx or _TeiCtx(
         fn_by_block={},
@@ -298,9 +342,8 @@ def _render_tei_inline(
         seen_pb_pages=set() if seen_pb_pages is None else seen_pb_pages,
         used_ids=set(),
     )
-    queue: dict[str, list[FootnoteItem]] = {}
-    for fn in block_footnotes or []:
-        queue.setdefault(fn.label.strip().strip("[]()"), []).append(fn)
+    eff_legacy = active_ctx.allow_legacy_sup if allow_legacy_sup is None else allow_legacy_sup
+    queue = callout_queue if callout_queue is not None else _build_tei_callout_queue(block_footnotes)
 
     def _one_line(line_txt: str) -> str:
         tokens = tokenize_tagged_text(line_txt)
@@ -310,12 +353,12 @@ def _render_tei_inline(
             kind, val = tokens[idx]
             is_fn = (
                 kind == "open"
-                and val in {"fnref", "sup"}
+                and (val == "fnref" or (eff_legacy and val == "sup"))
                 and idx + 2 < len(tokens)
                 and tokens[idx + 1][0] == "text"
                 and tokens[idx + 2] == ("close", val)
             )
-            bucket = queue.get(tokens[idx + 1][1].strip().strip("[]()")) if is_fn else None
+            bucket = queue.get(normalize_note_label(tokens[idx + 1][1])) if is_fn else None
             if bucket:
                 fn = bucket.pop(0)
                 tid = html.escape(fn_anchor_id(fn.footnote_id), quote=True)
@@ -358,9 +401,21 @@ def _render_opener_or_closer_item(blk: BlockIR, ctx: _TeiCtx) -> str:
 
 def _render_tei_verse(blk: BlockIR, pb: str, rend: str, ctx: _TeiCtx) -> str:
     fns = ctx.fn_by_block.get(blk.block_id)
-    v_lines = [ln for ln in split_tagged_lines_balanced(blk.tagged_text) if ln.strip()] or [blk.tagged_text]
-    l_xml = "".join(f"<l>{_render_tei_inline(ln, fns, ctx)}</l>" for ln in v_lines)
-    return f"{pb}<lg{rend}>{l_xml}</lg>"
+    stanzas: list[list[str]] = [[]]
+    for ln in split_tagged_lines_balanced(blk.tagged_text):
+        if ln.strip():
+            stanzas[-1].append(ln)
+        elif stanzas[-1]:
+            stanzas.append([])
+    clean_stanzas = [st for st in stanzas if st] or [[blk.tagged_text]]
+    if len(clean_stanzas) == 1:
+        l_xml = "".join(f"<l>{_render_tei_inline(ln, fns, ctx)}</l>" for ln in clean_stanzas[0])
+        return f"{pb}<lg{rend}>{l_xml}</lg>"
+    stanzas_xml = "".join(
+        '<lg type="stanza">' + "".join(f"<l>{_render_tei_inline(ln, fns, ctx)}</l>" for ln in st) + "</lg>"
+        for st in clean_stanzas
+    )
+    return f"{pb}<lg{rend}>{stanzas_xml}</lg>"
 
 
 def _render_tei_common_single(blk: BlockIR, ctx: _TeiCtx) -> str:
@@ -400,6 +455,13 @@ def _render_tei_list(items: list[_DivItem], start: int, ctx: _TeiCtx) -> tuple[s
     return f"{list_pb}<list>{''.join(li_xml)}</list>", idx
 
 
+def _format_tei_cell(cell: TableCell, callout_queue: dict[str, list[FootnoteItem]], ctx: _TeiCtx) -> str:
+    cols_attr = f' cols="{cell.colspan}"' if cell.colspan > 1 else ""
+    rows_attr = f' rows="{cell.rowspan}"' if cell.rowspan > 1 else ""
+    inner = _render_tei_inline(cell.text, None, ctx, callout_queue=callout_queue)
+    return f"<cell{cols_attr}{rows_attr}>{inner}</cell>"
+
+
 def _render_tei_table(items: list[_DivItem], start: int, ctx: _TeiCtx) -> tuple[str, int]:
     first = items[start]
     assert isinstance(first, BlockIR)
@@ -410,18 +472,21 @@ def _render_tei_table(items: list[_DivItem], start: int, ctx: _TeiCtx) -> tuple[
         head_xml = f"<head>{_render_tei_inline(first.tagged_text, ctx.fn_by_block.get(first.block_id), ctx)}</head>"
         idx += 1
     rows_xml: list[str] = []
+    max_cols = 1
     while idx < len(items) and isinstance(items[idx], BlockIR) and items[idx].type == "table_row":  # type: ignore[union-attr]
         rblk = items[idx]
         assert isinstance(rblk, BlockIR)
         rpb = _tei_pb_if_needed(rblk, ctx.seen_pb_pages, ctx.used_ids)
-        cells = [c.text for c in (rblk.cells or ())] or [p.strip() for p in rblk.tagged_text.split("|")]
-        rfns = ctx.fn_by_block.get(rblk.block_id)
-        c_xml = "".join(f"<cell>{_render_tei_inline(ct, rfns, ctx)}</cell>" for ct in cells)
-        rows_xml.append(f"{rpb}<row>{c_xml}</row>")
+        cells = list(rblk.cells) if rblk.cells else [TableCell(text=p.strip()) for p in rblk.tagged_text.split("|")]
+        max_cols = max(max_cols, sum(max(1, c.colspan) for c in cells))
+        row_queue = _build_tei_callout_queue(ctx.fn_by_block.get(rblk.block_id))
+        c_xml = "".join(_format_tei_cell(c, row_queue, ctx) for c in cells)
+        role_attr = ' role="label"' if rblk.table_role == "header" else ""
+        rows_xml.append(f"{rpb}<row{role_attr}>{c_xml}</row>")
         idx += 1
     if not rows_xml:
         return _render_tei_common_single(first, ctx), start + 1
-    return f"{tbl_pb}<table>{head_xml}{''.join(rows_xml)}</table>", idx
+    return f'{tbl_pb}<table cols="{max_cols}" rows="{len(rows_xml)}">{head_xml}{"".join(rows_xml)}</table>', idx
 
 
 def _render_tei_common_stream(items: list[_DivItem], ctx: _TeiCtx) -> list[str]:
@@ -493,20 +558,42 @@ def _render_tei_postscript(ps_items: list[_DivItem], ctx: _TeiCtx) -> str:
     return f"<postscript>{''.join(body_parts)}{closer_xml}</postscript>"
 
 
+def _enclosure_front_xml(ch: ChildSpan) -> str:
+    bits: list[str] = []
+    if ch.title:
+        bits.append(ch.title)
+    senders = ", ".join(r.name for r in ch.senders if r.name)
+    if senders:
+        bits.append(f"From {senders}")
+    recipients = ", ".join(r.name for r in ch.recipients if r.name)
+    if recipients:
+        bits.append(f"To {recipients}")
+    if ch.place:
+        bits.append(ch.place)
+    if ch.date_raw or ch.date_iso:
+        bits.append(ch.date_raw or ch.date_iso or "")
+    if not bits:
+        return ""
+    return f'<front><div type="enclosure_metadata"><p>{html.escape(" · ".join(bits))}</p></div></front>'
+
+
 def _splice_child_spans(
     visible: list[BlockIR],
     children: list[ChildSpan],
     ctx: _TeiCtx,
+    id_remap: dict[str, str] | None = None,
 ) -> list[_DivItem]:
     if not children:
         return list(visible)
-    span_by_start: dict[str, tuple[str, set[str]]] = {}
+    remap = id_remap or {}
+    span_by_start: dict[str, tuple[ChildSpan, set[str]]] = {}
     claimed: set[str] = set()
     vis_ids = {b.block_id for b in visible}
     for ch in children:
-        c_ids = [bid for bid in ch.block_ids if bid in vis_ids and bid not in claimed]
+        mapped = list(dict.fromkeys(remap.get(bid, bid) for bid in ch.block_ids))
+        c_ids = [bid for bid in mapped if bid in vis_ids and bid not in claimed]
         if c_ids and len(c_ids) < len(visible):
-            span_by_start[c_ids[0]] = (ch.kind, set(c_ids))
+            span_by_start[c_ids[0]] = (ch, set(c_ids))
             claimed.update(c_ids)
 
     items: list[_DivItem] = []
@@ -517,26 +604,31 @@ def _splice_child_spans(
             items.append(visible[idx])
             idx += 1
             continue
-        ckind, cset = spec
+        ch, cset = spec
         c_blks: list[BlockIR] = []
         while idx < len(visible) and visible[idx].block_id in cset:
             c_blks.append(visible[idx])
             idx += 1
         inner = _render_tei_div_blocks(c_blks, [], ctx)
-        items.append(_FloatingItem(f'<floatingText type="{html.escape(ckind, quote=True)}"><body><div>{inner}</div></body></floatingText>'))
+        front_xml = _enclosure_front_xml(ch)
+        items.append(
+            _FloatingItem(
+                f'<floatingText type="{html.escape(ch.kind, quote=True)}">{front_xml}<body><div>{inner}</div></body></floatingText>'
+            )
+        )
     return items
 
 
 def _render_tei_div_blocks(blocks: list[BlockIR], children: list[ChildSpan], ctx: _TeiCtx) -> str:
     saved_fns = ctx.fn_by_block
-    coalesced, merged_fns = coalesce_continued_blocks(blocks, saved_fns)
+    coalesced, merged_fns, id_remap = coalesce_continued_blocks_with_map(blocks, saved_fns)
     ctx.fn_by_block = merged_fns
     visible = [b for b in coalesced if b.type not in _SKIP_TYPES]
     if not visible:
         ctx.fn_by_block = saved_fns
         return ""
 
-    items = _splice_child_spans(visible, children, ctx)
+    items = _splice_child_spans(visible, children, ctx, id_remap=id_remap)
     h_end, top_end, bot_start, ps_start = _partition_div_indices(items)
 
     out: list[str] = []
@@ -581,13 +673,13 @@ def _format_corresp_sent_action(ltr: LetterUnit) -> str:
     if place:
         parts.append(f"<placeName>{html.escape(place)}</placeName>")
     iso = (meta.date_iso or "").strip()
-    when_attr = (bool(_W3C_DATE_RE.match(iso)) and f' when="{iso}"') or ""
+    when_attr = f' when="{iso}"' if is_valid_calendar_date_iso(iso) else ""
     date_txt = (meta.dateline_plain or iso).strip()
     if place and date_txt.startswith(place):
         date_txt = date_txt[len(place) :].lstrip(" ,.;—-") or date_txt
     if date_txt:
         parts.append(f"<date{when_attr}>{html.escape(date_txt)}</date>")
-    return (parts and f'        <correspAction type="sent">{"".join(parts)}</correspAction>') or ""
+    return f'        <correspAction type="sent">{"".join(parts)}</correspAction>' if parts else ""
 
 
 def _build_corresp_descriptions(letters: list[LetterUnit], used_ids: set[str]) -> tuple[str, dict[str, str]]:
@@ -598,7 +690,7 @@ def _build_corresp_descriptions(letters: list[LetterUnit], used_ids: set[str]) -
         id_map[ltr.letter_id] = cid
         sent_xml = _format_corresp_sent_action(ltr)
         rec_refs = _format_corresp_refs(ltr.metadata.recipients, ltr.metadata.recipient_display)
-        rec_xml = (rec_refs and f'        <correspAction type="received">{"".join(rec_refs)}</correspAction>') or ""
+        rec_xml = f'        <correspAction type="received">{"".join(rec_refs)}</correspAction>' if rec_refs else ""
         body_lines = [ln for ln in (sent_xml, rec_xml) if ln] or ["        <note>Correspondents unrecorded in source</note>"]
         descs.append(f'      <correspDesc xml:id="{html.escape(cid, quote=True)}">\n' + "\n".join(body_lines) + "\n      </correspDesc>")
     return "\n".join(descs), id_map
@@ -607,9 +699,9 @@ def _build_corresp_descriptions(letters: list[LetterUnit], used_ids: set[str]) -
 def _render_tei_footnote(fn: FootnoteItem, nid: str, ctx: _TeiCtx) -> str:
     n_attr = html.escape(fn.label or "*", quote=True)
     paras = split_tagged_paragraphs_balanced(fn.tagged_text)
-    orphan = (fn.is_orphan and f"[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}] ") or ""
+    orphan = f"[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}] " if fn.is_orphan else ""
     p_xml = "".join(
-        f"<p>{((i == 0 and orphan) or '')}{_render_tei_inline(p_txt, None, ctx)}</p>"
+        f"<p>{orphan if i == 0 else ''}{_render_tei_inline(p_txt, None, ctx)}</p>"
         for i, p_txt in enumerate(paras)
     )
     return f'<note place="foot" xml:id="{html.escape(nid, quote=True)}" n="{n_attr}">{p_xml}</note>'
@@ -626,20 +718,30 @@ def _render_tei_section(
     sec_xml_id = _unique_xml_id(f"sec-{sec.section_id}", ctx.used_ids)
     sec_children: list[str] = [f"<head>{html.escape(sec.title_plain)}</head>"]
 
-    for upage in sorted(sec.unavailable_pages):
-        if upage not in ctx.seen_pb_pages:
+    unavail_sorted = sorted(p for p in sec.unavailable_pages if p not in ctx.seen_pb_pages)
+    unavail_idx = 0
+
+    for u_idx, (ukind, raw_blks, lu, su) in enumerate(iter_section_render_units(sec, ast, block_lookup)):
+        first_page = raw_blks[0].page_number if raw_blks else sec.end_page + 1
+        while unavail_idx < len(unavail_sorted) and unavail_sorted[unavail_idx] <= first_page:
+            upage = unavail_sorted[unavail_idx]
             ctx.seen_pb_pages.add(upage)
             gap_id = _unique_xml_id(f"page-{upage}", ctx.used_ids)
             sec_children.append(f'<pb xml:id="{gap_id}" n="{upage}"/><gap reason="unavailable" unit="page" quantity="1"/>')
+            unavail_idx += 1
 
-    for u_idx, (ukind, raw_blks, lu, su) in enumerate(iter_section_render_units(sec, ast, block_lookup)):
-        skip_n = (u_idx == 0 and ukind != "letter" and count_redundant_leading_headings(raw_blks, sec.title_plain)) or 0
+        skip_n = count_redundant_leading_headings(raw_blks, sec.title_plain) if (u_idx == 0 and ukind != "letter") else 0
         if skip_n > 0 and raw_blks:
             pb0 = _tei_pb_if_needed(raw_blks[0], ctx.seen_pb_pages, ctx.used_ids)
             if pb0:
                 sec_children.append(pb0)
         ublks = raw_blks[skip_n:]
-        u_children = (lu and lu.children) or (su and su.children) or []
+        if lu is not None:
+            u_children = lu.children
+        elif su is not None:
+            u_children = su.children
+        else:
+            u_children = []
         inner = _render_tei_div_blocks(ublks, list(u_children), ctx)
         if not inner:
             continue
@@ -649,9 +751,16 @@ def _render_tei_section(
             sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="letter" corresp="#{html.escape(cid, quote=True)}">\n{inner}\n</div>')
         else:
             div_type = _UNIT_DIV_TYPE.get(ukind, "narrative")
-            base_id = (su and su.unit_id) or f"{sec.section_id}-u{u_idx + 1}"
+            base_id = su.unit_id if su is not None else f"{sec.section_id}-u{u_idx + 1}"
             div_id = _unique_xml_id(f"div-{base_id}", ctx.used_ids)
             sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="{div_type}">\n{inner}\n</div>')
+
+    while unavail_idx < len(unavail_sorted):
+        upage = unavail_sorted[unavail_idx]
+        ctx.seen_pb_pages.add(upage)
+        gap_id = _unique_xml_id(f"page-{upage}", ctx.used_ids)
+        sec_children.append(f'<pb xml:id="{gap_id}" n="{upage}"/><gap reason="unavailable" unit="page" quantity="1"/>')
+        unavail_idx += 1
 
     sec_fn_order, _ = collect_section_footnotes(sec, ast)
     notes_xml: list[str] = []
@@ -666,6 +775,29 @@ def _render_tei_section(
         sec_children.append(f'<div xml:id="{html.escape(notes_div_id, quote=True)}" type="notes"><head>Notes</head>\n' + "\n".join(notes_xml) + "\n</div>")
 
     return f'<div xml:id="{html.escape(sec_xml_id, quote=True)}" type="{html.escape(sec.kind, quote=True)}">\n' + "\n".join(sec_children) + "\n</div>"
+
+
+def _partition_tei_text_divisions(
+    section_pairs: list[tuple[Any, str]],
+    orphan_div: str | None,
+) -> tuple[list[str], list[str], list[str]]:
+    f_idx = 0
+    while f_idx < len(section_pairs) and section_pairs[f_idx][0].kind in _TEI_FRONT_KINDS:
+        f_idx += 1
+    b_idx = len(section_pairs)
+    while b_idx > f_idx and section_pairs[b_idx - 1][0].kind in _TEI_BACK_KINDS:
+        b_idx -= 1
+    mid = [div for _, div in section_pairs[f_idx:b_idx]]
+    if not mid:
+        all_divs = [div for _, div in section_pairs]
+        if orphan_div:
+            all_divs.append(orphan_div)
+        return [], all_divs, []
+    front_divs = [div for _, div in section_pairs[:f_idx]]
+    back_divs = [div for _, div in section_pairs[b_idx:]]
+    if orphan_div:
+        back_divs.append(orphan_div)
+    return front_divs, mid, back_divs
 
 
 def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str, Any]:
@@ -683,11 +815,12 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
         ref_registry={},
         seen_pb_pages=set(),
         used_ids=used_ids,
+        allow_legacy_sup=not book_uses_numeric_fnref(ast.pages),
     )
     emitted_fn_ids: set[str] = set()
 
-    section_divs = [
-        _render_tei_section(sec, ast, block_lookup, corresp_id_by_letter, emitted_fn_ids, ctx)
+    section_pairs = [
+        (sec, _render_tei_section(sec, ast, block_lookup, corresp_id_by_letter, emitted_fn_ids, ctx))
         for sec in ast.sections
     ]
     orphan_notes = [
@@ -695,15 +828,24 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
         for fid, fn in ast.footnotes.items()
         if fid not in emitted_fn_ids
     ]
+    orphan_div: str | None = None
     if orphan_notes:
         app_id = _unique_xml_id("notes-unlinked", used_ids)
-        section_divs.append(f'<div xml:id="{app_id}" type="notes"><head>Unlinked Notes</head>\n' + "\n".join(orphan_notes) + "\n</div>")
+        orphan_div = f'<div xml:id="{app_id}" type="notes"><head>Unlinked Notes</head>\n' + "\n".join(orphan_notes) + "\n</div>"
 
-    body_xml = "\n      ".join(section_divs) or '<div><p>Empty edition</p></div>'
+    front_divs, body_divs, back_divs = _partition_tei_text_divisions(section_pairs, orphan_div)
+    front_block = ("\n    <front>\n      " + "\n      ".join(front_divs) + "\n    </front>") if front_divs else ""
+    body_xml = "\n      ".join(body_divs) or "<div><p>Empty edition</p></div>"
+    back_block = ("\n    <back>\n      " + "\n      ".join(back_divs) + "\n    </back>") if back_divs else ""
     lang_esc = html.escape(ast.language or "en", quote=True)
     author_el = f"<author>{html.escape(ast.author_or_editor or 'Public Domain')}</author>"
     date_el = f"<date>{ast.year or 'Public Domain'}</date>"
-    profile_block = (corresp_xml and f"\n    <profileDesc>\n{corresp_xml}\n    </profileDesc>") or ""
+    archive_el = (
+        f'\n          <idno type="URI">https://archive.org/details/{html.escape(ast.archive_id)}</idno>'
+        if ast.archive_id
+        else ""
+    )
+    profile_block = f"\n    <profileDesc>\n{corresp_xml}\n    </profileDesc>" if corresp_xml else ""
 
     tei_doc = f"""<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="{lang_esc}">
@@ -716,20 +858,25 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
       <publicationStmt>
         <publisher>Paper Lanterns Archival Correspondence Library</publisher>
         <idno type="book_id">{html.escape(ast.book_id)}</idno>
-        <availability status="free"><p>CC0 1.0 Public Domain</p></availability>
+        <availability status="free"><p>CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</p></availability>
       </publicationStmt>
       <sourceDesc>
         <bibl>
           <title>{html.escape(ast.title)}</title>
-          {date_el}
+          {date_el}{archive_el}
         </bibl>
       </sourceDesc>
-    </fileDesc>{profile_block}
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Diplomatic archival transcription preserving historical orthography, diacritics, epistolary layouts, and footnotes.</p>
+      </editorialDecl>
+    </encodingDesc>{profile_block}
   </teiHeader>
-  <text>
+  <text>{front_block}
     <body>
       {body_xml}
-    </body>
+    </body>{back_block}
   </text>
 </TEI>
 """

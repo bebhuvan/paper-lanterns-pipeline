@@ -14,14 +14,17 @@ from pathlib import Path
 from typing import Any
 
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit
+from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.html_utils import (
     EDITORIAL_SHARED_CSS,
     READER_STRICT_CSP,
     atomic_write_json,
     atomic_write_text,
+    build_md_callout_queue,
     coalesce_continued_blocks,
     fold_diacritics_for_search,
     footnotes_by_block_map,
+    format_markdown_block,
     format_markdown_footnote,
     html_lang_dir_attrs,
     index_ast_blocks,
@@ -67,7 +70,13 @@ def _yaml_quote(value: str | None) -> str:
 _inline_markdown = render_inline_markdown
 
 
-def _render_letter_markdown(letter: LetterUnit, ast: CollectionAST, block_lookup: dict[str, BlockIR]) -> str:
+def _render_letter_markdown(
+    letter: LetterUnit,
+    ast: CollectionAST,
+    block_lookup: dict[str, BlockIR],
+    *,
+    allow_legacy_sup: bool = True,
+) -> str:
     meta = letter.metadata
     langs_yaml = "[" + ", ".join(_yaml_quote(lang) for lang in meta.languages) + "]"
     lines: list[str] = [
@@ -94,27 +103,43 @@ def _render_letter_markdown(letter: LetterUnit, ast: CollectionAST, block_lookup
     if prec_blocks:
         lines.append("> **Editorial Context**")
         for pblk in prec_blocks:
-            lines.append(f"> {_inline_markdown(pblk.tagged_text, fn_by_blk.get(pblk.block_id))}")
+            md_p = _inline_markdown(pblk.tagged_text, fn_by_blk.get(pblk.block_id), allow_legacy_sup=allow_legacy_sup)
+            lines.append(format_markdown_block(md_p, "> ").rstrip("\n"))
         lines.append("")
 
     merged_blocks, fn_by_blk = coalesce_continued_blocks(letter.blocks, fn_by_blk, include_folio_tokens=False)
     md_prefix = {"letter_header": "# ", "heading": "## ", "blockquote": "> ", "epigraph": "> "}
     for blk in merged_blocks:
-        text_md = _inline_markdown(blk.tagged_text, fn_by_blk.get(blk.block_id))
+        if blk.type == "table_row":
+            row_queue = build_md_callout_queue(fn_by_blk.get(blk.block_id))
+            raw_parts = [c.text for c in (blk.cells or ())] or blk.tagged_text.split("|")
+            cells_md = [
+                _inline_markdown(p, callout_queue=row_queue, allow_legacy_sup=allow_legacy_sup).replace("\n", " ").strip()
+                for p in raw_parts
+            ]
+            lines.append("| " + " | ".join(cells_md) + " |\n")
+            continue
+        text_md = _inline_markdown(blk.tagged_text, fn_by_blk.get(blk.block_id), allow_legacy_sup=allow_legacy_sup)
         if blk.type == "ornamental_break":
             lines.append("* * *\n")
         elif blk.type == "margin_note":
             lines.append(f"> *[Margin: {text_md.replace(chr(10), ' ')}]*\n")
         else:
             pref = md_prefix.get(blk.type, "")
-            body = "  \n".join(text_md.split("\n")) if (not pref and (blk.type == "verse" or blk.line_breaks_preserved)) else text_md
-            lines.append(f"{pref}{body}\n")
+            lines.append(
+                format_markdown_block(
+                    text_md,
+                    pref,
+                    preserve_line_breaks=blk.line_breaks_preserved or blk.type == "verse",
+                )
+            )
 
     foll_blocks = [block_lookup[bid] for bid in letter.following_editorial_block_ids if bid in block_lookup]
     if foll_blocks:
         lines.append("> **Editorial Note**")
         for fblk in foll_blocks:
-            lines.append(f"> {_inline_markdown(fblk.tagged_text, fn_by_blk.get(fblk.block_id))}")
+            md_f = _inline_markdown(fblk.tagged_text, fn_by_blk.get(fblk.block_id), allow_legacy_sup=allow_legacy_sup)
+            lines.append(format_markdown_block(md_f, "> ").rstrip("\n"))
         lines.append("")
 
     if ltr_fns:
@@ -136,6 +161,7 @@ def _render_editorial_frame_html(
     seen_page_ids: set[int],
     folio_to_page: dict[str, int],
     proof_href: str | None,
+    allow_legacy_sup: bool = True,
 ) -> str:
     if not blocks:
         return ""
@@ -148,6 +174,7 @@ def _render_editorial_frame_html(
         folio_to_page=folio_to_page,
         proof_href_prefix=proof_href,
         heading_base=2,
+        allow_legacy_sup=allow_legacy_sup,
     )
     return f'<aside class="editorial-frame-box"><span class="editorial-frame-label">{html.escape(label)}</span>{inner}</aside>'
 
@@ -164,12 +191,13 @@ def _render_standalone_letter_html(
     has_book_web: bool,
     has_proofing: bool,
     has_local_scans: bool = False,
+    allow_legacy_sup: bool = True,
 ) -> str:
     ltr_footnotes = {fid: ast.footnotes[fid] for fid in letter.footnote_ids if fid in ast.footnotes}
     fn_by_block = footnotes_by_block_map(ltr_footnotes)
     ref_registry: dict[str, list[str]] = {}
     seen_page_ids: set[int] = set()
-    proof_href = (has_proofing and "../proofing/index.html") or None
+    proof_href = "../proofing/index.html" if has_proofing else None
 
     prec_blocks = [block_lookup[bid] for bid in letter.preceding_editorial_block_ids if bid in block_lookup]
     foll_blocks = [block_lookup[bid] for bid in letter.following_editorial_block_ids if bid in block_lookup]
@@ -183,6 +211,7 @@ def _render_standalone_letter_html(
         seen_page_ids=seen_page_ids,
         folio_to_page=folio_to_page,
         proof_href=proof_href,
+        allow_legacy_sup=allow_legacy_sup,
     )
     letter_body_html = render_block_stream_html(
         letter.blocks,
@@ -194,6 +223,7 @@ def _render_standalone_letter_html(
         proof_href_prefix=proof_href,
         heading_base=2,
         children=letter.children,
+        allow_legacy_sup=allow_legacy_sup,
     )
     foll_html = _render_editorial_frame_html(
         "Following Editorial Note",
@@ -204,6 +234,7 @@ def _render_standalone_letter_html(
         seen_page_ids=seen_page_ids,
         folio_to_page=folio_to_page,
         proof_href=proof_href,
+        allow_legacy_sup=allow_legacy_sup,
     )
     apparatus_html = render_footnotes_apparatus_html(
         letter.footnote_ids,
@@ -213,6 +244,7 @@ def _render_standalone_letter_html(
         folio_to_page=folio_to_page,
         proof_href_prefix=proof_href,
         heading_label="Notes to This Letter",
+        allow_legacy_sup=allow_legacy_sup,
     )
 
     display_heading = _letter_display_title(letter)
@@ -234,12 +266,12 @@ def _render_standalone_letter_html(
         )
     )
     prev_nav = render_pager_slot(
-        prev_letter and f"{prev_letter.slug}.html",
-        prev_letter and f"← Letter #{prev_letter.sequence_index}",
+        f"{prev_letter.slug}.html" if prev_letter else None,
+        f"← Letter #{prev_letter.sequence_index}" if prev_letter else None,
     )
     next_nav = render_pager_slot(
-        next_letter and f"{next_letter.slug}.html",
-        next_letter and f"Letter #{next_letter.sequence_index} →",
+        f"{next_letter.slug}.html" if next_letter else None,
+        f"Letter #{next_letter.sequence_index} →" if next_letter else None,
     )
 
     archive_attr = html.escape(ast.archive_id or "", quote=True)
@@ -300,6 +332,9 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
     return String(str || "")
       .replace(/[æÆ]/g, "ae")
       .replace(/[œŒ]/g, "oe")
+      .replace(/[øØ]/g, "o")
+      .replace(/[łŁ]/g, "l")
+      .replace(/[đĐ]/g, "d")
       .replace(/ſ/g, "s")
       .replace(/ß/g, "ss")
       .normalize("NFD")
@@ -424,7 +459,11 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
         populateSelect(secSel, uniqueSorted(letters.map(function (x) { return x.section_title; })), "All Sections");
         renderRows();
       })
-      .catch(function () {});
+      .catch(function () {
+        if (countEl) {
+          countEl.textContent = "Unable to load interactive index (serve over HTTP to enable dynamic filtering).";
+        }
+      });
 
     [qInput, dateInput].forEach(function (el) {
       if (el) el.addEventListener("input", renderRows);
@@ -462,7 +501,7 @@ def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, ha
   </header>
   <main class="edition-container">
     <h1>Interactive Correspondence Catalog</h1>
-    <p id="letters-count-summary" style="font-family:var(--font-sans);font-size:0.84rem;color:var(--ink-muted);">
+    <p id="letters-count-summary" class="letters-count-summary">
       {len(ast.letters)} letters indexed
     </p>
     <div class="catalog-filters" role="search">
@@ -527,17 +566,18 @@ def render_letters_edition(
 
     block_lookup = _index_blocks_by_id(ast)
     folio_to_page = build_folio_to_page_map(ast)
+    allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
     sec_by_id = {s.section_id: s for s in ast.sections}
 
     catalog_records: list[dict[str, Any]] = []
     static_rows: list[str] = []
 
     for idx, ltr in enumerate(ast.letters):
-        prev_ltr = (idx > 0 and ast.letters[idx - 1]) or None
-        next_ltr = (idx + 1 < len(ast.letters) and ast.letters[idx + 1]) or None
+        prev_ltr = ast.letters[idx - 1] if idx > 0 else None
+        next_ltr = ast.letters[idx + 1] if idx + 1 < len(ast.letters) else None
         sec = sec_by_id.get(ltr.section_id)
-        sec_stem = (sec and section_filename_stem(sec.section_id)) or "sec"
-        sec_title = (sec and sec.title_plain) or ltr.section_id
+        sec_stem = section_filename_stem(sec.section_id) if sec is not None else "sec"
+        sec_title = sec.title_plain if sec is not None else ltr.section_id
 
         ltr_html = _render_standalone_letter_html(
             ast,
@@ -550,10 +590,11 @@ def render_letters_edition(
             has_book_web=has_book_web,
             has_proofing=has_proofing,
             has_local_scans=local_scans_flag,
+            allow_legacy_sup=allow_legacy_sup,
         )
         atomic_write_text(letters_dir / f"{ltr.slug}.html", ltr_html)
 
-        ltr_md = _render_letter_markdown(ltr, ast, block_lookup)
+        ltr_md = _render_letter_markdown(ltr, ast, block_lookup, allow_legacy_sup=allow_legacy_sup)
         atomic_write_text(letters_dir / f"{ltr.slug}.md", ltr_md)
 
         ltr_fns = [ast.footnotes[fid].model_dump(mode="json") for fid in ltr.footnote_ids if fid in ast.footnotes]

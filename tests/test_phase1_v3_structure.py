@@ -48,6 +48,13 @@ def test_fnref_vs_sup_preserves_abbreviations_and_glued_formula_tokens() -> None
         ).replace("ˡ", "l")
     )
 
+    # Unattested alphabetic <sup> (philological determinatives, math variables) must never become callouts
+    unattested_sup = "<i><sup>m</sup></i> <i>Alpha</i> and <sup>n</sup><i>x</i> noted.<fnref>a</fnref>"
+    assert extract_inline_markers(unattested_sup) == ["a"]
+    _, plain_sup, spans_sup = parse_tagged_text(unattested_sup)
+    assert any(sp.tag == "sup" and plain_sup[sp.start : sp.end] == "m" for sp in spans_sup)
+    assert any(sp.tag == "sup" and plain_sup[sp.start : sp.end] == "n" for sp in spans_sup)
+
     # `<fnref>` always extracts even after punctuation/letters where `<sup>` is ambiguous
     tagged = "folio 48v<fnref>1</fnref> and variant<sup>1</sup><fnref>a</fnref>"
     assert extract_inline_markers(tagged) == ["1", "1", "a"]
@@ -573,3 +580,413 @@ def test_explicit_letter_missing_end_block_preserves_full_span_and_units(tmp_pat
     assert len(ast.sections[0].units) == 1
     assert ast.sections[0].units[0].kind == "letter"
     assert ast.sections[0].units[0].block_ids == [f"p0001-b000{i}" for i in range(1, 6)]
+
+
+def test_table_integrity_flags_unsplit_data_rows_while_allowing_banner_headers() -> None:
+    """Data rows narrower than sibling rows in the same table trigger `table_column_mismatch`."""
+    from lanterns.core.models import TableCell
+    from lanterns.epistolary.compiler import compile_collection_ast
+    from lanterns.validation.validators import table_integrity
+
+    bad_pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "table_row", "Col A | Col B | Col C", table_role="header"),
+                make_block("p0001-b0002", 1, "table_row", "Alpha 10 20", table_role="data"),
+                make_block(
+                    "p0001-b0003",
+                    1,
+                    "table_row",
+                    "Beta | 30 | 40",
+                    table_role="data",
+                    cells=[TableCell(text="Beta"), TableCell(text="30"), TableCell(text="40")],
+                ),
+            ],
+            printed_folio="1",
+        )
+    ]
+    bad_ast = compile_collection_ast(bad_pages, book_id="table-bad-test", structure_plan={})
+    findings = table_integrity(bad_ast)
+    assert len(findings) == 1
+    assert findings[0].code == "table_column_mismatch"
+    assert findings[0].block_id == "p0001-b0002"
+
+    good_pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "table_row", "Section Banner", table_role="subheader"),
+                make_block(
+                    "p0001-b0002",
+                    1,
+                    "table_row",
+                    "Alpha | 10 | 20",
+                    table_role="data",
+                    cells=[TableCell(text="Alpha"), TableCell(text="10"), TableCell(text="20")],
+                ),
+                make_block(
+                    "p0001-b0003",
+                    1,
+                    "table_row",
+                    "Beta | 30 | 40",
+                    table_role="data",
+                    cells=[TableCell(text="Beta"), TableCell(text="30"), TableCell(text="40")],
+                ),
+            ],
+            printed_folio="1",
+        )
+    ]
+    good_ast = compile_collection_ast(good_pages, book_id="table-good-test", structure_plan={})
+    assert table_integrity(good_ast) == []
+
+
+def test_pass2c_anti_phantom_invariants_and_bilingual_context() -> None:
+    """Pass 2C suppresses opener-only phantom splits, allows 1-line postcards, and includes unit context."""
+    from lanterns.extraction.structure_pass import (
+        _apply_boundary_verdict,
+        _build_boundary_context,
+        _find_boundary_candidates,
+    )
+
+    p = make_page(
+        10,
+        [
+            make_block("p0010-b0001", 10, "letter_header", "XX."),
+            make_block("p0010-b0002", 10, "dateline", "From Rome, [May 1532]."),
+            make_block("p0010-b0003", 10, "salutation", "Dear brother,", epistolary_transition="starts_new_letter"),
+            make_block("p0010-b0004", 10, "body", "First real letter body."),
+            make_block("p0010-b0005", 10, "heading", "Translation."),
+            make_block("p0010-b0006", 10, "salutation", "Unto him say:—", epistolary_transition="starts_new_letter"),
+            make_block("p0010-b0007", 10, "body", "Translated prose."),
+            make_block("p0010-b0008", 10, "dateline", "Calcutta, May 1.", epistolary_transition="starts_new_letter"),
+            make_block("p0010-b0009", 10, "body", "One-line postcard text."),
+        ],
+        printed_folio="10",
+    )
+    blks = p.blocks
+    unit = {
+        "unit_id": "unit-0001",
+        "kind": "letter",
+        "label": "XX.",
+        "start_block_id": "p0010-b0001",
+        "end_block_id": "p0010-b0009",
+        "block_ids": [b.block_id for b in blks],
+        "children": [],
+    }
+
+    cands = _find_boundary_candidates(blks, [unit], max_boundaries=10)
+    cand_bids = [c["block"].block_id for c in cands]
+    # p0010-b0003 has only opener blocks (letter_header + dateline) before it -> suppressed!
+    assert "p0010-b0003" not in cand_bids
+    # p0010-b0006 (Translation.) and p0010-b0008 (postcard) DO have substantive preceding content -> kept!
+    assert "p0010-b0006" in cand_bids
+    assert "p0010-b0008" in cand_bids
+
+    trans_cand = next(c for c in cands if c["block"].block_id == "p0010-b0006")
+    ctx = _build_boundary_context(trans_cand, blks)
+    assert "Enclosing Unit: kind=letter label='XX.'" in ctx
+    assert "p0010-b0001" in ctx
+    assert "Translation." in ctx
+
+    # Opener-only verdict rejection: splitting on p0010-b0003 (leaving opener-only left) is refused!
+    unchanged = _apply_boundary_verdict([unit], blks, "p0010-b0003", "starts_new_letter")
+    assert len(unchanged) == 1
+
+    # Splitting on p0010-b0008 (genuine 1-line postcard dateline + body) succeeds!
+    split_units = _apply_boundary_verdict([unit], blks, "p0010-b0008", "starts_new_letter")
+    assert len(split_units) == 2
+    assert split_units[1]["block_ids"] == ["p0010-b0008", "p0010-b0009"]
+
+
+def test_coalesce_phantom_plan_units_forward_backward_and_negatives() -> None:
+    """Zero-body framing units coalesce forward (openers) / backward (closing address) without swallowing plates or postcards."""
+    from lanterns.extraction.structure_pass import coalesce_phantom_plan_units
+
+    blks = [
+        make_block("b1", 1, "margin_note", "[Æt. 40"),
+        make_block("b2", 1, "letter_header", "To Miss Mitford"),
+        make_block("b3", 1, "letter_header", "[an appreciative butcher]"),
+        make_block("b4", 1, "body", "Main letter prose."),
+        make_block("b5", 1, "address_block", "Mr. John Allan\nRichmond, Va."),
+        make_block("b6", 1, "dateline", "Amherst."),
+        make_block("b7", 1, "body", "Short genuine postcard."),
+        make_block("b8", 1, "letter_header", "Facsimile Letter."),
+        make_block("b9", 1, "facsimile_plate", "[MS Plate]"),
+    ]
+    plan = {
+        "schema_version": "1.0.0",
+        "book_id": "coalesce-plan-test",
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "kind": "epistolary_part",
+                "title_plain": "Letters",
+                "start_block_id": "b1",
+                "end_block_id": "b9",
+                "units": [
+                    {"unit_id": "u1", "kind": "letter", "start_block_id": "b1", "end_block_id": "b2", "block_ids": ["b1", "b2"], "label": "Letter 10", "senders": [["Haydon", "person"]], "children": []},
+                    {"unit_id": "u2", "kind": "letter", "start_block_id": "b3", "end_block_id": "b4", "block_ids": ["b3", "b4"], "label": None, "senders": [], "children": []},
+                    {"unit_id": "u3", "kind": "letter", "start_block_id": "b5", "end_block_id": "b5", "block_ids": ["b5"], "children": []},
+                    {"unit_id": "u4", "kind": "letter", "start_block_id": "b6", "end_block_id": "b7", "block_ids": ["b6", "b7"], "label": "Postcard", "children": []},
+                    {"unit_id": "u5", "kind": "letter", "start_block_id": "b8", "end_block_id": "b9", "block_ids": ["b8", "b9"], "label": "Plate", "children": []},
+                ],
+            }
+        ],
+    }
+    out = coalesce_phantom_plan_units(plan, blks)
+    units = out["sections"][0]["units"]
+    assert len(units) == 3
+    # u1 merged forward into u2 AND u3 (closing address_block) merged backward into u1+u2!
+    assert units[0]["block_ids"] == ["b1", "b2", "b3", "b4", "b5"]
+    assert units[0]["label"] == "Letter 10"
+    assert units[0]["senders"] == [["Haydon", "person"]]
+    # Negative 1: 1-line postcard u4 untouched!
+    assert units[1]["block_ids"] == ["b6", "b7"]
+    # Negative 2: facsimile-plate letter u5 untouched (never swallowed)!
+    assert units[2]["block_ids"] == ["b8", "b9"]
+
+
+def test_phase_a3_rebase_intake_sync_and_override_precedence(tmp_path: Path) -> None:
+    from lanterns.core.models import ValidationFinding, make_boundary_anchor
+    from lanterns.epistolary.corrections import intake_proposal, load_structure_overrides, rebase_boundary_anchor
+    from lanterns.epistolary.structure_compile import compile_from_structure_plan
+
+    # 1. Rebase refuses unrelated pool[0] on empty prefix and does not let -s1 beat actual text match in -s2
+    empty_anc = BoundaryAnchor(page_number=2, block_id="p0002-b0999", bbox_y0=100.0, anchor_text_prefix="", source="human")
+    live = [
+        make_block("p0002-b0001", 2, "body", "Unrelated paragraph one."),
+        make_block("p0002-b0002", 2, "body", "Another paragraph two."),
+    ]
+    assert rebase_boundary_anchor(empty_anc, live) is None
+
+    split_anc = BoundaryAnchor(
+        page_number=2,
+        block_id="p0002-b0003",
+        bbox_y0=200.0,
+        anchor_text_prefix="Exact second half opens Letter XV",
+        source="human",
+    )
+    split_live = [
+        make_block("p0002-b0003-s1", 2, "body", "Trailing words of prior letter."),
+        make_block("p0002-b0003-s2", 2, "letter_header", "Exact second half opens Letter XV."),
+    ]
+    assert rebase_boundary_anchor(split_anc, split_live) == "p0002-b0003-s2"
+
+    # 2. intake_proposal syncs letter_map_patch into structure_overrides.json when pages are provided
+    repo = RepoPaths.from_root(tmp_path)
+    BookConfig(book_id="sync-ovr-book", title="Sync Ovr", active_run_id="r1").save(paths=repo)
+    p1 = make_page(
+        1,
+        [
+            make_block("p0001-b0001", 1, "letter_header", "I. Opening", epistolary_transition="starts_new_letter"),
+            make_block("p0001-b0002", 1, "body", "Body paragraph one."),
+            make_block("p0001-b0003", 1, "blockquote", "Enclosed note."),
+            make_block("p0001-b0004", 1, "signature", "Yours, A."),
+        ],
+        printed_folio="1",
+    )
+    prop = {
+        "version": "correction-v2",
+        "book_id": "sync-ovr-book",
+        "reviewer": "alice",
+        "corrections": [],
+        "letter_map_patch": {
+            "force_split_before_block_ids": ["p0001-b0002"],
+            "forbid_split_before_block_ids": ["p0001-b0004"],
+            "enclosure_block_ranges": [{"start_block_id": "p0001-b0003", "end_block_id": "p0001-b0003"}],
+        },
+    }
+    prop_path = tmp_path / "sync_prop.json"
+    prop_path.write_text(json.dumps(prop), encoding="utf-8")
+    intake_proposal("sync-ovr-book", prop_path, repo_root=tmp_path, pages=[p1])
+    ovr = load_structure_overrides("sync-ovr-book", repo_root=tmp_path)
+    assert any(fs["anchor"]["block_id"] == "p0001-b0002" for fs in ovr.get("force_unit_starts", []))
+    assert any(fa["block_id"] == "p0001-b0004" for fa in ovr.get("forbid_unit_splits", []))
+    assert any(es["start_anchor"]["block_id"] == "p0001-b0003" for es in ovr.get("enclosure_spans", []))
+
+    # 3. Override precedence: force_unit_starts beats AI unit at same start, human enclosure_spans beats overlapping AI child,
+    # single section_overrides patches without deleting other sections & honors end_anchor, and unanchored emits warning.
+    blks = [
+        make_block("b1", 1, "editorial", "Preface prose."),
+        make_block("b2", 1, "body", "Letter body starts here."),
+        make_block("b3", 1, "blockquote", "Human enclosure line."),
+        make_block("b4", 1, "signature", "Signed X."),
+        make_block("b5", 2, "heading", "Appendix Docs"),
+        make_block("b6", 2, "body", "Appendix body text."),
+    ]
+    plan = {
+        "schema_version": "1.0.0",
+        "book_id": "ovr-prec-book",
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "kind": "frontmatter",
+                "title_plain": "Introduction",
+                "start_block_id": "b1",
+                "end_block_id": "b4",
+                "start_anchor": make_boundary_anchor(blks[0]).model_dump(mode="json"),
+                "end_anchor": make_boundary_anchor(blks[3]).model_dump(mode="json"),
+                "units": [
+                    {"unit_id": "u1", "kind": "narrative", "start_block_id": "b1", "end_block_id": "b1", "block_ids": ["b1"], "children": []},
+                    {
+                        "unit_id": "u2",
+                        "kind": "narrative",
+                        "start_block_id": "b2",
+                        "end_block_id": "b4",
+                        "block_ids": ["b2", "b3", "b4"],
+                        "children": [
+                            {"child_id": "c-ai", "kind": "verse_insert", "start_block_id": "b3", "end_block_id": "b4", "block_ids": ["b3", "b4"]}
+                        ],
+                    },
+                ],
+            },
+            {
+                "section_id": "sec-02",
+                "kind": "appendix",
+                "title_plain": "Appendix",
+                "start_block_id": "b5",
+                "end_block_id": "b6",
+                "start_anchor": make_boundary_anchor(blks[4]).model_dump(mode="json"),
+                "end_anchor": make_boundary_anchor(blks[5]).model_dump(mode="json"),
+                "units": [
+                    {"unit_id": "u3", "kind": "document", "start_block_id": "b5", "end_block_id": "b6", "block_ids": ["b5", "b6"], "children": []},
+                ],
+            },
+        ],
+    }
+    human_ovr = {
+        "schema_version": "1.0.0",
+        "book_id": "ovr-prec-book",
+        "force_unit_starts": [
+            {
+                "anchor": make_boundary_anchor(blks[1], source="human").model_dump(mode="json"),
+                "kind": "letter",
+                "label": "Human Letter I",
+                "senders": [{"name": "Alice", "kind": "person"}],
+            },
+            {
+                "anchor": {"page_number": 99, "block_id": "p0099-missing", "anchor_text_prefix": "Nonexistent text", "source": "human"},
+                "kind": "letter",
+            },
+        ],
+        "enclosure_spans": [
+            {
+                "kind": "enclosure",
+                "start_anchor": make_boundary_anchor(blks[2], source="human").model_dump(mode="json"),
+                "end_anchor": make_boundary_anchor(blks[2], source="human").model_dump(mode="json"),
+            }
+        ],
+        "section_overrides": [
+            {
+                "kind": "epistolary_part",
+                "title_plain": "Letters Part",
+                "start_anchor": make_boundary_anchor(blks[1], source="human").model_dump(mode="json"),
+                "end_anchor": make_boundary_anchor(blks[3], source="human").model_dump(mode="json"),
+            }
+        ],
+    }
+    findings: list[ValidationFinding] = []
+    secs, ltrs = compile_from_structure_plan(
+        blks,
+        book_title="Ovr Prec",
+        all_page_numbers=[1, 2],
+        failed_pages=set(),
+        structure_plan=plan,
+        structure_overrides=human_ovr,
+        findings_out=findings,
+    )
+    assert len(ltrs) == 1
+    assert ltrs[0].metadata.letter_number_label == "Human Letter I"
+    assert ltrs[0].children[0].block_ids == ["b3"]
+    assert ltrs[0].children[0].kind == "enclosure"
+    assert [(s.kind, s.title_plain) for s in secs] == [
+        ("frontmatter", "Introduction"),
+        ("epistolary_part", "Letters Part"),
+        ("appendix", "Appendix"),
+    ]
+    assert any(f.code == "unanchored_structure_override" for f in findings)
+
+
+def test_phase_a3_coalesce_hygiene_and_torn_runin_salutations() -> None:
+    from lanterns.extraction.structure_pass import coalesce_phantom_plan_units
+
+    blks = [
+        # Frontmatter non-epistolary intro wrongly tagged letter -> demotes to narrative
+        make_block("p0001-b0001", 1, "editorial", "Biographical introduction by the editor."),
+        make_block("p0001-b0002", 1, "body", "In his youth he wrote extensively on reform."),
+        # Frontmatter genuine dedicatory letter (has salutation + signature) -> stays letter
+        make_block("p0002-b0001", 2, "salutation", "My Lord Marquis,"),
+        make_block("p0002-b0002", 2, "body", "I dedicate these volumes to your Lordship."),
+        make_block("p0002-b0003", 2, "signature", "The Translator."),
+        # Pure editorial wrongly tagged letter in epistolary part -> demotes to editorial_bridge
+        make_block("p0003-b0001", 3, "editorial", "Here begins the correspondence with Voltaire."),
+        # Voltaire-style [editorial, letter_header] stub + headerless follower -> splits editorial, merges header forward
+        make_block("p0003-b0002", 3, "editorial", "Editorial note before Letter VII."),
+        make_block("p0003-b0003", 3, "letter_header", "VII. TO M. THIRIOT"),
+        make_block("p0003-b0004", 3, "body", "First paragraph without header block."),
+        # Human-mapped unit never touched
+        make_block("p0004-b0001", 4, "editorial", "Human mapped brief."),
+        # Torn run-in salutation followed by lowercase continuation vs standalone comma salutation
+        make_block("p0005-b0001", 5, "letter_header", "VIII.", epistolary_transition="starts_new_letter"),
+        make_block("p0005-b0002", 5, "salutation", "My dear Lytton,—You have very much over-"),
+        make_block("p0005-b0003", 5, "body", "praised my rather ambitious attempt."),
+        make_block("p0006-b0001", 6, "letter_header", "IX.", epistolary_transition="starts_new_letter"),
+        make_block("p0006-b0002", 6, "salutation", "ચિ. મીરા,"),
+        make_block("p0006-b0003", 6, "body", "your note. All anxiety is over."),
+    ]
+    plan = {
+        "schema_version": "1.0.0",
+        "book_id": "hygiene-test",
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "kind": "frontmatter",
+                "title_plain": "Introduction",
+                "start_block_id": "p0001-b0001",
+                "end_block_id": "p0002-b0003",
+                "units": [
+                    {"unit_id": "u1", "kind": "letter", "start_block_id": "p0001-b0001", "end_block_id": "p0001-b0002", "block_ids": ["p0001-b0001", "p0001-b0002"], "children": []},
+                    {"unit_id": "u2", "kind": "letter", "start_block_id": "p0002-b0001", "end_block_id": "p0002-b0003", "block_ids": ["p0002-b0001", "p0002-b0002", "p0002-b0003"], "children": []},
+                ],
+            },
+            {
+                "section_id": "sec-02",
+                "kind": "epistolary_part",
+                "title_plain": "Letters",
+                "start_block_id": "p0003-b0001",
+                "end_block_id": "p0006-b0003",
+                "units": [
+                    {"unit_id": "u3", "kind": "letter", "start_block_id": "p0003-b0001", "end_block_id": "p0003-b0001", "block_ids": ["p0003-b0001"], "children": []},
+                    {"unit_id": "u4", "kind": "letter", "start_block_id": "p0003-b0002", "end_block_id": "p0003-b0003", "block_ids": ["p0003-b0002", "p0003-b0003"], "label": "VII", "children": []},
+                    {"unit_id": "u5", "kind": "letter", "start_block_id": "p0003-b0004", "end_block_id": "p0003-b0004", "block_ids": ["p0003-b0004"], "children": []},
+                    {"unit_id": "u6", "kind": "letter", "start_block_id": "p0004-b0001", "end_block_id": "p0004-b0001", "block_ids": ["p0004-b0001"], "boundary_confidence": "human_mapped", "children": []},
+                    {"unit_id": "u7", "kind": "letter", "start_block_id": "p0005-b0001", "end_block_id": "p0005-b0003", "block_ids": ["p0005-b0001", "p0005-b0002", "p0005-b0003"], "children": []},
+                    {"unit_id": "u8", "kind": "letter", "start_block_id": "p0006-b0001", "end_block_id": "p0006-b0003", "block_ids": ["p0006-b0001", "p0006-b0002", "p0006-b0003"], "children": []},
+                ],
+            },
+        ],
+    }
+    cleaned = coalesce_phantom_plan_units(plan, blks)
+    s1_u = cleaned["sections"][0]["units"]
+    s2_u = cleaned["sections"][1]["units"]
+    assert [u["kind"] for u in s1_u] == ["narrative", "letter"]
+    assert [u["kind"] for u in s2_u[:4]] == ["editorial_bridge", "editorial_bridge", "letter", "letter"]
+    assert s2_u[1]["block_ids"] == ["p0003-b0002"]
+    assert s2_u[2]["block_ids"] == ["p0003-b0003", "p0003-b0004"]
+    assert s2_u[2]["label"] == "VII"
+
+    pages = [
+        make_page(p, [b for b in blks if b.page_number == p], printed_folio=str(p))
+        for p in range(1, 7)
+    ]
+    ast = compile_collection_ast(pages, book_id="hygiene-test", structure_plan=plan, structure_overrides={})
+    assert source_block_coverage(ast) == []
+    ltr_viii = ast.letters[-2]
+    assert ltr_viii.blocks[1].type == "body"
+    assert ltr_viii.blocks[1].line_breaks_preserved is False
+    assert ltr_viii.blocks[1].continues_to_next is True
+    assert "overpraised" in (ltr_viii.blocks[1].plain_text + ltr_viii.blocks[2].plain_text)
+    ltr_ix = ast.letters[-1]
+    assert ltr_ix.blocks[1].type == "salutation"
+

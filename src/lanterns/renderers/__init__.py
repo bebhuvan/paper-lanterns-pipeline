@@ -14,6 +14,7 @@ from typing import Any
 
 from lanterns.core.atomic import atomic_write_json
 from lanterns.core.models import CollectionAST
+from lanterns.core.paths import repo_root
 from lanterns.renderers.proofing_studio import compute_page_blocks_sha256, render_proofing_studio
 from lanterns.renderers.render_book_web import render_book_web
 from lanterns.renderers.render_epub import render_epub_edition
@@ -24,6 +25,19 @@ from lanterns.renderers.render_markdown_tei import (
     render_tei_edition,
 )
 from lanterns.renderers.reports import render_edition_report
+
+
+def _manifest_format_path(path_val: str | None, ed_root: Path) -> str | None:
+    if not path_val:
+        return None
+    resolved = Path(path_val).resolve()
+    root_resolved = repo_root().resolve()
+    if resolved.is_relative_to(root_resolved):
+        return resolved.relative_to(root_resolved).as_posix()
+    ed_resolved = ed_root.resolve()
+    if resolved.is_relative_to(ed_resolved):
+        return resolved.relative_to(ed_resolved).as_posix()
+    return resolved.name
 
 
 def render_complete_edition(
@@ -97,13 +111,13 @@ def render_complete_edition(
         "blocker_count": ast.rubric.blocker_count if ast.rubric else 0,
         "hotspot_count": ast.rubric.hotspot_count if ast.rubric else 0,
         "formats": {
-            "web": web_info["web_index"],
-            "letters": letters_info["letters_index"],
-            "epub": epub_info["epub_path"],
-            "markdown": md_tei_info["markdown_path"],
-            "tei": md_tei_info["tei_path"],
-            "proofing": proof_info.get("proofing_index"),
-            "report": report_info["report_path"],
+            "web": _manifest_format_path(web_info["web_index"], ed_root),
+            "letters": _manifest_format_path(letters_info["letters_index"], ed_root),
+            "epub": _manifest_format_path(epub_info["epub_path"], ed_root),
+            "markdown": _manifest_format_path(md_tei_info["markdown_path"], ed_root),
+            "tei": _manifest_format_path(md_tei_info["tei_path"], ed_root),
+            "proofing": _manifest_format_path(proof_info.get("proofing_index"), ed_root),
+            "report": _manifest_format_path(report_info["report_path"], ed_root),
         },
     }
     atomic_write_json(ed_root / "edition_manifest.json", manifest)

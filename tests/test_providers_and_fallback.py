@@ -638,5 +638,104 @@ def test_anthropic_content_filter_maps_to_recitation_and_batch_initial_error_tri
     assert SCANLINE_PREFIX_SUFFIX in (primary.calls[0].dynamic_suffix or "")
 
 
+def test_batch_runner_resumes_chunk_by_pages_after_earlier_chunks_complete(tmp_path: Path) -> None:
+    import json
+
+    from lanterns.core.cost import CostLedger
+    from lanterns.core.models import PageIR
+    from lanterns.extraction.batch_runner import execute_batch_candidate_pages
+    from lanterns.extraction.pdf_ingest import PagePreflight
+    from lanterns.providers.base import ProviderRequest, ProviderSuccess
+    from lanterns.providers.router import FallbackRouter
+
+    class FakeGeminiBatch:
+        name = "gemini"
+        model = "gemini-4-hydrogen"
+
+        def __init__(self) -> None:
+            self.submitted: list[list[str]] = []
+
+        def submit_batch_job(self, items: list[object], *_args: object, **_kwargs: object) -> str:
+            self.submitted.append([getattr(i, "key", "") for i in items])
+            return "batches/should_not_submit"
+
+        def retrieve_batch_job(self, job_id: str) -> dict[str, object]:
+            return {"name": job_id, "state": "JOB_STATE_SUCCEEDED"}
+
+        def collect_batch_job_results(self, job_id: str, reqs: dict[str, ProviderRequest]) -> dict[str, object]:
+            return {
+                cid: ProviderSuccess(
+                    data={
+                        "printed_folio": cid,
+                        "warning_codes": [],
+                        "blocks": [{"type": "body", "bbox": [10, 10, 900, 200], "text": f"Reattached {job_id} {cid}"}],
+                    },
+                    raw_response={},
+                    provenance={"provider": "gemini", "model": "gemini-4-hydrogen", "harness": "batch", "is_batch": True, "cost_estimate_usd": 0.01},
+                )
+                for cid in reqs
+            }
+
+    run_root = tmp_path / "batch_run"
+    raw_dir = run_root / "raw_wire"
+    pages_dir = run_root / "pages"
+    raw_dir.mkdir(parents=True)
+    pages_dir.mkdir(parents=True)
+    (run_root / "batch_jobs.json").write_text(
+        json.dumps(
+            {
+                "version": "batch-jobs-v1",
+                "chunks": {
+                    "chunk_009_p0204_p0205": {
+                        "backend": "gemini",
+                        "job_id": "batches/saved_chunk_009",
+                        "pages": [204, 205],
+                        "status": "submitted",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    primary = FakeGeminiBatch()
+    preflights = {
+        p: PagePreflight(
+            page_number=p,
+            width_pt=400.0,
+            height_pt=600.0,
+            witness_text="",
+            witness_char_count=0,
+            global_ink_ratio=0.1,
+            max_tile_ink_ratio=0.2,
+            is_blank_or_tissue=False,
+            uses_jbig2=False,
+            is_mrc_derivative=False,
+            source_page_sha256=f"sha-{p}",
+        )
+        for p in (204, 205)
+    }
+    page_map: dict[int, PageIR] = {}
+    execute_batch_candidate_pages(
+        to_extract=[204, 205],
+        primary_provider=primary,
+        build_request_fn=lambda p: ProviderRequest(prompt="Test", schema_name="page_extract_wire", settings={"page_number": p}),
+        router=FallbackRouter(primary),
+        ledger=CostLedger(run_root / "cost_ledger.jsonl", ceiling_usd=2.0, default_reservation_usd=0.04),
+        preflights=preflights,
+        run_root=run_root,
+        raw_wire_dir=raw_dir,
+        pages_out_dir=pages_dir,
+        page_map=page_map,
+        resume=True,
+        chunk_size=25,
+        poll_interval_s=0.01,
+    )
+    assert primary.submitted == []
+    assert "batches/saved_chunk_009" in page_map[204].blocks[0].plain_text
+    saved = json.loads((run_root / "batch_jobs.json").read_text(encoding="utf-8"))
+    assert saved["chunks"]["chunk_009_p0204_p0205"]["status"] == "completed"
+
+
+
 
 

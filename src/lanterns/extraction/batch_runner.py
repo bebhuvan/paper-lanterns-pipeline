@@ -8,6 +8,7 @@ INVARIANT: Never resubmits an already-checkpointed `batch_id` on `--resume`; res
 
 from __future__ import annotations
 
+import copy
 import json
 import sys
 import time
@@ -20,7 +21,12 @@ from lanterns.core.atomic import atomic_write_json
 from lanterns.core.cost import CostCeilingExceeded, CostLedger
 from lanterns.core.models import PageIR
 from lanterns.extraction.normalize import normalize_wire_to_page_ir
-from lanterns.extraction.pdf_ingest import PagePreflight
+from lanterns.extraction.pdf_ingest import (
+    NON_UPRIGHT_ORIENTATIONS,
+    PagePreflight,
+    inverse_project_upright_wire_bboxes,
+    render_upright_page_image,
+)
 from lanterns.providers.base import (
     BatchItemRequest,
     ProviderError,
@@ -29,7 +35,12 @@ from lanterns.providers.base import (
     ProviderResult,
     ProviderSuccess,
 )
-from lanterns.providers.router import FallbackRouter, make_failed_closed_page_ir
+from lanterns.providers.gemini_cli_harness import load_native_scan_check
+from lanterns.providers.router import (
+    FallbackRouter,
+    _with_scanline_prefix,
+    make_failed_closed_page_ir,
+)
 
 GEMINI_TERMINAL_STATES = frozenset(
     {
@@ -96,22 +107,88 @@ def _is_payload_too_large(exc: Exception) -> bool:
     return status == 413 or "413" in msg or "request_too_large" in msg
 
 
+def _prepare_batch_request(
+    pnum: int,
+    build_request_fn: Callable[[int], ProviderRequest],
+    router: FallbackRouter,
+) -> ProviderRequest:
+    req = build_request_fn(pnum)
+    if router.use_scanline_prefix:
+        req = _with_scanline_prefix(req)
+        if not req.prompt and router.prompt_fallback_text and not req.settings.get("cached_content"):
+            req = copy.deepcopy(req)
+            req.prompt = router.prompt_fallback_text
+    return req
+
+
+def _resolve_scan_override_pages(
+    to_extract: list[int],
+    router: FallbackRouter,
+    preflights: dict[int, PagePreflight],
+    raw_wire_dir: Path,
+    pages_out_dir: Path,
+    page_map: dict[int, PageIR],
+) -> list[int]:
+    if not router.prefer_scan_checks or router.book_dir is None:
+        return list(to_extract)
+    remaining: list[int] = []
+    for pnum in to_extract:
+        checked = load_native_scan_check(router.book_dir, pnum)
+        if checked is None:
+            remaining.append(pnum)
+            continue
+        pf = preflights[pnum]
+        prov = dict(checked.provenance or {})
+        extra_warns = ["jbig2_lossy_mask_risk"] if pf.uses_jbig2 else []
+        atomic_write_json(
+            raw_wire_dir / f"page_{pnum:04d}.json",
+            {
+                "page_number": pnum,
+                "wire": checked.data,
+                "provenance": prov,
+                "attempts": [{"stage": "native_scan_check", "status": "ok"}],
+            },
+        )
+        page_ir = normalize_wire_to_page_ir(
+            checked.data,
+            page_number=pnum,
+            source_page_sha256=pf.source_page_sha256,
+            provider=str(prov.get("provider") or "gemini_cli"),
+            model=str(prov.get("model") or "scan-check"),
+            harness=str(prov.get("harness") or "scan_override"),
+            rescued=False,
+            cost_usd=0.0,
+            extra_warnings=extra_warns,
+        )
+        atomic_write_json(pages_out_dir / f"page_{pnum:04d}.json", page_ir.model_dump(mode="json"))
+        page_map[pnum] = page_ir
+    return remaining
+
+
 def _submit_provider_chunk_list(
     provider: Any,
     chunk_id: str,
     reqs_by_cid: dict[str, ProviderRequest],
     staging_dir: Path,
+    *,
+    on_subchunk: Callable[[str, str, str, list[int], dict[str, ProviderRequest]], None] | None = None,
 ) -> list[tuple[str, str, str, list[int], dict[str, ProviderRequest]]]:
     try:
         backend, job_id = _submit_provider_chunk(provider, chunk_id, reqs_by_cid, staging_dir)
         pgs = [int(cid.split("-", 1)[1]) for cid in reqs_by_cid]
+        if on_subchunk is not None:
+            on_subchunk(chunk_id, backend, job_id, pgs, reqs_by_cid)
         return [(chunk_id, backend, job_id, pgs, reqs_by_cid)]
     except Exception as exc:
         if _is_payload_too_large(exc) and len(reqs_by_cid) > 1:
             items = list(reqs_by_cid.items())
             mid = len(items) // 2
-            left = _submit_provider_chunk_list(provider, f"{chunk_id}a", dict(items[:mid]), staging_dir)
-            right = _submit_provider_chunk_list(provider, f"{chunk_id}b", dict(items[mid:]), staging_dir)
+            left = _submit_provider_chunk_list(
+                provider, f"{chunk_id}a", dict(items[:mid]), staging_dir, on_subchunk=on_subchunk
+            )
+            right = _submit_provider_chunk_list(
+                provider, f"{chunk_id}b", dict(items[mid:]), staging_dir, on_subchunk=on_subchunk
+            )
             return [*left, *right]
         raise
 
@@ -119,15 +196,23 @@ def _submit_provider_chunk_list(
 def _check_chunk_finished(provider: Any, backend: str, job_id: str) -> tuple[bool, str]:
     if backend == "mock":
         return True, "ended"
-    if backend == "anthropic":
-        st = provider.retrieve_message_batch(job_id)
-        proc = str(st.get("processing_status") or "")
-        counts = st.get("request_counts") or {}
-        summary = f"{proc} (ok={counts.get('succeeded', 0)} proc={counts.get('processing', 0)} err={counts.get('errored', 0)})"
-        return proc == "ended", summary
-    st = provider.retrieve_batch_job(job_id)
-    state = str(st.get("state") or "")
-    return state in GEMINI_TERMINAL_STATES, state
+    try:
+        if backend == "anthropic":
+            st = provider.retrieve_message_batch(job_id)
+            proc = str(st.get("processing_status") or "")
+            counts = st.get("request_counts") or {}
+            summary = (
+                f"{proc} (ok={counts.get('succeeded', 0)} "
+                f"proc={counts.get('processing', 0)} err={counts.get('errored', 0)})"
+            )
+            return proc == "ended", summary
+        st = provider.retrieve_batch_job(job_id)
+        state = str(st.get("state") or "")
+        return state in GEMINI_TERMINAL_STATES, state
+    except Exception as exc:
+        if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+            raise
+        return False, f"poll_error: {exc}"
 
 
 def _collect_provider_chunk(
@@ -152,11 +237,43 @@ def _collect_provider_chunk(
     return out
 
 
+def _maybe_upright_batch_success(
+    pnum: int,
+    succ: ProviderSuccess,
+    req: ProviderRequest,
+    router: FallbackRouter,
+    ledger: CostLedger,
+) -> tuple[ProviderSuccess, float, bool]:
+    orient = str(succ.data.get("page_orientation") or "upright").strip()
+    if orient not in NON_UPRIGHT_ORIENTATIONS or router.band_split_dir is None or not req.image_paths:
+        return succ, 0.0, False
+    png_path = Path(req.image_paths[0])
+    if not png_path.is_file():
+        return succ, 0.0, False
+    upright_png = render_upright_page_image(png_path, orient, router.band_split_dir / f"p{pnum:04d}_upright.png")
+    up_req = copy.deepcopy(req)
+    up_req.image_paths = [str(upright_png)]
+    up_router = copy.copy(router)
+    up_router.prefer_scan_checks = False
+    up_out = up_router.execute_page(up_req, page_number=pnum, ledger=ledger)
+    if up_out.failed_closed or up_out.success is None:
+        return succ, 0.0, False
+    projected = inverse_project_upright_wire_bboxes(up_out.success.data, orient)
+    merged_prov = {**(up_out.success.provenance or {}), "auto_uprighted_from": orient}
+    return (
+        ProviderSuccess(data=projected, raw_response=up_out.success.raw_response, provenance=merged_prov),
+        up_out.total_cost_usd,
+        up_out.rescued,
+    )
+
+
 def _persist_batch_success(
     pnum: int,
     succ: ProviderSuccess,
+    req: ProviderRequest,
     pf: PagePreflight,
     reserved_usd: float,
+    router: FallbackRouter,
     ledger: CostLedger,
     raw_wire_dir: Path,
     pages_out_dir: Path,
@@ -181,20 +298,28 @@ def _persist_batch_success(
         is_batch=True,
         status="ok",
     )
+    final_succ, extra_cost, up_rescued = _maybe_upright_batch_success(pnum, succ, req, router, ledger)
+    final_prov = dict(final_succ.provenance or {})
+    total_cost = round(cost + extra_cost, 8)
     extra_warns = ["jbig2_lossy_mask_risk"] if pf.uses_jbig2 else []
     atomic_write_json(
         raw_wire_dir / f"page_{pnum:04d}.json",
-        {"page_number": pnum, "wire": succ.data, "provenance": prov, "attempts": [{"stage": "tier1_batch", "status": "ok"}]},
+        {
+            "page_number": pnum,
+            "wire": final_succ.data,
+            "provenance": final_prov,
+            "attempts": [{"stage": "tier1_batch", "status": "ok"}],
+        },
     )
     page_ir = normalize_wire_to_page_ir(
-        succ.data,
+        final_succ.data,
         page_number=pnum,
         source_page_sha256=pf.source_page_sha256,
-        provider=prov_name,
-        model=model_name,
-        harness=harness,
-        rescued=False,
-        cost_usd=cost,
+        provider=str(final_prov.get("provider") or prov_name),
+        model=str(final_prov.get("model") or model_name),
+        harness=str(final_prov.get("harness") or harness),
+        rescued=up_rescued,
+        cost_usd=total_cost,
         extra_warnings=extra_warns,
     )
     atomic_write_json(pages_out_dir / f"page_{pnum:04d}.json", page_ir.model_dump(mode="json"))
@@ -263,12 +388,77 @@ def _rescue_failed_batch_page(
     return page_ir
 
 
+def _acquire_batch_slots(
+    pages: list[int],
+    ledger: CostLedger,
+    preflights: dict[int, PagePreflight],
+    pages_out_dir: Path,
+    page_map: dict[int, PageIR],
+) -> tuple[dict[int, float], bool]:
+    batch_page_est = round(ledger.default_reservation_usd * 0.5, 6)
+    reserved_by_p: dict[int, float] = {}
+    halted = False
+    for pnum in pages:
+        try:
+            reserved_by_p[pnum] = ledger.acquire_slot(batch_page_est)
+        except CostCeilingExceeded as exc:
+            halted = True
+            failed_ir = make_failed_closed_page_ir(
+                pnum, str(exc), source_page_sha256=preflights[pnum].source_page_sha256
+            )
+            atomic_write_json(pages_out_dir / f"page_{pnum:04d}.json", failed_ir.model_dump(mode="json"))
+            page_map[pnum] = failed_ir
+    return reserved_by_p, halted
+
+
+def _resume_saved_chunks(
+    *,
+    remaining_pages: list[int],
+    chunks_meta: dict[str, Any],
+    build_request_fn: Callable[[int], ProviderRequest],
+    router: FallbackRouter,
+    ledger: CostLedger,
+    preflights: dict[int, PagePreflight],
+    pages_out_dir: Path,
+    page_map: dict[int, PageIR],
+) -> tuple[dict[str, tuple[str, str, list[int], dict[str, ProviderRequest], dict[int, float]]], list[int], bool]:
+    """Re-attach any previously submitted batch chunks covering pages in `remaining_pages` (per-page overlap)."""
+    pending: dict[str, tuple[str, str, list[int], dict[str, ProviderRequest], dict[int, float]]] = {}
+    unclaimed = set(remaining_pages)
+    halted = False
+    for saved_cid, meta in chunks_meta.items():
+        if not isinstance(meta, dict) or not meta.get("job_id") or meta.get("status") == "completed":
+            continue
+        raw_pages = meta.get("pages") or []
+        overlap = [int(p) for p in raw_pages if int(p) in unclaimed]
+        if not overlap:
+            continue
+        unclaimed.difference_update(overlap)
+        reserved_by_p, chunk_halted = _acquire_batch_slots(overlap, ledger, preflights, pages_out_dir, page_map)
+        if chunk_halted:
+            halted = True
+        valid_pages = [p for p in overlap if p in reserved_by_p]
+        if not valid_pages:
+            if halted:
+                break
+            continue
+        reqs_by_cid = {f"page-{p:04d}": _prepare_batch_request(p, build_request_fn, router) for p in valid_pages}
+        backend, job_id = str(meta["backend"]), str(meta["job_id"])
+        print(f"[batch] Resuming {saved_cid} ({len(valid_pages)} pages) -> {job_id}", file=sys.stderr, flush=True)
+        pending[saved_cid] = (backend, job_id, valid_pages, reqs_by_cid, reserved_by_p)
+        if halted:
+            break
+    still_needed = [p for p in remaining_pages if p in unclaimed]
+    return pending, still_needed, halted
+
+
 def _submit_single_chunk(
     *,
     c_idx: int,
     c_pages: list[int],
     primary_provider: Any,
     build_request_fn: Callable[[int], ProviderRequest],
+    router: FallbackRouter,
     ledger: CostLedger,
     preflights: dict[int, PagePreflight],
     pages_out_dir: Path,
@@ -277,34 +467,26 @@ def _submit_single_chunk(
     manifest: dict[str, Any],
     manifest_path: Path,
     staging_dir: Path,
-    resume: bool,
 ) -> tuple[list[tuple[str, str, str, list[int], dict[str, ProviderRequest], dict[int, float]]], bool]:
     chunk_id = f"chunk_{c_idx:03d}_p{c_pages[0]:04d}_p{c_pages[-1]:04d}"
-    batch_page_est = round(ledger.default_reservation_usd * 0.5, 6)
-    reserved_by_p: dict[int, float] = {}
-    halted = False
-    for pnum in c_pages:
-        try:
-            reserved_by_p[pnum] = ledger.acquire_slot(batch_page_est)
-        except CostCeilingExceeded as exc:
-            halted = True
-            failed_ir = make_failed_closed_page_ir(pnum, str(exc), source_page_sha256=preflights[pnum].source_page_sha256)
-            atomic_write_json(pages_out_dir / f"page_{pnum:04d}.json", failed_ir.model_dump(mode="json"))
-            page_map[pnum] = failed_ir
-
+    while chunk_id in chunks_meta:
+        chunk_id = f"{chunk_id}_r"
+    reserved_by_p, halted = _acquire_batch_slots(c_pages, ledger, preflights, pages_out_dir, page_map)
     valid_pages = [p for p in c_pages if p in reserved_by_p]
     if not valid_pages:
         return [], halted
-    reqs_by_cid = {f"page-{p:04d}": build_request_fn(p) for p in valid_pages}
-    existing = chunks_meta.get(chunk_id) if resume else None
-    if existing and existing.get("job_id") and existing.get("pages") == valid_pages:
-        backend, job_id = str(existing["backend"]), str(existing["job_id"])
-        print(f"[batch] Resuming {chunk_id} -> {job_id}", file=sys.stderr, flush=True)
-        return [(chunk_id, backend, job_id, valid_pages, reqs_by_cid, reserved_by_p)], halted
-
-    submitted = _submit_provider_chunk_list(primary_provider, chunk_id, reqs_by_cid, staging_dir)
+    reqs_by_cid = {f"page-{p:04d}": _prepare_batch_request(p, build_request_fn, router) for p in valid_pages}
     entries: list[tuple[str, str, str, list[int], dict[str, ProviderRequest], dict[int, float]]] = []
-    for sub_cid, backend, job_id, sub_pages, sub_reqs in submitted:
+    submitted_pages: set[int] = set()
+
+    def _checkpoint_subchunk(
+        sub_cid: str,
+        backend: str,
+        job_id: str,
+        sub_pages: list[int],
+        sub_reqs: dict[str, ProviderRequest],
+    ) -> None:
+        submitted_pages.update(sub_pages)
         sub_res = {p: reserved_by_p[p] for p in sub_pages}
         chunks_meta[sub_cid] = {
             "backend": backend,
@@ -313,9 +495,23 @@ def _submit_single_chunk(
             "submitted_at": datetime.now(timezone.utc).isoformat(),
             "status": "submitted",
         }
+        atomic_write_json(manifest_path, manifest)
         print(f"[batch] Submitted {sub_cid} ({len(sub_pages)} pages) -> {job_id}", file=sys.stderr, flush=True)
         entries.append((sub_cid, backend, job_id, sub_pages, sub_reqs, sub_res))
-    atomic_write_json(manifest_path, manifest)
+
+    try:
+        _submit_provider_chunk_list(
+            primary_provider,
+            chunk_id,
+            reqs_by_cid,
+            staging_dir,
+            on_subchunk=_checkpoint_subchunk,
+        )
+    except Exception:
+        for pnum, res_amt in reserved_by_p.items():
+            if pnum not in submitted_pages:
+                ledger.release_without_spend(res_amt)
+        raise
     return entries, halted
 
 
@@ -341,7 +537,15 @@ def _finalize_completed_chunk(
         r_item = batch_results.get(key)
         if isinstance(r_item, ProviderSuccess):
             page_ir = _persist_batch_success(
-                pnum, r_item, preflights[pnum], res_map[pnum], ledger, raw_wire_dir, pages_out_dir
+                pnum,
+                r_item,
+                reqs[key],
+                preflights[pnum],
+                res_map[pnum],
+                router,
+                ledger,
+                raw_wire_dir,
+                pages_out_dir,
             )
         else:
             err_obj = (
@@ -389,32 +593,52 @@ def execute_batch_candidate_pages(
             f"Primary provider {getattr(primary_provider, 'name', primary_provider)!r} does not support `--batch`."
         )
 
+    remaining = _resolve_scan_override_pages(
+        to_extract, router, preflights, raw_wire_dir, pages_out_dir, page_map
+    )
+    if not remaining:
+        return
+
     manifest_path = run_root / "batch_jobs.json"
     staging_dir = run_root / "batch_staging"
     manifest = _load_batch_manifest(manifest_path) if resume else {"version": "batch-jobs-v1", "chunks": {}}
     chunks_meta: dict[str, Any] = manifest.setdefault("chunks", {})
 
     pending: dict[str, tuple[str, str, list[int], dict[str, ProviderRequest], dict[int, float]]] = {}
-    for c_idx, c_pages in enumerate(_chunk_pages(to_extract, chunk_size), start=1):
-        entries, halted = _submit_single_chunk(
-            c_idx=c_idx,
-            c_pages=c_pages,
-            primary_provider=primary_provider,
+    halted = False
+    if resume:
+        pending, remaining, halted = _resume_saved_chunks(
+            remaining_pages=remaining,
+            chunks_meta=chunks_meta,
             build_request_fn=build_request_fn,
+            router=router,
             ledger=ledger,
             preflights=preflights,
             pages_out_dir=pages_out_dir,
             page_map=page_map,
-            chunks_meta=chunks_meta,
-            manifest=manifest,
-            manifest_path=manifest_path,
-            staging_dir=staging_dir,
-            resume=resume,
         )
-        for entry in entries:
-            pending[entry[0]] = entry[1:]
-        if halted:
-            break
+
+    if not halted and remaining:
+        for c_idx, c_pages in enumerate(_chunk_pages(remaining, chunk_size), start=1):
+            entries, chunk_halted = _submit_single_chunk(
+                c_idx=c_idx,
+                c_pages=c_pages,
+                primary_provider=primary_provider,
+                build_request_fn=build_request_fn,
+                router=router,
+                ledger=ledger,
+                preflights=preflights,
+                pages_out_dir=pages_out_dir,
+                page_map=page_map,
+                chunks_meta=chunks_meta,
+                manifest=manifest,
+                manifest_path=manifest_path,
+                staging_dir=staging_dir,
+            )
+            for entry in entries:
+                pending[entry[0]] = entry[1:]
+            if chunk_halted:
+                break
 
     deadline = time.monotonic() + max_wait_s
     while pending:

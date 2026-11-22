@@ -20,7 +20,7 @@ def _format_findings_section(ast: CollectionAST) -> list[str]:
         return []
     out = ["## 6. Open Validation Findings"]
     for f in ast.findings[:40]:
-        loc = (f.page_number and f"p. {f.page_number}") or f.letter_id or "book"
+        loc = f"p. {f.page_number}" if f.page_number else (f.letter_id or "book")
         out.append(f"- `[{f.severity}]` `{f.code}` ({loc}): {f.message}")
     if len(ast.findings) > 40:
         out.append(f"- ... and {len(ast.findings) - 40} additional finding(s).")
@@ -45,8 +45,8 @@ def render_edition_report(
     orphan_fns = sum(1 for fn in ast.footnotes.values() if fn.is_orphan)
 
     rubric = ast.rubric
-    tier = (rubric and rubric.provenance_tier) or "community"
-    total_score = (rubric and f"{rubric.total_score:.1f} / 100.0") or "Unscored"
+    tier = rubric.provenance_tier if rubric is not None else "community"
+    total_score = f"{rubric.total_score:.1f} / 100.0" if rubric is not None else "Unscored"
 
     lines: list[str] = [
         f"# Edition Report — {ast.title}",

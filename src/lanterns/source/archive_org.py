@@ -372,9 +372,27 @@ def fetch_archive_metadata(
     }
 
 
+_EXCLUDED_SCANDATA_PAGE_TYPES: frozenset[str] = frozenset(
+    {"color card", "white card", "calibration card", "foldout target", "delete", "tissue"}
+)
+
+
 def _leaf_number(name: str) -> int:
-    match = re.search(r"_(\d{4,5})\.(?:jp2|j2k|jpx|tif|tiff|jpg|jpeg)$", name, re.IGNORECASE)
+    match = re.search(r"_(\d{3,6})\.(?:jp2|j2k|jpx|tif|tiff|jpg|jpeg)$", name, re.IGNORECASE)
     return int(match.group(1)) if match else -1
+
+
+def _sort_leaf_names(names: Sequence[str]) -> list[str]:
+    return sorted(names, key=lambda n: (_leaf_number(n) < 0, _leaf_number(n), n))
+
+
+def _scandata_body_included(body: str) -> bool:
+    if re.search(r"<addToAccessFormats>\s*false\s*</addToAccessFormats>", body, re.I):
+        return False
+    m_type = re.search(r"<pageType>\s*([^<]+?)\s*</pageType>", body, re.I)
+    if m_type and " ".join(m_type.group(1).split()).casefold() in _EXCLUDED_SCANDATA_PAGE_TYPES:
+        return False
+    return True
 
 
 def parse_scandata_leaves(scandata_xml: str) -> list[tuple[int, bool]]:
@@ -383,16 +401,12 @@ def parse_scandata_leaves(scandata_xml: str) -> list[tuple[int, bool]]:
         return []
     attr_matches = re.findall(r'<page\s+[^>]*leafNum="(\d+)"[^>]*>(.*?)</page>', scandata_xml, re.S)
     if attr_matches:
-        return [
-            (int(num), not bool(re.search(r"<addToAccessFormats>\s*false\s*</addToAccessFormats>", body, re.I)))
-            for num, body in attr_matches
-        ]
+        return [(int(num), _scandata_body_included(body)) for num, body in attr_matches]
     entries: list[tuple[int, bool]] = []
     for body in re.findall(r"<page>(.*?)</page>", scandata_xml, re.S):
         m_num = re.search(r"<leafNum>\s*(\d+)\s*</leafNum>", body)
         if m_num:
-            included = not bool(re.search(r"<addToAccessFormats>\s*false\s*</addToAccessFormats>", body, re.I))
-            entries.append((int(m_num.group(1)), included))
+            entries.append((int(m_num.group(1)), _scandata_body_included(body)))
     return entries
 
 
@@ -406,8 +420,8 @@ def access_leaves(
     *,
     expected_page_count: int | None = None,
 ) -> list[str]:
-    """Return JP2/TIFF leaf paths included in the access edition in deterministic page order."""
-    sorted_names = sorted(jp2_names)
+    """Return JP2/TIFF leaf paths included in the access edition in deterministic numeric page order."""
+    sorted_names = _sort_leaf_names(jp2_names)
     parsed = parse_scandata_leaves(scandata_xml)
     if not parsed:
         return sorted_names
@@ -606,7 +620,7 @@ def _extract_jp2_slice_if_requested(
     extracted: list[str] = []
     wanted = set(leaf_indices)
     with zipfile.ZipFile(jp2_zip_path) as zf:
-        jp2_members = sorted(n for n in zf.namelist() if n.lower().endswith(_IMAGE_LEAF_EXTS))
+        jp2_members = _sort_leaf_names([n for n in zf.namelist() if n.lower().endswith(_IMAGE_LEAF_EXTS)])
         if by_raw_leaf_num:
             selected = [m for m in jp2_members if _leaf_number(m) in wanted]
         else:
@@ -710,6 +724,7 @@ def _cached_originals_pdf(
         "size_bytes": size_bytes,
         "page_count": int(meta.get("page_count") or 0),
         "optical_dpi": int(meta.get("optical_dpi") or 300),
+        "preserved_ocr_witness": bool(meta.get("preserved_ocr_witness", False)),
         "reused_cache": True,
     }
 
@@ -725,6 +740,47 @@ def _prepare_embed_stream(member: str, raw_bytes: bytes) -> tuple[bytes, int, in
         return raw_bytes, width_px, height_px
 
 
+def _resolve_jp2_rotation_vs_deriv(width_px: int, height_px: int, deriv_page: Any) -> tuple[int, int, int]:
+    rot = int(deriv_page.rotation or 0) % 360
+    if rot in {90, 270}:
+        jp2_wide = width_px > height_px * 1.05
+        jp2_tall = height_px > width_px * 1.05
+        d_w, d_h = float(deriv_page.rect.width), float(deriv_page.rect.height)
+        deriv_wide = d_w > d_h * 1.05
+        deriv_tall = d_h > d_w * 1.05
+        if (jp2_wide and deriv_tall) or (jp2_tall and deriv_wide):
+            return height_px, width_px, rot
+    return width_px, height_px, 0
+
+
+def _copy_invisible_ocr_witness(src_page: Any, dst_page: Any, unicode_font: Any) -> bool:
+    dst_w, dst_h = max(1.0, float(dst_page.rect.width)), max(1.0, float(dst_page.rect.height))
+    sx = dst_w / max(1.0, float(src_page.rect.width))
+    sy = dst_h / max(1.0, float(src_page.rect.height))
+    tw = fitz.TextWriter(dst_page.rect)
+    wrote = False
+    for blk in src_page.get_text("dict", sort=True).get("blocks", []):
+        if blk.get("type") != 0:
+            continue
+        for line in blk.get("lines", []):
+            txt = "".join(str(sp.get("text") or "") for sp in line.get("spans", [])).strip()
+            if not txt:
+                continue
+            lb = line.get("bbox") or (0.0, 0.0, 10.0, 10.0)
+            fsize = max(1.5, (float(lb[3]) - float(lb[1])) * sy * 0.8)
+            x_pt = max(0.0, min(dst_w - 1.0, float(lb[0]) * sx))
+            raw_len = float(unicode_font.text_length(txt, fontsize=fsize))
+            avail_w = max(2.0, dst_w - x_pt - 1.0)
+            if raw_len > avail_w:
+                fsize = max(0.5, fsize * (avail_w / raw_len) * 0.95)
+            y_pt = max(fsize, min(dst_h - 0.5, float(lb[3]) * sy))
+            tw.append((x_pt, y_pt), txt, font=unicode_font, fontsize=fsize)
+            wrote = True
+    if wrote:
+        tw.write_text(dst_page, render_mode=3)
+    return wrote
+
+
 def _embed_jp2_members_into_pdf(
     zf: zipfile.ZipFile,
     members: Sequence[str],
@@ -732,27 +788,32 @@ def _embed_jp2_members_into_pdf(
     *,
     dpi: int,
     derivative_pdf_path: Path | None = None,
-) -> int:
+) -> tuple[int, bool]:
     doc = fitz.open()
     deriv_doc = (
         fitz.open(derivative_pdf_path)
         if derivative_pdf_path is not None and derivative_pdf_path.is_file()
         else None
     )
-    use_deriv = deriv_doc is not None and deriv_doc.page_count == len(members)
+    use_deriv = bool(deriv_doc is not None and deriv_doc.page_count == len(members))
+    unicode_font = fitz.Font("cjk") if use_deriv else None
+    wrote_any_witness = False
     try:
         for idx, member in enumerate(members):
             stream_bytes, width_px, height_px = _prepare_embed_stream(member, zf.read(member))
-            if use_deriv and deriv_doc is not None:
-                doc.insert_pdf(deriv_doc, from_page=idx, to_page=idx)
-                target = doc[-1]
-                rot = int(deriv_doc[idx].rotation or 0)
-                target.insert_image(target.rect, stream=stream_bytes, keep_proportion=False, overlay=True, rotate=rot)
-            else:
-                page = doc.new_page(width=width_px * 72.0 / dpi, height=height_px * 72.0 / dpi)
-                page.insert_image(page.rect, stream=stream_bytes)
-        doc.save(out_part)
-        return len(members)
+            eff_w_px, eff_h_px, eff_rot = (
+                _resolve_jp2_rotation_vs_deriv(width_px, height_px, deriv_doc[idx])
+                if (use_deriv and deriv_doc is not None)
+                else (width_px, height_px, 0)
+            )
+            page = doc.new_page(width=eff_w_px * 72.0 / dpi, height=eff_h_px * 72.0 / dpi)
+            page.insert_image(page.rect, stream=stream_bytes, keep_proportion=True, rotate=eff_rot)
+            if use_deriv and deriv_doc is not None and unicode_font is not None:
+                wrote_any_witness = _copy_invisible_ocr_witness(deriv_doc[idx], page, unicode_font) or wrote_any_witness
+        if wrote_any_witness:
+            doc.subset_fonts()
+        doc.save(out_part, garbage=4, deflate=True)
+        return len(members), use_deriv
     finally:
         if deriv_doc is not None:
             deriv_doc.close()
@@ -795,7 +856,7 @@ def build_originals_pdf_from_jp2_zip(
                     if not jp2_names:
                         raise ArchiveSourceError(f"No `.jp2`/`.tif` leaves found inside {zip_path.name}")
                     selected = access_leaves(jp2_names, scandata_xml, expected_page_count=resolved_expected)
-                    page_count = _embed_jp2_members_into_pdf(
+                    page_count, used_deriv = _embed_jp2_members_into_pdf(
                         zf,
                         selected,
                         part,
@@ -812,7 +873,7 @@ def build_originals_pdf_from_jp2_zip(
                     "optical_dpi": dpi,
                     "source_zip": zip_path.name,
                     "source_zip_sha256": source_zip_sha256,
-                    "preserved_ocr_witness": bool(deriv_path and deriv_path.is_file()),
+                    "preserved_ocr_witness": used_deriv,
                 }
                 atomic_write_json(sidecar, record)
                 return {
