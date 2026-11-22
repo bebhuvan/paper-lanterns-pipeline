@@ -9,7 +9,7 @@ imprint = ""
 collection = "indian-epistolary-heritage"
 language = "en"
 declared_scripts = []
-profile = "english_epistolary"
+profile = "polyglot_epistolary"
 
 [source]
 archive_id = "glimpsesofbengal00tagoiala"
@@ -17,4 +17,4 @@ source_pdf = "sources/glimpsesofbengal00tagoiala/glimpsesofbengal00tagoiala.orig
 source_pdf_sha256 = ""
 
 [extraction]
-profile = "english_epistolary"
+profile = "polyglot_epistolary"

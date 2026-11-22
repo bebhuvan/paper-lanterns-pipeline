@@ -1,0 +1,20 @@
+[book]
+book_id = "nehru-father-daughter-letters-1929"
+title = "Letters from a Father to His Daughter: Being a Brief Account of the Early Days of the World, Written for Children"
+author_or_editor = "Jawaharlal Nehru"
+authors = ["Jawaharlal Nehru"]
+publication_year = 1929
+subtitle = ""
+imprint = ""
+collection = "indian-epistolary-heritage"
+language = "en"
+declared_scripts = []
+profile = "polyglot_epistolary"
+
+[source]
+archive_id = "in.ernet.dli.2015.220076"
+source_pdf = "sources/in.ernet.dli.2015.220076/in.ernet.dli.2015.220076.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "polyglot_epistolary"
