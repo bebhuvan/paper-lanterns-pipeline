@@ -1,0 +1,298 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "emily-dickinson-letters-1894",
+  "updated_at": "2026-11-21T16:03:52Z",
+  "pages": {
+    "218": {
+      "page_number": 218,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "81dbf73dd5ca40bd858f232df153d77ef09b79b01be9fe80f57a79ab8f4dabb0",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0218",
+        "reread_block_ids": [
+          "p0218-b0002",
+          "p0218-b0003",
+          "p0218-b0004",
+          "p0218-b0005",
+          "p0218-b0006",
+          "p0218-b0007",
+          "p0218-b0008",
+          "p0218-b0009",
+          "p0218-b0010",
+          "p0218-b0011",
+          "p0218-b0012",
+          "p0218-b0013",
+          "p0218-b0014"
+        ],
+        "confirmed_block_ids": [
+          "p0218-b0002",
+          "p0218-b0003",
+          "p0218-b0004",
+          "p0218-b0005",
+          "p0218-b0006",
+          "p0218-b0007",
+          "p0218-b0008",
+          "p0218-b0009",
+          "p0218-b0010",
+          "p0218-b0011",
+          "p0218-b0012",
+          "p0218-b0013",
+          "p0218-b0014"
+        ]
+      },
+      "notes": "Verified page_0218.png (folio 200): two separate letters to Samuel Bowles separated by p0218-b0008 EMILY. and 82px compositor gap; text and footnotes 1-2 match printed ink."
+    },
+    "219": {
+      "page_number": 219,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "97ad3dca76d0b2466b962c2dc82b0da535e626eff59bbbd4059a1713251ebaaf",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0219",
+        "reread_block_ids": [
+          "p0219-b0002",
+          "p0219-b0003",
+          "p0219-b0004",
+          "p0219-b0005",
+          "p0219-b0006",
+          "p0219-b0007",
+          "p0219-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0219-b0002",
+          "p0219-b0003",
+          "p0219-b0004",
+          "p0219-b0005",
+          "p0219-b0006",
+          "p0219-b0007",
+          "p0219-b0008"
+        ]
+      },
+      "notes": "Verified page_0219.png (folio 201): separate letter to Mary Bowles opening with right-aligned italic 'Sunday Night.' and 'DEAR MARY,—Could you leave ‘Charlie’ long enough?'."
+    },
+    "220": {
+      "page_number": 220,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "749ec02d3044e0d05fbe2d14819213312815a9ea149b8f289eba01b59988bc05",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0220",
+        "reread_block_ids": [
+          "p0220-b0002",
+          "p0220-b0003",
+          "p0220-b0004",
+          "p0220-b0005",
+          "p0220-b0006",
+          "p0220-b0007",
+          "p0220-b0008",
+          "p0220-b0009",
+          "p0220-b0010",
+          "p0220-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0220-b0002",
+          "p0220-b0003",
+          "p0220-b0004",
+          "p0220-b0005",
+          "p0220-b0006",
+          "p0220-b0007",
+          "p0220-b0008",
+          "p0220-b0009",
+          "p0220-b0010",
+          "p0220-b0011"
+        ]
+      },
+      "notes": "Verified page_0220.png (folio 202): closing of 'Sunday Night.' letter to Mary Bowles (p0220-b0002..b0003), [March, 1862.] letter signed ‘Marchioness.’ + postscript, and opening of next letter."
+    },
+    "226": {
+      "page_number": 226,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "27e34241afb3899113d39582de1d519d7e8d04b0b88556ce22f7e0a47330b758",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0226",
+        "reread_block_ids": [
+          "p0226-b0002",
+          "p0226-b0003",
+          "p0226-b0004",
+          "p0226-b0005",
+          "p0226-b0006",
+          "p0226-b0007",
+          "p0226-b0008",
+          "p0226-b0009",
+          "p0226-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0226-b0002",
+          "p0226-b0003",
+          "p0226-b0004",
+          "p0226-b0005",
+          "p0226-b0006",
+          "p0226-b0007",
+          "p0226-b0008",
+          "p0226-b0009",
+          "p0226-b0010"
+        ]
+      },
+      "notes": "Verified page_0226.png (folio 208): complete 6-line poem-letter 'Before he comes ... Is the superior freight.' signed EMILY. at bottom of page."
+    },
+    "227": {
+      "page_number": 227,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "62094e8f0ef2f542e665a7cc19836a84757d1550817c5c7e6a61aef1434a0b78",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0227",
+        "reread_block_ids": [
+          "p0227-b0002",
+          "p0227-b0003",
+          "p0227-b0004",
+          "p0227-b0005",
+          "p0227-b0006",
+          "p0227-b0007",
+          "p0227-b0008",
+          "p0227-b0009",
+          "p0227-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0227-b0002",
+          "p0227-b0003",
+          "p0227-b0004",
+          "p0227-b0005",
+          "p0227-b0006",
+          "p0227-b0007",
+          "p0227-b0008",
+          "p0227-b0009",
+          "p0227-b0010"
+        ]
+      },
+      "notes": "Verified page_0227.png (folio 209): separate 4-line poem-letter 'While asters ... And covenant gentians frill !' signed EMILY. at top of page, and literal printed spelling 'optizan' in p0227-b0005."
+    },
+    "240": {
+      "page_number": 240,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "39ffd45a26e7da27960e055c3d4766016d7c837d3f57d2aa86cb11d988eaf147",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0240",
+        "reread_block_ids": [
+          "p0240-b0004",
+          "p0240-b0005",
+          "p0240-b0006",
+          "p0240-b0007",
+          "p0240-b0008",
+          "p0240-b0009",
+          "p0240-b0010",
+          "p0240-b0011",
+          "p0240-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0240-b0004",
+          "p0240-b0005",
+          "p0240-b0006",
+          "p0240-b0007",
+          "p0240-b0008",
+          "p0240-b0009",
+          "p0240-b0010",
+          "p0240-b0011",
+          "p0240-b0012"
+        ]
+      },
+      "notes": "Verified page_0240.png (folio 222): [1874.] letter closes with EMILY. (p0240-b0010) on same line as 'Of life’s declivity.'; separate letter opens below 65px break at p0240-b0011 ('If we die...')."
+    },
+    "241": {
+      "page_number": 241,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T16:03:52Z",
+      "source_page_sha256": "0f8bd2b7810aaed33f7dda3ea70ddc392eb140b0512e926aac71b12c027cc16b",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0241",
+        "reread_block_ids": [
+          "p0241-b0002",
+          "p0241-b0003",
+          "p0241-b0004",
+          "p0241-b0005",
+          "p0241-b0006",
+          "p0241-b0007",
+          "p0241-b0008",
+          "p0241-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0241-b0002",
+          "p0241-b0003",
+          "p0241-b0004",
+          "p0241-b0005",
+          "p0241-b0006",
+          "p0241-b0007",
+          "p0241-b0008",
+          "p0241-b0009"
+        ]
+      },
+      "notes": "Verified page_0241.png (folio 223): closing of 'If we die...' letter signed EMILY. (p0241-b0003), editorial bridge on Mr Bowles's death (p0241-b0004), and [January, 1878.] letter to Mary Bowles."
+    }
+  }
+}

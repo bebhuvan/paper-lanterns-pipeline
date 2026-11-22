@@ -1,0 +1,21 @@
+[book]
+book_id = "hammurabi-letters-1900"
+title = "The Letters and Inscriptions of Hammurabi, King of Babylon, about B.C. 2200, Vol. III: English Translations"
+author_or_editor = "Hammurabi, King of Babylonia, L. W. King (tr. & ed.)"
+authors = ["Hammurabi, King of Babylonia", "L. W. King (tr. & ed.)"]
+publication_year = 1900
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "polyglot_epistolary"
+active_run_id = "canonical-hydrogen-batch-v1"
+
+[source]
+archive_id = "cu31924104781285"
+source_pdf = "sources/cu31924104781285/cu31924104781285.originals.pdf"
+source_pdf_sha256 = "ec82ed576558b3a5dd6e5df9188ed0f57604831d361c8d66e30c7296e17a626f"
+
+[extraction]
+profile = "polyglot_epistolary"

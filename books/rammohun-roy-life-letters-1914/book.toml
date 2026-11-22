@@ -1,0 +1,21 @@
+[book]
+book_id = "rammohun-roy-life-letters-1914"
+title = "The Life and Letters of Raja Rammohun Roy"
+author_or_editor = "Sophia Dobson Collet, Raja Rammohun Roy"
+authors = ["Sophia Dobson Collet", "Raja Rammohun Roy"]
+publication_year = 1914
+subtitle = ""
+imprint = ""
+collection = "indian-epistolary-heritage"
+language = "en"
+declared_scripts = []
+profile = "indic_and_oriental_epistolary"
+active_run_id = "canonical-hydrogen-batch-v1"
+
+[source]
+archive_id = "lifelettersofraj00collrich"
+source_pdf = "sources/lifelettersofraj00collrich/lifelettersofraj00collrich.originals.pdf"
+source_pdf_sha256 = "33d361adcd1682236c94acb9b04b061031757f8cabcf349489c44aa30f4fe643"
+
+[extraction]
+profile = "indic_and_oriental_epistolary"

@@ -1,0 +1,375 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "hammurabi-letters-1900",
+  "updated_at": "2026-11-21T15:58:09.952408+00:00",
+  "pages": {
+    "41": {
+      "page_number": 41,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "f1ff6c4bcf0d2d6d8f18226480f0d77cd466c82464a30b9e8e6f4f65848b80b6",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0041",
+        "reread_block_ids": [
+          "p0041-b0003",
+          "p0041-b0004",
+          "p0041-b0005",
+          "p0041-b0006",
+          "p0041-b0007",
+          "p0041-b0008",
+          "p0041-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0041-b0003",
+          "p0041-b0004",
+          "p0041-b0005",
+          "p0041-b0006",
+          "p0041-b0007",
+          "p0041-b0008",
+          "p0041-b0009"
+        ],
+        "notes": "Verified p.XXXIII margin notes, prose, and footnotes 1–4 on page_0041.png; resolved legible 'which' while confirming genuine ink blot occluding 'itself'."
+      },
+      "notes": "Verified p.XXXIII margin notes, prose, and footnotes 1–4 on page_0041.png; resolved legible 'which' while confirming genuine ink blot occluding 'itself'."
+    },
+    "95": {
+      "page_number": 95,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "70b47fa92f03b013592a150d6fe22ffb58c0636a6742527bf74b6ccabb713558",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0095",
+        "reread_block_ids": [
+          "p0095-b0003",
+          "p0095-b0004",
+          "p0095-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0095-b0003",
+          "p0095-b0004",
+          "p0095-b0005"
+        ],
+        "notes": "Verified p.13 prose and footnotes 1–2 on page_0095.png; confirmed genuine black ink blot occluding 'he ta' in '<unclear>The tablet</unclear>' (p0095-b0004)."
+      },
+      "notes": "Verified p.13 prose and footnotes 1–2 on page_0095.png; confirmed genuine black ink blot occluding 'he ta' in '<unclear>The tablet</unclear>' (p0095-b0004)."
+    },
+    "110": {
+      "page_number": 110,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "09bcf2a9acac8c42199808a8a5c46abc25666e15cdeb4820a495f459a3829086",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0110",
+        "reread_block_ids": [
+          "p0110-b0010",
+          "p0110-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0110-b0010",
+          "p0110-b0011"
+        ],
+        "notes": "Verified p.28 translation and footnote 1 on page_0110.png; confirmed 'Brunnow' literally printed without umlaut."
+      },
+      "notes": "Verified p.28 translation and footnote 1 on page_0110.png; confirmed 'Brunnow' literally printed without umlaut."
+    },
+    "276": {
+      "page_number": 276,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "19eb81d14bf9dfb9a77a6ea7e9f962dee6c91764b3efd59cb90484689718b780",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0276",
+        "reread_block_ids": [
+          "p0276-b0003",
+          "p0276-b0004",
+          "p0276-b0005",
+          "p0276-b0006",
+          "p0276-b0007",
+          "p0276-b0008",
+          "p0276-b0009",
+          "p0276-b0010",
+          "p0276-b0011",
+          "p0276-b0012",
+          "p0276-b0013",
+          "p0276-b0014",
+          "p0276-b0015"
+        ],
+        "confirmed_block_ids": [
+          "p0276-b0003",
+          "p0276-b0004",
+          "p0276-b0005",
+          "p0276-b0006",
+          "p0276-b0007",
+          "p0276-b0008",
+          "p0276-b0009",
+          "p0276-b0010",
+          "p0276-b0011",
+          "p0276-b0012",
+          "p0276-b0013",
+          "p0276-b0014",
+          "p0276-b0015"
+        ],
+        "notes": "Verified p.194 Inscriptions IX–X on page_0276.png; retagged Rev. Col. IV cuneiform line numbers 1–4 as <sup> and confirmed footnote 1 callout in p0276-b0014."
+      },
+      "notes": "Verified p.194 Inscriptions IX–X on page_0276.png; retagged Rev. Col. IV cuneiform line numbers 1–4 as <sup> and confirmed footnote 1 callout in p0276-b0014."
+    },
+    "302": {
+      "page_number": 302,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "71bfde1cb7ce9240f448832de943e84ec15e54662dd2b3bb60eeb87c485bb2e9",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0302",
+        "reread_block_ids": [
+          "p0302-b0009",
+          "p0302-b0010",
+          "p0302-b0016",
+          "p0302-b0017",
+          "p0302-b0018",
+          "p0302-b0019",
+          "p0302-b0020",
+          "p0302-b0021"
+        ],
+        "confirmed_block_ids": [
+          "p0302-b0009",
+          "p0302-b0010",
+          "p0302-b0016",
+          "p0302-b0017",
+          "p0302-b0018",
+          "p0302-b0019",
+          "p0302-b0020",
+          "p0302-b0021"
+        ],
+        "notes": "Verified p.220 Chronicle transliteration and footnotes on page_0302.png; confirmed 1900 compositor erratum printing '19' for note 18 (MU UŠ(-SA) Za-bi-um LUGAL-E) and relabeled note_label='18'."
+      },
+      "notes": "Verified p.220 Chronicle transliteration and footnotes on page_0302.png; confirmed 1900 compositor erratum printing '19' for note 18 (MU UŠ(-SA) Za-bi-um LUGAL-E) and relabeled note_label='18'."
+    },
+    "303": {
+      "page_number": 303,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "35b84f1e3e4e94f70029368ba4872c065d87509410b18ed24ec619693945b050",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0303",
+        "reread_block_ids": [
+          "p0303-b0008",
+          "p0303-b0009",
+          "p0303-b0014",
+          "p0303-b0015",
+          "p0303-b0016",
+          "p0303-b0017",
+          "p0303-b0018",
+          "p0303-b0019"
+        ],
+        "confirmed_block_ids": [
+          "p0303-b0008",
+          "p0303-b0009",
+          "p0303-b0014",
+          "p0303-b0015",
+          "p0303-b0016",
+          "p0303-b0017",
+          "p0303-b0018",
+          "p0303-b0019"
+        ],
+        "notes": "Verified p.221 Chronicle translation and footnotes 19–21 on page_0303.png; confirmed callout 18 links to p0302-b0021 and true note 19 is p0303-b0017."
+      },
+      "notes": "Verified p.221 Chronicle translation and footnotes 19–21 on page_0303.png; confirmed callout 18 links to p0302-b0021 and true note 19 is p0303-b0017."
+    },
+    "333": {
+      "page_number": 333,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "e9ed6f1d9c0030c2614e5d69b99a191b7d801139a9e50ba2165de2cf3e732645",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0333",
+        "reread_block_ids": [
+          "p0333-b0017",
+          "p0333-b0019",
+          "p0333-b0020"
+        ],
+        "confirmed_block_ids": [
+          "p0333-b0017",
+          "p0333-b0019",
+          "p0333-b0020"
+        ],
+        "notes": "Verified p.251 line 32 and footnotes 105–106 on page_0333.png; confirmed bare 'Iskun' literally printed in 'Iškun(sometimes written Iskun)-Marduk'."
+      },
+      "notes": "Verified p.251 line 32 and footnotes 105–106 on page_0333.png; confirmed bare 'Iskun' literally printed in 'Iškun(sometimes written Iskun)-Marduk'."
+    },
+    "393": {
+      "page_number": 393,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "9e43616be66cddfa5ce0bd9b13cae438947030a651961f3927fcdd6399d127c3",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0393",
+        "reread_block_ids": [
+          "p0393-b0035",
+          "p0393-b0036",
+          "p0393-b0037"
+        ],
+        "confirmed_block_ids": [
+          "p0393-b0035",
+          "p0393-b0036",
+          "p0393-b0037"
+        ],
+        "notes": "Verified p.311 Registration Index rows 51–53 on page_0393.png; confirmed physical horizontal white dropout bisecting 'No. 17,416 | 52 | 89' in p0393-b0036."
+      },
+      "notes": "Verified p.311 Registration Index rows 51–53 on page_0393.png; confirmed physical horizontal white dropout bisecting 'No. 17,416 | 52 | 89' in p0393-b0036."
+    },
+    "408": {
+      "page_number": 408,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "9b335b6425822bf3aea6c9a4355f233d784d476fbd2034fb8fe7003df29ee386",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0408",
+        "reread_block_ids": [
+          "p0408-b0016",
+          "p0408-b0017"
+        ],
+        "confirmed_block_ids": [
+          "p0408-b0016",
+          "p0408-b0017"
+        ],
+        "notes": "Verified p.326 General Index entries on page_0408.png; confirmed bare 'Iskun-Marduk' literally printed without caron as cross-reference headword."
+      },
+      "notes": "Verified p.326 General Index entries on page_0408.png; confirmed bare 'Iskun-Marduk' literally printed without caron as cross-reference headword."
+    },
+    "412": {
+      "page_number": 412,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "21284b3dc3c6370330c39d5551bb186c71e224b4bfcb23837ae5058f208c73b5",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0412",
+        "reread_block_ids": [
+          "p0412-b0007",
+          "p0412-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0412-b0007",
+          "p0412-b0008"
+        ],
+        "notes": "Verified p.330 General Index entries on page_0412.png; restored visible underdot on 'Rabiḳu' in p0412-b0008."
+      },
+      "notes": "Verified p.330 General Index entries on page_0412.png; restored visible underdot on 'Rabiḳu' in p0412-b0008."
+    },
+    "416": {
+      "page_number": 416,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:58:09.952408+00:00",
+      "source_page_sha256": "97c247275418222494784b786120d732093e90fd122d4aa32980c2f4e992beff",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0416",
+        "reread_block_ids": [
+          "p0416-b0032"
+        ],
+        "confirmed_block_ids": [
+          "p0416-b0032"
+        ],
+        "notes": "Verified p.334 General Index 'Wall' entry on page_0416.png; restored visible underdot on 'Rabiḳu' in p0416-b0032."
+      },
+      "notes": "Verified p.334 General Index 'Wall' entry on page_0416.png; restored visible underdot on 'Rabiḳu' in p0416-b0032."
+    }
+  }
+}

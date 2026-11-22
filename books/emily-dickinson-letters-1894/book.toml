@@ -1,0 +1,21 @@
+[book]
+book_id = "emily-dickinson-letters-1894"
+title = "Letters of Emily Dickinson"
+author_or_editor = "Emily Dickinson, Mabel Loomis Todd (ed.)"
+authors = ["Emily Dickinson", "Mabel Loomis Todd (ed.)"]
+publication_year = 1894
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofemilydi00dick"
+source_pdf = "sources/lettersofemilydi00dick/lettersofemilydi00dick.originals.pdf"
+source_pdf_sha256 = "8c26d754ef80c562e130ed3102f24ae6dfb2174ff1d47bf605d45e6691989318"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

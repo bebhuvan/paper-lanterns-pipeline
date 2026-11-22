@@ -1,0 +1,21 @@
+[book]
+book_id = "anandabai-joshee-life-letters-1888"
+title = "The Life of Dr. Anandabai Joshee, a Kinswoman of the Pundita Ramabai"
+author_or_editor = "Caroline Wells Healey Dall, Anandabai Joshee"
+authors = ["Caroline Wells Healey Dall", "Anandabai Joshee"]
+publication_year = 1888
+subtitle = ""
+imprint = ""
+collection = "indian-epistolary-heritage"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lifeofdranandaba00dalluoft"
+source_pdf = "sources/lifeofdranandaba00dalluoft/lifeofdranandaba00dalluoft.originals.pdf"
+source_pdf_sha256 = "97e65e18a22875c097ae7f7b59c121cf9c58ff1ffc7bebca663f6edd685f702c"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

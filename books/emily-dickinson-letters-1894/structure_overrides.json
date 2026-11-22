@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "emily-dickinson-letters-1894",
+  "notes": "Native-vision scan adjudication of Pass 2B merged letters on pages 218-220 (letter-0120), 226-227 (letter-0128), and 240-241 (letter-0151).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 218,
+        "block_id": "p0218-b0009",
+        "bbox_y0": 452,
+        "anchor_text_prefix": "The zeros taught us phosphorus —"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emily Dickinson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Samuel Bowles",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 219,
+        "block_id": "p0219-b0002",
+        "bbox_y0": 98,
+        "anchor_text_prefix": "Sunday Night."
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emily Dickinson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mary Bowles",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Sunday Night."
+    },
+    {
+      "anchor": {
+        "page_number": 227,
+        "block_id": "p0227-b0002",
+        "bbox_y0": 85,
+        "anchor_text_prefix": "While asters"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emily Dickinson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Samuel Bowles",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 240,
+        "block_id": "p0240-b0011",
+        "bbox_y0": 665,
+        "anchor_text_prefix": "If we die, will you come for us, as you do for father?"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emily Dickinson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Samuel Bowles",
+          "kind": "person"
+        }
+      ]
+    }
+  ]
+}

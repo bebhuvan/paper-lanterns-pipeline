@@ -1,0 +1,70 @@
+{
+  "version": "correction-v2",
+  "book_id": "hammurabi-letters-1900",
+  "run_id": "canonical-hydrogen-batch-v1",
+  "reviewer": "native-vision-scan-check",
+  "generated_by": "scan-check",
+  "created_at": "2026-11-21T15:58:09.952408+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-0001",
+      "page_number": 41,
+      "op": "set_text",
+      "block_id": "p0041-b0005",
+      "anchor_text": "quotes from a report which he had received",
+      "replacement_tagged_text": "with superintending certain offerings in the city of Ur. As the hearing of his case would have interfered with the performance of this duty Ḫammurabi arranged that the trial should be postponed.<fnref>1</fnref> In addition to collecting the temple-revenues, the king at this period exercised an active control over the priesthood <unclear>itself</unclear>, and received reports from the chief priests concerning members of their own class. In one of his letters, for instance, Abēšu’ quotes from a report which he had received from Sin-mušalim, the <i>durmaḫu</i> or chief priest of the goddess Annunitum, concerning a priest of Annunitum of Sippar-amnanu who was also one of the <i>patesi</i> of Annunitum.<fnref>2</fnref> The <i>bārūti</i>, or guild of “soothsayers,” were an important body at this period, and were also under the king’s direct control, for Ḫammurabi makes mention of one of them who was an official of the Palace Gate,<fnref>3</fnref> and in another letter ordering the arrest of eight officials who had not gone to their duties, one of them is stated to have belonged to the company of soothsayers.<fnref>4</fnref> The duty of the <i>bārū</i>, or soothsayer, is well illustrated by a letter of Ammiditana to three officials who were probably connected with the city of Sippar. Ammiditana wrote to inform them that there was a scarcity of corn in the city of Šagga, and he directed them to send a",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Resolve legible <unclear>which</unclear> under light ink smear while preserving <unclear>itself</unclear> occluded by heavy ink blot (verified on page_0041.png).",
+      "created_at": "2026-11-21T15:58:09.952408+00:00"
+    },
+    {
+      "correction_id": "corr-0002",
+      "page_number": 276,
+      "op": "set_text",
+      "block_id": "p0276-b0012",
+      "anchor_text": "Col. IV.",
+      "replacement_tagged_text": "<sc>Obv., Col. I.</sc> [Wanting.]\\n<sc>Col. II.</sc> <i>Ḫa am - mu - ra - bi</i>\\n<i>šarru da - num</i>\\n. . . . . . . . . . . . .\\n<sc>Rev., Col. III.</sc> [Wanting.]\\n<sc>Col. IV.</sc> . . . . . . . . . . . .\\n<sup>1</sup>[ . . . . ] - <i>bi</i>, <sup>2</sup>[ . . . . ] - <i>ku</i>\\n<sup>3</sup>[ . . . . ] - <i>bi</i>, <sup>4</sup>[ . . . . ] - <i>ku</i>\\n. . . . . . . . . . . . .",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Retag cuneiform Rev. Col. IV line numbers 1..4 from <fnref> to typographic <sup>1</sup>..<sup>4</sup>; actual footnote 1 callout is in Translation block p0276-b0014 (verified on page_0276.png).",
+      "created_at": "2026-11-21T15:58:09.952408+00:00"
+    },
+    {
+      "correction_id": "corr-0003",
+      "page_number": 302,
+      "op": "set_note_label",
+      "block_id": "p0302-b0021",
+      "anchor_text": "19 The restoration of this line is taken from the date upon Bu. 91–5–9, 2,524",
+      "replacement_note_label": "18",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Re-label footnote p0302-b0021 note_label from '19' to '18' (matching Year 2 callout '18' in p0302-b0010 and p0303-b0009, MU UŠ(-SA) Za-bi-um LUGAL-E) while preserving the 1900 printer's misprinted leading '19' verbatim; true note 19 (MU E-SAG-IL) is p0303-b0017 on page_0303.png.",
+      "created_at": "2026-11-21T15:58:09.952408+00:00"
+    },
+    {
+      "correction_id": "corr-0004",
+      "page_number": 412,
+      "op": "set_text",
+      "block_id": "p0412-b0008",
+      "anchor_text": "city, capture of, 239, n. 72",
+      "replacement_tagged_text": "<b>Rabiḳu</b>, city, capture of, 239, n. 72 ; its wall built by Ḫammurabi, 239 f., n. 72.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Restore underdot on 'Rabiḳu' (printed with visible dot beneath 'k' on page_0412.png).",
+      "created_at": "2026-11-21T15:58:09.952408+00:00"
+    },
+    {
+      "correction_id": "corr-0005",
+      "page_number": 416,
+      "op": "set_text",
+      "block_id": "p0416-b0032",
+      "anchor_text": "of Kār-Šamaš, 239 f., n. 72 ; of",
+      "replacement_tagged_text": "<b>Wall</b>, to keep in the Euphrates, 178 f. ; or fortress, discussion of phrase, 212, n. 2 ; named Dūr-Sin-muballiṭ-abim-walidia, 190 f. ; of Dilbat, 212 f. ; of Babylon, 214 f., 222 f. ; of Sippar, 177, 179, 218 f., 234 f. ; of Barzi, 222 f. ; of Rubatum, 224 f. ; of Zakar-dada, 226 f. ; of Sin-muballiṭ, 226 f. ; of Muru, 226 f. ; of Marad, 226 f. ; of Ereš 226 f. ; of Kār-Šamaš, 239 f., n. 72 ; of Rabiḳu, 239 f., n. 72 ; of the god Dadi, 244 f. ; of Iškun-Marduk, 250 f. ; building of, 212 f., 244 f., 252 f. ; of Kaṣallu, destroyed, 220 f. ; of Malgā, destroyed and",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Restore underdot on 'Rabiḳu' (printed with visible dot beneath 'k' on page_0416.png).",
+      "created_at": "2026-11-21T15:58:09.952408+00:00"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": "correction-v2",
+  "book_id": "emily-dickinson-letters-1894",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "native-vision-scan-check",
+  "generated_by": "scan-check",
+  "created_at": "2026-11-21T16:03:52Z",
+  "corrections": [
+    {
+      "correction_id": "corr-p0218-b0009-transition",
+      "page_number": 218,
+      "block_id": "p0218-b0009",
+      "anchor_text": "The zeros taught us phosphorus",
+      "op": "set_transition",
+      "replacement_transition": "starts_new_letter",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Mark separate verse-note ('The zeros taught us phosphorus — ... I could n’t let Austin’s note go, without a word. EMILY.') below p0218-b0008 EMILY. and 82px compositor letter-break gap on page_0218.png (folio 200).",
+      "created_at": "2026-11-21T16:03:52Z"
+    },
+    {
+      "correction_id": "corr-p0219-b0002-transition",
+      "page_number": 219,
+      "block_id": "p0219-b0002",
+      "anchor_text": "Sunday Night.",
+      "op": "set_transition",
+      "replacement_transition": "starts_new_letter",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Mark separate letter to Mary Bowles ('Sunday Night.' / 'DEAR MARY, — Could you leave ‘Charlie’ long enough?') at top of page_0219.png (folio 201).",
+      "created_at": "2026-11-21T16:03:52Z"
+    },
+    {
+      "correction_id": "corr-p0227-b0002-transition",
+      "page_number": 227,
+      "block_id": "p0227-b0002",
+      "anchor_text": "While asters",
+      "op": "set_transition",
+      "replacement_transition": "starts_new_letter",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Mark distinct 4-line poem-letter ('While asters / On the hill... EMILY.') at top of page_0227.png (folio 209) after p0226-b0010 EMILY. at bottom of page_0226.png (folio 208).",
+      "created_at": "2026-11-21T16:03:52Z"
+    },
+    {
+      "correction_id": "corr-p0240-b0011-transition",
+      "page_number": 240,
+      "block_id": "p0240-b0011",
+      "anchor_text": "If we die, will you come for us, as you do for father?",
+      "op": "set_transition",
+      "replacement_transition": "starts_new_letter",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Mark separate letter ('If we die, will you come for us, as you do for father? ...') below p0240-b0010 EMILY. and 65px break on page_0240.png (folio 222).",
+      "created_at": "2026-11-21T16:03:52Z"
+    }
+  ]
+}

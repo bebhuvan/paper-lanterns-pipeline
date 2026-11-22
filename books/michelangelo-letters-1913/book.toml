@@ -1,0 +1,21 @@
+[book]
+book_id = "michelangelo-letters-1913"
+title = "Michelangelo: A Record of His Life as Told in His Own Letters and Papers"
+author_or_editor = "Michelangelo Buonarroti, Robert W. Carden (tr. & ed.)"
+authors = ["Michelangelo Buonarroti", "Robert W. Carden (tr. & ed.)"]
+publication_year = 1913
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "polyglot_epistolary"
+active_run_id = "canonical-hydrogen-batch-v1"
+
+[source]
+archive_id = "michelangeloreco00mich_0"
+source_pdf = "sources/michelangeloreco00mich_0/michelangeloreco00mich_0.originals.pdf"
+source_pdf_sha256 = "6f49a94d0cf7bd2819955ac5f735bd57f69e09ccb7f4af77837e1dc55217608d"
+
+[extraction]
+profile = "polyglot_epistolary"

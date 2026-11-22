@@ -1,0 +1,79 @@
+{
+  "version": "correction-v2",
+  "book_id": "rammohun-roy-life-letters-1914",
+  "run_id": "canonical-hydrogen-batch-v1",
+  "reviewer": "native-vision-scan-check",
+  "generated_by": "scan-check",
+  "created_at": "2026-11-21T15:55:52+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-p0136-b0004-header",
+      "page_number": 136,
+      "block_id": "p0136-b0004",
+      "anchor_text": "1815 | 1816 | 1817 | 1818 | TOTAL.",
+      "op": "set_cells",
+      "replacement_cells": [
+        { "text": "" },
+        { "text": "1815" },
+        { "text": "1816" },
+        { "text": "1817" },
+        { "text": "1818" },
+        { "text": "TOTAL." }
+      ],
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Align 6-column Sati summary header row on page_0136.png (folio 46) with leading blank stub column cell.",
+      "created_at": "2026-11-21T15:55:52+00:00"
+    },
+    {
+      "correction_id": "corr-p0136-b0010-bareily",
+      "page_number": 136,
+      "block_id": "p0136-b0010",
+      "anchor_text": "Bareilly",
+      "op": "set_cells",
+      "replacement_cells": [
+        { "text": "„ Bareily ..." },
+        { "text": "15" },
+        { "text": "13" },
+        { "text": "19" },
+        { "text": "14" },
+        { "text": "60" }
+      ],
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Preserve printed 1914 compositor spelling 'Bareily' (single 'l') in row 6 of Sati summary table on page_0136.png (prose below prints 'Bareilly').",
+      "created_at": "2026-11-21T15:55:52+00:00"
+    },
+    {
+      "correction_id": "corr-p0136-b0011-total",
+      "page_number": 136,
+      "block_id": "p0136-b0011",
+      "anchor_text": "378 | 441 | 707 | 839 | 2365",
+      "op": "set_cells",
+      "replacement_cells": [
+        { "text": "" },
+        { "text": "378" },
+        { "text": "441" },
+        { "text": "707" },
+        { "text": "839" },
+        { "text": "2365" }
+      ],
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Align 6-column Sati summary total row on page_0136.png (folio 46) with leading blank stub column cell.",
+      "created_at": "2026-11-21T15:55:52+00:00"
+    },
+    {
+      "correction_id": "corr-p0157-b0007-dundency",
+      "page_number": 157,
+      "block_id": "p0157-b0007",
+      "anchor_text": "account of the dundency towards heresy which had transpired.",
+      "op": "set_text",
+      "replacement_tagged_text": "The difficulty with Mr. Yates arose when the Revisers began with the fourth Gospel. They got as far as the third verse in safety, but there they struck on the Greek preposition <i>dia</i> and the Revision was wrecked. At first Mr. Yates agreed to translate “All things were made <i>through</i> him,” but by the next session of the Committee he had discovered in the substitution of <i>through</i> for <i>by</i> a suggestion of Arianism and on the following day withdrew from the enterprise altogether on account of the dundency towards heresy which had transpired. During these discussions, Mr. Adam tells us, Rammohun “sat, pen in hand, in dignified reticence, looking on listening, observing all, but saying nothing.” This project and the",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>du</unclear> -> 'du' on page_0157.png (folio 67): compositor ink clearly prints 'dundency' (erratum for 'tendency', circled in reader pencil).",
+      "created_at": "2026-11-21T15:55:52+00:00"
+    }
+  ]
+}

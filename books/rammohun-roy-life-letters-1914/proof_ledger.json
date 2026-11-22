@@ -1,0 +1,171 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "rammohun-roy-life-letters-1914",
+  "updated_at": "2026-11-21T15:55:52+00:00",
+  "pages": {
+    "118": {
+      "page_number": 118,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:55:52+00:00",
+      "source_page_sha256": "e5dda081ca8dee149d88c198a954a85752760f138a6e56d1d75d52530c7ede03",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0118",
+        "reread_block_ids": [
+          "p0118-b0003",
+          "p0118-b0004",
+          "p0118-b0005",
+          "p0118-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0118-b0003",
+          "p0118-b0004",
+          "p0118-b0005",
+          "p0118-b0006"
+        ]
+      },
+      "notes": "Verified page_0118.png (folio 28): in footnote p0118-b0006, 'is' in 'Engl  h Works' dropped out / failed to ink on press (blank gap); kept <unclear>is</unclear> intact and confirmed."
+    },
+    "136": {
+      "page_number": 136,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:55:52+00:00",
+      "source_page_sha256": "a4e141804e4ed96a5b0127f8805979ae6652497393e8f83a19de9529c5a05e28",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0136",
+        "reread_block_ids": [
+          "p0136-b0003",
+          "p0136-b0004",
+          "p0136-b0005",
+          "p0136-b0006",
+          "p0136-b0007",
+          "p0136-b0008",
+          "p0136-b0009",
+          "p0136-b0010",
+          "p0136-b0011",
+          "p0136-b0012",
+          "p0136-b0013"
+        ],
+        "confirmed_block_ids": [
+          "p0136-b0003",
+          "p0136-b0004",
+          "p0136-b0005",
+          "p0136-b0006",
+          "p0136-b0007",
+          "p0136-b0008",
+          "p0136-b0009",
+          "p0136-b0010",
+          "p0136-b0011",
+          "p0136-b0012",
+          "p0136-b0013"
+        ]
+      },
+      "notes": "Verified 6-column Sati summary table on page_0136.png (folio 46): aligned header and total rows with leading blank column cells and preserved printed 'Bareily' spelling in row 6."
+    },
+    "157": {
+      "page_number": 157,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:55:52+00:00",
+      "source_page_sha256": "dbe9a11a1355ab16bc814e601238221fd04dea838156b080c0a347fec9c8077c",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0157",
+        "reread_block_ids": [
+          "p0157-b0003",
+          "p0157-b0004",
+          "p0157-b0005",
+          "p0157-b0006",
+          "p0157-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0157-b0003",
+          "p0157-b0004",
+          "p0157-b0005",
+          "p0157-b0006",
+          "p0157-b0007"
+        ]
+      },
+      "notes": "Verified page_0157.png (folio 67): compositor ink clearly prints 'dundency' (erratum for 'tendency', circled in reader pencil); resolved <unclear>du</unclear> -> 'du'."
+    },
+    "367": {
+      "page_number": 367,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-21T15:55:52+00:00",
+      "source_page_sha256": "07319a772bc11d054e86a8fd371c8315b79d16430005e68b764de697c77a70af",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0367",
+        "reread_block_ids": [
+          "p0367-b0001",
+          "p0367-b0002",
+          "p0367-b0003",
+          "p0367-b0004",
+          "p0367-b0005",
+          "p0367-b0006",
+          "p0367-b0007",
+          "p0367-b0008",
+          "p0367-b0009",
+          "p0367-b0010",
+          "p0367-b0011",
+          "p0367-b0012",
+          "p0367-b0013",
+          "p0367-b0014",
+          "p0367-b0015",
+          "p0367-b0016"
+        ],
+        "confirmed_block_ids": [
+          "p0367-b0001",
+          "p0367-b0002",
+          "p0367-b0003",
+          "p0367-b0004",
+          "p0367-b0005",
+          "p0367-b0006",
+          "p0367-b0007",
+          "p0367-b0008",
+          "p0367-b0009",
+          "p0367-b0010",
+          "p0367-b0011",
+          "p0367-b0012",
+          "p0367-b0013",
+          "p0367-b0014",
+          "p0367-b0015",
+          "p0367-b0016"
+        ]
+      },
+      "notes": "Verified bibliography page_0367.png ('LIST OF SOURCES USED IN THIS LIFE.'): actual printed text, not endpaper stamp; bleached/abraded oval library stamp physically obliterated ink over 'D I' (p0367-b0001) and 'rer o' (p0367-b0002), and literal 'Miss S. D. Collect' printed; kept <unclear> tags intact and confirmed."
+    }
+  }
+}
