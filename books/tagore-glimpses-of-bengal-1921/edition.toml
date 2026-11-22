@@ -1,0 +1,15 @@
+# Editorial overlay for the website (pipeline D25). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to a page of this edition so a reader can check it.
+# Note: The 1921 Macmillan edition leaves both translator and recipient unnamed on the title page and in the Introduction (pp. v-vii).
+
+[edition]
+publisher = "Macmillan and Co., Limited"  # title page (scan leaf 7): "MACMILLAN AND CO., LIMITED / ST. MARTIN'S STREET, LONDON / 1921"
+
+# Every letter in the volume is selected from the letters of Rabindranath Tagore (1885 to 1895).
+[default_sender]
+name = "Rabindranath Tagore"
+source = "Title page (scan leaf 7): 'SELECTED FROM THE LETTERS OF Sir RABINDRANATH TAGORE' and Introduction (scan leaf 11, signed 'RABINDRANATH TAGORE.')"
+
+[[correspondents]]
+name = "Rabindranath Tagore"
+printed = ["Sir RABINDRANATH TAGORE", "RABINDRANATH TAGORE"]

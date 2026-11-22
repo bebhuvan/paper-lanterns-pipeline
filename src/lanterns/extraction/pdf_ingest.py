@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -413,8 +414,11 @@ def _cached_png_matches_zoom(out_png: Path, expected_w: int, expected_h: int) ->
         return False
     try:
         with Image.open(out_png) as existing:
-            return abs(existing.width - expected_w) <= 2 and abs(existing.height - expected_h) <= 2
-    except OSError:
+            if abs(existing.width - expected_w) > 2 or abs(existing.height - expected_h) > 2:
+                return False
+            existing.load()
+            return True
+    except (OSError, SyntaxError, ValueError):
         return False
 
 
@@ -450,7 +454,13 @@ def inspect_and_render_page(
             pil_img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
             if grayscale_if_monochrome and _is_nearly_grayscale(pil_img):
                 pil_img = pil_img.convert("L")
-            pil_img.save(out_png, format="PNG")
+            tmp_png = out_png.with_name(f".{out_png.name}.tmp-{os.getpid()}")
+            try:
+                pil_img.save(tmp_png, format="PNG")
+                os.replace(tmp_png, out_png)
+            finally:
+                if tmp_png.exists():
+                    tmp_png.unlink(missing_ok=True)
             png_bytes = out_png.read_bytes()
             render_dims = (int(pil_img.width), int(pil_img.height))
     finally:

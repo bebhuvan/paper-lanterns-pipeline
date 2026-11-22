@@ -1478,11 +1478,48 @@ def _reunite_cross_section_trailing_openers(
         sections[si + 1]["start_anchor"] = make_boundary_anchor(tail_blks[0]).model_dump(mode="json")
 
 
+def _hoist_frontmatter_trailing_arabic_letters(
+    sections: list[dict[str, Any]],
+    by_id: dict[str, BlockIR],
+) -> None:
+    """Move trailing Arabic-folio `letter` units trapped at the end of `frontmatter` into the following epistolary section."""
+    for si in range(len(sections) - 1):
+        if sections[si].get("kind") != "frontmatter":
+            continue
+        if sections[si + 1].get("kind") not in {"epistolary_part", "chapter"}:
+            continue
+        curr_units = sections[si].get("units") or []
+        next_units = sections[si + 1].get("units") or []
+        moved = False
+        while len(curr_units) >= 2:
+            tail_u = curr_units[-1]
+            if tail_u.get("boundary_confidence") == "human_mapped" or tail_u.get("kind") != "letter":
+                break
+            first_bid = (tail_u.get("block_ids") or [tail_u.get("start_block_id")])[0]
+            first_blk = by_id.get(first_bid) if first_bid else None
+            folio = (first_blk.printed_folio or "").strip() if first_blk is not None else ""
+            if not (folio.isascii() and folio.isdigit()):
+                break
+            next_units.insert(0, curr_units.pop())
+            moved = True
+        if not moved:
+            continue
+        new_curr_end = by_id.get(curr_units[-1]["end_block_id"])
+        sections[si]["end_block_id"] = curr_units[-1]["end_block_id"]
+        if new_curr_end is not None:
+            sections[si]["end_anchor"] = make_boundary_anchor(new_curr_end).model_dump(mode="json")
+        new_next_start = by_id.get(next_units[0]["start_block_id"])
+        sections[si + 1]["start_block_id"] = next_units[0]["start_block_id"]
+        if new_next_start is not None:
+            sections[si + 1]["start_anchor"] = make_boundary_anchor(new_next_start).model_dump(mode="json")
+
+
 def coalesce_phantom_plan_units(plan: dict[str, Any], content_blocks: list[BlockIR]) -> dict[str, Any]:
     """Deterministically normalize mistagged framing/editorial units without mutating human_mapped spans."""
     by_id = {b.block_id: b for b in content_blocks}
     raw_sections = [dict(s, units=list(s.get("units") or ())) for s in (plan.get("sections") or ())]
     _reunite_cross_section_trailing_openers(raw_sections, by_id)
+    _hoist_frontmatter_trailing_arabic_letters(raw_sections, by_id)
     new_sections: list[dict[str, Any]] = []
     for sec in raw_sections:
         sec_copy = dict(sec)

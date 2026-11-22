@@ -1,0 +1,14 @@
+# Editorial overlay for the website (pipeline D25). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to a page of this edition so a reader can check it.
+
+[edition]
+publisher = "Allahabad Law Journal Press"  # title page (scan leaf 2): "ALLAHABAD / ALLAHABAD LAW JOURNAL PRESS / 1929"
+
+# All 31 letters in the volume are written by Jawaharlal Nehru to his daughter Indira in the summer of 1928.
+[default_sender]
+name = "Jawaharlal Nehru"
+source = "Title page (scan leaf 2): 'By JAWAHARLAL NEHRU' and Foreword (scan leaves 10-11, signed 'J. N.')"
+
+[[correspondents]]
+name = "Jawaharlal Nehru"
+printed = ["JAWAHARLAL NEHRU", "J. N."]

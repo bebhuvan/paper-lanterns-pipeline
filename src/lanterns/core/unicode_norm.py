@@ -165,22 +165,27 @@ def _is_valid_single_folio_token(cleaned: str, page_number: int) -> bool:
     return False
 
 
-def is_valid_printed_folio(folio_text: str | None, page_number: int = 1) -> bool:
-    """Return True strictly when `folio_text` matches a valid printed Arabic (`1..9999`), cancel/recto-verso, Roman, or facing-spread page number."""
+def normalize_printed_folio(folio_text: str | None, page_number: int = 1) -> str | None:
+    """Return canonical printed folio token stripped of decorative brackets/rules (`[ 5`, `2 ]`, `vi]`), or None."""
     if not folio_text:
-        return False
+        return None
     stripped = folio_text.strip().strip(" []().—–-")
     cleaned = _FOLIO_PREFIX_STRIP_RE.sub("", stripped).strip(" []().—–-")
     if not cleaned or len(cleaned) > 25:
-        return False
+        return None
     if _is_valid_single_folio_token(cleaned, page_number):
-        return True
+        return cleaned
     parts = _SPREAD_FOLIO_SPLIT_RE.split(cleaned)
     if len(parts) == 2 and all(_is_valid_single_folio_token(p, page_number) for p in parts):
         if parts[0].isascii() and parts[0].isdigit() and parts[1].isascii() and parts[1].isdigit():
-            return 0 < int(parts[1]) - int(parts[0]) <= 3
-        return True
-    return False
+            return f"{parts[0]}-{parts[1]}" if 0 < int(parts[1]) - int(parts[0]) <= 3 else None
+        return f"{parts[0]}-{parts[1]}"
+    return None
+
+
+def is_valid_printed_folio(folio_text: str | None, page_number: int = 1) -> bool:
+    """Return True strictly when `folio_text` matches a valid printed Arabic (`1..9999`), cancel/recto-verso, Roman, or facing-spread page number."""
+    return normalize_printed_folio(folio_text, page_number) is not None
 
 
 def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:

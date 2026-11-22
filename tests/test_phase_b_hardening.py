@@ -1434,5 +1434,151 @@ class TestStageB4ResidualGeneralizableFixes:
         assert prot_repaired[1].blocks[1].type == "body"
 
 
+def test_inspect_and_render_page_recovers_truncated_cached_png(tmp_path: Path) -> None:
+    """Interrupted PNG writes leave valid headers with truncated bodies; preflight must re-render cleanly."""
+    pdf_path = tmp_path / "sample.pdf"
+    doc = fitz.open()
+    page = doc.new_page(width=300, height=450)
+    page.insert_text((36, 72), "Glimpses of Bengal, 1885 to 1895.", fontsize=14)
+    doc.save(pdf_path)
+    doc.close()
+
+    out_png = tmp_path / "renders" / "page_0001.png"
+    pf1 = inspect_and_render_page(pdf_path, 1, out_png, dpi=150)
+    full_bytes = out_png.read_bytes()
+    assert len(full_bytes) > 100
+
+    # Truncate the PNG body while keeping the IHDR header intact (dimensions still readable by Image.open)
+    out_png.write_bytes(full_bytes[: max(64, len(full_bytes) // 2)])
+
+    pf2 = inspect_and_render_page(pdf_path, 1, out_png, dpi=150, reuse_existing=True)
+    assert pf2.source_page_sha256 == pf1.source_page_sha256
+    assert pf2.render_px == pf1.render_px
+    with Image.open(out_png) as img:
+        img.load()
+        assert img.size == pf1.render_px
+
+
+def test_normalize_half_bracketed_folios_strips_ornaments_and_preserves_block_ink() -> None:
+    """Half-bracketed/ornamental folios (`vi]`, `2 ]`, `[ 5`, `[ 121`) canonicalize in printed_folio while preserving block ink."""
+    from lanterns.extraction.normalize import normalize_wire_to_page_ir, solve_monotonic_folios
+
+    p7 = normalize_wire_to_page_ir(
+        {
+            "printed_folio": "vi]",
+            "page_orientation": "upright",
+            "warning_codes": [],
+            "blocks": [
+                {"type": "toc_entry", "bbox": [100, 100, 800, 140], "text": "17. <i>The Patriarch becomes a King</i>"},
+                {"type": "folio", "bbox": [90, 900, 140, 930], "text": "vi]"},
+            ],
+        },
+        page_number=7,
+    )
+    assert p7.printed_folio == "vi"
+    assert p7.blocks[1].plain_text == "vi]"
+
+    p15 = normalize_wire_to_page_ir(
+        {
+            "printed_folio": None,
+            "page_orientation": "upright",
+            "warning_codes": [],
+            "blocks": [
+                {"type": "body", "bbox": [100, 100, 900, 400], "text": "Our earth is very, very old."},
+                {"type": "folio", "bbox": [90, 900, 150, 930], "text": "2 ]"},
+            ],
+        },
+        page_number=15,
+    )
+    assert p15.printed_folio == "2"
+    assert p15.blocks[1].plain_text == "2 ]"
+
+    # Existing legacy PageIRs with bracketed printed_folio also normalize cleanly during solve_monotonic_folios
+    dirty = p15.model_copy(update={"printed_folio": "[ 5"})
+    solved = solve_monotonic_folios([dirty])
+    assert solved[0].printed_folio == "5"
+
+
+def test_coalesce_hoists_trailing_arabic_folio_letter_from_frontmatter_into_epistolary_part() -> None:
+    """Pass 2A off-by-one frontmatter boundary trapping an Arabic-folio Letter 1 must hoist into epistolary_part."""
+    from lanterns.core.models import BlockIR
+    from lanterns.extraction.structure_pass import coalesce_phantom_plan_units
+
+    def _blk(bid: str, pnum: int, folio: str | None, btype: str, text: str) -> BlockIR:
+        return BlockIR(
+            block_id=bid,
+            page_number=pnum,
+            reading_order=0,
+            printed_folio=folio,
+            type=btype,
+            bbox=[100, 100, 900, 200],
+            tagged_text=text,
+            plain_text=text,
+            spans=[],
+        )
+
+    b_intro = _blk("p0009-b0001", 9, "v", "body", "The letters translated in this book.")
+    b_l1_d = _blk("p0013-b0002", 13, "1", "dateline", "Bandora, October 1885.")
+    b_l1_b = _blk("p0013-b0003", 13, "1", "body", "The unsheltered sea heaves and heaves.")
+    b_l2_d = _blk("p0014-b0004", 14, "2", "dateline", "July 1887.")
+    b_l2_b = _blk("p0014-b0005", 14, "2", "body", "It has ceased to be possible.")
+    blks = [b_intro, b_l1_d, b_l1_b, b_l2_d, b_l2_b]
+
+    plan = {
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "kind": "frontmatter",
+                "title_plain": "Introduction",
+                "start_block_id": "p0009-b0001",
+                "end_block_id": "p0013-b0003",
+                "units": [
+                    {
+                        "unit_id": "unit-0001",
+                        "kind": "document",
+                        "start_block_id": "p0009-b0001",
+                        "end_block_id": "p0009-b0001",
+                        "block_ids": ["p0009-b0001"],
+                        "boundary_confidence": "high",
+                    },
+                    {
+                        "unit_id": "unit-0002",
+                        "kind": "letter",
+                        "start_block_id": "p0013-b0002",
+                        "end_block_id": "p0013-b0003",
+                        "block_ids": ["p0013-b0002", "p0013-b0003"],
+                        "boundary_confidence": "high",
+                    },
+                ],
+            },
+            {
+                "section_id": "sec-02",
+                "kind": "epistolary_part",
+                "title_plain": "Letters",
+                "start_block_id": "p0014-b0004",
+                "end_block_id": "p0014-b0005",
+                "units": [
+                    {
+                        "unit_id": "unit-0003",
+                        "kind": "letter",
+                        "start_block_id": "p0014-b0004",
+                        "end_block_id": "p0014-b0005",
+                        "block_ids": ["p0014-b0004", "p0014-b0005"],
+                        "boundary_confidence": "high",
+                    },
+                ],
+            },
+        ]
+    }
+    out = coalesce_phantom_plan_units(plan, blks)
+    assert [u["unit_id"] for u in out["sections"][0]["units"]] == ["unit-0001"]
+    assert out["sections"][0]["end_block_id"] == "p0009-b0001"
+    assert [u["unit_id"] for u in out["sections"][1]["units"]] == ["unit-0002", "unit-0003"]
+    assert out["sections"][1]["start_block_id"] == "p0013-b0002"
+
+
+
+
+
 
 

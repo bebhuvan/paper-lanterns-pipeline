@@ -43,6 +43,7 @@ from lanterns.core.unicode_norm import (
     is_binder_signature,
     is_valid_printed_folio,
     normalize_diplomatic_text,
+    normalize_printed_folio,
     strip_control_chars,
     strip_scanline_markers,
 )
@@ -411,8 +412,8 @@ def _build_single_block_ir(
 
     eff_folio = printed_folio
     if btype == "folio" and eff_folio is None and plain_text.strip():
-        cand = plain_text.strip()
-        if not is_binder_signature(cand, page_number):
+        cand = normalize_printed_folio(plain_text, page_number)
+        if cand is not None:
             eff_folio = cand
 
     cells = _normalize_cells(raw.get("cells"), btype)
@@ -503,9 +504,11 @@ def normalize_wire_to_page_ir(
     """Convert raw `PageExtractWire` dict into a normalized `PageIR` with typed `BlockIR` records."""
     cleaned_wire, had_ctrl = strip_control_chars(wire_data)
     raw_folio = cleaned_wire.get("printed_folio")
-    printed_folio = normalize_diplomatic_text(str(raw_folio)).strip() if raw_folio is not None else None
-    if not printed_folio or is_binder_signature(printed_folio, page_number):
-        printed_folio = None
+    printed_folio = (
+        normalize_printed_folio(normalize_diplomatic_text(str(raw_folio)), page_number)
+        if raw_folio is not None
+        else None
+    )
 
     built_blocks: list[BlockIR] = []
     for idx, raw in enumerate(cleaned_wire.get("blocks") or []):
@@ -663,9 +666,12 @@ def solve_monotonic_folios(pages: list[PageIR]) -> list[PageIR]:
         if page.failed_closed or not page.printed_folio:
             sanitized.append(page)
             continue
-        if not is_valid_printed_folio(page.printed_folio, page.page_number):
+        clean_folio = normalize_printed_folio(page.printed_folio, page.page_number)
+        if clean_folio is None:
             sanitized.append(_set_page_folio(page, None))
             continue
+        if clean_folio != page.printed_folio:
+            page = _set_page_folio(page, clean_folio)
         fval = _parse_arabic_folio(page.printed_folio, page.page_number)
         if fval is not None and _is_unnumbered_leaf(page) and not _has_grounded_arabic_folio(
             page, fval, ignore_bottom_sig=ignore_bottom_sig
