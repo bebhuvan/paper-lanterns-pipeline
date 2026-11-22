@@ -1,0 +1,20 @@
+[book]
+book_id = "tagore-glimpses-of-bengal-1921"
+title = "Glimpses of Bengal: Selected from the Letters of Sir Rabindranath Tagore, 1885 to 1895"
+author_or_editor = "Rabindranath Tagore"
+authors = ["Rabindranath Tagore"]
+publication_year = 1921
+subtitle = ""
+imprint = ""
+collection = "indian-epistolary-heritage"
+language = "en"
+declared_scripts = []
+profile = "english_epistolary"
+
+[source]
+archive_id = "glimpsesofbengal00tagoiala"
+source_pdf = "sources/glimpsesofbengal00tagoiala/glimpsesofbengal00tagoiala.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "english_epistolary"
