@@ -7,6 +7,18 @@
   "created_at": "2026-11-22T07:55:00+00:00",
   "corrections": [
     {
+      "correction_id": "corr-p0003-b0001-set_text",
+      "page_number": 3,
+      "block_id": "p0003-b0001",
+      "anchor_text": "PRINTED AND PUBLISHED BY K. P. DAR, MANAGER, AT",
+      "op": "set_text",
+      "reviewer": "native-vision-blackbox-audit",
+      "source": "human",
+      "note": "Bitonal dropout on T/E of PRINTED in Allahabad Law Journal Press imprint; scan pixels clearly read 'PRINTED AND PUBLISHED BY K. P. DAR, MANAGER, AT'.",
+      "created_at": "2026-11-22T08:45:00+00:00",
+      "replacement_tagged_text": "PRINTED AND PUBLISHED BY K. P. DAR, MANAGER, AT\nALLAHABAD LAW JOURNAL PRESS, ALLAHABAD"
+    },
+    {
       "correction_id": "corr-p0070-b0002-set_text",
       "page_number": 70,
       "block_id": "p0070-b0002",
