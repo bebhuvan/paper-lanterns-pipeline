@@ -205,16 +205,17 @@ def _all_pages_p2_verified(
 
 def _classify_provenance_tier(
     ast: CollectionAST,
+    total_score: float,
     total_blockers: int,
     hotspot_count: int,
     proof_ledger: dict[str, Any] | None,
 ) -> ProvenanceTier:
     has_failed_page = any(p.failed_closed for p in ast.pages)
-    if total_blockers > 0 or has_failed_page or not ast.pages:
+    if total_blockers > 0 or has_failed_page or not ast.pages or total_score < 70.0:
         return "blocked"
-    if _all_pages_p2_verified(ast, proof_ledger):
+    if total_score >= 96.0 and _all_pages_p2_verified(ast, proof_ledger):
         return "source_certified"
-    if hotspot_count == 0:
+    if hotspot_count == 0 and total_score >= 95.0:
         return "machine_checked"
     return "community"
 
@@ -226,7 +227,12 @@ def score_collection_rubric(
     compiled_gate_result: dict[str, Any] | None = None,
 ) -> RubricBreakdown:
     """Compute the 100-point `RubricBreakdown` and honest 4-tier provenance for `ast`."""
-    block_by_code: Counter[str] = Counter(f.code for f in ast.findings if f.severity == "blocker")
+    block_by_code: Counter[str] = Counter(
+        f.code
+        for f in ast.findings
+        if f.severity == "blocker"
+        and not (compiled_gate_result is not None and f.code.startswith("compiled_gate_"))
+    )
     warn_by_code: Counter[str] = Counter(f.code for f in ast.findings if f.severity == "warning")
 
     ast_blockers = sum(block_by_code.values())
@@ -241,7 +247,7 @@ def score_collection_rubric(
 
     total_blockers = ast_blockers + gate_errs
     total_score = round(s_text + s_struct + s_app + s_comp + s_valid, 2)
-    tier = _classify_provenance_tier(ast, total_blockers, hotspot_count, proof_ledger)
+    tier = _classify_provenance_tier(ast, total_score, total_blockers, hotspot_count, proof_ledger)
     if not notes:
         notes.append(f"All 5 rubric pillars clean; provenance tier: {tier}.")
 

@@ -181,6 +181,32 @@ def source_block_coverage(ast: CollectionAST) -> list[ValidationFinding]:
                         )
                     )
     _check_units_coverage(ast, expected_content_ids, findings)
+    if ast.pages:
+        page_nums = sorted({p.page_number for p in ast.pages})
+        if ast.total_pages and ast.total_pages > len(page_nums):
+            findings.append(
+                ValidationFinding(
+                    code="partial_page_coverage",
+                    severity="info",
+                    page_number=page_nums[0],
+                    message=(
+                        f"CollectionAST covers {len(page_nums)} of {ast.total_pages} source pages "
+                        "(partial/experiment slice)."
+                    ),
+                    evidence={"extracted_pages": len(page_nums), "total_pages": ast.total_pages},
+                )
+            )
+        if page_nums[-1] - page_nums[0] + 1 > len(page_nums):
+            missing_pages = sorted(set(range(page_nums[0], page_nums[-1] + 1)) - set(page_nums))
+            findings.append(
+                ValidationFinding(
+                    code="non_contiguous_page_sequence",
+                    severity="warning",
+                    page_number=missing_pages[0],
+                    message=f"Non-contiguous page sequence: missing page(s) {missing_pages[:5]} within extracted span.",
+                    evidence={"missing_pages": missing_pages},
+                )
+            )
     return findings
 
 
@@ -536,8 +562,7 @@ def epistolary_boundary_anomalies(
                     evidence={"span_pages": span_pages},
                 )
             )
-        first_ps_idx = next((i for i, b in enumerate(lu.blocks) if b.type == "postscript"), len(lu.blocks))
-        sig_blocks = [b for b in lu.blocks[:first_ps_idx] if b.type == "signature"]
+        sig_blocks = _non_postscript_signatures(lu.blocks)
         if len(sig_blocks) >= 2 and not lu.metadata.has_enclosure:
             sig_sev = (
                 "info"
@@ -644,6 +669,26 @@ def _check_frontmatter_and_salutation_dates(ast: CollectionAST, confirmed: set[s
 
 
 _SEAM_DANGLING_HYPHEN_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ][-‐⸗]$")
+
+
+def _non_postscript_signatures(blocks: list[BlockIR]) -> list[BlockIR]:
+    sigs: list[BlockIR] = []
+    seen_closer = False
+    prev_post_closer_editorial = False
+    for b in blocks:
+        if b.type == "postscript":
+            break
+        if b.type in {"valediction", "signature"}:
+            if b.type == "signature" and not prev_post_closer_editorial:
+                sigs.append(b)
+            seen_closer = True
+            prev_post_closer_editorial = False
+        elif b.type == "editorial" and seen_closer:
+            prev_post_closer_editorial = True
+        else:
+            seen_closer = False
+            prev_post_closer_editorial = False
+    return sigs
 
 
 def _check_layout_and_empty_blocks(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
@@ -756,7 +801,7 @@ def _detect_diacritic_drift(
     for stem, counts in by_stem.items():
         accented = {form: cnt for form, cnt in counts.items() if not form.isascii()}
         bare = {form: cnt for form, cnt in counts.items() if form.isascii()}
-        if len(accented) >= 2:
+        if len({form.casefold() for form in accented}) >= 2:
             forms_summary = ", ".join(f"{k} ({v}x)" for k, v in counts.most_common(4))
             first_form = next(iter(accented))
             pnum, bid = locs[(stem, first_form)][0]
@@ -794,6 +839,29 @@ def _detect_diacritic_drift(
     return findings
 
 
+def _unclear_findings_for_block(
+    blk: BlockIR,
+    page_number: int,
+    confirmed: set[str],
+) -> list[ValidationFinding]:
+    out: list[ValidationFinding] = []
+    sev = "info" if blk.block_id in confirmed else "warning"
+    for sp in blk.spans:
+        if sp.tag == "unclear":
+            snippet = blk.plain_text[sp.start : sp.end]
+            out.append(
+                ValidationFinding(
+                    code="unclear_span",
+                    severity=sev,
+                    page_number=page_number,
+                    block_id=blk.block_id,
+                    message=f"Uncertain transcription <unclear>{snippet}</unclear> requires scan verification.",
+                    evidence={"text": snippet},
+                )
+            )
+    return out
+
+
 def diacritic_and_script_integrity(
     ast: CollectionAST,
     *,
@@ -811,6 +879,8 @@ def diacritic_and_script_integrity(
             continue
         for blk in page.blocks:
             if blk.type in FURNITURE_BLOCK_TYPES:
+                if blk.type == "noise":
+                    findings.extend(_unclear_findings_for_block(blk, page.page_number, confirmed))
                 continue
             content_blocks.append(blk)
             if unicodedata.normalize("NFC", blk.plain_text) != blk.plain_text or (
@@ -825,20 +895,7 @@ def diacritic_and_script_integrity(
                         message=f"Block {blk.block_id} contains uncomposed NFD combining characters; expected canonical NFC.",
                     )
                 )
-            for sp in blk.spans:
-                if sp.tag == "unclear":
-                    sev = "info" if blk.block_id in confirmed else "warning"
-                    snippet = blk.plain_text[sp.start : sp.end]
-                    findings.append(
-                        ValidationFinding(
-                            code="unclear_span",
-                            severity=sev,
-                            page_number=page.page_number,
-                            block_id=blk.block_id,
-                            message=f"Uncertain transcription <unclear>{snippet}</unclear> requires scan verification.",
-                            evidence={"text": snippet},
-                        )
-                    )
+            findings.extend(_unclear_findings_for_block(blk, page.page_number, confirmed))
             for ch in blk.plain_text:
                 if not ch.isascii() and ch.isalpha():
                     char_counts[ch] += 1
@@ -890,6 +947,21 @@ def _iter_table_row_runs(ast: CollectionAST) -> list[list[BlockIR]]:
     return runs
 
 
+def _annotate_table_run_cols(run: list[BlockIR]) -> list[tuple[BlockIR, int, int]]:
+    annotated: list[tuple[BlockIR, int, int]] = []
+    active_rowspans: list[list[int]] = []
+    for blk in run:
+        own_cols = _row_col_count(blk)
+        carried = sum(col_w for _, col_w in active_rowspans)
+        annotated.append((blk, own_cols, own_cols + carried))
+        next_active = [[rem - 1, col_w] for rem, col_w in active_rowspans if rem > 1]
+        for cell in blk.cells:
+            if cell.rowspan > 1:
+                next_active.append([cell.rowspan - 1, cell.colspan])
+        active_rowspans = next_active
+    return annotated
+
+
 def table_integrity(
     ast: CollectionAST,
     *,
@@ -899,15 +971,15 @@ def table_integrity(
     confirmed = set(confirmed_block_ids or ())
     findings: list[ValidationFinding] = []
     for run in _iter_table_row_runs(ast):
-        data_rows = [b for b in run if (b.table_role or "data") in _TABLE_DATA_ROLES]
-        max_cols = max((_row_col_count(b) for b in data_rows), default=0)
+        annotated = _annotate_table_run_cols(run)
+        data_cols = [own for b, own, _ in annotated if (b.table_role or "data") in _TABLE_DATA_ROLES]
+        max_cols = max(data_cols, default=0)
         if max_cols < 2:
             continue
-        for blk in run:
+        for blk, own_cols, eff_cols in annotated:
             role = blk.table_role or "data"
-            cols = _row_col_count(blk)
-            bad_data = role in _TABLE_DATA_ROLES and cols < max_cols
-            bad_header = role == "header" and 1 < cols < max_cols
+            bad_data = role in _TABLE_DATA_ROLES and eff_cols < max_cols
+            bad_header = role == "header" and 1 < eff_cols < max_cols
             if bad_data or bad_header:
                 findings.append(
                     ValidationFinding(
@@ -916,10 +988,15 @@ def table_integrity(
                         page_number=blk.page_number,
                         block_id=blk.block_id,
                         message=(
-                            f"Table row {blk.block_id} ({role}) has {cols} column(s) in a "
+                            f"Table row {blk.block_id} ({role}) has {own_cols} column(s) in a "
                             f"{max_cols}-column table; verify cells/column alignment."
                         ),
-                        evidence={"row_columns": cols, "expected_columns": max_cols, "table_role": role},
+                        evidence={
+                            "row_columns": own_cols,
+                            "effective_columns": eff_cols,
+                            "expected_columns": max_cols,
+                            "table_role": role,
+                        },
                     )
                 )
     return findings
@@ -962,13 +1039,75 @@ def folio_non_monotonic(ast: CollectionAST) -> list[ValidationFinding]:
     return findings
 
 
+_ORDER_EXCLUDED_TYPES = frozenset({"margin_note", "footnote", "illustration", "facsimile_plate"})
+
+
+def _check_page_reading_order(
+    page_number: int,
+    blocks: list[BlockIR],
+    human_confirmed: set[str],
+) -> list[ValidationFinding]:
+    non_furn = [b for b in blocks if b.type not in FURNITURE_BLOCK_TYPES]
+    out: list[ValidationFinding] = []
+    cols_main = [(b, b.alignment) for b in non_furn if b.type != "footnote" and b.alignment in {"two_column_left", "two_column_right"}]
+    cols_fn = [(b, b.alignment) for b in non_furn if b.type == "footnote" and b.alignment in {"two_column_left", "two_column_right"}]
+    for cols in (cols_main, cols_fn):
+        if sum(1 for (_, a), (_, b) in zip(cols, cols[1:]) if a != b) >= 2:
+            out.append(
+                ValidationFinding(
+                    code="reading_order_inversion",
+                    severity="info",
+                    page_number=page_number,
+                    block_id=cols[0][0].block_id,
+                    message=f"Two-column alignment alternates repeatedly on page {page_number}; verify reading order.",
+                )
+            )
+            break
+    single = [
+        b
+        for b in non_furn
+        if len(b.bbox) == 4
+        and b.type not in _ORDER_EXCLUDED_TYPES
+        and b.alignment not in {"two_column_left", "two_column_right"}
+    ]
+    for prev_b, cur_b in zip(single, single[1:]):
+        x_overlap = min(prev_b.bbox[2], cur_b.bbox[2]) - max(prev_b.bbox[0], cur_b.bbox[0])
+        if x_overlap > 0 and prev_b.bbox[1] - cur_b.bbox[1] > 60:
+            out.append(
+                ValidationFinding(
+                    code="reading_order_inversion",
+                    severity="info",
+                    page_number=page_number,
+                    block_id=cur_b.block_id,
+                    message=(
+                        f"Block {cur_b.block_id} ({cur_b.type}) y0={cur_b.bbox[1]} jumps upward above "
+                        f"{prev_b.block_id} ({prev_b.type}) y0={prev_b.bbox[1]} on page {page_number}."
+                    ),
+                    evidence={
+                        "prev_block_id": prev_b.block_id,
+                        "prev_y0": prev_b.bbox[1],
+                        "cur_y0": cur_b.bbox[1],
+                        "confirmed": cur_b.block_id in human_confirmed,
+                    },
+                )
+            )
+    return out
+
+
+def _check_reading_order_and_columns(ast: CollectionAST, human_confirmed: set[str]) -> list[ValidationFinding]:
+    findings: list[ValidationFinding] = []
+    for page in ast.pages:
+        if not page.failed_closed:
+            findings.extend(_check_page_reading_order(page.page_number, page.blocks, human_confirmed))
+    return findings
+
+
 def run_ast_validators(
     ast: CollectionAST,
     *,
     proof_ledger: dict[str, Any] | None = None,
 ) -> list[ValidationFinding]:
     """Run all two-tier archival validators on `ast`, updating `ast.findings` in place."""
-    confirmed = _collect_confirmed_block_ids(ast, proof_ledger)
     human_confirmed = _collect_confirmed_block_ids(ast, proof_ledger, human_only=True)
     findings: list[ValidationFinding] = [
         ValidationFinding(
@@ -986,14 +1125,15 @@ def run_ast_validators(
     ]
     findings.extend(source_block_coverage(ast))
     findings.extend(control_char_or_mojibake(ast))
-    findings.extend(furniture_leak(ast, confirmed_block_ids=confirmed))
+    findings.extend(furniture_leak(ast, confirmed_block_ids=human_confirmed))
     findings.extend(footnote_parity(ast, confirmed_block_ids=human_confirmed))
     findings.extend(epistolary_boundary_anomalies(ast, confirmed_block_ids=human_confirmed))
-    findings.extend(diacritic_and_script_integrity(ast, confirmed_block_ids=confirmed))
-    findings.extend(table_integrity(ast, confirmed_block_ids=confirmed))
+    findings.extend(diacritic_and_script_integrity(ast, confirmed_block_ids=human_confirmed))
+    findings.extend(table_integrity(ast, confirmed_block_ids=human_confirmed))
     findings.extend(folio_non_monotonic(ast))
     findings.extend(_check_layout_and_empty_blocks(ast, human_confirmed))
     findings.extend(_check_cross_type_dangling_hyphen_seams(ast, human_confirmed))
+    findings.extend(_check_reading_order_and_columns(ast, human_confirmed))
     preserved = [f for f in (ast.findings or ()) if f.code in _COMPILER_PRESERVED_FINDING_CODES]
     findings.extend(preserved)
     seen_keys: set[tuple[Any, ...]] = set()

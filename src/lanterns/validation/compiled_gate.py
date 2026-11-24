@@ -6,6 +6,7 @@ INVARIANT: Strictly inspects emitted Web, Letters, EPUB 3, Markdown, TEI P5, and
 
 from __future__ import annotations
 
+import hashlib
 import json
 import posixpath
 import re
@@ -149,6 +150,32 @@ def _check_single_html_links(
             _record_err(errors, surface, "broken_anchor", f"Broken #{frag_clean} in {raw_url!r} from {rel_hp}", rel_hp)
 
 
+def _check_csp_directives(csp_val: str, surface: str, rel_file: str, errors: list[dict[str, Any]]) -> None:
+    def_m = re.search(r"default-src\s+([^;]+)", csp_val, re.IGNORECASE)
+    def_unsafe = bool(def_m and "'unsafe-inline'" in def_m.group(1).lower())
+    for dirs, err_code in (
+        (("script-src", "script-src-elem", "script-src-attr"), "unsafe_csp_script_src"),
+        (("style-src", "style-src-elem", "style-src-attr"), "unsafe_csp_style_src"),
+    ):
+        found_primary = False
+        for d in dirs:
+            m_dir = re.search(rf"{d}\s+([^;]+)", csp_val, re.IGNORECASE)
+            if m_dir:
+                found_primary = found_primary or (d == dirs[0])
+                if "'unsafe-inline'" in m_dir.group(1).lower():
+                    _record_err(errors, surface, err_code, f"Disallowed unsafe-inline in {d} of {rel_file}", rel_file)
+                    break
+        else:
+            if def_unsafe and not found_primary:
+                _record_err(
+                    errors,
+                    surface,
+                    err_code,
+                    f"Disallowed unsafe-inline inherited via default-src of {rel_file}",
+                    rel_file,
+                )
+
+
 def _validate_html_group(
     root: Path,
     html_files: list[Path],
@@ -178,9 +205,7 @@ def _validate_html_group(
                 _record_err(errors, surface, "missing_csp", f"Missing Content-Security-Policy meta tag in {rel_hp}", rel_hp)
             elif strict_standards:
                 for csp_val in insp.csp_contents:
-                    m_sc = re.search(r"script-src\s+([^;]+)", csp_val, re.IGNORECASE)
-                    if m_sc and "'unsafe-inline'" in m_sc.group(1).lower():
-                        _record_err(errors, surface, "unsafe_csp_script_src", f"Disallowed unsafe-inline in script-src of {rel_hp}", rel_hp)
+                    _check_csp_directives(csp_val, surface, rel_hp, errors)
         if strict_standards:
             _check_heading_hierarchy(insp.headings, surface, rel_hp, errors)
             if insp.has_li_doc_footnote:
@@ -308,6 +333,8 @@ def _inspect_epub_xhtml(
     raw = zf.read(name).decode("utf-8")
     if _LEAKED_PLACEHOLDER_RE.search(raw):
         _record_err(errors, "epub", "leaked_placeholder", f"Leaked placeholder in {rel_epub}:{name}", rel_epub)
+    if "\ufffd" in raw or "\x00" in raw:
+        _record_err(errors, "epub", "corrupted_epub_xhtml", f"Replacement or NUL character in {rel_epub}:{name}", rel_epub)
     try:
         tree = ET.fromstring(raw)
     except ET.ParseError as exc:
@@ -530,7 +557,7 @@ def _validate_epub_edition(
             _run_external_epubcheck(epub_path, rel_epub, errors)
 
 
-def _validate_markdown_edition(root: Path, errors: list[dict[str, Any]]) -> None:
+def _validate_markdown_edition(root: Path, ast: CollectionAST | None, errors: list[dict[str, Any]]) -> None:
     md_files = sorted((root / "markdown").glob("*.md")) if (root / "markdown").is_dir() else []
     if not md_files:
         _record_err(errors, "markdown", "missing_markdown", "No scholarly Markdown found under markdown/", "markdown")
@@ -542,6 +569,16 @@ def _validate_markdown_edition(root: Path, errors: list[dict[str, Any]]) -> None
             _record_err(errors, "markdown", "empty_markdown", f"Empty Markdown file {rel_md}", rel_md)
         if _LEAKED_PLACEHOLDER_RE.search(txt) or "\ufffd" in txt or "\x00" in txt:
             _record_err(errors, "markdown", "corrupted_markdown", f"Placeholder or mojibake in {rel_md}", rel_md)
+        if len(md_files) == 1 and ast is not None and len(ast.sections) > 0:
+            h2_cnt = sum(1 for ln in txt.splitlines() if ln.startswith("## "))
+            if h2_cnt < len(ast.sections):
+                _record_err(
+                    errors,
+                    "markdown",
+                    "markdown_section_mismatch",
+                    f"Markdown {rel_md} has {h2_cnt} '## ' section headings vs {len(ast.sections)} AST sections",
+                    rel_md,
+                )
 
 
 def _check_single_tei_div(div_el: ET.Element, rel_tei: str, errors: list[dict[str, Any]]) -> None:
@@ -598,19 +635,42 @@ def _run_external_tei_relaxng(tei_path: Path, rel_tei: str, errors: list[dict[st
         _record_err(errors, "tei", "tei_relaxng_failed", f"tei_all.rng failure on {rel_tei}: {proc.stderr[:400]}", rel_tei)
 
 
+def _collect_cmif_telemetry(corresp_descs: list[ET.Element]) -> dict[str, int]:
+    empty_corresp = missing_sent = missing_date = missing_received = 0
+    for cd in corresp_descs:
+        actions = [c for c in cd.iter() if _local_xml_name(c.tag) == "correspAction"]
+        if not actions:
+            empty_corresp += 1
+        sent = [a for a in actions if a.attrib.get("type") == "sent"]
+        recv = [a for a in actions if a.attrib.get("type") == "received"]
+        if not sent:
+            missing_sent += 1
+        elif not any(_local_xml_name(c.tag) == "date" for s in sent for c in s.iter()):
+            missing_date += 1
+        if not recv:
+            missing_received += 1
+    return {
+        "total": len(corresp_descs),
+        "empty_corresp": empty_corresp,
+        "missing_sent": missing_sent,
+        "missing_date": missing_date,
+        "missing_received": missing_received,
+    }
+
+
 def _check_tei_ids_and_pointers(
     tree: ET.Element,
     ast: CollectionAST | None,
     rel_tei: str,
     errors: list[dict[str, Any]],
-) -> None:
+) -> dict[str, int]:
     xml_ids = [el.attrib[_XML_ID_ATTR] for el in tree.iter() if _XML_ID_ATTR in el.attrib]
     for dup_id, cnt in Counter(xml_ids).items():
         if cnt > 1:
             _record_err(errors, "tei", "duplicate_xml_id", f"Duplicate xml:id={dup_id!r} in {rel_tei}", rel_tei)
 
-    corresp_descs = [el for el in tree.iter() if el.tag.endswith("correspDesc")]
-    letter_divs = [el for el in tree.iter() if el.tag.endswith("div") and el.attrib.get("type") == "letter"]
+    corresp_descs = [el for el in tree.iter() if _local_xml_name(el.tag) == "correspDesc"]
+    letter_divs = [el for el in tree.iter() if _local_xml_name(el.tag) == "div" and el.attrib.get("type") == "letter"]
     expected_letters = len(ast.letters) if ast is not None else len(letter_divs)
     if expected_letters > 0 and not corresp_descs:
         _record_err(errors, "tei", "missing_corresp_desc", f"Missing <correspDesc> in {rel_tei}", rel_tei)
@@ -629,6 +689,7 @@ def _check_tei_ids_and_pointers(
             val = el.attrib.get(ref_attr, "").strip()
             if val.startswith("#") and val[1:] not in id_set:
                 _record_err(errors, "tei", "broken_tei_pointer", f"Unresolved {ref_attr}={val!r} in {rel_tei}", rel_tei)
+    return _collect_cmif_telemetry(corresp_descs)
 
 
 def _validate_tei_edition(
@@ -637,27 +698,34 @@ def _validate_tei_edition(
     strict_standards: bool,
     run_external_tools: bool,
     errors: list[dict[str, Any]],
-) -> None:
+) -> dict[str, int]:
+    cmif_totals: Counter[str] = Counter()
     tei_files = sorted((root / "tei").glob("*.xml")) if (root / "tei").is_dir() else []
     if not tei_files:
         _record_err(errors, "tei", "missing_tei_xml", "No TEI P5 XML found under tei/", "tei")
-        return
+        return {"total": 0, "empty_corresp": 0, "missing_sent": 0, "missing_date": 0, "missing_received": 0}
     for tei_path in tei_files:
         rel_tei = str(tei_path.relative_to(root))
         raw = tei_path.read_text(encoding="utf-8")
         if _LEAKED_PLACEHOLDER_RE.search(raw):
             _record_err(errors, "tei", "leaked_placeholder", f"Leaked placeholder in {rel_tei}", rel_tei)
+        if "\ufffd" in raw or "\x00" in raw:
+            _record_err(errors, "tei", "corrupted_tei_xml", f"Replacement or NUL character in {rel_tei}", rel_tei)
         try:
             tree = ET.fromstring(raw)
         except ET.ParseError as exc:
             _record_err(errors, "tei", "malformed_tei_xml", f"TEI XML parse error in {rel_tei}: {exc}", rel_tei)
             continue
 
-        _check_tei_ids_and_pointers(tree, ast, rel_tei, errors)
+        cmif_totals.update(_check_tei_ids_and_pointers(tree, ast, rel_tei, errors))
         if strict_standards:
             _check_tei_strict_structure(tree, raw, rel_tei, errors)
         if run_external_tools:
             _run_external_tei_relaxng(tei_path, rel_tei, errors)
+    return {
+        k: cmif_totals[k]
+        for k in ("total", "empty_corresp", "missing_sent", "missing_date", "missing_received")
+    }
 
 
 def _validate_proofing_studio(
@@ -671,9 +739,15 @@ def _validate_proofing_studio(
         _record_err(errors, "proofing", "missing_proofing_studio", "Missing proofing/index.html", "proofing/index.html")
         return
 
-    _, dups, _, has_csp, _, _ = _parse_html_file(idx_path)
+    _, dups, _, has_csp, idx_text, insp = _parse_html_file(idx_path)
+    if _LEAKED_PLACEHOLDER_RE.search(idx_text) or "\ufffd" in idx_text or "\x00" in idx_text:
+        _record_err(errors, "proofing", "leaked_placeholder_or_mojibake", "Corrupted token in proofing/index.html", "proofing/index.html")
     if not has_csp:
         _record_err(errors, "proofing", "missing_csp", "Missing Content-Security-Policy meta tag in proofing/index.html", "proofing/index.html")
+    else:
+        for csp_val in insp.csp_contents:
+            _check_csp_directives(csp_val, "proofing", "proofing/index.html", errors)
+    _check_heading_hierarchy(insp.headings, "proofing", "proofing/index.html", errors)
     for dup in dups:
         _record_err(errors, "proofing", "duplicate_html_id", f"Duplicate id={dup!r} in proofing/index.html", "proofing/index.html")
 
@@ -716,9 +790,58 @@ def _has_valid_hugo_frontmatter(txt: str) -> bool:
     return txt.startswith("---\n") and "\n---\n" in txt[4:]
 
 
-def _validate_hugo_edition(root: Path, errors: list[dict[str, Any]]) -> None:
+def _check_hugo_manifest(root: Path, hugo_dir: Path, errors: list[dict[str, Any]]) -> None:
+    manifest_p = hugo_dir / "manifest.json"
+    if not manifest_p.is_file():
+        return
+    try:
+        doc = json.loads(manifest_p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        _record_err(errors, "hugo", "invalid_hugo_manifest", f"Unreadable hugo/manifest.json: {exc}", "hugo/manifest.json")
+        return
+    if not isinstance(doc, dict):
+        _record_err(errors, "hugo", "invalid_hugo_manifest", "hugo/manifest.json must be a JSON object", "hugo/manifest.json")
+        return
+    ast_p = root / "collection_ast.json"
+    exp_sha = str(doc.get("source_ast_sha256") or "")
+    if ast_p.is_file() and exp_sha:
+        actual_sha = hashlib.sha256(ast_p.read_bytes()).hexdigest()
+        if actual_sha != exp_sha:
+            _record_err(
+                errors,
+                "hugo",
+                "hugo_manifest_sha_mismatch",
+                f"hugo/manifest.json source_ast_sha256={exp_sha[:12]} != collection_ast.json={actual_sha[:12]}",
+                "hugo/manifest.json",
+            )
+    downloads = doc.get("downloads")
+    if downloads is not None and not isinstance(downloads, list):
+        _record_err(errors, "hugo", "invalid_hugo_manifest", "hugo/manifest.json downloads must be a list", "hugo/manifest.json")
+        return
+    for dl in downloads or ():
+        if not isinstance(dl, dict) or not dl.get("from"):
+            continue
+        rel_from = str(dl["from"])
+        src_p = (root / rel_from).resolve()
+        if not src_p.is_relative_to(root) or not src_p.is_file():
+            _record_err(errors, "hugo", "hugo_download_mismatch", f"Missing Hugo download source {rel_from!r}", "hugo/manifest.json")
+            continue
+        exp_dl_sha = str(dl.get("sha256") or "")
+        if exp_dl_sha and hashlib.sha256(src_p.read_bytes()).hexdigest() != exp_dl_sha:
+            _record_err(errors, "hugo", "hugo_download_mismatch", f"Checksum mismatch on Hugo download {rel_from!r}", rel_from)
+
+
+def _validate_hugo_edition(
+    root: Path,
+    ast: CollectionAST | None,
+    errors: list[dict[str, Any]],
+    *,
+    require_hugo: bool = False,
+) -> None:
     hugo_dir = root / "hugo"
     if not hugo_dir.is_dir():
+        if require_hugo:
+            _record_err(errors, "hugo", "missing_hugo_dir", "Missing Hugo output directory hugo/", "hugo")
         return
     md_files = sorted(hugo_dir.rglob("*.md"))
     if not md_files:
@@ -741,6 +864,22 @@ def _validate_hugo_edition(root: Path, errors: list[dict[str, Any]]) -> None:
         leak_re = _HUGO_JSON_LEAK_RE if txt.lstrip().startswith("{") else _LEAKED_PLACEHOLDER_RE
         if leak_re.search(txt) or "\ufffd" in txt or "\x00" in txt:
             _record_err(errors, "hugo", "corrupted_hugo_markdown", f"Placeholder or mojibake in {rel_h}", rel_h)
+    if ast is not None and len(ast.letters) > 0:
+        missing_letters = [f"{i}.md" for i in range(1, len(ast.letters) + 1) if not (hugo_dir / f"{i}.md").is_file()]
+        if missing_letters:
+            _record_err(
+                errors,
+                "hugo",
+                "missing_hugo_letter",
+                f"Missing {len(missing_letters)} Hugo letter page(s) (e.g. {missing_letters[:3]})",
+                "hugo",
+            )
+    _check_hugo_manifest(root, hugo_dir, errors)
+
+
+def _major_renderer_version(raw: object) -> int:
+    head = str(raw or "").strip().split(".", 1)[0]
+    return int(head) if head.isdigit() else 0
 
 
 def _resolve_strict_standards_flag(
@@ -757,7 +896,7 @@ def _resolve_strict_standards_flag(
     if manifest_p.is_file():
         try:
             doc = json.loads(manifest_p.read_text(encoding="utf-8"))
-            return doc.get("renderer_version") == "3.0.0"
+            return _major_renderer_version(doc.get("renderer_version")) >= 3
         except json.JSONDecodeError:
             return False
     return False
@@ -770,6 +909,8 @@ def validate_compiled_edition(
     require_proofing: bool = True,
     strict_standards: bool | None = None,
     run_external_tools: bool = False,
+    require_hugo: bool = False,
+    validate_hugo: bool = True,
 ) -> dict[str, Any]:
     """Verify all compiled multi-format surfaces on disk for a published or preview edition."""
     root = Path(library_book_dir).resolve()
@@ -783,9 +924,10 @@ def validate_compiled_edition(
     _validate_web_edition(root, require_proofing, strict_active, id_cache, errors)
     _validate_letters_edition(root, ast, require_proofing, strict_active, id_cache, errors)
     _validate_epub_edition(root, strict_active, run_external_tools, errors)
-    _validate_markdown_edition(root, errors)
-    _validate_tei_edition(root, ast, strict_active, run_external_tools, errors)
-    _validate_hugo_edition(root, errors)
+    _validate_markdown_edition(root, ast, errors)
+    cmif_telemetry = _validate_tei_edition(root, ast, strict_active, run_external_tools, errors)
+    if validate_hugo:
+        _validate_hugo_edition(root, ast, errors, require_hugo=require_hugo)
     if require_proofing:
         _validate_proofing_studio(root, ast, errors)
 
@@ -807,4 +949,5 @@ def validate_compiled_edition(
         "error_count": len(errors),
         "errors": errors,
         "findings": findings,
+        "cmif_telemetry": cmif_telemetry,
     }

@@ -331,7 +331,7 @@ def _check_architecture_and_editions(repo: RepoPaths, issues: list[dict[str, Any
 
             for manifest_file in sorted(repo.library_dir.rglob("edition_manifest.json")):
                 ed_dir = manifest_file.parent
-                res = validate_compiled_edition(ed_dir, require_proofing=False)
+                res = validate_compiled_edition(ed_dir, require_proofing=True)
                 for err in res.get("errors") or []:
                     issues.append(
                         {

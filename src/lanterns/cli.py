@@ -241,9 +241,22 @@ def _cmd_compile(args: argparse.Namespace, repo: RepoPaths) -> int:
         relay_url=args.relay_url,
         include_proofing=True,
     )
-    gate_res = validate_compiled_edition(out_dir, ast, require_proofing=True)
+    gate_res = validate_compiled_edition(out_dir, ast, require_proofing=True, validate_hugo=False)
+    gate_findings = list(gate_res.get("findings") or ())
+    if gate_findings:
+        seen_fkeys = {
+            (f.code, f.severity, f.page_number, f.block_id, f.letter_id, f.message)
+            for f in ast.findings
+        }
+        merged_findings = list(ast.findings)
+        for gf in gate_findings:
+            fkey = (gf.code, gf.severity, gf.page_number, gf.block_id, gf.letter_id, gf.message)
+            if fkey not in seen_fkeys:
+                seen_fkeys.add(fkey)
+                merged_findings.append(gf)
+        ast = ast.model_copy(update={"findings": merged_findings})
     rubric = score_collection_rubric(ast, proof_ledger=proof_ledger, compiled_gate_result=gate_res)
-    if rubric != prelim_rubric:
+    if rubric != prelim_rubric or gate_findings:
         ast = ast.model_copy(update={"rubric": rubric})
         has_local_scans = bool(final_info["proofing"].get("bundled_scans", 0) > 0)
         render_book_web(

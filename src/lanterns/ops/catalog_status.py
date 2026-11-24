@@ -18,6 +18,7 @@ from typing import Any
 from lanterns.core.atomic import atomic_write_text
 from lanterns.core.config import BookConfig
 from lanterns.core.paths import RepoPaths
+from lanterns.extraction.proof_overlay import is_human_protected_page, is_p2_human_verified_page
 
 
 def _dir_size_bytes(path: Path) -> int:
@@ -177,10 +178,15 @@ def _compute_book_row(
     blockers = int(raw_blockers or 0)
 
     ledger_pages = proof_doc.get("pages") if isinstance(proof_doc.get("pages"), dict) else {}
-    verified_cnt = sum(
-        1 for v in ledger_pages.values() if isinstance(v, dict) and v.get("status") in {"p1_proofed", "verified"}
+    p2_verified_cnt = sum(
+        1 for v in ledger_pages.values() if isinstance(v, dict) and is_p2_human_verified_page(v)
     )
-    proof_pct = round((verified_cnt * 100.0 / pages_count), 1) if pages_count > 0 else 0.0
+    p1_proofed_cnt = sum(
+        1
+        for v in ledger_pages.values()
+        if isinstance(v, dict) and is_human_protected_page(v) and not is_p2_human_verified_page(v)
+    )
+    proof_pct = round(((p1_proofed_cnt + p2_verified_cnt) * 100.0 / pages_count), 1) if pages_count > 0 else 0.0
     next_action = _next_action_for_tier(cfg.book_id, tier, active_run, hotspots, blockers)
 
     return {
@@ -196,6 +202,8 @@ def _compute_book_row(
         "provenance_tier": tier,
         "hotspots": hotspots,
         "proofed_pct": proof_pct,
+        "p1_proofed_pages": p1_proofed_cnt,
+        "p2_verified_pages": p2_verified_cnt,
         "next_action": next_action,
     }
 
