@@ -36,20 +36,18 @@ from lanterns.renderers.html_utils import (
     TEI_TAG_OPEN,
     alloc_fnref_id,
     atomic_write_text,
-    build_md_callout_queue,
     coalesce_continued_blocks_with_map,
     collect_section_footnotes,
     count_redundant_leading_headings,
     fn_anchor_id,
     footnotes_by_block_map,
-    format_markdown_block,
-    format_markdown_footnote,
     index_ast_blocks,
     iter_section_render_units,
-    render_inline_markdown,
     sanitize_xml_id,
+    strip_constrained_tags,
     tokenize_tagged_text,
 )
+from lanterns.renderers.markdown_utils import md_render_block_lines
 
 _TEI_TEXT_MARKER_RE = re.compile(
     r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]"
@@ -59,17 +57,13 @@ _TEI_TEXT_MARKER_RE = re.compile(
 _TEI_FRONT_KINDS: frozenset[str] = frozenset({"frontmatter", "front_matter", "toc", "introduction"})
 _TEI_BACK_KINDS: frozenset[str] = frozenset({"appendix", "endnotes", "index", "backmatter"})
 
-_MD_LINE_PREFIX = {
-    "heading": "### ",
-    "letter_header": "### ",
-    "blockquote": "> ",
-    "epigraph": "> ",
-}
 _SKIP_TYPES: frozenset[str] = frozenset({"running_header", "folio", "scanner_residue", "noise", "footnote"})
 _HEAD_TYPES: frozenset[str] = frozenset({"heading", "letter_header"})
 _OPENER_TYPES: frozenset[str] = frozenset({"epigraph", "dateline", "salutation", "address_block"})
+_DIV_TOP_TYPES: frozenset[str] = _HEAD_TYPES | _OPENER_TYPES | frozenset({"margin_note"})
 _CLOSER_TYPES: frozenset[str] = frozenset({"valediction", "signature", "dateline", "address_block"})
-_PS_TRAIL_TYPES: frozenset[str] = frozenset({"postscript", "body", "blockquote", "verse", "editorial"}) | _CLOSER_TYPES
+_TEI_GLOBAL_TRAIL_TYPES: frozenset[str] = frozenset({"ornamental_break", "margin_note"})
+_PS_TRAIL_TYPES: frozenset[str] = frozenset({"postscript", "body", "blockquote", "verse", "editorial"}) | _CLOSER_TYPES | _TEI_GLOBAL_TRAIL_TYPES
 _COMMON_TYPES: frozenset[str] = frozenset(
     {
         "body",
@@ -131,130 +125,10 @@ def corresp_xml_id(letter_id: str) -> str:
     return sanitize_xml_id(raw if raw.startswith("letter-") else f"letter-{raw}", "letter")
 
 
-def _consume_pending_rowspan(row: list[str], col: int, pending: dict[int, int]) -> int:
-    while pending.get(col, 0) > 0:
-        row.append("")
-        rem = pending[col] - 1
-        if rem > 0:
-            pending[col] = rem
-        else:
-            pending.pop(col, None)
-        col += 1
-    return col
-
-
-def _drain_remaining_rowspans(row: list[str], col: int, pending: dict[int, int]) -> None:
-    if not pending:
-        return
-    max_p = max(pending)
-    while col <= max_p:
-        row.append("")
-        rem = pending.get(col, 0) - 1
-        if rem > 0:
-            pending[col] = rem
-        else:
-            pending.pop(col, None)
-        col += 1
-
-
-def _md_render_table_group(
-    blocks: list[BlockIR],
-    start_idx: int,
-    fn_by_block: dict[str, list[FootnoteItem]],
-    *,
-    allow_legacy_sup: bool = True,
-) -> tuple[list[str], int]:
-    out: list[str] = []
-    idx = start_idx
-    if blocks[idx].type == "table_caption":
-        cap = blocks[idx]
-        cap_md = " ".join(
-            render_inline_markdown(cap.tagged_text, fn_by_block.get(cap.block_id), allow_legacy_sup=allow_legacy_sup).split()
-        )
-        out.append(f"**{cap_md}**\n")
-        idx += 1
-    rows: list[list[str]] = []
-    pending: dict[int, int] = {}
-    while idx < len(blocks) and blocks[idx].type == "table_row":
-        rblk = blocks[idx]
-        cell_specs = (
-            [(c.text, max(1, c.colspan), max(1, c.rowspan)) for c in rblk.cells]
-            if rblk.cells
-            else [(p, 1, 1) for p in rblk.tagged_text.split("|")]
-        )
-        row_queue = build_md_callout_queue(fn_by_block.get(rblk.block_id))
-        row: list[str] = []
-        col = 0
-        for raw_txt, cspan, rspan in cell_specs:
-            col = _consume_pending_rowspan(row, col, pending)
-            rendered = (
-                render_inline_markdown(raw_txt, callout_queue=row_queue, allow_legacy_sup=allow_legacy_sup)
-                .replace("\n", " ")
-                .strip()
-            )
-            row.append(rendered)
-            if cspan > 1:
-                row.extend([""] * (cspan - 1))
-            if rspan > 1:
-                pending.update({col + off: rspan - 1 for off in range(cspan)})
-            col += cspan
-        _drain_remaining_rowspans(row, col, pending)
-        rows.append(row)
-        idx += 1
-    if rows:
-        width = max(len(r) for r in rows)
-        padded = [r + [""] * (width - len(r)) for r in rows]
-        out.extend(["| " + " | ".join(padded[0]) + " |", "| " + " | ".join("---" for _ in range(width)) + " |"])
-        out.extend("| " + " | ".join(r) + " |" for r in padded[1:])
-        out.append("")
-    return out, idx
-
-
-def _md_block_lines(
-    blocks: list[BlockIR],
-    fn_by_block: dict[str, list[FootnoteItem]],
-    *,
-    leading_section_title: str = "",
-    allow_legacy_sup: bool = True,
-) -> list[str]:
-    blocks, fn_by_block, _ = coalesce_continued_blocks_with_map(blocks, fn_by_block, include_folio_tokens=False)
-    lines: list[str] = []
-    idx = count_redundant_leading_headings(blocks, leading_section_title)
-    while idx < len(blocks):
-        blk = blocks[idx]
-        if blk.type in _SKIP_TYPES:
-            idx += 1
-            continue
-        if blk.type in {"table_caption", "table_row"}:
-            tbl_lines, idx = _md_render_table_group(blocks, idx, fn_by_block, allow_legacy_sup=allow_legacy_sup)
-            lines.extend(tbl_lines)
-            continue
-
-        txt = render_inline_markdown(blk.tagged_text, fn_by_block.get(blk.block_id), allow_legacy_sup=allow_legacy_sup)
-        if blk.type == "list_item":
-            cont_sep = "  \n  " if blk.line_breaks_preserved else "\n  "
-            lines.append(f"- {cont_sep.join(txt.split(chr(10)))}")
-        elif blk.type == "ornamental_break":
-            lines.append("* * *\n")
-        elif blk.type == "margin_note":
-            lines.append(f"> *[Margin: {txt.replace(chr(10), ' ')}]*\n")
-        elif blk.type in _PLATE_LABELS and not txt.strip():
-            lines.append(f"*[{_PLATE_LABELS[blk.type]}, p. {blk.printed_folio or blk.page_number}]*\n")
-        else:
-            prefix = _MD_LINE_PREFIX.get(blk.type, "")
-            lines.append(
-                format_markdown_block(
-                    txt,
-                    prefix,
-                    preserve_line_breaks=blk.line_breaks_preserved or blk.type == "verse",
-                )
-            )
-        idx += 1
-    return lines
-
-
 def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> dict[str, Any]:
     """Render single-volume Scholarly Markdown into `<edition_dir>/markdown/<book_id>.md`."""
+    from lanterns.renderers.html_utils import format_markdown_footnote
+
     md_dir = Path(edition_dir) / "markdown"
     md_dir.mkdir(parents=True, exist_ok=True)
     out_path = md_dir / f"{ast.book_id}.md"
@@ -262,6 +136,7 @@ def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> di
     block_lookup = index_ast_blocks(ast)
     fn_by_block = footnotes_by_block_map(ast.footnotes)
     allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
+    emitted_fn_ids: set[str] = set()
 
     lines: list[str] = [
         f"# {' '.join(ast.title.split())}",
@@ -278,27 +153,47 @@ def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> di
         for upage in sorted(sec.unavailable_pages):
             lines.append(f"> **[Page {upage} unavailable — inspect source scan]**\n")
         sec_fn_ids, sec_fns = collect_section_footnotes(sec, ast)
-        for u_idx, (ukind, ublks, lu, _) in enumerate(iter_section_render_units(sec, ast, block_lookup)):
+        for u_idx, (ukind, ublks, lu, su) in enumerate(iter_section_render_units(sec, ast, block_lookup)):
+            u_children = lu.children if lu is not None else (su.children if su is not None else ())
             if ukind == "letter" and lu is not None:
                 corr = " → ".join(p for p in (lu.metadata.sender_display, lu.metadata.recipient_display) if p)
                 suffix = f": {corr}" if corr else ""
                 lines.append(f"### Letter {lu.sequence_index}{suffix}\n")
-                lines.extend(_md_block_lines(ublks, fn_by_block, allow_legacy_sup=allow_legacy_sup))
-            elif ublks:
                 lines.extend(
-                    _md_block_lines(
+                    md_render_block_lines(
                         ublks,
                         fn_by_block,
+                        children=list(u_children),
+                        heading_base=3,
+                        letter_header_level=4,
+                        allow_legacy_sup=allow_legacy_sup,
+                    )
+                )
+            elif ublks:
+                lines.extend(
+                    md_render_block_lines(
+                        ublks,
+                        fn_by_block,
+                        children=list(u_children),
                         leading_section_title=sec.title_plain if u_idx == 0 else "",
+                        heading_base=2,
+                        letter_header_level=3,
                         allow_legacy_sup=allow_legacy_sup,
                     )
                 )
 
-        if sec_fn_ids:
+        unemitted_sec_fns = [fid for fid in sec_fn_ids if fid in sec_fns and fid not in emitted_fn_ids]
+        if unemitted_sec_fns:
             lines.append("### Notes\n")
-            for fid in sec_fn_ids:
-                if fid in sec_fns:
-                    lines.append(format_markdown_footnote(sec_fns[fid]))
+            for fid in unemitted_sec_fns:
+                emitted_fn_ids.add(fid)
+                lines.append(
+                    format_markdown_footnote(
+                        sec_fns[fid],
+                        inner_footnotes_map=fn_by_block,
+                        allow_legacy_sup=allow_legacy_sup,
+                    )
+                )
             lines.append("")
 
     atomic_write_text(out_path, "\n".join(lines).rstrip() + "\n")
@@ -401,7 +296,7 @@ def _render_tei_inline(
             )
             bucket = queue.get(normalize_note_label(tokens[idx + 1][1])) if is_fn else None
             if bucket:
-                fn = bucket.pop(0)
+                fn = bucket.pop(0) if len(bucket) > 1 else bucket[0]
                 tid = html.escape(fn_anchor_id(fn.footnote_id), quote=True)
                 rid = html.escape(alloc_fnref_id(fn.footnote_id, active_ctx.ref_registry), quote=True)
                 parts.append(f'<ref xml:id="{rid}" type="noteref" target="#{tid}">{html.escape(tokens[idx + 1][1], quote=False)}</ref>')
@@ -565,44 +460,96 @@ def _find_postscript_start(items: list[_DivItem], top_end: int) -> int:
 
 
 def _partition_div_indices(items: list[_DivItem]) -> tuple[int, int, int, int]:
-    h_end = 0
-    while h_end < len(items) and isinstance(items[h_end], BlockIR) and items[h_end].type in _HEAD_TYPES:  # type: ignore[union-attr]
-        h_end += 1
-    top_end = h_end
-    while top_end < len(items) and isinstance(items[top_end], BlockIR) and items[top_end].type in _OPENER_TYPES:  # type: ignore[union-attr]
+    has_common = any(_item_is_common(it) for it in items)
+    top_end = 0
+    top_allowed = _DIV_TOP_TYPES if has_common else _HEAD_TYPES
+    while top_end < len(items) and isinstance(items[top_end], BlockIR) and items[top_end].type in top_allowed:
         top_end += 1
-    if not any(_item_is_common(it) for it in items[top_end:]):
-        start_m = h_end * int(h_end < len(items))
-        return start_m, start_m, len(items), len(items)
+    if not has_common:
+        return top_end, len(items), len(items), len(items)
 
     ps_start = _find_postscript_start(items, top_end)
-    bot_start = ps_start
+    tail_trail = ps_start
+    while (
+        tail_trail > top_end
+        and isinstance(items[tail_trail - 1], BlockIR)
+        and items[tail_trail - 1].type in _TEI_GLOBAL_TRAIL_TYPES
+    ):
+        tail_trail -= 1
+    bot_start = tail_trail
     while (
         bot_start > top_end
         and isinstance(items[bot_start - 1], BlockIR)
-        and items[bot_start - 1].type in _CLOSER_TYPES  # type: ignore[union-attr]
+        and items[bot_start - 1].type in _CLOSER_TYPES
         and any(_item_is_common(it) for it in items[top_end : bot_start - 1])
     ):
         bot_start -= 1
-    return h_end, top_end, bot_start, ps_start
+    return top_end, bot_start, tail_trail, ps_start
+
+
+def _render_tei_top_items(top_items: list[_DivItem], ctx: _TeiCtx) -> list[str]:
+    out: list[str] = []
+    opener_buf: list[BlockIR] = []
+
+    def _flush_opener() -> None:
+        if opener_buf:
+            op_inner = "".join(_render_opener_or_closer_item(it, ctx) for it in opener_buf)
+            out.append(f"<opener>{op_inner}</opener>")
+            opener_buf.clear()
+
+    for it in top_items:
+        assert isinstance(it, BlockIR)
+        if it.type in _OPENER_TYPES:
+            opener_buf.append(it)
+            continue
+        _flush_opener()
+        pb = _tei_pb_if_needed(it, ctx.seen_pb_pages, ctx.used_ids)
+        if it.type == "margin_note":
+            out.append(f'{pb}<note place="margin">{_render_tei_inline(it.tagged_text, ctx.fn_by_block.get(it.block_id), ctx)}</note>')
+        else:
+            rend = _rend_attr(it.alignment)
+            head_txt = _render_tei_inline(
+                it.tagged_text,
+                ctx.fn_by_block.get(it.block_id),
+                ctx,
+                preserve_lb=it.line_breaks_preserved,
+            )
+            out.append(f"{pb}<head{rend}>{head_txt}</head>")
+    _flush_opener()
+    return out
 
 
 def _render_tei_postscript(ps_items: list[_DivItem], ctx: _TeiCtx) -> str:
-    c_start = len(ps_items)
-    while c_start > 1 and isinstance(ps_items[c_start - 1], BlockIR) and ps_items[c_start - 1].type in _CLOSER_TYPES:  # type: ignore[union-attr]
+    trail_start = len(ps_items)
+    while (
+        trail_start > 1
+        and isinstance(ps_items[trail_start - 1], BlockIR)
+        and ps_items[trail_start - 1].type in _TEI_GLOBAL_TRAIL_TYPES
+    ):
+        trail_start -= 1
+    c_start = trail_start
+    while c_start > 1 and isinstance(ps_items[c_start - 1], BlockIR) and ps_items[c_start - 1].type in _CLOSER_TYPES:
         c_start -= 1
     body_parts = _render_tei_common_stream(ps_items[:c_start], ctx)
     closer_xml = ""
-    if c_start < len(ps_items):
-        c_inner = "".join(_render_opener_or_closer_item(it, ctx) for it in ps_items[c_start:] if isinstance(it, BlockIR))
+    if c_start < trail_start:
+        c_inner = "".join(_render_opener_or_closer_item(it, ctx) for it in ps_items[c_start:trail_start] if isinstance(it, BlockIR))
         closer_xml = f"<closer>{c_inner}</closer>"
-    return f"<postscript>{''.join(body_parts)}{closer_xml}</postscript>"
+    trail_parts = _render_tei_common_stream(ps_items[trail_start:], ctx) if trail_start < len(ps_items) else []
+    return f"<postscript>{''.join(body_parts)}{closer_xml}{''.join(trail_parts)}</postscript>"
 
 
-def _enclosure_front_xml(ch: ChildSpan) -> str:
+def _enclosure_front_xml(ch: ChildSpan, inner_blocks: list[BlockIR] | None = None) -> str:
     bits: list[str] = []
     if ch.title:
-        bits.append(ch.title)
+        title_norm = " ".join(ch.title.split()).casefold()
+        head_norms = {
+            " ".join(strip_constrained_tags(b.tagged_text).split()).casefold()
+            for b in (inner_blocks or ())
+            if b.type in _HEAD_TYPES
+        }
+        if title_norm not in head_norms:
+            bits.append(ch.title)
     senders = ", ".join(r.name for r in ch.senders if r.name)
     if senders:
         bits.append(f"From {senders}")
@@ -651,7 +598,7 @@ def _splice_child_spans(
             c_blks.append(visible[idx])
             idx += 1
         inner = _render_tei_div_blocks(c_blks, [], ctx)
-        front_xml = _enclosure_front_xml(ch)
+        front_xml = _enclosure_front_xml(ch, inner_blocks=c_blks)
         items.append(
             _FloatingItem(
                 f'<floatingText type="{html.escape(ch.kind, quote=True)}">{front_xml}<body><div>{inner}</div></body></floatingText>'
@@ -670,24 +617,17 @@ def _render_tei_div_blocks(blocks: list[BlockIR], children: list[ChildSpan], ctx
         return ""
 
     items = _splice_child_spans(visible, children, ctx, id_remap=id_remap)
-    h_end, top_end, bot_start, ps_start = _partition_div_indices(items)
+    top_end, bot_start, tail_trail, ps_start = _partition_div_indices(items)
 
-    out: list[str] = []
-    for h_it in items[:h_end]:
-        assert isinstance(h_it, BlockIR)
-        pb = _tei_pb_if_needed(h_it, ctx.seen_pb_pages, ctx.used_ids)
-        rend = _rend_attr(h_it.alignment)
-        out.append(f"{pb}<head{rend}>{_render_tei_inline(h_it.tagged_text, ctx.fn_by_block.get(h_it.block_id), ctx)}</head>")
-
-    if top_end > h_end:
-        op_inner = "".join(_render_opener_or_closer_item(it, ctx) for it in items[h_end:top_end] if isinstance(it, BlockIR))
-        out.append(f"<opener>{op_inner}</opener>")
-
+    out = _render_tei_top_items(items[:top_end], ctx)
     out.extend(_render_tei_common_stream(items[top_end:bot_start], ctx))
 
-    if ps_start > bot_start:
-        cl_inner = "".join(_render_opener_or_closer_item(it, ctx) for it in items[bot_start:ps_start] if isinstance(it, BlockIR))
+    if tail_trail > bot_start:
+        cl_inner = "".join(_render_opener_or_closer_item(it, ctx) for it in items[bot_start:tail_trail] if isinstance(it, BlockIR))
         out.append(f"<closer>{cl_inner}</closer>")
+
+    if ps_start > tail_trail:
+        out.extend(_render_tei_common_stream(items[tail_trail:ps_start], ctx))
 
     if ps_start < len(items):
         out.append(_render_tei_postscript(items[ps_start:], ctx))
@@ -741,8 +681,10 @@ def _render_tei_footnote(fn: FootnoteItem, nid: str, ctx: _TeiCtx) -> str:
     n_attr = html.escape(fn.label or "*", quote=True)
     paras = split_tagged_paragraphs_balanced(fn.tagged_text)
     orphan = f"[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}] " if fn.is_orphan else ""
+    inner_fns = [f for bid in fn.block_ids for f in ctx.fn_by_block.get(bid, ()) if f.footnote_id != fn.footnote_id]
+    fn_queue = _build_tei_callout_queue(inner_fns)
     p_xml = "".join(
-        f"<p>{orphan if i == 0 else ''}{_render_tei_inline(p_txt, None, ctx)}</p>"
+        f"<p>{orphan if i == 0 else ''}{_render_tei_inline(p_txt, None, ctx, callout_queue=fn_queue)}</p>"
         for i, p_txt in enumerate(paras)
     )
     return f'<note place="foot" xml:id="{html.escape(nid, quote=True)}" n="{n_attr}">{p_xml}</note>'

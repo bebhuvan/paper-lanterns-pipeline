@@ -11,6 +11,8 @@ from __future__ import annotations
 import datetime
 import re
 import unicodedata
+from collections import Counter
+from collections.abc import Iterable
 
 _YEAR_RE = re.compile(r"^\d{4}$")
 _YEAR_MONTH_RE = re.compile(r"^(\d{4})-(\d{2})$")
@@ -164,7 +166,43 @@ ELLIPSIS = "…"
 _SENTENCE_END_RE = re.compile(r"[.!?](?=\s+[\"“‘(\[]*\S)")
 _CLAUSE_BREAK_RE = re.compile(r"\s*(?:[,;:]|—|–|\s-\s)\s*")
 _SPACE_RE = re.compile(r"\s+")
-_HEADING_LABEL_LINE_RE = re.compile(r"^(?:[^\W\d_]+\.?\s+)?[(\[]?(?:\d{1,4}[a-z]?|[IVXLCDM]{1,9})[.)\]]?$")
+_LOWER_ROMAN_PAT = r"(?=[ivxlcdm])m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
+_HEADING_LABEL_NUM_PAT = (
+    rf"(?:\d{{1,4}}(?:\s*[a-z])?(?:\s*\([0-9ivxlcdm]+\.?\)?)?|[IVXLCDM]{{1,15}}|{_LOWER_ROMAN_PAT})"
+)
+_HEADING_LABEL_LINE_RE = re.compile(
+    rf"^(?:[^\W\d_]+\.?\s+)?[(\[]?{_HEADING_LABEL_NUM_PAT}(?:\s*&\s*{_HEADING_LABEL_NUM_PAT})?\.?[.)\]]*$"
+)
+_TRAIL_CLIP_CHARS = " \t,;:.!?-([“‘«"
+_CORPUS_WORD_DOT_RE = re.compile(r"(?<![^\W\d_])([^\W\d_]{2,})(\.)?(?![^\W\d_])")
+
+
+def detect_corpus_abbreviations(texts: Iterable[str], *, min_dot_count: int = 3) -> frozenset[str]:
+    """Identify capitalized 4..6-char tokens attested only with a trailing period across the volume."""
+    dot_counts: Counter[str] = Counter()
+    bare_counts: Counter[str] = Counter()
+    for text in texts:
+        for m in _CORPUS_WORD_DOT_RE.finditer(text):
+            word, dot = m.group(1), m.group(2)
+            if dot:
+                dot_counts[word] += 1
+            else:
+                bare_counts[word] += 1
+    return frozenset(
+        word
+        for word, count in dot_counts.items()
+        if count >= min_dot_count and bare_counts[word] == 0 and word[0].isupper() and 4 <= len(word) <= 6
+    )
+
+
+def _strip_clipped_tail(text: str, minimum: int = 20) -> str:
+    cleaned = text.rstrip(_TRAIL_CLIP_CHARS)
+    for op, cl in (("(", ")"), ("[", "]")):
+        if cleaned.count(op) > cleaned.count(cl):
+            idx = cleaned.rfind(op)
+            if idx >= minimum:
+                cleaned = cleaned[:idx].rstrip(_TRAIL_CLIP_CHARS)
+    return cleaned
 
 
 def format_letter_heading_lines(lines: list[str], fallback_label: str | None = None) -> str:
@@ -193,24 +231,33 @@ def _starts_with_upper_after(text: str, idx: int) -> bool:
     return bool(rest and rest[0].isupper())
 
 
-def opening_headline(text: str, limit: int = 90, minimum: int = 20) -> str:
+def opening_headline(
+    text: str,
+    limit: int = 90,
+    minimum: int = 20,
+    *,
+    abbreviations: frozenset[str] = frozenset(),
+) -> str:
     """The letter's own opening words: the first sentence if it fits, else up to a clause break, else whole words.
 
-    A full stop after a short word ("Mme.", "N.") is not taken as a sentence end, so initials never cut a name.
+    A full stop after a short token ("Mme.", "N.") or corpus-attested abbreviation ("Prof.") is not a sentence end.
     """
     flat = _normalise(text)
     if len(flat) <= limit:
         return flat
     for m in _SENTENCE_END_RE.finditer(flat, 0, limit + 1):
+        word_tok = _word_before(flat, m.start()).strip("\"“”‘’()[]")
+        is_attested_abbr = flat[m.start()] == "." and word_tok in abbreviations
         if (
             m.end() >= minimum
             and _starts_with_upper_after(flat, m.end())
-            and len(_word_before(flat, m.start()).strip("\"“”‘’()[]")) >= 4
+            and len(word_tok) >= 4
+            and not is_attested_abbr
         ):
             return flat[: m.end()]
     breaks = [m.start() for m in _CLAUSE_BREAK_RE.finditer(flat, 0, limit) if m.start() >= minimum]
     if breaks:
-        return flat[: breaks[-1]].rstrip() + ELLIPSIS
+        return _strip_clipped_tail(flat[: breaks[-1]], minimum) + ELLIPSIS
     return clip_words(flat, limit)
 
 
@@ -220,7 +267,7 @@ def clip_words(text: str, limit: int = 155) -> str:
     if len(flat) <= limit:
         return flat
     cut = flat.rfind(" ", 0, limit)
-    return flat[: cut if cut > 0 else limit].rstrip(" ,;:—–-") + ELLIPSIS
+    return _strip_clipped_tail(flat[: cut if cut > 0 else limit], min(20, limit // 2)) + ELLIPSIS
 
 
 def letter_page_title(sender: str, recipient: str, date_display: str) -> str:

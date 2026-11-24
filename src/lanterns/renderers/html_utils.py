@@ -295,7 +295,7 @@ def _render_single_line_html(
             norm_lbl = _normalize_note_label(sup_txt)
             bucket = callout_queue.get(norm_lbl)
             if bucket:
-                fn = bucket.pop(0)
+                fn = bucket.pop(0) if len(bucket) > 1 else bucket[0]
                 out.append(_format_fnref_html(fn.footnote_id, sup_txt, ref_registry, epub=epub))
                 idx += 3
                 continue
@@ -429,11 +429,25 @@ def collect_section_footnotes(section: Any, ast: Any) -> tuple[list[str], dict[s
     return ordered_ids, {fid: ast.footnotes[fid] for fid in ordered_ids if fid in ast.footnotes}
 
 
-def format_markdown_footnote(fn: FootnoteItem, *, include_orphan_prefix: bool = True) -> str:
+def format_markdown_footnote(
+    fn: FootnoteItem,
+    *,
+    include_orphan_prefix: bool = True,
+    inner_footnotes_map: dict[str, list[FootnoteItem]] | None = None,
+    allow_legacy_sup: bool = True,
+) -> str:
     """Format a single or multi-paragraph `FootnoteItem` as valid CommonMark `[^{id}]:` with 4-space continuation indent."""
     orphan = f"[Unlinked note, p. {fn.origin_folio or fn.origin_page}] " if (include_orphan_prefix and fn.is_orphan) else ""
-    paras = [render_inline_markdown(p) for p in split_tagged_paragraphs_balanced(fn.tagged_text)]
-    indented_paras = ["\n    ".join(p.splitlines()) for p in paras if p.strip()] or [render_inline_markdown(fn.tagged_text)]
+    ref_map = inner_footnotes_map or {}
+    inner_fns = [f for bid in fn.block_ids for f in ref_map.get(bid, ()) if f.footnote_id != fn.footnote_id]
+    fn_queue = build_md_callout_queue(inner_fns)
+    paras = [
+        render_inline_markdown(p, callout_queue=fn_queue, allow_legacy_sup=allow_legacy_sup)
+        for p in split_tagged_paragraphs_balanced(fn.tagged_text)
+    ]
+    indented_paras = ["\n    ".join(p.splitlines()) for p in paras if p.strip()] or [
+        render_inline_markdown(fn.tagged_text, inner_fns, allow_legacy_sup=allow_legacy_sup)
+    ]
     first = f"[^{fn.footnote_id}]: ({fn.label}) {orphan}{indented_paras[0]}"
     return "\n\n    ".join([first, *indented_paras[1:]])
 
@@ -441,8 +455,9 @@ def format_markdown_footnote(fn: FootnoteItem, *, include_orphan_prefix: bool = 
 def format_markdown_block(text_md: str, prefix: str, *, preserve_line_breaks: bool = False) -> str:
     """Format a Markdown block safely under ATX headings (`#`), blockquotes (`>`), or plain prose."""
     if "#" in prefix:
-        one_line = " ".join(line.strip() for line in text_md.splitlines() if line.strip())
-        return f"{prefix}{one_line}\n"
+        lines = [line.strip() for line in text_md.splitlines() if line.strip()]
+        joined = "<br />".join(lines) if preserve_line_breaks else " ".join(lines)
+        return f"{prefix}{joined}\n"
     if prefix == "> ":
         sep = "  \n> " if preserve_line_breaks else "\n> "
         return f"> {sep.join(text_md.split(chr(10)))}\n"
@@ -508,7 +523,7 @@ def render_inline_markdown(
         )
         bucket = fn_queue.get(_normalize_note_label(tokens[idx + 1][1])) if is_fn else None
         if bucket:
-            out.append(f"[^{bucket.pop(0)}]")
+            out.append(f"[^{bucket.pop(0) if len(bucket) > 1 else bucket[0]}]")
             idx += 3
             continue
         if kind == "text":
@@ -1243,22 +1258,19 @@ def render_footnotes_apparatus_html(
     allow_legacy_sup: bool = True,
 ) -> str:
     """Render DPUB-ARIA 1.1 compliant bidirectional `#fn-...` <-> `#fnref-...` multi-paragraph apparatus."""
-    items_out: list[str] = []
+    inner_fn_map = footnotes_by_block_map(footnotes_map)
+    pre_rendered: list[tuple[FootnoteItem, list[str]]] = []
     for fid in dict.fromkeys(footnote_ids):
         fn = footnotes_map.get(fid)
         if fn is None:
             continue
-        dom_id = html.escape(fn_anchor_id(fn.footnote_id), quote=True)
-        lbl_esc = html.escape(fn.label or "*", quote=False)
-        orphan_badge = (
-            f'<span class="fn-orphan-tag">[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}]</span> '
-            if fn.is_orphan
-            else ""
-        )
         raw_paras = [p for p in split_tagged_paragraphs_balanced(fn.tagged_text) if p.strip()] or [fn.tagged_text]
+        inner_fns = [f for bid in fn.block_ids for f in inner_fn_map.get(bid, ()) if f.footnote_id != fn.footnote_id]
+        fn_queue = _build_callout_queue(inner_fns)
         rendered_paras = [
             render_inline_html(
                 p,
+                callout_queue=fn_queue,
                 available_footnotes=footnotes_map,
                 ref_registry=ref_registry,
                 seen_page_ids=seen_page_ids,
@@ -1270,6 +1282,17 @@ def render_footnotes_apparatus_html(
             )
             for p in raw_paras
         ]
+        pre_rendered.append((fn, rendered_paras))
+
+    items_out: list[str] = []
+    for fn, rendered_paras in pre_rendered:
+        dom_id = html.escape(fn_anchor_id(fn.footnote_id), quote=True)
+        lbl_esc = html.escape(fn.label or "*", quote=False)
+        orphan_badge = (
+            f'<span class="fn-orphan-tag">[Unlinked note, p. {html.escape(fn.origin_folio or str(fn.origin_page))}]</span> '
+            if fn.is_orphan
+            else ""
+        )
         refs = ref_registry.get(fn.footnote_id) or []
         backlinks = "".join(
             f' <a class="fn-backlink" role="doc-backlink" href="#{html.escape(r, quote=True)}" '

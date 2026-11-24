@@ -636,8 +636,8 @@ def test_markdown_multiline_headings_blockquotes_and_list_items(tmp_path: Path) 
 
     md_text = (ed_dir / "markdown" / "multiline-md-book.md").read_text(encoding="utf-8")
     assert "## PART ONE RECORDS\n" in md_text
-    assert "### ORDER FOR THE INSERTION OF AN INTERCALARY MONTH IN THE CALENDAR.\n" in md_text
-    assert "### **PART ONE DOCUMENTS**\n" in md_text
+    assert "#### ORDER FOR THE INSERTION OF<br />AN INTERCALARY MONTH<br />IN THE CALENDAR.\n" in md_text
+    assert "##### **PART ONE<br />DOCUMENTS**\n" in md_text
     assert "\nAN INTERCALARY MONTH" not in md_text
     assert "\nDOCUMENTS**" not in md_text
     assert "> Quoted line one  \n> Quoted line two\n" in md_text
@@ -645,8 +645,8 @@ def test_markdown_multiline_headings_blockquotes_and_list_items(tmp_path: Path) 
     assert "- Item one line one  \n  Item one line two\n" in md_text
 
     ltr_md = (ed_dir / "letters" / f"{ast.letters[0].slug}.md").read_text(encoding="utf-8")
-    assert "# ORDER FOR THE INSERTION OF AN INTERCALARY MONTH IN THE CALENDAR.\n" in ltr_md
-    assert "## **PART ONE DOCUMENTS**\n" in ltr_md
+    assert "# ORDER FOR THE INSERTION OF<br />AN INTERCALARY MONTH<br />IN THE CALENDAR.\n" in ltr_md
+    assert "### **PART ONE<br />DOCUMENTS**\n" in ltr_md
     assert "> Quoted line one  \n> Quoted line two\n" in ltr_md
     assert "> Epigraph line one  \n> Epigraph line two\n" in ltr_md
 

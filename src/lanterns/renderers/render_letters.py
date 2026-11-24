@@ -13,16 +13,14 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from lanterns.core.display_text import format_letter_heading_lines
+from lanterns.core.display_text import clip_words, format_letter_heading_lines
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit
-from lanterns.core.tags import book_uses_numeric_fnref
+from lanterns.core.tags import book_uses_numeric_fnref, split_tagged_lines_balanced, strip_footnote_callouts_plain
 from lanterns.renderers.html_utils import (
     EDITORIAL_SHARED_CSS,
     READER_STRICT_CSP,
     atomic_write_json,
     atomic_write_text,
-    build_md_callout_queue,
-    coalesce_continued_blocks,
     fold_diacritics_for_search,
     footnotes_by_block_map,
     format_markdown_block,
@@ -38,6 +36,7 @@ from lanterns.renderers.html_utils import (
     sanitize_xml_id,
     strip_constrained_tags,
 )
+from lanterns.renderers.markdown_utils import md_render_block_lines
 from lanterns.renderers.render_book_web import (
     READER_JS,
     build_folio_to_page_map,
@@ -50,8 +49,8 @@ _index_blocks_by_id = index_ast_blocks
 
 
 def _letter_header_label(letter: LetterUnit) -> str:
-    raw = strip_constrained_tags(letter.metadata.header_tagged or "")
-    return format_letter_heading_lines(raw.splitlines(), letter.metadata.letter_number_label)
+    raw_lines = [strip_footnote_callouts_plain(x) for x in split_tagged_lines_balanced(letter.metadata.header_tagged or "")]
+    return format_letter_heading_lines(raw_lines, letter.metadata.letter_number_label)
 
 
 def _letter_display_title(letter: LetterUnit) -> str:
@@ -108,32 +107,16 @@ def _render_letter_markdown(
             lines.append(format_markdown_block(md_p, "> ").rstrip("\n"))
         lines.append("")
 
-    merged_blocks, fn_by_blk = coalesce_continued_blocks(letter.blocks, fn_by_blk, include_folio_tokens=False)
-    md_prefix = {"letter_header": "# ", "heading": "## ", "blockquote": "> ", "epigraph": "> "}
-    for blk in merged_blocks:
-        if blk.type == "table_row":
-            row_queue = build_md_callout_queue(fn_by_blk.get(blk.block_id))
-            raw_parts = [c.text for c in (blk.cells or ())] or blk.tagged_text.split("|")
-            cells_md = [
-                _inline_markdown(p, callout_queue=row_queue, allow_legacy_sup=allow_legacy_sup).replace("\n", " ").strip()
-                for p in raw_parts
-            ]
-            lines.append("| " + " | ".join(cells_md) + " |\n")
-            continue
-        text_md = _inline_markdown(blk.tagged_text, fn_by_blk.get(blk.block_id), allow_legacy_sup=allow_legacy_sup)
-        if blk.type == "ornamental_break":
-            lines.append("* * *\n")
-        elif blk.type == "margin_note":
-            lines.append(f"> *[Margin: {text_md.replace(chr(10), ' ')}]*\n")
-        else:
-            pref = md_prefix.get(blk.type, "")
-            lines.append(
-                format_markdown_block(
-                    text_md,
-                    pref,
-                    preserve_line_breaks=blk.line_breaks_preserved or blk.type == "verse",
-                )
-            )
+    lines.extend(
+        md_render_block_lines(
+            letter.blocks,
+            fn_by_blk,
+            children=letter.children,
+            heading_base=1,
+            letter_header_level=1,
+            allow_legacy_sup=allow_legacy_sup,
+        )
+    )
 
     foll_blocks = [block_lookup[bid] for bid in letter.following_editorial_block_ids if bid in block_lookup]
     if foll_blocks:
@@ -147,7 +130,14 @@ def _render_letter_markdown(
         lines.append("## Notes\n")
         for fid in letter.footnote_ids:
             if fid in ltr_fns:
-                lines.append(format_markdown_footnote(ltr_fns[fid], include_orphan_prefix=False))
+                lines.append(
+                    format_markdown_footnote(
+                        ltr_fns[fid],
+                        include_orphan_prefix=True,
+                        inner_footnotes_map=fn_by_blk,
+                        allow_legacy_sup=allow_legacy_sup,
+                    )
+                )
         lines.append("")
     return "\n".join(lines)
 
@@ -654,7 +644,7 @@ def render_letters_edition(
             f"{html.escape(corr_cell)}</a></td>"
             f'<td>{html.escape(ltr.metadata.dateline_plain or "—")}</td>'
             f'<td>{html.escape(", ".join(ltr.metadata.languages) or "—")}</td>'
-            f"<td>{html.escape(ltr.metadata.incipit[:90])}</td>"
+            f"<td>{html.escape(clip_words(ltr.metadata.incipit, 90))}</td>"
             f"<td>p. {html.escape(ltr.start_folio or str(ltr.start_page))}</td></tr>"
         )
 

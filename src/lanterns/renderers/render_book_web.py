@@ -13,8 +13,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from lanterns.core.display_text import clip_words, format_letter_heading_lines
 from lanterns.core.models import BlockIR, BookSection, CollectionAST, FootnoteItem
-from lanterns.core.tags import book_uses_numeric_fnref
+from lanterns.core.tags import book_uses_numeric_fnref, split_tagged_lines_balanced, strip_footnote_callouts_plain
 from lanterns.renderers.html_utils import (
     EDITORIAL_SHARED_CSS,
     READER_STRICT_CSP,
@@ -402,13 +403,18 @@ def _render_landing_page(
             ((has_letters_edition, f'<a href="../letters/{html.escape(ltr.slug, quote=True)}.html">Letter Page</a>'),)
         )
         fol = html.escape(ltr.start_folio or str(ltr.start_page))
-        sender = html.escape(ltr.metadata.sender_display or "—")
-        recipient = html.escape(ltr.metadata.recipient_display or "—")
+        sender = ltr.metadata.sender_display
+        recipient = ltr.metadata.recipient_display
+        if sender or recipient:
+            corr_txt = f"{sender or '—'} → {recipient or '—'}"
+        else:
+            raw_hdr = [strip_footnote_callouts_plain(x) for x in split_tagged_lines_balanced(ltr.metadata.header_tagged or "")]
+            corr_txt = format_letter_heading_lines(raw_hdr, ltr.metadata.letter_number_label) or f"Letter #{ltr.sequence_index}"
         dateline = html.escape(ltr.metadata.dateline_plain or "—")
-        incipit = html.escape(ltr.metadata.incipit[:90])
+        incipit = html.escape(clip_words(ltr.metadata.incipit, 90))
         letter_rows.append(
             f"<tr><td>{ltr.sequence_index}</td>"
-            f'<td><a href="{in_book_href}">{sender} → {recipient}</a></td>'
+            f'<td><a href="{in_book_href}">{html.escape(corr_txt)}</a></td>'
             f"<td>{dateline}</td><td>p. {fol}</td><td>{incipit}</td><td>{standalone_cell}</td></tr>"
         )
 
