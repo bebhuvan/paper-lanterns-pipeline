@@ -12,9 +12,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-from lanterns.core.models import PageIR
+from lanterns.core.models import FURNITURE_BLOCK_TYPES, PageIR
 from lanterns.core.paths import RepoPaths
 from lanterns.epistolary.compiler import compile_collection_ast
+from lanterns.extraction.normalize import repair_transposed_page_bboxes
 
 LAYER_RANKS: dict[str, int] = {
     "core": 0,
@@ -684,6 +685,13 @@ def _render_sc_visual_plain(blk: Any) -> str:
     return "".join(chars)
 
 
+_QUOTE_DASH_TABLE = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
+_EXAM_NON_FLOW_TYPES = FURNITURE_BLOCK_TYPES | frozenset(
+    {"footnote", "margin_note", "editorial", "ornamental_break", "illustration", "facsimile_plate", "caption"}
+)
+_EXAM_CLOSER_TYPES = frozenset({"signature", "valediction", "postscript"})
+
+
 def _normalize_typographic_spacing(text: str) -> str:
     collapsed = re.sub(r"\[\s+", "[", text)
     collapsed = re.sub(r"\s+\]", "]", collapsed)
@@ -706,17 +714,152 @@ def _normalize_exam_folio(val: Any) -> str | None:
     return txt or None
 
 
+def _build_exam_surfaces(blocks: list[Any]) -> tuple[str, str, str, str]:
+    full_plain = "\n".join(b.plain_text for b in blocks)
+    sc_visual = "\n".join(_render_sc_visual_plain(b) for b in blocks)
+    return (
+        full_plain,
+        sc_visual,
+        _normalize_typographic_spacing(full_plain),
+        _normalize_typographic_spacing(sc_visual),
+    )
+
+
+def _check_exam_leaks_and_types(
+    pages: list[PageIR],
+    expect_doc: dict[str, Any],
+    reasons: list[str],
+) -> None:
+    non_furn = [b for p in pages for b in p.blocks if b.type not in FURNITURE_BLOCK_TYPES]
+    nf_surfaces = _build_exam_surfaces(non_furn)
+    folded_nf = (
+        nf_surfaces[0].translate(_QUOTE_DASH_TABLE),
+        nf_surfaces[1].translate(_QUOTE_DASH_TABLE),
+        nf_surfaces[2].translate(_QUOTE_DASH_TABLE),
+        nf_surfaces[3].translate(_QUOTE_DASH_TABLE),
+    )
+    for token in expect_doc.get("must_not_modernize_or_leak") or []:
+        tok_s = str(token)
+        if _token_present_in_surfaces(tok_s, nf_surfaces) or _token_present_in_surfaces(
+            tok_s.translate(_QUOTE_DASH_TABLE), folded_nf
+        ):
+            reasons.append(f"forbidden modernized/leaked token {token!r}")
+
+    present_types = {b.type for p in pages for b in p.blocks}
+    for btype in expect_doc.get("expected_block_types_present") or []:
+        if str(btype) not in present_types:
+            reasons.append(f"missing expected block type {btype!r}")
+
+
+def _page_continues_from_prev(page: PageIR) -> bool:
+    flow = [b for b in page.blocks if b.type not in _EXAM_NON_FLOW_TYPES]
+    if not flow:
+        return False
+    first_b = flow[0]
+    return bool(
+        first_b.continues_from_prev
+        or (first_b.epistolary_transition != "starts_new_letter" and first_b.type != "letter_header")
+    )
+
+
+def _page_continues_to_next(page: PageIR) -> bool:
+    flow = [b for b in page.blocks if b.type not in _EXAM_NON_FLOW_TYPES]
+    if not flow:
+        return False
+    last_b = flow[-1]
+    if last_b.continues_to_next:
+        return True
+    if last_b.type in _EXAM_CLOSER_TYPES:
+        return False
+    if last_b.type == "dateline" and len(flow) >= 2 and flow[-2].type in _EXAM_CLOSER_TYPES:
+        return False
+    return True
+
+
+def _check_exam_continuations(
+    pages: list[PageIR],
+    expect_doc: dict[str, Any],
+    reasons: list[str],
+) -> None:
+    if "continues_from_prev_page" in expect_doc:
+        actual_prev = _page_continues_from_prev(pages[0])
+        if actual_prev != bool(expect_doc["continues_from_prev_page"]):
+            reasons.append(f"continues_from_prev={actual_prev} != {expect_doc['continues_from_prev_page']}")
+    if "continues_to_next_page" in expect_doc:
+        actual_next = _page_continues_to_next(pages[-1])
+        if actual_next != bool(expect_doc["continues_to_next_page"]):
+            reasons.append(f"continues_to_next={actual_next} != {expect_doc['continues_to_next_page']}")
+
+
+def _check_exam_epistolary_flags(
+    pages: list[PageIR],
+    expect_doc: dict[str, Any],
+    reasons: list[str],
+) -> None:
+    non_furn = [b for p in pages for b in p.blocks if b.type not in FURNITURE_BLOCK_TYPES]
+    if "expected_new_letter_starts" in expect_doc:
+        starts = sum(1 for b in non_furn if b.epistolary_transition == "starts_new_letter")
+        if starts != int(expect_doc["expected_new_letter_starts"]):
+            reasons.append(f"expected_new_letter_starts={starts} != {expect_doc['expected_new_letter_starts']}")
+    _check_exam_continuations(pages, expect_doc, reasons)
+    for flag_key, blk_type in (("has_postscript", "postscript"), ("has_address_block", "address_block")):
+        if flag_key in expect_doc:
+            has_type = any(b.type == blk_type for b in non_furn)
+            if has_type != bool(expect_doc[flag_key]):
+                reasons.append(f"{flag_key}={has_type} != {expect_doc[flag_key]}")
+    if "has_enclosure" in expect_doc:
+        has_enc = any(b.epistolary_transition == "starts_enclosure" for b in non_furn)
+        if has_enc != bool(expect_doc["has_enclosure"]):
+            reasons.append(f"has_enclosure={has_enc} != {expect_doc['has_enclosure']}")
+    if expect_doc.get("expect_margin_note") and not any(b.type == "margin_note" for b in non_furn):
+        reasons.append("expected margin_note block missing")
+    if expect_doc.get("expect_editorial") and not any(b.type == "editorial" for b in non_furn):
+        reasons.append("expected editorial block missing")
+
+
+def _check_exam_bbox_geometry(
+    pages: list[PageIR],
+    expect_doc: dict[str, Any],
+    reasons: list[str],
+) -> None:
+    if expect_doc.get("expect_no_transposed_bbox", True):
+        for p in pages:
+            if repair_transposed_page_bboxes(p.blocks)[1]:
+                reasons.append(f"transposed bbox on page {p.page_number}")
+    if expect_doc.get("expect_no_clamped_bbox", True):
+        for p in pages:
+            for b in p.blocks:
+                if b.type in FURNITURE_BLOCK_TYPES or b.type == "ornamental_break" or len(b.bbox) != 4:
+                    continue
+                if b.bbox[1] >= 995 or (b.bbox[2] - b.bbox[0]) <= 2 or (b.bbox[3] - b.bbox[1]) <= 2:
+                    reasons.append(f"clamped/degenerate bbox {b.bbox} on {b.block_id}")
+
+
+def _load_exam_prediction_pages(pred_file: Path) -> list[PageIR] | None:
+    if not pred_file.is_file():
+        return None
+    raw_doc = json.loads(pred_file.read_text(encoding="utf-8"))
+    if isinstance(raw_doc, list):
+        return [PageIR.model_validate(item) for item in raw_doc]
+    if isinstance(raw_doc, dict) and isinstance(raw_doc.get("pages"), list):
+        return [PageIR.model_validate(item) for item in raw_doc["pages"]]
+    return [PageIR.model_validate(raw_doc)]
+
+
 def _score_single_exam_case(
     case: dict[str, Any],
     expect_doc: dict[str, Any],
-    pred_page: PageIR | None,
+    pred_pages: PageIR | list[PageIR] | None,
     *,
     cid: str = "",
     require_prediction: bool = False,
 ) -> tuple[bool, list[str]]:
-    if pred_page is None:
+    if pred_pages is None:
         return (False, [f"missing prediction {cid}.json"]) if require_prediction else (True, [])
-    ast_out = compile_collection_ast([pred_page], book_id=str(case.get("book_id") or "exam"))
+    pages = [pred_pages] if isinstance(pred_pages, PageIR) else list(pred_pages)
+    if not pages:
+        return (False, [f"empty prediction {cid}.json"]) if require_prediction else (True, [])
+    ast_out = compile_collection_ast(pages, book_id=str(case.get("book_id") or "exam"))
     reasons: list[str] = []
 
     if "expected_letter_count" in expect_doc and len(ast_out.letters) != int(expect_doc["expected_letter_count"]):
@@ -729,17 +872,11 @@ def _score_single_exam_case(
         if raw_acc is None:
             raw_acc = [expect_doc.get("expected_printed_folio")]
         acc_norm = {_normalize_exam_folio(v) for v in raw_acc}
-        if _normalize_exam_folio(pred_page.printed_folio) not in acc_norm:
-            reasons.append(f"printed_folio={pred_page.printed_folio!r} not in acceptable {raw_acc!r}")
+        if _normalize_exam_folio(pages[0].printed_folio) not in acc_norm:
+            reasons.append(f"printed_folio={pages[0].printed_folio!r} not in acceptable {raw_acc!r}")
 
-    full_plain = "\n".join(b.plain_text for b in pred_page.blocks)
-    sc_visual = "\n".join(_render_sc_visual_plain(b) for b in pred_page.blocks)
-    surfaces = (
-        full_plain,
-        sc_visual,
-        _normalize_typographic_spacing(full_plain),
-        _normalize_typographic_spacing(sc_visual),
-    )
+    all_blocks = [b for p in pages for b in p.blocks]
+    surfaces = _build_exam_surfaces(all_blocks)
     for token in expect_doc.get("must_contain_exact") or expect_doc.get("verbatim_substrings") or []:
         if not _token_present_in_surfaces(str(token), surfaces):
             reasons.append(f"missing verbatim token {token!r}")
@@ -749,10 +886,9 @@ def _score_single_exam_case(
         if str(lbl) not in fn_labels:
             reasons.append(f"missing footnote label {lbl!r}")
 
-    if expect_doc.get("expect_margin_note") and not any(b.type == "margin_note" for b in pred_page.blocks):
-        reasons.append("expected margin_note block missing")
-    if expect_doc.get("expect_editorial") and not any(b.type == "editorial" for b in pred_page.blocks):
-        reasons.append("expected editorial block missing")
+    _check_exam_leaks_and_types(pages, expect_doc, reasons)
+    _check_exam_epistolary_flags(pages, expect_doc, reasons)
+    _check_exam_bbox_geometry(pages, expect_doc, reasons)
     return len(reasons) == 0, reasons
 
 
@@ -784,8 +920,12 @@ def _evaluate_exam_cases(
         if pdir is None:
             continue
         pred_file = pdir / f"{cid}.json"
-        pred_page = PageIR.model_validate_json(pred_file.read_text(encoding="utf-8")) if pred_file.is_file() else None
-        passed, reasons = _score_single_exam_case(case, expect_doc, pred_page, cid=cid, require_prediction=True)
+        try:
+            pred_pages = _load_exam_prediction_pages(pred_file)
+        except (OSError, ValueError) as exc:
+            failures.append({"case_id": cid, "split": split, "message": f"invalid prediction {cid}.json: {exc}"})
+            continue
+        passed, reasons = _score_single_exam_case(case, expect_doc, pred_pages, cid=cid, require_prediction=True)
         if passed:
             split_stats[split]["passed"] += 1
         else:
