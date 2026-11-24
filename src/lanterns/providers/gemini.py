@@ -1,7 +1,7 @@
 """Native Google GenAI SDK (`google-genai >= 3.2.0`) adapter.
 
 Supports:
-  - Current 2026 models (`gemini-4-hydrogen`, `gemini-4-argon`, `gemini-4-carbon`,
+  - Current 2026 models (`gemini-4-hydrogen`, `gemini-4-carbon`,
     `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-decision-1`)
   - Both `generate_content` (`v1alpha`) and `Interactions API` (`client.interactions.create` on `v1`)
   - `Decisions API` (`client.decisions.create` with `models/gemini-decision-1` on `v1beta`)
@@ -99,7 +99,7 @@ def validate_gemini_model_name(model: str) -> str:
     if low.startswith(_DEPRECATED_GEMINI_PREFIXES):
         raise ValueError(
             f"Deprecated Gemini model {model!r} is forbidden; use gemini-3.8-flash, gemini-3.6-flash, "
-            "gemini-3.5-flash-lite, gemini-4-hydrogen, gemini-4-argon, gemini-4-carbon, or gemini-decision-1."
+            "gemini-3.5-flash-lite, gemini-4-hydrogen, gemini-4-carbon, or gemini-decision-1."
         )
     return clean
 
@@ -309,6 +309,9 @@ class GeminiProvider:
         }
         if gen_cfg:
             kwargs["generation_config"] = gen_cfg
+        service_tier = normalize_service_tier(request.settings.get("service_tier"))
+        if service_tier:
+            kwargs["service_tier"] = service_tier
         if request.settings.get("system_instruction"):
             kwargs["system_instruction"] = str(request.settings["system_instruction"])
         schema_obj = request.schema_dict or (load_schema(request.schema_name) if request.schema_name else None)
@@ -325,7 +328,8 @@ class GeminiProvider:
     ) -> ProviderResult:
         raw = interaction.model_dump(mode="json") if hasattr(interaction, "model_dump") else {}
         status = str(getattr(interaction, "status", raw.get("status", "")) or "")
-        prov = _interaction_provenance(self.pricing_family, self.model, raw, status, started)
+        service_tier = normalize_service_tier(request.settings.get("service_tier"))
+        prov = _interaction_provenance(self.pricing_family, self.model, raw, status, started, service_tier=service_tier)
         if "recitation" in status.lower():
             return ProviderError(ProviderErrorKind.RECITATION, f"Interaction halted: {status}", raw_response=raw, provenance=prov)
         if status.lower() == "incomplete":
@@ -839,19 +843,35 @@ def _exception_kind(exc: Exception) -> ProviderErrorKind:
 
 
 def _interaction_provenance(
-    pricing_family: str, model: str, raw: dict[str, Any], status: str, started: float
+    pricing_family: str,
+    model: str,
+    raw: dict[str, Any],
+    status: str,
+    started: float,
+    *,
+    service_tier: str | None = None,
 ) -> dict[str, Any]:
     usage = raw.get("usage") or {}
     in_tok = int(usage.get("total_input_tokens", usage.get("input_tokens")) or 0)
     cached_tok = int(usage.get("total_cached_tokens", usage.get("cached_input_tokens")) or 0)
     out_tok = int(usage.get("total_output_tokens", usage.get("output_tokens")) or 0)
     thought_tok = int(usage.get("total_thought_tokens", usage.get("thoughts_tokens")) or 0)
-    cost = estimate_cost_usd(pricing_family, model, in_tok, out_tok, thought_tok, cached_input_tokens=cached_tok)
+    eff_tier = service_tier or "standard"
+    cost = estimate_cost_usd(
+        pricing_family,
+        model,
+        in_tok,
+        out_tok,
+        thought_tok,
+        cached_input_tokens=cached_tok,
+        service_tier=eff_tier,
+    )
     return {
         "provider": "gemini",
         "model": model,
         "harness": "sdk_interactions_v1",
         "api_version": "v1",
+        "service_tier": eff_tier,
         "finish_reason": status,
         "input_tokens": in_tok,
         "cached_input_tokens": cached_tok,

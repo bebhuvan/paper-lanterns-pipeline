@@ -603,8 +603,8 @@ def _arbitrate_boundary_targets(
                         "type": "noul",
                         "instructions": "Does a distinct new top-level letter begin at the candidate block (rather than an enclosure or continuation)?",
                         "criteria": {
-                            "yes": "Begins a distinct new top-level letter, postcard, or dispatch.",
-                            "no": "Continues the preceding letter or opens an inner enclosure/editorial bridge.",
+                            "true_description": "Begins a distinct new top-level letter, postcard, or dispatch.",
+                            "false_description": "Continues the preceding letter or opens an inner enclosure/editorial bridge.",
                         },
                     }
                 },

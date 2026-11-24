@@ -690,7 +690,7 @@ class TestStageB2ProvidersRouterAndBatch:
         decoded = Image.open(io.BytesIO(base64.b64decode(blk["source"]["data"]))).convert("L")
         assert decoded.getpixel((52, 60)) == 17, "Lossy WebP altered exact pixel intensity!"
 
-        # 2. Anthropic client reuse + batch omits 5-min ephemeral cache_control by default
+        # 2. Anthropic client reuse + batch inherits enable_context_cache and respects enable_batch_context_cache=False
         ap = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-ant-test")
         c1 = ap._get_client(60.0)
         c2 = ap._get_client(60.0)
@@ -700,8 +700,16 @@ class TestStageB2ProvidersRouterAndBatch:
         req = ProviderRequest(prompt="Prompt text", schema_name="page_extract_wire", image_paths=[str(img_file)])
         sync_kwargs, _ = ap.build_payload(req)
         batch_kwargs, _ = ap.build_payload(req, is_batch=True)
+        req_opt_out = ProviderRequest(
+            prompt="Prompt text",
+            schema_name="page_extract_wire",
+            image_paths=[str(img_file)],
+            settings={"enable_batch_context_cache": False},
+        )
+        batch_opt_out_kwargs, _ = ap.build_payload(req_opt_out, is_batch=True)
         assert "cache_control" in sync_kwargs["messages"][0]["content"][0]
-        assert "cache_control" not in batch_kwargs["messages"][0]["content"][0]
+        assert "cache_control" in batch_kwargs["messages"][0]["content"][0]
+        assert "cache_control" not in batch_opt_out_kwargs["messages"][0]["content"][0]
 
         # 3. Gemini structured batch row error classification + configurable timeout_ms + evaluate_decisions retry
         assert _classify_batch_row_error({"code": 429, "message": "Resource exhausted"}).kind.value == "rate_limited"

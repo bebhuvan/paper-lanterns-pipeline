@@ -344,6 +344,8 @@ def _build_page_provider_request(
         "page_number": pnum,
         "book_dir": str(book_dir),
     }
+    if "enable_batch_context_cache" in settings:
+        req_settings["enable_batch_context_cache"] = bool(settings["enable_batch_context_cache"])
     if settings.get("service_tier"):
         req_settings["service_tier"] = settings["service_tier"]
     if settings.get("timeout_ms"):
@@ -439,6 +441,18 @@ def run_extraction(
         lock_path.unlink(missing_ok=True)
         fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
         lock_fh.close()
+
+
+def _has_submitted_batch_jobs(manifest_path: Path) -> bool:
+    if not manifest_path.is_file():
+        return False
+    try:
+        chunks = json.loads(manifest_path.read_text(encoding="utf-8")).get("chunks") or {}
+    except (OSError, ValueError):
+        return False
+    return isinstance(chunks, dict) and any(
+        isinstance(meta, dict) and str(meta.get("status") or "") == "submitted" for meta in chunks.values()
+    )
 
 
 def _execute_extraction_locked(
@@ -545,7 +559,7 @@ def _execute_extraction_locked(
         repo_root=str(repo.root),
     )
 
-    batch_cleanly_finished = False
+    batch_has_pending_jobs = False
     try:
         if batch:
             spread_pages = [
@@ -555,31 +569,34 @@ def _execute_extraction_locked(
                 p for p in to_extract if preflights[p].spread_gutter_x is None
             ]
             if batch_only_pages:
-                execute_batch_candidate_pages(
-                    to_extract=batch_only_pages,
-                    primary_provider=primary_provider,
-                    build_request_fn=lambda pnum: _build_page_provider_request(
-                        png_path=renders_dir / f"page_{pnum:04d}.png",
-                        pnum=pnum,
-                        total_pdf_pages=total_pdf_pages,
-                        settings=settings,
-                        extract_prompt=extract_prompt,
-                        cache_name=cache_name,
-                        dossier_hint=dossier_hint,
-                        book_dir=repo.book_dir(book.book_id),
-                    ),
-                    router=router,
-                    ledger=ledger,
-                    preflights=preflights,
-                    run_root=run_root,
-                    raw_wire_dir=raw_wire_dir,
-                    pages_out_dir=pages_out_dir,
-                    page_map=page_map,
-                    resume=resume,
-                    chunk_size=batch_chunk_size,
-                    poll_interval_s=batch_poll_seconds,
-                )
-            batch_cleanly_finished = True
+                try:
+                    execute_batch_candidate_pages(
+                        to_extract=batch_only_pages,
+                        primary_provider=primary_provider,
+                        build_request_fn=lambda pnum: _build_page_provider_request(
+                            png_path=renders_dir / f"page_{pnum:04d}.png",
+                            pnum=pnum,
+                            total_pdf_pages=total_pdf_pages,
+                            settings=settings,
+                            extract_prompt=extract_prompt,
+                            cache_name=cache_name,
+                            dossier_hint=dossier_hint,
+                            book_dir=repo.book_dir(book.book_id),
+                        ),
+                        router=router,
+                        ledger=ledger,
+                        preflights=preflights,
+                        run_root=run_root,
+                        raw_wire_dir=raw_wire_dir,
+                        pages_out_dir=pages_out_dir,
+                        page_map=page_map,
+                        resume=resume,
+                        chunk_size=batch_chunk_size,
+                        poll_interval_s=batch_poll_seconds,
+                    )
+                except TimeoutError:
+                    batch_has_pending_jobs = True
+                    raise
             if spread_pages:
                 _extract_candidate_pages(
                     to_extract=spread_pages,
@@ -621,7 +638,10 @@ def _execute_extraction_locked(
                 page_map=page_map,
             )
     finally:
-        if isinstance(primary_provider, GeminiProvider) and cache_name and ((not batch) or batch_cleanly_finished):
+        still_pending = batch and (
+            batch_has_pending_jobs or _has_submitted_batch_jobs(run_root / "batch_jobs.json")
+        )
+        if isinstance(primary_provider, GeminiProvider) and cache_name and not still_pending:
             primary_provider.delete_context_cache(cache_name)
         close_fn = getattr(primary_provider, "close", None)
         if callable(close_fn):

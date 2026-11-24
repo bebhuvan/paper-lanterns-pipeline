@@ -373,7 +373,12 @@ class AnthropicProvider:
         if prompt_text:
             text_part: dict[str, Any] = {"type": "text", "text": prompt_text}
             use_cache = (
-                bool(request.settings.get("enable_batch_context_cache", False))
+                bool(
+                    request.settings.get(
+                        "enable_batch_context_cache",
+                        request.settings.get("enable_context_cache", True),
+                    )
+                )
                 if is_batch
                 else bool(request.settings.get("enable_context_cache", True))
             )
@@ -491,12 +496,13 @@ class AnthropicProvider:
                 continue
             res_obj = getattr(entry, "result", None)
             rtype = str(getattr(res_obj, "type", "") or "")
+            img_meta = [{"source_path": os.path.basename(p)} for p in req.image_paths]
             if rtype == "succeeded":
                 msg = getattr(res_obj, "message", None)
                 raw = msg.model_dump() if hasattr(msg, "model_dump") else dict(msg or {})
                 level = str(req.settings.get("thinking_level") or "low").strip().lower()
                 effort, _, _ = resolve_claude_thinking_and_effort(self.api_model, level)
-                meta = {"effort": effort, "images": [], "structured_format": True}
+                meta = {"effort": effort, "images": img_meta, "structured_format": True}
                 results[cid] = self._parse_response(req, raw, started, meta, is_batch=True)
             else:
                 err_detail = str(getattr(res_obj, "error", rtype) or rtype)
@@ -505,9 +511,31 @@ class AnthropicProvider:
                     if "content filtering policy" in err_detail.lower()
                     else ProviderErrorKind.UNKNOWN
                 )
+                raw_entry = (
+                    res_obj.model_dump(mode="json")
+                    if hasattr(res_obj, "model_dump")
+                    else {"type": rtype, "error": err_detail}
+                )
+                err_prov = {
+                    "provider": self.name,
+                    "model": self.api_model,
+                    "harness": "anthropic_batch",
+                    "is_batch": True,
+                    "batch_result_type": rtype,
+                    "images": img_meta,
+                    "input_tokens": 0,
+                    "cached_input_tokens": 0,
+                    "cache_write_input_tokens": 0,
+                    "output_tokens": 0,
+                    "thoughts_tokens": 0,
+                    "cost_estimate_usd": 0.0,
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                }
                 results[cid] = ProviderError(
                     kind,
                     self._redact(f"Anthropic batch item {rtype}: {err_detail}"),
+                    raw_response=raw_entry,
+                    provenance=err_prov,
                 )
         return results
 

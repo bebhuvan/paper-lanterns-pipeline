@@ -347,6 +347,10 @@ def _rescue_failed_batch_page(
         harness="batch",
         page_number=pnum,
         cost_usd=float(eprov.get("cost_estimate_usd") or 0.0),
+        input_tokens=int(eprov.get("input_tokens") or 0),
+        cached_input_tokens=int(eprov.get("cached_input_tokens") or 0),
+        output_tokens=int(eprov.get("output_tokens") or 0),
+        thoughts_tokens=int(eprov.get("thoughts_tokens") or 0),
         is_batch=True,
         status=f"error:{err.kind.value}",
     )

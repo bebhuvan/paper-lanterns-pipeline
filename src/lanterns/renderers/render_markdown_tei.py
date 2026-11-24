@@ -131,6 +131,32 @@ def corresp_xml_id(letter_id: str) -> str:
     return sanitize_xml_id(raw if raw.startswith("letter-") else f"letter-{raw}", "letter")
 
 
+def _consume_pending_rowspan(row: list[str], col: int, pending: dict[int, int]) -> int:
+    while pending.get(col, 0) > 0:
+        row.append("")
+        rem = pending[col] - 1
+        if rem > 0:
+            pending[col] = rem
+        else:
+            pending.pop(col, None)
+        col += 1
+    return col
+
+
+def _drain_remaining_rowspans(row: list[str], col: int, pending: dict[int, int]) -> None:
+    if not pending:
+        return
+    max_p = max(pending)
+    while col <= max_p:
+        row.append("")
+        rem = pending.get(col, 0) - 1
+        if rem > 0:
+            pending[col] = rem
+        else:
+            pending.pop(col, None)
+        col += 1
+
+
 def _md_render_table_group(
     blocks: list[BlockIR],
     start_idx: int,
@@ -148,18 +174,32 @@ def _md_render_table_group(
         out.append(f"**{cap_md}**\n")
         idx += 1
     rows: list[list[str]] = []
+    pending: dict[int, int] = {}
     while idx < len(blocks) and blocks[idx].type == "table_row":
         rblk = blocks[idx]
-        raw_parts = [c.text for c in (rblk.cells or ())] or rblk.tagged_text.split("|")
+        cell_specs = (
+            [(c.text, max(1, c.colspan), max(1, c.rowspan)) for c in rblk.cells]
+            if rblk.cells
+            else [(p, 1, 1) for p in rblk.tagged_text.split("|")]
+        )
         row_queue = build_md_callout_queue(fn_by_block.get(rblk.block_id))
-        rows.append(
-            [
-                render_inline_markdown(p, callout_queue=row_queue, allow_legacy_sup=allow_legacy_sup)
+        row: list[str] = []
+        col = 0
+        for raw_txt, cspan, rspan in cell_specs:
+            col = _consume_pending_rowspan(row, col, pending)
+            rendered = (
+                render_inline_markdown(raw_txt, callout_queue=row_queue, allow_legacy_sup=allow_legacy_sup)
                 .replace("\n", " ")
                 .strip()
-                for p in raw_parts
-            ]
-        )
+            )
+            row.append(rendered)
+            if cspan > 1:
+                row.extend([""] * (cspan - 1))
+            if rspan > 1:
+                pending.update({col + off: rspan - 1 for off in range(cspan)})
+            col += cspan
+        _drain_remaining_rowspans(row, col, pending)
+        rows.append(row)
         idx += 1
     if rows:
         width = max(len(r) for r in rows)

@@ -88,6 +88,29 @@ def _toml_scalar(value: Any) -> str:
     return json.dumps(str(value), ensure_ascii=False)
 
 
+_KNOWN_MODEL_PREFIX_PROVIDERS: tuple[tuple[str, str], ...] = (
+    ("claude-", "anthropic"),
+    ("gemini-", "gemini"),
+    ("gpt-", "openai"),
+)
+_STRICT_SINGLE_FAMILY_PROVIDERS = frozenset({"gemini", "anthropic", "openai", "qwen_cloud"})
+
+
+def _validate_provider_model_family(provider: str, model: str) -> None:
+    low_p = provider.strip().lower()
+    low_m = model.strip().lower()
+    if low_p not in _STRICT_SINGLE_FAMILY_PROVIDERS:
+        return
+    expected = next((prov for pref, prov in _KNOWN_MODEL_PREFIX_PROVIDERS if low_m.startswith(pref)), None)
+    if expected is None and low_m.startswith("qwen") and "/" not in low_m:
+        expected = "qwen_cloud"
+    if expected is not None and expected != low_p:
+        raise ValueError(
+            f"Extraction override mixes provider {provider!r} with {expected!r} model {model!r}; "
+            "set both `primary_provider` and `primary_model` (or `primary`)."
+        )
+
+
 @dataclass
 class CollectionConfig:
     slug: str
@@ -289,6 +312,18 @@ class BookConfig:
             merged["profile"] = str(eff_profile)
 
         merged.update(self.extraction_overrides)
+        ov = self.extraction_overrides
+        if ("primary_provider" in ov or "primary_model" in ov) and "primary" not in ov:
+            eff_prov = str(merged.get("primary_provider") or "gemini").strip()
+            eff_mod = str(merged.get("primary_model") or "gemini-3.8-flash").strip()
+            _validate_provider_model_family(eff_prov, eff_mod)
+            merged["primary"] = f"{eff_prov}/{eff_mod}"
+        elif "primary" in ov and isinstance(ov["primary"], str) and "/" in ov["primary"]:
+            ep, em = ov["primary"].split("/", 1)
+            if "primary_provider" not in ov:
+                merged["primary_provider"] = ep.strip()
+            if "primary_model" not in ov:
+                merged["primary_model"] = em.strip()
         if profile_override:
             profiles = load_profiles(str(repo.root))
             if profile_override in profiles:

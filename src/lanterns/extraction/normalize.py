@@ -39,6 +39,7 @@ from lanterns.core.tags import (
     normalize_note_label,
     parse_tagged_text,
     promote_bare_symbol_in_tagged,
+    split_tagged_cells_balanced,
 )
 from lanterns.core.unicode_norm import (
     CONTROL_CHARS_WARNING,
@@ -415,6 +416,12 @@ def _normalize_cells(raw_cells: Any, btype: str) -> list[TableCell] | None:
     return cells or None
 
 
+def _cells_from_table_tagged_text(tagged_text: str) -> list[TableCell] | None:
+    if not tagged_text.strip():
+        return None
+    return [TableCell(text=cell_txt) for cell_txt in split_tagged_cells_balanced(tagged_text)]
+
+
 def _column_divider_side(blk: BlockIR) -> str | None:
     if blk.alignment in {"two_column_left", "two_column_right"}:
         return blk.alignment
@@ -527,6 +534,8 @@ def _build_single_block_ir(
             eff_folio = cand
 
     cells = _normalize_cells(raw.get("cells"), btype)
+    if btype == "table_row" and cells is None and plain_text.strip():
+        cells = _cells_from_table_tagged_text(canonical_tagged)
     if btype == "table_row" and cells and not plain_text.strip():
         canonical_tagged, plain_text, spans = parse_tagged_text(" | ".join(c.text for c in cells))
 
@@ -952,6 +961,10 @@ def _reparse_block_entities(blk: BlockIR) -> BlockIR:
             else c
             for c in blk.cells
         ]
+    elif blk.type == "table_row" and not blk.cells and (updates.get("plain_text") or blk.plain_text).strip():
+        syn_cells = _cells_from_table_tagged_text(updates.get("tagged_text") or blk.tagged_text)
+        if syn_cells:
+            updates["cells"] = syn_cells
     return blk.model_copy(update=updates) if updates else blk
 
 

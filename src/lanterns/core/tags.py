@@ -236,26 +236,39 @@ def serialize_tagged_text(plain_text: str, spans: list[StyleSpan | dict[str, Any
     return "".join(out)
 
 
+def _split_tagged_segments_balanced(tagged_text: str, sep: str, *, strip_segments: bool) -> list[str]:
+    if sep not in tagged_text:
+        return [parse_tagged_text(tagged_text.strip())[0].strip()] if strip_segments else [tagged_text]
+    _, plain_text, spans = parse_tagged_text(tagged_text)
+    out: list[str] = []
+    pos = 0
+    for raw_seg in plain_text.split(sep):
+        seg_end = pos + len(raw_seg)
+        if not raw_seg.strip():
+            out.append("" if strip_segments else raw_seg)
+        else:
+            lead = len(raw_seg) - len(raw_seg.lstrip()) if strip_segments else 0
+            seg_txt = raw_seg.strip() if strip_segments else raw_seg
+            sub_start = pos + lead
+            sub_end = sub_start + len(seg_txt)
+            seg_spans = [
+                StyleSpan(tag=s.tag, start=max(s.start, sub_start) - sub_start, end=min(s.end, sub_end) - sub_start)
+                for s in spans
+                if s.end > sub_start and s.start < sub_end
+            ]
+            out.append(serialize_tagged_text(seg_txt, seg_spans))
+        pos = seg_end + len(sep)
+    return out
+
+
 def split_tagged_lines_balanced(tagged_text: str) -> list[str]:
     """Split `tagged_text` on `\\n`, closing and reopening active inline tags on each line."""
-    if "\n" not in tagged_text:
-        return [tagged_text]
-    _, plain_text, spans = parse_tagged_text(tagged_text)
-    lines: list[str] = []
-    pos = 0
-    for line_plain in plain_text.split("\n"):
-        line_end = pos + len(line_plain)
-        if not line_plain.strip():
-            lines.append(line_plain)
-        else:
-            line_spans = [
-                StyleSpan(tag=s.tag, start=max(s.start, pos) - pos, end=min(s.end, line_end) - pos)
-                for s in spans
-                if s.end > pos and s.start < line_end
-            ]
-            lines.append(serialize_tagged_text(line_plain, line_spans))
-        pos = line_end + 1
-    return lines
+    return _split_tagged_segments_balanced(tagged_text, "\n", strip_segments=False)
+
+
+def split_tagged_cells_balanced(tagged_text: str) -> list[str]:
+    """Split pipe-delimited `tagged_text` on `|`, balancing and trimming inline tags per cell."""
+    return _split_tagged_segments_balanced(tagged_text, "|", strip_segments=True)
 
 
 _FRACTION_SLASHES = ("/", "\u2044", "\u2215")

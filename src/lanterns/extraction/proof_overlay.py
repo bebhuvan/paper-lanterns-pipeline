@@ -29,7 +29,7 @@ from lanterns.core.models import (
     TableCell,
 )
 from lanterns.core.paths import RepoPaths
-from lanterns.core.tags import parse_tagged_text
+from lanterns.core.tags import parse_tagged_text, split_tagged_cells_balanced
 from lanterns.extraction.line_wraps import resolve_page_ir_line_wraps
 from lanterns.extraction.normalize import promote_page_symbol_callouts, repair_pages_for_compile
 
@@ -237,6 +237,34 @@ def _update_common_fields(blk: BlockIR, corr: dict[str, Any]) -> BlockIR:
     return blk.model_copy(update=updates) if updates else blk
 
 
+def _coerce_cells_list(raw_cells: list[Any]) -> list[TableCell]:
+    return [
+        TableCell(
+            text=parse_tagged_text(str(c.get("text", "") if isinstance(c, dict) else c))[0],
+            colspan=int(c.get("colspan", 1)) if isinstance(c, dict) else 1,
+            rowspan=int(c.get("rowspan", 1)) if isinstance(c, dict) else 1,
+        )
+        for c in raw_cells
+    ]
+
+
+def _cells_for_text_edit(
+    blk_type: str,
+    tagged: str,
+    *,
+    prev_cells: list[TableCell] | None = None,
+) -> list[TableCell] | None:
+    if blk_type != "table_row" or not tagged.strip():
+        return None
+    parts = split_tagged_cells_balanced(tagged)
+    if prev_cells is not None and len(prev_cells) == len(parts):
+        return [
+            TableCell(text=txt, colspan=old.colspan, rowspan=old.rowspan)
+            for txt, old in zip(parts, prev_cells, strict=True)
+        ]
+    return [TableCell(text=txt) for txt in parts]
+
+
 def _apply_split_or_merge(blocks: list[BlockIR], idx: int, corr: dict[str, Any]) -> list[BlockIR]:
     op = str(corr["op"])
     target = blocks[idx]
@@ -246,9 +274,16 @@ def _apply_split_or_merge(blocks: list[BlockIR], idx: int, corr: dict[str, Any])
         for s_idx, spec in enumerate(specs, start=1):
             raw_txt = str(spec.get("tagged_text") or spec.get("text") or "")
             tagged, plain, spans = parse_tagged_text(raw_txt)
+            part_type = cast(BlockType, str(spec.get("type") or target.type))
+            raw_cells = spec.get("cells")
+            part_cells = (
+                _coerce_cells_list(list(raw_cells))
+                if raw_cells is not None and part_type == "table_row"
+                else _cells_for_text_edit(part_type, tagged)
+            )
             updates: dict[str, Any] = {
                 "block_id": str(spec.get("block_id") or f"{target.block_id}-s{s_idx}"),
-                "type": cast(BlockType, str(spec.get("type") or target.type)),
+                "type": part_type,
                 "alignment": cast(BlockAlignment, str(spec.get("alignment") or target.alignment)),
                 "epistolary_transition": cast(
                     EpistolaryTransition, str(spec.get("epistolary_transition") or "none")
@@ -256,6 +291,7 @@ def _apply_split_or_merge(blocks: list[BlockIR], idx: int, corr: dict[str, Any])
                 "tagged_text": tagged,
                 "plain_text": plain,
                 "spans": spans,
+                "cells": part_cells,
             }
             if "note_label" in spec:
                 updates["note_label"] = spec.get("note_label")
@@ -277,6 +313,7 @@ def _apply_split_or_merge(blocks: list[BlockIR], idx: int, corr: dict[str, Any])
             "plain_text": merged_plain,
             "spans": merged_spans,
             "continues_to_next": nxt.continues_to_next,
+            "cells": _cells_for_text_edit(target.type, merged_tagged),
         }
     )
     return [*blocks[:idx], merged_blk, *blocks[idx + 2 :]]
@@ -290,26 +327,27 @@ def _apply_single_op(blocks: list[BlockIR], idx: int, corr: dict[str, Any]) -> l
         blk = _update_common_fields(blocks[idx], corr)
         if op == "set_text":
             tagged, plain, spans = parse_tagged_text(str(corr.get("replacement_tagged_text") or ""))
-            blk = blk.model_copy(update={"tagged_text": tagged, "plain_text": plain, "spans": spans})
+            blk = blk.model_copy(
+                update={
+                    "tagged_text": tagged,
+                    "plain_text": plain,
+                    "spans": spans,
+                    "cells": _cells_for_text_edit(blk.type, tagged, prev_cells=blk.cells),
+                }
+            )
         elif op == "set_note_label":
             blk = blk.model_copy(update={"note_label": corr.get("replacement_note_label")})
         elif op == "set_cells":
-            raw_cells = corr.get("replacement_cells") or []
-            cells = [
-                TableCell(
-                    text=parse_tagged_text(str(c.get("text", "") if isinstance(c, dict) else c))[0],
-                    colspan=int(c.get("colspan", 1)) if isinstance(c, dict) else 1,
-                    rowspan=int(c.get("rowspan", 1)) if isinstance(c, dict) else 1,
-                )
-                for c in raw_cells
-            ]
+            cells = _coerce_cells_list(corr.get("replacement_cells") or [])
             joined = " | ".join(c.text for c in cells)
             tagged, plain, spans = parse_tagged_text(joined)
             blk = blk.model_copy(
                 update={"cells": cells, "tagged_text": tagged, "plain_text": plain, "spans": spans}
             )
         elif op == "drop_residue":
-            blk = blk.model_copy(update={"type": "scanner_residue"})
+            blk = blk.model_copy(update={"type": "scanner_residue", "cells": None})
+        if blk.type != "table_row" and blk.cells is not None and op != "set_cells":
+            blk = blk.model_copy(update={"cells": None})
         updated_list = [*blocks[:idx], blk, *blocks[idx + 1 :]]
 
     return [b.model_copy(update={"reading_order": order_i}) for order_i, b in enumerate(updated_list, start=1)]
