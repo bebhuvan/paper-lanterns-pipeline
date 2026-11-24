@@ -33,6 +33,7 @@ from lanterns.renderers.html_utils import (
     render_inline_html,
     render_optional_links,
     render_pager_slot,
+    unit_lang_attr,
     render_unavailable_page_banner,
     resolve_has_local_scans,
     sanitize_xml_id,
@@ -124,6 +125,8 @@ def _render_section_item_html(
 
         if ltr is not None:
             dom_id = html.escape(letter_dom_anchor(ltr.letter_id), quote=True)
+            ltr_lang = ltr.metadata.languages[0] if len(ltr.metadata.languages) == 1 else ""
+            ltr_lang_a = unit_lang_attr(ltr_lang, ast.language)
             standalone_link = render_optional_links(
                 ((has_letters_edition, f'<a href="../../letters/{html.escape(ltr.slug, quote=True)}.html">Standalone Letter View →</a>'),)
             )
@@ -144,7 +147,7 @@ def _render_section_item_html(
                 allow_legacy_sup=allow_legacy_sup,
             )
             parts.append(
-                f'<article id="{dom_id}" class="letter-unit">'
+                f'<article id="{dom_id}" class="letter-unit"{ltr_lang_a}>'
                 f'<div class="letter-meta-bar"><span>{meta_txt}</span>{standalone_link}</div>'
                 f"{inner_html}</article>"
             )
@@ -164,7 +167,8 @@ def _render_section_item_html(
             )
             if u_obj is not None:
                 u_dom = html.escape(sanitize_xml_id(u_obj.unit_id, "unit"), quote=True)
-                parts.append(f'<div id="{u_dom}" class="structural-unit unit-{u_kind.replace("_", "-")}">{inner_html}</div>')
+                u_lang_a = unit_lang_attr(u_obj.language, ast.language)
+                parts.append(f'<div id="{u_dom}" class="structural-unit unit-{u_kind.replace("_", "-")}"{u_lang_a}>{inner_html}</div>')
             else:
                 parts.append(inner_html)
 
@@ -251,16 +255,17 @@ def _render_section_page(
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-archive-id="{archive_attr}" data-scan-prefix="../../proofing/scans" data-has-local-scans="{int(bool(has_local_scans))}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead">
     <a class="masthead-brand" href="../index.html">{html.escape(ast.title)}</a>
-    <nav class="masthead-nav">
+    <nav class="masthead-nav" aria-label="Section header navigation">
       <a href="../index.html">Contents</a>
       {letters_nav}
       {proof_nav}
       <span class="tier-badge">{html.escape(TIER_LABELS.get(tier, tier))}</span>
     </nav>
   </header>
-  <main class="edition-container">
+  <main id="main-content" class="edition-container">
     <div class="reading-column">
       <h1 class="block-heading">{sec_title_html}</h1>
       {body_html}
@@ -427,6 +432,8 @@ def _render_landing_page(
     )
     downloads_html = " · ".join(link for enabled, link in download_specs if enabled)
 
+    subtitle_val = getattr(ast, "subtitle", "")
+    subtitle_html = f'<p class="edition-subtitle">{html.escape(subtitle_val)}</p>' if subtitle_val else ""
     year_txt = f" ({ast.year})" if ast.year else ""
     byline = html.escape(f"{ast.author_or_editor}{year_txt}".strip() or "Public Domain Archival Correspondence")
     letters_section = render_optional_links(
@@ -436,7 +443,7 @@ def _render_landing_page(
                 '<section class="landing-section">'
                 "<h2>Sequential Table of Letters</h2>"
                 '<table class="catalog-table">'
-                "<thead><tr><th>#</th><th>Correspondents</th><th>Dateline</th><th>Folio</th><th>Incipit</th><th>Standalone</th></tr></thead>"
+                '<thead><tr><th scope="col">#</th><th scope="col">Correspondents</th><th scope="col">Dateline</th><th scope="col">Folio</th><th scope="col">Incipit</th><th scope="col">Standalone</th></tr></thead>'
                 f'<tbody>{"".join(letter_rows)}</tbody></table></section>',
             ),
         )
@@ -453,15 +460,17 @@ def _render_landing_page(
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead">
     <span class="masthead-brand">{html.escape(ast.title)}</span>
-    <nav class="masthead-nav">
+    <nav class="masthead-nav" aria-label="Edition navigation">
       <span class="tier-badge">{html.escape(TIER_LABELS.get(tier, tier))}</span>
     </nav>
   </header>
-  <main class="edition-container">
+  <main id="main-content" class="edition-container">
     <section>
       <h1>{html.escape(ast.title)}</h1>
+      {subtitle_html}
       <p class="edition-byline">{byline}</p>
       <p class="edition-stats">
         Pages: {ast.total_pages} · Letters: {len(ast.letters)} · Footnotes: {len(ast.footnotes)} · Rubric: {html.escape(score_str)}
@@ -480,7 +489,7 @@ def _render_landing_page(
     <section class="landing-section">
       <h2>Table of Contents</h2>
       <table class="catalog-table">
-        <thead><tr><th>Kind</th><th>Section</th><th>Leaves</th></tr></thead>
+        <thead><tr><th scope="col">Kind</th><th scope="col">Section</th><th scope="col">Leaves</th></tr></thead>
         <tbody>{"".join(sec_rows)}</tbody>
       </table>
     </section>

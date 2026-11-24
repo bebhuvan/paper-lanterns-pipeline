@@ -257,11 +257,20 @@ class BookConfig:
         """Resolve book.toml metadata overrides with sensible defaults."""
         repo = RepoPaths.from_root(repo_root)
         toml_path = repo.book_dir(book_id) / "book.toml"
+        overlay_path = repo.book_dir(book_id) / "edition.toml"
+        from lanterns.core.edition_overlay import load_edition_overlay
+
+        overlay = load_edition_overlay(overlay_path)
         if not toml_path.is_file():
             return {
                 "title": title or book_id,
+                "subtitle": "",
                 "collection": collection,
                 "author_or_editor": author_or_editor,
+                "authors": [author_or_editor] if author_or_editor else [],
+                "translators": list(overlay.translators),
+                "publisher": overlay.publisher,
+                "imprint": "",
                 "year": year,
                 "archive_id": archive_id,
                 "active_run_id": active_run_id,
@@ -273,8 +282,13 @@ class BookConfig:
         cfg = cls.load(book_id, paths=repo)
         return {
             "title": title or cfg.title or book_id,
+            "subtitle": cfg.subtitle,
             "collection": collection if collection != "world-correspondence" else (cfg.collection or collection),
             "author_or_editor": author_or_editor or cfg.author_or_editor,
+            "authors": list(cfg.authors) or ([author_or_editor] if author_or_editor else []),
+            "translators": list(overlay.translators),
+            "publisher": overlay.publisher,
+            "imprint": cfg.imprint,
             "year": cfg.year if year is None else year,
             "archive_id": archive_id or cfg.archive_id or None,
             "active_run_id": (cfg.active_run_id or active_run_id) if active_run_id == "manual" else active_run_id,

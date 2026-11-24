@@ -175,6 +175,35 @@ def html_lang_dir_attrs(ast: Any, *, xhtml: bool = False) -> str:
     return f'{xml_attr}lang="{lang_esc}"{dir_attr}'
 
 
+def unit_lang_attr(unit_lang: str | None, book_lang: str | None = None, *, xhtml: bool = False) -> str:
+    """Build leading space + `lang`/`xml:lang` attributes when a unit language differs from the book language."""
+    clean = (unit_lang or "").strip()
+    if not clean or clean.casefold() == (book_lang or "en").strip().casefold():
+        return ""
+    lang_esc = html.escape(clean, quote=True)
+    return f' xml:lang="{lang_esc}" lang="{lang_esc}"' if xhtml else f' lang="{lang_esc}"'
+
+
+_RTL_CLS = "\u0590-\u05ff\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff"
+_RTL_BRIDGE_CLS = f"{_RTL_CLS}\u0640\u200c\u200d؛،؟ \t-"
+RTL_SCRIPT_RUN_RE = re.compile(f"[{_RTL_CLS}](?:[{_RTL_BRIDGE_CLS}]*[{_RTL_CLS}])?")
+
+
+def _escape_rtl_html(raw: str) -> str:
+    if not RTL_SCRIPT_RUN_RE.search(raw):
+        return html.escape(raw, quote=False)
+    out: list[str] = []
+    pos = 0
+    for m in RTL_SCRIPT_RUN_RE.finditer(raw):
+        if m.start() > pos:
+            out.append(html.escape(raw[pos : m.start()], quote=False))
+        out.append(f'<bdi dir="rtl">{html.escape(m.group(0), quote=False)}</bdi>')
+        pos = m.end()
+    if pos < len(raw):
+        out.append(html.escape(raw[pos:], quote=False))
+    return "".join(out)
+
+
 def _format_fnref_html(fn_id: str, label_text: str, ref_registry: dict[str, list[str]], *, epub: bool) -> str:
     target_id = html.escape(fn_anchor_id(fn_id), quote=True)
     ref_id = html.escape(alloc_fnref_id(fn_id, ref_registry), quote=True)
@@ -237,7 +266,7 @@ def _render_text_chunk_html(
     last = 0
     for match in pattern.finditer(raw_chunk):
         if match.start() > last:
-            out.append(html.escape(raw_chunk[last : match.start()], quote=False))
+            out.append(_escape_rtl_html(raw_chunk[last : match.start()]))
         last = match.end()
         if match.group(1) is not None:
             fn_id, label = match.group(1), match.group(3)
@@ -257,7 +286,7 @@ def _render_text_chunk_html(
                 )
             )
     if last < len(raw_chunk):
-        out.append(html.escape(raw_chunk[last:], quote=False))
+        out.append(_escape_rtl_html(raw_chunk[last:]))
     return "".join(out)
 
 
@@ -563,9 +592,12 @@ def _render_table_row_html(
     proof_href_prefix: str | None,
     epub: bool,
     allow_legacy_sup: bool,
+    in_thead: bool | None = None,
 ) -> str:
     is_hdr = r_blk.table_role == "header"
+    eff_thead = (is_hdr and row_idx < lead_hdr_count) if in_thead is None else (is_hdr and in_thead)
     cell_tag = "th" if is_hdr else "td"
+    scope_attr = ' scope="col"' if eff_thead else ""
     row_fol = ""
     if not epub and r_blk.page_number not in seen_page_ids:
         row_fol = (
@@ -597,9 +629,67 @@ def _render_table_row_html(
             allow_legacy_sup=allow_legacy_sup,
         )
         prefix = row_fol if cell_idx == 0 else ""
-        rendered_cells.append(f"<{cell_tag}{cs}{rs}>{prefix}{c_inner}</{cell_tag}>")
-    sub_cls = ' class="table-subheader"' if (is_hdr and row_idx >= lead_hdr_count) else ""
+        rendered_cells.append(f"<{cell_tag}{scope_attr}{cs}{rs}>{prefix}{c_inner}</{cell_tag}>")
+    sub_cls = ' class="table-subheader"' if (is_hdr and not eff_thead) else ""
     return f"<tr{sub_cls}>{''.join(rendered_cells)}</tr>"
+
+
+_COPIED_HDR_CALLOUT_RE = re.compile(r"<fnref>.*?</fnref>|\[\[NOTE:[^\]]+\]\]")
+_COPIED_HDR_SUP_RE = re.compile(r"<sup>.*?</sup>")
+
+
+def _strip_copied_header_block(r_blk: BlockIR, *, has_block_fns: bool, allow_legacy_sup: bool) -> BlockIR:
+    def _clean(txt: str) -> str:
+        out = _COPIED_HDR_CALLOUT_RE.sub("", txt)
+        if has_block_fns and allow_legacy_sup:
+            out = _COPIED_HDR_SUP_RE.sub("", out)
+        return out
+
+    new_cells = (
+        [c.model_copy(update={"text": _clean(c.text)}) for c in r_blk.cells]
+        if r_blk.cells
+        else None
+    )
+    return r_blk.model_copy(update={"tagged_text": _clean(r_blk.tagged_text), "cells": new_cells})
+
+
+def _render_copied_thead_rows(
+    saved_head_blocks: list[BlockIR],
+    *,
+    lead_hdr_count: int,
+    fn_by_block: dict[str, list[FootnoteItem]],
+    folio_to_page: dict[str, int],
+    proof_href_prefix: str | None,
+    allow_legacy_sup: bool,
+) -> list[str]:
+    copied: list[str] = []
+    for h_idx, h_blk in enumerate(saved_head_blocks):
+        clean_blk = _strip_copied_header_block(
+            h_blk,
+            has_block_fns=bool(fn_by_block.get(h_blk.block_id)),
+            allow_legacy_sup=allow_legacy_sup,
+        )
+        copied.append(
+            _render_table_row_html(
+                clean_blk,
+                h_idx,
+                lead_hdr_count,
+                fn_by_block={},
+                available_footnotes={},
+                ref_registry={},
+                seen_page_ids={clean_blk.page_number},
+                folio_to_page=folio_to_page,
+                proof_href_prefix=proof_href_prefix,
+                epub=True,
+                allow_legacy_sup=allow_legacy_sup,
+                in_thead=True,
+            )
+        )
+    return copied
+
+
+def _table_row_cell_count(r_blk: BlockIR) -> int:
+    return len(r_blk.cells) if r_blk.cells else len(r_blk.tagged_text.split("|"))
 
 
 def _render_table_group_html(
@@ -646,14 +736,21 @@ def _render_table_group_html(
 
     lead_hdr_count = _count_leading_table_headers(row_blocks)
     head_rows: list[str] = []
+    head_blocks: list[BlockIR] = []
+    saved_head_blocks: list[BlockIR] = []
+    saved_head_cols = 0
     body_rows: list[str] = []
     pending_cap = cap_html
     for row_idx, r_blk in enumerate(row_blocks):
         if epub and r_blk.page_number not in seen_page_ids:
             if head_rows or body_rows:
+                if head_blocks and not saved_head_blocks:
+                    saved_head_blocks = list(head_blocks)
+                    saved_head_cols = max(_table_row_cell_count(b) for b in saved_head_blocks)
                 parts.append(_build_table_fragment_html(pending_cap, head_rows, body_rows))
                 pending_cap = ""
                 head_rows = []
+                head_blocks = []
                 body_rows = []
             parts.append(
                 '<div class="page-locus">'
@@ -666,6 +763,8 @@ def _render_table_group_html(
                 )
                 + "</div>"
             )
+        matches_cols = _table_row_cell_count(r_blk) >= saved_head_cols
+        is_frag_head = r_blk.table_role == "header" and not body_rows and (not saved_head_blocks or matches_cols)
         row_html = _render_table_row_html(
             r_blk,
             row_idx,
@@ -678,8 +777,22 @@ def _render_table_group_html(
             proof_href_prefix=proof_href_prefix,
             epub=epub,
             allow_legacy_sup=allow_legacy_sup,
+            in_thead=is_frag_head,
         )
-        (head_rows if row_idx < lead_hdr_count else body_rows).append(row_html)
+        if is_frag_head:
+            head_blocks.append(r_blk)
+            head_rows.append(row_html)
+        else:
+            if not head_rows and saved_head_blocks:
+                head_rows = _render_copied_thead_rows(
+                    saved_head_blocks,
+                    lead_hdr_count=lead_hdr_count,
+                    fn_by_block=fn_by_block,
+                    folio_to_page=folio_to_page,
+                    proof_href_prefix=proof_href_prefix,
+                    allow_legacy_sup=allow_legacy_sup,
+                )
+            body_rows.append(row_html)
 
     if head_rows or body_rows or pending_cap:
         parts.append(_build_table_fragment_html(pending_cap, head_rows, body_rows))
@@ -1358,6 +1471,7 @@ EDITORIAL_SHARED_CSS = """/* Paper Lanterns v2 — Scholarly Letterpress & Epist
   --ink-muted: #7b7268;
   --accent-oxblood: #6e242b;
   --rule-hairline: rgba(26, 24, 22, 0.15);
+  --masthead-bg: rgba(250, 247, 242, 0.92);
   --font-serif: "EB Garamond", "ETbb", "Hoefler Text", "Baskerville", Georgia, serif;
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -1387,7 +1501,7 @@ a:hover { color: var(--ink-primary); }
   align-items: center;
   gap: 0.6rem 1.4rem;
   padding: 0.8rem 2.2rem;
-  background: rgba(250, 247, 242, 0.92);
+  background: var(--masthead-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule-hairline);
   font-family: var(--font-sans);
@@ -1744,6 +1858,34 @@ dialog.scan-drawer::backdrop { background: rgba(26, 24, 22, 0.55); }
   font-family: var(--font-sans);
   font-size: 0.85rem;
 }
+.edition-subtitle { font-style: italic; color: var(--ink-secondary); margin: 0.2rem 0 0.6rem; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  border: 2px solid var(--accent-oxblood);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+.skip-link:focus { left: 0.75rem; top: 0.75rem; }
+:focus-visible { outline: 2px solid var(--accent-oxblood); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper-bg: #171513;
+    --paper-elevated: #211e1b;
+    --paper-card: #282420;
+    --ink-primary: #eee8de;
+    --ink-secondary: #c3b9ac;
+    --ink-muted: #9e9386;
+    --accent-oxblood: #e08b91;
+    --rule-hairline: rgba(238, 232, 222, 0.18);
+    --masthead-bg: rgba(23, 21, 19, 0.92);
+  }
+}
 """
 
 EDITORIAL_EPUB_CSS = """/* Paper Lanterns v3 — Dark-Mode-Safe Standard Ebooks Tier EPUB 3.3 Stylesheet */
@@ -1849,7 +1991,11 @@ body {
   margin: 0;
 }
 .block-body + .block-body,
-.block-editorial + .block-editorial {
+.block-editorial + .block-editorial,
+.block-body + .page-locus + .block-body,
+.block-editorial + .page-locus + .block-editorial,
+.block-body + .page-locus + .block-editorial,
+.block-editorial + .page-locus + .block-body {
   text-indent: 1.5em;
 }
 .block-body + .block-body { margin-top: 0; }

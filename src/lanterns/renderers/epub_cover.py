@@ -243,6 +243,8 @@ def build_colophon_xhtml(ast: Any) -> str:
         if ast.archive_id
         else f"Volume identifier: <code>{html.escape(ast.book_id)}</code>."
     )
+    imprint_val = getattr(ast, "imprint", "") or getattr(ast, "publisher", "")
+    imprint_p = f"    <p>Historical imprint: {html.escape(imprint_val)}.</p>\n" if imprint_val else ""
     doc = f"""<?xml version="1.0" encoding="UTF-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" {lang_attrs}>
 <head>
@@ -254,7 +256,7 @@ def build_colophon_xhtml(ast: Any) -> str:
   <section class="colophon" epub:type="colophon" aria-label="Colophon">
     <h1>Colophon</h1>
     <p>This edition of <em>{html.escape(ast.title)}</em> was compiled by Paper Lanterns with strict diplomatic preservation of historical orthography, diacritics, epistolary layouts, and footnotes. {source_line}</p>
-    <p>Edition transcriptions and structured apparatus are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
+{imprint_p}    <p>Edition transcriptions and structured apparatus are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
   </section>
 </body>
 </html>

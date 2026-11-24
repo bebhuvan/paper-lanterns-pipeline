@@ -325,13 +325,14 @@ def test_epub33_dpub_aria_wcag_nav011_tables_dark_css_and_epubcheck(tmp_path: Pa
     ]
     assert dom_page_ids == [1, 2, 3, 4, 5], f"Non-monotone page anchors: {dom_page_ids}"
 
-    # 4. Mid-table subheader preserved in <tbody> (not hoisted to <thead>)
+    # 4. Mid-table subheader preserved in <tbody> while split table retains column headers in <thead>
     XHTML_NS = "{http://www.w3.org/1999/xhtml}"
     thead_rows = sec_root.findall(f".//{XHTML_NS}thead/{XHTML_NS}tr")
     tbody_rows = sec_root.findall(f".//{XHTML_NS}tbody/{XHTML_NS}tr")
-    assert len(thead_rows) == 1
+    assert len(thead_rows) == 2
     assert len(tbody_rows) == 3
     assert tbody_rows[1].attrib.get("class") == "table-subheader"
+    assert all("Northern Provinces" not in "".join(tr.itertext()) for tr in thead_rows)
 
     # 5. WCAG heading hierarchy (H4 clamped to H2 after H1) & DPUB-ARIA multi-citation multi-paragraph footnote
     heading_levels = [

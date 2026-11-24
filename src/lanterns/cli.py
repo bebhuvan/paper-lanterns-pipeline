@@ -367,6 +367,7 @@ def _cmd_validate_edition(args: argparse.Namespace, repo: RepoPaths) -> int:
             ed_dir,
             ast_obj,
             require_proofing=not args.skip_proofing,
+            require_hugo=bool(args.require_hugo),
             run_external_tools=bool(args.external_tools),
         )
         results.append(res)
@@ -684,6 +685,7 @@ def _register_ops_subparsers(sub: Any) -> None:
     p_val.add_argument("--edition-dir", default=None)
     p_val.add_argument("--all", action="store_true")
     p_val.add_argument("--skip-proofing", action="store_true")
+    p_val.add_argument("--require-hugo", action="store_true", help="Require Hugo bundle and manifest to be current")
     p_val.add_argument("--external-tools", action="store_true", help="Run xmllint tei_all.rng and EPUBCheck 5.1.0")
 
     p_hugo = sub.add_parser("render-hugo", help="Write Hugo website content for a compiled edition ($0, offline)")

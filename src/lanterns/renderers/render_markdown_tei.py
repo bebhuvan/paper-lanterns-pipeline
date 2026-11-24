@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from lanterns.core.display_text import is_valid_calendar_date_iso
+from lanterns.core.display_text import is_valid_calendar_date_iso, parse_bibliographic_contributors
 from lanterns.core.models import (
     BlockIR,
     ChildSpan,
@@ -32,6 +32,7 @@ from lanterns.core.tags import (
     split_tagged_paragraphs_balanced,
 )
 from lanterns.renderers.html_utils import (
+    RTL_SCRIPT_RUN_RE,
     TEI_TAG_CLOSE,
     TEI_TAG_OPEN,
     alloc_fnref_id,
@@ -222,12 +223,29 @@ def _tei_pb_if_needed(blk: BlockIR, seen_pb_pages: set[int], used_ids: set[str])
     return f'<pb xml:id="{page_id}" n="{fol_esc}"/>'
 
 
+def _escape_rtl_tei(raw: str) -> str:
+    if not RTL_SCRIPT_RUN_RE.search(raw):
+        return html.escape(raw, quote=False)
+    out: list[str] = []
+    pos = 0
+    for m in RTL_SCRIPT_RUN_RE.finditer(raw):
+        if m.start() > pos:
+            out.append(html.escape(raw[pos : m.start()], quote=False))
+        seg = m.group(0)
+        lang_tag = "und-Hebr" if any("\u0590" <= ch <= "\u05FF" for ch in seg) else "und-Arab"
+        out.append(f'<foreign xml:lang="{lang_tag}">{html.escape(seg, quote=False)}</foreign>')
+        pos = m.end()
+    if pos < len(raw):
+        out.append(html.escape(raw[pos:], quote=False))
+    return "".join(out)
+
+
 def _tei_escape_chunk(chunk: str, ctx: _TeiCtx) -> str:
     out: list[str] = []
     last = 0
     for match in _TEI_TEXT_MARKER_RE.finditer(chunk):
         if match.start() > last:
-            out.append(html.escape(chunk[last : match.start()], quote=False))
+            out.append(_escape_rtl_tei(chunk[last : match.start()]))
         last = match.end()
         if match.group(1) is not None:
             fn_id, lbl = match.group(1), match.group(3)
@@ -247,7 +265,7 @@ def _tei_escape_chunk(chunk: str, ctx: _TeiCtx) -> str:
                 id_attr = f' xml:id="{pid}"'
             out.append(f'<pb{id_attr} n="{fol}"/>')
     if last < len(chunk):
-        out.append(html.escape(chunk[last:], quote=False))
+        out.append(_escape_rtl_tei(chunk[last:]))
     return "".join(out)
 
 
@@ -690,6 +708,21 @@ def _render_tei_footnote(fn: FootnoteItem, nid: str, ctx: _TeiCtx) -> str:
     return f'<note place="foot" xml:id="{html.escape(nid, quote=True)}" n="{n_attr}">{p_xml}</note>'
 
 
+def _tei_unit_lang_attr(unit_lang: str | None, book_lang: str | None) -> str:
+    clean = (unit_lang or "").strip()
+    if not clean or clean.casefold() == (book_lang or "en").strip().casefold():
+        return ""
+    return f' xml:lang="{html.escape(clean, quote=True)}"'
+
+
+def _render_tei_div_attr_lang(lu: LetterUnit | None, su: Any, book_lang: str | None) -> str:
+    if lu is not None:
+        raw = lu.metadata.languages[0] if len(lu.metadata.languages) == 1 else ""
+    else:
+        raw = su.language if su is not None else ""
+    return _tei_unit_lang_attr(raw, book_lang)
+
+
 def _render_tei_section(
     sec: Any,
     ast: CollectionAST,
@@ -728,15 +761,16 @@ def _render_tei_section(
         inner = _render_tei_div_blocks(ublks, list(u_children), ctx)
         if not inner:
             continue
+        lang_a = _render_tei_div_attr_lang(lu, su, ast.language)
         if lu is not None and lu.letter_id in corresp_id_by_letter:
             cid = corresp_id_by_letter[lu.letter_id]
             div_id = _unique_xml_id(f"div-{cid}", ctx.used_ids)
-            sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="letter" corresp="#{html.escape(cid, quote=True)}">\n{inner}\n</div>')
+            sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="letter" corresp="#{html.escape(cid, quote=True)}"{lang_a}>\n{inner}\n</div>')
         else:
             div_type = _UNIT_DIV_TYPE.get(ukind, "narrative")
             base_id = su.unit_id if su is not None else f"{sec.section_id}-u{u_idx + 1}"
             div_id = _unique_xml_id(f"div-{base_id}", ctx.used_ids)
-            sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="{div_type}">\n{inner}\n</div>')
+            sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="{div_type}"{lang_a}>\n{inner}\n</div>')
 
     while unavail_idx < len(unavail_sorted):
         upage = unavail_sorted[unavail_idx]
@@ -783,6 +817,25 @@ def _partition_tei_text_divisions(
     return front_divs, mid, back_divs
 
 
+def _tei_contributors_xml(ast: CollectionAST) -> str:
+    contribs = parse_bibliographic_contributors(
+        ast.author_or_editor,
+        getattr(ast, "authors", ()),
+        getattr(ast, "translators", ()),
+    )
+    if not contribs:
+        return "<author>Public Domain</author>"
+    role_tags = {
+        "aut": lambda n: f"<author>{html.escape(n)}</author>",
+        "edt": lambda n: f"<editor>{html.escape(n)}</editor>",
+        "trl": lambda n: f"<respStmt><resp>Translator</resp><name>{html.escape(n)}</name></respStmt>",
+        "com": lambda n: f"<respStmt><resp>Compiler</resp><name>{html.escape(n)}</name></respStmt>",
+        "aui": lambda n: f"<respStmt><resp>Introduction</resp><name>{html.escape(n)}</name></respStmt>",
+    }
+    ordered = sorted(contribs, key=lambda pair: {"aut": 0, "edt": 1}.get(pair[1], 2))
+    return "\n        ".join(role_tags.get(r, role_tags["aut"])(n) for n, r in ordered)
+
+
 def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str, Any]:
     """Render `CollectionAST` into `tei_all.rng`-valid TEI P5 XML at `<edition_dir>/tei/<book_id>.tei.xml`."""
     tei_dir = Path(edition_dir) / "tei"
@@ -821,8 +874,10 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
     body_xml = "\n      ".join(body_divs) or "<div><p>Empty edition</p></div>"
     back_block = ("\n    <back>\n      " + "\n      ".join(back_divs) + "\n    </back>") if back_divs else ""
     lang_esc = html.escape(ast.language or "en", quote=True)
-    author_el = f"<author>{html.escape(ast.author_or_editor or 'Public Domain')}</author>"
+    author_el = _tei_contributors_xml(ast)
     date_el = f"<date>{ast.year or 'Public Domain'}</date>"
+    imprint_val = getattr(ast, "imprint", "") or getattr(ast, "publisher", "")
+    imprint_el = f"\n          <publisher>{html.escape(imprint_val)}</publisher>" if imprint_val else ""
     archive_el = (
         f'\n          <idno type="URI">https://archive.org/details/{html.escape(ast.archive_id)}</idno>'
         if ast.archive_id
@@ -845,7 +900,7 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
       </publicationStmt>
       <sourceDesc>
         <bibl>
-          <title>{html.escape(ast.title)}</title>
+          <title>{html.escape(ast.title)}</title>{imprint_el}
           {date_el}{archive_el}
         </bibl>
       </sourceDesc>

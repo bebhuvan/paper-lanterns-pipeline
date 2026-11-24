@@ -12,7 +12,7 @@ import datetime
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 
 _YEAR_RE = re.compile(r"^\d{4}$")
 _YEAR_MONTH_RE = re.compile(r"^(\d{4})-(\d{2})$")
@@ -268,6 +268,72 @@ def clip_words(text: str, limit: int = 155) -> str:
         return flat
     cut = flat.rfind(" ", 0, limit)
     return _strip_clipped_tail(flat[: cut if cut > 0 else limit], min(20, limit // 2)) + ELLIPSIS
+
+
+_ROLE_TOKEN_PAT = r"(?:ed\.|eds\.|tr\.|trans\.|comp\.|intro\.)"
+_ROLE_CHAIN_PAT = rf"{_ROLE_TOKEN_PAT}(?:\s*&\s*{_ROLE_TOKEN_PAT})*"
+_ROLE_SUFFIX_RE = re.compile(rf"\(\s*({_ROLE_CHAIN_PAT})\s*\)\s*$", re.I)
+_INLINE_ROLE_PAREN_RE = re.compile(rf"\(\s*({_ROLE_CHAIN_PAT})\s+([^)]+)\)", re.I)
+_SINGLE_ROLE_RE = re.compile(_ROLE_TOKEN_PAT, re.I)
+_ROLE_CODE_MAP: dict[str, str] = {
+    "ed.": "edt",
+    "eds.": "edt",
+    "tr.": "trl",
+    "trans.": "trl",
+    "comp.": "com",
+    "intro.": "aui",
+}
+
+
+def _extract_roles(role_expr: str) -> list[str]:
+    roles: list[str] = []
+    for tok in _SINGLE_ROLE_RE.findall(role_expr.lower()):
+        code = _ROLE_CODE_MAP.get(tok)
+        if code and code not in roles:
+            roles.append(code)
+    return roles or ["edt"]
+
+
+def _parse_single_contributor(entry: str) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    cleaned = entry.strip()
+    tail_roles = ["aut"]
+    if m_suf := _ROLE_SUFFIX_RE.search(cleaned):
+        tail_roles = _extract_roles(m_suf.group(1))
+        cleaned = cleaned[: m_suf.start()].strip()
+    inline_hits = list(_INLINE_ROLE_PAREN_RE.finditer(cleaned))
+    base = _INLINE_ROLE_PAREN_RE.sub("", cleaned).strip(" ,;")
+    if base:
+        for role in tail_roles:
+            out.append((base, role))
+    for m_in in inline_hits:
+        roles = _extract_roles(m_in.group(1))
+        for sub in re.split(r"\s*,\s*|\s+&\s+", m_in.group(2)):
+            name = sub.strip()
+            if name:
+                for role in roles:
+                    out.append((name, role))
+    return out
+
+
+def parse_bibliographic_contributors(
+    author_or_editor: str,
+    authors: Sequence[str] = (),
+    translators: Sequence[str] = (),
+) -> list[tuple[str, str]]:
+    """Parse contributor names and MARC relator roles (`aut`, `edt`, `trl`, `com`, `aui`) without guessing."""
+    raw_entries = [str(a).strip() for a in authors if str(a).strip()]
+    if not raw_entries and author_or_editor.strip():
+        raw_entries = [p.strip() for p in re.split(r"\s*;\s*|,\s+(?=[A-Z])", author_or_editor.strip()) if p.strip()]
+    seen: dict[tuple[str, str], None] = {}
+    for entry in raw_entries:
+        for pair in _parse_single_contributor(entry):
+            seen.setdefault(pair, None)
+    for tr in translators:
+        tr_name = str(tr).strip()
+        if tr_name and (tr_name, "trl") not in seen:
+            seen[(tr_name, "trl")] = None
+    return list(seen.keys())
 
 
 def letter_page_title(sender: str, recipient: str, date_display: str) -> str:

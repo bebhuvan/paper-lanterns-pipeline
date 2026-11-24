@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from lanterns.core.display_text import parse_bibliographic_contributors
 from lanterns.core.models import BlockIR, BookSection, CollectionAST
 from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.epub_cover import (
@@ -37,6 +38,7 @@ from lanterns.renderers.html_utils import (
     render_inline_html,
     render_unavailable_page_banner,
     sanitize_xml_id,
+    unit_lang_attr,
 )
 from lanterns.renderers.render_book_web import (
     build_folio_to_page_map,
@@ -135,6 +137,8 @@ def _build_section_xhtml(
 
         if ltr is not None:
             dom_id = html.escape(letter_dom_anchor(ltr.letter_id), quote=True)
+            ltr_lang = ltr.metadata.languages[0] if len(ltr.metadata.languages) == 1 else ""
+            ltr_lang_a = unit_lang_attr(ltr_lang, ast.language, xhtml=True)
             inner = render_block_stream_html(
                 blks,
                 fn_by_block=fn_by_block,
@@ -147,7 +151,7 @@ def _build_section_xhtml(
                 children=ltr.children,
                 allow_legacy_sup=allow_legacy_sup,
             )
-            parts.append(f'<article id="{dom_id}" class="letter-unit">{inner}</article>')
+            parts.append(f'<article id="{dom_id}" class="letter-unit"{ltr_lang_a}>{inner}</article>')
         elif blks:
             inner = render_block_stream_html(
                 blks,
@@ -164,7 +168,8 @@ def _build_section_xhtml(
             )
             if u_obj is not None:
                 u_id = html.escape(sanitize_xml_id(u_obj.unit_id, "unit"), quote=True)
-                parts.append(f'<div id="{u_id}" class="structural-unit unit-{u_kind.replace("_", "-")}">{inner}</div>')
+                u_lang_a = unit_lang_attr(u_obj.language, ast.language, xhtml=True)
+                parts.append(f'<div id="{u_id}" class="structural-unit unit-{u_kind.replace("_", "-")}"{u_lang_a}>{inner}</div>')
             else:
                 parts.append(inner)
 
@@ -316,6 +321,31 @@ def _build_series_opf_meta(ast: CollectionAST) -> str:
     )
 
 
+def _build_opf_contributors_xml(ast: CollectionAST) -> str:
+    contribs = parse_bibliographic_contributors(
+        ast.author_or_editor,
+        getattr(ast, "authors", ()),
+        getattr(ast, "translators", ()),
+    )
+    by_name: dict[str, list[str]] = {}
+    for name, role in contribs:
+        roles = by_name.setdefault(name, [])
+        if role not in roles:
+            roles.append(role)
+    lines: list[str] = []
+    for idx, (name, roles) in enumerate(by_name.items()):
+        if idx == 0:
+            cid, tag = "creator-main", "dc:creator"
+        elif "aut" in roles:
+            cid, tag = f"creator-{idx}", "dc:creator"
+        else:
+            cid, tag = f"contrib-{idx}", "dc:contributor"
+        lines.append(f'<{tag} id="{cid}">{html.escape(name)}</{tag}>')
+        for role in roles:
+            lines.append(f'<meta refines="#{cid}" property="role" scheme="marc:relators">{role}</meta>')
+    return "\n    ".join(lines)
+
+
 def _build_content_opf(
     ast: CollectionAST,
     manifest_entries: list[tuple[str, str, str, str]],
@@ -326,18 +356,15 @@ def _build_content_opf(
     book_uuid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"https://paperlanterns.org/books/{ast.book_id}"))
     modified = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lang_code = html.escape((ast.language or "en").strip() or "en")
-    creator_xml = (
-        f'<dc:creator id="creator-main">{html.escape(ast.author_or_editor)}</dc:creator>'
-        '\n    <meta refines="#creator-main" property="role" scheme="marc:relators">aut</meta>'
-        if ast.author_or_editor
-        else ""
-    )
+    creator_xml = _build_opf_contributors_xml(ast)
     date_xml = f"<dc:date>{ast.year}</dc:date>" if ast.year else ""
     src_val = (
         f"https://archive.org/details/{ast.archive_id}"
         if ast.archive_id
         else f"Paper Lanterns Archival Corpus ({ast.book_id})"
     )
+    imprint_val = getattr(ast, "imprint", "") or getattr(ast, "publisher", "")
+    imprint_src_xml = f"\n    <dc:source>{html.escape(imprint_val)}</dc:source>" if imprint_val else ""
     desc_val = (
         f"Diplomatic archival edition of {ast.title} "
         f"({len(ast.letters)} letters, {ast.total_pages} leaves, {len(ast.footnotes)} notes)."
@@ -368,7 +395,7 @@ def _build_content_opf(
     {creator_xml}
     {date_xml}
     <dc:publisher>Paper Lanterns Archival Correspondence Library</dc:publisher>
-    <dc:source>{html.escape(src_val)}</dc:source>
+    <dc:source>{html.escape(src_val)}</dc:source>{imprint_src_xml}
     <dc:description>{html.escape(desc_val)}</dc:description>
     <dc:rights>Creative Commons Attribution 4.0 International (CC BY 4.0)</dc:rights>
     <meta property="dcterms:modified">{modified}</meta>{series_xml}

@@ -308,7 +308,12 @@ class CollectionAST(BaseModel):
     book_id: str
     collection: str = "world-correspondence"
     title: str
+    subtitle: str = ""
     author_or_editor: str = ""
+    authors: list[str] = Field(default_factory=list)
+    translators: list[str] = Field(default_factory=list)
+    publisher: str = ""
+    imprint: str = ""
     year: int | None = None
     archive_id: str | None = None
     language: str = "en"

@@ -33,6 +33,7 @@ from lanterns.renderers.html_utils import (
     render_optional_links,
     render_pager_slot,
     resolve_has_local_scans,
+    unit_lang_attr,
     sanitize_xml_id,
     strip_constrained_tags,
 )
@@ -283,16 +284,17 @@ def _render_standalone_letter_html(
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-archive-id="{archive_attr}" data-scan-prefix="../proofing/scans" data-has-local-scans="{int(bool(has_local_scans))}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead">
     <a class="masthead-brand" href="index.html">{html.escape(ast.title)} · Correspondence</a>
-    <nav class="masthead-nav">
+    <nav class="masthead-nav" aria-label="Letter header navigation">
       <a href="index.html">All Letters</a>
       {book_deep_link}
       {proof_deep_link}
     </nav>
   </header>
-  <main class="edition-container">
-    <article class="reading-column" id="{html.escape(sanitize_xml_id(letter.letter_id, 'letter'), quote=True)}">
+  <main id="main-content" class="edition-container">
+    <article class="reading-column" id="{html.escape(sanitize_xml_id(letter.letter_id, 'letter'), quote=True)}"{unit_lang_attr(letter.metadata.languages[0] if len(letter.metadata.languages) == 1 else "", ast.language)}>
       <div class="letter-meta-bar">
         <span>Letter #{letter.sequence_index} · {html.escape(letter.metadata.dateline_plain or f"p. {letter.start_folio or letter.start_page}")}</span>
         <span>Confidence: {html.escape(letter.boundary_confidence)}</span>
@@ -485,14 +487,15 @@ def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, ha
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead">
     <span class="masthead-brand">{html.escape(ast.title)} · Individual Letters</span>
-    <nav class="masthead-nav">
+    <nav class="masthead-nav" aria-label="Correspondence catalog navigation">
       {web_link}
       {proof_link}
     </nav>
   </header>
-  <main class="edition-container">
+  <main id="main-content" class="edition-container">
     <h1>Interactive Correspondence Catalog</h1>
     <p id="letters-count-summary" class="letters-count-summary">
       {len(ast.letters)} letters indexed
@@ -520,12 +523,12 @@ def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, ha
     <table class="catalog-table">
       <thead>
         <tr>
-          <th>#</th>
-          <th>Sender → Recipient</th>
-          <th>Dateline</th>
-          <th>Languages</th>
-          <th>Incipit</th>
-          <th>Folio</th>
+          <th scope="col">#</th>
+          <th scope="col">Sender → Recipient</th>
+          <th scope="col">Dateline</th>
+          <th scope="col">Languages</th>
+          <th scope="col">Incipit</th>
+          <th scope="col">Folio</th>
         </tr>
       </thead>
       <tbody id="letters-catalog-tbody">
