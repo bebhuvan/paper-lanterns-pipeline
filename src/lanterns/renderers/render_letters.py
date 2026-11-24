@@ -39,6 +39,7 @@ from lanterns.renderers.html_utils import (
     strip_constrained_tags,
 )
 from lanterns.renderers.render_book_web import (
+    READER_JS,
     build_folio_to_page_map,
     build_scan_dialog_html,
     letter_dom_anchor,
@@ -276,8 +277,10 @@ def _render_standalone_letter_html(
 
     archive_attr = html.escape(ast.archive_id or "", quote=True)
     csp_escaped = html.escape(READER_STRICT_CSP, quote=True)
-    drawer_html = render_optional_links(((has_book_web, build_scan_dialog_html()),))
-    drawer_js = render_optional_links(((has_book_web, '<script src="../web/reader.js" defer></script>'),))
+    has_scan_drawer = bool(has_book_web or ast.archive_id or has_local_scans)
+    drawer_html = render_optional_links(((has_scan_drawer, build_scan_dialog_html()),))
+    js_src = "../web/reader.js" if has_book_web else "reader.js"
+    drawer_js = render_optional_links(((has_scan_drawer, f'<script src="{js_src}" defer></script>'),))
     lang_attrs = html_lang_dir_attrs(ast)
 
     return f"""<!DOCTYPE html>
@@ -563,6 +566,8 @@ def render_letters_edition(
 
     atomic_write_text(letters_dir / "styles.css", EDITORIAL_SHARED_CSS)
     atomic_write_text(letters_dir / "letters.js", LETTERS_CATALOG_JS)
+    if not has_book_web and (ast.archive_id or local_scans_flag):
+        atomic_write_text(letters_dir / "reader.js", READER_JS)
 
     block_lookup = _index_blocks_by_id(ast)
     folio_to_page = build_folio_to_page_map(ast)

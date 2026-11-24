@@ -17,6 +17,7 @@ from itertools import groupby
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from lanterns.core.atomic import atomic_write_json, atomic_write_text
 from lanterns.core.display_text import (
@@ -461,7 +462,7 @@ def build_book_front_matter(ast: CollectionAST, meta: HugoEditionMeta) -> dict[s
         "frontispiece": _plate(ast),
         "title_page": {"page": title_page, "leaf": title_page - 1} if title_page else {},
         "downloads": [{"format": d.format, "file": d.file, "bytes": d.bytes, "sha256": d.sha256} for d in meta.downloads],
-        "scan_base": f"{SCAN_URL_BASE}/{ast.archive_id}/page/" if ast.archive_id else "",
+        "scan_base": f"{SCAN_URL_BASE}/{quote(ast.archive_id, safe='')}/page/" if ast.archive_id else "",
         "provenance": {
             "active_run_id": ast.active_run_id,
             "compiled_at": meta.compiled_at,

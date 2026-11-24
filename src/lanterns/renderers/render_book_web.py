@@ -524,17 +524,21 @@ READER_JS = """/* Paper Lanterns v2 — Safe-DOM Facsimile Drawer & Diacritic-In
       dialog.close();
     });
 
-    var markers = document.querySelectorAll("a.folio-marker[data-page]");
+    var markers = document.querySelectorAll(".folio-marker[data-page]");
     markers.forEach(function (link) {
-      link.addEventListener("click", function (ev) {
-        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-        ev.preventDefault();
+      function openScanDrawer() {
         var page = parseInt(link.getAttribute("data-page") || "1", 10);
         var folio = link.getAttribute("data-folio") || String(page);
         titleEl.textContent = "Source Leaf " + page + " (Printed p. " + folio + ")";
-        proofLink.setAttribute("href", link.getAttribute("href") || "#");
+        var proofHref = link.getAttribute("href");
+        if (proofHref && proofHref !== "#") {
+          proofLink.setAttribute("href", proofHref);
+          proofLink.style.display = "";
+        } else {
+          proofLink.style.display = "none";
+        }
         fallbackEl.textContent = "";
-        var localExts = [".png", ".jpg", ".webp"];
+        var localExts = [".png", ".jpg", ".jpeg", ".webp"];
         var extIdx = 0;
         var iaSrc = archiveId
           ? "https://archive.org/download/" + encodeURIComponent(archiveId) + "/page/n" + Math.max(0, page - 1) + "_w1400.jpg"
@@ -561,6 +565,17 @@ READER_JS = """/* Paper Lanterns v2 — Safe-DOM Facsimile Drawer & Diacritic-In
           fallbackEl.textContent = "Local scan preview not bundled; open in Proofing Studio to inspect.";
         }
         dialog.showModal();
+      }
+      link.addEventListener("click", function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        openScanDrawer();
+      });
+      link.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openScanDrawer();
+        }
       });
     });
   }

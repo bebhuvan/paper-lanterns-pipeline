@@ -56,20 +56,47 @@ class PagePreflight:
         }
 
 
+def _safe_xref_key(doc: Any, xref: int, key: str) -> tuple[str, str]:
+    try:
+        return doc.xref_get_key(xref, key)
+    except ValueError:
+        return ("null", "null")
+
+
 def _xref_uses_jbig2(doc: Any, xref: int, visited: set[int] | None = None) -> bool:
     """Return True when `xref` or any linked `/SMask` or 1-bit `/Mask` stream uses `/JBIG2Decode`."""
     seen = visited if visited is not None else set()
     if xref <= 0 or xref in seen:
         return False
     seen.add(xref)
-    if "JBIG2Decode" in str(doc.xref_get_key(xref, "Filter")[1] or ""):
+    if "JBIG2Decode" in str(_safe_xref_key(doc, xref, "Filter")[1] or ""):
         return True
     for mask_key in ("SMask", "Mask"):
-        kind, mask_val = doc.xref_get_key(xref, mask_key)
+        kind, mask_val = _safe_xref_key(doc, xref, mask_key)
         if kind == "xref" and mask_val:
             head = str(mask_val).split()[0]
             if head.isdigit() and _xref_uses_jbig2(doc, int(head), seen):
                 return True
+    return False
+
+
+def _xref_has_1bit_mask(doc: Any, xref: int, visited: set[int] | None = None) -> bool:
+    seen = visited if visited is not None else set()
+    if xref <= 0 or xref in seen:
+        return False
+    seen.add(xref)
+    for mask_key in ("SMask", "Mask"):
+        kind, mask_val = _safe_xref_key(doc, xref, mask_key)
+        if kind == "xref" and mask_val:
+            head = str(mask_val).split()[0]
+            if head.isdigit():
+                mx = int(head)
+                filt_val = str(_safe_xref_key(doc, mx, "Filter")[1] or "")
+                bpc_val = str(_safe_xref_key(doc, mx, "BitsPerComponent")[1] or "").strip()
+                if bpc_val == "1" or "JBIG2Decode" in filt_val or "CCITTFaxDecode" in filt_val:
+                    return True
+                if _xref_has_1bit_mask(doc, mx, seen):
+                    return True
     return False
 
 
@@ -97,6 +124,8 @@ def _grid_union_coverage(rasters: list[dict[str, Any]], rect: Any, bins: int = 2
 
 def _extract_page_rasters(page: Any) -> tuple[list[dict[str, Any]], set[int]]:
     rect = page.rect
+    rot_mat = getattr(page, "rotation_matrix", None)
+    rot_swapped = (int(getattr(page, "rotation", 0) or 0) % 180) == 90
     page_area_pt = max(1.0, float(rect.width)) * max(1.0, float(rect.height))
     infos = page.get_image_info(xrefs=True) or []
     rasters: list[dict[str, Any]] = []
@@ -112,16 +141,25 @@ def _extract_page_rasters(page: Any) -> tuple[list[dict[str, Any]], set[int]]:
         if xref > 0:
             all_xrefs.add(xref)
         bbox = info.get("bbox") or (0, 0, 0, 0)
-        cx0, cy0 = max(float(rect.x0), float(bbox[0])), max(float(rect.y0), float(bbox[1]))
-        cx1, cy1 = min(float(rect.x1), float(bbox[2])), min(float(rect.y1), float(bbox[3]))
+        disp = fitz.Rect(bbox) * rot_mat if rot_mat is not None else fitz.Rect(bbox)
+        cx0, cy0 = max(float(rect.x0), float(disp.x0)), max(float(rect.y0), float(disp.y0))
+        cx1, cy1 = min(float(rect.x1), float(disp.x1)), min(float(rect.y1), float(disp.y1))
         bw, bh = max(0.0, cx1 - cx0), max(0.0, cy1 - cy0)
         if iw > 0 and ih > 0 and bw > 1.0 and bh > 1.0:
-            dpi_x = iw / max(bw / 72.0, 1.0 / 72.0)
-            dpi_y = ih / max(bh / 72.0, 1.0 / 72.0)
+            tr = info.get("transform")
+            cm_swapped = (
+                isinstance(tr, (list, tuple))
+                and len(tr) >= 4
+                and abs(float(tr[1])) > abs(float(tr[0]))
+                and abs(float(tr[2])) > abs(float(tr[3]))
+            )
+            eff_w, eff_h = (ih, iw) if (cm_swapped ^ rot_swapped) else (iw, ih)
+            dpi_x = eff_w / max(bw / 72.0, 1.0 / 72.0)
+            dpi_y = eff_h / max(bh / 72.0, 1.0 / 72.0)
             rasters.append(
                 {
-                    "width_px": iw,
-                    "height_px": ih,
+                    "width_px": eff_w,
+                    "height_px": eff_h,
                     "bbox": (cx0, cy0, cx1, cy1),
                     "area_pt": bw * bh,
                     "area_ratio": (bw * bh) / page_area_pt,
@@ -152,21 +190,26 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
         tot_area = sum(r["area_pt"] for r in high_tiles) or 1.0
         weighted_dpi = sum(r["optical_dpi"] * r["area_pt"] for r in high_tiles) / tot_area
         pt_long = max(1.0, float(page.rect.width), float(page.rect.height))
+        has_tile_mask = any(r["bpc"] > 1 and _xref_has_1bit_mask(page.parent, r["xref"]) for r in rasters)
+        is_mrc_tiled = has_tile_mask or (
+            any(r["bpc"] == 1 for r in rasters) and any(r["bpc"] > 1 for r in rasters)
+        )
         return {
             "has_full_page_scan": True,
             "native_long_px": round(weighted_dpi * (pt_long / 72.0)),
             "optical_dpi": round(float(weighted_dpi), 1),
-            "is_mrc_derivative": False,
+            "is_mrc_derivative": is_mrc_tiled,
             "is_bitonal_1bit": all(r["bpc"] == 1 for r in rasters),
             "uses_jbig2": uses_jbig2,
         }
 
     high_bpc = [s for s in spanning if s["bpc"] > 1]
     best = max(high_bpc or spanning, key=lambda s: s["width_px"] * s["height_px"])
-    has_1bit_mask = any(s["bpc"] == 1 for s in spanning)
+    has_mask = any(_xref_has_1bit_mask(page.parent, s["xref"]) for s in spanning)
+    has_1bit_mask = has_mask or any(s["bpc"] == 1 for s in spanning)
     low_res_bg = any(s["bpc"] > 1 and s["optical_dpi"] < 190 for s in spanning)
-    top_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240 and not uses_jbig2
-    is_mrc = len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_sharp
+    top_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240 and not uses_jbig2 and not has_mask
+    is_mrc = (len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_sharp) or (bool(high_bpc) and has_mask)
 
     return {
         "has_full_page_scan": True,
@@ -268,20 +311,20 @@ def detect_two_page_spread_gutter(image: Image.Image) -> int | None:
     ]
     left_mean = sum(col_ink[20:82]) / 62.0
     right_mean = sum(col_ink[118:180]) / 62.0
-    if left_mean < 0.015 or right_mean < 0.015:
+    if max(left_mean, right_mean) < 0.015 or min(left_mean, right_mean) < 0.002:
         return None
-    body_ref = min(left_mean, right_mean)
+    body_ref = max(min(left_mean, right_mean), max(left_mean, right_mean) * 0.25)
     win = [
         (col_ink[max(0, i - 1)] + col_ink[i] + col_ink[min(bins_x - 1, i + 1)]) / 3.0
         for i in range(bins_x)
     ]
-    center_min_idx = min(range(88, 113), key=lambda i: (round(win[i], 4), abs(i - 100)))
+    center_min_idx = min(range(86, 115), key=lambda i: (round(win[i], 4), abs(i - 100)))
     if win[center_min_idx] <= min(0.010, body_ref * 0.18):
         return center_min_idx * 5
     left_valley = min(win[84:97])
     right_valley = min(win[104:117])
     if left_valley <= min(0.012, body_ref * 0.22) and right_valley <= min(0.012, body_ref * 0.22):
-        spine_idx = max(range(94, 107), key=lambda i: (round(win[i], 4), -abs(i - 100)))
+        spine_idx = max(range(86, 115), key=lambda i: (round(win[i], 4), -abs(i - 100)))
         return spine_idx * 5
     return None
 
@@ -377,6 +420,32 @@ def _inverse_project_single_bbox(box: list[int], orientation: str) -> list[int]:
     return [min(999, ox0), min(999, oy0), max(min(999, ox0) + 1, ox1), max(min(999, oy0) + 1, oy1)]
 
 
+_ORIENTATION_ORDER: tuple[str, ...] = ("upright", "rotated_cw_90", "upside_down", "rotated_ccw_90")
+
+
+def _is_upright_frame_block(blk: dict[str, Any]) -> bool:
+    if str(blk.get("type") or "") not in {"running_header", "folio", "heading"}:
+        return False
+    box = blk.get("bbox")
+    if not isinstance(box, (list, tuple)) or len(box) != 4:
+        return True
+    x0, y0, x1, y1 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+    return (x1 - x0) >= (y1 - y0) or y1 <= 180.0 or y0 >= 820.0
+
+
+def should_reextract_upright(wire_data: dict[str, Any]) -> str | None:
+    """Return orientation requiring whole-page rotation unless page is upright with a sideways_table warning."""
+    orient = str(wire_data.get("page_orientation") or "upright").strip()
+    if orient not in NON_UPRIGHT_ORIENTATIONS:
+        return None
+    warnings = {str(w).strip() for w in (wire_data.get("warning_codes") or [])}
+    if "sideways_table" in warnings:
+        blocks = [b for b in (wire_data.get("blocks") or []) if isinstance(b, dict)]
+        if any(_is_upright_frame_block(b) for b in blocks):
+            return None
+    return orient
+
+
 def inverse_project_upright_wire_bboxes(wire_data: dict[str, Any], original_orientation: str) -> dict[str, Any]:
     """Map upright `0..1000` bboxes back onto the original scan leaf's coordinate frame."""
     out = copy.deepcopy(wire_data)
@@ -387,8 +456,17 @@ def inverse_project_upright_wire_bboxes(wire_data: dict[str, Any], original_orie
     tag = f"auto_uprighted:{original_orientation}"
     if tag not in warns:
         warns.append(tag)
+    second_orient = str(out.get("page_orientation") or "upright").strip()
+    if second_orient == "upright":
+        out["page_orientation"] = "upright"
+    else:
+        orig_step = _ORIENTATION_ORDER.index(original_orientation) if original_orientation in _ORIENTATION_ORDER else 0
+        sec_step = _ORIENTATION_ORDER.index(second_orient) if second_orient in _ORIENTATION_ORDER else 0
+        out["page_orientation"] = _ORIENTATION_ORDER[(orig_step + sec_step) % 4]
+        warn2 = f"upright_retry_non_upright:{second_orient}"
+        if warn2 not in warns:
+            warns.append(warn2)
     out["warning_codes"] = warns
-    out["page_orientation"] = "upright"
     return out
 
 
@@ -409,9 +487,39 @@ def _is_nearly_grayscale(img: Image.Image) -> bool:
     return True
 
 
-def _cached_png_matches_zoom(out_png: Path, expected_w: int, expected_h: int) -> bool:
+def _compute_pdf_page_sig(doc: Any, page: Any, exp_w: int, exp_h: int) -> str:
+    parts = [
+        f"{exp_w}x{exp_h}:{page.rotation}:{tuple(round(v, 2) for v in page.rect)}".encode(),
+        bytes(page.read_contents() or b""),
+    ]
+    xrefs: list[int] = []
+    for img_tup in page.get_images(full=False) or []:
+        for idx in (0, 1):
+            if len(img_tup) > idx and int(img_tup[idx] or 0) > 0:
+                xrefs.append(int(img_tup[idx]))
+    for xr in xrefs:
+        try:
+            stream = doc.xref_stream(xr) or b""
+            parts.append(sha256_bytes(stream).encode())
+        except (RuntimeError, ValueError):
+            parts.append(str(xr).encode())
+    return sha256_bytes(b"|".join(parts))
+
+
+def _page_sig_sidecar(out_png: Path) -> Path:
+    return out_png.with_name(f".{out_png.stem}.sig")
+
+
+def _cached_png_matches_zoom(out_png: Path, expected_w: int, expected_h: int, expected_sig: str | None = None) -> bool:
     if not out_png.is_file() or out_png.stat().st_size == 0:
         return False
+    sig_path = _page_sig_sidecar(out_png)
+    if expected_sig and sig_path.is_file():
+        try:
+            if sig_path.read_text(encoding="utf-8").strip() != expected_sig:
+                return False
+        except OSError:
+            return False
     try:
         with Image.open(out_png) as existing:
             if abs(existing.width - expected_w) > 2 or abs(existing.height - expected_h) > 2:
@@ -446,7 +554,8 @@ def inspect_and_render_page(
         zoom, opt_info = compute_optimal_render_zoom(page, dpi=dpi)
         width_pt, height_pt = float(page.rect.width), float(page.rect.height)
         exp_w, exp_h = max(1, round(width_pt * zoom)), max(1, round(height_pt * zoom))
-        if reuse_existing and _cached_png_matches_zoom(out_png, exp_w, exp_h):
+        page_sig = _compute_pdf_page_sig(active_doc, page, exp_w, exp_h)
+        if reuse_existing and _cached_png_matches_zoom(out_png, exp_w, exp_h, expected_sig=page_sig):
             png_bytes = out_png.read_bytes()
             render_dims = (0, 0)
         else:
@@ -461,6 +570,14 @@ def inspect_and_render_page(
             finally:
                 if tmp_png.exists():
                     tmp_png.unlink(missing_ok=True)
+            sig_path = _page_sig_sidecar(out_png)
+            tmp_sig = sig_path.with_name(f"{sig_path.name}.tmp-{os.getpid()}")
+            try:
+                tmp_sig.write_text(page_sig, encoding="utf-8")
+                os.replace(tmp_sig, sig_path)
+            finally:
+                if tmp_sig.exists():
+                    tmp_sig.unlink(missing_ok=True)
             png_bytes = out_png.read_bytes()
             render_dims = (int(pil_img.width), int(pil_img.height))
     finally:
@@ -656,6 +773,75 @@ def _write_scaled_bundled_scan(src_img: Image.Image, dest: Path, *, max_long_px:
         src_img.save(str(dest), format="PNG", optimize=True)
 
 
+def _unlink_alt_scan_exts(scans_dir: Path, pnum: int, keep: Path) -> None:
+    for old_alt in scans_dir.glob(f"page_{pnum:04d}.*"):
+        if old_alt != keep and old_alt.suffix.lower() in _ALLOWED_SCAN_EXTS:
+            old_alt.unlink()
+
+
+def _copy_run_dir_scans(
+    scans_dir: Path,
+    run_dir: Path | None,
+    bundled: dict[int, str],
+    *,
+    ext: str,
+    image_format: str | None,
+    max_long_px: int,
+    overwrite: bool,
+) -> set[int]:
+    import shutil
+
+    refreshed: set[int] = set()
+    if run_dir is None:
+        return refreshed
+    for cand_sub in (run_dir / "renders", run_dir / "evidence" / "renders"):
+        if not cand_sub.is_dir():
+            continue
+        for img_p in sorted(cand_sub.glob("page_*.*")):
+            if img_p.suffix.lower() not in _ALLOWED_SCAN_EXTS:
+                continue
+            digits = "".join(ch for ch in img_p.stem if ch.isdigit())
+            if not digits:
+                continue
+            pnum = int(digits)
+            target_ext = ext if image_format else img_p.suffix.lower()
+            dest = scans_dir / f"page_{pnum:04d}{target_ext}"
+            if (overwrite and pnum not in refreshed) or not dest.exists():
+                if overwrite:
+                    _unlink_alt_scan_exts(scans_dir, pnum, dest)
+                with Image.open(img_p) as im:
+                    if max(im.size) <= max_long_px and target_ext == img_p.suffix.lower():
+                        shutil.copy2(img_p, dest)
+                    else:
+                        _write_scaled_bundled_scan(im, dest, max_long_px=max_long_px, image_format=image_format or img_p.suffix.lstrip("."))
+                refreshed.add(pnum)
+            bundled[pnum] = f"scans/{dest.name}"
+    return refreshed
+
+
+def _render_missing_pdf_scans(
+    scans_dir: Path,
+    source_pdf: Path,
+    missing: list[int],
+    bundled: dict[int, str],
+    *,
+    ext: str,
+    image_format: str | None,
+    max_long_px: int,
+    overwrite: bool,
+) -> None:
+    with fitz.open(source_pdf) as pdf_doc:
+        for pnum in missing:
+            if 1 <= pnum <= len(pdf_doc):
+                pix = pdf_doc[pnum - 1].get_pixmap(dpi=150)
+                dest = scans_dir / f"page_{pnum:04d}{ext}"
+                if overwrite:
+                    _unlink_alt_scan_exts(scans_dir, pnum, dest)
+                im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                _write_scaled_bundled_scan(im, dest, max_long_px=max_long_px, image_format=image_format)
+                bundled[pnum] = f"scans/{dest.name}"
+
+
 def bundle_local_scans(
     page_numbers: set[int],
     total_pages: int,
@@ -665,45 +851,36 @@ def bundle_local_scans(
     source_pdf: Path | None,
     image_format: str | None = None,
     max_long_px: int = 1600,
+    overwrite: bool = False,
 ) -> dict[int, str]:
     """Copy/downscale existing page scans or render compact 150-DPI previews from `source_pdf`."""
-    import shutil
-
     ext = f".{image_format.lower().lstrip('.')}" if image_format else ".png"
     scans_dir.mkdir(parents=True, exist_ok=True)
     for stale_page_json in scans_dir.glob("page_*.json"):
         if stale_page_json.stem.removeprefix("page_").isdigit():
             stale_page_json.unlink()
     bundled = collect_existing_local_scans(scans_dir)
-    if run_dir is not None:
-        for cand_sub in (run_dir / "renders", run_dir / "evidence" / "renders"):
-            if not cand_sub.is_dir():
-                continue
-            for img_p in sorted(cand_sub.glob("page_*.*")):
-                if img_p.suffix.lower() not in _ALLOWED_SCAN_EXTS:
-                    continue
-                digits = "".join(ch for ch in img_p.stem if ch.isdigit())
-                if not digits:
-                    continue
-                pnum = int(digits)
-                target_ext = ext if image_format else img_p.suffix.lower()
-                dest = scans_dir / f"page_{pnum:04d}{target_ext}"
-                if not dest.exists():
-                    with Image.open(img_p) as im:
-                        if max(im.size) <= max_long_px and target_ext == img_p.suffix.lower():
-                            shutil.copy2(img_p, dest)
-                        else:
-                            _write_scaled_bundled_scan(im, dest, max_long_px=max_long_px, image_format=image_format or img_p.suffix.lstrip("."))
-                bundled[pnum] = f"scans/{dest.name}"
+    refreshed = _copy_run_dir_scans(
+        scans_dir,
+        run_dir,
+        bundled,
+        ext=ext,
+        image_format=image_format,
+        max_long_px=max_long_px,
+        overwrite=overwrite,
+    )
     targets = page_numbers or set(range(1, total_pages + 1))
-    missing = sorted(targets - set(bundled))
-    if missing and source_pdf is not None and source_pdf.is_file():
-        with fitz.open(source_pdf) as pdf_doc:
-            for pnum in missing:
-                if 1 <= pnum <= len(pdf_doc):
-                    pix = pdf_doc[pnum - 1].get_pixmap(dpi=150)
-                    dest = scans_dir / f"page_{pnum:04d}{ext}"
-                    im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                    _write_scaled_bundled_scan(im, dest, max_long_px=max_long_px, image_format=image_format)
-                    bundled[pnum] = f"scans/{dest.name}"
+    has_pdf = source_pdf is not None and source_pdf.is_file()
+    missing = sorted(targets - refreshed) if (overwrite and has_pdf) else sorted(targets - set(bundled))
+    if missing and has_pdf and source_pdf is not None:
+        _render_missing_pdf_scans(
+            scans_dir,
+            source_pdf,
+            missing,
+            bundled,
+            ext=ext,
+            image_format=image_format,
+            max_long_px=max_long_px,
+            overwrite=overwrite,
+        )
     return bundled

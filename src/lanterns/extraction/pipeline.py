@@ -29,7 +29,6 @@ from lanterns.extraction.batch_runner import execute_batch_candidate_pages
 from lanterns.extraction.line_wraps import resolve_page_ir_line_wraps
 from lanterns.extraction.normalize import normalize_wire_to_page_ir, solve_monotonic_folios
 from lanterns.extraction.pdf_ingest import (
-    NON_UPRIGHT_ORIENTATIONS,
     PagePreflight,
     compute_pdf_sha256,
     inspect_and_render_page,
@@ -37,6 +36,7 @@ from lanterns.extraction.pdf_ingest import (
     merge_two_page_spread_wires,
     pdf_page_count,
     render_upright_page_image,
+    should_reextract_upright,
     split_spread_two_halves,
     triage_pdf,
 )
@@ -305,7 +305,15 @@ def _preflight_and_resume_pages(
                 continue
             if resume and saved_page_json.is_file():
                 cached_ir = PageIR.model_validate(json.loads(saved_page_json.read_text(encoding="utf-8")))
-                if not cached_ir.failed_closed:
+                is_stale_blank = (
+                    (not pf.is_blank_or_tissue)
+                    and (not cached_ir.blocks)
+                    and str(cached_ir.model or "") in {"", "blank_preflight"}
+                )
+                hash_matches = (not pf.source_page_sha256) or (
+                    cached_ir.source_page_sha256 == pf.source_page_sha256
+                )
+                if not cached_ir.failed_closed and hash_matches and not is_stale_blank:
                     ready_pages[pnum] = cached_ir
                     continue
             if pf.is_blank_or_tissue:
@@ -713,20 +721,29 @@ def _maybe_reextract_upright(
     pnum: int,
     router: FallbackRouter,
     ledger: CostLedger,
+    tag: str = "",
 ) -> RouterOutcome:
     if outcome.failed_closed or outcome.success is None or outcome.tier_reached == 0:
         return outcome
-    orient = str(outcome.success.data.get("page_orientation") or "upright").strip()
-    if orient not in NON_UPRIGHT_ORIENTATIONS:
+    orient = should_reextract_upright(outcome.success.data)
+    if orient is None:
         return outcome
-    upright_png = render_upright_page_image(png_path, orient, bands_dir / f"p{pnum:04d}_upright.png")
+    suffix = f"_{tag}" if tag else ""
+    upright_png = render_upright_page_image(png_path, orient, bands_dir / f"p{pnum:04d}{suffix}_upright.png")
     up_req = copy.deepcopy(base_req)
     up_req.image_paths = [str(upright_png)]
     up_router = copy.copy(router)
     up_router.prefer_scan_checks = False
     up_out = up_router.execute_page(up_req, page_number=pnum, ledger=ledger)
     if up_out.failed_closed or up_out.success is None:
-        return outcome
+        return RouterOutcome(
+            success=outcome.success,
+            failed_closed=False,
+            rescued=outcome.rescued or up_out.rescued,
+            tier_reached=max(outcome.tier_reached, up_out.tier_reached),
+            total_cost_usd=round(outcome.total_cost_usd + up_out.total_cost_usd, 8),
+            attempts=[*outcome.attempts, *up_out.attempts],
+        )
     projected_wire = inverse_project_upright_wire_bboxes(up_out.success.data, orient)
     merged_prov = {**(up_out.success.provenance or {}), "auto_uprighted_from": orient}
     return RouterOutcome(
@@ -763,6 +780,16 @@ def _execute_spread_page(
     l_out = no_scan_router.execute_page(l_req, page_number=pnum, ledger=ledger)
     if l_out.failed_closed or l_out.success is None:
         return l_out
+    l_out = _maybe_reextract_upright(
+        l_out,
+        base_req=l_req,
+        png_path=left_png,
+        bands_dir=bands_dir,
+        pnum=pnum,
+        router=no_scan_router,
+        ledger=ledger,
+        tag="L",
+    )
     r_req = copy.deepcopy(base_req)
     r_req.image_paths = [str(right_png)]
     r_out = no_scan_router.execute_page(r_req, page_number=pnum, ledger=ledger)
@@ -770,6 +797,16 @@ def _execute_spread_page(
         r_out.total_cost_usd = round(l_out.total_cost_usd + r_out.total_cost_usd, 8)
         r_out.attempts = [*l_out.attempts, *r_out.attempts]
         return r_out
+    r_out = _maybe_reextract_upright(
+        r_out,
+        base_req=r_req,
+        png_path=right_png,
+        bands_dir=bands_dir,
+        pnum=pnum,
+        router=no_scan_router,
+        ledger=ledger,
+        tag="R",
+    )
     merged_wire = merge_two_page_spread_wires(
         l_out.success.data, r_out.success.data, left_x1=left_x1, right_x0=right_x0
     )

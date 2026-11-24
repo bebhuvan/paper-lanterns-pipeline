@@ -209,7 +209,12 @@ def _format_folio_html(
             f'<a{id_attr} class="folio-marker" href="{href}" '
             f'data-page="{page_number}" data-folio="{fol_esc}">[p. {fol_esc}]</a>'
         )
-    return f'<span{id_attr} class="folio-marker">[p. {fol_esc}]</span>'
+    data_attrs = (
+        f' data-page="{page_number}" data-folio="{fol_esc}" role="button" tabindex="0"'
+        if page_number is not None
+        else ""
+    )
+    return f'<span{id_attr} class="folio-marker"{data_attrs}>[p. {fol_esc}]</span>'
 
 
 def _render_text_chunk_html(

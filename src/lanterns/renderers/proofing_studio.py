@@ -70,6 +70,7 @@ def _bundle_local_scans(
     *,
     run_dir: Path | None,
     source_pdf: Path | None,
+    overwrite: bool = False,
 ) -> dict[int, str]:
     return bundle_local_scans(
         {p.page_number for p in ast.pages},
@@ -78,6 +79,7 @@ def _bundle_local_scans(
         run_dir=run_dir,
         source_pdf=source_pdf,
         image_format="webp",
+        overwrite=overwrite,
     )
 
 
@@ -1365,9 +1367,10 @@ def render_proofing_studio(
             scans_dir,
             run_dir=Path(run_dir) if run_dir else None,
             source_pdf=Path(source_pdf) if source_pdf else None,
+            overwrite=bool(bundle_scans),
         )
         if should_bundle
-        else _collect_existing_local_scans(scans_dir)
+        else ({} if ast.archive_id else _collect_existing_local_scans(scans_dir))
     )
 
     ledger_pages = (proof_ledger or {}).get("pages") or {}

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import zipfile
 from collections.abc import Sequence
 from pathlib import Path
@@ -36,6 +37,7 @@ ARCHIVE_SEARCH_URL = "https://archive.org/advancedsearch.php"
 ARCHIVE_METADATA_BASE = "https://archive.org/metadata"
 ARCHIVE_DOWNLOAD_BASE = "https://archive.org/download"
 ARCHIVE_IIIF_BASE = "https://iiif.archive.org/iiif"
+ORIGINALS_BUILDER_VERSION = 2
 DEFAULT_USER_AGENT = "PaperLanterns/2.0 (Archival Correspondence Compiler; +https://archive.org)"
 RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
 _SAFE_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -207,7 +209,7 @@ def search_archive_correspondence(
                 "imagecount": _coerce_int(doc.get("imagecount")),
                 "language": lang_str,
                 "details_url": f"https://archive.org/details/{ident}",
-                "sample_iiif_url": build_iiif_page_url(ident, 1),
+                "sample_iiif_url": build_iiif_page_url(ident, 0),
             }
         )
         if len(results) >= limit:
@@ -373,7 +375,7 @@ def fetch_archive_metadata(
 
 
 _EXCLUDED_SCANDATA_PAGE_TYPES: frozenset[str] = frozenset(
-    {"color card", "white card", "calibration card", "foldout target", "delete", "tissue"}
+    {"color card", "white card", "calibration card", "foldout target", "delete", "tissue", "blank tissue"}
 )
 
 
@@ -710,6 +712,8 @@ def _cached_originals_pdf(
         meta = json.loads(sidecar.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    if int(meta.get("builder_version") or 0) < ORIGINALS_BUILDER_VERSION:
+        return None
     if source_zip_sha256 and meta.get("source_zip_sha256") != source_zip_sha256:
         return None
     size_bytes = originals_pdf.stat().st_size
@@ -742,15 +746,42 @@ def _prepare_embed_stream(member: str, raw_bytes: bytes) -> tuple[bytes, int, in
 
 def _resolve_jp2_rotation_vs_deriv(width_px: int, height_px: int, deriv_page: Any) -> tuple[int, int, int]:
     rot = int(deriv_page.rotation or 0) % 360
-    if rot in {90, 270}:
-        jp2_wide = width_px > height_px * 1.05
-        jp2_tall = height_px > width_px * 1.05
-        d_w, d_h = float(deriv_page.rect.width), float(deriv_page.rect.height)
-        deriv_wide = d_w > d_h * 1.05
-        deriv_tall = d_h > d_w * 1.05
-        if (jp2_wide and deriv_tall) or (jp2_tall and deriv_wide):
-            return height_px, width_px, rot
+    jp2_wide = width_px > height_px * 1.05
+    jp2_tall = height_px > width_px * 1.05
+    d_w, d_h = float(deriv_page.rect.width), float(deriv_page.rect.height)
+    deriv_wide = d_w > d_h * 1.05
+    deriv_tall = d_h > d_w * 1.05
+    if rot in {90, 270} and ((jp2_wide and deriv_tall) or (jp2_tall and deriv_wide)):
+        # PDF /Rotate is clockwise while PyMuPDF insert_image(rotate=...) rotates counter-clockwise.
+        return height_px, width_px, (360 - rot) % 360
+    if rot == 180 and not ((jp2_wide and deriv_tall) or (jp2_tall and deriv_wide)):
+        return width_px, height_px, 180
     return width_px, height_px, 0
+
+
+def _split_directional_runs(text: str) -> list[tuple[bool, str]]:
+    runs: list[tuple[bool, str]] = []
+    cur: list[str] = []
+    cur_rtl: bool | None = None
+    for ch in text:
+        bd = unicodedata.bidirectional(ch)
+        ch_rtl: bool | None = True if bd in ("R", "AL") else (False if bd == "L" else None)
+        if ch_rtl is not None and cur_rtl is not None and ch_rtl != cur_rtl:
+            tail: list[str] = []
+            if cur_rtl:
+                while cur and unicodedata.bidirectional(cur[-1]) not in ("R", "AL", "L"):
+                    tail.append(cur.pop())
+            if cur:
+                runs.append((cur_rtl, "".join(cur)))
+            cur = list(reversed(tail)) + [ch]
+            cur_rtl = ch_rtl
+        else:
+            cur.append(ch)
+            if ch_rtl is not None and cur_rtl is None:
+                cur_rtl = ch_rtl
+    if cur:
+        runs.append((bool(cur_rtl), "".join(cur)))
+    return runs
 
 
 def _copy_invisible_ocr_witness(src_page: Any, dst_page: Any, unicode_font: Any) -> bool:
@@ -766,15 +797,20 @@ def _copy_invisible_ocr_witness(src_page: Any, dst_page: Any, unicode_font: Any)
             txt = "".join(str(sp.get("text") or "") for sp in line.get("spans", [])).strip()
             if not txt:
                 continue
+            runs = _split_directional_runs(txt)
+            prepared = [(r_rtl, tw.clean_rtl(r_txt) if r_rtl else r_txt) for r_rtl, r_txt in runs]
             lb = line.get("bbox") or (0.0, 0.0, 10.0, 10.0)
             fsize = max(1.5, (float(lb[3]) - float(lb[1])) * sy * 0.8)
             x_pt = max(0.0, min(dst_w - 1.0, float(lb[0]) * sx))
-            raw_len = float(unicode_font.text_length(txt, fontsize=fsize))
+            raw_len = sum(float(unicode_font.text_length(p_txt, fontsize=fsize)) for _, p_txt in prepared)
             avail_w = max(2.0, dst_w - x_pt - 1.0)
             if raw_len > avail_w:
                 fsize = max(0.5, fsize * (avail_w / raw_len) * 0.95)
             y_pt = max(fsize, min(dst_h - 0.5, float(lb[3]) * sy))
-            tw.append((x_pt, y_pt), txt, font=unicode_font, fontsize=fsize)
+            cur_x = x_pt
+            for r_rtl, p_txt in prepared:
+                tw.append((cur_x, y_pt), p_txt, font=unicode_font, fontsize=fsize, right_to_left=1 if r_rtl else 0)
+                cur_x += float(unicode_font.text_length(p_txt, fontsize=fsize))
             wrote = True
     if wrote:
         tw.write_text(dst_page, render_mode=3)
@@ -866,6 +902,7 @@ def build_originals_pdf_from_jp2_zip(
                 digest = sha256_file(part)
                 part.replace(out_path)
                 record = {
+                    "builder_version": ORIGINALS_BUILDER_VERSION,
                     "file": out_path.name,
                     "sha256": digest,
                     "size_bytes": out_path.stat().st_size,

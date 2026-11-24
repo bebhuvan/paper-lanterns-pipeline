@@ -22,10 +22,10 @@ from lanterns.core.cost import CostCeilingExceeded, CostLedger
 from lanterns.core.models import PageIR
 from lanterns.extraction.normalize import normalize_wire_to_page_ir
 from lanterns.extraction.pdf_ingest import (
-    NON_UPRIGHT_ORIENTATIONS,
     PagePreflight,
     inverse_project_upright_wire_bboxes,
     render_upright_page_image,
+    should_reextract_upright,
 )
 from lanterns.providers.base import (
     BatchItemRequest,
@@ -244,8 +244,8 @@ def _maybe_upright_batch_success(
     router: FallbackRouter,
     ledger: CostLedger,
 ) -> tuple[ProviderSuccess, float, bool]:
-    orient = str(succ.data.get("page_orientation") or "upright").strip()
-    if orient not in NON_UPRIGHT_ORIENTATIONS or router.band_split_dir is None or not req.image_paths:
+    orient = should_reextract_upright(succ.data)
+    if orient is None or router.band_split_dir is None or not req.image_paths:
         return succ, 0.0, False
     png_path = Path(req.image_paths[0])
     if not png_path.is_file():
@@ -257,7 +257,7 @@ def _maybe_upright_batch_success(
     up_router.prefer_scan_checks = False
     up_out = up_router.execute_page(up_req, page_number=pnum, ledger=ledger)
     if up_out.failed_closed or up_out.success is None:
-        return succ, 0.0, False
+        return succ, up_out.total_cost_usd, False
     projected = inverse_project_upright_wire_bboxes(up_out.success.data, orient)
     merged_prov = {**(up_out.success.provenance or {}), "auto_uprighted_from": orient}
     return (

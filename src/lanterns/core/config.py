@@ -194,6 +194,7 @@ class BookConfig:
         profile_name = _first_str(
             ext.get("profile"), ext.get("reader_profile"), meta.get("profile"), default="english_epistolary"
         )
+        pc_raw = source.get("page_count") if source.get("page_count") is not None else meta.get("page_count")
         return cls(
             book_id=_first_str(meta.get("book_id"), default=book_id),
             title=_first_str(meta.get("title"), default=book_id),
@@ -208,7 +209,7 @@ class BookConfig:
             series_id=str(meta["series_id"]) if meta.get("series_id") else None,
             volume_number=int(vol_raw) if vol_raw is not None else None,
             declared_scripts=list(meta.get("declared_scripts") or []),
-            page_count=int(meta["page_count"]) if meta.get("page_count") is not None else None,
+            page_count=int(pc_raw) if pc_raw is not None else None,
             active_run_id=_first_str(meta.get("active_run_id")),
             archive_id=_first_str(source.get("archive_id"), meta.get("archive_id")),
             source_pdf=_first_str(source.get("source_pdf"), meta.get("source_pdf")),
@@ -362,6 +363,7 @@ class BookConfig:
             f"archive_id = {_toml_scalar(self.archive_id)}",
             f"source_pdf = {_toml_scalar(self.source_pdf)}",
             f"source_pdf_sha256 = {_toml_scalar(self.source_pdf_sha256)}",
+            *([f"page_count = {self.page_count}"] if self.page_count is not None else []),
         ]
         ext_out = dict(self.extraction_overrides)
         ext_out.setdefault("profile", self.profile)
