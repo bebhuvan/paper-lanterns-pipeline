@@ -71,3 +71,17 @@ Experiment runs, raw wires, `ir/structure_auto.json`, and `cost_ledger.jsonl` pr
 | `anandabai-joshee-life-letters-1888` p. `123` (`v1`) | `anthropic/claude-sonnet-5-5` (lossless WebP) | `1` / `$0.055214` | **Lossless WebP + Claude `table_row.cells`:** Confirmed `1.000x` lossless pixel intensity round-trip and `"text": ""` wire compliance on subscription ledger tables under `claude-sonnet-5-5`. |
 | `emily-dickinson-letters-1894` pp. `155–156` (`v1` + Pass 2) | `claude-sonnet-5-5` + `gemini-3.8-flash` / `gemini-decision-1` | `5` / `$0.051363` | **Per-page `--resume`, inline run-in salutations & stepped verse:** `--resume` skipped `p. 155` and extracted only `p. 156`; `"Mr Bowdoin,—If all these leaves were altars..."` stayed unified in `body`; alternating 4-space verse indentation (`\n    hopeless swain,`) and tuple-free Pass-2 `ChildSpan(kind="verse_insert")` verified cleanly. |
 
+---
+
+## 6. Whole-Corpus Deep Audit, Paid Micro-Canaries & Phase 4 Hardening (`2026-11-25`, `14` Calls, `$0.04013405`)
+
+Artifact ledgers and `cost_ledger.jsonl` files live strictly in gitignored `workspace/experiments/_audit_canaries/`:
+
+| Exp | Hypothesis Tested | Calls / Spend | Verdict & Empirical Finding |
+| :--- | :--- | ---: | :--- |
+| **`E_DS`** | Text-only `deepseek/deepseek-flash` Third-Eye Audit on assembled text (no scan vision) across `tuning` (`newton` pp. `17–18`, `poe-whitman` p. `32`, `eic-vol-3` p. `188`) + `held_out` (`rammohun` pp. `118–119`, `tipu` pp. `605, 625`, `faraday` pp. `25–26`) | `12` (`5` truncated at `1500` tok, `7` complete at `8192` tok) / **`$0.01694255`** | **VIABLE OPTIONAL TEXT DIAGNOSTIC:** Caught `3/3` OCR glyph slips (`Paratogiſm` ×2, `Paralogjſms`) on `newton` pp. `17–18`, stray apostrophe on `poe-whitman` p. `32`, and unmatched `*` + duplicate quote on `tipu` pp. `605, 625` — with **`0` false modernization alarms** on archaic `ſ`/spelling (`newton`, `faraday` control, `rammohun`). Note: thinking tokens require `max_output_tokens >= 8192`. |
+| **`E_P2B`** | `WS-05` `prompts/structure_pass_v1.md` Pass-2B `(Extract.)` rule on `tuning` (`tipu` `sec-02` pp. `368–379`, `129` blocks) vs. `held_out` (`toru-dutt` `sec-10` pp. `346–355`, `56` blocks) via `gemini-3.8-flash` | `2` / **`$0.02319150`** | **VERIFIED (`0` regressions):** Kept headed `(Extract.)` correspondence (`LETTER CCLXXXIII.`, `LETTER CCXCV.`) as `"letter"` while preserving `toru-dutt` p. `348` inline bereavement quotes (`p0348-b0007..0008`, `p0348-b0010..`) strictly as `"letter_excerpt"` (no false letter promotion). |
+
+- **10 Offline Hardening Workstreams (`WS-01`..`WS-10` + `WS-09b`):** Resolved all `111` blind-verified `CONFIRMED_PIPELINE_BUG` defects (`15,927` pages, `5,718` letters, `8,436` footnotes, `47/47` Hugo manifests, `47/47` `validate-edition --external-tools --require-hugo` green, `0` invalid script `lang="Latin"` attributes across all HTML/EPUB/TEI outputs after blind pixel audit catch `WS-09b`).
+- **Two-Stage 20-Page Blind Pixel Audits (`12` Phase-1 unflagged + `8` Phase-4 end-to-end across all 6 formats):** Surfaced zero hidden text omissions while isolating remaining Plane-2 / baseline OCR/layout items (`bapu-mira` p. `36` multi-line table cell `\n` & 2-col total row, `tipu` p. `61` heading italic wrap, `literature-in-letters-1870` p. `25` Book I opener unit bound, `toru-dutt` p. `348` cross-plate `continues_to_next`, `tolstoy` p. `120` single-block blockquote correction, `newton` p. `13` `.align-indented` first-line indent CSS).
+
