@@ -258,6 +258,26 @@ def split_tagged_lines_balanced(tagged_text: str) -> list[str]:
     return lines
 
 
+_FRACTION_SLASHES = ("/", "\u2044", "\u2215")
+_FRACTION_AFTER_TAGS = (*_FRACTION_SLASHES, "<sub>")
+
+
+def is_fraction_superscript_context(before: str, after: str) -> bool:
+    """Return True when a `<sup>` tag sits in a vulgar fraction or subscript pair."""
+    return after.lstrip(" ").startswith(_FRACTION_AFTER_TAGS) or before.rstrip(" ").endswith("</sub>")
+
+
+def is_non_callout_superscript_span(
+    plain_text: str,
+    span_start: int,
+    span_end: int,
+    cleaned: str,
+    spans: list[StyleSpan] | None = None,
+) -> bool:
+    """Public check whether legacy `<sup>...</sup>` is a contraction, ordinal, exponent, or line-start line number."""
+    return _is_non_callout_superscript(plain_text, span_start, span_end, cleaned, spans)
+
+
 def _is_non_callout_superscript(
     plain_text: str,
     span_start: int,
@@ -268,9 +288,9 @@ def _is_non_callout_superscript(
     """Return True when legacy `<sup>...</sup>` is a typographic contraction, ordinal, fraction, or exponent."""
     if not cleaned or len(cleaned) > 6 or " " in cleaned or cleaned == "0":
         return True
-    if plain_text[span_end:].lstrip(" ").startswith(("/", "\u2044", "\u2215")):
+    if plain_text[span_end:].lstrip(" ").startswith(_FRACTION_SLASHES):
         return True
-    if (span_start == 0 or plain_text[span_start - 1] == "\n") and plain_text[span_end : span_end + 1] == "[":
+    if (span_start == 0 or plain_text[span_start - 1].isspace()) and plain_text[span_end : span_end + 1] == "[":
         return True
     if spans and cleaned.isdigit() and any(s.tag == "sub" and (s.end == span_start or s.start == span_end) for s in spans):
         return True
@@ -339,6 +359,44 @@ def book_uses_numeric_fnref(pages: Sequence[Any]) -> bool:
         if not getattr(p, "failed_closed", False)
         for b in getattr(p, "blocks", ())
     )
+
+
+def build_page_legacy_sup_map(
+    pages: Sequence[Any],
+    notes_by_page: Mapping[int, Sequence[Any]] | None = None,
+) -> dict[int, bool]:
+    """Return per-page `allow_legacy_sup`, preserving attested legacy `<sup>` pages inside mixed books."""
+    book_num = book_uses_numeric_fnref(pages)
+    if not book_num:
+        return {getattr(p, "page_number", 0): True for p in pages}
+    out: dict[int, bool] = {}
+    for p in pages:
+        pnum = getattr(p, "page_number", 0)
+        if getattr(p, "failed_closed", False) or book_uses_numeric_fnref([p]):
+            out[pnum] = False
+            continue
+        blocks = getattr(p, "blocks", ())
+        fn_labels = {
+            normalize_note_label(getattr(b, "note_label", None))
+            for b in blocks
+            if getattr(b, "type", None) == "footnote" and getattr(b, "note_label", None)
+        }
+        if notes_by_page:
+            for off in (-1, 0, 1):
+                fn_labels.update(
+                    normalize_note_label(getattr(fn, "label", None))
+                    for fn in notes_by_page.get(pnum + off, ())
+                    if getattr(fn, "label", None)
+                )
+        fn_labels.discard("")
+        sup_labels = {
+            normalize_note_label(m)
+            for b in blocks
+            if getattr(b, "type", None) not in FURNITURE_BLOCK_TYPES and getattr(b, "type", None) != "footnote"
+            for m in extract_inline_markers(getattr(b, "tagged_text", "") or "", allow_legacy_sup=True)
+        }
+        out[pnum] = bool(fn_labels & sup_labels)
+    return out
 
 
 def strip_footnote_callouts_plain(tagged_text: str) -> str:

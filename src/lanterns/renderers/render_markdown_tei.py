@@ -342,8 +342,9 @@ def _render_tei_inline(
         seen_pb_pages=set() if seen_pb_pages is None else seen_pb_pages,
         used_ids=set(),
     )
-    eff_legacy = active_ctx.allow_legacy_sup if allow_legacy_sup is None else allow_legacy_sup
     queue = callout_queue if callout_queue is not None else _build_tei_callout_queue(block_footnotes)
+    base_legacy = active_ctx.allow_legacy_sup if allow_legacy_sup is None else allow_legacy_sup
+    eff_legacy = bool(base_legacy or (queue and "<fnref>" not in tagged_text))
 
     def _one_line(line_txt: str) -> str:
         tokens = tokenize_tagged_text(line_txt)

@@ -343,6 +343,7 @@ def render_inline_html(
     lines = split_tagged_lines_balanced(tagged_text) if is_multi else [tagged_text]
     if cascading and is_multi:
         lines = [ln for ln in lines if ln.strip()]
+    eff_sup = allow_legacy_sup or (bool(queue) and "<fnref>" not in tagged_text)
     rendered = [
         _render_single_line_html(
             ln,
@@ -354,7 +355,7 @@ def render_inline_html(
             default_page=default_page,
             proof_href_prefix=proof_href_prefix,
             epub=epub,
-            allow_legacy_sup=allow_legacy_sup,
+            allow_legacy_sup=eff_sup,
         )
         for ln in lines
     ]
@@ -492,6 +493,7 @@ def render_inline_markdown(
 ) -> str:
     """Convert constrained inline tags + footnotes into Scholarly Markdown text."""
     fn_queue = callout_queue if callout_queue is not None else build_md_callout_queue(block_footnotes)
+    eff_sup = allow_legacy_sup or (bool(fn_queue) and "<fnref>" not in tagged_text)
     tokens = tokenize_tagged_text(tagged_text)
     out: list[str] = []
     idx = 0
@@ -499,7 +501,7 @@ def render_inline_markdown(
         kind, val = tokens[idx]
         is_fn = (
             kind == "open"
-            and (val == "fnref" or (allow_legacy_sup and val == "sup"))
+            and (val == "fnref" or (eff_sup and val == "sup"))
             and idx + 2 < len(tokens)
             and tokens[idx + 1][0] == "text"
             and tokens[idx + 2] == ("close", val)

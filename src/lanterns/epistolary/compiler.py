@@ -26,6 +26,7 @@ from lanterns.core.models import (
 from lanterns.core.tags import (
     SYMBOL_NOTE_LABELS,
     book_uses_numeric_fnref,
+    build_page_legacy_sup_map,
     extract_inline_markers,
     normalize_note_label,
     parse_tagged_text,
@@ -250,13 +251,17 @@ def _collect_page_callout_labels(
     pages: list[PageIR],
     *,
     allow_legacy_sup: bool = True,
+    page_sup_map: dict[int, bool] | None = None,
 ) -> dict[int, Counter[str]]:
     return {
         page.page_number: Counter(
             normalize_note_label(raw_m)
             for blk in page.blocks
             if blk.type not in FURNITURE_BLOCK_TYPES and blk.type != "footnote"
-            for raw_m in _block_callout_markers(blk, allow_legacy_sup=allow_legacy_sup)
+            for raw_m in _block_callout_markers(
+                blk,
+                allow_legacy_sup=(page_sup_map or {}).get(page.page_number, allow_legacy_sup),
+            )
         )
         for page in pages
         if not page.failed_closed
@@ -353,8 +358,8 @@ def _link_callouts_to_footnotes(
     notes_by_page: dict[int, list[FootnoteItem]] = {}
     for fn in footnotes.values():
         notes_by_page.setdefault(fn.origin_page, []).append(fn)
-    allow_legacy_sup = not book_uses_numeric_fnref(pages)
-    page_callout_labels = _collect_page_callout_labels(pages, allow_legacy_sup=allow_legacy_sup)
+    page_sup_map = build_page_legacy_sup_map(pages, notes_by_page)
+    page_callout_labels = _collect_page_callout_labels(pages, allow_legacy_sup=not book_uses_numeric_fnref(pages), page_sup_map=page_sup_map)
 
     refs_by_block: dict[str, list[str]] = {}
     findings: list[ValidationFinding] = []
@@ -365,13 +370,14 @@ def _link_callouts_to_footnotes(
         margin_labels = {
             normalize_note_label(b.note_label) for b in page.blocks if b.type == "margin_note" and b.note_label
         }
+        page_allow_sup = page_sup_map.get(page.page_number, True)
         for blk in page.blocks:
             if blk.type in FURNITURE_BLOCK_TYPES:
                 continue
             _link_block_callouts(
                 page.page_number,
                 blk,
-                allow_legacy_sup=allow_legacy_sup,
+                allow_legacy_sup=page_allow_sup,
                 notes_by_page=notes_by_page,
                 page_callout_labels=page_callout_labels,
                 margin_labels=margin_labels,

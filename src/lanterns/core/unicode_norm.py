@@ -196,6 +196,27 @@ def is_valid_printed_folio(folio_text: str | None, page_number: int = 1) -> bool
     return normalize_printed_folio(folio_text, page_number) is not None
 
 
+_ROMAN_VALUES = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+
+
+def parse_folio_ordinal(folio_text: str | None) -> tuple[str, int] | None:
+    """Return `('arabic', n)` or `('roman', n)` for a printed folio, or `None` if non-ordinal."""
+    if not folio_text:
+        return None
+    cleaned = _FOLIO_PREFIX_STRIP_RE.sub("", folio_text.strip().strip(" []().—–-")).strip(" []().—–-")
+    if cleaned.isascii() and cleaned.isdigit():
+        return ("arabic", int(cleaned))
+    low = cleaned.lower()
+    if low and _ROMAN_FOLIO_RE.fullmatch(low):
+        total, prev = 0, 0
+        for ch in reversed(low):
+            val = _ROMAN_VALUES[ch]
+            total = total - val if val < prev else total + val
+            prev = val
+        return ("roman", total)
+    return None
+
+
 def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:
     """Return True when a bottom-margin token (`A*`, `B`, `B 2`, `G.C.–4`) is not a valid printed folio."""
     if not folio_text:

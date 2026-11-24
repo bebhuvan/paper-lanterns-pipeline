@@ -18,7 +18,7 @@ from lanterns.core.models import (
     CollectionAST,
     ValidationFinding,
 )
-from lanterns.core.tags import book_uses_numeric_fnref
+from lanterns.core.tags import build_page_legacy_sup_map
 from lanterns.core.unicode_norm import is_valid_printed_folio
 from lanterns.epistolary.compiler import _block_callout_markers, normalize_note_label
 from lanterns.epistolary.corrections import is_human_protected_page
@@ -396,22 +396,25 @@ def footnote_parity(
     """Verify inline callout-to-footnote parity and dual-projection consistency."""
     confirmed = set(confirmed_block_ids or ())
     findings: list[ValidationFinding] = []
-    allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
     notes_by_block: dict[str, list[str]] = defaultdict(list)
+    notes_by_page: dict[int, list[Any]] = defaultdict(list)
     for fn in ast.footnotes.values():
+        notes_by_page[fn.origin_page].append(fn)
         for bid in fn.referenced_in_block_ids:
             notes_by_block[bid].append(normalize_note_label(fn.label))
+    page_sup_map = build_page_legacy_sup_map(ast.pages, notes_by_page)
 
     letter_by_block = {bid: lu.letter_id for lu in ast.letters for bid in lu.block_ids}
     for page in ast.pages:
         if page.failed_closed:
             continue
         page_margin_labels = _page_margin_labels(page.blocks)
+        page_allow_sup = page_sup_map.get(page.page_number, True)
         for blk in page.blocks:
             if blk.type in FURNITURE_BLOCK_TYPES or blk.type in {"footnote", "toc_entry"}:
                 continue
             matched_labels = set(notes_by_block.get(blk.block_id, [])) | page_margin_labels
-            for raw_marker in _block_callout_markers(blk, allow_legacy_sup=allow_legacy_sup):
+            for raw_marker in _block_callout_markers(blk, allow_legacy_sup=page_allow_sup):
                 m_norm = normalize_note_label(raw_marker)
                 if m_norm not in matched_labels:
                     findings.append(
@@ -608,6 +611,9 @@ def _check_frontmatter_and_salutation_dates(ast: CollectionAST, confirmed: set[s
     return findings
 
 
+_SEAM_DANGLING_HYPHEN_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ][-‐⸗]$")
+
+
 def _check_layout_and_empty_blocks(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
     findings: list[ValidationFinding] = []
     for page in ast.pages:
@@ -623,7 +629,22 @@ def _check_layout_and_empty_blocks(ast: CollectionAST, confirmed: set[str]) -> l
                 )
             )
         for blk in page.blocks:
-            if blk.type in FURNITURE_BLOCK_TYPES or blk.type in _ALLOWED_EMPTY_CONTENT_TYPES:
+            if blk.type in FURNITURE_BLOCK_TYPES:
+                continue
+            if blk.type != "ornamental_break" and len(blk.bbox) == 4 and (
+                (blk.bbox[2] - blk.bbox[0]) <= 2 or (blk.bbox[3] - blk.bbox[1]) <= 2
+            ):
+                findings.append(
+                    ValidationFinding(
+                        code="degenerate_bbox",
+                        severity="info",
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Block {blk.block_id} ({blk.type}) on page {page.page_number} has degenerate bbox {blk.bbox}.",
+                        evidence={"bbox": blk.bbox, "block_type": blk.type},
+                    )
+                )
+            if blk.type in _ALLOWED_EMPTY_CONTENT_TYPES:
                 continue
             has_cell_text = blk.type == "table_row" and bool(blk.cells) and any(c.text.strip() for c in blk.cells or ())
             if not blk.plain_text.strip() and not has_cell_text:
@@ -637,6 +658,44 @@ def _check_layout_and_empty_blocks(ast: CollectionAST, confirmed: set[str]) -> l
                         evidence={"block_type": blk.type},
                     )
                 )
+    return findings
+
+
+def _check_cross_type_dangling_hyphen_seams(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    findings: list[ValidationFinding] = []
+    pages_by_num = {p.page_number: p for p in ast.pages if not p.failed_closed}
+    for pnum, page in sorted(pages_by_num.items()):
+        next_page = pages_by_num.get(pnum + 1)
+        if next_page is None:
+            continue
+        fn_blocks = [b for b in page.blocks if b.type == "footnote" and b.plain_text.strip()]
+        if not fn_blocks or not _SEAM_DANGLING_HYPHEN_RE.search(fn_blocks[-1].plain_text.strip()):
+            continue
+        next_cont_fn = any(
+            b.type == "footnote" and (b.continues_from_prev or starts_lowercase(b.plain_text))
+            for b in next_page.blocks
+        )
+        if next_cont_fn:
+            continue
+        cand = next(
+            (
+                b
+                for b in next_page.blocks
+                if b.type not in FURNITURE_BLOCK_TYPES and b.type != "footnote" and starts_lowercase(b.plain_text)
+            ),
+            None,
+        )
+        if cand is not None:
+            findings.append(
+                ValidationFinding(
+                    code="cross_type_dangling_hyphen_seam",
+                    severity="info" if cand.block_id in confirmed else "warning",
+                    page_number=next_page.page_number,
+                    block_id=cand.block_id,
+                    message=f"Page {pnum} footnote ends on dangling hyphen before non-footnote lowercase {cand.block_id} on page {next_page.page_number}.",
+                    evidence={"prev_footnote_block_id": fn_blocks[-1].block_id, "tail": fn_blocks[-1].plain_text.strip()[-24:]},
+                )
+            )
     return findings
 
 
@@ -902,6 +961,7 @@ def run_ast_validators(
     findings.extend(table_integrity(ast, confirmed_block_ids=confirmed))
     findings.extend(folio_non_monotonic(ast))
     findings.extend(_check_layout_and_empty_blocks(ast, human_confirmed))
+    findings.extend(_check_cross_type_dangling_hyphen_seams(ast, human_confirmed))
     preserved = [f for f in (ast.findings or ()) if f.code in _COMPILER_PRESERVED_FINDING_CODES]
     findings.extend(preserved)
     seen_keys: set[tuple[Any, ...]] = set()
