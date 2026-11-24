@@ -621,9 +621,6 @@ def compile_collection_ast(
         protected_pages=protected_pages,
     )
 
-    eff_letter_map = load_letter_map(book_id, repo_root=repo_root) if letter_map is None else letter_map
-    eff_chapter_map = load_chapter_map(book_id, repo_root=repo_root) if chapter_map is None else chapter_map
-
     footnotes = _stitch_footnotes(folio_pages)
     folio_pages = _promote_attested_legacy_sup_callouts(folio_pages, footnotes, protected_pages=protected_pages)
     refs_by_block, fn_findings = _link_callouts_to_footnotes(folio_pages, footnotes)
@@ -692,6 +689,8 @@ def compile_collection_ast(
         )
         findings.extend(ovr_findings)
     else:
+        eff_letter_map = letter_map if letter_map is not None else load_letter_map(book_id, repo_root=repo_root)
+        eff_chapter_map = chapter_map if chapter_map is not None else load_chapter_map(book_id, repo_root=repo_root)
         sections, letters = segment_epistolary_collection(
             joined_content_blocks,
             book_title=eff_title,

@@ -602,6 +602,16 @@ def _append_framing_ids(letter: LetterUnit, attr: str, ed_ids: list[str]) -> Non
     setattr(letter, attr, list(dict.fromkeys([*cur, *ed_ids])))
 
 
+def _has_trailing_ornament_after_editorial(blocks: list[BlockIR]) -> bool:
+    ed_indices = [i for i, b in enumerate(blocks) if b.type == "editorial"]
+    return (
+        bool(ed_indices)
+        and not any(b.type == "letter_header" for b in blocks)
+        and not any(b.type == "ornamental_break" for b in blocks[: ed_indices[0]])
+        and any(b.type == "ornamental_break" for b in blocks[ed_indices[-1] + 1 :])
+    )
+
+
 def _attach_framing_side(
     prev_lu: LetterUnit | None,
     next_lu: LetterUnit | None,
@@ -630,8 +640,10 @@ def _attach_framing_side(
         if orn_idx is not None:
             _attach_framing_side(prev_lu, None, blocks[:orn_idx])
             _attach_framing_side(None, next_lu, blocks[orn_idx + 1 :])
-        elif any(b.type == "heading" and b.heading_level != 1 for b in blocks) or (
-            blocks[-1].page_number == prev_lu.end_page and next_lu.start_page > prev_lu.end_page
+        elif (
+            any(b.type == "heading" and b.heading_level != 1 for b in blocks)
+            or (blocks[-1].page_number == prev_lu.end_page and next_lu.start_page > prev_lu.end_page)
+            or _has_trailing_ornament_after_editorial(blocks)
         ):
             _append_framing_ids(prev_lu, "following_editorial_block_ids", ed_ids)
         else:

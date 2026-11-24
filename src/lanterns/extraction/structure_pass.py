@@ -23,6 +23,7 @@ from PIL import Image
 from lanterns.core.atomic import atomic_write_json
 from lanterns.core.config import BookConfig, load_prompt, validate_data
 from lanterns.core.cost import CostCeilingExceeded, CostLedger
+from lanterns.core.display_text import parse_explicit_date_iso
 from lanterns.core.models import BlockIR, PageIR, make_boundary_anchor
 from lanterns.core.paths import RepoPaths
 from lanterns.core.pricing import (
@@ -31,7 +32,7 @@ from lanterns.core.pricing import (
     estimate_cost_usd,
     parse_model_route,
 )
-from lanterns.core.tags import extract_inline_markers
+from lanterns.core.tags import extract_inline_markers, strip_footnote_callouts_plain
 from lanterns.extraction.line_wraps import apply_cross_page_prose_joins, resolve_page_ir_line_wraps
 from lanterns.extraction.normalize import (
     promote_page_symbol_callouts,
@@ -54,6 +55,7 @@ DEFAULT_FALLBACK_MODEL = "anthropic/claude-sonnet-5-5"
 SECTION_KINDS = ("frontmatter", "chapter", "epistolary_part", "appendix", "index", "backmatter")
 UNIT_KINDS = ("letter", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus")
 CHILD_KINDS = ("enclosure", "letter_excerpt", "verse_insert")
+# Pass 2C boundary-verification verdicts (distinct from Pass-1 `hotspot_verifier.py` + `boundary_arbiter_v1.md`).
 PASS2C_VERDICTS = ("starts_new_letter", "starts_enclosure", "narrative_or_document", "continuation")
 _QUOTE_OPEN_CHARS = ('"', "“", "'", "‘", "«", "„")
 _NON_SUBSTANTIVE_OPENER_TYPES = frozenset(
@@ -189,12 +191,24 @@ _PASS2B_OBJECT_SCHEMA: dict[str, Any] = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["kind", "start_block_id", "end_block_id"],
+                "required": [
+                    "kind",
+                    "start_block_id",
+                    "end_block_id",
+                    "label",
+                    "senders",
+                    "recipients",
+                    "place",
+                    "date_raw",
+                    "date_iso",
+                    "children",
+                ],
                 "properties": {
                     "kind": {"type": "string", "enum": list(UNIT_KINDS)},
                     "start_block_id": {"type": "string"},
                     "end_block_id": {"type": "string"},
                     "label": {"type": ["string", "null"]},
+                    "title": {"type": ["string", "null"]},
                     "senders": {"type": "array", "items": _CORR_OBJECT_SCHEMA},
                     "recipients": {"type": "array", "items": _CORR_OBJECT_SCHEMA},
                     "place": {"type": ["string", "null"]},
@@ -322,7 +336,7 @@ def prepare_structure_blocks(
 
 
 def _format_skeleton_line(blk: BlockIR, fn_glosses: dict[str, str] | None = None) -> str:
-    txt = " ".join(blk.plain_text.split())
+    txt = " ".join(strip_footnote_callouts_plain(blk.tagged_text).split())
     cap = 110 if blk.type == "body" else 240
     if len(txt) > cap:
         txt = f"{txt[: cap - 3]}..."
@@ -708,7 +722,7 @@ def _normalize_corrs(raw_list: Any) -> list[dict[str, str]]:
             kind = str(item[1] if len(item) > 1 else "person").strip()
         elif isinstance(item, dict):
             name = str(item.get("name") or "").strip()
-            kind = str(item.get("kind") or "person").strip()
+            kind = str(item.get("kind") or item.get("role") or "person").strip()
         else:
             continue
         if name and name.casefold() != "unknown":
@@ -742,6 +756,7 @@ def _normalize_raw_unit(raw: Any) -> dict[str, Any] | None:
             "start_block_id": str(raw.get("start_block_id") or ""),
             "end_block_id": str(raw.get("end_block_id") or ""),
             "label": _opt_str(raw.get("label")),
+            "title": _opt_str(raw.get("title")),
             "senders": _normalize_corrs(raw.get("senders")),
             "recipients": _normalize_corrs(raw.get("recipients")),
             "place": _opt_str(raw.get("place")),
@@ -876,6 +891,37 @@ def _materialize_units(
     return units_out, u_seq, c_seq
 
 
+def _post_closer_candidate_bids(
+    units: list[dict[str, Any]],
+    idx_by_id: dict[str, int],
+    blocks: list[BlockIR],
+) -> set[str]:
+    out: set[str] = set()
+    for u in units:
+        if u.get("kind") != "letter":
+            continue
+        bids = list(u.get("block_ids") or ())
+        child_bids = {cb for c in (u.get("children") or []) for cb in (c.get("block_ids") or ())}
+        seen_closer = False
+        prev_type: str | None = None
+        for pos, bid in enumerate(bids):
+            if bid not in idx_by_id or bid in child_bids:
+                continue
+            blk = blocks[idx_by_id[bid]]
+            if seen_closer:
+                tail = [blocks[idx_by_id[tb]] for tb in bids[pos + 1 :] if tb in idx_by_id and tb not in child_bids]
+                has_subst = any(tb.type in {"body", "dateline", "salutation", "signature"} for tb in tail)
+                if (blk.type == "editorial" and has_subst) or (
+                    blk.type == "signature" and prev_type not in {"valediction", "signature", "postscript"}
+                ):
+                    out.add(bid)
+                    break
+            if blk.type in {"valediction", "signature"}:
+                seen_closer = True
+            prev_type = blk.type
+    return out
+
+
 def _find_boundary_candidates(
     blocks: list[BlockIR],
     units: list[dict[str, Any]],
@@ -886,6 +932,7 @@ def _find_boundary_candidates(
     unit_by_start = {u["start_block_id"]: u for u in units}
     unit_by_bid = {u_bid: u for u in units for u_bid in (u.get("block_ids") or ())}
     child_starts = {c["start_block_id"] for u in units for c in u.get("children") or []}
+    post_closer_bids = _post_closer_candidate_bids(units, idx_by_id, blocks)
     cands: list[dict[str, Any]] = []
 
     for idx, blk in enumerate(blocks):
@@ -907,8 +954,13 @@ def _find_boundary_candidates(
             and blk.type in {"body", "editorial"}
             and blk.epistolary_transition == "none"
         )
-        if is_enc or is_missed_p1 or is_unanchored_split:
-            reason = "enclosure" if is_enc else ("missed_p1" if is_missed_p1 else "unanchored_split")
+        is_post_closer = bid in post_closer_bids and not in_units_start
+        if is_enc or is_missed_p1 or is_unanchored_split or is_post_closer:
+            reason = (
+                "enclosure"
+                if is_enc
+                else ("missed_p1" if is_missed_p1 else ("post_closer_split" if is_post_closer else "unanchored_split"))
+            )
             cands.append(
                 {
                     "block_idx": idx_by_id[bid],
@@ -1110,6 +1162,9 @@ def _split_unit_for_new_letter(
         hdr = " ".join(right_blks[0].plain_text.split())
         if 0 < len(hdr) <= 80:
             r_label = hdr
+    r_dl = next((b for b in right_blks[:4] if b.type == "dateline"), None)
+    r_date_raw = " ".join(r_dl.plain_text.split()) if r_dl is not None else None
+    r_date_iso = parse_explicit_date_iso(r_date_raw)
     right_unit = {
         "unit_id": f"{unit['unit_id']}-b",
         "kind": "letter",
@@ -1124,8 +1179,8 @@ def _split_unit_for_new_letter(
         "senders": [],
         "recipients": [],
         "place": None,
-        "date_raw": None,
-        "date_iso": None,
+        "date_raw": r_date_raw,
+        "date_iso": r_date_iso,
         "boundary_confidence": "adjudicated",
     }
     return left_unit, right_unit
@@ -1428,10 +1483,42 @@ def _coalesce_section_units(
             continue
         ublks = [by_id[bid] for bid in (curr.get("block_ids") or ()) if bid in by_id]
         is_closing_addr = all(b.type == "address_block" for b in ublks)
-        if (is_closing_addr and has_prev) or (is_basic_frame and has_prev and not has_next):
+        curr_has_hdr = any(b.type == "letter_header" for b in ublks)
+        curr_opens_new = bool(ublks) and (
+            ublks[0].type == "letter_header" or ublks[0].epistolary_transition == "starts_new_letter"
+        )
+        next_blks = (
+            [by_id[bid] for bid in (work[idx + 1].get("block_ids") or ()) if bid in by_id]
+            if idx + 1 < len(work)
+            else []
+        )
+        next_opens_distinct = (
+            bool(next_blks)
+            and next_blks[0].type == "letter_header"
+            and next_blks[0].epistolary_transition == "starts_new_letter"
+            and (
+                any(b.type in {"dateline", "ornamental_break"} for b in ublks)
+                or not any(b.type == "editorial" for b in ublks)
+                or bool(
+                    re.match(
+                        r"^(?:(?:[Ll]etter|[Ll]ettre|[Ee]pistle|[Ee]pistola|[Bb]rief|[Cc]arta|[Dd]ispatch)\s+[IVXLCDM]{1,7}|[IVXLCDM]{1,7}(?:\.|\)|$)|[(\[]?\d{1,4}\b)",
+                        next_blks[0].plain_text.strip(),
+                    )
+                )
+            )
+        )
+        next_is_body_bridge = (
+            idx + 1 < len(work)
+            and work[idx + 1].get("kind") == "editorial_bridge"
+            and work[idx + 1].get("boundary_confidence") != "human_mapped"
+            and any(b.type in {"body", "verse"} for b in next_blks)
+        )
+        if next_is_body_bridge and not is_closing_addr and curr.get("kind") == "letter":
+            work[idx : idx + 2] = [_merge_unit_pair(curr, work[idx + 1], primary_is_second=False)]
+        elif (is_closing_addr and has_prev) or (is_basic_frame and has_prev and not has_next and not curr_opens_new):
             work[idx - 1 : idx + 1] = [_merge_unit_pair(work[idx - 1], curr, primary_is_second=False)]
             idx = max(0, idx - 1)
-        elif has_next and not is_closing_addr:
+        elif has_next and not is_closing_addr and not (curr_has_hdr and next_opens_distinct):
             lead_unit, tail_unit = _split_leading_editorial_stub(curr, sec_kind, by_id)
             merged_next = _merge_unit_pair(tail_unit, work[idx + 1], primary_is_second=True)
             work[idx : idx + 2] = [lead_unit, merged_next] if lead_unit is not None else [merged_next]
@@ -1443,6 +1530,56 @@ def _coalesce_section_units(
         else:
             idx += 1
     return work
+
+
+def _is_standalone_letter_span(span: dict[str, Any], sec_blocks: list[BlockIR], sec_kind: str) -> bool:
+    ukind = str(span.get("kind") or "narrative")
+    if ukind == "letter":
+        return True
+    return (
+        ukind == "letter_excerpt"
+        and sec_kind == "epistolary_part"
+        and any(b.type == "letter_header" for b in sec_blocks[int(span["start_idx"]) : int(span["end_idx"]) + 1])
+    )
+
+
+def rebalance_plan_unit_margin_notes(
+    u_spans: list[dict[str, Any]],
+    sec_blocks: list[BlockIR],
+    sec_kind: str,
+) -> None:
+    """Reassign trailing leading-shoulder margin_notes from prior letter's end to next letter's start (A6-S02)."""
+    for k in range(len(u_spans) - 1):
+        prev_u, curr_u = u_spans[k], u_spans[k + 1]
+        if curr_u.get("boundary_confidence") == "human_mapped":
+            continue
+        if not (_is_standalone_letter_span(prev_u, sec_blocks, sec_kind) and _is_standalone_letter_span(curr_u, sec_blocks, sec_kind)):
+            continue
+        while int(prev_u["end_idx"]) > int(prev_u["start_idx"]):
+            p_end = int(prev_u["end_idx"])
+            c_start = int(curr_u["start_idx"])
+            mn = sec_blocks[p_end]
+            next_first = sec_blocks[c_start]
+            if mn.type != "margin_note" or mn.page_number != next_first.page_number:
+                break
+            prev_non_mn = next(
+                (sec_blocks[j] for j in range(p_end - 1, int(prev_u["start_idx"]) - 1, -1) if sec_blocks[j].type != "margin_note"),
+                None,
+            )
+            if prev_non_mn is None:
+                break
+            below_prev = mn.page_number > prev_non_mn.page_number or (
+                len(mn.bbox) == 4
+                and len(prev_non_mn.bbox) == 4
+                and (
+                    mn.bbox[1] >= prev_non_mn.bbox[3] - 10
+                    or (prev_non_mn.type in {"valediction", "signature", "postscript"} and mn.bbox[1] >= prev_non_mn.bbox[1] - 5)
+                )
+            )
+            if not below_prev:
+                break
+            prev_u["end_idx"] = p_end - 1
+            curr_u["start_idx"] = c_start - 1
 
 
 def _reunite_cross_section_trailing_openers(
@@ -1547,14 +1684,28 @@ def _run_pass2b_sections(
     max_out_tok: int,
     fn_glosses: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
+    non_fm_start = next(
+        (
+            int(s["start_idx"])
+            for s in snapped_sections
+            if str(s.get("kind") or "chapter") not in {"frontmatter", "index", "backmatter"}
+        ),
+        0,
+    )
     tasks: list[tuple[int, int, str, str, list[BlockIR], str | None]] = []
     for sec_i, sp in enumerate(snapped_sections):
-        sec_blks = content_blocks[int(sp["start_idx"]) : int(sp["end_idx"]) + 1]
+        sec_start = int(sp["start_idx"])
+        sec_blks = content_blocks[sec_start : int(sp["end_idx"]) + 1]
         title_p = str(sp.get("title_plain") or f"Section {sec_i + 1}")
         skind = str(sp.get("kind") or "chapter")
         offset = 0
         for sub_i, sub_blks in enumerate(_split_section_subbatches(sec_blks)):
-            yr_hint = _extract_prior_year_hint(sec_blks, offset) if sub_i > 0 else None
+            g_pos = sec_start + offset
+            yr_hint = (
+                _extract_prior_year_hint(content_blocks[non_fm_start:g_pos], g_pos - non_fm_start)
+                if (skind == "epistolary_part" and g_pos > non_fm_start) or sub_i > 0
+                else None
+            )
             tasks.append((sec_i, sub_i, title_p, skind, sub_blks, yr_hint))
             offset += len(sub_blks)
 

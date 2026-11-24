@@ -464,6 +464,37 @@ def footnote_parity(
     return findings
 
 
+_CALENDARED_STUB_TYPES = frozenset({"letter_header", "dateline", "editorial", "margin_note", "ornamental_break"})
+
+
+def _calendared_or_missing_stub_letter_ids(ast: CollectionAST) -> set[str]:
+    """Identify numbered/headed calendared or missing-letter stubs cleanly followed by another headed letter."""
+    by_lid = {lu.letter_id: lu for lu in ast.letters}
+    stubs: set[str] = set()
+    for sec in ast.sections:
+        items = sec.items
+        for idx, it in enumerate(items[:-1]):
+            if it.kind != "letter" or it.letter_id not in by_lid:
+                continue
+            lu = by_lid[it.letter_id]
+            blks = lu.blocks
+            if not blks or not all(b.type in _CALENDARED_STUB_TYPES for b in blks):
+                continue
+            if not any(b.type == "letter_header" for b in blks):
+                continue
+            if not any(b.type in {"editorial", "dateline", "ornamental_break"} for b in blks) and len(blks[0].plain_text) < 25:
+                continue
+            nxt = items[idx + 1]
+            if (
+                nxt.kind == "letter"
+                and nxt.blocks
+                and nxt.blocks[0].type == "letter_header"
+                and nxt.blocks[0].epistolary_transition == "starts_new_letter"
+            ):
+                stubs.add(lu.letter_id)
+    return stubs
+
+
 def epistolary_boundary_anomalies(
     ast: CollectionAST,
     *,
@@ -471,6 +502,7 @@ def epistolary_boundary_anomalies(
 ) -> list[ValidationFinding]:
     """Flag ambiguous boundaries, oversized (>25p) unheaded letters, and multiple signatures without enclosure."""
     confirmed = confirmed_block_ids or set()
+    calendared_stubs = _calendared_or_missing_stub_letter_ids(ast)
     findings: list[ValidationFinding] = []
     is_sparse_slice = bool(ast.total_pages and len(ast.pages) < ast.total_pages)
     for lu in ast.letters:
@@ -527,7 +559,7 @@ def epistolary_boundary_anomalies(
                 )
             )
         if not any(b.type in _SUBSTANTIVE_LETTER_BODY_TYPES for b in lu.blocks) and lu.blocks:
-            ph_sev = "info" if (first_bid and first_bid in confirmed) else "warning"
+            ph_sev = "info" if (lu.letter_id in calendared_stubs or (first_bid and first_bid in confirmed)) else "warning"
             findings.append(
                 ValidationFinding(
                     code="phantom_letter_unit",

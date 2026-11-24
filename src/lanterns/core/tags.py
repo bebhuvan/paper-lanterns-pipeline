@@ -431,6 +431,44 @@ def strip_footnote_callouts_plain(tagged_text: str) -> str:
     return re.sub(r"[ \t]{2,}", " ", "".join(out)).strip()
 
 
+def sanitize_plan_unit_label(raw_label: str | None, unit_blocks: Sequence[Any]) -> str | None:
+    """Strip callout markers glued into Pass-2 unit labels ONLY when attested in leading header `<fnref>`/`<sup>` tags."""
+    if not raw_label or not unit_blocks:
+        return raw_label
+    hdr_blks: list[Any] = []
+    for blk in unit_blocks:
+        btype = getattr(blk, "type", None)
+        if btype in {"letter_header", "heading"}:
+            hdr_blks.append(blk)
+            if len(hdr_blks) >= 2:
+                break
+        elif btype not in {"margin_note", "ornamental_break"}:
+            break
+    out = raw_label
+    for blk in hdr_blks:
+        tagged = getattr(blk, "tagged_text", "") or ""
+        if "<fnref>" not in tagged and "<sup>" not in tagged:
+            continue
+        _, plain_text, spans = parse_tagged_text(tagged)
+        for sp in spans:
+            if sp.tag not in {"fnref", "sup"}:
+                continue
+            marker = plain_text[sp.start : sp.end].strip()
+            if not marker or (sp.tag == "sup" and _is_non_callout_superscript(plain_text, sp.start, sp.end, marker.strip("()[]"), spans)):
+                continue
+            pre_chunk = plain_text[: sp.start].strip()
+            pre_tok = pre_chunk.rsplit(None, 1)[-1] if pre_chunk else ""
+            post_tail = plain_text[sp.end : min(len(plain_text), sp.end + 2)].lstrip()
+            post_ch = post_tail[:1] if post_tail and not post_tail[0].isalnum() else ""
+            if pre_tok:
+                pat = rf"(?<!\w)({re.escape(pre_tok)}){re.escape(marker)}({re.escape(post_ch)})(?=$|\s|[.,:;!?)\]])"
+                nxt, count = re.subn(pat, r"\1\2", out, count=1)
+                if count == 0 and post_ch:
+                    nxt = re.sub(rf"(?<!\w)({re.escape(pre_tok)}){re.escape(marker)}(?=$|\s|[.,:;!?)\]])", r"\1", out, count=1)
+                out = nxt
+    return " ".join(out.split()).strip() or raw_label
+
+
 _GLUED_DIGITS_ALPHA_RE = re.compile(r"(?<=[A-Za-z\u00C0-\u024F][a-z\u00DF-\u00F6\u00F8-\u024F])\d{1,2}\b")
 _GLUED_DIGITS_PUNCT_RE = re.compile(r"(?<=[A-Za-z\u00C0-\u024F][a-z\u00DF-\u00F6\u00F8-\u024F][,;!?)\]])\d{1,2}\b")
 _GLUED_DIGITS_PERIOD_RE = re.compile(r"(?<=[A-Za-z\u00C0-\u024F][a-z\u00DF-\u00F6\u00F8-\u024F]{2}\.)\d{1,2}(?=\s|$|[)\],;!?])")

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Any, cast
 
+from lanterns.core.display_text import parse_explicit_date_iso
 from lanterns.core.models import (
     BlockIR,
     BookSection,
@@ -26,9 +27,11 @@ from lanterns.core.models import (
     ValidationFinding,
     make_boundary_anchor,
 )
+from lanterns.core.tags import sanitize_plan_unit_label
 from lanterns.epistolary.corrections import rebase_boundary_anchor
-from lanterns.epistolary.metadata import build_letter_slug, extract_epistolary_metadata
+from lanterns.epistolary.metadata import build_letter_slug, extract_epistolary_metadata, parse_header_metadata_lines
 from lanterns.epistolary.segmentation import _assign_unavailable_pages, _link_editorial_framing
+from lanterns.extraction.structure_pass import rebalance_plan_unit_margin_notes
 
 _UNIT_KIND_BY_TYPE: dict[str, StructuralUnitKind] = {
     "heading": "apparatus",
@@ -109,6 +112,39 @@ def _flush_block_run_units(
     return units, u_seq
 
 
+def _make_structural_unit(
+    unit_id: str,
+    kind: StructuralUnitKind,
+    blocks: list[BlockIR],
+    *,
+    children: list[ChildSpan] = (),  # type: ignore[assignment]
+    label: str | None = None,
+    title: str | None = None,
+    senders: list[CorrespondentRef] = (),  # type: ignore[assignment]
+    recipients: list[CorrespondentRef] = (),  # type: ignore[assignment]
+    place: str | None = None,
+    date_raw: str | None = None,
+    date_iso: str | None = None,
+    footnote_ids: list[str] = (),  # type: ignore[assignment]
+) -> StructuralUnit:
+    return StructuralUnit(
+        unit_id=unit_id,
+        kind=kind,
+        start_anchor=make_boundary_anchor(blocks[0]),
+        end_anchor=make_boundary_anchor(blocks[-1]),
+        block_ids=[b.block_id for b in blocks],
+        children=list(children),
+        label=label,
+        title=title,
+        senders=list(senders),
+        recipients=list(recipients),
+        place=place,
+        date_raw=date_raw,
+        date_iso=date_iso,
+        footnote_ids=list(footnote_ids),
+    )
+
+
 def populate_section_units_from_items(
     sections: list[BookSection],
     letters_by_id: dict[str, LetterUnit],
@@ -135,20 +171,18 @@ def populate_section_units_from_items(
                 if lu is not None:
                     lu.children = children
                 sec_units.append(
-                    StructuralUnit(
-                        unit_id=f"unit-{u_seq:04d}",
-                        kind="letter",
-                        start_anchor=make_boundary_anchor(blks[0]),
-                        end_anchor=make_boundary_anchor(blks[-1]),
-                        block_ids=[b.block_id for b in blks],
+                    _make_structural_unit(
+                        f"unit-{u_seq:04d}",
+                        "letter",
+                        blks,
                         children=children,
                         label=meta.letter_number_label,
-                        senders=list(meta.senders),
-                        recipients=list(meta.recipients),
+                        senders=meta.senders,
+                        recipients=meta.recipients,
                         place=meta.place,
                         date_raw=meta.dateline_plain,
                         date_iso=meta.date_iso,
-                        footnote_ids=list(lu.footnote_ids if lu is not None else ()),
+                        footnote_ids=lu.footnote_ids if lu is not None else [],
                     )
                 )
             elif blks:
@@ -286,12 +320,10 @@ def _build_rebased_children(
                 ai_spans.append(tup)
 
     chosen: list[tuple[int, int, dict[str, Any]]] = []
-    for s_i, e_i, rc in sorted(human_spans, key=lambda t: (t[0], t[1])):
-        if not any(s_i <= c_end and e_i >= c_start for c_start, c_end, _ in chosen):
-            chosen.append((s_i, e_i, rc))
-    for s_i, e_i, rc in sorted(ai_spans, key=lambda t: (t[0], t[1])):
-        if not any(s_i <= c_end and e_i >= c_start for c_start, c_end, _ in chosen):
-            chosen.append((s_i, e_i, rc))
+    for span_bucket in (human_spans, ai_spans):
+        for s_i, e_i, rc in sorted(span_bucket, key=lambda t: (t[0], t[1])):
+            if not any(s_i <= c_end and e_i >= c_start for c_start, c_end, _ in chosen):
+                chosen.append((s_i, e_i, rc))
     chosen.sort(key=lambda t: (t[0], t[1]))
 
     out: list[ChildSpan] = []
@@ -316,6 +348,27 @@ def _build_rebased_children(
     return out, child_seq
 
 
+def _index_section_cands(
+    raw_secs: list[dict[str, Any]],
+    content_blocks: list[BlockIR],
+    id_to_idx: dict[str, int],
+    *,
+    default_end: int | None,
+    warn_role: str | None = None,
+    findings_out: list[ValidationFinding] | None = None,
+) -> list[tuple[int, int | None, dict[str, Any]]]:
+    cands: list[tuple[int, int | None, dict[str, Any]]] = []
+    for rs in raw_secs:
+        s_i = _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)
+        if s_i is None:
+            if warn_role and findings_out is not None:
+                findings_out.append(_unanchored_warning(rs.get("start_anchor"), warn_role))
+            continue
+        e_i = _rebase_spec_anchor(rs.get("end_anchor"), str(rs.get("end_block_id") or ""), content_blocks, id_to_idx)
+        cands.append((s_i, max(s_i, e_i) if e_i is not None else default_end, rs))
+    return cands
+
+
 def _merge_section_specs(
     plan_secs: list[dict[str, Any]],
     ovr_secs: list[dict[str, Any]],
@@ -325,28 +378,14 @@ def _merge_section_specs(
     replace_all: bool = False,
     findings_out: list[ValidationFinding] | None = None,
 ) -> list[dict[str, Any]]:
-    plan_cands: list[tuple[int, int, dict[str, Any]]] = []
-    for rs in plan_secs:
-        s_i = _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)
-        if s_i is None:
-            continue
-        e_i = _rebase_spec_anchor(rs.get("end_anchor"), str(rs.get("end_block_id") or ""), content_blocks, id_to_idx)
-        plan_cands.append((s_i, max(s_i, e_i if e_i is not None else len(content_blocks) - 1), rs))
+    plan_cands = _index_section_cands(plan_secs, content_blocks, id_to_idx, default_end=max(0, len(content_blocks) - 1))
+    human_cands = _index_section_cands(
+        ovr_secs, content_blocks, id_to_idx, default_end=None, warn_role="section_overrides", findings_out=findings_out
+    )
 
-    human_cands: list[tuple[int, int | None, dict[str, Any]]] = []
-    for rs in ovr_secs:
-        s_i = _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)
-        if s_i is None:
-            if findings_out is not None:
-                findings_out.append(_unanchored_warning(rs.get("start_anchor"), "section_overrides"))
-            continue
-        e_i = _rebase_spec_anchor(rs.get("end_anchor"), str(rs.get("end_block_id") or ""), content_blocks, id_to_idx)
-        human_cands.append((s_i, max(s_i, e_i) if e_i is not None else None, rs))
-
-    if not ovr_secs:
-        return [{**rs, "start_idx": s_i} for s_i, _, rs in plan_cands]
-    if replace_all or not plan_cands:
-        return [{**rs, "start_idx": s_i} for s_i, _, rs in human_cands]
+    if not ovr_secs or replace_all or not plan_cands:
+        chosen_specs = plan_cands if not ovr_secs else human_cands
+        return [{**rs, "start_idx": s_i} for s_i, _, rs in chosen_specs]
 
     merged: dict[int, dict[str, Any]] = {s_i: {**rs, "start_idx": s_i} for s_i, _, rs in plan_cands}
     for hs_i, he_i, hrs in human_cands:
@@ -416,6 +455,7 @@ def compile_from_structure_plan(
             u_cands = [{**ru, "start_idx": g_i - s_start} for g_i, ru in indexed_plan_units if s_start <= g_i <= s_end]
         u_filtered = _apply_override_directives(u_cands, sec_idx, forbid_ids, force_by_bid)
         u_spans = _clamp_indexed_spans(u_filtered, len(sec_blocks), "narrative", "")
+        rebalance_plan_unit_margin_notes(u_spans, sec_blocks, sec_kind)
 
         sec_items: list[SectionItem] = []
         sec_units: list[StructuralUnit] = []
@@ -426,30 +466,21 @@ def compile_from_structure_plan(
             lead_plates, ublks = _split_leading_unnumbered_plates(ublks) if ukind == "letter" else ([], ublks)
             if lead_plates:
                 u_seq += 1
-                sec_units.append(
-                    StructuralUnit(
-                        unit_id=f"unit-{u_seq:04d}",
-                        kind="apparatus",
-                        start_anchor=make_boundary_anchor(lead_plates[0]),
-                        end_anchor=make_boundary_anchor(lead_plates[-1]),
-                        block_ids=[b.block_id for b in lead_plates],
-                    )
-                )
+                sec_units.append(_make_structural_unit(f"unit-{u_seq:04d}", "apparatus", lead_plates))
                 sec_items.append(SectionItem(kind="blocks", blocks=lead_plates))
             u_seq += 1
             ubids = {b.block_id for b in ublks}
             unit_extra_encs = [e for bid in ubids for e in encs_by_start_bid.get(bid, [])]
             children, c_seq = _build_rebased_children([*(usp.get("children") or []), *unit_extra_encs], ublks, c_seq)
+            clean_label = sanitize_plan_unit_label(usp.get("label"), ublks)
             senders = [CorrespondentRef.model_validate(c) for c in (usp.get("senders") or [])]
             recipients = [CorrespondentRef.model_validate(c) for c in (usp.get("recipients") or [])]
-            unit_obj = StructuralUnit(
-                unit_id=f"unit-{u_seq:04d}",
-                kind=ukind,
-                start_anchor=make_boundary_anchor(ublks[0]),
-                end_anchor=make_boundary_anchor(ublks[-1]),
-                block_ids=[b.block_id for b in ublks],
+            unit_obj = _make_structural_unit(
+                f"unit-{u_seq:04d}",
+                ukind,
+                ublks,
                 children=children,
-                label=usp.get("label"),
+                label=clean_label,
                 title=usp.get("title"),
                 senders=senders,
                 recipients=recipients,
@@ -459,7 +490,12 @@ def compile_from_structure_plan(
             )
             sec_units.append(unit_obj)
 
-            if ukind == "letter":
+            is_standalone = ukind == "letter" or (
+                ukind == "letter_excerpt"
+                and sec_kind == "epistolary_part"
+                and any(b.type == "letter_header" for b in ublks)
+            )
+            if is_standalone:
                 l_seq += 1
                 lid = f"letter-{l_seq:04d}"
                 meta = extract_epistolary_metadata(
@@ -467,15 +503,25 @@ def compile_from_structure_plan(
                     enclosure_block_ids={bid for ch in children for bid in ch.block_ids},
                     trust_header_correspondents=False,
                 )
+                hdr_s, hdr_r, _ = parse_header_metadata_lines(
+                    [b.tagged_text for b in ublks if b.type == "letter_header"]
+                )
+                eff_senders = senders or [CorrespondentRef(name=n) for n in (hdr_s,) if n]
+                eff_recipients = recipients or [CorrespondentRef(name=n) for n in (hdr_r,) if n]
+                eff_date_iso = (
+                    usp.get("date_iso")
+                    or meta.date_iso
+                    or parse_explicit_date_iso(meta.dateline_plain or usp.get("date_raw"))
+                )
                 meta = meta.model_copy(
                     update={
-                        "letter_number_label": usp.get("label") or meta.letter_number_label,
-                        "sender_display": " / ".join(c.name for c in senders) or meta.sender_display,
-                        "recipient_display": " / ".join(c.name for c in recipients) or meta.recipient_display,
-                        "senders": senders or meta.senders,
-                        "recipients": recipients or meta.recipients,
+                        "letter_number_label": clean_label or meta.letter_number_label,
+                        "sender_display": " / ".join(c.name for c in eff_senders) or meta.sender_display,
+                        "recipient_display": " / ".join(c.name for c in eff_recipients) or meta.recipient_display,
+                        "senders": eff_senders or meta.senders,
+                        "recipients": eff_recipients or meta.recipients,
                         "place": usp.get("place") or meta.place,
-                        "date_iso": usp.get("date_iso") or meta.date_iso,
+                        "date_iso": eff_date_iso,
                         "dateline_plain": meta.dateline_plain or usp.get("date_raw"),
                         "has_enclosure": meta.has_enclosure or bool(children),
                     }

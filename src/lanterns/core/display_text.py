@@ -10,10 +10,137 @@ from __future__ import annotations
 
 import datetime
 import re
+import unicodedata
 
 _YEAR_RE = re.compile(r"^\d{4}$")
 _YEAR_MONTH_RE = re.compile(r"^(\d{4})-(\d{2})$")
 _YEAR_MONTH_DAY_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+_YEAR_TOKEN_RE = re.compile(r"\b(1[4-9]\d{2}|20\d{2})\b")
+_YEAR_SPLIT_RANGE_RE = re.compile(r"\b(?:1[4-9]\d{2}|20\d{2})\s*[-/–—]\s*\d{1,4}\b")
+_UNCERTAIN_DATE_RE = re.compile(
+    r"\b(?:no\s+date|before|after|about|circa|between|early|late|summer|winter|spring|autumn)\b"
+    r"|\b(?:c|ca)\.\s*(?=\d|[A-Za-zÀ-ÿ]+\s+\d)"
+    r"|\b[on]\.\s*s\.?\b",
+    re.I,
+)
+_DUAL_DAY_BRACKET_RE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s*[\[(]\s*\d{1,2}(?:st|nd|rd|th)?\s*[\])]", re.I)
+_DAY_RANGE_RE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s*(?:or|and|to|[-–—])\s*(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\b", re.I)
+_MONTH_MAP: dict[str, int] = {
+    "jan": 1, "january": 1, "janv": 1, "janvier": 1, "januar": 1, "januario": 1, "janner": 1, "gennaio": 1,
+    "feb": 2, "feby": 2, "febr": 2, "february": 2, "fev": 2, "fevr": 2, "fevrier": 2, "februar": 2, "februario": 2, "febb": 2, "febbraio": 2,
+    "mar": 3, "march": 3, "mars": 3, "marz": 3, "maerz": 3, "mart": 3, "martii": 3, "marzo": 3,
+    "apr": 4, "april": 4, "avr": 4, "avril": 4, "aprilis": 4, "aprile": 4,
+    "may": 5, "mai": 5, "maius": 5, "maio": 5, "maggio": 5,
+    "jun": 6, "june": 6, "juin": 6, "juni": 6, "junii": 6, "giugno": 6,
+    "jul": 7, "july": 7, "juil": 7, "juillet": 7, "juli": 7, "julii": 7, "luglio": 7,
+    "aug": 8, "august": 8, "aout": 8, "augusti": 8, "agosto": 8,
+    "sep": 9, "sept": 9, "september": 9, "septembre": 9, "septembr": 9, "settembre": 9,
+    "oct": 10, "october": 10, "octobre": 10, "octobr": 10, "oktober": 10, "ottobre": 10,
+    "nov": 11, "november": 11, "novembre": 11, "novembr": 11,
+    "dec": 12, "decr": 12, "december": 12, "decembre": 12, "dez": 12, "dezember": 12, "dicembre": 12,
+}
+_AMBIGUOUS_SHORT_MONTHS = frozenset({"mar", "may"})
+_MONTH_WORD_RE = re.compile(r"\b([A-Za-zÀ-ÿ]{3,12})\.?\b")
+_DM_DAY_RE = re.compile(r"(?:^|[\s,(])(?<!\bno\.\s)(?<!\bno\s)(\d{1,2})(?:st|nd|rd|th|d)?\.?(?:\s+of)?\s+$", re.I)
+_MD_DAY_RE = re.compile(r"^[.,]?\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th|d)?(?=[,\s.\];:\)]|$)(?!\s*°)", re.I)
+_YEAR_PREFIX_NO_RE = re.compile(r"\b(?:no|p|pp|vol|fol|letter|line)\.?\s+(?:1[4-9]\d{2}|20\d{2})\b", re.I)
+
+
+def _fold_ascii_word(word: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFKD", word) if not unicodedata.combining(ch)).lower()
+
+
+def _extract_single_month_day(folded_text: str, year: int) -> str | None:
+    if _DUAL_DAY_BRACKET_RE.search(folded_text):
+        return None
+    hits: list[tuple[int, int, int, re.Match[str] | None]] = []
+    for m in _MONTH_WORD_RE.finditer(folded_text):
+        key = _fold_ascii_word(m.group(1))
+        if key not in _MONTH_MAP:
+            continue
+        day_m = _MD_DAY_RE.match(folded_text[m.end() :]) or _DM_DAY_RE.search(folded_text[: m.start()])
+        if key in _AMBIGUOUS_SHORT_MONTHS and day_m is None:
+            continue
+        hits.append((m.start(), m.end(), _MONTH_MAP[key], day_m))
+    if not hits:
+        return None if _YEAR_PREFIX_NO_RE.search(folded_text) else f"{year:04d}"
+    if len({h[2] for h in hits}) > 1:
+        return None
+    _, _, m_num, day_m = hits[0]
+    if year < 1752 and m_num in {1, 2, 3}:
+        return None
+    if _DAY_RANGE_RE.search(folded_text):
+        return f"{year:04d}-{m_num:02d}"
+    if day_m is not None:
+        cand = f"{year:04d}-{m_num:02d}-{int(day_m.group(1)):02d}"
+        if is_valid_calendar_date_iso(cand):
+            return cand
+    return f"{year:04d}-{m_num:02d}"
+
+
+def parse_explicit_date_iso(text: str | None) -> str | None:
+    """Parse an unambiguous explicit-year diplomatic dateline into `YYYY[-MM[-DD]]` without guessing."""
+    raw = " ".join((text or "").split())
+    if not raw or "?" in raw or raw.lower().startswith("or ") or _UNCERTAIN_DATE_RE.search(raw):
+        return None
+    if _YEAR_SPLIT_RANGE_RE.search(raw):
+        return None
+    years = sorted(set(_YEAR_TOKEN_RE.findall(raw)))
+    if len(years) != 1:
+        return None
+    return _extract_single_month_day(raw, int(years[0]))
+
+
+def is_valid_header_person_fragment(
+    frag: str,
+    *,
+    allow_lowercase_start: bool = False,
+    allow_all_caps: bool = False,
+    max_words: int = 14,
+    allow_quotes: bool = True,
+) -> bool:
+    """Structural precision filter for `letter_header` sender/recipient fragments."""
+    s = frag.strip()
+    unbrack = re.sub(r"\s*\[[^\]]*\]\s*$", "", s).strip()
+    words = s.split()
+    tail_words = unbrack.split()
+    return (
+        bool(s)
+        and ";" not in s
+        and (allow_quotes or not any(q in s for q in ('"', "“", "”")))
+        and sum(ch.isalpha() for ch in s) >= 2
+        and s.count("[") == s.count("]")
+        and len(words) <= max_words
+        and (not s.isupper() or (allow_all_caps and len(words) <= 6))
+        and (
+            allow_lowercase_start
+            or (
+                not s[0].islower()
+                and (s.startswith("[") or (bool(tail_words) and not tail_words[-1][0].islower()))
+            )
+        )
+    )
+
+
+def assign_header_correspondent_pair(
+    cand_s: str,
+    cand_r: str,
+    sender: str | None,
+    recipient: str | None,
+    *,
+    allow_all_caps: bool,
+    max_words: int = 14,
+    allow_quotes: bool = True,
+) -> tuple[str | None, str | None, bool]:
+    """Validate and backfill `(sender, recipient)` pair from `letter_header` fragments."""
+    ok = is_valid_header_person_fragment(
+        cand_s, allow_all_caps=allow_all_caps, max_words=min(6, max_words), allow_quotes=allow_quotes
+    ) and is_valid_header_person_fragment(
+        cand_r, allow_lowercase_start=True, allow_all_caps=allow_all_caps, max_words=max_words, allow_quotes=allow_quotes
+    )
+    if not ok:
+        return sender, recipient, False
+    return sender or cand_s, recipient or cand_r, True
 
 
 def is_valid_calendar_date_iso(val: str) -> bool:

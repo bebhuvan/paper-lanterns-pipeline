@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any, Literal, cast
 
+from lanterns.core.display_text import assign_header_correspondent_pair, is_valid_header_person_fragment
 from lanterns.core.models import BlockIR, EpistolaryMetadata
 from lanterns.core.tags import (
     strip_footnote_callouts_plain,
@@ -234,9 +235,9 @@ def parse_header_metadata_lines(tagged_lines: list[str]) -> tuple[str | None, st
             re.IGNORECASE,
         )
         if from_to_m and not (sender and recipient):
-            sender = sender or _clean_hdr_fragment(from_to_m.group(1) or from_to_m.group(2) or "")
+            cand_s = _clean_hdr_fragment(from_to_m.group(1) or from_to_m.group(2) or "")
             rec_part, dateline = _split_recipient_and_date(from_to_m.group(3).strip(), dateline)
-            recipient = recipient or rec_part
+            sender, recipient, _ = assign_header_correspondent_pair(cand_s, rec_part, sender, recipient, allow_all_caps=True)
             continue
 
         to_from_m = re.match(
@@ -245,8 +246,9 @@ def parse_header_metadata_lines(tagged_lines: list[str]) -> tuple[str | None, st
             re.IGNORECASE,
         )
         if to_from_m and not recipient:
-            recipient = _clean_hdr_fragment(to_from_m.group(1))
-            sender = sender or _clean_hdr_fragment(to_from_m.group(2))
+            cand_r = _clean_hdr_fragment(to_from_m.group(1))
+            cand_s = _clean_hdr_fragment(to_from_m.group(2))
+            sender, recipient, _ = assign_header_correspondent_pair(cand_s, cand_r, sender, recipient, allow_all_caps=True)
             continue
 
         to_only_m = re.match(
@@ -255,26 +257,27 @@ def parse_header_metadata_lines(tagged_lines: list[str]) -> tuple[str | None, st
             re.IGNORECASE,
         )
         if to_only_m and not recipient:
-            recipient, dateline = _split_recipient_and_date(to_only_m.group(1).strip(), dateline)
+            rec_part, dateline = _split_recipient_and_date(to_only_m.group(1).strip(), dateline)
+            if is_valid_header_person_fragment(rec_part, allow_lowercase_start=True, allow_all_caps=True):
+                recipient = rec_part
             continue
 
+        s_to_r_rejected = False
         s_to_r_m = re.match(r"^(.+?)\s+to\s+(.+)$", head_part, re.IGNORECASE)
-        if s_to_r_m and not (sender and recipient):
+        if s_to_r_m and not sender and not recipient:
             cand_s = _clean_hdr_fragment(s_to_r_m.group(1))
-            cand_r = s_to_r_m.group(2).strip()
-            if (
-                cand_s
-                and not _HEADER_SKIP_PREFIX_RE.match(cand_s)
-                and len(cand_s.split()) <= 14
-                and "(" not in cand_s
-            ):
-                sender = sender or cand_s
-                rec_part, dateline = _split_recipient_and_date(cand_r, dateline)
-                recipient = recipient or rec_part
-                continue
+            rec_part, dateline = _split_recipient_and_date(s_to_r_m.group(2).strip(), dateline)
+            if not _HEADER_SKIP_PREFIX_RE.match(cand_s) and "(" not in cand_s:
+                sender, recipient, matched = assign_header_correspondent_pair(
+                    cand_s, rec_part, sender, recipient, allow_all_caps=False, max_words=8, allow_quotes=False
+                )
+                if matched:
+                    continue
+            s_to_r_rejected = True
 
         if (
             not dateline
+            and not s_to_r_rejected
             and len(head_part.split()) <= 12
             and re.search(r"\b(?:1[4-9]\d{2}|20\d{2})\b", head_part)
             and not head_part.startswith("[")

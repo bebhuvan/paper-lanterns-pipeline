@@ -20,7 +20,7 @@ Inside a single section, partition every block exhaustively and contiguously in 
 `[kind, start_block_id, end_block_id, label, senders, recipients, place, date_raw, date_iso, children]`
 
 1. **`kind` Taxonomy:**
-   - `"letter"`: a standalone letter (typically opening with a `letter_header`, `dateline`, `salutation`, or clear editorial header announcing correspondence, through its closing `signature`/`postscript`/`address_block` or trailing body before the next item). Keep bilingual or dual-script letters (e.g., original or transliteration paired with its translation, whether sequential or on facing pages) together inside ONE single `"letter"` unit rather than splitting the translation into a second letter.
+   - `"letter"`: a standalone letter (typically opening with a `letter_header`, `dateline`, `salutation`, or clear editorial header announcing correspondence, through its closing `signature`/`postscript`/`address_block` or trailing body before the next item). Keep standalone numbered or headed letters inside an epistolary section as `"letter"` even when printed with ellipsis dots or `"(Extract.)"`. Keep bilingual or dual-script letters (e.g., original or transliteration paired with its translation, whether sequential or on facing pages) together inside ONE single `"letter"` unit rather than splitting the translation into a second letter.
    - `"letter_excerpt"`: a short quoted letter extract embedded inline within biographical narrative (`Life & Letters`), often introduced by a colon or narrative bridge and delimited by quotation marks or indentation.
    - `"narrative"`: continuous biographical, historical, or literary narration by an editor/biographer that is not itself a letter.
    - `"editorial_bridge"`: brief editorial note, connective paragraph, or headnote/endnote introducing or linking letters.
@@ -34,7 +34,7 @@ Inside a single section, partition every block exhaustively and contiguously in 
    - Child spans must lie strictly within `[start_block_id .. end_block_id]` of their parent unit and must not overlap.
 
 3. **Correspondents & Diplomatic Dates:**
-   - `senders` and `recipients`: arrays of `[name, role]` pairs where `role` is `"person"` or `"org"` (empty array `[]` if absent/unknown; never emit `"Unknown"`).
+   - `senders` and `recipients`: arrays of `[name, kind]` pairs where `kind` is `"person"` or `"org"` (empty array `[]` if absent/unknown; never emit `"Unknown"`).
    - `place`: printed origin place if explicitly printed (else `null`).
    - `date_raw`: exact printed date string (else `null`).
    - `date_iso`: strict ISO-8601 `"YYYY-MM-DD"`, `"YYYY-MM"`, or `"YYYY"` only when unambiguous (including clear section-year context); otherwise `null`.
