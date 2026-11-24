@@ -401,7 +401,19 @@ async function handleSaveOrVerify(request, env, payload, cors) {
 
   const prevStatus = current ? current.status : "unproofed";
   const requestedStatus = signoff.status;
-  const hasEdits = Array.isArray(payload.corrections) && payload.corrections.length > 0;
+  let priorP1Proposal = null;
+  const rawPrior = current?.proposal_json || current?.p1_proposal_json;
+  if (rawPrior) {
+    try {
+      priorP1Proposal = JSON.parse(rawPrior);
+    } catch {
+      priorP1Proposal = null;
+    }
+  }
+  const priorPatchCanon = canonicalizeLetterMapPatch(priorP1Proposal?.letter_map_patch || null);
+  const nextPatchCanon = canonicalizeLetterMapPatch(payload.letter_map_patch || null);
+  const hasMapEdits = hasLetterMapPatchContent(payload.letter_map_patch) && nextPatchCanon !== priorPatchCanon;
+  const hasEdits = (Array.isArray(payload.corrections) && payload.corrections.length > 0) || hasMapEdits;
   const textHashChanged = current ? current.page_text_sha256 !== signoff.page_text_sha256 : false;
 
   if (prevStatus === "verified" && actor.role !== "maintainer") {
@@ -461,15 +473,6 @@ async function handleSaveOrVerify(request, env, payload, cors) {
 
   const nextVersion = (current ? current.version : 0) + 1;
   const nowIso = new Date(nowMs).toISOString();
-  let priorP1Proposal = null;
-  const rawPrior = current?.proposal_json || current?.p1_proposal_json;
-  if (rawPrior) {
-    try {
-      priorP1Proposal = JSON.parse(rawPrior);
-    } catch {
-      priorP1Proposal = null;
-    }
-  }
   const preservePriorP1 = (nextStatus === "verified" || (nextStatus === "problem" && !hasEdits)) && priorP1Proposal;
   const shouldMergeWithPrior = (nextStatus === "p1_proofed" || (nextStatus === "problem" && hasEdits)) && priorP1Proposal;
   const effectiveCorrections = preservePriorP1
@@ -708,6 +711,35 @@ function mergeProposalCorrections(priorList, nextList) {
   return merged;
 }
 
+function hasLetterMapPatchContent(patch) {
+  if (!patch || typeof patch !== "object") return false;
+  return Boolean(
+    (Array.isArray(patch.force_split_before_block_ids) && patch.force_split_before_block_ids.length > 0) ||
+      (Array.isArray(patch.forbid_split_before_block_ids) && patch.forbid_split_before_block_ids.length > 0) ||
+      (Array.isArray(patch.explicit_letters) && patch.explicit_letters.length > 0) ||
+      (Array.isArray(patch.enclosure_block_ranges) && patch.enclosure_block_ranges.length > 0)
+  );
+}
+
+function canonicalizeLetterMapPatch(patch) {
+  if (!hasLetterMapPatchContent(patch)) return null;
+  const sortStrs = (arr) => (Array.isArray(arr) ? arr.map(String).sort() : []);
+  const sortObjs = (arr) =>
+    Array.isArray(arr)
+      ? arr.map((x) =>
+          x && typeof x === "object" && !Array.isArray(x)
+            ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a.localeCompare(b)))
+            : x
+        )
+      : [];
+  return JSON.stringify({
+    force: sortStrs(patch.force_split_before_block_ids),
+    forbid: sortStrs(patch.forbid_split_before_block_ids),
+    explicit: sortObjs(patch.explicit_letters),
+    enc: sortObjs(patch.enclosure_block_ranges),
+  });
+}
+
 function mergeLetterMapPatches(priorPatch, nextPatch) {
   if (!priorPatch) return nextPatch || null;
   if (!nextPatch) return priorPatch;
@@ -726,8 +758,12 @@ function mergeLetterMapPatches(priorPatch, nextPatch) {
   const expMap = new Map();
   for (const item of [...(priorPatch.explicit_letters || []), ...(nextPatch.explicit_letters || [])]) {
     if (!item || typeof item !== "object") continue;
-    const key = item.letter_id ? `id:${item.letter_id}` : `span:${item.start_block_id || ""}:${item.end_block_id || ""}`;
-    expMap.set(key, item);
+    const sid = String(item.start_block_id || "").trim();
+    const seq = item.sequence_index === undefined || item.sequence_index === null ? "" : String(item.sequence_index);
+    const key = sid
+      ? `start:${sid}`
+      : `id:${String(item.letter_id || "").trim()}:${String(item.end_block_id || "").trim()}:${seq}`;
+    expMap.set(key, { ...(expMap.get(key) || {}), ...item });
   }
   if (expMap.size) out.explicit_letters = [...expMap.values()];
 

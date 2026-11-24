@@ -362,3 +362,100 @@ def test_proofing_studio_relay_hydration_lang_dirty_guard_and_structure_ops(tmp_
     init_idx = app_js.index("function initStudio")
     init_head = app_js[init_idx : init_idx + 1200]
     assert ".catch(" in init_head
+
+
+def test_proofing_relay_downgrades_p2_letter_map_patch_only_edit_and_merges() -> None:
+    """Verify P2 submitting letter_map_patch without block text changes downgrades to p1_proofed and merges cleanly."""
+    scenario = """
+  const nowIso = new Date().toISOString();
+  const futureExp = Date.now() + 86400_000;
+  for (const [id, role] of [
+    ["alice", "proofreader"],
+    ["bob", "trusted"],
+    ["carol", "trusted"],
+  ]) {
+    db.prepare("INSERT INTO accounts (account_id, role, credit_name, suspended, created_at) VALUES (?, ?, ?, 0, ?)").run(
+      id, role, id, nowIso
+    );
+    const tokHash = await sha256(`tok-${id}`);
+    db.prepare("INSERT INTO sessions (session_hash, account_id, expires_at, created_at) VALUES (?, ?, ?, ?)").run(
+      tokHash, id, futureExp, nowIso
+    );
+  }
+  const srcSha = "a".repeat(64);
+  const txtSha = "b".repeat(64);
+
+  const cAlice = await callWorker("POST", "/api/claim", { token: "tok-alice", body: { book_id: "test-book", page_number: 2 } });
+  db.prepare("UPDATE page_leases SET claimed_at = ? WHERE book_id = 'test-book' AND page_number = 2").run(Date.now() - 10_000);
+  await callWorker("POST", "/api/proposal", {
+    token: "tok-alice",
+    body: {
+      version: "correction-v2",
+      book_id: "test-book",
+      corrections: [],
+      letter_map_patch: {
+        explicit_letters: [{ letter_id: "ltr-0001", boundary_confidence: "human_mapped", sender_display: "Original P1" }],
+      },
+      base_version: 0,
+      lease_token: cAlice.data.lease_token,
+      page_signoff: { page_number: 2, status: "p1_proofed", source_page_sha256: srcSha, page_text_sha256: txtSha },
+    },
+  });
+
+  const cBob = await callWorker("POST", "/api/claim", { token: "tok-bob", body: { book_id: "test-book", page_number: 2 } });
+  db.prepare("UPDATE page_leases SET claimed_at = ? WHERE book_id = 'test-book' AND page_number = 2").run(Date.now() - 10_000);
+  const bobEditMeta = await callWorker("POST", "/api/proposal", {
+    token: "tok-bob",
+    body: {
+      version: "correction-v2",
+      book_id: "test-book",
+      corrections: [],
+      letter_map_patch: {
+        explicit_letters: [{ letter_id: "ltr-0001", sender_display: "Updated P2 Sender" }],
+      },
+      base_version: 1,
+      lease_token: cBob.data.lease_token,
+      page_signoff: { page_number: 2, status: "verified", source_page_sha256: srcSha, page_text_sha256: txtSha },
+    },
+  });
+  const pg2 = await callWorker("GET", "/api/page?book_id=test-book&page_number=2");
+
+  // Carol echoes Bob's identical inherited letter_map_patch with no new edits -> must verify cleanly without downgrading!
+  const cCarol = await callWorker("POST", "/api/claim", { token: "tok-carol", body: { book_id: "test-book", page_number: 2 } });
+  db.prepare("UPDATE page_leases SET claimed_at = ? WHERE book_id = 'test-book' AND page_number = 2").run(Date.now() - 10_000);
+  const carolVerify = await callWorker("POST", "/api/proposal", {
+    token: "tok-carol",
+    body: {
+      version: "correction-v2",
+      book_id: "test-book",
+      corrections: [],
+      letter_map_patch: pg2.data.proposal.letter_map_patch,
+      base_version: 2,
+      lease_token: cCarol.data.lease_token,
+      page_signoff: { page_number: 2, status: "verified", source_page_sha256: srcSha, page_text_sha256: txtSha },
+    },
+  });
+  const pg2AfterCarol = await callWorker("GET", "/api/page?book_id=test-book&page_number=2");
+  return {
+    bobStatus: bobEditMeta.status,
+    bobData: bobEditMeta.data,
+    pg2: pg2.data,
+    carolStatus: carolVerify.status,
+    carolData: carolVerify.data,
+    pg2AfterCarol: pg2AfterCarol.data,
+  };
+"""
+    res = _run_node_worker_scenario(scenario)
+    assert res["bobStatus"] == 201
+    assert res["bobData"]["status"] == "p1_proofed"
+    assert res["pg2"]["p1_reviewer_id"] == "bob"
+    assert res["pg2"]["p2_verifier_id"] is None
+    merged_ltr = res["pg2"]["proposal"]["letter_map_patch"]["explicit_letters"][0]
+    assert merged_ltr["sender_display"] == "Updated P2 Sender"
+    assert merged_ltr["boundary_confidence"] == "human_mapped"
+
+    assert res["carolStatus"] == 201
+    assert res["carolData"]["status"] == "verified"
+    assert res["pg2AfterCarol"]["p1_reviewer_id"] == "bob"
+    assert res["pg2AfterCarol"]["p2_verifier_id"] == "carol"
+    assert res["pg2AfterCarol"]["proposal"]["letter_map_patch"]["explicit_letters"][0]["sender_display"] == "Updated P2 Sender"

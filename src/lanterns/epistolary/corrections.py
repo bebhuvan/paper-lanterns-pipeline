@@ -174,10 +174,16 @@ def rebase_boundary_anchor(anchor: BoundaryAnchor, blocks: list[BlockIR]) -> str
 
 
 def _explicit_letter_key(item: dict[str, Any]) -> tuple[str, ...]:
-    lid = str(item.get("letter_id") or "").strip()
-    if lid:
-        return ("id", lid)
-    return ("span", str(item.get("start_block_id") or ""), str(item.get("end_block_id") or ""))
+    sid = str(item.get("start_block_id") or "").strip()
+    if sid:
+        return ("start", sid)
+    seq = item.get("sequence_index")
+    return (
+        "id",
+        str(item.get("letter_id") or "").strip(),
+        str(item.get("end_block_id") or "").strip(),
+        "" if seq is None else str(seq),
+    )
 
 
 def _merge_letter_map_patch(book_id: str, patch: dict[str, Any], repo_root: str | Path | None) -> None:
@@ -193,11 +199,11 @@ def _merge_letter_map_patch(book_id: str, patch: dict[str, Any], repo_root: str 
         for r in [*(current.get("enclosure_block_ranges") or []), *(patch.get("enclosure_block_ranges") or [])]
         if isinstance(r, dict)
     }
-    exp_map = {
-        _explicit_letter_key(item): dict(item)
-        for item in [*(current.get("explicit_letters") or []), *(patch.get("explicit_letters") or [])]
-        if isinstance(item, dict)
-    }
+    exp_map: dict[tuple[str, ...], dict[str, Any]] = {}
+    for item in [*(current.get("explicit_letters") or []), *(patch.get("explicit_letters") or [])]:
+        if isinstance(item, dict):
+            key = _explicit_letter_key(item)
+            exp_map[key] = {**(exp_map.get(key) or {}), **item}
     current.update(
         {
             "force_split_before_block_ids": force_ids,

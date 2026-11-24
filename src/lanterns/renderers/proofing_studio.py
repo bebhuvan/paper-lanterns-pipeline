@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -83,6 +84,36 @@ def _bundle_local_scans(
     )
 
 
+_CRITICAL_FN_CODES: frozenset[str] = frozenset({"unmatched_callout", "unlinked_footnote", "footnote_parity"})
+
+
+def _page_queue_metrics(
+    page: PageIR,
+    page_findings: list[dict[str, Any]],
+    page_letters: list[dict[str, Any]],
+) -> dict[str, Any]:
+    blocker_c = sum(1 for f in page_findings if f.get("severity") == "blocker")
+    warning_c = sum(1 for f in page_findings if f.get("severity") == "warning")
+    info_c = sum(1 for f in page_findings if f.get("severity") not in {"blocker", "warning"})
+    crit_fn_c = sum(1 for f in page_findings if f.get("severity") == "blocker" or f.get("code") in _CRITICAL_FN_CODES)
+    unclear_c = max(
+        sum(b.tagged_text.count("<unclear>") for b in page.blocks),
+        sum(1 for f in page_findings if f.get("code") == "unclear_span"),
+    )
+    missing_meta = any(
+        ltr.get("is_start", True) and not (ltr.get("sender") and ltr.get("recipient") and ltr.get("dateline"))
+        for ltr in page_letters
+    )
+    return {
+        "blocker_count": blocker_c,
+        "warning_count": warning_c,
+        "info_count": info_c,
+        "critical_fn_count": crit_fn_c,
+        "unclear_count": unclear_c,
+        "missing_metadata": missing_meta,
+    }
+
+
 def _build_page_shard(
     page: PageIR,
     *,
@@ -154,6 +185,7 @@ def _build_page_shard(
         "applied_correction_ids": sorted(applied_correction_ids or []),
         "blocks": blocks_json,
     }
+    metrics = _page_queue_metrics(page, page_findings, page_letters)
     summary = {
         "page_number": pnum,
         "folio": page.printed_folio or str(pnum),
@@ -161,9 +193,7 @@ def _build_page_shard(
         "p1_reviewer": p1_rev,
         "p2_verifier": p2_ver,
         "hotspot_count": len(page_findings),
-        "scan_url": primary_scan,
-        "fallback_scan_url": fallback_scan,
-        "source_page_sha256": page.source_page_sha256,
+        **metrics,
     }
     return shard, summary
 
@@ -201,6 +231,21 @@ button, select, input {
 button { cursor: pointer; }
 button:hover { border-color: var(--accent); color: var(--accent); }
 button.primary-btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.is-hidden { display: none; }
+.finding-jump-btn { width: 100%; text-align: left; cursor: pointer; display: block; border-radius: 0; }
+.diff-toggle-wrap { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.78rem; margin-left: auto; }
+.p2-diff-box {
+  margin-top: 0.35rem; padding: 0.35rem 0.55rem; background: var(--panel); border-left: 3px solid var(--p1);
+  font-family: var(--mono); font-size: 0.75rem; white-space: pre-wrap;
+}
+.workbench-drawer {
+  border-bottom: 1px solid var(--border); background: var(--card); max-height: 36vh; overflow: auto; padding: 0.7rem 1.2rem;
+}
+.workbench-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.workbench-table th, .workbench-table td { border-bottom: 1px solid var(--border); padding: 0.3rem 0.45rem; text-align: left; }
+.epistolary-letter-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.4rem; }
+.epistolary-meta-input { flex: 1 1 8rem; font-size: 0.78rem; }
 
 .studio-grid {
   display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 3.3rem);
@@ -288,13 +333,22 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
 
   var state = {
     manifest: null,
+    workbenches: null,
     currentPage: 1,
+    lastHotspotPage: null,
     shard: null,
     baseBlocks: [],
+    preP1Blocks: [],
     workingBlocks: [],
+    p1Proposal: null,
+    p2DiffOnly: false,
+    activeBbox: null,
+    cropped: false,
     activeBlockIndex: -1,
     activeTextarea: null,
+    textareasByBlock: {},
     editsByBlock: {},
+    letterMetaEdits: {},
     dirty: false,
     structuralOps: [],
     priorRelayCorrections: [],
@@ -308,7 +362,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
   var ZOOM_CLASSES = ["zoom-100", "zoom-150", "zoom-200", "zoom-275"];
 
   function hasUnsavedChanges() {
-    return Boolean(state.dirty || state.structuralOps.length > 0);
+    return Boolean(state.dirty || state.structuralOps.length > 0 || Object.keys(state.letterMetaEdits).length > 0);
   }
 
   function cloneBlock(b) {
@@ -421,7 +475,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
   }
 
   function insertAtCursor(textarea, snippet, wrapClose) {
-    if (!textarea) return;
+    if (!textarea || textarea.readOnly || textarea.disabled) return;
     var start = textarea.selectionStart || 0;
     var end = textarea.selectionEnd || 0;
     var val = textarea.value;
@@ -434,26 +488,59 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     textarea.dispatchEvent(new Event("input"));
   }
 
+  function numOr(val, fallback) {
+    if (typeof val === "number" && Number.isFinite(val)) return val;
+    if (val !== "" && val !== null && val !== undefined) {
+      var parsed = Number(val);
+      if (Number.isFinite(parsed)) return parsed;
+    }
+    return fallback;
+  }
+
   function updateBboxHighlight(bbox) {
+    state.activeBbox = bbox || null;
     var rect = document.getElementById("active-bbox-rect");
     if (!rect) return;
     if (!bbox || bbox.length !== 4) {
       rect.setAttribute("class", "bbox-rect bbox-hidden");
       return;
     }
-    var x = Math.max(0, Number(bbox[0]) || 0);
-    var y = Math.max(0, Number(bbox[1]) || 0);
-    var w = Math.max(10, (Number(bbox[2]) || 1000) - x);
-    var h = Math.max(10, (Number(bbox[3]) || 1000) - y);
+    var x = Math.max(0, numOr(bbox[0], 0));
+    var y = Math.max(0, numOr(bbox[1], 0));
+    var w = Math.max(10, numOr(bbox[2], 1000) - x);
+    var h = Math.max(10, numOr(bbox[3], 1000) - y);
     rect.setAttribute("x", String(x));
     rect.setAttribute("y", String(y));
     rect.setAttribute("width", String(w));
     rect.setAttribute("height", String(h));
     rect.setAttribute("class", "bbox-rect");
+    var hook = document.getElementById("osd-hook");
+    var stage = document.getElementById("scan-stage");
+    if (hook && hook.clientWidth > 0 && hook.clientHeight > 0) {
+      var sw = (stage && stage.offsetWidth) || hook.scrollWidth || hook.clientWidth;
+      var sh = (stage && stage.offsetHeight) || hook.scrollHeight || hook.clientHeight;
+      var ox = (stage && stage.offsetLeft) || 0;
+      var oy = (stage && stage.offsetTop) || 0;
+      if (sw > hook.clientWidth || ox > 0) {
+        hook.scrollLeft = Math.max(0, Math.round(ox + ((x + w / 2) / 1000) * sw - hook.clientWidth / 2));
+      }
+      if (sh > hook.clientHeight || oy > 0) {
+        hook.scrollTop = Math.max(0, Math.round(oy + ((y + h / 2) / 1000) * sh - hook.clientHeight / 2));
+      }
+    }
   }
 
-  function setZoom(idx) {
+  function syncCropButtonState() {
+    var cropBtn = document.getElementById("btn-crop-hotspot");
+    if (cropBtn) cropBtn.setAttribute("aria-pressed", state.cropped ? "true" : "false");
+  }
+
+  function setZoom(idx, keepCrop) {
     state.zoomIndex = Math.max(0, Math.min(ZOOM_CLASSES.length - 1, idx));
+    if (!keepCrop) {
+      state.cropped = false;
+      syncCropButtonState();
+    }
     var stage = document.getElementById("scan-stage");
     var label = document.getElementById("zoom-label");
     if (stage) {
@@ -463,6 +550,13 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       var pct = ZOOM_CLASSES[state.zoomIndex].replace("zoom-", "") + "%";
       label.textContent = pct;
     }
+  }
+
+  function toggleCropHotspot() {
+    state.cropped = !state.cropped;
+    syncCropButtonState();
+    setZoom(state.cropped ? ZOOM_CLASSES.length - 1 : 0, true);
+    if (state.activeBbox) updateBboxHighlight(state.activeBbox);
   }
 
   function renderScanView(shard) {
@@ -489,9 +583,49 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       }
     };
     img.src = shard.scan_url;
-    if (window.OpenSeadragon && typeof window.OpenSeadragon === "function" && state.manifest.use_osd) {
-      window.OpenSeadragon({ id: "osd-hook", tileSources: { type: "image", url: shard.scan_url } });
+  }
+
+  function focusBlockById(blockId) {
+    var ta = state.textareasByBlock[blockId] || document.getElementById("block-ta-" + blockId);
+    if (!ta) return;
+    if (typeof ta.scrollIntoView === "function") {
+      ta.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+    ta.focus();
+  }
+
+  function computeP1Blocks() {
+    var out = cloneBlocks(state.preP1Blocks);
+    var p1Corrs = (state.p1Proposal && Array.isArray(state.p1Proposal.corrections))
+      ? state.p1Proposal.corrections
+      : state.priorRelayCorrections;
+    (p1Corrs || []).forEach(function (c) {
+      out = applyCorrectionOpToBlocks(out, c);
+    });
+    return out;
+  }
+
+  function blockDiffMap() {
+    var preById = {};
+    state.preP1Blocks.forEach(function (b) { preById[b.block_id] = b; });
+    var p1ById = {};
+    computeP1Blocks().forEach(function (b) { p1ById[b.block_id] = b; });
+    var diffs = {};
+    (state.workingBlocks || []).forEach(function (b) {
+      var pre = preById[b.block_id] || null;
+      var p1 = p1ById[b.block_id] || null;
+      var target = p1 || b;
+      var p1Changed = !pre || target.tagged_text !== pre.tagged_text || target.type !== pre.type ||
+        target.alignment !== pre.alignment || target.epistolary_transition !== pre.epistolary_transition ||
+        (target.note_label || null) !== (pre.note_label || null) ||
+        JSON.stringify(target.cells || []) !== JSON.stringify(pre.cells || []);
+      var draftChanged = !p1 || b.tagged_text !== p1.tagged_text || b.type !== p1.type ||
+        b.alignment !== p1.alignment || b.epistolary_transition !== p1.epistolary_transition ||
+        (b.note_label || null) !== (p1.note_label || null) ||
+        JSON.stringify(b.cells || []) !== JSON.stringify(p1.cells || []);
+      if (p1Changed || draftChanged) diffs[b.block_id] = { baseline: pre, p1: p1 };
+    });
+    return diffs;
   }
 
   function renderHotspotBanner(shard) {
@@ -505,9 +639,30 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     if (shard.proof_status === "p1_proofed") banner.classList.add("status-p1");
     container.appendChild(banner);
 
+    var diffSum = document.getElementById("p2-diff-summary");
+    if (diffSum) {
+      var dCount = Object.keys(blockDiffMap()).length;
+      diffSum.textContent = dCount ? ("P1 changed " + dCount + " block(s) vs baseline.") : "";
+    }
+
     (shard.findings || []).forEach(function (f) {
-      var item = makeEl("div", "status-banner", "[" + f.severity.toUpperCase() + "] " + f.code + ": " + f.message);
-      container.appendChild(item);
+      var label = "[" + f.severity.toUpperCase() + "] " + f.code + ": " + f.message;
+      if (f.block_id) {
+        var btn = makeEl("button", "status-banner finding-jump-btn", label + " (jump to " + f.block_id + ")");
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          if (state.p2DiffOnly) {
+            state.p2DiffOnly = false;
+            var cb = document.getElementById("toggle-p2-diff");
+            if (cb) cb.checked = false;
+            renderBlocksEditor(shard);
+          }
+          focusBlockById(f.block_id);
+        });
+        container.appendChild(btn);
+      } else {
+        container.appendChild(makeEl("div", "status-banner", label));
+      }
     });
   }
 
@@ -519,10 +674,128 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       box.appendChild(makeEl("div", null, "No letter start/end boundaries flagged on this leaf. Use block Transition selector above to split or enclose a letter."));
       return;
     }
+    var locked = shard.proof_status === "verified";
     letters.forEach(function (ltr) {
-      var row = makeEl("div", null, "Letter #" + ltr.sequence_index + ": " + (ltr.sender || "—") + " → " + (ltr.recipient || "—") + " [" + (ltr.dateline || "no date") + "] (" + ltr.confidence + ")");
+      var row = makeEl("div", "epistolary-letter-row");
+      row.appendChild(makeEl("span", null, "Letter #" + ltr.sequence_index + " (" + ltr.confidence + "):"));
+      var fields = [
+        ["letter_number_label", "letter_number_label", "Number", ltr.letter_number_label || ""],
+        ["sender", "sender_display", "Sender", ltr.sender || ""],
+        ["recipient", "recipient_display", "Recipient", ltr.recipient || ""],
+        ["dateline", "dateline_plain", "Dateline", ltr.dateline || ""]
+      ];
+      var editKey = ltr.start_block_id || ltr.letter_id;
+      fields.forEach(function (spec) {
+        var inp = makeEl("input", "epistolary-meta-input");
+        inp.type = "text";
+        inp.placeholder = spec[2];
+        inp.value = spec[3];
+        inp.disabled = locked;
+        inp.setAttribute("aria-label", "Letter " + ltr.sequence_index + " " + spec[2]);
+        inp.addEventListener("input", function () {
+          ltr[spec[0]] = inp.value;
+          state.dirty = true;
+          var entry = state.letterMetaEdits[editKey] || {};
+          if (ltr.start_block_id) {
+            entry.start_block_id = ltr.start_block_id;
+          } else if (ltr.letter_id) {
+            entry.letter_id = ltr.letter_id;
+          }
+          entry[spec[1]] = inp.value.trim() || null;
+          state.letterMetaEdits[editKey] = entry;
+        });
+        row.appendChild(inp);
+      });
       box.appendChild(row);
     });
+  }
+
+  async function ensureWorkbenchesLoaded() {
+    if (state.workbenches) return state.workbenches;
+    if (state.manifest && (Array.isArray(state.manifest.letters) || Array.isArray(state.manifest.footnotes))) {
+      state.workbenches = {
+        letters: state.manifest.letters || [],
+        footnotes: state.manifest.footnotes || []
+      };
+      return state.workbenches;
+    }
+    var wbUrl = (state.manifest && state.manifest.workbenches_url) || "workbenches.json";
+    var resp = await fetch(wbUrl);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    state.workbenches = await resp.json();
+    return state.workbenches;
+  }
+
+  async function renderWorkbench(kind) {
+    var drawer = document.getElementById("workbench-drawer");
+    if (!drawer || !state.manifest) return;
+    if (drawer.getAttribute("data-open-kind") === kind && !drawer.classList.contains("is-hidden")) {
+      drawer.classList.add("is-hidden");
+      drawer.setAttribute("data-open-kind", "");
+      return;
+    }
+    clearChildren(drawer);
+    drawer.classList.remove("is-hidden");
+    drawer.setAttribute("data-open-kind", kind);
+    var headRow = makeEl("div", "signoff-row");
+    headRow.appendChild(makeEl("strong", null, kind === "letters" ? "Volume Letters Audit" : "Volume Footnotes Audit"));
+    var closeBtn = makeEl("button", null, "Close");
+    closeBtn.type = "button";
+    closeBtn.addEventListener("click", function () {
+      drawer.classList.add("is-hidden");
+      drawer.setAttribute("data-open-kind", "");
+    });
+    headRow.appendChild(closeBtn);
+    drawer.appendChild(headRow);
+
+    var wb;
+    try {
+      wb = await ensureWorkbenchesLoaded();
+    } catch (_err) {
+      drawer.appendChild(makeEl("div", "status-banner", "Unable to load workbenches.json."));
+      return;
+    }
+    if (drawer.getAttribute("data-open-kind") !== kind || drawer.classList.contains("is-hidden")) return;
+
+    var tbl = makeEl("table", "workbench-table");
+    var thead = makeEl("thead");
+    var htr = makeEl("tr");
+    var cols = kind === "letters" ? ["#", "Leaf", "Sender", "Recipient", "Dateline", "Flags"] : ["Label", "Leaf", "Refs", "Status"];
+    cols.forEach(function (c) {
+      var th = makeEl("th", null, c);
+      th.setAttribute("scope", "col");
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    tbl.appendChild(thead);
+
+    var tbody = makeEl("tbody");
+    var items = kind === "letters" ? (wb.letters || []) : (wb.footnotes || []);
+    items.forEach(function (it) {
+      var tr = makeEl("tr");
+      var pg = kind === "letters" ? it.start_page : it.origin_page;
+      var jumpBtn = makeEl("button", "workbench-jump-btn", "Leaf " + pg);
+      jumpBtn.type = "button";
+      jumpBtn.addEventListener("click", function () { loadPage(pg); });
+      var rowVals = kind === "letters"
+        ? [
+            "#" + it.sequence_index,
+            null,
+            it.sender || "—",
+            it.recipient || "—",
+            it.dateline || "—",
+            [it.missing_sender ? "missing_sender" : "", it.missing_recipient ? "missing_recipient" : "", it.confidence].filter(Boolean).join(" ")
+          ]
+        : [it.label || "*", null, String(it.ref_count || 0), it.is_orphan ? "Orphan footnote" : "Linked"];
+      rowVals.forEach(function (val, cIdx) {
+        var td = makeEl("td", null, cIdx === 1 ? "" : val);
+        if (cIdx === 1) td.appendChild(jumpBtn);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    drawer.appendChild(tbl);
   }
 
   function setActionButtonsLocked(isLocked) {
@@ -536,12 +809,18 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     var container = document.getElementById("blocks-container");
     clearChildren(container);
     state.editsByBlock = {};
+    state.textareasByBlock = {};
     state.activeTextarea = null;
     var isVerifiedLocked = shard.proof_status === "verified";
     setActionButtonsLocked(isVerifiedLocked);
     var blocks = state.workingBlocks.length ? state.workingBlocks : shard.blocks;
+    var diffMap = blockDiffMap();
+    var renderedCount = 0;
 
     blocks.forEach(function (blk, idx) {
+      var hasDiff = Object.prototype.hasOwnProperty.call(diffMap, blk.block_id);
+      if (state.p2DiffOnly && !hasDiff) return;
+      renderedCount += 1;
       var card = makeEl("div", "block-card");
       if (state.droppedBlocks[blk.block_id] || blk.type === "scanner_residue") {
         card.classList.add("block-dropped");
@@ -551,6 +830,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
 
       var controlsWrap = makeEl("div", "studio-controls");
       var typeSel = makeEl("select");
+      typeSel.setAttribute("aria-label", "Block " + blk.block_id + " type");
       state.manifest.block_types.forEach(function (bt) {
         var opt = makeEl("option", null, bt);
         opt.value = bt;
@@ -559,6 +839,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       });
 
       var alignSel = makeEl("select");
+      alignSel.setAttribute("aria-label", "Block " + blk.block_id + " alignment");
       state.manifest.alignments.forEach(function (al) {
         var opt = makeEl("option", null, "align:" + al);
         opt.value = al;
@@ -567,6 +848,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       });
 
       var transSel = makeEl("select");
+      transSel.setAttribute("aria-label", "Block " + blk.block_id + " epistolary transition");
       ["none", "starts_new_letter", "starts_enclosure", "ends_enclosure"].forEach(function (tr) {
         var opt = makeEl("option", null, "trans:" + tr);
         opt.value = tr;
@@ -596,7 +878,10 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       card.appendChild(head);
 
       var ta = makeEl("textarea", "block-textarea");
+      ta.id = "block-ta-" + blk.block_id;
+      ta.setAttribute("aria-label", "Block " + blk.block_id + " tagged text");
       ta.value = blk.tagged_text;
+      state.textareasByBlock[blk.block_id] = ta;
       ta.addEventListener("focus", function () {
         state.activeBlockIndex = idx;
         state.activeTextarea = ta;
@@ -604,6 +889,18 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         card.classList.add("active-card");
         updateBboxHighlight(blk.bbox);
       });
+      if (hasDiff) {
+        var diffInfo = diffMap[blk.block_id] || {};
+        var preBlk = diffInfo.baseline || null;
+        var p1Blk = diffInfo.p1 || null;
+        var diffBox = makeEl("div", "p2-diff-box");
+        diffBox.appendChild(makeEl("div", null, "- Baseline: " + (preBlk ? ("[" + preBlk.type + "] " + preBlk.tagged_text) : "(new block)")));
+        diffBox.appendChild(makeEl("div", null, "+ P1: " + (p1Blk ? ("[" + p1Blk.type + "] " + p1Blk.tagged_text) : ("[" + blk.type + "] " + blk.tagged_text))));
+        if (p1Blk && (blk.tagged_text !== p1Blk.tagged_text || blk.type !== p1Blk.type || blk.alignment !== p1Blk.alignment || blk.epistolary_transition !== p1Blk.epistolary_transition)) {
+          diffBox.appendChild(makeEl("div", null, "+ P2 draft: [" + blk.type + "] " + blk.tagged_text));
+        }
+        card.appendChild(diffBox);
+      }
 
       var cellInputs = [];
       if (blk.type === "table_row" || (Array.isArray(blk.cells) && blk.cells.length > 0)) {
@@ -774,6 +1071,13 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       card.appendChild(opsBar);
       container.appendChild(card);
     });
+    if (state.p2DiffOnly && renderedCount === 0) {
+      var bakedCount = Array.isArray(shard.applied_correction_ids) ? shard.applied_correction_ids.length : 0;
+      var emptyDiffMsg = bakedCount > 0
+        ? ("P1 corrections (" + bakedCount + ") are already baked into this compiled shard; no additional live P1 diff blocks.")
+        : "No P1 vs baseline block changes recorded on this leaf.";
+      container.appendChild(makeEl("div", "status-banner", emptyDiffMsg));
+    }
   }
 
   function loadPage(pageNumber, forceDiscard) {
@@ -785,9 +1089,13 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       }
     }
     state.currentPage = pageNumber;
+    state.lastHotspotPage = null;
     state.dirty = false;
     state.structuralOps = [];
     state.priorRelayCorrections = [];
+    state.letterMetaEdits = {};
+    state.preP1Blocks = [];
+    state.p1Proposal = null;
     state.droppedBlocks = {};
     state.forceSplits = {};
     state.forbidSplits = {};
@@ -803,6 +1111,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       .then(function (shard) {
         state.shard = shard;
         state.baseBlocks = cloneBlocks(shard.blocks);
+        state.preP1Blocks = cloneBlocks(shard.blocks);
         state.workingBlocks = cloneBlocks(shard.blocks);
         state.baseVersion = Number(shard.version || 0);
         renderScanView(shard);
@@ -819,20 +1128,69 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       });
   }
 
+  function queuePredicate(mode, tier) {
+    if (mode === "blockers_footnotes") {
+      return function (p) { return (p.blocker_count || 0) > 0 || (p.critical_fn_count || 0) > 0; };
+    }
+    if (mode === "boundaries_metadata") {
+      return function (p) { return Boolean(p.missing_metadata); };
+    }
+    if (mode === "unclear_silent") {
+      return function (p) { return (p.unclear_count || 0) > 0; };
+    }
+    if (mode === "p2_review") {
+      return function (p) { return p.proof_status === "p1_proofed"; };
+    }
+    if (mode === "prioritized") {
+      if (tier === 0) return function (p) { return (p.blocker_count || 0) > 0 || (p.critical_fn_count || 0) > 0; };
+      if (tier === 1) return function (p) { return (p.warning_count || 0) > 0; };
+    }
+    return function (p) { return (p.hotspot_count || 0) > 0; };
+  }
+
+  function orderedHotspotPages(mode) {
+    var pages = (state.manifest && state.manifest.pages) || [];
+    var maxTiers = mode === "prioritized" ? 3 : 1;
+    var tiers = [];
+    for (var t = 0; t < maxTiers; t++) tiers.push(queuePredicate(mode, t));
+    var seen = {};
+    var unverified = [];
+    var anyStatus = [];
+    tiers.forEach(function (pred) {
+      pages.forEach(function (p) {
+        if (!pred(p) || seen[p.page_number]) return;
+        seen[p.page_number] = true;
+        anyStatus.push(p.page_number);
+        if (p.proof_status !== "verified") {
+          unverified.push(p.page_number);
+        }
+      });
+    });
+    return unverified.length ? unverified : anyStatus;
+  }
+
   function jumpNextHotspot() {
     if (!state.manifest) return;
-    var pages = state.manifest.pages || [];
-    var total = pages.length;
-    if (!total) return;
-    var curIdx = pages.findIndex(function (p) { return p.page_number === state.currentPage; });
-    if (curIdx < 0) curIdx = 0;
-    for (var offset = 1; offset <= total; offset++) {
-      var candidate = pages[(curIdx + offset) % total];
-      if (candidate && candidate.hotspot_count > 0) {
-        loadPage(candidate.page_number);
-        return;
-      }
+    var qEl = document.getElementById("queue-selector");
+    var mode = qEl && qEl.value ? qEl.value : "prioritized";
+    var ordered = orderedHotspotPages(mode);
+    if (!ordered.length) return;
+    var curPos = ordered.indexOf(state.currentPage);
+    var nextPage;
+    if (state.lastHotspotPage === state.currentPage && curPos >= 0) {
+      nextPage = ordered[(curPos + 1) % ordered.length];
+    } else if (ordered[0] === state.currentPage && ordered.length > 1) {
+      nextPage = ordered[1];
+    } else {
+      nextPage = ordered[0];
     }
+    if (nextPage === state.currentPage && ordered.length === 1) {
+      var fb = document.getElementById("signoff-feedback");
+      if (fb) fb.textContent = "Only 1 matching hotspot leaf (#" + nextPage + ").";
+      return;
+    }
+    loadPage(nextPage);
+    state.lastHotspotPage = nextPage;
   }
 
   async function buildProposalPayload(roundTarget) {
@@ -904,6 +1262,22 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       }
     });
 
+    var forceIds = Object.keys(state.forceSplits);
+    var forbidIds = Object.keys(state.forbidSplits);
+    var metaEdits = Object.values(state.letterMetaEdits)
+      .filter(function (entry) { return !(entry.start_block_id && state.forbidSplits[entry.start_block_id]); })
+      .map(function (entry) {
+        return Object.assign({}, entry, { reviewer: reviewer });
+      });
+    var hasLocalMapEdits = Boolean(state.dirty || metaEdits.length > 0 || roundTarget !== "verified");
+    var letterMapPatch = null;
+    if (hasLocalMapEdits && (forceIds.length || forbidIds.length || metaEdits.length)) {
+      letterMapPatch = {};
+      if (forceIds.length) letterMapPatch.force_split_before_block_ids = forceIds;
+      if (forbidIds.length) letterMapPatch.forbid_split_before_block_ids = forbidIds;
+      if (metaEdits.length) letterMapPatch.explicit_letters = metaEdits;
+    }
+
     var priorP1 = shard.p1_reviewer || "";
     var finalStatus = roundTarget;
     if (roundTarget === "verified") {
@@ -915,7 +1289,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         feedback.textContent = "Two-person rule: P2 verifier (" + reviewer + ") must differ from P1 proofreader (" + priorP1 + ").";
         return null;
       }
-      if (corrections.length > 0 && state.dirty) {
+      if ((corrections.length > 0 || Boolean(letterMapPatch)) && state.dirty) {
         finalStatus = "p1_proofed";
         feedback.textContent = "Edits detected during P2 check; saving as new P1 text so an independent P2 can verify.";
       }
@@ -926,11 +1300,6 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       feedback.textContent = "WebCrypto SHA-256 unavailable (requires HTTPS or localhost); refusing unverified sign-off.";
       return null;
     }
-    var forceIds = Object.keys(state.forceSplits);
-    var forbidIds = Object.keys(state.forbidSplits);
-    var letterMapPatch = (forceIds.length || forbidIds.length)
-      ? { force_split_before_block_ids: forceIds, forbid_split_before_block_ids: forbidIds }
-      : null;
 
     var proposal = {
       version: "correction-v2",
@@ -977,6 +1346,23 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     if (patch) {
       (patch.force_split_before_block_ids || []).forEach(function (id) { state.forceSplits[id] = true; });
       (patch.forbid_split_before_block_ids || []).forEach(function (id) { state.forbidSplits[id] = true; });
+      if (Array.isArray(patch.explicit_letters) && Array.isArray(shard.letters_on_page)) {
+        var metaByStart = {};
+        var metaById = {};
+        patch.explicit_letters.forEach(function (item) {
+          if (!item) return;
+          if (item.start_block_id) metaByStart[item.start_block_id] = item;
+          if (item.letter_id) metaById[item.letter_id] = item;
+        });
+        shard.letters_on_page.forEach(function (ltr) {
+          var ov = (ltr.start_block_id && metaByStart[ltr.start_block_id]) || metaById[ltr.letter_id];
+          if (!ov) return;
+          if (ov.sender_display !== undefined) ltr.sender = ov.sender_display || "";
+          if (ov.recipient_display !== undefined) ltr.recipient = ov.recipient_display || "";
+          if (ov.dateline_plain !== undefined) ltr.dateline = ov.dateline_plain || "";
+          if (ov.letter_number_label !== undefined) ltr.letter_number_label = ov.letter_number_label || "";
+        });
+      }
     }
   }
 
@@ -996,11 +1382,13 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         if (pgData.status && (relaySeeded || state.shard.proof_status === "unproofed")) {
           state.shard.proof_status = pgData.status;
         }
+        state.p1Proposal = pgData.p1_proposal || pgData.proposal || null;
         if (pgData.proposal && !hasUnsavedChanges()) {
           applyLiveRelayProposal(state.shard, pgData.proposal);
         }
         renderBlocksEditor(state.shard);
         renderHotspotBanner(state.shard);
+        renderEpistolaryBoundaryCheck(state.shard);
       }
     } catch (_err) {
       // Offline or relay unavailable; handled on claim/submit
@@ -1116,6 +1504,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       state.leaseToken = null;
       state.dirty = false;
       state.editsByBlock = {};
+      state.letterMetaEdits = {};
       state.structuralOps = [];
       state.droppedBlocks = {};
       state.forceSplits = {};
@@ -1165,26 +1554,67 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     return Math.max(1, Math.min(maxPages, n));
   }
 
+  function populatePageSelector(manifest) {
+    var sel = document.getElementById("page-selector");
+    if (!sel) return;
+    clearChildren(sel);
+    var frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : sel;
+    (manifest.pages || []).forEach(function (p) {
+      var badge = p.proof_status === "verified" ? " [P2✓]" : (p.proof_status === "p1_proofed" ? " [P1]" : "");
+      var hs = p.hotspot_count > 0 ? (" · " + p.hotspot_count + "!") : "";
+      var opt = makeEl("option", null, "Leaf " + p.page_number + " (p. " + p.folio + ")" + badge + hs);
+      opt.value = String(p.page_number);
+      frag.appendChild(opt);
+    });
+    if (frag !== sel) sel.appendChild(frag);
+    sel.value = String(state.currentPage);
+  }
+
+  function stepPage(delta) {
+    if (!state.manifest || !Array.isArray(state.manifest.pages)) return;
+    var nums = state.manifest.pages.map(function (x) { return x.page_number; });
+    var idx = nums.indexOf(state.currentPage);
+    var nxt = idx + delta;
+    if (idx >= 0 && nxt >= 0 && nxt < nums.length) loadPage(nums[nxt]);
+  }
+
+  async function syncRelayVolumeStatus(baseUrl, manifest) {
+    try {
+      var resp = await fetch(baseUrl + "/api/status?book_id=" + encodeURIComponent(manifest.book_id));
+      if (!resp.ok) return;
+      var data = await resp.json();
+      if (!data || !Array.isArray(data.pages)) return;
+      var byNum = {};
+      data.pages.forEach(function (rp) { byNum[rp.page_number] = rp; });
+      (manifest.pages || []).forEach(function (mp) {
+        var live = byNum[mp.page_number];
+        if (live && live.status) {
+          mp.proof_status = live.status;
+          if (live.p1_reviewer_id) mp.p1_reviewer = live.p1_reviewer_id;
+          if (live.p2_verifier_id) mp.p2_verifier = live.p2_verifier_id;
+        }
+      });
+      populatePageSelector(manifest);
+    } catch (_err) {
+      // Offline mode keeps manifest snapshot
+    }
+  }
+
   function initStudio() {
     fetch("manifest.json")
       .then(function (r) { return r.json(); })
       .then(function (manifest) {
         state.manifest = manifest;
-        var sel = document.getElementById("page-selector");
-        clearChildren(sel);
-        (manifest.pages || []).forEach(function (p) {
-          var badge = p.proof_status === "verified" ? " [P2✓]" : (p.proof_status === "p1_proofed" ? " [P1]" : "");
-          var hs = p.hotspot_count > 0 ? (" · " + p.hotspot_count + "!") : "";
-          var opt = makeEl("option", null, "Leaf " + p.page_number + " (p. " + p.folio + ")" + badge + hs);
-          opt.value = String(p.page_number);
-          sel.appendChild(opt);
-        });
+        populatePageSelector(manifest);
         buildPalettes(manifest.diacritics || []);
         var startP = parseInitialHashPage((manifest.pages || []).length || 1);
         if (manifest.pages && manifest.pages.length > 0) {
           var knownNums = manifest.pages.map(function (x) { return x.page_number; });
           if (knownNums.indexOf(startP) === -1) startP = knownNums[0];
           loadPage(startP, true);
+        }
+        if (manifest.relay_url) {
+          syncRelayVolumeStatus(manifest.relay_url.replace(/\\/$/, ""), manifest);
         }
       })
       .catch(function () {
@@ -1202,21 +1632,24 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     document.getElementById("page-selector").addEventListener("change", function (ev) {
       loadPage(parseInt(ev.target.value, 10));
     });
-    document.getElementById("btn-prev-page").addEventListener("click", function () {
-      if (!state.manifest) return;
-      var nums = state.manifest.pages.map(function (x) { return x.page_number; });
-      var idx = nums.indexOf(state.currentPage);
-      if (idx > 0) loadPage(nums[idx - 1]);
-    });
-    document.getElementById("btn-next-page").addEventListener("click", function () {
-      if (!state.manifest) return;
-      var nums = state.manifest.pages.map(function (x) { return x.page_number; });
-      var idx = nums.indexOf(state.currentPage);
-      if (idx >= 0 && idx + 1 < nums.length) loadPage(nums[idx + 1]);
-    });
+    document.getElementById("btn-prev-page").addEventListener("click", function () { stepPage(-1); });
+    document.getElementById("btn-next-page").addEventListener("click", function () { stepPage(1); });
     document.getElementById("btn-hotspot").addEventListener("click", jumpNextHotspot);
     document.getElementById("btn-zoom-in").addEventListener("click", function () { setZoom(state.zoomIndex + 1); });
     document.getElementById("btn-zoom-out").addEventListener("click", function () { setZoom(state.zoomIndex - 1); });
+    var cropBtn = document.getElementById("btn-crop-hotspot");
+    if (cropBtn) cropBtn.addEventListener("click", toggleCropHotspot);
+    var wbLettersBtn = document.getElementById("btn-workbench-letters");
+    if (wbLettersBtn) wbLettersBtn.addEventListener("click", function () { renderWorkbench("letters"); });
+    var wbFnBtn = document.getElementById("btn-workbench-footnotes");
+    if (wbFnBtn) wbFnBtn.addEventListener("click", function () { renderWorkbench("footnotes"); });
+    var diffChk = document.getElementById("toggle-p2-diff");
+    if (diffChk) {
+      diffChk.addEventListener("change", function () {
+        state.p2DiffOnly = Boolean(diffChk.checked);
+        if (state.shard) renderBlocksEditor(state.shard);
+      });
+    }
     document.getElementById("btn-p1-save").addEventListener("click", function () { submitToRelay("p1_proofed"); });
     document.getElementById("btn-p2-verify").addEventListener("click", function () { submitToRelay("verified"); });
     var nrBtn = document.getElementById("btn-needs-review");
@@ -1232,9 +1665,32 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     document.getElementById("btn-export-json").addEventListener("click", function () { downloadProposal("p1_proofed"); });
 
     document.addEventListener("keydown", function (ev) {
-      if (ev.altKey && (ev.key === "h" || ev.key === "H")) {
+      if (!ev.altKey) return;
+      var k = ev.key;
+      var tgt = ev.target || null;
+      var tag = (tgt && tgt.tagName) ? String(tgt.tagName).toUpperCase() : "";
+      var inTextInput = tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT";
+      if (k === "h" || k === "H") {
         ev.preventDefault();
         jumpNextHotspot();
+      } else if (k === "ArrowLeft" && !inTextInput) {
+        ev.preventDefault();
+        stepPage(-1);
+      } else if (k === "ArrowRight" && !inTextInput) {
+        ev.preventDefault();
+        stepPage(1);
+      } else if (k === "=" || k === "+") {
+        ev.preventDefault();
+        setZoom(state.zoomIndex + 1);
+      } else if (k === "-") {
+        ev.preventDefault();
+        setZoom(state.zoomIndex - 1);
+      } else if ((k === "i" || k === "I") && state.activeTextarea && (!document.activeElement || document.activeElement === state.activeTextarea) && (!tgt || tgt === state.activeTextarea || !inTextInput)) {
+        ev.preventDefault();
+        insertAtCursor(state.activeTextarea, "<i>", "</i>");
+      } else if ((k === "b" || k === "B") && state.activeTextarea && (!document.activeElement || document.activeElement === state.activeTextarea) && (!tgt || tgt === state.activeTextarea || !inTextInput)) {
+        ev.preventDefault();
+        insertAtCursor(state.activeTextarea, "<b>", "</b>");
       }
     });
   }
@@ -1253,9 +1709,6 @@ def _build_studio_index_html(
 ) -> str:
     web_link = '<a href="../web/index.html">Book Edition</a>' if has_book_web else ""
     letters_link = '<a href="../letters/index.html">Letters</a>' if has_letters else ""
-    page_ids_hidden = "".join(
-        f'<span id="page-{p.page_number}" hidden="hidden"></span>' for p in ast.pages
-    )
     lang_attrs = html_lang_dir_attrs(ast)
     return f"""<!DOCTYPE html>
 <html {lang_attrs}>
@@ -1267,26 +1720,37 @@ def _build_studio_index_html(
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  {page_ids_hidden}
   <header class="studio-topbar">
     <div class="studio-brand">{html.escape(ast.title)} · Community Proofing Studio (P1 → P2)</div>
     <div class="studio-controls">
-      <button type="button" id="btn-prev-page">← Prev</button>
+      <button type="button" id="btn-prev-page" title="Alt+Left">← Prev</button>
       <select id="page-selector" aria-label="Select leaf"></select>
-      <button type="button" id="btn-next-page">Next →</button>
+      <button type="button" id="btn-next-page" title="Alt+Right">Next →</button>
+      <select id="queue-selector" aria-label="Proofing queue">
+        <option value="prioritized">Queue: Ranked (Blockers → Warnings → Info)</option>
+        <option value="blockers_footnotes">Queue 1: Blockers &amp; Footnotes</option>
+        <option value="boundaries_metadata">Queue 2: Boundaries &amp; Missing Metadata</option>
+        <option value="unclear_silent">Queue 3: Unclear &amp; Silent Risk</option>
+        <option value="p2_review">Queue 5: Ready for P2 (P1 Proofed)</option>
+        <option value="all_hotspots">All Hotspots</option>
+      </select>
       <button type="button" id="btn-hotspot" title="Alt+H">Next Hotspot (Alt+H)</button>
+      <button type="button" id="btn-workbench-letters">Letters Table</button>
+      <button type="button" id="btn-workbench-footnotes">Footnotes Audit</button>
       {web_link}
       {letters_link}
     </div>
   </header>
+  <section id="workbench-drawer" class="workbench-drawer is-hidden" aria-label="Volume audit workbench"></section>
   <main class="studio-grid">
     <section class="scan-pane" aria-label="Source scan facsimile">
       <div class="scan-toolbar">
         <span id="scan-caption">Loading scan...</span>
         <div class="studio-controls">
-          <button type="button" id="btn-zoom-out">−</button>
+          <button type="button" id="btn-zoom-out" aria-label="Zoom out scan" title="Alt+-">−</button>
           <span id="zoom-label">100%</span>
-          <button type="button" id="btn-zoom-in">+</button>
+          <button type="button" id="btn-zoom-in" aria-label="Zoom in scan" title="Alt+=">+</button>
+          <button type="button" id="btn-crop-hotspot" aria-pressed="false" aria-label="Toggle hotspot crop zoom">Crop Hotspot</button>
         </div>
       </div>
       <div class="scan-scroll" id="osd-hook">
@@ -1305,6 +1769,10 @@ def _build_studio_index_html(
     <section class="editor-pane" aria-label="Diplomatic transcription &amp; epistolary check">
       <div class="palette-bar" id="palette-bar" role="toolbar" aria-label="Constrained tags and diacritics"></div>
       <div class="editor-scroll">
+        <div class="signoff-row">
+          <span id="p2-diff-summary"></span>
+          <label class="diff-toggle-wrap"><input type="checkbox" id="toggle-p2-diff" /> P2 Diff Only</label>
+        </div>
         <div id="page-status-banner"></div>
         <div id="blocks-container"></div>
       </div>
@@ -1339,6 +1807,39 @@ def _build_studio_index_html(
 </body>
 </html>
 """
+
+
+def _build_volume_audit_index(ast: CollectionAST) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    letters_summary = [
+        {
+            "letter_id": ltr.letter_id,
+            "sequence_index": ltr.sequence_index,
+            "start_page": ltr.start_page,
+            "end_page": ltr.end_page,
+            "start_block_id": ltr.block_ids[0] if ltr.block_ids else "",
+            "end_block_id": ltr.block_ids[-1] if ltr.block_ids else "",
+            "sender": ltr.metadata.sender_display or "",
+            "recipient": ltr.metadata.recipient_display or "",
+            "dateline": ltr.metadata.dateline_plain or "",
+            "letter_number_label": ltr.metadata.letter_number_label or "",
+            "confidence": ltr.boundary_confidence,
+            "missing_sender": not bool((ltr.metadata.sender_display or "").strip()),
+            "missing_recipient": not bool((ltr.metadata.recipient_display or "").strip()),
+            "missing_date": not bool((ltr.metadata.dateline_plain or "").strip()),
+        }
+        for ltr in ast.letters
+    ]
+    footnotes_summary = [
+        {
+            "footnote_id": fn.footnote_id,
+            "label": fn.label,
+            "origin_page": fn.origin_page,
+            "is_orphan": bool(fn.is_orphan),
+            "ref_count": len(fn.referenced_in_block_ids),
+        }
+        for fn in ast.footnotes.values()
+    ]
+    return letters_summary, footnotes_summary
 
 
 def render_proofing_studio(
@@ -1386,9 +1887,13 @@ def render_proofing_studio(
                 {
                     "letter_id": ltr.letter_id,
                     "sequence_index": ltr.sequence_index,
-                    "sender": ltr.metadata.sender_display,
-                    "recipient": ltr.metadata.recipient_display,
-                    "dateline": ltr.metadata.dateline_plain,
+                    "is_start": pnum == ltr.start_page,
+                    "start_block_id": ltr.block_ids[0] if ltr.block_ids else "",
+                    "end_block_id": ltr.block_ids[-1] if ltr.block_ids else "",
+                    "letter_number_label": ltr.metadata.letter_number_label or "",
+                    "sender": ltr.metadata.sender_display or "",
+                    "recipient": ltr.metadata.recipient_display or "",
+                    "dateline": ltr.metadata.dateline_plain or "",
                     "confidence": ltr.boundary_confidence,
                 }
             )
@@ -1419,6 +1924,7 @@ def render_proofing_studio(
 
     from lanterns.core.models import BLOCK_ALIGNMENTS, BLOCK_TYPES
 
+    letters_summary, footnotes_summary = _build_volume_audit_index(ast)
     manifest = {
         "schema_version": "1.0.0",
         "book_id": ast.book_id,
@@ -1429,9 +1935,23 @@ def render_proofing_studio(
         "diacritics": list(DIACRITIC_PALETTE),
         "block_types": list(BLOCK_TYPES),
         "alignments": list(BLOCK_ALIGNMENTS),
+        "workbenches_url": "workbenches.json",
+        "letter_count": len(letters_summary),
+        "footnote_count": len(footnotes_summary),
         "pages": page_summaries,
     }
-    atomic_write_json(proof_dir / "manifest.json", manifest)
+    workbenches = {
+        "letters": letters_summary,
+        "footnotes": footnotes_summary,
+    }
+    atomic_write_text(
+        proof_dir / "manifest.json",
+        json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n",
+    )
+    atomic_write_text(
+        proof_dir / "workbenches.json",
+        json.dumps(workbenches, ensure_ascii=False, separators=(",", ":")) + "\n",
+    )
     atomic_write_text(proof_dir / "styles.css", PROOFING_CSS)
     atomic_write_text(proof_dir / "app.js", PROOFING_JS)
     atomic_write_text(
@@ -1441,6 +1961,7 @@ def render_proofing_studio(
     return {
         "proofing_index": str(proof_dir / "index.html"),
         "manifest_path": str(proof_dir / "manifest.json"),
+        "workbenches_path": str(proof_dir / "workbenches.json"),
         "shard_count": len(page_summaries),
         "bundled_scans": len(bundled_scans),
     }
