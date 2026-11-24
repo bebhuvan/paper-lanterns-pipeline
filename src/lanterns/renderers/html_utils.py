@@ -175,10 +175,21 @@ def html_lang_dir_attrs(ast: Any, *, xhtml: bool = False) -> str:
     return f'{xml_attr}lang="{lang_esc}"{dir_attr}'
 
 
+_BCP47_LANG_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
+
+
+def valid_unit_bcp47_lang(unit_lang: str | None, book_lang: str | None = None) -> str:
+    """Return validated BCP-47 tag distinct from `book_lang`, rejecting script names like 'Latin'."""
+    clean = (unit_lang or "").strip()
+    if not clean or not _BCP47_LANG_RE.match(clean) or clean.casefold() == (book_lang or "en").strip().casefold():
+        return ""
+    return clean
+
+
 def unit_lang_attr(unit_lang: str | None, book_lang: str | None = None, *, xhtml: bool = False) -> str:
     """Build leading space + `lang`/`xml:lang` attributes when a unit language differs from the book language."""
-    clean = (unit_lang or "").strip()
-    if not clean or clean.casefold() == (book_lang or "en").strip().casefold():
+    clean = valid_unit_bcp47_lang(unit_lang, book_lang)
+    if not clean:
         return ""
     lang_esc = html.escape(clean, quote=True)
     return f' xml:lang="{lang_esc}" lang="{lang_esc}"' if xhtml else f' lang="{lang_esc}"'

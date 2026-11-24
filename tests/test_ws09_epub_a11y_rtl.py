@@ -312,3 +312,38 @@ def test_a4_21_validate_edition_cli_require_hugo(tmp_path: Path) -> None:
 
     assert cli_main(["validate-edition", "--edition-dir", str(ed), "--skip-proofing"]) == 0
     assert cli_main(["validate-edition", "--edition-dir", str(ed), "--skip-proofing", "--require-hugo"]) == 1
+
+
+def test_ws09b_rejects_script_names_as_unit_lang_attrs(tmp_path: Path) -> None:
+    """Script labels like 'Latin' or 'Devanagari' in metadata.languages must never emit invalid lang/xml:lang."""
+    pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0002", 1, "body", "English 18th-century letter body."),
+                make_block("p0001-b0003", 2, "letter_header", "II.", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0004", 2, "body", "Lettre en français."),
+            ],
+            printed_folio="1",
+        )
+    ]
+    ast = compile_collection_ast(pages, book_id="ws09b-lang", title="WS09b Lang Guard")
+    ast.letters[0].metadata.languages = ["Latin"]
+    ast.letters[1].metadata.languages = ["fr"]
+
+    ed = tmp_path / "ed"
+    render_complete_edition(ast, ed, include_proofing=False)
+
+    web_sec = next((ed / "web" / "sections").glob("*.html")).read_text(encoding="utf-8")
+    ltr1_html = (ed / "letters" / f"{ast.letters[0].slug}.html").read_text(encoding="utf-8")
+    ltr2_html = (ed / "letters" / f"{ast.letters[1].slug}.html").read_text(encoding="utf-8")
+    tei_xml = (ed / "tei" / "ws09b-lang.tei.xml").read_text(encoding="utf-8")
+    with zipfile.ZipFile(ed / "epub" / "ws09b-lang.epub") as zf:
+        epub_sec = zf.read("OEBPS/sec-01.xhtml").decode("utf-8")
+
+    for doc in (web_sec, ltr1_html, epub_sec, tei_xml):
+        assert 'lang="Latin"' not in doc
+    for doc in (web_sec, ltr2_html, epub_sec):
+        assert 'lang="fr"' in doc
+    assert 'xml:lang="fr"' in tei_xml

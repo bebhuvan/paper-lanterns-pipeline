@@ -47,6 +47,7 @@ from lanterns.renderers.html_utils import (
     sanitize_xml_id,
     strip_constrained_tags,
     tokenize_tagged_text,
+    valid_unit_bcp47_lang,
 )
 from lanterns.renderers.markdown_utils import md_render_block_lines
 
@@ -709,8 +710,8 @@ def _render_tei_footnote(fn: FootnoteItem, nid: str, ctx: _TeiCtx) -> str:
 
 
 def _tei_unit_lang_attr(unit_lang: str | None, book_lang: str | None) -> str:
-    clean = (unit_lang or "").strip()
-    if not clean or clean.casefold() == (book_lang or "en").strip().casefold():
+    clean = valid_unit_bcp47_lang(unit_lang, book_lang)
+    if not clean:
         return ""
     return f' xml:lang="{html.escape(clean, quote=True)}"'
 
