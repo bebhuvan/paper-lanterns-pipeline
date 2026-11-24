@@ -642,6 +642,20 @@ def collect_existing_local_scans(scans_dir: Path) -> dict[int, str]:
     return found
 
 
+def _write_scaled_bundled_scan(src_img: Image.Image, dest: Path, *, max_long_px: int, image_format: str | None) -> None:
+    w, h = src_img.size
+    if max(w, h) > max_long_px:
+        scale = float(max_long_px) / float(max(w, h))
+        src_img = src_img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+    fmt = (image_format or "").lower()
+    if fmt == "webp":
+        src_img.save(str(dest), format="WEBP", quality=80)
+    elif fmt in {"jpg", "jpeg"}:
+        src_img.convert("RGB").save(str(dest), format="JPEG", quality=82, optimize=True)
+    else:
+        src_img.save(str(dest), format="PNG", optimize=True)
+
+
 def bundle_local_scans(
     page_numbers: set[int],
     total_pages: int,
@@ -649,10 +663,13 @@ def bundle_local_scans(
     *,
     run_dir: Path | None,
     source_pdf: Path | None,
+    image_format: str | None = None,
+    max_long_px: int = 1600,
 ) -> dict[int, str]:
-    """Copy existing rendered page scans or render 150-DPI previews from `source_pdf` for any missing pages."""
+    """Copy/downscale existing page scans or render compact 150-DPI previews from `source_pdf`."""
     import shutil
 
+    ext = f".{image_format.lower().lstrip('.')}" if image_format else ".png"
     scans_dir.mkdir(parents=True, exist_ok=True)
     for stale_page_json in scans_dir.glob("page_*.json"):
         if stale_page_json.stem.removeprefix("page_").isdigit():
@@ -669,9 +686,14 @@ def bundle_local_scans(
                 if not digits:
                     continue
                 pnum = int(digits)
-                dest = scans_dir / f"page_{pnum:04d}{img_p.suffix.lower()}"
+                target_ext = ext if image_format else img_p.suffix.lower()
+                dest = scans_dir / f"page_{pnum:04d}{target_ext}"
                 if not dest.exists():
-                    shutil.copy2(img_p, dest)
+                    with Image.open(img_p) as im:
+                        if max(im.size) <= max_long_px and target_ext == img_p.suffix.lower():
+                            shutil.copy2(img_p, dest)
+                        else:
+                            _write_scaled_bundled_scan(im, dest, max_long_px=max_long_px, image_format=image_format or img_p.suffix.lstrip("."))
                 bundled[pnum] = f"scans/{dest.name}"
     targets = page_numbers or set(range(1, total_pages + 1))
     missing = sorted(targets - set(bundled))
@@ -680,7 +702,8 @@ def bundle_local_scans(
             for pnum in missing:
                 if 1 <= pnum <= len(pdf_doc):
                     pix = pdf_doc[pnum - 1].get_pixmap(dpi=150)
-                    dest = scans_dir / f"page_{pnum:04d}.png"
-                    pix.save(str(dest))
+                    dest = scans_dir / f"page_{pnum:04d}{ext}"
+                    im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                    _write_scaled_bundled_scan(im, dest, max_long_px=max_long_px, image_format=image_format)
                     bundled[pnum] = f"scans/{dest.name}"
     return bundled

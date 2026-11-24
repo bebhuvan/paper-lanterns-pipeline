@@ -19,7 +19,37 @@ const MAX_BODY_BYTES = 64 * 1024;
 const LEASE_DURATION_MS = 15 * 60 * 1000;
 const MIN_DWELL_MS = 5 * 1000;
 const GLOBAL_DAILY_FLAG_CAP = 250;
+const PER_IP_DAILY_FLAG_CAP = 25;
 const DAILY_ACCOUNT_SAVE_CAP = 80;
+const ALLOWED_ALIGNMENTS = new Set(["left", "right", "center", "cascading"]);
+const ALLOWED_TRANSITIONS = new Set(["none", "starts_new_letter", "starts_enclosure", "ends_enclosure"]);
+const ALLOWED_CORRECTION_KEYS = new Set([
+  "correction_id",
+  "page_number",
+  "block_id",
+  "block_id_hint",
+  "anchor_text",
+  "op",
+  "replacement_tagged_text",
+  "replacement_type",
+  "replacement_alignment",
+  "replacement_transition",
+  "replacement_note_label",
+  "replacement_line_breaks_preserved",
+  "replacement_bbox",
+  "replacement_cells",
+  "split_blocks",
+  "reviewer",
+  "source",
+  "note",
+  "created_at",
+]);
+const ALLOWED_PATCH_KEYS = new Set([
+  "force_split_before_block_ids",
+  "forbid_split_before_block_ids",
+  "explicit_letters",
+  "enclosure_block_ranges",
+]);
 
 const ALLOWED_OPS = new Set([
   "set_text",
@@ -94,7 +124,7 @@ export default {
     const payload = bodyResult.payload;
 
     if (url.pathname === "/api/flag") {
-      return handleAnonymousFlag(env, payload, cors);
+      return handleAnonymousFlag(request, env, payload, cors);
     }
     if (url.pathname === "/api/claim") {
       return handleClaimLease(request, env, payload, cors);
@@ -148,6 +178,7 @@ async function resolveAuthenticatedActor(request, env, payloadActorId) {
   const authHeader = request.headers.get("Authorization") || "";
   if (authHeader.startsWith("Bearer ")) {
     const token = authHeader.slice(7).trim();
+    if (!token) return null;
     const tokenHash = await sha256Hex(token);
     const nowMs = Date.now();
     const row = await env.DB.prepare(
@@ -171,7 +202,7 @@ async function resolveAuthenticatedActor(request, env, payloadActorId) {
   return null;
 }
 
-async function handleAnonymousFlag(env, payload, cors) {
+async function handleAnonymousFlag(request, env, payload, cors) {
   const bookId = String(payload?.book_id || "");
   const pageNumber = Number(payload?.page_number);
   const reason = String(payload?.reason || "");
@@ -186,19 +217,27 @@ async function handleAnonymousFlag(env, payload, cors) {
   }
 
   const dayKey = new Date().toISOString().slice(0, 10);
-  await env.DB.prepare(
-    "INSERT INTO daily_counters (day_key, counter_name, count_value) VALUES (?, 'flags', 1) ON CONFLICT(day_key, counter_name) DO UPDATE SET count_value = count_value + 1"
+  const rawIp = (request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "")
+    .split(",")[0]
+    .trim();
+  if (rawIp) {
+    const ipCounterKey = `flags_ip:${(await sha256Hex(rawIp)).slice(0, 16)}`;
+    const ipRes = await env.DB.prepare(
+      "INSERT INTO daily_counters (day_key, counter_name, count_value) VALUES (?, ?, 1) ON CONFLICT(day_key, counter_name) DO UPDATE SET count_value = count_value + 1 WHERE count_value < ?"
+    )
+      .bind(dayKey, ipCounterKey, PER_IP_DAILY_FLAG_CAP)
+      .run();
+    if (Number(ipRes?.meta?.changes ?? 0) !== 1) {
+      return jsonResponse({ ok: false, capped: true, message: "Daily per-client flag limit reached; try again tomorrow." }, 429, cors);
+    }
+  }
+
+  const globalRes = await env.DB.prepare(
+    "INSERT INTO daily_counters (day_key, counter_name, count_value) VALUES (?, 'flags', 1) ON CONFLICT(day_key, counter_name) DO UPDATE SET count_value = count_value + 1 WHERE count_value < ?"
   )
-    .bind(dayKey)
+    .bind(dayKey, GLOBAL_DAILY_FLAG_CAP)
     .run();
-
-  const counter = await env.DB.prepare(
-    "SELECT count_value FROM daily_counters WHERE day_key = ? AND counter_name = 'flags'"
-  )
-    .bind(dayKey)
-    .first();
-
-  if (counter && counter.count_value > GLOBAL_DAILY_FLAG_CAP) {
+  if (Number(globalRes?.meta?.changes ?? 0) !== 1) {
     return jsonResponse({ ok: false, capped: true, message: "Daily community flag limit reached; try again tomorrow." }, 429, cors);
   }
 
@@ -365,6 +404,14 @@ async function handleSaveOrVerify(request, env, payload, cors) {
   const hasEdits = Array.isArray(payload.corrections) && payload.corrections.length > 0;
   const textHashChanged = current ? current.page_text_sha256 !== signoff.page_text_sha256 : false;
 
+  if (prevStatus === "verified" && actor.role !== "maintainer") {
+    return jsonResponse(
+      { error: "Page is already P2-verified; only maintainers may reopen verified pages." },
+      409,
+      cors
+    );
+  }
+
   let nextStatus = requestedStatus;
   let nextP1 = current ? current.p1_reviewer_id : null;
   let nextP2 = null;
@@ -397,13 +444,6 @@ async function handleSaveOrVerify(request, env, payload, cors) {
       nextP2 = actor.account_id;
     }
   } else {
-    if (prevStatus === "verified" && actor.role !== "maintainer") {
-      return jsonResponse(
-        { error: "Page is already P2-verified; only maintainers may reopen verified pages." },
-        409,
-        cors
-      );
-    }
     nextStatus = "p1_proofed";
     nextP1 = actor.account_id;
     nextP2 = null;
@@ -422,7 +462,7 @@ async function handleSaveOrVerify(request, env, payload, cors) {
   const nextVersion = (current ? current.version : 0) + 1;
   const nowIso = new Date(nowMs).toISOString();
   let priorP1Proposal = null;
-  const rawPrior = current?.p1_proposal_json || current?.proposal_json;
+  const rawPrior = current?.proposal_json || current?.p1_proposal_json;
   if (rawPrior) {
     try {
       priorP1Proposal = JSON.parse(rawPrior);
@@ -431,10 +471,21 @@ async function handleSaveOrVerify(request, env, payload, cors) {
     }
   }
   const preservePriorP1 = (nextStatus === "verified" || (nextStatus === "problem" && !hasEdits)) && priorP1Proposal;
+  const shouldMergeWithPrior = (nextStatus === "p1_proofed" || (nextStatus === "problem" && hasEdits)) && priorP1Proposal;
   const effectiveCorrections = preservePriorP1
     ? (Array.isArray(priorP1Proposal.corrections) ? priorP1Proposal.corrections : [])
-    : (payload.corrections || []);
-  const effectiveMapPatch = payload.letter_map_patch || (preservePriorP1 ? (priorP1Proposal.letter_map_patch || null) : null);
+    : (
+        shouldMergeWithPrior && Array.isArray(priorP1Proposal.corrections)
+          ? mergeProposalCorrections(priorP1Proposal.corrections, payload.corrections || [])
+          : (payload.corrections || [])
+      );
+  const effectiveMapPatch = preservePriorP1
+    ? (priorP1Proposal.letter_map_patch || null)
+    : (
+        shouldMergeWithPrior && priorP1Proposal?.letter_map_patch
+          ? mergeLetterMapPatches(priorP1Proposal.letter_map_patch, payload.letter_map_patch || null)
+          : (payload.letter_map_patch || null)
+      );
 
   const normalizedProposal = {
     version: "correction-v2",
@@ -546,7 +597,7 @@ async function handleSaveOrVerify(request, env, payload, cors) {
 }
 
 async function handleDailyExport(request, env, url, cors) {
-  if (!verifyExportToken(request, env)) {
+  if (!(await verifyExportToken(request, env))) {
     return jsonResponse({ error: "Forbidden: valid EXPORT_BEARER_TOKEN required." }, 403, cors);
   }
   const onlyVerified = url.searchParams.get("verified_only") === "1";
@@ -586,7 +637,7 @@ async function handleDailyExport(request, env, url, cors) {
 }
 
 async function handleGetFlags(request, env, url, cors) {
-  if (!verifyExportToken(request, env)) {
+  if (!(await verifyExportToken(request, env))) {
     return jsonResponse({ error: "Forbidden: valid EXPORT_BEARER_TOKEN required." }, 403, cors);
   }
   const bookId = url.searchParams.get("book_id") || "";
@@ -595,23 +646,22 @@ async function handleGetFlags(request, env, url, cors) {
   }
   const reqLimit = Number(url.searchParams.get("limit") || 200);
   const limit = Number.isInteger(reqLimit) ? Math.max(1, Math.min(500, reqLimit)) : 200;
-  const rows = bookId
-    ? await env.DB.prepare(
-        "SELECT flag_id, book_id, page_number, reason, note, created_day, created_at FROM page_flags WHERE book_id = ? ORDER BY flag_id ASC LIMIT ?"
-      )
-        .bind(bookId, limit)
-        .all()
-    : await env.DB.prepare(
-        "SELECT flag_id, book_id, page_number, reason, note, created_day, created_at FROM page_flags ORDER BY flag_id ASC LIMIT ?"
-      )
-        .bind(limit)
-        .all();
-  const flags = rows.results || [];
-  return jsonResponse({ ok: true, count: flags.length, flags }, 200, cors);
+  const afterRaw = Number(url.searchParams.get("after_flag_id") || 0);
+  const afterFlagId = Number.isInteger(afterRaw) && afterRaw >= 0 ? afterRaw : 0;
+  const rows = await env.DB.prepare(
+    "SELECT flag_id, book_id, page_number, reason, note, created_day, created_at FROM page_flags WHERE (? = '' OR book_id = ?) AND flag_id > ? ORDER BY flag_id ASC LIMIT ?"
+  )
+    .bind(bookId, bookId, afterFlagId, limit + 1)
+    .all();
+  const rawFlags = rows.results || [];
+  const hasMore = rawFlags.length > limit;
+  const flags = hasMore ? rawFlags.slice(0, limit) : rawFlags;
+  const nextAfter = hasMore && flags.length > 0 ? flags[flags.length - 1].flag_id : null;
+  return jsonResponse({ ok: true, count: flags.length, has_more: hasMore, next_after_flag_id: nextAfter, flags }, 200, cors);
 }
 
 async function handleAckExport(request, env, payload, cors) {
-  if (!verifyExportToken(request, env)) {
+  if (!(await verifyExportToken(request, env))) {
     return jsonResponse({ error: "Forbidden: valid EXPORT_BEARER_TOKEN required." }, 403, cors);
   }
   const acked = Array.isArray(payload?.items) ? payload.items : [];
@@ -627,32 +677,113 @@ async function handleAckExport(request, env, payload, cors) {
   return jsonResponse({ ok: true, acknowledged: acked.length }, 200, cors);
 }
 
-function verifyExportToken(request, env) {
+async function verifyExportToken(request, env) {
   const expected = String(env.EXPORT_BEARER_TOKEN || "");
   if (!expected || expected.length < 16) return false;
   const auth = request.headers.get("Authorization") || "";
-  return auth === `Bearer ${expected}`;
+  if (!auth.startsWith("Bearer ")) return false;
+  const provided = auth.slice(7);
+  const [aHex, bHex] = await Promise.all([sha256Hex(provided), sha256Hex(expected)]);
+  let diff = 0;
+  for (let i = 0; i < bHex.length; i++) {
+    diff |= aHex.charCodeAt(i) ^ bHex.charCodeAt(i);
+  }
+  return diff === 0 && provided.length === expected.length;
+}
+
+function mergeProposalCorrections(priorList, nextList) {
+  let merged = Array.isArray(priorList) ? priorList.map((c) => ({ ...c })) : [];
+  for (const nc of nextList || []) {
+    if (!nc || typeof nc !== "object") continue;
+    const isStruct = nc.op === "split_block" || nc.op === "merge_with_next";
+    merged = merged.filter(
+      (oc) =>
+        !(
+          (nc.correction_id && oc.correction_id === nc.correction_id) ||
+          (!isStruct && oc.op !== "split_block" && oc.op !== "merge_with_next" && oc.block_id && oc.block_id === nc.block_id && oc.op === nc.op)
+        )
+    );
+    merged.push(nc);
+  }
+  return merged;
+}
+
+function mergeLetterMapPatches(priorPatch, nextPatch) {
+  if (!priorPatch) return nextPatch || null;
+  if (!nextPatch) return priorPatch;
+  const forceNext = new Set(nextPatch.force_split_before_block_ids || []);
+  const forbidNext = new Set(nextPatch.forbid_split_before_block_ids || []);
+  const forceIds = [
+    ...new Set([...(priorPatch.force_split_before_block_ids || []), ...forceNext]),
+  ].filter((id) => !forbidNext.has(id));
+  const forbidIds = [
+    ...new Set([...(priorPatch.forbid_split_before_block_ids || []), ...forbidNext]),
+  ].filter((id) => !forceNext.has(id));
+  const out = {};
+  if (forceIds.length) out.force_split_before_block_ids = forceIds;
+  if (forbidIds.length) out.forbid_split_before_block_ids = forbidIds;
+
+  const expMap = new Map();
+  for (const item of [...(priorPatch.explicit_letters || []), ...(nextPatch.explicit_letters || [])]) {
+    if (!item || typeof item !== "object") continue;
+    const key = item.letter_id ? `id:${item.letter_id}` : `span:${item.start_block_id || ""}:${item.end_block_id || ""}`;
+    expMap.set(key, item);
+  }
+  if (expMap.size) out.explicit_letters = [...expMap.values()];
+
+  const encMap = new Map();
+  for (const item of [...(priorPatch.enclosure_block_ranges || []), ...(nextPatch.enclosure_block_ranges || [])]) {
+    if (!item || typeof item !== "object") continue;
+    const key = `${item.start_block_id || ""}:${item.end_block_id || item.start_block_id || ""}`;
+    encMap.set(key, item);
+  }
+  if (encMap.size) out.enclosure_block_ranges = [...encMap.values()];
+  return Object.keys(out).length ? out : null;
+}
+
+function validateCorrectionItem(c, signoffPage) {
+  if (!c || typeof c !== "object" || Array.isArray(c)) return "Invalid correction object";
+  for (const k of Object.keys(c)) {
+    if (!ALLOWED_CORRECTION_KEYS.has(k)) return `Unknown correction property: ${k}`;
+  }
+  if (!String(c.correction_id || "").trim()) return "correction_id is required";
+  if (!ALLOWED_OPS.has(c.op)) return `Disallowed op: ${c.op}`;
+  if (!Number.isInteger(c.page_number) || c.page_number !== signoffPage) {
+    return "Correction page_number must match signed page";
+  }
+  if (c.source !== undefined && c.source !== "human") return "Relay only accepts human corrections";
+  if (c.replacement_tagged_text !== undefined && c.replacement_tagged_text !== null && String(c.replacement_tagged_text).length > 32000) {
+    return "replacement_tagged_text exceeds 32 KB";
+  }
+  if (c.replacement_alignment !== undefined && c.replacement_alignment !== null && !ALLOWED_ALIGNMENTS.has(c.replacement_alignment)) {
+    return `Invalid replacement_alignment: ${c.replacement_alignment}`;
+  }
+  if (c.replacement_transition !== undefined && c.replacement_transition !== null && !ALLOWED_TRANSITIONS.has(c.replacement_transition)) {
+    return `Invalid replacement_transition: ${c.replacement_transition}`;
+  }
+  if (c.replacement_bbox !== undefined && c.replacement_bbox !== null) {
+    if (!Array.isArray(c.replacement_bbox) || c.replacement_bbox.length !== 4 || !c.replacement_bbox.every((v) => Number.isInteger(v) && v >= 0 && v <= 1000)) {
+      return "Invalid replacement_bbox";
+    }
+  }
+  if (c.replacement_cells !== undefined && c.replacement_cells !== null && !Array.isArray(c.replacement_cells)) {
+    return "Invalid replacement_cells";
+  }
+  if (c.split_blocks !== undefined && c.split_blocks !== null && (!Array.isArray(c.split_blocks) || !c.split_blocks.every((sb) => sb && typeof sb === "object"))) {
+    return "Invalid split_blocks";
+  }
+  return null;
 }
 
 function validateProposalPayload(p) {
   if (!p || p.version !== "correction-v2") return "Unsupported schema version (expected correction-v2)";
+  if (p.generated_by !== undefined && p.generated_by !== null) return "Automated generated_by proposals are not accepted by relay";
   if (!BOOK_SLUG_RE.test(String(p.book_id || ""))) return "Invalid book_id";
   if (!Array.isArray(p.corrections)) return "corrections must be an array";
   if (p.corrections.length > 200) return "Too many corrections in single proposal";
 
-  for (const c of p.corrections) {
-    if (!c || typeof c !== "object") return "Invalid correction object";
-    if (!ALLOWED_OPS.has(c.op)) return `Disallowed op: ${c.op}`;
-    if (!Number.isInteger(c.page_number) || c.page_number < 1 || c.page_number > 10000) {
-      return "Invalid correction page_number";
-    }
-    if (c.replacement_tagged_text && String(c.replacement_tagged_text).length > 32000) {
-      return "replacement_tagged_text exceeds 32 KB";
-    }
-  }
-
   const s = p.page_signoff;
-  if (!s || typeof s !== "object") return "page_signoff is required";
+  if (!s || typeof s !== "object" || Array.isArray(s)) return "page_signoff is required";
   if (!Number.isInteger(s.page_number) || s.page_number < 1 || s.page_number > 10000) {
     return "Invalid signoff page_number";
   }
@@ -661,6 +792,18 @@ function validateProposalPayload(p) {
   }
   if (!SHA256_RE.test(String(s.source_page_sha256 || ""))) return "Invalid source_page_sha256";
   if (!SHA256_RE.test(String(s.page_text_sha256 || ""))) return "Invalid page_text_sha256";
+
+  for (const c of p.corrections) {
+    const err = validateCorrectionItem(c, s.page_number);
+    if (err) return err;
+  }
+  if (p.letter_map_patch !== undefined && p.letter_map_patch !== null) {
+    if (typeof p.letter_map_patch !== "object" || Array.isArray(p.letter_map_patch)) return "Invalid letter_map_patch";
+    for (const k of Object.keys(p.letter_map_patch)) {
+      if (!ALLOWED_PATCH_KEYS.has(k)) return `Unknown letter_map_patch property: ${k}`;
+      if (!Array.isArray(p.letter_map_patch[k])) return `letter_map_patch.${k} must be an array`;
+    }
+  }
   return null;
 }
 

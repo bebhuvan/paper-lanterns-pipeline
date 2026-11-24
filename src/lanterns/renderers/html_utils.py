@@ -33,10 +33,9 @@ READER_STRICT_CSP = (
     "default-src 'self'; "
     "script-src 'self'; "
     "style-src 'self'; "
-    "img-src 'self' data: https://iiif.archive.org https://archive.org; "
+    "img-src 'self' data: https://iiif.archive.org https://archive.org https://*.archive.org; "
     "connect-src 'self'; "
     "font-src 'self'; "
-    "frame-ancestors 'none'; "
     "base-uri 'self'; "
     "form-action 'none'"
 )

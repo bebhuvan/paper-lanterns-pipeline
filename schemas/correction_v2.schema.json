@@ -179,6 +179,19 @@
         "explicit_letters": {
           "type": "array",
           "items": { "type": "object" }
+        },
+        "enclosure_block_ranges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start_block_id"],
+            "properties": {
+              "start_block_id": { "type": "string", "minLength": 1 },
+              "end_block_id": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "minLength": 1 }
+            }
+          }
         }
       }
     }

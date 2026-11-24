@@ -8,7 +8,9 @@ INVARIANT: Human-proofed page text (`p1_proofed` or `verified`) is sacred and ne
 from __future__ import annotations
 
 import difflib
+import inspect
 import json
+import re
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,11 +31,13 @@ from lanterns.core.models import (
 from lanterns.core.paths import RepoPaths
 from lanterns.core.tags import parse_tagged_text
 from lanterns.extraction.line_wraps import resolve_page_ir_line_wraps
+from lanterns.extraction.normalize import promote_page_symbol_callouts, repair_pages_for_compile
 
 LEDGER_VERSION = "proof-ledger-v2"
 CORRECTION_VERSION = "correction-v2"
 HUMAN_PROTECTED_STATUSES = frozenset({"p1_proofed", "verified"})
 HUMAN_SIGNOFF_STATUSES = frozenset({"p1_proofed", "verified", "needs_review"})
+_SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 
 _FIELD_REPLACEMENT_MAP: tuple[tuple[str, str], ...] = (
     ("replacement_type", "type"),
@@ -180,29 +184,42 @@ def save_proof_ledger(
     return atomic_write_json(repo.book_dir(book_id) / "proof_ledger.json", out)
 
 
+def _anchor_matches_block(blk: BlockIR, anchor: str, plain_anchor: str) -> bool:
+    if not anchor:
+        return True
+    if plain_anchor in blk.plain_text or anchor in blk.tagged_text or anchor in blk.plain_text:
+        return True
+    head_plain = blk.plain_text[: len(plain_anchor) + 40]
+    head_tag = blk.tagged_text[: len(anchor) + 40]
+    best = max(
+        difflib.SequenceMatcher(None, plain_anchor, head_plain).ratio(),
+        difflib.SequenceMatcher(None, plain_anchor, blk.plain_text).ratio(),
+        difflib.SequenceMatcher(None, anchor, head_tag).ratio(),
+        difflib.SequenceMatcher(None, anchor, blk.tagged_text).ratio(),
+    )
+    return best >= 0.50
+
+
 def _locate_target_block_index(blocks: list[BlockIR], corr: dict[str, Any]) -> int | None:
     target_id = str(corr.get("block_id") or corr.get("block_id_hint") or "").strip()
     anchor = str(corr.get("anchor_text") or "").strip()
+    plain_anchor = (parse_tagged_text(anchor)[1].strip() if anchor else "") or anchor
     if target_id:
         for idx, blk in enumerate(blocks):
-            if blk.block_id == target_id:
-                if not anchor or anchor in blk.plain_text:
-                    return idx
-                head_slice = blk.plain_text[: len(anchor) + 40]
-                if max(
-                    difflib.SequenceMatcher(None, anchor, head_slice).ratio(),
-                    difflib.SequenceMatcher(None, anchor, blk.plain_text).ratio(),
-                ) >= 0.50:
-                    return idx
+            if blk.block_id == target_id and _anchor_matches_block(blk, anchor, plain_anchor):
+                return idx
     if not anchor:
         return None
     for idx, blk in enumerate(blocks):
-        if anchor in blk.plain_text:
+        if plain_anchor in blk.plain_text or anchor in blk.tagged_text:
             return idx
     best_idx: int | None = None
     best_ratio = 0.0
     for idx, blk in enumerate(blocks):
-        ratio = difflib.SequenceMatcher(None, anchor, blk.plain_text).ratio()
+        ratio = max(
+            difflib.SequenceMatcher(None, plain_anchor, blk.plain_text).ratio(),
+            difflib.SequenceMatcher(None, anchor, blk.tagged_text).ratio(),
+        )
         if ratio > best_ratio:
             best_ratio = ratio
             best_idx = idx
@@ -481,6 +498,7 @@ def record_page_proof(
     p1_reviewer_hint: str | None = None,
     applied_correction_ids: list[str] | None = None,
     note: str | None = None,
+    allow_reopen: bool = False,
     repo_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """Record a human P1 or P2 page sign-off while enforcing the P1 != P2 two-person rule."""
@@ -491,6 +509,10 @@ def record_page_proof(
     ledger = load_proof_ledger(book_id, repo_root=repo_root)
     pages_map = dict(ledger.get("pages") or {})
     prev = pages_map.get(str(page.page_number)) or {}
+    if is_p2_human_verified_page(prev) and not allow_reopen:
+        raise ValueError(
+            f"Cannot modify or downgrade already P2-verified page {page.page_number} back to {status!r}."
+        )
     now_iso = datetime.now(timezone.utc).isoformat()
 
     prior_p1_ok = is_human_protected_page(prev) and bool(str(prev.get("p1_reviewer_id") or "").strip())
@@ -500,10 +522,6 @@ def record_page_proof(
     p2_at: str | None = None
 
     if status == "p1_proofed":
-        if is_p2_human_verified_page(prev):
-            raise ValueError(
-                f"Cannot downgrade already P2-verified page {page.page_number} back to 'p1_proofed'."
-            )
         p1_id = clean_rev
         p1_at = now_iso
     elif status == "verified":
@@ -711,6 +729,115 @@ def _ingest_scan_check_payload(
     }
 
 
+def _validate_intake_proposal_preflight(
+    book_id: str,
+    doc: dict[str, Any],
+    signoffs: list[dict[str, Any]],
+    repo_root: str | Path | None,
+) -> None:
+    if doc.get("generated_by") and signoffs:
+        raise ValueError("Automated proposals with `generated_by` may not submit human page sign-offs.")
+    if not signoffs:
+        return
+    signed_pages = {int(s["page_number"]) for s in signoffs}
+    for raw_c in doc.get("corrections") or []:
+        c_pnum = int(raw_c["page_number"])
+        if c_pnum not in signed_pages:
+            raise ValueError(
+                f"Correction page_number={c_pnum} does not match signed page(s) {sorted(signed_pages)}."
+            )
+    ledger = load_proof_ledger(book_id, repo_root=repo_root)
+    pages_state = dict(ledger.get("pages") or {})
+    for s_item in signoffs:
+        pnum = int(s_item["page_number"])
+        status = str(s_item["status"])
+        clean_rev = str(s_item["reviewer"]).strip()
+        if status not in HUMAN_SIGNOFF_STATUSES or not clean_rev:
+            raise ValueError(f"Invalid human sign-off status={status!r} or empty reviewer")
+        prev = pages_state.get(str(pnum)) or {}
+        if is_p2_human_verified_page(prev):
+            raise ValueError(
+                f"Cannot modify or downgrade already P2-verified page {pnum} back to {status!r}."
+            )
+        p1_id = (
+            str(prev.get("p1_reviewer_id") or "").strip()
+            if (is_human_protected_page(prev) and str(prev.get("p1_reviewer_id") or "").strip())
+            else None
+        )
+        if status == "verified":
+            if not p1_id:
+                raise ValueError(f"Cannot promote page {pnum} directly to 'verified' without prior P1 reviewer.")
+            if p1_id.casefold() == clean_rev.casefold():
+                raise ValueError(f"Two-person rule violation on page {pnum}: P2 {clean_rev!r} matches P1 {p1_id!r}.")
+        pages_state[str(pnum)] = {
+            **prev,
+            "status": status,
+            "signoff_method": "human",
+            "p1_reviewer_id": clean_rev if status == "p1_proofed" else p1_id,
+            "p2_verifier_id": clean_rev if status == "verified" else None,
+        }
+
+
+def _invoke_patch_callback(
+    callback: Callable[..., Any],
+    book_id: str,
+    patch: dict[str, Any],
+    repo_root: str | Path | None,
+    overlay_pages: list[PageIR],
+) -> None:
+    try:
+        param_count = len(inspect.signature(callback).parameters)
+    except (ValueError, TypeError):
+        param_count = 3
+    if param_count >= 4:
+        callback(book_id, patch, repo_root, overlay_pages)
+    else:
+        callback(book_id, patch, repo_root)
+
+
+def _verify_signoff_text_sha(s_item: dict[str, Any], page_obj: PageIR) -> None:
+    submitted_sha = str(s_item.get("page_text_sha256") or "").lower()
+    if page_obj.blocks and _SHA256_HEX_RE.match(submitted_sha):
+        expected_sha = compute_page_text_sha256(page_obj.blocks)
+        if submitted_sha != expected_sha:
+            raise ValueError(
+                f"Sign-off page_text_sha256 mismatch on page {page_obj.page_number}: submitted {submitted_sha}, expected {expected_sha}."
+            )
+
+
+def _compute_candidate_overlay(
+    pages_by_num: dict[int, PageIR],
+    *,
+    book_id: str,
+    repo_root: str | Path | None,
+    candidate_corrs: list[dict[str, Any]],
+    new_corrs: list[dict[str, Any]],
+    witness_dir: str | Path | None,
+    pages_already_overlaid: bool,
+) -> tuple[list[PageIR], dict[str, Any]]:
+    corrs_to_apply = new_corrs if pages_already_overlaid else candidate_corrs
+    overlay_pages, ovr_summary = apply_corrections_and_proof_overlay(
+        list(pages_by_num.values()), book_id=book_id, repo_root=repo_root, corrections=corrs_to_apply
+    )
+    if overlay_pages:
+        protected = {int(p) for p in (ovr_summary.get("protected_pages") or ())}
+        if not pages_already_overlaid:
+            overlay_pages, _ = resolve_page_ir_line_wraps(
+                overlay_pages,
+                witness_dir=witness_dir,
+                protected_pages=protected,
+            )
+        overlay_pages = promote_page_symbol_callouts(
+            repair_pages_for_compile(
+                overlay_pages,
+                locked_note_label_block_ids=ovr_summary.get("locked_note_label_block_ids"),
+                protected_pages=protected,
+            ),
+            protected_pages=protected,
+        )
+    return overlay_pages, ovr_summary
+
+
 def intake_page_overlay_proposal(
     book_id: str,
     proposal_path: str | Path,
@@ -718,7 +845,9 @@ def intake_page_overlay_proposal(
     repo_root: str | Path | None = None,
     pages: list[PageIR] | None = None,
     witness_dir: str | Path | None = None,
-    on_letter_map_patch: Callable[[str, dict[str, Any], str | Path | None], None] | None = None,
+    on_letter_map_patch: Callable[..., Any] | None = None,
+    pages_already_overlaid: bool = False,
+    pre_baked_ids_by_page: dict[int, list[str]] | None = None,
 ) -> dict[str, Any]:
     """Ingest a community `correction-v2` proposal or `scan_checks/page_NNNN.json` into `books/<book_id>/`."""
     repo = RepoPaths.from_root(repo_root)
@@ -735,37 +864,46 @@ def intake_page_overlay_proposal(
     validate_if_schema_present("correction_v2", doc, repo)
 
     signoffs = [*(doc.get("page_signoffs") or []), *([doc["page_signoff"]] if doc.get("page_signoff") else [])]
-    if doc.get("generated_by") and signoffs:
-        raise ValueError("Automated proposals with `generated_by` may not submit human page sign-offs.")
+    _validate_intake_proposal_preflight(book_id, doc, signoffs, repo_root)
 
     existing = load_book_corrections(book_id, repo_root=repo_root)
     existing_ids = {str(c["correction_id"]) for c in existing}
-    added_ids: list[str] = []
+    candidate_corrs = list(existing)
+    new_corrs: list[dict[str, Any]] = []
     for raw_c in doc.get("corrections") or []:
         corr = dict(raw_c)
         if doc.get("generated_by"):
             corr["source"] = "machine"
         cid = str(corr["correction_id"])
         if cid not in existing_ids:
-            existing.append(corr)
+            candidate_corrs.append(corr)
+            new_corrs.append(corr)
             existing_ids.add(cid)
-            added_ids.append(cid)
-    if added_ids:
-        save_book_corrections(book_id, existing, repo_root=repo_root)
 
-    if doc.get("letter_map_patch") and on_letter_map_patch is not None:
-        on_letter_map_patch(book_id, dict(doc["letter_map_patch"]), repo_root)
-
-    overlay_pages, ovr_summary = apply_corrections_and_proof_overlay(
-        list(pages_by_num.values()), book_id=book_id, repo_root=repo_root, corrections=existing
+    overlay_pages, ovr_summary = _compute_candidate_overlay(
+        pages_by_num,
+        book_id=book_id,
+        repo_root=repo_root,
+        candidate_corrs=candidate_corrs,
+        new_corrs=new_corrs,
+        witness_dir=witness_dir,
+        pages_already_overlaid=pages_already_overlaid,
     )
-    if overlay_pages:
-        overlay_pages, _ = resolve_page_ir_line_wraps(
-            overlay_pages,
-            witness_dir=witness_dir,
-            protected_pages=set(ovr_summary.get("protected_pages") or ()),
-        )
     overlay_by_num = {p.page_number: p for p in overlay_pages}
+    for s_item in signoffs:
+        pnum = int(s_item["page_number"])
+        page_obj = overlay_by_num.get(pnum) or PageIR(
+            page_number=pnum,
+            source_page_sha256=str(s_item.get("source_page_sha256") or ""),
+            blocks=[],
+        )
+        _verify_signoff_text_sha(s_item, page_obj)
+
+    if new_corrs:
+        save_book_corrections(book_id, candidate_corrs, repo_root=repo_root)
+    if doc.get("letter_map_patch") and on_letter_map_patch is not None:
+        _invoke_patch_callback(on_letter_map_patch, book_id, dict(doc["letter_map_patch"]), repo_root, overlay_pages)
+
     applied_by_page = ovr_summary.get("applied_ids_by_page") or {}
     proposal_sha = sha256_bytes(raw_bytes)
     recorded_signoffs: list[dict[str, Any]] = []
@@ -776,10 +914,10 @@ def intake_page_overlay_proposal(
             source_page_sha256=str(s_item.get("source_page_sha256") or ""),
             blocks=[],
         )
-        matched_ids = set(applied_by_page.get(pnum, []))
+        matched_ids = set(applied_by_page.get(pnum, [])) | set((pre_baked_ids_by_page or {}).get(pnum, []))
         page_corr_ids = [
             str(c["correction_id"])
-            for c in existing
+            for c in candidate_corrs
             if pages_by_num
             and int(c["page_number"]) == pnum
             and c.get("source", "human") == "human"
@@ -802,7 +940,7 @@ def intake_page_overlay_proposal(
     return {
         "book_id": book_id,
         "kind": "correction_proposal",
-        "added_corrections": len(added_ids),
+        "added_corrections": len(new_corrs),
         "recorded_signoffs": len(recorded_signoffs),
         "signoffs": recorded_signoffs,
     }

@@ -439,14 +439,68 @@ def _cmd_render_hugo(args: argparse.Namespace, repo: RepoPaths) -> int:
     return 0
 
 
+def _pages_from_proofing_shards(shards_dir: Path) -> tuple[list[Any], dict[int, list[str]], set[int]]:
+    from lanterns.core.models import BlockIR, PageIR, TableCell
+    from lanterns.core.tags import parse_tagged_text
+
+    out: list[PageIR] = []
+    pre_baked: dict[int, list[str]] = {}
+    legacy_missing: set[int] = set()
+    for sp in sorted(shards_dir.glob("p*.json")):
+        raw = json.loads(sp.read_text(encoding="utf-8"))
+        pnum = int(raw["page_number"])
+        if "applied_correction_ids" in raw:
+            pre_baked[pnum] = [str(cid) for cid in (raw.get("applied_correction_ids") or [])]
+        else:
+            legacy_missing.add(pnum)
+        blocks: list[BlockIR] = []
+        for idx, rb in enumerate(raw.get("blocks") or [], start=1):
+            tagged, plain, spans = parse_tagged_text(str(rb.get("tagged_text") or ""))
+            cells = [TableCell.model_validate(c) for c in (rb.get("cells") or [])]
+            blocks.append(
+                BlockIR(
+                    block_id=str(rb.get("block_id") or f"p{pnum:04d}-b{idx:04d}"),
+                    page_number=pnum,
+                    reading_order=int(rb.get("reading_order") or idx),
+                    type=str(rb.get("type") or "body"),
+                    alignment=str(rb.get("alignment") or "left"),
+                    epistolary_transition=str(rb.get("epistolary_transition") or "none"),
+                    line_breaks_preserved=bool(rb.get("line_breaks_preserved", False)),
+                    note_label=rb.get("note_label"),
+                    heading_level=rb.get("heading_level"),
+                    continues_from_prev=bool(rb.get("continues_from_prev", False)),
+                    continues_to_next=bool(rb.get("continues_to_next", False)),
+                    table_role=rb.get("table_role"),
+                    cells=cells,
+                    bbox=[int(v) for v in (rb.get("bbox") or [0, 0, 1000, 1000])],
+                    tagged_text=tagged,
+                    plain_text=plain,
+                    spans=spans,
+                )
+            )
+        out.append(
+            PageIR(
+                page_number=pnum,
+                printed_folio=str(raw.get("printed_folio") or "") or None,
+                source_page_sha256=str(raw.get("source_page_sha256") or ""),
+                blocks=blocks,
+            )
+        )
+    return out, pre_baked, legacy_missing
+
+
 def _cmd_intake(args: argparse.Namespace, repo: RepoPaths) -> int:
+    from lanterns.core.models import CollectionAST
     from lanterns.epistolary import intake_proposal, load_pages_from_run_dir
+    from lanterns.extraction.proof_overlay import load_book_corrections
 
     prop_path = args.proposal or args.proposal_pos
     if not prop_path:
         raise ValueError("Provide proposal JSON path via positional argument or `--proposal`.")
     pages = None
     witness_dir = None
+    pages_already_overlaid = False
+    pre_baked_ids_by_page: dict[int, list[str]] | None = None
     if (repo.book_dir(args.book_id) / "book.toml").is_file():
         book = BookConfig.load(args.book_id, paths=repo)
         if book.active_run_id:
@@ -454,7 +508,39 @@ def _cmd_intake(args: argparse.Namespace, repo: RepoPaths) -> int:
             if run_dir is not None and run_dir.is_dir():
                 pages = load_pages_from_run_dir(run_dir)
                 witness_dir = run_dir / "witnesses"
-    res = intake_proposal(args.book_id, prop_path, repo_root=repo.root, pages=pages, witness_dir=witness_dir)
+        if pages is None:
+            ed_dir = repo.edition_dir(book.collection, book.book_id)
+            ast_path = ed_dir / "collection_ast.json"
+            if ast_path.is_file():
+                ast_obj = CollectionAST.model_validate(json.loads(ast_path.read_text(encoding="utf-8")))
+                pages = list(ast_obj.pages)
+                pages_already_overlaid = True
+                raw_applied = (ast_obj.proof_summary or {}).get("applied_ids_by_page") or {}
+                pre_baked_ids_by_page = {
+                    int(k): [str(cid) for cid in v]
+                    for k, v in raw_applied.items()
+                    if str(k).isdigit()
+                }
+            elif (ed_dir / "proofing" / "pages").is_dir():
+                pages, pre_baked_ids_by_page, legacy_missing = _pages_from_proofing_shards(
+                    ed_dir / "proofing" / "pages"
+                )
+                pages_already_overlaid = True
+                corr_pages = {int(c["page_number"]) for c in load_book_corrections(book.book_id, repo_root=repo.root)}
+                if legacy_missing & corr_pages:
+                    raise ValueError(
+                        "Proofing shards lack applied_correction_ids metadata while prior corrections exist; "
+                        "recompile edition with collection_ast.json or restore workspace/runs before intake."
+                    )
+    res = intake_proposal(
+        args.book_id,
+        prop_path,
+        repo_root=repo.root,
+        pages=pages,
+        witness_dir=witness_dir,
+        pages_already_overlaid=pages_already_overlaid,
+        pre_baked_ids_by_page=pre_baked_ids_by_page,
+    )
     _print_json(res)
     return 0
 

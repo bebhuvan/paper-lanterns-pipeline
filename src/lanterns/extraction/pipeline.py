@@ -233,6 +233,40 @@ def _resolve_routes(
     return prov, mod, fallback_chain
 
 
+def _restore_human_protected_page_ir(
+    pnum: int,
+    pf: PagePreflight,
+    ledger_rec: dict[str, Any],
+    saved_page_json: Path,
+    resume: bool,
+) -> PageIR:
+    from lanterns.core.models import BlockIR
+
+    snap_raw = (ledger_rec.get("attestation") or {}).get("accepted_blocks")
+    if isinstance(snap_raw, list) and snap_raw:
+        restored = PageIR(
+            page_number=pnum,
+            source_page_sha256=str(ledger_rec.get("source_page_sha256") or pf.source_page_sha256),
+            provider="human_ledger",
+            model="sacred_human_proof",
+            harness="proof_ledger",
+            blocks=[BlockIR.model_validate(item) for item in snap_raw],
+        )
+        atomic_write_json(saved_page_json, restored.model_dump(mode="json"))
+        return restored
+    if saved_page_json.is_file():
+        cached_ir = PageIR.model_validate(json.loads(saved_page_json.read_text(encoding="utf-8")))
+        if not cached_ir.failed_closed and cached_ir.blocks:
+            return cached_ir
+    failed_ir = make_failed_closed_page_ir(
+        pnum,
+        f"Human-protected page {pnum} lacks accepted_blocks or cached page snapshot; refusing silent empty replacement.",
+        source_page_sha256=pf.source_page_sha256,
+    )
+    atomic_write_json(saved_page_json, failed_ir.model_dump(mode="json"))
+    return failed_ir
+
+
 def _preflight_and_resume_pages(
     *,
     pdf_path: Path,
@@ -242,10 +276,12 @@ def _preflight_and_resume_pages(
     witness_dir: Path,
     pages_out_dir: Path,
     resume: bool,
+    protected_records: dict[int, dict[str, Any]] | None = None,
 ) -> tuple[dict[int, PagePreflight], dict[int, PageIR], list[int]]:
     preflights: dict[int, PagePreflight] = {}
     ready_pages: dict[int, PageIR] = {}
     to_extract: list[int] = []
+    prot = protected_records or {}
 
     with fitz.open(pdf_path) as doc:
         for pnum in target_pages:
@@ -262,6 +298,11 @@ def _preflight_and_resume_pages(
             )
             preflights[pnum] = pf
             saved_page_json = pages_out_dir / f"page_{pnum:04d}.json"
+            if pnum in prot:
+                ready_pages[pnum] = _restore_human_protected_page_ir(
+                    pnum, pf, prot[pnum], saved_page_json, resume
+                )
+                continue
             if resume and saved_page_json.is_file():
                 cached_ir = PageIR.model_validate(json.loads(saved_page_json.read_text(encoding="utf-8")))
                 if not cached_ir.failed_closed:
@@ -452,6 +493,15 @@ def _execute_extraction_locked(
     for d in (renders_dir, witness_dir, raw_wire_dir, pages_out_dir):
         d.mkdir(parents=True, exist_ok=True)
 
+    from lanterns.extraction.proof_overlay import is_human_protected_page, load_proof_ledger
+
+    ledger_pages = (load_proof_ledger(book.book_id, repo_root=repo.root)).get("pages") or {}
+    protected_records = {
+        int(k): dict(v)
+        for k, v in ledger_pages.items()
+        if str(k).isdigit() and is_human_protected_page(v)
+    }
+
     preflights, page_map, to_extract = _preflight_and_resume_pages(
         pdf_path=pdf_path,
         target_pages=target_pages,
@@ -460,6 +510,7 @@ def _execute_extraction_locked(
         witness_dir=witness_dir,
         pages_out_dir=pages_out_dir,
         resume=resume,
+        protected_records=protected_records,
     )
 
     extract_prompt = load_prompt("extract_epistolary_v1", root=str(repo.root))
@@ -572,7 +623,11 @@ def _execute_extraction_locked(
     _hydrate_existing_untargeted_pages(run_root, pages_out_dir, page_map)
     ordered_pages = [page_map[p] for p in sorted(page_map)]
     folio_solved = solve_monotonic_folios(ordered_pages)
-    wrapped_pages, wrap_report = resolve_page_ir_line_wraps(folio_solved, witness_dir=witness_dir)
+    wrapped_pages, wrap_report = resolve_page_ir_line_wraps(
+        folio_solved,
+        witness_dir=witness_dir,
+        protected_pages=set(protected_records),
+    )
 
     target_set = set(target_pages)
     for page_ir in wrapped_pages:

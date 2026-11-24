@@ -131,24 +131,40 @@ def rebase_boundary_anchor(anchor: BoundaryAnchor, blocks: list[BlockIR]) -> str
     pool = [b for b in blocks if b.page_number == anchor.page_number] or [
         b for b in blocks if abs(b.page_number - anchor.page_number) <= 1
     ]
-    if not pool or not prefix:
+    if not pool:
         return exact.block_id if exact is not None else None
+    if not prefix:
+        if exact is not None:
+            return exact.block_id
+        if anchor.bbox_y0 is None:
+            return None
+        empty_cands = [
+            b for b in pool if not b.plain_text.strip() and b.bbox and abs(float(b.bbox[1]) - anchor.bbox_y0) <= 30.0
+        ]
+        return min(empty_cands, key=lambda b: abs(float(b.bbox[1]) - anchor.bbox_y0)).block_id if empty_cands else None
 
     def _score(item: tuple[int, BlockIR]) -> tuple[bool, float, float, int]:
         pos, blk = item
         raw_norm = " ".join(blk.plain_text.split())
-        txt = raw_norm[: max(len(prefix) + 24, 80)]
+        sub_idx = raw_norm.find(p_head) if p_head else -1
+        if sub_idx > 0:
+            txt = raw_norm[sub_idx : sub_idx + max(len(prefix) + 24, 80)]
+        else:
+            txt = raw_norm[: max(len(prefix) + 24, 80)]
         is_first_split = blk.block_id == f"{anchor.block_id}-s1"
         hit = (
             txt.startswith(p_head)
-            or p_head in txt
+            or (sub_idx >= 0)
             or (len(raw_norm) >= 8 and prefix.startswith(raw_norm[:32]))
         )
         cmp_prefix = prefix[: max(len(txt), 16)]
         ratio = difflib.SequenceMatcher(None, cmp_prefix, txt).ratio()
-        y_pen = -abs(float(blk.bbox[1]) - anchor.bbox_y0) if (blk.bbox and anchor.bbox_y0 is not None) else 0.0
+        y_dist = abs(float(blk.bbox[1]) - anchor.bbox_y0) if (blk.bbox and anchor.bbox_y0 is not None) else None
+        y_pen = -y_dist if y_dist is not None else 0.0
+        y_bonus = (0.25 * max(0.0, 1.0 - y_dist / 800.0)) if (y_dist is not None and len(prefix) <= 12) else 0.0
         tie_bonus = 0.02 if is_first_split else 0.0
-        return (ratio >= 0.72 or hit, ratio + tie_bonus, y_pen, -pos)
+        ok = ratio >= 0.72 or hit
+        return (ok, ratio + y_bonus + tie_bonus, y_pen, -pos)
 
     best_pos, best_blk = max(enumerate(pool), key=_score)
     best_ok = _score((best_pos, best_blk))[0]
@@ -259,13 +275,21 @@ def intake_proposal(
     repo_root: str | Path | None = None,
     pages: list[PageIR] | None = None,
     witness_dir: str | Path | None = None,
+    pages_already_overlaid: bool = False,
+    pre_baked_ids_by_page: dict[int, list[str]] | None = None,
 ) -> dict[str, Any]:
     """Ingest a community `correction-v2` proposal or `scan_checks/page_NNNN.json` into `books/<book_id>/`."""
 
-    def _on_patch(bid: str, patch: dict[str, Any], root: str | Path | None) -> None:
+    def _on_patch(
+        bid: str,
+        patch: dict[str, Any],
+        root: str | Path | None,
+        live_pages: list[PageIR] | None = None,
+    ) -> None:
         _merge_letter_map_patch(bid, patch, root)
-        if pages:
-            _sync_structure_overrides_from_patch(bid, patch, pages, root)
+        eff_pages = live_pages or pages
+        if eff_pages:
+            _sync_structure_overrides_from_patch(bid, patch, eff_pages, root)
 
     return intake_page_overlay_proposal(
         book_id,
@@ -274,4 +298,6 @@ def intake_proposal(
         pages=pages,
         witness_dir=witness_dir,
         on_letter_map_patch=_on_patch,
+        pages_already_overlaid=pages_already_overlaid,
+        pre_baked_ids_by_page=pre_baked_ids_by_page,
     )

@@ -177,7 +177,7 @@ def test_worker_relay_security_p1_p2_dwell_optimistic_lock_and_export() -> None:
     body: {
       version: "correction-v2",
       book_id: "test-book",
-      corrections: [{ op: "set_text", page_number: 1, block_id: "p0001-b0001", replacement_tagged_text: "Edited P1" }],
+      corrections: [{ correction_id: "c-p1-1", op: "set_text", page_number: 1, block_id: "p0001-b0001", replacement_tagged_text: "Edited P1" }],
       base_version: 0,
       lease_token: cAlice2.data.lease_token,
       page_signoff: { page_number: 1, status: "p1_proofed", source_page_sha256: srcSha, page_text_sha256: txtSha },
@@ -245,7 +245,7 @@ def test_worker_relay_security_p1_p2_dwell_optimistic_lock_and_export() -> None:
     body: {
       version: "correction-v2",
       book_id: "test-book",
-      corrections: [{ op: "set_text", page_number: 1, block_id: "p0001-b0001", replacement_tagged_text: "Vandal" }],
+      corrections: [{ correction_id: "c-vandal-1", op: "set_text", page_number: 1, block_id: "p0001-b0001", replacement_tagged_text: "Vandal" }],
       base_version: 2,
       lease_token: cCarol.data.lease_token,
       page_signoff: { page_number: 1, status: "p1_proofed", source_page_sha256: srcSha, page_text_sha256: txtSha },
