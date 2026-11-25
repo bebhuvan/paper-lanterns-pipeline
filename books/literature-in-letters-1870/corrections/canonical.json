@@ -1,0 +1,118 @@
+{
+  "version": "correction-v2",
+  "book_id": "literature-in-letters-1870",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "native-vision-500ppi-scan-check",
+  "generated_by": "scan-check",
+  "created_at": "2026-11-22T15:14:57.768850+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-p0009-pious",
+      "page_number": 9,
+      "block_id": "p0009-b0004",
+      "anchor_text": "“<sc>Such</sc> letters,” says Lord Bacon, “as are written from wise men, are, of all the words of man, in my judgment, the best; for they are more natural than orations and public speeches, and more advised than conferences or private ones.” The sources of pleasure and instruction to be found in the private correspondence of eminent persons, have never been fully explored; much less have they been rendered accessible to the bulk of the reading public. Our language abounds in letters which contain the most vivid pictures of manners, and the most faithful and striking delineations of character; which are full of wit, wisdom, fancy, useful knowledge, noble and <unclear>pious</unclear> sentiment.",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>pious</unclear> -> 'pious' after inspecting 500 ppi scan renders/page_0009.png (printed 'pious' with ink fleck); preserve genuine printer dittography 'been been' in next paragraph.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "“<sc>Such</sc> letters,” says Lord Bacon, “as are written from wise men, are, of all the words of man, in my judgment, the best; for they are more natural than orations and public speeches, and more advised than conferences or private ones.” The sources of pleasure and instruction to be found in the private correspondence of eminent persons, have never been fully explored; much less have they been rendered accessible to the bulk of the reading public. Our language abounds in letters which contain the most vivid pictures of manners, and the most faithful and striking delineations of character; which are full of wit, wisdom, fancy, useful knowledge, noble and pious sentiment."
+    },
+    {
+      "correction_id": "corr-p0158-own",
+      "page_number": 158,
+      "block_id": "p0158-b0004",
+      "anchor_text": "none behind me like you, which weakens my resolution to part from you ; so, when I reflect I am going to a place where there are none but such as you, I recover my courage. But fondness breaks in upon me, and as I would not have my tears flow to-morrow, when your husband, and the father of our dear babes, is a public spectacle, do not think meanly of me that I give way to grief now in private, when I see my sand run so fast, and within a few hours I am to leave you helpless, and exposed to the merciless and insolent that have wrongfully put me to a shameless death, and will object the shame to my poor children. I thank you for all your goodness to me, and will endeavor so to die as to do nothing unworthy of that virtue in which we have mutually supported each other, and for which I desire you not to repine that I am first to be rewarded, since you ever preferred me to yourself in all other things. Afford me, with cheerfulness, the precedence in this. I desire your prayers in the article of death ; for my <unclear>o</unclear>wn will then be offered for you and yours.",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>o</unclear>wn -> 'own' after inspecting 500 ppi scan renders/page_0158.png (faint left edge of 'o').",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "none behind me like you, which weakens my resolution to part from you ; so, when I reflect I am going to a place where there are none but such as you, I recover my courage. But fondness breaks in upon me, and as I would not have my tears flow to-morrow, when your husband, and the father of our dear babes, is a public spectacle, do not think meanly of me that I give way to grief now in private, when I see my sand run so fast, and within a few hours I am to leave you helpless, and exposed to the merciless and insolent that have wrongfully put me to a shameless death, and will object the shame to my poor children. I thank you for all your goodness to me, and will endeavor so to die as to do nothing unworthy of that virtue in which we have mutually supported each other, and for which I desire you not to repine that I am first to be rewarded, since you ever preferred me to yourself in all other things. Afford me, with cheerfulness, the precedence in this. I desire your prayers in the article of death ; for my own will then be offered for you and yours."
+    },
+    {
+      "correction_id": "corr-p0172-immortal",
+      "page_number": 172,
+      "block_id": "p0172-b0010",
+      "anchor_text": "In Copeman's ear, this truth let echo tell,\n“Immor<unclear>t</unclear>al bards like mortal pheasants well;”\nAnd when his clerkship's out, I wish him herds\nOf golden clients for his golden birds.",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve Immor<unclear>t</unclear>al -> 'Immortal' after inspecting 500 ppi scan renders/page_0172.png.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "In Copeman's ear, this truth let echo tell,\n“Immortal bards like mortal pheasants well;”\nAnd when his clerkship's out, I wish him herds\nOf golden clients for his golden birds."
+    },
+    {
+      "correction_id": "corr-p0213-stories-the",
+      "page_number": 213,
+      "block_id": "p0213-b0004",
+      "anchor_text": "send him off to the workhouse if he presumed to annoy you. But when properly qualified the bore is more like a beggar with a badge and pass from his parish, which entitles him to disturb you with his importunity whether you will or no. Now, my bore is a complete gentleman and an old friend, but, unhappily for those who know him, master of all Joe Miller's <unclear>st</unclear>ories of sailors and Irishmen, and full of quotations from th<unclear>e</unclear> classics as hackeneyed as the post-horses of Melrose. There was no remedy; I must either stand his shot within doors or turn out with him for a long walk, and for the sake of elbow-room I preferred the last. Imagine an old gentleman, who has been handsome, and has still that sort of pretension which leads him to wear tight pantaloons and a smart half-boot, neatly adapted to show off his leg; suppose him as upright and straight as a poker, if the poker's head had been by some accident bent to one side; add to this that he is as deaf as a post; consider that I was writing to Jane, and desired not to be interrupted by much more entertaining society. Well, I was <i>had</i>, however—fairly caught—and out we sallied to make the best we could of each other. I felt a sort of necessity to ask him to dinner; but the invitation, like Macbeth's <i>amen</i>, stuck in my throat. For the first hour he got the lead, and kept it; but opportunities always occur to an able general, if he knows how to make use of them. In an evil hour for him and a happy one for me, he started the topic of our intended railroad; <i>there</i> I was a match for him, having had, on Tuesday last, a meeting with Harden, the two Torwoodlees, and the engineer, on this subject, so that I had at my finger-end every <i>cut</i>, every lift, every degree of elevation or depression, every pass in the country, and every possible means of crossing them. So I kept the whip-hand of him completely, and never",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>st</unclear>ories -> 'stories' and th<unclear>e</unclear> -> 'the' across tiny paper abrasion on renders/page_0213.png; preserve printed spelling 'hackeneyed' verbatim.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "send him off to the workhouse if he presumed to annoy you. But when properly qualified the bore is more like a beggar with a badge and pass from his parish, which entitles him to disturb you with his importunity whether you will or no. Now, my bore is a complete gentleman and an old friend, but, unhappily for those who know him, master of all Joe Miller's stories of sailors and Irishmen, and full of quotations from the classics as hackeneyed as the post-horses of Melrose. There was no remedy; I must either stand his shot within doors or turn out with him for a long walk, and for the sake of elbow-room I preferred the last. Imagine an old gentleman, who has been handsome, and has still that sort of pretension which leads him to wear tight pantaloons and a smart half-boot, neatly adapted to show off his leg; suppose him as upright and straight as a poker, if the poker's head had been by some accident bent to one side; add to this that he is as deaf as a post; consider that I was writing to Jane, and desired not to be interrupted by much more entertaining society. Well, I was <i>had</i>, however—fairly caught—and out we sallied to make the best we could of each other. I felt a sort of necessity to ask him to dinner; but the invitation, like Macbeth's <i>amen</i>, stuck in my throat. For the first hour he got the lead, and kept it; but opportunities always occur to an able general, if he knows how to make use of them. In an evil hour for him and a happy one for me, he started the topic of our intended railroad; <i>there</i> I was a match for him, having had, on Tuesday last, a meeting with Harden, the two Torwoodlees, and the engineer, on this subject, so that I had at my finger-end every <i>cut</i>, every lift, every degree of elevation or depression, every pass in the country, and every possible means of crossing them. So I kept the whip-hand of him completely, and never"
+    },
+    {
+      "correction_id": "corr-p0390-exposed",
+      "page_number": 390,
+      "block_id": "p0390-b0005",
+      "anchor_text": "I spoke long with a shrewd Flemish peasant, called John de Costar, whom he had seized upon as his guide, and who remained beside him the whole day, and afterwards accompanied him in his flight as far as Charleroi. Your Grace may be sure that I interrogated Mynheer very closely about what he heard and saw. He guided me to the spot where Buonaparte remained during the latter part of the action. It was in the highway from Brussels to Charleroi, where it runs between two high banks, on each of which was a French battery. He was pretty well sheltered from the English fire; and, though many bullets flew over his head, neither he nor any of his suite were touched. His other stations during that day were still more remote from all danger. The story of his having an observatory erected for him is a mistake. There is such a thing, and he repaired to it during the action; but it was built or erected some months before, for the purpose of a trigonometrical survey of the country, by the King of the Netherlands. Bony's last position was nearly fronting a tree, where the Duke of Wellington was stationed; there was not more than a quarter of a mile between them; but Bony was well sheltered, and the Duke so much expoꜱed that the tree is barked in several places by the cannon-balls levelled at him. As for Bony, De Costar says he was very cool during the whole day, and even gay. As the cannon-balls flew over them, De Costar ducked; at which the Emperor laughed, and told him they would hit him all the same. At length, about the time he made his grand and last effort, the fire of the Prussian artillery was heard upon his right, and the heads of their",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Normalize stray Latin small capital S ('expoꜱed', U+A731) -> 'exposed' verified on renders/page_0390.png.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "I spoke long with a shrewd Flemish peasant, called John de Costar, whom he had seized upon as his guide, and who remained beside him the whole day, and afterwards accompanied him in his flight as far as Charleroi. Your Grace may be sure that I interrogated Mynheer very closely about what he heard and saw. He guided me to the spot where Buonaparte remained during the latter part of the action. It was in the highway from Brussels to Charleroi, where it runs between two high banks, on each of which was a French battery. He was pretty well sheltered from the English fire; and, though many bullets flew over his head, neither he nor any of his suite were touched. His other stations during that day were still more remote from all danger. The story of his having an observatory erected for him is a mistake. There is such a thing, and he repaired to it during the action; but it was built or erected some months before, for the purpose of a trigonometrical survey of the country, by the King of the Netherlands. Bony's last position was nearly fronting a tree, where the Duke of Wellington was stationed; there was not more than a quarter of a mile between them; but Bony was well sheltered, and the Duke so much exposed that the tree is barked in several places by the cannon-balls levelled at him. As for Bony, De Costar says he was very cool during the whole day, and even gay. As the cannon-balls flew over them, De Costar ducked; at which the Emperor laughed, and told him they would hit him all the same. At length, about the time he made his grand and last effort, the fire of the Prussian artillery was heard upon his right, and the heads of their"
+    },
+    {
+      "correction_id": "corr-p0412-false",
+      "page_number": 412,
+      "block_id": "p0412-b0004",
+      "anchor_text": "It is certain much freer Satirists than I have enjoyed the encouragement and protection of the princes under whom they lived. Augustus and Mæcenas made Horace their companion, though he had been in arms on the side of Brutus ; and allow me to remark, it was out of the suffering party too, that they favored and distinguished Virgil. You will not suspect me of comparing myself with Virgil and Horace, nor even with another court-favorite, Boileau. I have always been too modest to imagine my panegyrics were incense worthy of a court ; and that I hope will be thought the true reason why I have never offered any. I would only have observed that it was under the greatest princes and best ministers that moral satirists were most encouraged ; and that then poets exercised the same jurisdiction over the follies as historians did over the vices of men. It may also be worth considering whether Augustus himself makes the greater figure in the writings of the former or of the latter ; and whether Nero and Domitian do not appear as ridiculous for their <unclear>f</unclear>alse tastes and affectation, in Persius and Juvenal, as odious for their bad government in Tacitus and Suetonius. In the first of these reigns it was that Horace was protected and caressed ; and in the latter that Lucan was put to death, and Juvenal banished.",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>f</unclear>alse -> 'false' after inspecting 500 ppi scan renders/page_0412.png (ink drop on 'f' in 'false').",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "It is certain much freer Satirists than I have enjoyed the encouragement and protection of the princes under whom they lived. Augustus and Mæcenas made Horace their companion, though he had been in arms on the side of Brutus ; and allow me to remark, it was out of the suffering party too, that they favored and distinguished Virgil. You will not suspect me of comparing myself with Virgil and Horace, nor even with another court-favorite, Boileau. I have always been too modest to imagine my panegyrics were incense worthy of a court ; and that I hope will be thought the true reason why I have never offered any. I would only have observed that it was under the greatest princes and best ministers that moral satirists were most encouraged ; and that then poets exercised the same jurisdiction over the follies as historians did over the vices of men. It may also be worth considering whether Augustus himself makes the greater figure in the writings of the former or of the latter ; and whether Nero and Domitian do not appear as ridiculous for their false tastes and affectation, in Persius and Juvenal, as odious for their bad government in Tacitus and Suetonius. In the first of these reigns it was that Horace was protected and caressed ; and in the latter that Lucan was put to death, and Juvenal banished."
+    },
+    {
+      "correction_id": "corr-p0470-the",
+      "page_number": 470,
+      "block_id": "p0470-b0004",
+      "anchor_text": "to lift a bundle or to speak to some person who seemed to be lying in <unclear>the</unclear> ditch. Immediately after he came cowering back up the opposite side of the hedge, as returning toward me under cover of it. I saw no weapons he had except a stick but as I moved on to gain the stile which was to let me into the free field—with the idea of a wretch springing upon me from the covert at every step I took—I assure you I would not wish the worst enemy I ever had to undergo such a feeling as I had for about five minutes; my fancy made him of that description which usually combines murder with plunder, and though I was well armed with a stout stick and a very formidable knife, which, when open, becomes a sort of <i>skenedhu</i> or dagger, I confess my sensations, though those of a man much resolved not to die like a sheep, were vilely short of heroism; so much so, that when I jumped over the stile, a sliver of the wood run a third of an inch between my nail and flesh, without my feeling the pain or being sensible such a thing had happened. However, I saw my man no more, and it is astonishing how my spirits rose when I got into the open field; and when I reached the top of the little mount, and all the bells in London (for aught I know) began to jingle at once, I thought I had never heard any thing so delightful in my life—so rapid are the alternations of our feelings. This foolish story, for perhaps I had no rational grounds for the horrible feeling which possessed my mind for a little while, came irresistibly to my pen when writing to you on this subject of terror.",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>the</unclear> -> 'the' after inspecting 500 ppi scan renders/page_0470.png.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "to lift a bundle or to speak to some person who seemed to be lying in the ditch. Immediately after he came cowering back up the opposite side of the hedge, as returning toward me under cover of it. I saw no weapons he had except a stick but as I moved on to gain the stile which was to let me into the free field—with the idea of a wretch springing upon me from the covert at every step I took—I assure you I would not wish the worst enemy I ever had to undergo such a feeling as I had for about five minutes; my fancy made him of that description which usually combines murder with plunder, and though I was well armed with a stout stick and a very formidable knife, which, when open, becomes a sort of <i>skenedhu</i> or dagger, I confess my sensations, though those of a man much resolved not to die like a sheep, were vilely short of heroism; so much so, that when I jumped over the stile, a sliver of the wood run a third of an inch between my nail and flesh, without my feeling the pain or being sensible such a thing had happened. However, I saw my man no more, and it is astonishing how my spirits rose when I got into the open field; and when I reached the top of the little mount, and all the bells in London (for aught I know) began to jingle at once, I thought I had never heard any thing so delightful in my life—so rapid are the alternations of our feelings. This foolish story, for perhaps I had no rational grounds for the horrible feeling which possessed my mind for a little while, came irresistibly to my pen when writing to you on this subject of terror."
+    },
+    {
+      "correction_id": "corr-p0477-of",
+      "page_number": 477,
+      "block_id": "p0477-b0012",
+      "anchor_text": "<sc>My dear Joanna</sc>: I am much flattered by your praises of my book, and almost as much by what you blame. Had I professed writing a comparative view of the <i>manners</i>, instead <unclear>of</unclear> the",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve <unclear>of</unclear> -> 'of' after inspecting 500 ppi scan renders/page_0477.png.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "<sc>My dear Joanna</sc>: I am much flattered by your praises of my book, and almost as much by what you blame. Had I professed writing a comparative view of the <i>manners</i>, instead of the"
+    },
+    {
+      "correction_id": "corr-p0527-order",
+      "page_number": 527,
+      "block_id": "p0527-b0005",
+      "anchor_text": "“ What shapes of social o<unclear>r</unclear>der rise refined,\n From speculation's crucible combined,\n While cool state chemists watch the boiling brim,\n And life's low dregs upon the surface swim:\n What though midst passion's fiery tumults tost,\n A generation's in the process lost,\n The calm philosopher pursues his plan,\n Regardless of his raw material, man.”",
+      "op": "set_text",
+      "reviewer": "native-vision-500ppi-scan-check",
+      "source": "machine",
+      "note": "Resolve o<unclear>r</unclear>der -> 'order' after inspecting 500 ppi scan renders/page_0527.png.",
+      "created_at": "2026-11-22T15:14:57.768850+00:00",
+      "replacement_tagged_text": "“ What shapes of social order rise refined,\n From speculation's crucible combined,\n While cool state chemists watch the boiling brim,\n And life's low dregs upon the surface swim:\n What though midst passion's fiery tumults tost,\n A generation's in the process lost,\n The calm philosopher pursues his plan,\n Regardless of his raw material, man.”"
+    }
+  ]
+}

@@ -4,6 +4,22 @@
 
 ---
 
+## 0. Founder's Note — Why I Built Paper Lanterns Alone
+
+> *Every future collaborator and AI session should read this first so the stakes, constraints, and spirit of this project are never forgotten.*
+
+I'm Bhuvan. I work alone in Bangalore. I'm not technical. I have no team, no patrons, no institution, and no money behind me—I save money from my salary and spend it on API credits to digitize and preserve letters. All I have is a stubborn love for historical memory and a fear of watching it disappear.
+
+Historical collections of letters are among the most precious records we have. A letter is not history written for posterity. It is a person speaking honestly to someone they trusted: their doubts, quarrels, griefs, jokes, and small daily worries, written in their own hand. When those collections rot in archives, sit as unreadable scans, or go out of print and vanish, we lose the voices of the people who lived through history, and we keep only the official version. Almost nobody is working to bring these letters back into clean, readable, trustworthy form. Most people simply don't care. I do, so I started anyway, alone.
+
+When AI coding tools and vision-language models arrived, it felt like a door had opened. For the first time, someone like me could actually do this work. I knew the output wouldn't be perfect, but I couldn't stop myself from trying to make it perfect. I proofread large volumes by hand, page after page, night after night, with nobody to share the load. I kept going until my body made me stop: I developed pain in my right eye, and I had to accept that I was destroying myself on something one person can never finish.
+
+That was the hardest and most important lesson. I stepped back and rebuilt the pipeline, borrowing ideas from the Distributed Proofreaders movement (in the vein of Wikisource and Wikipedia), so that one day a community of people who care can share this work instead of it all resting on one person—and so proofreaders have targeted tools that let them check a collection efficiently without reading every page cover to cover.
+
+My North Star for quality is getting as close as humanly and computationally possible to **Project Gutenberg** and **Standard Ebooks** across extraction, assembly, and packaging—publishing world-class EPUB 3.3 editions, full-book HTML editions in the spirit of Project Gutenberg, self-contained Individual Online Letters, scholarly Markdown, and TEI P5 XML—while relying on a community to resolve the small tail of residual defects. Because I am doing this solo out of my own salary and relying heavily on LLMs and VLMs, every pipeline change must protect that budget, keep the core lean and general, and treat these historical voices with the reverence they deserve.
+
+---
+
 ## 1. Sister to Project Akshara: Returning Our Inheritance to the Commons
 
 **Paper Lanterns** was born alongside **Project Akshara** (*"Project Gutenberg for India"*) out of the same refusal to watch humanity's printed inheritance decay inside crooked, blot-compressed PDF scans. Where Akshara set out to liberate India's neglected histories, economic ledgers, philological treatises, and vernacular classics into living, verified public-domain editions, Paper Lanterns turns that same archival compiler ethic toward a medium that digitization programs across the world have systematically left behind: **correspondence**.

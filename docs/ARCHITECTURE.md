@@ -102,6 +102,71 @@ flowchart TD
 
 **Provenance Tiers:** `blocked` (any blocker or `< 70`) -> `community` (`0` blockers, `>= 70`) -> `machine_checked` (`0` blockers, `0` hotspots, `>= 95`) -> `source_certified` (`>= 96` AND `100%` pages `verified` in `proof_ledger.json` with `p2_verifier_id != p1_reviewer_id`).
 
+### 3.4 Quality North Star, Living Failure-Class Taxonomy & Model Strategy
+
+**Quality North Star:** Approach **Project Gutenberg** and **Standard Ebooks** publication craft across **extraction** (as close to 100% diplomatic fidelity as possible), **assembly** (clean boundaries, apparatus, and metadata), and **packaging** (world-class EPUB 3.3, full-book HTML, Individual Online Letters, Scholarly Markdown, Hugo content, and TEI P5 XML), leaving only a small, well-flagged residual tail for community proofreading.
+
+**Multi-Collection Generalization Law (`AGENTS.md §0`):** A proposed pipeline fix for any behavioral, layout, or prompt failure class **must be verified across several (`>= 3`) independent collections** (and pass tuning vs. held-out regression checks) before merging into `src/lanterns/` or `prompts/`. Only always-true structural, standards, or security invariants (e.g., RelaxNG/EPUBCheck compliance, block conservation, XSS elimination) may land on first verified reproduction. If a fix does not generalize cleanly, it stays out of the core—collection-specific patches and brittle one-off heuristics pile up like fat in an artery until the pipeline chokes.
+
+**Living Failure-Class Taxonomy (append newly discovered classes here and link empirical runs to [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md)):**
+
+1. **Letter Boundaries & Structure**
+   - Missed letter boundaries: two letters merged into one, or one letter split in two at a page or column break.
+   - Wrong or incomplete letter headers: editor's letter number, `"From X to Y"`, date line, or place/address line.
+   - Salutations (`"My dear Friend,"`) and valedictions/signatures (`"Yours ever, —"`) merged into body prose or lost.
+   - Postscripts (`P.S.`, `P.P.S.`), cross-written additions, and enclosures detached from their parent letter or attached to the next one.
+   - Letters quoted inside other letters, or replies printed inline, not marked as nested (`ChildSpan`).
+   - Fragments, drafts, and `"unsent"` letters not distinguished from complete sent letters.
+   - Telegrams, notes, cards, and memoranda forced into a normal letter structure.
+   - Broken letter numbering sequences: skipped, duplicated, or silently renumbered numbers.
+   - Inconsistent letter metadata schema (sender, recipient, date, place, source archive) preventing clean indexing, sorting, or linking.
+2. **Dates, Names & Places**
+   - Dates mis-read or silently `"corrected"`: archaic formats, dual Old Style/New Style dates, Hindu/Islamic/regnal calendar dates, or editor-bracketed guesses (`[1857?]`, `[c. March]`).
+   - Letters re-ordered by a model when the historical editor's order was deliberate.
+   - Place names and personal names modernized or normalized instead of preserved verbatim as printed.
+   - Redacted or suppressed names (`Mr. ——`, `Lady * * *`, initials only) `"filled in"`, dropped, or turned into stray punctuation.
+   - Variant spellings of names across body text, notes, and index silently harmonized instead of kept as printed.
+3. **Editorial Apparatus**
+   - Editor's notes, headnotes, and connecting biographical narrative between letters mixed into letter text.
+   - Editorial brackets and scholarly conventions lost: `[illegible]`, `[torn]`, `[sic]`, `[word missing]`, conjectural readings, angle brackets for insertions, or ellipses marking omissions.
+   - Struck-through/deleted words and interlinear insertions flattened, lost, or silently merged.
+   - Footnote failures: orphan notes with no markers, notes bleeding into letter text, notes linked to the wrong letter, cross-page footnotes split in two, or broken apparatus schemas (empirical findings in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) §§2–5).
+   - Cross-references (`"see Letter 47"`, `"vide supra"`) no longer resolving or pointing anywhere.
+   - Printed errata lists ignored, or applied silently without provenance.
+   - Front and back matter (introductions, lists of correspondents, chronologies, indexes) wrongly structured or mixed into letters.
+4. **Fidelity to the Original**
+   - Original spelling, punctuation, capitalization, and grammar `"fixed"` or modernized.
+   - Period abbreviations and contractions (`yr`, `wch`, `&c.`, superscript forms like `Mʳ`, `recᵈ`) expanded or garbled (see `<fnref>` vs. `<sup>` falsification in [LAB_NOTEBOOK.md §3.2 E2](LAB_NOTEBOOK.md)).
+   - Long-s (`ſ`), ligatures (`æ`, `œ`), and archaic characters mis-read (`ſ` as `f` and similar glyph confusions; see [LAB_NOTEBOOK.md §1](LAB_NOTEBOOK.md)).
+   - Underlining, double underlining, small caps, italics, and other printed emphasis lost.
+   - Meaningful line breaks (addresses, cascading signature blocks, quoted verse, lists) collapsed into prose.
+   - End-of-line hyphenation mishandled: genuine hyphenated compounds joined, or soft-wrapped broken words left split.
+   - Sanskritized and romanized words modernized, or Hunterian/IAST/European diacritics lost or altered.
+   - Non-English or non-Latin-script passages garbled, silently translated, or transliterated.
+   - Facing-page originals and translations mixed together or placed out of order.
+   - Model `"smoothing"` an awkward or broken sentence the historical writer actually wrote.
+5. **Layout & Images**
+   - Plates (portraits, handwritten letter facsimiles, envelopes, seals, postmarks) misplaced, misaligned, or missing illustration markers/captions.
+   - Running heads, page numbers, catchwords, or marginal dates/letter numbers leaking into body text.
+   - Two-column layouts read across columns instead of down each column.
+   - Paragraphs wrongly joined or split across page breaks.
+   - Multi-volume collections failing to join cross-volume letters or failing to reconcile numbering and indexes across volumes.
+6. **Silent Model Failures (Highest Risk)**
+   - Hallucinated words or lines filling in faint/damaged print instead of flagging `<unclear>`.
+   - Silently dropped lines or whole passages with zero warning emitted.
+   - Nondeterministic run-to-run divergence on the same scan with no automated signal indicating which reading is right.
+7. **Ingest Geometry, Compiler Contracts & Proofing Intake** *(Verified Phase 2–4 Hardening)*
+   - Rotated `.originals.pdf` JP2 embedding direction mismatch (`90°`/`270°` CW PDF `/Rotate` vs. CCW PyMuPDF `insert_image`) and `JPEG`/`JBIG2` mask detection (`WS-02`).
+   - Sequential `letter_id` drift between compiled `CollectionAST` and legacy `letter_map.json` overwriting unrelated human entries unless `explicit_letters` merges primarily on `start_block_id` with `sequence_index` fallback (`WS-10`).
+   - Script/orthography descriptors (`"Latin"`, `"Devanagari"`) leaking into `lang`/`xml:lang` attributes if unit language renderers do not enforce strict BCP-47 primary subtags (`WS-09b`).
+   - Unseparated stacked line breaks inside multi-line `table_row.cells` (`\n` collapsing to inline spaces in HTML/EPUB/TEI without `<br />`/`<lb/>`) and cross-plate `continues_to_next` splits (`letter_excerpt` separated by an interleaved `apparatus` illustration page).
+
+**Resources, Constraints & Current Model View:**
+- **Solo, Salary-Funded Reality:** Paper Lanterns is self-funded by one non-technical solo founder (Bhuvan) with no institutional backing; every VLM API call must earn its keep via bounded micro-canaries (`workspace/experiments/`) and explicit `--cost-ceiling-usd` caps before scaling.
+- **Gemini (Primary Frontier Backbone):** Strongest all-era archival model in both founder experience and empirical benchmarks (`gemini-4-hydrogen` Batch for primary extraction across archaic long-s, polyglot, Indic, and modern print; `gemini-3.8-flash` for Pass 2A/2B structure; `gemini-decision-1` for zero-output-token Pass 2C boundary checks; see [LAB_NOTEBOOK.md §§1, 3–5](LAB_NOTEBOOK.md)).
+- **DeepSeek (Candidate Low-Cost Bulk & Text Third-Eye Route):** Reserved as a low-cost candidate for bulk text-layer verification (e.g., cross-checking assembled prose for abrupt page-turn drops, broken cross-references, sequence skips, and name/spelling anomalies) and third-eye auditing—**must** pass pixel-/ground-truth-scored canaries in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) before assuming any vision-OCR role.
+- **Claude (Opus/Sonnet — Cross-Family Fallback & Selective Witness):** Founder's early tests found Claude weaker on archaic historical material—consistent with [LAB_NOTEBOOK.md §§1, 3.2](LAB_NOTEBOOK.md), where `claude-sonnet-5-5` dropped pre-1800 medial `ſ` and trailed `gemini-4-hydrogen` on `<fnref>` recall (`82.4%` vs. `100%`), while `claude-haiku-5-5` dropped Russian acutes. At the same time, `claude-opus-5-5` matched `17/17` long-s fidelity and `claude-sonnet-5-5` Batch reliably extracted post-1800 volumes and rescued `RECITATION`/content-filtered pages, making Claude valuable strictly as a targeted cross-family fallback and verification witness rather than an across-the-board primary reader on archaic volumes.
+
 ---
 
 ## 4. Distributed Community Proofing (`P1 -> P2`) & Edge Relay
@@ -109,6 +174,13 @@ flowchart TD
 - **State Machine:** `unproofed / machine_reread -> p1_proofed` (human P1 save; `machine_reread` never leaks into `p1_reviewer`) -> `verified` (human `P2 != P1` confirms zero edits; if P2 edits text, P2 becomes new P1).
 - **Zero-`innerHTML` Studio (`renderers/proofing_studio.py`):** Pure `createElement`/`textContent` DOM, strict CSP (`style-src 'self'`; `connect-src` restricted to `'self'` + configured relay origin), dynamic `html_lang_dir_attrs`, WebCrypto SHA-256 fail-closed check, live `GET /api/page` P1 hydration, per-page `forceSplits`/`forbidSplits`/`note_label`, Safe-DOM `split_block`/`merge_with_next`/`drop_residue` actions, dirty `beforeunload` guard, local scan flag (`data-has-local-scans`), and `POST /api/claim` lease acquisition before save/verify.
 - **Cloudflare Worker + D1 Relay (`workers/proofing_relay/`):** Exposes `GET /api/page`, `GET /api/status`, cursor-paginated `GET /api/export`, and Bearer-gated `GET /api/flags`; mandates valid `lease_token` and dwell before quota increments, enforces DB-backed case-insensitive `p2_verifier_id != p1_reviewer_id`, protects `verified` pages against non-maintainer P1 overwrites, preserves `p1_proposal_json`, enforces optimistic D1 versioning (`WHERE version = ?`), and exports verified batches daily to Git (`lanterns intake` -> `$0` `lanterns compile`).
+
+### 4.1 Targeted Human Proofreading Goals (Review Without Reading Every Page)
+
+Human eyes are the scarcest resource in archival digitization. The Proofing Studio must evolve beyond page-by-page linear reading toward high-leverage **targeted verification queues** so volunteers can certify volumes without reading every clean page:
+- **Risk-Ranked Queues:** Separate queues for (1) blockers & unlinked footnotes, (2) letter boundaries, TOC mismatches, & low-confidence metadata, (3) silent-error flags (unmasked scan ink residuals, OCR witness length divergence, `<unclear>` spans, diacritic/modernization outliers), (4) statistical random spot-checks, and (5) `P2` verification diffs showing only what `P1` changed.
+- **Tight Hotspot Micro-Review & Model/Witness Diffs:** Pair side-by-side full-leaf scan viewing (with auto-scroll to active `bbox`) with tight 450-DPI line crops and word-level diffs between model runs or the Archive.org OCR witness so reviewers jump straight to disagreements.
+- **Book-Level Structural Workbenches:** Complement leaf-by-leaf editing with a whole-book **Letters Table** (number, sender, recipient, date, start/end folio, warnings) and **Footnotes Audit** table so broken numbering, merged letters, or mislinked notes surface at a glance.
 
 ---
 
