@@ -42,7 +42,8 @@ from lanterns.extraction.line_wraps import (
     starts_lowercase as _starts_lowercase,
 )
 from lanterns.extraction.normalize import (
-    match_shared_or_same_page_footnote as _match_shared_or_same_page_footnote,
+    collect_pages_with_footnotes as _collect_pages_with_footnotes,
+    match_callout_with_guard as _match_callout_with_guard,
     promote_attested_legacy_sup_callouts as _promote_attested_legacy_sup_callouts,
     promote_page_symbol_callouts as _promote_page_symbol_callouts,
     repair_pages_for_compile as _repair_pages_for_compile,
@@ -268,30 +269,6 @@ def _collect_page_callout_labels(
     }
 
 
-def _unclaimed_with_label(notes: list[FootnoteItem], marker_norm: str) -> list[FootnoteItem]:
-    return [fn for fn in notes if not fn.referenced_in_block_ids and normalize_note_label(fn.label) == marker_norm]
-
-
-def _match_single_callout(
-    marker_norm: str,
-    page_num: int,
-    notes_by_page: dict[int, list[FootnoteItem]],
-    page_callout_labels: dict[int, Counter[str]],
-    *,
-    continues_from_prev: bool = False,
-) -> FootnoteItem | None:
-    prev_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num - 1, []), marker_norm)
-    same_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num, []), marker_norm)
-    if prev_unclaimed and (not same_unclaimed or continues_from_prev):
-        return prev_unclaimed[0]
-    if same_unclaimed:
-        return same_unclaimed[0]
-    next_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num + 1, []), marker_norm)
-    if len(next_unclaimed) > page_callout_labels.get(page_num + 1, Counter()).get(marker_norm, 0):
-        return next_unclaimed[0]
-    return _match_shared_or_same_page_footnote(marker_norm, page_num, notes_by_page, page_callout_labels)
-
-
 def _link_block_callouts(
     page_num: int,
     blk: BlockIR,
@@ -303,6 +280,7 @@ def _link_block_callouts(
     legend_by_sym: dict[str, tuple[FootnoteItem, int]],
     refs_by_block: dict[str, list[str]],
     findings: list[ValidationFinding],
+    has_page_footnotes: bool = False,
 ) -> None:
     own_lbl = normalize_note_label(blk.note_label) if blk.type == "footnote" else ""
     if blk.type == "footnote" and own_lbl in SYMBOL_NOTE_LABELS:
@@ -317,12 +295,14 @@ def _link_block_callouts(
         )
         if is_fn_self:
             continue
-        matched = _match_single_callout(
+        matched = _match_callout_with_guard(
             m_norm,
             page_num,
             notes_by_page,
             page_callout_labels,
             continues_from_prev=blk.continues_from_prev,
+            has_page_footnotes=has_page_footnotes,
+            allow_cross_page=(blk.type != "toc_entry"),
         )
         if matched is None and m_norm in SYMBOL_NOTE_LABELS and blk.type in _LEGEND_CARRIER_TYPES:
             leg_hit = legend_by_sym.get(m_norm)
@@ -364,6 +344,7 @@ def _link_callouts_to_footnotes(
     refs_by_block: dict[str, list[str]] = {}
     findings: list[ValidationFinding] = []
     legend_by_sym: dict[str, tuple[FootnoteItem, int]] = {}
+    pages_with_fn = _collect_pages_with_footnotes(pages)
     for page in pages:
         if page.failed_closed:
             continue
@@ -371,6 +352,7 @@ def _link_callouts_to_footnotes(
             normalize_note_label(b.note_label) for b in page.blocks if b.type == "margin_note" and b.note_label
         }
         page_allow_sup = page_sup_map.get(page.page_number, True)
+        has_page_fn = page.page_number in pages_with_fn
         for blk in page.blocks:
             if blk.type in FURNITURE_BLOCK_TYPES:
                 continue
@@ -384,6 +366,7 @@ def _link_callouts_to_footnotes(
                 legend_by_sym=legend_by_sym,
                 refs_by_block=refs_by_block,
                 findings=findings,
+                has_page_footnotes=has_page_fn,
             )
 
     for fn in [fn for fn in footnotes.values() if not fn.referenced_in_block_ids]:

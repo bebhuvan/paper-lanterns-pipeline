@@ -53,13 +53,13 @@ from lanterns.core.unicode_norm import (
 )
 from lanterns.extraction.line_wraps import starts_lowercase
 
-_TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶", "★", "✱", "✳", "﹡", "＊", "☆"})
-_LEADING_PLAIN_SYMBOL_RE = re.compile(r"^\s*([*†‡§‖¶★✱✳﹡＊☆]{1,2})\s+\S")
+_TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶", "★", "✱", "✳", "﹡", "＊", "☆", "⁎", "∗"})
+_LEADING_PLAIN_SYMBOL_RE = re.compile(r"^\s*([*†‡§‖¶★✱✳﹡＊☆⁎∗]{1,2})\s+\S")
 _LEADING_NOTE_MARKER_RE = re.compile(
-    r"^\s*(?:<(?:sup|fnref)>\s*([*†‡§‖¶★✱✳﹡＊☆]+|\d+|[a-zA-Z])\s*</(?:sup|fnref)>"
-    r"|\(\s*([*†‡§‖¶★✱✳﹡＊☆]+|\d+|[a-zA-Z])\s*\)"
-    r"|\[\s*([*†‡§‖¶★✱✳﹡＊☆]+|\d+|[a-zA-Z])\s*\]"
-    r"|([*†‡§‖¶★✱✳﹡＊☆]+|\d+[.)](?=\s)|[a-zA-Z]\)))\s*"
+    r"^\s*(?:<(?:sup|fnref)>\s*([*†‡§‖¶★✱✳﹡＊☆⁎∗]+|\d+|[a-zA-Z])\s*</(?:sup|fnref)>"
+    r"|\(\s*([*†‡§‖¶★✱✳﹡＊☆⁎∗]+|\d+|[a-zA-Z])\s*\)"
+    r"|\[\s*([*†‡§‖¶★✱✳﹡＊☆⁎∗]+|\d+|[a-zA-Z])\s*\]"
+    r"|([*†‡§‖¶★✱✳﹡＊☆⁎∗]+|\d+[.)](?=\s)|[a-zA-Z]\)))\s*"
 )
 _LABEL_TAG_RE = re.compile(r"</?(?:fnref|sup|sub|i|b|sc|unclear)>", re.IGNORECASE)
 _FOLIO_NUM_PREFIX_RE = re.compile(r"^(?:page|p\.?)\s*", re.IGNORECASE)
@@ -1265,17 +1265,35 @@ def _match_adjacent_numeric_footnote(
     return None
 
 
+def collect_pages_with_footnotes(pages: Iterable[Any]) -> set[int]:
+    """Return page numbers that physically contain at least one `footnote` block."""
+    return {
+        p.page_number
+        for p in pages
+        if not p.failed_closed and any(b.type == "footnote" for b in p.blocks)
+    }
+
+
+def _unclaimed_with_label(notes: list[Any], marker_norm: str) -> list[Any]:
+    return [fn for fn in notes if not fn.referenced_in_block_ids and normalize_note_label(fn.label) == marker_norm]
+
+
 def match_shared_or_same_page_footnote(
     marker_norm: str,
     page_num: int,
     notes_by_page: dict[int, list[Any]],
     page_callout_labels: dict[int, Any],
+    *,
+    has_page_footnotes: bool = False,
+    allow_cross_page: bool = True,
 ) -> Any:
     """Match an already-claimed same-page note or unambiguous adjacent shared note without masking drops."""
     curr_notes = notes_by_page.get(page_num, [])
     same_hit = next((fn for fn in curr_notes if normalize_note_label(fn.label) == marker_norm), None)
     if same_hit is not None:
         return same_hit
+    if not allow_cross_page:
+        return None
 
     curr_note_labels = {normalize_note_label(fn.label) for fn in curr_notes if getattr(fn, "label", None)}
     curr_callouts = set(page_callout_labels.get(page_num, ()))
@@ -1290,12 +1308,51 @@ def match_shared_or_same_page_footnote(
             if hit is not None:
                 return hit
 
-    if marker_norm in SYMBOL_NOTE_LABELS and not curr_notes:
+    if marker_norm in SYMBOL_NOTE_LABELS and not curr_notes and not has_page_footnotes:
         for adj in (page_num + 1, page_num - 1):
             hit = next((fn for fn in notes_by_page.get(adj, []) if normalize_note_label(fn.label) == marker_norm), None)
             if hit is not None:
                 return hit
     return None
+
+
+def match_callout_with_guard(
+    marker_norm: str,
+    page_num: int,
+    notes_by_page: dict[int, list[Any]],
+    page_callout_labels: dict[int, Any],
+    *,
+    continues_from_prev: bool = False,
+    has_page_footnotes: bool = False,
+    allow_cross_page: bool = True,
+) -> Any:
+    """Match a callout in exact priority order while guarding TOC and missing-label pages."""
+    same_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num, []), marker_norm)
+    if not allow_cross_page:
+        if same_unclaimed:
+            return same_unclaimed[0]
+        return match_shared_or_same_page_footnote(
+            marker_norm,
+            page_num,
+            notes_by_page,
+            page_callout_labels,
+            allow_cross_page=False,
+        )
+    prev_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num - 1, []), marker_norm)
+    if prev_unclaimed and (not same_unclaimed or continues_from_prev):
+        return prev_unclaimed[0]
+    if same_unclaimed:
+        return same_unclaimed[0]
+    next_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num + 1, []), marker_norm)
+    if len(next_unclaimed) > page_callout_labels.get(page_num + 1, {}).get(marker_norm, 0):
+        return next_unclaimed[0]
+    return match_shared_or_same_page_footnote(
+        marker_norm,
+        page_num,
+        notes_by_page,
+        page_callout_labels,
+        has_page_footnotes=has_page_footnotes,
+    )
 
 
 _SCRIBAL_BASE_RE = re.compile(r"(?:^|[\s(\[\"“‘>])([yYdDsSmMlLnNcC])$")

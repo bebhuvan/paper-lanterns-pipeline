@@ -435,7 +435,8 @@ def _plate(ast: CollectionAST) -> dict[str, Any]:
     if pnum is None:
         return {}
     page = next(p for p in ast.pages if p.page_number == pnum)
-    caption = next(b for b in page.blocks if b.type == "caption")
+    captions = [b for b in page.blocks if b.type == "caption"]
+    caption = next((b for b in captions if b.alignment == "center"), captions[0])
     return {
         "page": pnum,
         "leaf": pnum - 1,

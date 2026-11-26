@@ -42,6 +42,7 @@ READER_STRICT_CSP = (
 
 _PLACEHOLDER_NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
 _PLACEHOLDER_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):([^\]]*)\]\]")
+FNREF_TAG_RE = re.compile(r"<fnref>.*?</fnref>", re.DOTALL)
 
 HTML_TAG_OPEN: dict[str, str] = {
     "i": "<i>",
@@ -864,7 +865,8 @@ def render_single_block_html(
         return f'<aside id="{bid}" class="{cls} {side_cls}" role="note">{inner}</aside>'
     if block.type in {"illustration", "facsimile_plate"}:
         label = "Facsimile plate" if block.type == "facsimile_plate" else "Illustration"
-        desc = inner or html.escape(f"[{label} on p. {block.printed_folio or block.page_number}]")
+        placeholder = html.escape(f"[{label} on p. {block.printed_folio or block.page_number}]")
+        desc = f"{placeholder} {inner}".strip() if not FNREF_TAG_RE.sub("", block.tagged_text).strip() else inner
         return f'<figure id="{bid}" class="{cls}"><figcaption>{desc}</figcaption></figure>'
     tag = _HTML_INLINE_TAG_MAP.get(block.type, "p")
     return f'<{tag} id="{bid}" class="{cls}">{inner}</{tag}>'

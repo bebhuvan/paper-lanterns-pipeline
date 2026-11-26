@@ -500,3 +500,98 @@ class TestFootnotesAndCompiler:
         # Unlabelled N+1 note '5. Unlabelled...' was NOT glued onto note 4!
         assert "Unlabelled" not in ast.footnotes["fn-p0020-1"].plain_text
         assert len([fn for fn in ast.footnotes.values() if fn.origin_page == 20]) == 2
+
+    def test_cross_page_symbolic_footnote_collision(self) -> None:
+        from lanterns.core.models import FootnoteItem
+        from lanterns.validation.validators import footnote_parity
+
+        # 1. Brahms p.281 pattern: dropped note_label on p.2 footnote (so note absorbed into p.1 '§')
+        # MUST NOT allow p.2 '<fnref>*</fnref>' to greedily steal p.3's '* Refers to Fritzsch.' footnote!
+        sym_pages = [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0002", 1, "body", "First note<fnref>§</fnref>."),
+                    make_block("p0001-b0003", 1, "footnote", "§ Meaning her family.", note_label="§"),
+                ],
+                printed_folio="1",
+            ),
+            make_page(
+                2,
+                [
+                    make_block("p0002-b0001", 2, "body", "Like Mozart<fnref>*</fnref>."),
+                    make_block("p0002-b0002", 2, "footnote", "When Mozart was at Leipzig.", note_label=None),
+                ],
+                printed_folio="2",
+            ),
+            make_page(
+                3,
+                [
+                    make_block("p0003-b0001", 3, "body", "Other passage<fnref>*</fnref>."),
+                    make_block("p0003-b0002", 3, "footnote", "* Refers to Fritzsch.", note_label="*"),
+                ],
+                printed_folio="3",
+            ),
+        ]
+        ast_sym = _compile_pages(sym_pages, book_id="sym-collision")
+        fn3 = ast_sym.footnotes["fn-p0003-1"]
+        assert fn3.referenced_in_block_ids == ["p0003-b0001"]
+        assert any(f.code == "unmatched_callout" and f.page_number == 2 for f in ast_sym.findings)
+
+        # 2. Tolstoy p.12->13 pattern: toc_entry '*' legend on p.12 MUST NOT bind cross-page to p.13's '*' footnote
+        toc_adj_pages = [
+            make_page(
+                12,
+                [make_block("p0012-b0001", 12, "toc_entry", "<sc>xvi.</sc><sup>*</sup><sc>Letters</sc> . . 213")],
+                printed_folio="viii",
+            ),
+            make_page(
+                13,
+                [
+                    make_block("p0013-b0001", 13, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                    make_block("p0013-b0002", 13, "body", "Bóndaref<sup>*</sup> here."),
+                    make_block("p0013-b0003", 13, "footnote", "* Biographical note.", note_label="*"),
+                ],
+                printed_folio="1",
+            ),
+        ]
+        ast_toc = _compile_pages(toc_adj_pages, book_id="tolstoy-toc-adj")
+        fn13 = ast_toc.footnotes["fn-p0013-1"]
+        assert fn13.referenced_in_block_ids == ["p0013-b0002"]
+        assert [f for f in _run_validators(ast_toc) if f.code in {"unmatched_callout", "cross_page_symbolic_footnote_collision"}] == []
+
+        # 3. Defense-in-depth validator catches any AST where symbolic footnote spans 2 pages,
+        # while numeric facing-page footnotes remain exempt.
+        ast_sym.footnotes["fn-p0003-1"] = FootnoteItem(
+            footnote_id="fn-p0003-1",
+            label="*",
+            origin_page=3,
+            block_ids=["p0003-b0002"],
+            tagged_text="Refers to Fritzsch.",
+            plain_text="Refers to Fritzsch.",
+            referenced_in_block_ids=["p0002-b0001", "p0003-b0001"],
+        )
+        col_hits = [f for f in footnote_parity(ast_sym) if f.code == "cross_page_symbolic_footnote_collision"]
+        assert len(col_hits) == 1
+        assert col_hits[0].severity == "warning"
+        assert col_hits[0].evidence["ref_pages"] == [2, 3]
+
+        num_pages = [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "letter_header", "I.", epistolary_transition="starts_new_letter"),
+                    make_block("p0001-b0002", 1, "body", "Edition note<fnref>1</fnref>."),
+                    make_block("p0001-b0003", 1, "footnote", "1 Critical note.", note_label="1"),
+                ],
+                printed_folio="1",
+            ),
+            make_page(
+                2,
+                [make_block("p0002-b0001", 2, "body", "Facing apparatus<fnref>1</fnref>.")],
+                printed_folio="2",
+            ),
+        ]
+        ast_num = _compile_pages(num_pages, book_id="num-facing")
+        assert [f for f in _run_validators(ast_num) if f.code == "cross_page_symbolic_footnote_collision"] == []

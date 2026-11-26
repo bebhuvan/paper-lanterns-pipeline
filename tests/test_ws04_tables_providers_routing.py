@@ -26,10 +26,18 @@ from lanterns.extraction.pdf_ingest import PagePreflight
 from lanterns.extraction.pipeline import _build_page_provider_request, _resolve_routes, run_extraction
 from lanterns.extraction.proof_overlay import _apply_single_op
 from lanterns.providers.anthropic import AnthropicProvider
-from lanterns.providers.base import DecisionAnswer, DecisionBatchResult, ProviderError, ProviderErrorKind, ProviderRequest
+from lanterns.providers.base import (
+    DecisionAnswer,
+    DecisionBatchResult,
+    ProviderError,
+    ProviderErrorKind,
+    ProviderRequest,
+    validate_wire_if_requested,
+)
 from lanterns.providers.gemini import GeminiProvider
 from lanterns.providers.router import FallbackRouter
 from lanterns.renderers.render_markdown_tei import render_scholarly_markdown
+from lanterns.validation.validators import table_integrity
 from tests.conftest import make_block, make_page
 
 
@@ -570,3 +578,62 @@ def test_a2_s18_collections_no_argon_and_book_override_no_shadowing() -> None:
     )
     with pytest.raises(ValueError, match="mixes provider"):
         book_mix_prov.resolved_extraction_settings(paths=repo)
+
+
+def test_empty_table_row_rejected_by_wire_validation_and_validator_safe_on_none_cells() -> None:
+    req = ProviderRequest(prompt="p", schema_name="page_extract_wire")
+    empty_wire: dict[str, Any] = {
+        "printed_folio": "xiv",
+        "warning_codes": [],
+        "blocks": [
+            {"type": "table_row", "bbox": [114, 92, 918, 102], "text": "", "table_role": "header"},
+        ],
+    }
+    err = validate_wire_if_requested(req, empty_wire, raw_response={}, provenance={})
+    assert isinstance(err, ProviderError)
+    assert err.kind == ProviderErrorKind.SCHEMA_INVALID
+
+    empty_cells_wire: dict[str, Any] = {
+        "printed_folio": "xiv",
+        "warning_codes": [],
+        "blocks": [
+            {"type": "table_row", "bbox": [114, 92, 918, 102], "text": "", "table_role": "data", "cells": []},
+        ],
+    }
+    err2 = validate_wire_if_requested(req, empty_cells_wire, raw_response={}, provenance={})
+    assert isinstance(err2, ProviderError)
+    assert err2.kind == ProviderErrorKind.SCHEMA_INVALID
+
+    valid_cells_wire: dict[str, Any] = {
+        "printed_folio": "xiv",
+        "warning_codes": [],
+        "blocks": [
+            {"type": "table_row", "bbox": [114, 92, 918, 102], "text": "", "table_role": "data", "cells": [{"text": "A"}]},
+        ],
+    }
+    assert validate_wire_if_requested(req, valid_cells_wire, raw_response={}, provenance={}) is None
+
+    valid_text_wire: dict[str, Any] = {
+        "printed_folio": "xiv",
+        "warning_codes": [],
+        "blocks": [
+            {"type": "table_row", "bbox": [114, 92, 918, 102], "text": "A | B", "table_role": "data"},
+        ],
+    }
+    assert validate_wire_if_requested(req, valid_text_wire, raw_response={}, provenance={}) is None
+
+    ast = compile_collection_ast(
+        [
+            make_page(
+                1,
+                [
+                    make_block("p0001-b0001", 1, "table_row", "A | B", table_role="data", cells=None),
+                    make_block("p0001-b0002", 1, "table_row", "", table_role="data", cells=None),
+                ],
+            )
+        ],
+        book_id="tbl-none-cells",
+        title="Table None Cells",
+    )
+    findings = table_integrity(ast)
+    assert any(f.code == "table_column_mismatch" and f.block_id == "p0001-b0002" for f in findings)

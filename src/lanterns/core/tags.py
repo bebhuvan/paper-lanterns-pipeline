@@ -45,7 +45,7 @@ _SMALL_CAPS_SPAN_RE = re.compile(r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>(
 _BARE_SPAN_TAG_RE = re.compile(r"</?span(?:\s[^>]*)?>", re.IGNORECASE)
 SYMBOL_NOTE_LABELS = frozenset({"*", "**", "†", "‡", "§", "‖", "||", "¶"})
 _LEADING_NOTE_SUP_RE = re.compile(r"^\s*<(?:sup|fnref)>\s*([^<]+?)\s*</(?:sup|fnref)>\s*")
-_STAR_GLYPH_TRANSLATE = str.maketrans("★✱✳﹡＊☆", "******")
+_STAR_GLYPH_TRANSLATE = str.maketrans("★✱✳﹡＊☆⁎∗", "********")
 _NUMERIC_FNREF_RE = re.compile(r"<fnref>\s*\d+\s*</fnref>", re.IGNORECASE)
 _HTML_ENTITY_SAFE_RE = re.compile(
     r"&(?!(?:lt|gt|#0*60|#0*62|#x0*3[ce]);)(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#x[0-9A-Fa-f]{1,6});",
@@ -565,7 +565,7 @@ def normalize_note_label(raw_label: str | None) -> str:
     """Normalize printed footnote marker for deterministic callout-to-note pairing."""
     if raw_label is None:
         return ""
-    cleaned = str(raw_label).strip().strip("()[]").translate(_STAR_GLYPH_TRANSLATE)
+    cleaned = str(raw_label).strip().strip("()[]$").translate(_STAR_GLYPH_TRANSLATE)
     if cleaned.endswith(".") and len(cleaned) > 1 and cleaned[:-1].isalnum():
         cleaned = cleaned[:-1]
     return cleaned.strip()

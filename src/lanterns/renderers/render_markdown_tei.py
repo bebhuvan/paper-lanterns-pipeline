@@ -32,6 +32,7 @@ from lanterns.core.tags import (
     split_tagged_paragraphs_balanced,
 )
 from lanterns.renderers.html_utils import (
+    FNREF_TAG_RE,
     RTL_SCRIPT_RUN_RE,
     TEI_TAG_CLOSE,
     TEI_TAG_OPEN,
@@ -76,8 +77,6 @@ _COMMON_TYPES: frozenset[str] = frozenset(
         "list_item",
         "table_caption",
         "table_row",
-        "illustration",
-        "facsimile_plate",
         "caption",
         "imprint",
         "toc_entry",
@@ -386,7 +385,8 @@ def _render_tei_common_single(blk: BlockIR, ctx: _TeiCtx) -> str:
     if blk.type in _PLATE_LABELS:
         inner = _render_tei_inline(blk.tagged_text, fns, ctx)
         fallback = html.escape(f"{blk.type} on p. {blk.printed_folio or blk.page_number}")
-        return f'{pb}<figure type="{blk.type}"><figDesc>{inner or fallback}</figDesc></figure>'
+        desc = f"{fallback}{inner}" if not FNREF_TAG_RE.sub("", blk.tagged_text).strip() else inner
+        return f'{pb}<figure type="{blk.type}"><figDesc>{desc}</figDesc></figure>'
     preserve_lb = blk.line_breaks_preserved or blk.type in {"dateline", "salutation", "valediction", "signature", "address_block"}
     inner = _render_tei_inline(blk.tagged_text, fns, ctx, preserve_lb=preserve_lb)
     if blk.type in {"blockquote", "epigraph"}:

@@ -89,6 +89,18 @@ def clamp_wire_bboxes(data: Any) -> int:
     return moved
 
 
+def _missing_table_row_content(data: dict[str, Any]) -> bool:
+    for block in data.get("blocks") or []:
+        if not isinstance(block, dict) or block.get("type") != "table_row":
+            continue
+        raw_cells = block.get("cells")
+        has_cells = isinstance(raw_cells, list) and len(raw_cells) > 0
+        has_text = bool(str(block.get("text") or "").strip())
+        if not has_cells and not has_text:
+            return True
+    return False
+
+
 def validate_wire_if_requested(
     request: ProviderRequest,
     data: dict[str, Any],
@@ -113,6 +125,13 @@ def validate_wire_if_requested(
                 raw_response=raw_response,
                 provenance=provenance,
             )
+    if request.schema_name == "page_extract_wire" and _missing_table_row_content(data):
+        return ProviderError(
+            ProviderErrorKind.SCHEMA_INVALID,
+            "Schema validation failed: table_row block missing both cells and text",
+            raw_response=raw_response,
+            provenance=provenance,
+        )
     return None
 
 

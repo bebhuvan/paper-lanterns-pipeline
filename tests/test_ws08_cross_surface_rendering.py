@@ -407,3 +407,110 @@ def test_a4_10_11_13_14_15_display_text_and_index_rendering(tmp_path: Path) -> N
     assert "LETTER CLXXXI." in web_idx
     assert "twenty-s…" not in web_idx
     assert "twenty-s…" not in ltr_idx
+
+
+def test_tei_illustration_only_letter_valid_and_asterisk_label_variants(tmp_path: Path) -> None:
+    from lanterns.core.tags import normalize_note_label
+    from lanterns.renderers.render_markdown_tei import render_tei_edition
+
+    assert normalize_note_label("⁎") == "*"
+    assert normalize_note_label("∗") == "*"
+    assert normalize_note_label("$*$") == "*"
+
+    pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "letter_header", "47. <i>Elisabet to Brahms.</i>", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0002", 1, "dateline", "[Leipzig] November 17, 1878.", alignment="right"),
+                make_block("p0001-b0003", 1, "illustration", ""),
+            ],
+            printed_folio="68",
+        ),
+        make_page(
+            2,
+            [
+                make_block("p0002-b0001", 2, "illustration", ""),
+                make_block("p0002-b0002", 2, "signature", "E. H.", alignment="right"),
+                make_block("p0002-b0003", 2, "letter_header", "48. <i>Brahms to Elisabet.</i>", epistolary_transition="starts_new_letter"),
+                make_block("p0002-b0004", 2, "body", "See note<fnref>*</fnref> here."),
+                make_block("p0002-b0005", 2, "footnote", "Musical note.", note_label="⁎"),
+            ],
+            printed_folio="69",
+        ),
+    ]
+    ast = compile_collection_ast(pages, book_id="ws08-illus-tei", title="Illustration Letter TEI")
+    assert len(ast.footnotes) == 1
+    fn = next(iter(ast.footnotes.values()))
+    assert not fn.is_orphan
+
+    ed_dir = tmp_path / "ed"
+    render_tei_edition(ast, ed_dir)
+    tei_path = ed_dir / "tei" / "ws08-illus-tei.tei.xml"
+    tei_xml = tei_path.read_text(encoding="utf-8")
+    root = ET.fromstring(tei_xml)
+    div47 = root.find(f".//{TEI_NS}div[@type='letter']")
+    assert div47 is not None
+    assert div47.find(f"./{TEI_NS}closer") is None
+    assert div47.find(f"./{TEI_NS}p[@rend='dateline']") is not None
+    assert div47.find(f"./{TEI_NS}p[@rend='signature']") is not None
+
+    if shutil.which("xmllint") and TEI_RNG_PATH.is_file():
+        proc = subprocess.run(
+            ["xmllint", "--noout", "--relaxng", str(TEI_RNG_PATH), str(tei_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, f"tei_all.rng validation failed:\n{proc.stderr}"
+
+
+def test_fnref_only_plate_blocks_preserve_placeholder_and_callout_across_surfaces(tmp_path: Path) -> None:
+    pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "letter_header", "47. <i>Elisabet to Brahms.</i>", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0002", 1, "illustration", "<fnref>*</fnref>"),
+                make_block("p0001-b0003", 1, "illustration", ""),
+                make_block("p0001-b0004", 1, "illustration", "[Musical notation]<fnref>†</fnref>"),
+                make_block("p0001-b0005", 1, "footnote", "* Stave note.", note_label="*"),
+                make_block("p0001-b0006", 1, "footnote", "† Notation note.", note_label="†"),
+            ],
+            printed_folio="69",
+        )
+    ]
+    ast = compile_collection_ast(pages, book_id="ws08-plate-fnref", title="Plate Fnref")
+    ed = tmp_path / "ed"
+    render_complete_edition(ast, ed, include_proofing=False)
+
+    web_sec = next((ed / "web" / "sections").glob("*.html")).read_text(encoding="utf-8")
+    ltr_html = (ed / "letters" / f"{ast.letters[0].slug}.html").read_text(encoding="utf-8")
+    book_md = (ed / "markdown" / "ws08-plate-fnref.md").read_text(encoding="utf-8")
+    tei_xml = (ed / "tei" / "ws08-plate-fnref.tei.xml").read_text(encoding="utf-8")
+
+    for html_out in (web_sec, ltr_html):
+        assert "[Illustration on p. 69]" in html_out
+        assert 'id="p0001-b0002"' in html_out and 'href="#fn-p0001-1"' in html_out
+        assert '[Illustration on p. 69] <sup class="fn-ref">' in html_out
+        assert "<figcaption>[Illustration on p. 69]</figcaption>" in html_out
+        assert "[Illustration on p. 69] [Musical notation]" not in html_out
+
+    assert "*[Illustration, p. 69]*[^fn-p0001-1]" in book_md
+    assert "\n\n*[Illustration, p. 69]*\n" in book_md
+    assert "[Musical notation][^fn-p0001-2]" in book_md
+    assert "*[Illustration, p. 69]*[Musical notation]" not in book_md
+
+    assert "<figDesc>illustration on p. 69<ref " in tei_xml
+    assert 'target="#fn-p0001-1">*</ref></figDesc>' in tei_xml
+    assert "<figDesc>illustration on p. 69</figDesc>" in tei_xml
+    assert "<figDesc>[Musical notation]<ref " in tei_xml
+    assert 'target="#fn-p0001-2">†</ref></figDesc>' in tei_xml
+    if shutil.which("xmllint") and TEI_RNG_PATH.is_file():
+        proc = subprocess.run(
+            ["xmllint", "--noout", "--relaxng", str(TEI_RNG_PATH), str(ed / "tei" / "ws08-plate-fnref.tei.xml")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, proc.stderr

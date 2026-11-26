@@ -18,7 +18,7 @@ from lanterns.core.models import (
     CollectionAST,
     ValidationFinding,
 )
-from lanterns.core.tags import build_page_legacy_sup_map
+from lanterns.core.tags import SYMBOL_NOTE_LABELS, build_page_legacy_sup_map
 from lanterns.core.unicode_norm import is_valid_printed_folio
 from lanterns.epistolary.compiler import _block_callout_markers, normalize_note_label
 from lanterns.epistolary.corrections import is_human_protected_page
@@ -415,6 +415,32 @@ def _page_margin_labels(blocks: list[BlockIR]) -> set[str]:
     return {normalize_note_label(b.note_label) for b in blocks if b.type == "margin_note" and b.note_label}
 
 
+def _cross_page_symbolic_collision_findings(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    page_by_block = {b.block_id: p.page_number for p in ast.pages for b in p.blocks}
+    out: list[ValidationFinding] = []
+    for fn in ast.footnotes.values():
+        if fn.is_orphan or not fn.referenced_in_block_ids or normalize_note_label(fn.label) not in SYMBOL_NOTE_LABELS:
+            continue
+        ref_pages = sorted({page_by_block[bid] for bid in fn.referenced_in_block_ids if bid in page_by_block})
+        if len(ref_pages) <= 1:
+            continue
+        fn_bid = fn.block_ids[0] if fn.block_ids else None
+        out.append(
+            ValidationFinding(
+                code="cross_page_symbolic_footnote_collision",
+                severity="info" if any(bid in confirmed for bid in fn.block_ids) else "warning",
+                page_number=fn.origin_page,
+                block_id=fn_bid,
+                message=(
+                    f"Symbolic footnote {fn.footnote_id} ({fn.label}) on page {fn.origin_page} "
+                    f"is referenced across multiple pages ({ref_pages}); possible dropped footnote label or greedy cross-page binding."
+                ),
+                evidence={"footnote_id": fn.footnote_id, "label": fn.label, "ref_pages": ref_pages},
+            )
+        )
+    return out
+
+
 def footnote_parity(
     ast: CollectionAST,
     confirmed_block_ids: set[str] | None = None,
@@ -470,6 +496,8 @@ def footnote_parity(
                     evidence={"footnote_id": fn.footnote_id, "label": fn.label},
                 )
             )
+
+    findings.extend(_cross_page_symbolic_collision_findings(ast, confirmed))
 
     sec_by_id = {s.section_id: s for s in ast.sections}
     for lu in ast.letters:
@@ -955,7 +983,7 @@ def _annotate_table_run_cols(run: list[BlockIR]) -> list[tuple[BlockIR, int, int
         carried = sum(col_w for _, col_w in active_rowspans)
         annotated.append((blk, own_cols, own_cols + carried))
         next_active = [[rem - 1, col_w] for rem, col_w in active_rowspans if rem > 1]
-        for cell in blk.cells:
+        for cell in (blk.cells or ()):
             if cell.rowspan > 1:
                 next_active.append([cell.rowspan - 1, cell.colspan])
         active_rowspans = next_active

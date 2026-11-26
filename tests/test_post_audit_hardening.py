@@ -371,3 +371,66 @@ def test_structure_compile_preserves_full_printed_dateline_over_date_raw() -> No
         blks, book_title="Letters", all_page_numbers=[13], failed_pages=set(), structure_plan=plan
     )
     assert letters[0].metadata.dateline_plain == "Bandora, by the Sea, October 1885."
+
+
+def test_hugo_plate_prefers_centered_caption_over_artist_credits() -> None:
+    p8_blocks = [
+        _blk("p0008-b0001", "illustration", "", page=8),
+        _blk("p0008-b0002", "caption", "<i>E. Miersch, pinx.</i>", page=8).model_copy(update={"alignment": "left"}),
+        _blk("p0008-b0003", "caption", "<i>Bruckmann, photo.</i>", page=8).model_copy(update={"alignment": "right"}),
+        _blk("p0008-b0004", "caption", "<i>Johannes Brahms</i>", page=8).model_copy(update={"alignment": "center"}),
+    ]
+    lu_blocks = [
+        _blk("p0010-b0001", "letter_header", "1.", page=10, folio="1"),
+        _blk("p0010-b0002", "body", "Hello.", page=10, folio="1"),
+    ]
+    lu = LetterUnit(
+        letter_id="letter-0001",
+        sequence_index=1,
+        section_id="sec-02",
+        slug="1-test",
+        start_page=10,
+        end_page=10,
+        blocks=lu_blocks,
+        metadata=EpistolaryMetadata(header_tagged="1."),
+        block_ids=[b.block_id for b in lu_blocks],
+    )
+    ast = CollectionAST(
+        book_id="frontispiece-cap",
+        collection="test",
+        title="Frontispiece Cap",
+        author_or_editor="Author",
+        year=1909,
+        active_run_id="test-run",
+        total_pages=10,
+        pages=[PageIR(page_number=8, blocks=p8_blocks), PageIR(page_number=10, printed_folio="1", blocks=lu.blocks)],
+        sections=[
+            BookSection(
+                section_id="sec-01",
+                kind="frontmatter",
+                title_tagged="Frontmatter",
+                title_plain="Frontmatter",
+                start_page=8,
+                end_page=8,
+                items=[SectionItem(kind="blocks", blocks=p8_blocks)],
+            ),
+            BookSection(
+                section_id="sec-02",
+                kind="epistolary_part",
+                title_tagged="Letters",
+                title_plain="Letters",
+                start_page=10,
+                end_page=10,
+                items=[SectionItem(kind="letter", letter_id="letter-0001", blocks=lu.blocks)],
+            ),
+        ],
+        letters=[lu],
+    )
+    fm = build_book_front_matter(ast, HugoEditionMeta())
+    assert fm["frontispiece"] == {"page": 8, "leaf": 7, "caption": "Johannes Brahms"}
+
+    ast.pages[0].blocks = [
+        _blk("p0008-b0001", "illustration", "", page=8),
+        _blk("p0008-b0002", "caption", "First Credit.", page=8).model_copy(update={"alignment": "left"}),
+    ]
+    assert build_book_front_matter(ast, HugoEditionMeta())["frontispiece"]["caption"] == "First Credit."

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from lanterns.core.models import BlockIR, ChildSpan, FootnoteItem
 from lanterns.renderers.html_utils import (
+    FNREF_TAG_RE,
     build_md_callout_queue,
     coalesce_continued_blocks_with_map,
     count_redundant_leading_headings,
@@ -141,8 +142,8 @@ def _render_md_single_block(
         return "* * *\n"
     if blk.type == "margin_note":
         return f"> *[Margin: {txt.replace(chr(10), ' ')}]*\n"
-    if blk.type in _PLATE_MD_LABELS and not txt.strip():
-        return f"*[{_PLATE_MD_LABELS[blk.type]}, p. {blk.printed_folio or blk.page_number}]*\n"
+    if blk.type in _PLATE_MD_LABELS and not FNREF_TAG_RE.sub("", blk.tagged_text).strip():
+        return f"*[{_PLATE_MD_LABELS[blk.type]}, p. {blk.printed_folio or blk.page_number}]*{txt.strip()}\n"
     prefix = _md_block_prefix(blk, heading_base=heading_base, letter_header_level=letter_header_level)
     return format_markdown_block(
         txt,
