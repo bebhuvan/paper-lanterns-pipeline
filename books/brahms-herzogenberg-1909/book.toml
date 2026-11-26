@@ -1,0 +1,21 @@
+[book]
+book_id = "brahms-herzogenberg-1909"
+title = "Johannes Brahms: The Herzogenberg Correspondence"
+author_or_editor = "Johannes Brahms, Heinrich von Herzogenberg, Elisabet von Herzogenberg, Max Kalbeck (ed.), Hannah Bryant (tr.)"
+authors = ["Johannes Brahms", "Heinrich von Herzogenberg", "Elisabet von Herzogenberg", "Max Kalbeck (ed.)", "Hannah Bryant (tr.)"]
+publication_year = 1909
+subtitle = "Edited by Max Kalbeck, Translated by Hannah Bryant"
+imprint = "New York: E. P. Dutton and Company, 1909"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latin", "European diacritics"]
+profile = "polyglot_epistolary"
+active_run_id = "canonical-hydrogen-batch-v1"
+
+[source]
+archive_id = "johannesbrahmshe00brah_0"
+source_pdf = "sources/johannesbrahmshe00brah_0/johannesbrahmshe00brah_0.originals.pdf"
+source_pdf_sha256 = "5859a20b599d7011813ea67c82c08e930bf64b2c7aad44aec694a16fb1b793e2"
+
+[extraction]
+profile = "polyglot_epistolary"
