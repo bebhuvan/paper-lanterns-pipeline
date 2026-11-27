@@ -1,0 +1,120 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "George Bell and Sons"  # title leaf (scan leaf 9): "LONDON / GEORGE BELL AND SONS / 1899" ; imprint leaf (scan leaf 8): "LONDON: YORK STREET, COVENT GARDEN / NEW YORK: 66, FIFTH AVENUE, AND BOMBAY: 53, ESPLANADE ROAD / CAMBRIDGE: DEIGHTON, BELL & CO." ; colophon leaf (scan leaf 10): "CHISWICK PRESS: CHARLES WHITTINGHAM AND CO. / TOOKS COURT, CHANCERY LANE, LONDON."
+
+[about]
+paragraphs = [
+  "In May 51 B.C., Marcus Tullius Cicero reluctantly departed Rome to serve as proconsul of Cilicia, an expansive province encompassing southeastern Asia Minor and Cyprus. Over the next two years, his correspondence vividly captures his clean provincial governance, border warfare against Parthian raiders and mountain tribes on Mount Amanus (where his troops hailed him Imperator), his constant craving for political intelligence from Rome, and the dramatic unraveling of the Roman Republic as Julius Caesar and Gnaeus Pompeius drifted into civil war.",
+  "Evelyn Shirley Shuckburgh (1843–1906), classical scholar and late Fellow of Emmanuel College, Cambridge, translated the whole extant correspondence of Cicero in strict chronological order for George Bell and Sons between 1899 and 1900. Volume II collects 222 letters (Letters CLXXXII through CCCCIII) covering the crucial years 51 to 49 B.C. This Paper Lanterns edition preserves Shuckburgh's historical introductions, Roman calendar datelines, classical Greek and Latin quotations, textual footnotes, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Marcus Tullius Cicero"
+printed = ["Cicero", "M. Tullius Cicero"]
+
+[[correspondents]]
+name = "Evelyn Shirley Shuckburgh"
+printed = ["Evelyn S. Shuckburgh", "Shuckburgh"]
+
+[[correspondents]]
+name = "Titus Pomponius Atticus"
+printed = ["Atticus", "To Atticus", "T. Pomponius Atticus"]
+
+[[correspondents]]
+name = "Marcus Caelius Rufus"
+printed = ["Caelius", "M. Caelius Rufus", "Caelius to Cicero"]
+
+[[correspondents]]
+name = "Appius Claudius Pulcher"
+printed = ["Appius Pulcher", "Appius Claudius", "To Appius Claudius Pulcher"]
+
+[[correspondents]]
+name = "Gaius Julius Caesar"
+printed = ["Caesar", "C. Julius Caesar", "Caesar to Cicero"]
+
+[[correspondents]]
+name = "Gnaeus Pompeius Magnus"
+printed = ["Pompey", "Cn. Pompeius Magnus", "Pompey to Cicero"]
+
+[[correspondents]]
+name = "Marcus Porcius Cato"
+printed = ["Cato", "M. Cato", "Cato to Cicero"]
+
+[[correspondents]]
+name = "Gaius Scribonius Curio"
+printed = ["Curio", "C. Scribonius Curio"]
+
+[[correspondents]]
+name = "Quintus Tullius Cicero"
+printed = ["Quintus", "Q. Cicero"]
+
+[[correspondents]]
+name = "Terentia"
+printed = ["Terentia", "To Terentia"]
+
+[[correspondents]]
+name = "Servius Sulpicius Rufus"
+printed = ["Ser. Sulpicius", "Servius Sulpicius Rufus"]
+
+[[people]]
+name = "Marcus Tullius Cicero"
+dates = "106–43 B.C."
+bio = "Roman orator, statesman, philosopher, and consul of 63 B.C. whose intimate correspondence during his Cilician proconsulship and the outbreak of Caesar's Civil War provides an unparalleled firsthand record of late Roman Republican politics."
+wikipedia = "https://en.wikipedia.org/wiki/Cicero"
+wikisource = "https://en.wikisource.org/wiki/Author:Marcus_Tullius_Cicero"
+
+[[people]]
+name = "Evelyn Shirley Shuckburgh"
+dates = "1843–1906"
+bio = "English classical scholar, translator, and Fellow of Emmanuel College, Cambridge, who produced the first comprehensive chronological English translation of Cicero's letters alongside translations of Polybius and works on Roman history."
+wikipedia = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[people]]
+name = "Titus Pomponius Atticus"
+dates = "110–32 B.C."
+bio = "Roman eques, banker, and publisher, lifelong intimate friend and confidant of Cicero, to whom Cicero addressed hundreds of letters discussing private finances, literary works, and state affairs."
+wikipedia = "https://en.wikipedia.org/wiki/Titus_Pomponius_Atticus"
+
+[[people]]
+name = "Marcus Caelius Rufus"
+dates = "82–48 B.C."
+bio = "Roman politician, orator, and curule aedile who maintained a witty, gossipy, and insightful political correspondence with Cicero in Cilicia, keeping him informed of senate debates and Caesar's maneuvers."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Caelius_Rufus"
+
+[[people]]
+name = "Gaius Julius Caesar"
+dates = "100–44 B.C."
+bio = "Roman general, statesman, and writer whose crossing of the Rubicon in January 49 B.C. ignited the Great Roman Civil War against Pompey and the Senate."
+wikipedia = "https://en.wikipedia.org/wiki/Julius_Caesar"
+
+[[people]]
+name = "Gnaeus Pompeius Magnus"
+dates = "106–48 B.C."
+bio = "Renowned Roman general and statesman ('Pompey the Great') who led the senatorial faction against Caesar in the Civil War of 49–48 B.C."
+wikipedia = "https://en.wikipedia.org/wiki/Pompey"
+
+[[people]]
+name = "Marcus Porcius Cato"
+dates = "95–46 B.C."
+bio = "Roman senator and Stoic philosopher ('Cato the Younger'), renowned for unbending integrity and stubborn defence of the Republic against Caesar and Pompey."
+wikipedia = "https://en.wikipedia.org/wiki/Cato_the_Younger"
+
+[[people]]
+name = "Appius Claudius Pulcher"
+dates = "97–48 B.C."
+bio = "Roman patrician, consul of 54 B.C. and Cicero's predecessor as governor of Cilicia, with whom Cicero conducted a tense and formal correspondence concerning provincial restitution and augural lore."
+wikipedia = "https://en.wikipedia.org/wiki/Appius_Claudius_Pulcher_(consul_54_BC)"
+
+[[links]]
+label = "Cicero on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Cicero"
+
+[[links]]
+label = "Evelyn Shirley Shuckburgh on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[links]]
+label = "The Letters of Cicero Vol. II at Internet Archive"
+url = "https://archive.org/details/lettersofcicerow02cice"

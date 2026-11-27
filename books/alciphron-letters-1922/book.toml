@@ -1,0 +1,21 @@
+[book]
+book_id = "alciphron-letters-1922"
+title = "Letters from the Country and the Town"
+author_or_editor = "Alciphron; translated by F. A. Wright"
+authors = ["Alciphron", "F. A. Wright"]
+publication_year = 1922
+subtitle = "Of Fishermen, Farmers, Parasites, and Courtesans"
+imprint = "London: George Routledge & Sons Ltd.; New York: E. P. Dutton & Co."
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersfromcount00alciuoft"
+source_pdf = "sources/lettersfromcount00alciuoft/lettersfromcount00alciuoft.originals.pdf"
+source_pdf_sha256 = "5b63ff91312a78bf5b01b2618019414ec6251d3eb9e6e7640131b56a27c2efa8"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

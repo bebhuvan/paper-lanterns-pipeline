@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "cicero-letters-vol2-1899",
+  "notes": "Re-anchor severed Letter CCXXI header at p0092-b0004 per verifier adjudication #57.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 92,
+        "block_id": "p0092-b0004",
+        "bbox_y0": 125.0,
+        "anchor_text_prefix": "CCXXI (f iii, 8)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "CCXXI",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Appius Claudius Pulcher",
+          "kind": "person"
+        }
+      ],
+      "place": "Cilicia",
+      "date_raw": "8 October"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 92,
+      "block_id": "p0092-b0005",
+      "bbox_y0": 175.0,
+      "anchor_text_prefix": "TO APPIUS CLAUDIUS PULCHER (AT ROME)",
+      "source": "human"
+    }
+  ]
+}

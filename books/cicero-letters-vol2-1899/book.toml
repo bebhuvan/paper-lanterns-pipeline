@@ -1,0 +1,21 @@
+[book]
+book_id = "cicero-letters-vol2-1899"
+title = "The Letters of Cicero: The Whole Extant Correspondence in Chronological Order, Vol. II (B.C. 51–49)"
+author_or_editor = "Marcus Tullius Cicero; Evelyn S. Shuckburgh (tr.)"
+authors = ["Marcus Tullius Cicero", "Evelyn S. Shuckburgh (translator)"]
+publication_year = 1899
+subtitle = "The Whole Extant Correspondence in Chronological Order, Translated into English"
+imprint = "London: George Bell and Sons, 1899"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofcicerow02cice"
+source_pdf = "sources/lettersofcicerow02cice/lettersofcicerow02cice.originals.pdf"
+source_pdf_sha256 = "8c08b35c6376a84e9ca5a8c076e18d3ac6968624c8f2f2b837afc57d817e07fc"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

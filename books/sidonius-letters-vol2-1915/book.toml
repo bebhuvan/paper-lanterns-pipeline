@@ -1,0 +1,21 @@
+[book]
+book_id = "sidonius-letters-vol2-1915"
+title = "The Letters of Sidonius, Vol. II"
+author_or_editor = "Sidonius Apollinaris; O. M. Dalton (tr.)"
+authors = ["Sidonius Apollinaris", "O. M. Dalton (tr.)"]
+publication_year = 1915
+subtitle = "Translated, with Introduction and Notes, by O. M. Dalton, M.A."
+imprint = "Oxford: At the Clarendon Press, 1915"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofsidoniu02sido"
+source_pdf = "sources/lettersofsidoniu02sido/lettersofsidoniu02sido.originals.pdf"
+source_pdf_sha256 = "c7498170d3830c3f28d8dd91174584efcadf1bc156962786b2240d3a4e62dda2"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

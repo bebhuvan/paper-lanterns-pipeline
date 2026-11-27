@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "synesius-letters-1926",
+  "notes": "Fix corrupted AST labels for letters 111, 112, 134 on pages 212 and 233.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 212,
+        "block_id": "p0212-b0003",
+        "bbox_y0": 168.0,
+        "anchor_text_prefix": "111 To Troilus 99",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "111",
+      "senders": [
+        {
+          "name": "Synesius",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Troilus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 212,
+        "block_id": "p0212-b0005",
+        "bbox_y0": 338.0,
+        "anchor_text_prefix": "112 To Troilus 18",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "112",
+      "senders": [
+        {
+          "name": "Synesius",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Troilus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 233,
+        "block_id": "p0233-b0003",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "134 To Pylaemenes 80",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "134",
+      "senders": [
+        {
+          "name": "Synesius",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Pylaemenes",
+          "kind": "person"
+        }
+      ]
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

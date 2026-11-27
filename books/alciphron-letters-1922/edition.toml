@@ -1,0 +1,96 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "George Routledge & Sons Ltd. / E. P. Dutton & Co."  # title leaf (scan leaf 9): "LONDON / GEORGE ROUTLEDGE & SONS LTD. / NEW YORK: E. P. DUTTON & CO." ; imprint leaf (scan leaf 10): "PRINTED IN GREAT BRITAIN BY / THE EDINBURGH PRESS, 9 AND 11 YOUNG STREET, EDINBURGH"
+
+[about]
+paragraphs = [
+  "Alciphron, an imperial Greek epistolographer of the second or third century A.D., invented a lively fictive correspondence portraying everyday Athenian life and manners. Grouped into four vivid sections—Fishermen, Farmers, Parasites, and Courtesans—these 122 letters blend the humor of the Attic New Comedy of Menander with vivid glimpses of the Attic countryside, the Piraeus waterfront, parasitic dinner-hunters, and the intellectual and amorous rivalries of renowned hetairai.",
+  "Frederick Adam Wright (1869–1946), Professor of Classics at Birkbeck College, University of London, translated the complete extant collection with an introduction and notes for Routledge's prestigious Broadway Translations series in 1922 (co-published in New York by E. P. Dutton & Co.). Wright followed M. A. Schepers's definitive 1905 Teubner critical edition, rendering the witty character names into expressive English equivalents while preserving the charm, dramatic monologues, and classical allusions of the original Greek."
+]
+
+[[correspondents]]
+name = "Alciphron"
+printed = ["Alciphron"]
+
+[[correspondents]]
+name = "Frederick Adam Wright"
+printed = ["F. A. W.", "F. A. Wright", "Wright"]
+
+[[correspondents]]
+name = "Phryne"
+printed = ["Phryne"]
+
+[[correspondents]]
+name = "Praxiteles"
+printed = ["Praxiteles"]
+
+[[correspondents]]
+name = "Menander"
+printed = ["Menander"]
+
+[[correspondents]]
+name = "Glycera"
+printed = ["Glycera"]
+
+[[correspondents]]
+name = "Bacchis"
+printed = ["Bacchis"]
+
+[[correspondents]]
+name = "Thais"
+printed = ["Thais"]
+
+[[people]]
+name = "Alciphron"
+dates = "fl. 2nd or 3rd century A.D."
+bio = "Greek rhetorician and epistolary stylist whose fictional letters vividly depict the everyday world of Attic fishermen, rustic farmers, witty parasites, and famous courtesans."
+wikipedia = "https://en.wikipedia.org/wiki/Alciphron"
+
+[[people]]
+name = "Frederick Adam Wright"
+dates = "1869–1946"
+bio = "English classical scholar and translator, Professor of Classics at Birkbeck College, University of London, who translated numerous Greek and Latin authors and edited the Broadway Translations series."
+wikipedia = "https://en.wikipedia.org/wiki/Frederick_Adam_Wright"
+
+[[people]]
+name = "Sir George Stuart Robertson"
+dates = "1872–1967"
+bio = "British barrister, classical scholar, and Olympic athlete to whom F. A. Wright dedicated this translation with an opening poem (scan leaf 13)."
+wikipedia = "https://en.wikipedia.org/wiki/George_S._Robertson"
+
+[[people]]
+name = "Phryne"
+dates = "c. 371–after 330 B.C."
+bio = "Celebrated ancient Athenian courtesan (hetaira), muse and mistress of Praxiteles, who is the sender of Letter I in the Courtesans section (scan leaf 183)."
+wikipedia = "https://en.wikipedia.org/wiki/Phryne"
+
+[[people]]
+name = "Praxiteles"
+dates = "fl. 4th century B.C."
+bio = "Renowned Athenian master sculptor who fashioned the Aphrodite of Cnidus and was addressed by Phryne in Alciphron's courtesan correspondence."
+wikipedia = "https://en.wikipedia.org/wiki/Praxiteles"
+
+[[people]]
+name = "Menander"
+dates = "c. 342/41–c. 290 B.C."
+bio = "Chief dramatist of Athenian New Comedy, whose fictional epistolary romance with Glycera forms the centerpiece of Alciphron's Courtesans."
+wikipedia = "https://en.wikipedia.org/wiki/Menander"
+
+[[people]]
+name = "Glycera"
+dates = "fl. late 4th century B.C."
+bio = "Athenian courtesan and companion of Menander, portrayed in Alciphron's correspondence declining an invitation from King Ptolemy of Egypt to remain in Athens."
+
+[[links]]
+label = "Alciphron on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Alciphron"
+
+[[links]]
+label = "Alciphron Letters on Perseus Digital Library"
+url = "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0008"
+
+[[links]]
+label = "F. A. Wright on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Frederick_Adam_Wright"

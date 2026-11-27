@@ -1,0 +1,110 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Oxford University Press"  # title page (scan leaf 9): "OXFORD UNIVERSITY PRESS / LONDON: HUMPHREY MILFORD / 1926"; imprint leaf (scan leaf 10): "Printed in England / At the OXFORD UNIVERSITY PRESS / By John Johnson / Printer to the University"
+
+[about]
+paragraphs = [
+  "Synesius of Cyrene (c. 373–c. 414 A.D.)—patrician landowner, Neoplatonist philosopher, devoted disciple of Hypatia, and later bishop of Ptolemais in the Libyan Pentapolis—left one of the most intimate, varied, and historically precious epistolary corpora of late antiquity. Spanning philosophical reflections, passionate defenses of his Libyan homeland against nomadic Ausurian raiders, public letters of church discipline, and affectionate personal correspondence, these 159 surviving letters offer an unmatched firsthand window into the intellectual and political world of fourth- and fifth-century Greek culture.",
+  "Augustine FitzGerald (1862–1930) produced this landmark first complete English translation of Synesius's letters, published by Humphrey Milford at the Oxford University Press in 1926. Transcribed directly from the 1926 OUP edition, this Paper Lanterns edition preserves FitzGerald's historical introduction, analytical notes citing Druon, Crawford, Petavius, and Hercher, and his verbatim renderings of classical Greek and Latin quotations, period spelling, and epistolary layout."
+]
+
+[[correspondents]]
+name = "Synesius of Cyrene"
+printed = ["Synesius", "Synesius of Cyrene"]
+
+[[correspondents]]
+name = "Augustine FitzGerald"
+printed = ["Augustine FitzGerald", "FitzGerald", "A. F."]
+
+[[correspondents]]
+name = "Hypatia"
+printed = ["Hypatia", "To the Philosopher (Hypatia)", "To the Philosopher", "The Philosopher"]
+
+[[correspondents]]
+name = "Evoptius"
+printed = ["Evoptius", "To his Brother", "To his Brother Evoptius"]
+
+[[correspondents]]
+name = "Herculian"
+printed = ["Herculian", "To Herculian"]
+
+[[correspondents]]
+name = "Olympius"
+printed = ["Olympius", "To Olympius"]
+
+[[correspondents]]
+name = "Pylaemenes"
+printed = ["Pylaemenes", "To Pylaemenes"]
+
+[[correspondents]]
+name = "Theophilus"
+printed = ["Theophilus", "To the Patriarch", "To the Bishop of Alexandria"]
+
+[[correspondents]]
+name = "Anysius"
+printed = ["Anysius", "To Anysius"]
+
+[[correspondents]]
+name = "Anastasius"
+printed = ["Anastasius", "To Anastasius"]
+
+[[correspondents]]
+name = "Pentadius"
+printed = ["Pentadius", "To Pentadius"]
+
+[[correspondents]]
+name = "Simplicius"
+printed = ["Simplicius", "To Simplicius"]
+
+[[people]]
+name = "Synesius of Cyrene"
+dates = "c. 373–c. 414"
+bio = "Greek philosopher, pupil of Hypatia of Alexandria, and bishop of Ptolemais in Cyrenaica, whose extant letters, hymns, and treatises blend Neoplatonic philosophy with vivid depictions of late Roman provincial life."
+wikipedia = "https://en.wikipedia.org/wiki/Synesius"
+wikisource = "https://en.wikisource.org/wiki/Author:Synesius_of_Cyrene"
+
+[[people]]
+name = "Augustine FitzGerald"
+dates = "1862–1930"
+bio = "Irish classical scholar and translator who produced the first complete English translations of the Letters and the Essays and Hymns of Synesius of Cyrene for the Oxford University Press."
+wikipedia = "https://en.wikipedia.org/wiki/Augustine_FitzGerald"
+
+[[people]]
+name = "Hypatia"
+dates = "c. 360–415"
+bio = "Celebrated Neoplatonist philosopher, astronomer, and mathematician at Alexandria, teacher and lifelong friend of Synesius, who addressed seven of his most famous letters to her."
+wikipedia = "https://en.wikipedia.org/wiki/Hypatia"
+
+[[people]]
+name = "Theophilus of Alexandria"
+dates = "d. 412"
+bio = "Patriarch of Alexandria (385–412) who consecrated Synesius as metropolitan bishop of Ptolemais and was addressed by him on church administration and pastoral discipline."
+wikipedia = "https://en.wikipedia.org/wiki/Patriarch_Theophilus_of_Alexandria"
+
+[[people]]
+name = "Evoptius of Cyrene"
+dates = "fl. late 4th–early 5th century"
+bio = "Synesius' elder brother and most frequent correspondent, recipient of extensive letters concerning the defence of Cyrene, family affairs, and philosophical contemplation."
+
+[[people]]
+name = "Pylaemenes of Heraclea"
+dates = "fl. early 5th century"
+bio = "Constantinopolitan advocate and close intellectual friend of Synesius, whom Synesius met during his three-year diplomatic embassy to the imperial court of Arcadius."
+
+[[links]]
+label = "Synesius on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Synesius"
+
+[[links]]
+label = "Synesius of Cyrene on Wikisource"
+url = "https://en.wikisource.org/wiki/Author:Synesius_of_Cyrene"
+
+[[links]]
+label = "Hypatia on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Hypatia"
+
+[[links]]
+label = "Theophilus of Alexandria on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Patriarch_Theophilus_of_Alexandria"

@@ -1,0 +1,21 @@
+[book]
+book_id = "synesius-letters-1926"
+title = "The Letters of Synesius of Cyrene"
+author_or_editor = "Synesius of Cyrene; Augustine Fitzgerald (tr.)"
+authors = ["Synesius of Cyrene", "Augustine Fitzgerald (tr.)"]
+publication_year = 1926
+subtitle = "Translated into English with Introduction and Notes"
+imprint = "London: Humphrey Milford, Oxford University Press, 1926"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "bwb_C0-AUD-889"
+source_pdf = "sources/bwb_C0-AUD-889/bwb_C0-AUD-889.originals.pdf"
+source_pdf_sha256 = "6b0a7bff253693a5a3c8192db40807366f705df6199fa726df73ddcb0eda6bed"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

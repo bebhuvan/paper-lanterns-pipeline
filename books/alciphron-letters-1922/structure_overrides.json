@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "alciphron-letters-1922",
+  "notes": "Forbid false unit split inside Introduction at p0029-b0004 (embedded Aristaenetus I. 5 excerpt).",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 29,
+      "block_id": "p0029-b0004",
+      "bbox_y0": 265.0,
+      "anchor_text_prefix": "Alciphron to Lucian",
+      "source": "human"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}
