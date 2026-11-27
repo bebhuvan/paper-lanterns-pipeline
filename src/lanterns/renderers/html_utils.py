@@ -376,6 +376,7 @@ def render_inline_html(
     cascading: bool = False,
     epub: bool = False,
     allow_legacy_sup: bool = True,
+    line_break_sep: str = "<br />\n",
 ) -> str:
     """Convert constrained `tagged_text` into valid XHTML/HTML5 with bidirectional `#fnref` and folio links."""
     registry = ref_registry if ref_registry is not None else {}
@@ -402,7 +403,7 @@ def render_inline_html(
     ]
     if cascading and is_multi:
         rendered = [f'<span class="cascade-line cascade-step-{min(5, i)}">{s}</span>' for i, s in enumerate(rendered)]
-    return "<br />\n".join(rendered)
+    return line_break_sep.join(rendered)
 
 
 def block_css_classes(block: BlockIR) -> str:
@@ -816,6 +817,9 @@ def _compute_heading_level(block: BlockIR, heading_base: int, max_heading_level:
     return min(6, max(2, min(raw, max_heading_level)))
 
 
+_LINE_BREAK_SEP: dict[str, str] = {"verse": "<br />"}
+
+
 def render_single_block_html(
     block: BlockIR,
     *,
@@ -854,6 +858,7 @@ def render_single_block_html(
         cascading=(block.alignment == "cascading"),
         epub=epub,
         allow_legacy_sup=allow_legacy_sup,
+        line_break_sep=_LINE_BREAK_SEP.get(block.type, "<br />\n"),
     )
     if block.type == "ornamental_break":
         return f'<div id="{bid}" class="{cls}" role="separator">{inner.strip() or "* * *"}</div>'
@@ -1421,9 +1426,11 @@ def render_footnotes_apparatus_html(
             else ""
         )
         refs = ref_registry.get(fn.footnote_id) or []
+        lbl_attr = html.escape(fn.label or "*", quote=True)
         backlinks = "".join(
             f' <a class="fn-backlink" role="doc-backlink" href="#{html.escape(r, quote=True)}" '
-            f'aria-label="Return to citation {i}">↩{f"<sup>{i}</sup>" if len(refs) > 1 else ""}</a>'
+            f'aria-label="Return to note {lbl_attr}{f", citation {i}" if len(refs) > 1 else ""}">↩'
+            f'{f"<sup>{i}</sup>" if len(refs) > 1 else ""}</a>'
             for i, r in enumerate(refs, start=1)
         )
         p_tags: list[str] = []
@@ -1554,6 +1561,13 @@ a:hover { color: var(--ink-primary); }
   padding-top: 1.2rem;
   border-top: 1px solid var(--rule-hairline);
 }
+.letter-unit .block-letter-header,
+.block-letter-header + .block-letter-header {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0.45rem;
+}
+.letter-unit .block-letter-header:first-of-type { margin-top: 0.6rem; }
 .block-dateline {
   font-variant-numeric: oldstyle-nums;
   color: var(--ink-secondary);
@@ -1646,6 +1660,7 @@ a:hover { color: var(--ink-primary); }
 .align-center { text-align: center; }
 .align-right { text-align: right; margin-left: auto; }
 .align-indented { padding-left: 2.4rem; }
+.block-body.align-indented, .block-editorial.align-indented { padding-left: 0; text-indent: 1.5em; }
 .align-inline { display: inline; margin-right: 0.6rem; }
 .align-cascading { text-align: left; }
 .align-cascading .cascade-line { display: inline-block; }
@@ -1993,10 +2008,17 @@ body {
   letter-spacing: 0.03em;
   margin: 1.8em 0 0.65em;
   padding-top: 0.95em;
-  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  border-top: 1px solid rgba(128, 128, 128, 0.55);
   break-after: avoid;
   page-break-after: avoid;
 }
+.letter-unit .block-letter-header,
+.block-letter-header + .block-letter-header {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0.4em;
+}
+.letter-unit .block-letter-header:first-of-type { margin-top: 0.6em; }
 .block-dateline { font-variant-numeric: oldstyle-nums; opacity: 0.88; margin: 0.4em 0 0.75em; }
 .block-salutation { margin: 0.55em 0 0.7em; break-after: avoid; page-break-after: avoid; }
 .block-body, .block-editorial {
@@ -2016,7 +2038,7 @@ body {
 .block-blockquote, .block-epigraph, .unit-letter-excerpt, .enclosure-span {
   margin: 1em 1.4em;
   padding-left: 0.9em;
-  border-left: 2px solid rgba(128, 128, 128, 0.35);
+  border-left: 2px solid rgba(128, 128, 128, 0.55);
 }
 .block-verse {
   margin: 1em 1.6em;
@@ -2032,12 +2054,12 @@ body {
 .block-postscript {
   margin-top: 0.9em;
   padding-top: 0.5em;
-  border-top: 1px dashed rgba(128, 128, 128, 0.35);
+  border-top: 1px dashed rgba(128, 128, 128, 0.55);
 }
 .block-address {
   margin: 0.8em 0 1.15em;
   padding: 0.55em 0.9em;
-  border: 1px solid rgba(128, 128, 128, 0.32);
+  border: 1px solid rgba(128, 128, 128, 0.55);
 }
 .block-ornamental-break { text-align: center; letter-spacing: 0.35em; opacity: 0.75; margin: 1.5em 0; }
 .block-margin-note {
@@ -2045,12 +2067,12 @@ body {
   line-height: 1.4;
   opacity: 0.82;
   padding: 0.2em 0.55em;
-  border-left: 2px solid rgba(128, 128, 128, 0.35);
+  border-left: 2px solid rgba(128, 128, 128, 0.55);
   margin: 0.35em 0 0.65em;
 }
 .block-margin-note.margin-right {
   border-left: none;
-  border-right: 2px solid rgba(128, 128, 128, 0.35);
+  border-right: 2px solid rgba(128, 128, 128, 0.55);
   text-align: right;
 }
 
@@ -2058,6 +2080,7 @@ body {
 .align-center { text-align: center; }
 .align-right { text-align: right; }
 .align-indented { padding-left: 2em; }
+.block-body.align-indented, .block-editorial.align-indented { padding-left: 0; text-indent: 1.5em; }
 .align-inline { display: inline; margin-right: 0.5em; }
 .align-cascading { text-align: left; }
 .align-cascading .cascade-line { display: inline-block; }
@@ -2084,7 +2107,7 @@ body {
 .archival-table { width: 100%; border-collapse: collapse; font-size: 0.94em; }
 .archival-table th, .archival-table td {
   padding: 0.4em 0.55em;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.28);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.55);
   text-align: left;
   vertical-align: top;
 }
@@ -2093,7 +2116,7 @@ body {
   font-weight: 600;
 }
 
-.letter-unit { margin: 2em 0; padding-bottom: 1.2em; border-bottom: 1px solid rgba(128, 128, 128, 0.28); }
+.letter-unit { margin: 2em 0; padding-bottom: 1.2em; border-bottom: 1px solid rgba(128, 128, 128, 0.55); }
 .fn-ref a { font-size: 0.78em; font-weight: 600; text-decoration: none; }
 .apparatus-notes { margin-top: 2.4em; padding-top: 1.1em; border-top: 1px solid currentColor; font-size: 0.92em; }
 .fn-item { margin-bottom: 0.6em; }

@@ -67,12 +67,15 @@ def md_render_table_group(
         out.append(f"**{cap_md}**\n")
         idx += 1
     rows: list[list[str]] = []
+    row_roles: list[str] = []
     first_row_role: str | None = None
     pending: dict[int, int] = {}
     while idx < len(blocks) and blocks[idx].type == "table_row":
         rblk = blocks[idx]
+        role = rblk.table_role or "data"
         if first_row_role is None:
-            first_row_role = rblk.table_role or "data"
+            first_row_role = role
+        row_roles.append(role)
         cell_specs = (
             [(c.text, max(1, c.colspan), max(1, c.rowspan)) for c in rblk.cells]
             if rblk.cells
@@ -99,12 +102,22 @@ def md_render_table_group(
         rows.append(row)
         idx += 1
     if rows:
+        if len(rows) == 1 and first_row_role == "header":
+            label = " — ".join(c for c in rows[0] if c)
+            if label:
+                out.extend([f"**{label}**", ""])
+            return out, idx
         width = max(len(r) for r in rows)
         padded = [r + [""] * (width - len(r)) for r in rows]
         sep = "| " + " | ".join("---" for _ in range(width)) + " |"
         if first_row_role == "header":
-            out.extend(["| " + " | ".join(padded[0]) + " |", sep])
-            out.extend("| " + " | ".join(r) + " |" for r in padded[1:])
+            hdr_row = padded[0]
+            out.extend(["| " + " | ".join(hdr_row) + " |", sep])
+            out.extend(
+                "| " + " | ".join(r) + " |"
+                for r_idx, r in enumerate(padded[1:], start=1)
+                if not (row_roles[r_idx] == "header" and r == hdr_row)
+            )
         else:
             blank_hdr = "| " + " | ".join("" for _ in range(width)) + " |"
             out.extend([blank_hdr, sep])
@@ -145,6 +158,10 @@ def _render_md_single_block(
     if blk.type in _PLATE_MD_LABELS and not FNREF_TAG_RE.sub("", blk.tagged_text).strip():
         return f"*[{_PLATE_MD_LABELS[blk.type]}, p. {blk.printed_folio or blk.page_number}]*{txt.strip()}\n"
     prefix = _md_block_prefix(blk, heading_base=heading_base, letter_header_level=letter_header_level)
+    if blk.alignment == "cascading" and "\n" in txt:
+        casc_lines = [ln.strip() for ln in txt.split("\n") if ln.strip()]
+        txt = "\n".join(f"{'\u00a0' * (4 * min(5, i))}{ln}" for i, ln in enumerate(casc_lines))
+        return format_markdown_block(txt, prefix, preserve_line_breaks=True)
     return format_markdown_block(
         txt,
         prefix,

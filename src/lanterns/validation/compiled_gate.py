@@ -12,6 +12,7 @@ import posixpath
 import re
 import shutil
 import subprocess
+import tomllib
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
@@ -26,6 +27,7 @@ _LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):|&lt;/?(?:i|b|s
 _HUGO_JSON_LEAK_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):|&lt;/?(?:i|b|sc|fnref|sup|sub|unclear)&gt;|\\\\n")
 _UNSAFE_DOM_SINK_RE = re.compile(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b")
 _PROOFING_HASH_RE = re.compile(r"^(?:page|leaf|p)-?\d+$")
+_CYRILLIC_CHAR_RE = re.compile(r"[\u0400-\u04FF]")
 _EXTERNAL_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:")
 _XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
 _EPUB_TYPE_ATTR = "{http://www.idpf.org/2007/ops}type"
@@ -902,6 +904,31 @@ def _resolve_strict_standards_flag(
     return False
 
 
+def _check_undeclared_cyrillic(root: Path, ast: CollectionAST | None, errors: list[dict[str, Any]]) -> None:
+    if ast is None or ast.language.casefold().startswith("ru"):
+        return
+    book_toml = next(
+        (cand for cand in (root.parents[2] / "books" / ast.book_id / "book.toml", _REPO_ROOT / "books" / ast.book_id / "book.toml") if cand.is_file()),
+        None,
+    )
+    if book_toml is None:
+        return
+    meta = tomllib.loads(book_toml.read_text(encoding="utf-8")).get("book") or {}
+    decl = {str(s).strip().casefold() for s in (meta.get("declared_scripts") or ()) if str(s).strip()}
+    if "cyrl" in decl or "cyrillic" in decl:
+        return
+    for md_p in sorted((root / "markdown").glob("*.md")):
+        if m := _CYRILLIC_CHAR_RE.search(md_p.read_text(encoding="utf-8")):
+            _record_err(
+                errors,
+                "markdown",
+                "undeclared_cyrillic_homoglyph",
+                f"Undeclared Cyrillic character {m.group(0)!r} (U+{ord(m.group(0)):04X}) in {md_p.name}",
+                f"markdown/{md_p.name}",
+            )
+            return
+
+
 def validate_compiled_edition(
     library_book_dir: str | Path,
     ast: CollectionAST | None = None,
@@ -926,6 +953,7 @@ def validate_compiled_edition(
     _validate_epub_edition(root, strict_active, run_external_tools, errors)
     _validate_markdown_edition(root, ast, errors)
     cmif_telemetry = _validate_tei_edition(root, ast, strict_active, run_external_tools, errors)
+    _check_undeclared_cyrillic(root, ast, errors)
     if validate_hugo:
         _validate_hugo_edition(root, ast, errors, require_hugo=require_hugo)
     if require_proofing:

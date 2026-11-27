@@ -50,7 +50,7 @@ from lanterns.renderers.html_utils import (
 HUGO_RENDERER_VERSION = "1.0.0"
 SCAN_URL_BASE = "https://archive.org/download"
 
-_ISO_DATE_RE = re.compile(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?")
+_ISO_DATE_RE = re.compile(r"(-?)(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?")
 _MONTH_NAMES = (
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
@@ -99,7 +99,7 @@ class HugoEditionMeta:
 
 
 def format_letter_date(date_iso: str | None) -> dict[str, str]:
-    """Return `{iso, display, short}` for full or partial ISO dates; empty strings when undated."""
+    """Return `{iso, display, short}` for full or partial ISO dates (incl. B.C. `-YYYY`); empty strings when undated."""
     if not date_iso:
         return {"iso": "", "display": "", "short": ""}
     clean = date_iso.strip()
@@ -108,16 +108,17 @@ def format_letter_date(date_iso: str | None) -> dict[str, str]:
     m = _ISO_DATE_RE.fullmatch(clean)
     if m is None:
         raise HugoRenderError(f"Letter date {date_iso!r} is not ISO 8601 (YYYY, YYYY-MM or YYYY-MM-DD)")
-    year, month, day = m.group(1), m.group(2), m.group(3)
+    sign, year_digits, month, day = m.group(1), m.group(2), m.group(3), m.group(4)
+    display_year = f"{1 + int(year_digits)} B.C." if sign == "-" else year_digits
     if month is None:
-        return {"iso": year, "display": year, "short": year}
+        return {"iso": m.group(0), "display": display_year, "short": display_year}
     mi = int(month) - 1
     head = f"{int(day)} " if day else ""
     short_head = f"{int(day)} · " if day else ""
     return {
         "iso": m.group(0),
-        "display": f"{head}{_MONTH_NAMES[mi]} {year}",
-        "short": f"{short_head}{_ROMAN_MONTHS[mi]} · {year}",
+        "display": f"{head}{_MONTH_NAMES[mi]} {display_year}",
+        "short": f"{short_head}{_ROMAN_MONTHS[mi]} · {display_year}",
     }
 
 

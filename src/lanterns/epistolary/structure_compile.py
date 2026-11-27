@@ -289,7 +289,7 @@ def _apply_override_directives(
         merged = {**fs, "start_idx": s_i}
         if base := ai_by_start.get(s_i):
             for key in ("senders", "recipients", "place", "date_raw", "date_iso", "label", "title", "children"):
-                if not merged.get(key) and base.get(key):
+                if key not in fs and base.get(key):
                     merged[key] = base[key]
         forced_specs.append(merged)
     filtered = [

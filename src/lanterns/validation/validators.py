@@ -27,6 +27,8 @@ from lanterns.extraction.normalize import repair_transposed_page_bboxes
 
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x80-\x9f]")
 _PUA_CHAR_RE = re.compile(r"[\ue000-\uf8ff]")
+_CYRILLIC_CHAR_RE = re.compile(r"[\u0400-\u04FF]")
+_MIXED_I_DIGIT_RE = re.compile(r"\b(?:I\d{1,3}|\d{1,3}I)\b")
 _SCANLINE_LEAK_RE = re.compile(r"\[L\d{2,3}\]")
 _LITERAL_ESCAPED_NEWLINE_RE = re.compile(r"\\n")
 _FOLIO_PREFIX_RE = re.compile(r"^\[p\.\s+[^\]]+\]\s*")
@@ -1255,10 +1257,96 @@ def _check_reading_order_and_columns(ast: CollectionAST, human_confirmed: set[st
     return findings
 
 
+def _check_undeclared_cyrillic_blocks(
+    ast: CollectionAST,
+    confirmed: set[str],
+    declared_scripts: list[str] | tuple[str, ...] | set[str] | None,
+) -> list[ValidationFinding]:
+    decl = {str(s).strip().casefold() for s in (declared_scripts or ()) if str(s).strip()}
+    if "cyrl" in decl or "cyrillic" in decl or ast.language.casefold().startswith("ru"):
+        return []
+    findings: list[ValidationFinding] = []
+    for page in ast.pages:
+        if page.failed_closed:
+            continue
+        for blk in page.blocks:
+            if blk.type in FURNITURE_BLOCK_TYPES:
+                continue
+            if m := _CYRILLIC_CHAR_RE.search(blk.plain_text):
+                findings.append(
+                    ValidationFinding(
+                        code="undeclared_cyrillic_homoglyph",
+                        severity="info" if blk.block_id in confirmed else "warning",
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Undeclared Cyrillic character {m.group(0)!r} (U+{ord(m.group(0)):04X}) in block {blk.block_id}.",
+                        evidence={"char": m.group(0)},
+                    )
+                )
+    return findings
+
+
+def _check_wave1_block_and_unit_gates(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    findings: list[ValidationFinding] = []
+    for page in ast.pages:
+        if page.failed_closed:
+            continue
+        for blk in page.blocks:
+            sev = "info" if blk.block_id in confirmed else "warning"
+            if blk.type == "table_row" and (
+                any(c.text.count("\n") >= 4 for c in (blk.cells or ())) or blk.tagged_text.count("\n") >= 4
+            ):
+                findings.append(
+                    ValidationFinding(
+                        code="collapsed_multiline_table_cell",
+                        severity=sev,
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Table row {blk.block_id} embeds >=4 newlines inside cell(s); verify against scan.",
+                    )
+                )
+            if blk.type in {"letter_header", "heading", "table_row"} and (m := _MIXED_I_DIGIT_RE.search(blk.plain_text)):
+                findings.append(
+                    ValidationFinding(
+                        code="mixed_roman_arabic_numeral",
+                        severity=sev,
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Mixed Roman/Arabic token {m.group(0)!r} in {blk.block_id}; check serif '1' vs 'I'.",
+                        evidence={"token": m.group(0)},
+                    )
+                )
+            if blk.type == "footnote" and "<fnref>" in blk.tagged_text:
+                findings.append(
+                    ValidationFinding(
+                        code="fnref_inside_footnote_body",
+                        severity=sev,
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Footnote block {blk.block_id} contains <fnref> inside its body.",
+                    )
+                )
+    for lu in ast.letters:
+        non_furn = [b for b in lu.blocks if b.type not in FURNITURE_BLOCK_TYPES]
+        if non_furn and non_furn[-1].type == "letter_header" and non_furn[-1].epistolary_transition == "starts_new_letter":
+            findings.append(
+                ValidationFinding(
+                    code="trailing_letter_header_in_unit",
+                    severity="info" if non_furn[-1].block_id in confirmed else "warning",
+                    page_number=non_furn[-1].page_number,
+                    block_id=non_furn[-1].block_id,
+                    letter_id=lu.letter_id,
+                    message=f"Letter {lu.letter_id} ends with severed letter_header {non_furn[-1].block_id}.",
+                )
+            )
+    return findings
+
+
 def run_ast_validators(
     ast: CollectionAST,
     *,
     proof_ledger: dict[str, Any] | None = None,
+    declared_scripts: list[str] | tuple[str, ...] | set[str] | None = None,
 ) -> list[ValidationFinding]:
     """Run all two-tier archival validators on `ast`, updating `ast.findings` in place."""
     human_confirmed = _collect_confirmed_block_ids(ast, proof_ledger, human_only=True)
@@ -1287,6 +1375,8 @@ def run_ast_validators(
     findings.extend(_check_layout_and_empty_blocks(ast, human_confirmed))
     findings.extend(_check_cross_type_dangling_hyphen_seams(ast, human_confirmed))
     findings.extend(_check_reading_order_and_columns(ast, human_confirmed))
+    findings.extend(_check_undeclared_cyrillic_blocks(ast, human_confirmed, declared_scripts))
+    findings.extend(_check_wave1_block_and_unit_gates(ast, human_confirmed))
     preserved = [f for f in (ast.findings or ()) if f.code in _COMPILER_PRESERVED_FINDING_CODES]
     findings.extend(preserved)
     seen_keys: set[tuple[Any, ...]] = set()

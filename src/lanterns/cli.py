@@ -226,7 +226,7 @@ def _cmd_compile(args: argparse.Namespace, repo: RepoPaths) -> int:
         repo_root=repo.root,
         proof_ledger=proof_ledger,
     )
-    findings = run_ast_validators(ast, proof_ledger=proof_ledger)
+    findings = run_ast_validators(ast, proof_ledger=proof_ledger, declared_scripts=book.declared_scripts)
     ast = ast.model_copy(update={"findings": findings})
     prelim_rubric = score_collection_rubric(ast, proof_ledger=proof_ledger, compiled_gate_result=None)
     ast = ast.model_copy(update={"rubric": prelim_rubric})
