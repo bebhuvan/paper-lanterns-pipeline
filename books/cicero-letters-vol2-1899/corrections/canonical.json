@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "cicero-letters-vol2-1899",
-  "created_at": "2026-11-27T15:22:03.746741+00:00",
+  "created_at": "2026-11-27T16:27:47.625657+00:00",
   "corrections": [
     {
       "correction_id": "cic-c001",
@@ -231,6 +231,162 @@
       "source": "machine",
       "note": "Fix running header Arabic folio I22 -> 122 against page_0146.png.",
       "created_at": "2026-11-27T15:15:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c001",
+      "page_number": 40,
+      "block_id": "p0040-b0003",
+      "anchor_text": "B.C. 51, Æt.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>B.C.</sc> 51, <sc>Æt.</sc> 55",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved running header age 55 via bwb_O8-CGP-932_2 leaf 42 (p. 16).",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c002",
+      "page_number": 40,
+      "block_id": "p0040-b0004",
+      "anchor_text": "packet contains all the decrees",
+      "op": "set_text",
+      "replacement_tagged_text": "them: for the packet contains all the decrees of the senate, edicts, gossip, and reports. If this specimen does not meet your wishes, let me know, that I may not spend money only to bore you. If anything of unusual importance occurs in public business, which these clerks cannot easily get at, I will myself carefully write you an account of how it was done, what was thought of it, and what is expected to be its result. For the present there is nothing which causes much anticipation. For those rumours as to the admission of the Transpadani to the <i>comitia</i> died out after reaching Cumæ:<fnref>1</fnref> when I got to Rome I didn't find that there was the slightest whisper about it. Besides, Marcellus has not as yet brought before the senate the subject of a successor to the Gallic provinces,<fnref>2</fnref> and has (as he told me himself) postponed the motion to the 1st of June. He has gone far to bring up again the talk about him which was prevalent when we were in Rome.<fnref>3</fnref> But pray if, as you wished to do, you have found Pompey at home,<fnref>4</fnref> write me a full account of what you thought of him, what he said to you, and what wishes he professed to entertain—for he is accustomed to think one thing and say another, and yet is not clever enough to conceal his real aims. As to Cæsar, there are frequent and rather ugly reports—at any rate, people keep arriving with mysterious whispers: one says that he has lost his cavalry, which, in my opinion, is without doubt an invention: another says that the seventh legion has had a drubbing, that he himself is besieged among the Bellovaci,<fnref>5</fnref> and cut off from",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Collated gutter-damaged p. 16 against bwb_O8-CGP-932_2 leaf 42: corrected 'and to bore' -> 'only to bore' and removed hallucinated 'and' before 'when I got to Rome'.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c003",
+      "page_number": 40,
+      "block_id": "p0040-b0006",
+      "anchor_text": "ten years' government of this province",
+      "op": "set_text",
+      "replacement_tagged_text": "Cæsar's ten years' government of this province would be over in March, <sc>B.C.</sc> 48; but if he was to stand for the consulship for that year in the usual way, he must come home in July, <sc>B.C.</sc> 49. Cæsar maintained that by the clause in Pompey's law he was authorized to stay in his province and be elected in his absence, and so would only return to Rome at the end of <sc>B.C.</sc> 49 to take up his consulship. Thus he complains that a resolution of the senate compelling him to come home in July, <sc>B.C.</sc> 49, would deprive him \"of a six months' <i>imperium</i> bestowed on him by the people\" (Cæs. <i>B. C.</i> i. 9).",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved 'would be over' via bwb_O8-CGP-932_2 leaf 42 (p. 16).",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c004",
+      "page_number": 41,
+      "block_id": "p0041-b0002",
+      "anchor_text": "open secrets among the small clique",
+      "op": "set_text",
+      "replacement_tagged_text": "his main army. But neither is there anything known for certain as yet, nor are even these uncertain rumours publicly bruited abroad after all—they are mentioned as open secrets among the small clique with which you are acquainted ; but Domitius, with his finger on his lips, hints at them. On the 24th of May, the <i>quidnuncs</i> of the rostra, confound them ! spread a loud report that you had been assassinated on your journey by Q. Pompeius.<fnref>1</fnref> Since I happened to know that Q. Pompeius was dieting himself<fnref>2</fnref> at Bauli, and was fasting to such an extent that I was sorry for him, I was not agitated, and I wished that we might compound by this lie for all dangers that might be threatening you. Your friend Plancus, for his part, is at Ravenna, and though he has been presented with a large <i>douceur</i> by Cæsar, he is neither wealthy nor well set up. Your books on the Republic are in universal vogue.<fnref>3</fnref>",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Collated left-gutter damaged p. 17 against bwb_O8-CGP-932_2 leaf 43: fixed cited->bruited, 1sth->24th, Had->spread, to such an extent, and on->for his part.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c005",
+      "page_number": 42,
+      "block_id": "p0042-b0002",
+      "anchor_text": "received from Rome I am informed",
+      "op": "set_text",
+      "replacement_tagged_text": "that you should give your attention to the following. In a letter received from Rome I am informed that my friend Milo writes to complain of my having ill-treated him in allowing Philotimus to have a share in the purchase of his property. I decided on that measure in accordance with the opinion of C. Duronius,<fnref>1</fnref> whom I had had reason to believe exceedingly friendly to Milo, and whom I knew to be the sort of man you judge him to be. Now his object and mine too was this: first, that the property should remain under our control—lest some outsider, making the purchase at a high price, should deprive him of the slaves, a great number of which he had with him; secondly, that the settlement he had made upon Fausta should be respected.<fnref>2</fnref> There was the farther motive, that we should ourselves have less difficulty than anyone else in saving anything that could be saved. Now I would have you look thoroughly into the whole affair: for I am frequently having letters on it written in exaggerated terms. If he complains, if he writes about it to his friends, and if Fausta takes the same line, as I told Philotimus by word of mouth, and as he undertook to do, I would not have him take part in the purchase against the will of Milo. It would not be in the least worth our while. But if there is nothing in all this, you will decide the matter. Speak with Duronius. I have written also to Camillus and Lamia,<fnref>3</fnref> and the more so because I did not feel confident of your being in Rome. The long and short of the whole thing",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved gutter-rubbed characters on p. 18 via bwb_O8-CGP-932_2 leaf 44.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c006",
+      "page_number": 50,
+      "block_id": "p0050-b0004",
+      "anchor_text": "enduring agonies: so many instances",
+      "op": "set_text",
+      "replacement_tagged_text": "I am enduring agonies: so many instances are occurring every day of ill-temper or insolence, of foolish and senseless behaviour of every kind, both by speech and by refusal to speak. I don't give you details of these things, not because I wish to conceal them from you, but because they are difficult to explain. So you shall admire my self-restraint when I return safe and sound : I am bestowing such pains on the practice of this virtue. Well, enough of this. Though I had nothing in my mind that I intended to write about, because I haven't even the smallest idea as to what you are doing, and in what part of the world you are : nor, by Hercules, have I ever been so completely in the dark about my own affairs, as to what has been done about the debt to Cæsar or Milo's liabilities ; and no one has come, I don't say from my house, but even from Rome, to enlighten me as to what is going on in politics. Wherefore, if there is anything that you know on the subjects which you may suppose that I should wish to know, I shall be very much obliged if you take the trouble to have it transmitted to me. What else is there to say ? Why, nothing except this : Athens has pleased me immensely, at any rate as far as the city itself and all that adorns it are concerned, and the affection of the inhabitants towards you, and what I may call a prepossession in favour of myself : but as to its philosophy—that is very topsy-turvey, if Aristus is supposed to represent it, in whose house I am staying. For your and my friend Xeno I preferred giving up to Quintus, and yet, owing to his proximity, we spend whole days together.<fnref>1</fnref> Pray, as soon as you possibly can, write me word of your plans, and let me know what you are doing, where you are from time to time, especially when you intend being in Rome.",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved 'completely' on p. 26 via bwb_O8-CGP-932_2 leaf 52.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c007",
+      "page_number": 54,
+      "block_id": "p0054-b0005",
+      "anchor_text": "write so often to Rome",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Hallo</sc> write so often to Rome, and not send a single line to you? Well then, hereafter, rather than consent not to send you a letter, if that can be done safely, I will send one that may never reach you. Whatever step can be taken to provide against the prolongation of my government, in the name of fortune, take, so long as you are in town. I can't describe to you the warmth of my longing for the city, or the difficulty I feel in putting up with the boredom of this business.",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Removed hallucinated '<unclear>(Do I)</unclear>'; verified blank damaged/dropped slot in printed ink on bwb_O8-CGP-932_2 leaf 56 (p. 30).",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c008",
+      "page_number": 180,
+      "block_id": "p0180-b0004",
+      "anchor_text": "secured for the publicani even the arrears",
+      "op": "set_text",
+      "replacement_tagged_text": "states, have secured for the <i>publicani</i> even the arrears of the last quinquennium without a murmur from the allies, and have made myself agreeable to private persons from the highest to the lowest, to start for Cilicia on the 15th of May, and, as soon as I have reached the summer quarters and have got the troops established in them, to quit the province in accordance with the senatorial decree. I desire to see you while still ædile ;<fnref>1</fnref> and the city, as well as all my friends, and you among the first, inspire me with extraordinary longing.",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved '15th' on p. 156 via bwb_O8-CGP-932_2 leaf 182.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c009",
+      "page_number": 298,
+      "block_id": "p0298-b0002",
+      "anchor_text": "CICERO'S LETTERS B.C. 49",
+      "op": "set_text",
+      "replacement_tagged_text": "CICERO'S LETTERS B.C. 49, ÆT. 57",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved running header '57' on p. 274 via bwb_O8-CGP-932_2 leaf 300.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c010",
+      "page_number": 300,
+      "block_id": "p0300-b0004",
+      "anchor_text": "opponent is joined by all his forces",
+      "op": "set_text",
+      "replacement_tagged_text": "come here as soon as you can, before our opponent is joined by all his forces. For it is neither possible for the new levies to arrive here quickly, nor, if they had arrived, can it escape your observation how impossible it is to trust men, who are not even acquainted with each other, against veteran legions.<fnref>1</fnref>",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved 'arrived' on p. 276 via bwb_O8-CGP-932_2 leaf 302.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c011",
+      "page_number": 301,
+      "block_id": "p0301-b0006",
+      "anchor_text": "writing to tell me the remarks",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Thank</sc> you all round—both for writing to tell me the remarks you had heard, and for not believing what reflected upon my energy, and, lastly, for letting me know your",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved 'upon my energy' on p. 277 via bwb_O8-CGP-932_2 leaf 303.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c012",
+      "page_number": 360,
+      "block_id": "p0360-b0003",
+      "anchor_text": "contemplated two years ago",
+      "op": "set_text",
+      "replacement_tagged_text": "“ disgraceful ” measure our friend Gnæus had contemplated two years ago : for so long a time past has his mind been set on playing the Sulla and indulging in proscriptions. Then, as I think, after you had written to me again in somewhat more general terms, and I had taken certain expressions of yours as advising me to leave Italy, you warmly disavow any such meaning on the 19th of February. “ I certainly have not indicated in any letter of mine that, if Gnæus quits Italy, you should do so with him : or, if I did so express myself, I was, I don’t say inconsistent, but mad.” In another passage of the same letter you say : “ Nothing is left for him but flight, in which I do not think, and never have thought, that you should share.” This whole question again you discuss in greater detail in a letter of the 22nd of February : “ If M. Lepidus and L. Volcatius stay, I think you should stay also : with the understanding, however, that, if Pompey survives and makes a stand anywhere, you should leave this <i>inferno</i>, and be more content to be beaten in the contest along with him, than reign with Cæsar in the sink of iniquity which will evidently prevail here.” You adduce many arguments to support this opinion. Then at the end you say : “ What if Lepidus and Volcatius depart ? In that case I doubt. So I think you must acquiesce in whatever happens and whatever you have done.” If you had felt doubt before, you have now, at any rate, no hesitation, since those two are still in Italy. Again, when the flight had become an accomplished fact, on the 25th of February : “ Meanwhile, I feel no doubt you had better remain at Formiæ. That will be the most suitable place for waiting to see what turns up.” On the 1st of March, when Pompey had been four days at Brundisium : “ We shall be able to deliberate then no longer, it is true, with quite free hands, but certainly less fatally committed than if you had taken the great plunge in his company.” Then on the 4th of March, though writing briefly, because it was the eve of your attack of ague, you yet use this expression : “ I will write at greater length to-morrow ; however, speaking generally, I will say this—that I do not repent my advice as to your staying, and though with great anxiety, yet, because I think it involves less evil than your starting would do, I abide by my opinion and rejoice that you have stayed.” Moreover,",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved 'had contemplated' on p. 336 via bwb_O8-CGP-932_2 leaf 362.",
+      "created_at": "2026-11-27T16:28:00Z"
+    },
+    {
+      "correction_id": "cic-bwb-c013",
+      "page_number": 361,
+      "block_id": "p0361-b0003",
+      "anchor_text": "fearing that I had been guilty",
+      "op": "set_text",
+      "replacement_tagged_text": "when I was now in great pain, and was fearing that I had been guilty of a base act, on the 5th of March you say: “After all, I am not sorry that you are not with Pompey. Hereafter, if it turns out to be necessary, there will be no difficulty: and at whatever time it takes place, it will be welcome to <i>him</i>. But I speak on the understanding that, if Cæsar goes on as he has begun, and acts with sincerity, moderation, and wisdom, I shall have thoroughly to reconsider the position, and to look with greater care into what is for our advantage to do.” On the 9th of March you say that our friend Peducæus also approves of my having kept quiet; and his opinion has great weight with me. From these expressions in your letters I console myself with the belief that as yet I have done no wrong. Only pray justify your advice. There is no need to do so as far as I am concerned, but I want others to be in the same boat as myself. If I have done nothing wrong in the past, I will maintain the same blamelessness in the future. Only pray continue your exhortations in that direction, and assist me by communicating your thoughts. Nothing has as yet been heard here about Cæsar’s return. For myself, I have got thus much good by writing this letter: I have read through all yours, and have found repose in that.",
+      "reviewer": "bwb-witness-collation",
+      "source": "machine",
+      "note": "Resolved 'now' on p. 337 via bwb_O8-CGP-932_2 leaf 363.",
+      "created_at": "2026-11-27T16:28:00Z"
     }
   ]
 }

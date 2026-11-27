@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "tolstoy-essays-letters-1903",
+  "notes": "Separate chapter XXVI headings (p0377-b0001..b0002) from first excerpt 'Two Views of Life.' (p0377-b0003) verified against source scan p.377 (printed [ 365 ]).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 377,
+        "block_id": "p0377-b0001",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "XXVI",
+        "source": "human"
+      },
+      "kind": "editorial_bridge",
+      "label": "XXVI. THOUGHTS SELECTED FROM PRIVATE LETTERS"
+    },
+    {
+      "anchor": {
+        "page_number": 377,
+        "block_id": "p0377-b0003",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "Two Views of Life.",
+        "source": "human"
+      },
+      "kind": "letter_excerpt",
+      "label": "Two Views of Life."
+    }
+  ]
+}
