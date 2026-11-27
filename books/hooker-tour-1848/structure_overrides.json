@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "hooker-tour-1848",
+  "notes": "Restore the two right-aligned dateline letter starts omitted by Pass 2: Aden, Dec. 19th (p. 47, explicitly referenced on p. 54 as 'My last letter was from Aden') and Sir Laurence Peel's, Garden Reach, Calcutta, Jan. 20th, 1848 (p. 61, signed J. D. H.).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 47,
+        "block_id": "p0047-b0004",
+        "bbox_y0": 209.0,
+        "anchor_text_prefix": "Aden, Dec. 19th.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        { "name": "J. D. Hooker", "kind": "person" }
+      ],
+      "place": "Aden",
+      "date_raw": "Dec. 19th",
+      "date_iso": "1847-12-19"
+    },
+    {
+      "anchor": {
+        "page_number": 61,
+        "block_id": "p0061-b0007",
+        "bbox_y0": 724.0,
+        "anchor_text_prefix": "Sir Laurence Peel's, Garden Reach, Calcutta, Jan. 20th, 1848.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        { "name": "J. D. Hooker", "kind": "person" }
+      ],
+      "place": "Sir Laurence Peel's, Garden Reach, Calcutta",
+      "date_raw": "Jan. 20th, 1848",
+      "date_iso": "1848-01-20"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": "correction-v2",
+  "book_id": "mary-shelley-letters-1918",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "audit-remediation",
+  "generated_by": null,
+  "created_at": "2026-11-26T17:58:07Z",
+  "corrections": [
+    {
+      "correction_id": "ms-c001",
+      "page_number": 11,
+      "block_id": "p0011-b0002",
+      "anchor_text": "LETTERS OF MARY SHELLEY",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Restore page-11 LETTERS OF MARY SHELLEY title from running_header to heading.",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "ms-c002",
+      "page_number": 33,
+      "block_id": "p0033-b0001",
+      "anchor_text": "LETTERS OF MARY SHELLEY",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Restore page-33 LETTERS OF MARY SHELLEY section heading from running_header to heading.",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "ms-c003",
+      "page_number": 179,
+      "block_id": "p0179-b0005",
+      "anchor_text": "There are in James Street here two neighbouring butchers—one is called Venus and",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Retype unheaded postscript below Mary Shelley signature as postscript (verified p.179 scan).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "postscript"
+    },
+    {
+      "correction_id": "ms-c004",
+      "page_number": 179,
+      "block_id": "p0179-b0005",
+      "anchor_text": "There are in James Street here two neighbouring butchers—one is called Venus and",
+      "op": "set_transition",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Clear false starts_new_letter transition on unheaded postscript.",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_transition": "none"
+    },
+    {
+      "correction_id": "ms-c005",
+      "page_number": 179,
+      "block_id": "p0179-b0006",
+      "anchor_text": "I beg your pardon—I meant to have taken special care in writing to you that",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Retype postscript continuation paragraph as postscript.",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "postscript"
+    },
+    {
+      "correction_id": "ms-c006",
+      "page_number": 180,
+      "block_id": "p0180-b0001",
+      "anchor_text": "my y’s were not g’s, but I write in haste and console myself with knowing that t",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Retype postscript continuation onto p.180 as postscript.",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "postscript"
+    }
+  ]
+}

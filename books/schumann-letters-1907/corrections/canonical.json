@@ -65,6 +65,35 @@
       "note": "Clear false starts_new_letter from Letter 129 postscript on page_0310.png.",
       "created_at": "2026-11-19T14:23:21.486723+00:00",
       "replacement_transition": "none"
+    },
+    {
+      "correction_id": "corr-p0234-b0008-total-cells",
+      "page_number": 234,
+      "block_id": "p0234-b0008",
+      "anchor_text": "14,040 talers.",
+      "op": "set_cells",
+      "replacement_cells": [
+        { "text": "" },
+        { "text": "14,040 talers." }
+      ],
+      "reviewer": "native-vision-400ppi-scan-check",
+      "source": "machine",
+      "note": "Align 2-column capital total row ('14,040 talers.') with leading blank stub cell on renders/page_0234.png (folio 206).",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0234-b0010-subheader-colspan",
+      "page_number": 234,
+      "block_id": "p0234-b0010",
+      "anchor_text": "Other sources of yearly income :",
+      "op": "set_cells",
+      "replacement_cells": [
+        { "text": "Other sources of yearly income :", "colspan": 2 }
+      ],
+      "reviewer": "native-vision-400ppi-scan-check",
+      "source": "machine",
+      "note": "Span 'Other sources of yearly income :' subheader across both columns on renders/page_0234.png (folio 206).",
+      "created_at": "2026-11-27T05:10:00+00:00"
     }
   ]
 }

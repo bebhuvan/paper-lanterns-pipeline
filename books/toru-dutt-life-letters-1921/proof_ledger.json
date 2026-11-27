@@ -1,7 +1,7 @@
 {
   "version": "proof-ledger-v2",
   "book_id": "toru-dutt-life-letters-1921",
-  "updated_at": "2026-11-19T15:52:28.339181+00:00",
+  "updated_at": "2026-11-27T05:10:52.202748+00:00",
   "pages": {
     "4": {
       "page_number": 4,
@@ -1385,8 +1385,8 @@
       "p1_verified_at": null,
       "p2_verifier_id": null,
       "p2_verified_at": null,
-      "reviewer": "native-vision-400ppi-scan-check",
-      "verified_at": "2026-11-19T15:52:28.339181+00:00",
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-27T05:10:52.202590+00:00",
       "source_page_sha256": "2ceb5cea40ec570e71db8030f0f9249105d5ab6ffdbd8d62ea8da77ab11d9a2e",
       "page_text_sha256": null,
       "attestation": null,
@@ -1422,8 +1422,7 @@
           "p0391-b0011",
           "p0391-b0012",
           "p0391-b0013"
-        ],
-        "note": "Native-vision scan verification on renders/page_0391.png."
+        ]
       },
       "notes": "Verified on renders/page_0391.png."
     },

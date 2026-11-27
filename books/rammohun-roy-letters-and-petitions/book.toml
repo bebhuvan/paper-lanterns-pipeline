@@ -1,0 +1,21 @@
+[book]
+book_id = "rammohun-roy-letters-and-petitions"
+title = "Letters, Petitions, and Public Addresses of Raja Rammohun Roy"
+author_or_editor = "Raja Rammohun Roy, Jeremy Bentham"
+authors = ["Raja Rammohun Roy", "Jeremy Bentham"]
+publication_year = 1962
+subtitle = "Public-Domain Correspondence and Memorials (1823–1833)"
+imprint = "Calcutta: Sadharan Brahmo Samaj, 1962 (Appendices I–IX)"
+collection = "indian-epistolary-heritage"
+language = "en"
+declared_scripts = ["Latn", "Beng"]
+profile = "indic_and_oriental_epistolary"
+active_run_id = "canonical-hydrogen-v1"
+
+[source]
+archive_id = "lifelettersofraj00coll"
+source_pdf = "sources/lifelettersofraj00coll/lifelettersofraj00coll.originals.pdf"
+source_pdf_sha256 = "4620b19cc15bfc193282b907e21dd86d87a83908bd67cb7985f0704d9943c404"
+
+[extraction]
+profile = "indic_and_oriental_epistolary"

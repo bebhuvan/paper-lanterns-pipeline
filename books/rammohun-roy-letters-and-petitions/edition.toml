@@ -1,0 +1,71 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Sadharan Brahmo Samaj, Calcutta"  # title leaf (scan leaf 9): "Sadharan Brahmo Samaj, 211 Cornwallis Street, Calcutta-6"
+
+[about]
+paragraphs = [
+  "Collected here from the public-domain historical appendices of the 1962 Calcutta edition of Collet's Life and Letters are Raja Rammohun Roy's principal public petitions, constitutional addresses, and late European letters (1823–1833) absent from the 1914 edition. They open in Calcutta with his 1823 Press Regulation memorials to the Supreme Court and King George IV, his celebrated letter to Lord Amherst pleading for chemistry, mathematics, and natural philosophy over scholastic routine, the 1830 congratulatory address to Lord William Bentinck on the abolition of suttee, the Brahmo Samaj Trust Deed, and the petition drafted for Mughal Emperor Akbar II.",
+  "From his final years in England come his complete surviving three-letter exchange with Jeremy Bentham on judicial reform and Panopticon (1828–1831), his April 1833 letter to Robert Dale Owen on religion and social reform, and his December 1831 letters to T. Hyde Villiers and the French Foreign Minister challenging passport barriers and proposing an international parliamentary congress to arbitrate disputes between constitutional states. Only the verbatim public-domain primary documents (1823–1833) are included here; all modern 1962 editorial notes are excluded."
+]
+
+[[correspondents]]
+name = "Raja Rammohun Roy"
+printed = ["Rammohun Roy", "Rammohun Roy.", "R. R.", "Raja Rammohun Roy"]
+
+[[correspondents]]
+name = "Jeremy Bentham"
+printed = ["Bentham", "Jeremy Bentham Esq.", "Jeremy Bentham"]
+
+[[correspondents]]
+name = "Lord Amherst"
+printed = ["Lord Amherst", "Right Hon'ble William Pitt, Lord Amherst"]
+
+[[correspondents]]
+name = "Lord William Bentinck"
+printed = ["Lord William Bentinck"]
+
+[[correspondents]]
+name = "Robert Dale Owen"
+printed = ["Robert Dale Owen"]
+
+[[correspondents]]
+name = "T. Hyde Villiers"
+printed = ["T. Hyde Villiers Esq.", "T. Hyde Villiers"]
+
+[[correspondents]]
+name = "Minister for Foreign Affairs of France (Prince Talleyrand)"
+printed = ["Prince Talleyrand, the Minister for Foreign Affairs, France", "The Minister of Foreign Affairs of France, Paris", "Minister for Foreign Affairs of France"]
+
+[[people]]
+name = "Raja Rammohun Roy"
+dates = "1772–1833"
+bio = "Bengali reformer, constitutional petitioner, and envoy of Emperor Akbar II to London whose public memorials and private letters bridged Calcutta, Westminster, and Paris."
+wikipedia = "https://en.wikipedia.org/wiki/Raja_Ram_Mohan_Roy"
+wikisource = "https://en.wikisource.org/wiki/Author:Raja_Ram_Mohan_Roy"
+
+[[people]]
+name = "Jeremy Bentham"
+dates = "1748–1832"
+bio = "English utilitarian philosopher and jurist who addressed Rammohun Roy as his 'intensely admired and dearly beloved collaborator in the service of mankind' and corresponded with him on Indian judicial reform."
+wikipedia = "https://en.wikipedia.org/wiki/Jeremy_Bentham"
+wikisource = "https://en.wikisource.org/wiki/Author:Jeremy_Bentham"
+
+[[people]]
+name = "Robert Dale Owen"
+dates = "1801–1877"
+bio = "Scottish-American social reformer and legislator, son of Robert Owen, to whom Rammohun Roy wrote from Bedford Square in April 1833 on religion, Locke, Newton, and social reform."
+wikipedia = "https://en.wikipedia.org/wiki/Robert_Dale_Owen"
+
+[[links]]
+label = "Raja Ram Mohan Roy on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Raja_Ram_Mohan_Roy"
+
+[[links]]
+label = "Jeremy Bentham on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Jeremy_Bentham"
+
+[[links]]
+label = "Raja Ram Mohan Roy on Wikisource"
+url = "https://en.wikisource.org/wiki/Author:Raja_Ram_Mohan_Roy"

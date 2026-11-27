@@ -1,0 +1,58 @@
+{
+  "version": "correction-v2",
+  "book_id": "anandabai-joshee-life-letters-1888",
+  "run_id": "canonical-hydrogen-v1",
+  "reviewer": "native-vision-scan-check",
+  "generated_by": "scan-check",
+  "created_at": "2026-11-27T05:10:00+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-p0020-b0007-fnref",
+      "page_number": 20,
+      "block_id": "p0020-b0007",
+      "anchor_text": "26.* If not yourself, whom would you like to be? No one.",
+      "op": "set_text",
+      "replacement_tagged_text": "26.<fnref>*</fnref> If not yourself, whom would you like to be? No one.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Wrap printed '*' callout on question 26 in <fnref>*</fnref> to link to Mrs. Carpenter's shared footnote on p. 20.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0020-b0008-fnref",
+      "page_number": 20,
+      "block_id": "p0020-b0008",
+      "anchor_text": "27.* What is your idea of happiness? Faith in God.",
+      "op": "set_text",
+      "replacement_tagged_text": "27.<fnref>*</fnref> What is your idea of happiness? Faith in God.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Wrap printed '*' callout on question 27 in <fnref>*</fnref> to link to Mrs. Carpenter's shared footnote on p. 20.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0020-b0009-fnref",
+      "page_number": 20,
+      "block_id": "p0020-b0009",
+      "anchor_text": "28.* What is your idea of misery? To follow one’s own will.",
+      "op": "set_text",
+      "replacement_tagged_text": "28.<fnref>*</fnref> What is your idea of misery? To follow one’s own will.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Wrap printed '*' callout on question 28 in <fnref>*</fnref> to link to Mrs. Carpenter's shared footnote on p. 20.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0020-b0012-fnref",
+      "page_number": 20,
+      "block_id": "p0020-b0012",
+      "anchor_text": "31.* What is your distinguishing characteristic? I have not yet found out.",
+      "op": "set_text",
+      "replacement_tagged_text": "31.<fnref>*</fnref> What is your distinguishing characteristic? I have not yet found out.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Wrap printed '*' callout on question 31 in <fnref>*</fnref> to link to Mrs. Carpenter's shared footnote on p. 20.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "mary-shelley-letters-1918",
+  "notes": "Merge false split at p0179-b0005 postscript into Letter 29 and start epistolary section at p0033-b0001 LETTERS OF MARY SHELLEY heading.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 179,
+      "block_id": "p0179-b0005",
+      "bbox_y0": 815.0,
+      "anchor_text_prefix": "There are in James Street here two neighbouring butchers—one is ",
+      "source": "human"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "Letters of Mary W. Shelley",
+      "start_anchor": {
+        "page_number": 33,
+        "block_id": "p0033-b0001",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "LETTERS OF MARY SHELLEY",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 195,
+        "block_id": "p0195-b0004",
+        "bbox_y0": 553.0,
+        "anchor_text_prefix": "On February 21, 1851, her soul took flight to join him in anothe",
+        "source": "human"
+      }
+    }
+  ]
+}

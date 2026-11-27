@@ -1,0 +1,118 @@
+{
+  "version": "correction-v2",
+  "book_id": "percy-shelley-hogg-letters-1897",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "audit-remediation",
+  "generated_by": null,
+  "created_at": "2026-11-26T17:58:07Z",
+  "corrections": [
+    {
+      "correction_id": "ps-c001",
+      "page_number": 2,
+      "block_id": "p0002-b0003",
+      "anchor_text": "",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude UC Library bookplate from reading stream as scanner_residue (verified p.2 scan).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c002",
+      "page_number": 2,
+      "block_id": "p0002-b0004",
+      "anchor_text": "ALTE·VOLARE·VOLO",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude UC Library bookplate from reading stream as scanner_residue (verified p.2 scan).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c003",
+      "page_number": 8,
+      "block_id": "p0008-b0001",
+      "anchor_text": "LETTERS\nFROM\nPERCY BYSSHE SHELLEY\nTO\nTHOMAS JEFFERSON HOGG.",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude verso bleed-through text from reading stream as scanner_residue (verified pp.8/16 scans).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c004",
+      "page_number": 8,
+      "block_id": "p0008-b0003",
+      "anchor_text": "With Notes by W. M. Rossetti and\nH. Buxton Forman.",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude verso bleed-through text from reading stream as scanner_residue (verified pp.8/16 scans).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c005",
+      "page_number": 8,
+      "block_id": "p0008-b0004",
+      "anchor_text": "VOLUME I.",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude verso bleed-through text from reading stream as scanner_residue (verified pp.8/16 scans).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c006",
+      "page_number": 8,
+      "block_id": "p0008-b0005",
+      "anchor_text": "London: Privately Printed.",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude verso bleed-through text from reading stream as scanner_residue (verified pp.8/16 scans).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c007",
+      "page_number": 16,
+      "block_id": "p0016-b0001",
+      "anchor_text": "LETTERS",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Exclude verso bleed-through text from reading stream as scanner_residue (verified pp.8/16 scans).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "ps-c008",
+      "page_number": 86,
+      "block_id": "p0086-b0011",
+      "anchor_text": "Probably a letter by Shelley repeating his offer re £200.",
+      "op": "set_text",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Strip spurious italic tag on roman £200 (verified p.86 scan).",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_tagged_text": "Probably a letter by Shelley repeating his offer <i>re</i> £200."
+    },
+    {
+      "correction_id": "ps-c009",
+      "page_number": 94,
+      "block_id": "p0094-b0003",
+      "anchor_text": "Adieu, I am going to Miss Westbrook's to dinner. Her father is out. I will write",
+      "op": "set_type",
+      "reviewer": "audit-remediation",
+      "source": "human",
+      "note": "Retype unheaded postscript below signature/body break on p.94 as postscript.",
+      "created_at": "2026-11-26T17:58:07Z",
+      "replacement_type": "postscript"
+    }
+  ]
+}

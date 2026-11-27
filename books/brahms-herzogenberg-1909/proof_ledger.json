@@ -1,0 +1,80 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "brahms-herzogenberg-1909",
+  "updated_at": "2026-11-27T05:10:52.676773+00:00",
+  "pages": {
+    "94": {
+      "page_number": 94,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-27T05:10:52.444413+00:00",
+      "source_page_sha256": "a7a1841dd52fdae1d9301a182e41ad572f98ce12cf81fb7c1e5d49793a7a8961",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0094",
+        "reread_block_ids": [
+          "p0094-b0001",
+          "p0094-b0002",
+          "p0094-b0003",
+          "p0094-b0004",
+          "p0094-b0005",
+          "p0094-b0006",
+          "p0094-b0007",
+          "p0094-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0094-b0005",
+          "p0094-b0006",
+          "p0094-b0007"
+        ]
+      },
+      "notes": null
+    },
+    "95": {
+      "page_number": 95,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-27T05:10:52.676718+00:00",
+      "source_page_sha256": "154d38ef2d3e413810bc0b3e9506cecc45b765758ba5820203d21f57fa238431",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-p0095",
+        "reread_block_ids": [
+          "p0095-b0001",
+          "p0095-b0002",
+          "p0095-b0003",
+          "p0095-b0004",
+          "p0095-b0005",
+          "p0095-b0006",
+          "p0095-b0007",
+          "p0095-b0008",
+          "p0095-b0009",
+          "p0095-b0010",
+          "p0095-b0011",
+          "p0095-b0012",
+          "p0095-b0013",
+          "p0095-b0014"
+        ],
+        "confirmed_block_ids": [
+          "p0095-b0003",
+          "p0095-b0004"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

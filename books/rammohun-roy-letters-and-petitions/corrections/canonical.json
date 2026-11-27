@@ -1,0 +1,22 @@
+{
+  "version": "correction-v2",
+  "book_id": "rammohun-roy-letters-and-petitions",
+  "run_id": "canonical-hydrogen-v1",
+  "reviewer": "native-vision-scan-check",
+  "generated_by": "scan-check",
+  "created_at": "2026-11-27T05:10:00+00:00",
+  "corrections": [
+    {
+      "correction_id": "corr-p0498-b0003-complete",
+      "page_number": 498,
+      "block_id": "p0498-b0003",
+      "anchor_text": "discouragements which in fact have operated as complete preventives",
+      "op": "set_text",
+      "replacement_tagged_text": "them with observations, the nature of which would be totally unknown to the complainants,—discouragements which in fact have operated as complete preventives, so that no instance of such a representation from the Natives of Bengal, has ever been known.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Resolve comp<unclear>le</unclear>te -> 'complete' on renders/page_0498.png (folio 454): weak type impression on 'le' in 'complete preventives'.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    }
+  ]
+}

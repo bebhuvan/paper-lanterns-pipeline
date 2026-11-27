@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "pascal-miscellaneous-writings-1849",
+  "notes": "Mark Stephen Pascal's signed autograph postscript inside Letter XIV (p. 111) as a nested ChildSpan.",
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "title": "Postscript in the handwriting of Stephen Pascal",
+      "start_anchor": {
+        "page_number": 111,
+        "block_id": "p0111-b0003",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "(Here follows a postscript in the hand-writing of Stephen Pascal",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 111,
+        "block_id": "p0111-b0007",
+        "bbox_y0": 565.0,
+        "anchor_text_prefix": "Pascal.",
+        "source": "human"
+      }
+    }
+  ]
+}

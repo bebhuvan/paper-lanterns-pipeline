@@ -74,6 +74,42 @@
       "source": "machine",
       "note": "Resolve <unclear>du</unclear> -> 'du' on page_0157.png (folio 67): compositor ink clearly prints 'dundency' (erratum for 'tendency', circled in reader pencil).",
       "created_at": "2026-11-21T15:55:52+00:00"
+    },
+    {
+      "correction_id": "corr-p0118-b0006-english-works",
+      "page_number": 118,
+      "block_id": "p0118-b0006",
+      "anchor_text": "Preface to the Translation of the Ishopanishad. Calcutta, 1816,",
+      "op": "set_text",
+      "replacement_tagged_text": "* Preface to the <i>Translation of the Ishopanishad</i>. Calcutta, 1816, <i>English Works</i>, I. pp. 77-79.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Resolve <i>Engl<unclear>is</unclear>h Works</i> -> <i>English Works</i> on renders/page_0118.png (folio 28): weak type impression on 'is'.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0367-b0001-used-in",
+      "page_number": 367,
+      "block_id": "p0367-b0001",
+      "anchor_text": "LIST OF SOURCES",
+      "op": "set_text",
+      "replacement_tagged_text": "LIST OF SOURCES USED IN THIS LIFE.",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Resolve USE<unclear>D I</unclear>N -> 'USED IN' on renders/page_0367.png: faint central wear patch across 'D I' with serifs visible.",
+      "created_at": "2026-11-27T05:10:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0367-b0002-inquirer-of",
+      "page_number": 367,
+      "block_id": "p0367-b0002",
+      "anchor_text": "The letters of William Adam. In the",
+      "op": "set_text",
+      "replacement_tagged_text": "The letters of William Adam. In the <i>Inquirer</i> of Nov. 4, 1882, the Author, Miss S. D. Collect, says: “I have been so fortunate as to be favoured by the executrix of the late Mr. William Adam (formerly a Unitarian missionary at Calcutta) with much interesting matter from his private letters relating to the Rajah.”",
+      "reviewer": "native-vision-scan-check",
+      "source": "machine",
+      "note": "Resolve <i>Inqui<unclear>rer o</unclear>f</i> -> '<i>Inquirer</i> of' on renders/page_0367.png: upright roman 'f' before 'Nov. 4, 1882' confirms italic newspaper title 'Inquirer' followed by roman 'of'; preserve printed 'Collect' verbatim.",
+      "created_at": "2026-11-27T05:10:00+00:00"
     }
   ]
 }

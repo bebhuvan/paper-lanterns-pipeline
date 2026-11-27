@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "rammohun-roy-life-letters-1914",
+  "notes": "Supply textually attested recipients/dates for complete letters embedded in biographical narrative.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 132,
+        "block_id": "p0132-b0006",
+        "bbox_y0": 795.0,
+        "anchor_text_prefix": "*My Lord.—Cases sometimes occur in which a Collector having no s",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "M. H. Brooke",
+          "kind": "person",
+          "role": "Collector of Shahabad"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Cornwallis",
+          "kind": "person",
+          "role": "Governor-General in Council"
+        }
+      ],
+      "place": "Shahabad",
+      "date_raw": "28th Jan., 1789",
+      "date_iso": "1789-01-28"
+    },
+    {
+      "anchor": {
+        "page_number": 301,
+        "block_id": "p0301-b0004",
+        "bbox_y0": 434.0,
+        "anchor_text_prefix": "My dear Sir,—I had on the 27th the pleasure of receiving your ob",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mr. Woodford",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "January 31st, 1833",
+      "date_iso": "1833-01-31"
+    },
+    {
+      "anchor": {
+        "page_number": 304,
+        "block_id": "p0304-b0010",
+        "bbox_y0": 747.0,
+        "anchor_text_prefix": "48, Bedford Square, July 9th, 1833.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Miss Ann Kiddell",
+          "kind": "person"
+        }
+      ],
+      "place": "48, Bedford Square",
+      "date_raw": "July 9th, 1833",
+      "date_iso": "1833-07-09"
+    },
+    {
+      "anchor": {
+        "page_number": 308,
+        "block_id": "p0308-b0004",
+        "bbox_y0": 377.0,
+        "anchor_text_prefix": "48, Bedford Square, August 22nd, 1833.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mr. Woodford",
+          "kind": "person"
+        }
+      ],
+      "place": "48, Bedford Square",
+      "date_raw": "August 22nd, 1833",
+      "date_iso": "1833-08-22"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0001",
+        "bbox_y0": 146.0,
+        "anchor_text_prefix": "AUTO-BIOGRAPHICAL SKETCH*",
+        "source": "human"
+      },
+      "kind": "letter",
+      "title": "Autobiographical Sketch",
+      "senders": [
+        {
+          "name": "Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mr. Gordon",
+          "kind": "person"
+        }
+      ]
+    }
+  ]
+}

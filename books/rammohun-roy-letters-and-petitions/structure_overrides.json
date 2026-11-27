@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "rammohun-roy-letters-and-petitions",
+  "notes": "Anchor the 13 public-domain letters, memorials, and addresses across Appendices I-IX; keep Mirat notice, Brahmo Trust Deed, and Autobiographical Sketch (already Letter 14 in 1914 ed.) as documents; keep Bentham's 5-page letter intact across tipped-in Plate XIII.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 465,
+        "block_id": "p0465-b0001",
+        "bbox_y0": 470.0,
+        "anchor_text_prefix": "APPENDICES",
+        "source": "human"
+      },
+      "kind": "apparatus"
+    },
+    {
+      "anchor": {
+        "page_number": 467,
+        "block_id": "p0467-b0001",
+        "bbox_y0": 134.0,
+        "anchor_text_prefix": "I RAMMOHUN ROY’S PETITIONS AGAINST THE PRESS REGULATIONS",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 467,
+        "block_id": "p0467-b0002",
+        "bbox_y0": 323.0,
+        "anchor_text_prefix": "A. Memorial To The Supreme Court",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I.A",
+      "title": "Memorial to the Supreme Court Against the Press Regulation",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Francis Macnaghten",
+          "kind": "person",
+          "role": "Sole Acting Judge, Supreme Court of Judicature at Fort William"
+        }
+      ],
+      "place": "Calcutta",
+      "date_raw": "March 31, 1823",
+      "date_iso": "1823-03-31"
+    },
+    {
+      "anchor": {
+        "page_number": 474,
+        "block_id": "p0474-b0003",
+        "bbox_y0": 89.0,
+        "anchor_text_prefix": "B. Appeal to the King in the Council.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I.B",
+      "title": "Appeal to the King in Council Against the Press Regulation",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "King George IV",
+          "kind": "person",
+          "role": "King in Council"
+        }
+      ],
+      "place": "Calcutta",
+      "date_raw": "1823",
+      "date_iso": "1823"
+    },
+    {
+      "anchor": {
+        "page_number": 499,
+        "block_id": "p0499-b0003",
+        "bbox_y0": 79.0,
+        "anchor_text_prefix": "C. The closing notice of the Mirat-ul-Akhbar as a protest agains",
+        "source": "human"
+      },
+      "kind": "document",
+      "title": "Closing Notice of the Mirat-ul-Akhbar"
+    },
+    {
+      "anchor": {
+        "page_number": 501,
+        "block_id": "p0501-b0001",
+        "bbox_y0": 128.0,
+        "anchor_text_prefix": "II",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II",
+      "title": "Letter to Lord Amherst on Western Education",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Amherst",
+          "kind": "person",
+          "role": "Governor-General in Council"
+        }
+      ],
+      "place": "Calcutta",
+      "date_raw": "December 11, 1823",
+      "date_iso": "1823-12-11"
+    },
+    {
+      "anchor": {
+        "page_number": 505,
+        "block_id": "p0505-b0001",
+        "bbox_y0": 141.0,
+        "anchor_text_prefix": "III",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III.A–B",
+      "title": "Congratulatory Address to Lord William Bentinck on the Abolition of Suttee",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord William Bentinck",
+          "kind": "person",
+          "role": "Governor-General in Council"
+        }
+      ],
+      "place": "Fort William, Calcutta",
+      "date_raw": "January 16, 1830",
+      "date_iso": "1830-01-16"
+    },
+    {
+      "anchor": {
+        "page_number": 510,
+        "block_id": "p0510-b0006",
+        "bbox_y0": 581.0,
+        "anchor_text_prefix": "C. Reply of Bentinck to the Hindoo Address.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III.C",
+      "title": "Reply of Lord William Bentinck to the Hindu Address",
+      "senders": [
+        {
+          "name": "Lord William Bentinck",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "place": "Calcutta",
+      "date_raw": "Jan. 16, 1830",
+      "date_iso": "1830-01-16"
+    },
+    {
+      "anchor": {
+        "page_number": 512,
+        "block_id": "p0512-b0001",
+        "bbox_y0": 130.0,
+        "anchor_text_prefix": "IV",
+        "source": "human"
+      },
+      "kind": "document",
+      "title": "The Trust Deed of the Brahmo Samaj"
+    },
+    {
+      "anchor": {
+        "page_number": 522,
+        "block_id": "p0522-b0001",
+        "bbox_y0": 141.0,
+        "anchor_text_prefix": "V",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V",
+      "title": "Petition of Akbar II, Mughal King of Delhi, to King George IV (drafted by Rammohun Roy)",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person",
+          "role": "Envoy & Drafter for Emperor Akbar II"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "King George IV",
+          "kind": "person"
+        }
+      ],
+      "place": "Delhi",
+      "date_raw": "February 1829",
+      "date_iso": "1829-02"
+    },
+    {
+      "anchor": {
+        "page_number": 532,
+        "block_id": "p0532-b0001",
+        "bbox_y0": 134.0,
+        "anchor_text_prefix": "VI CORRESPONDENCE BETWEEN RAMMOHUN ROY AND JEREMY BENTHAM.",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 532,
+        "block_id": "p0532-b0002",
+        "bbox_y0": 281.0,
+        "anchor_text_prefix": "A. Bentham to Rammohun Roy.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI.A",
+      "title": "Jeremy Bentham to Rammohun Roy",
+      "senders": [
+        {
+          "name": "Jeremy Bentham",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "place": "London",
+      "date_raw": "1828",
+      "date_iso": "1828"
+    },
+    {
+      "anchor": {
+        "page_number": 538,
+        "block_id": "p0538-b0007",
+        "bbox_y0": 622.0,
+        "anchor_text_prefix": "B. Rammohun Roy to Jeremy Bentham.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI.B.1",
+      "title": "Rammohun Roy to Jeremy Bentham (1 May 1831)",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Jeremy Bentham",
+          "kind": "person"
+        }
+      ],
+      "place": "125, Regent Street, London",
+      "date_raw": "May 1st, 1831",
+      "date_iso": "1831-05-01"
+    },
+    {
+      "anchor": {
+        "page_number": 539,
+        "block_id": "p0539-b0008",
+        "bbox_y0": 317.0,
+        "anchor_text_prefix": "(2)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI.B.2",
+      "title": "Rammohun Roy to Jeremy Bentham (13 July 1831)",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Jeremy Bentham",
+          "kind": "person"
+        }
+      ],
+      "place": "5, Cumberland Terrace, Regent Park, London",
+      "date_raw": "July 13th, 1831",
+      "date_iso": "1831-07-13"
+    },
+    {
+      "anchor": {
+        "page_number": 540,
+        "block_id": "p0540-b0001",
+        "bbox_y0": 152.0,
+        "anchor_text_prefix": "VII",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII",
+      "title": "Letter to Robert Dale Owen",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Robert Dale Owen",
+          "kind": "person"
+        }
+      ],
+      "place": "48 Bedford Square, London",
+      "date_raw": "April 19th, 1833",
+      "date_iso": "1833-04-19"
+    },
+    {
+      "anchor": {
+        "page_number": 542,
+        "block_id": "p0542-b0001",
+        "bbox_y0": 130.0,
+        "anchor_text_prefix": "VIII",
+        "source": "human"
+      },
+      "kind": "document",
+      "title": "Autobiographical Letter"
+    },
+    {
+      "anchor": {
+        "page_number": 547,
+        "block_id": "p0547-b0001",
+        "bbox_y0": 134.0,
+        "anchor_text_prefix": "IX",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 547,
+        "block_id": "p0547-b0004",
+        "bbox_y0": 401.0,
+        "anchor_text_prefix": "(1)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX.A.1",
+      "title": "Letter to T. Hyde Villiers on Passport Restrictions",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "T. Hyde Villiers",
+          "kind": "person",
+          "role": "Secretary, Board of Control"
+        }
+      ],
+      "place": "48, Bedford Sq., London",
+      "date_raw": "December 22nd, 1831",
+      "date_iso": "1831-12-22"
+    },
+    {
+      "anchor": {
+        "page_number": 548,
+        "block_id": "p0548-b0007",
+        "bbox_y0": 333.0,
+        "anchor_text_prefix": "(2)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX.A.2",
+      "title": "Second Letter to T. Hyde Villiers Enclosing Address to France",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "T. Hyde Villiers",
+          "kind": "person",
+          "role": "Secretary, Board of Control"
+        }
+      ],
+      "place": "London",
+      "date_raw": "December 28th, 1831",
+      "date_iso": "1831-12-28"
+    },
+    {
+      "anchor": {
+        "page_number": 548,
+        "block_id": "p0548-b0016",
+        "bbox_y0": 902.0,
+        "anchor_text_prefix": "Private note from Mr. Villiers to Rammohun Roy, January, 4, 1832",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 549,
+        "block_id": "p0549-b0003",
+        "bbox_y0": 89.0,
+        "anchor_text_prefix": "B. Letter to Prince Talleyrand, the Minister for Foreign Affairs",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX.B",
+      "title": "Letter to the Minister for Foreign Affairs of France",
+      "senders": [
+        {
+          "name": "Raja Rammohun Roy",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Minister for Foreign Affairs of France (Prince Talleyrand)",
+          "kind": "person"
+        }
+      ],
+      "place": "London",
+      "date_raw": "December 1831",
+      "date_iso": "1831-12"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 533,
+      "block_id": "p0533-b0001",
+      "bbox_y0": 73.0,
+      "anchor_text_prefix": "5. Cumberland Terrace Regents Park July 13th 1831",
+      "source": "human"
+    },
+    {
+      "page_number": 534,
+      "block_id": "p0534-b0001",
+      "bbox_y0": 92.0,
+      "anchor_text_prefix": "",
+      "source": "human"
+    },
+    {
+      "page_number": 535,
+      "block_id": "p0535-b0003",
+      "bbox_y0": 86.0,
+      "anchor_text_prefix": "read through by him, while occupied in his above-noticed great w",
+      "source": "human"
+    },
+    {
+      "page_number": 543,
+      "block_id": "p0543-b0001",
+      "bbox_y0": 102.0,
+      "anchor_text_prefix": "48. Bedford Square April 19th 1833",
+      "source": "human"
+    },
+    {
+      "page_number": 544,
+      "block_id": "p0544-b0001",
+      "bbox_y0": 108.0,
+      "anchor_text_prefix": "",
+      "source": "human"
+    },
+    {
+      "page_number": 545,
+      "block_id": "p0545-b0003",
+      "bbox_y0": 79.0,
+      "anchor_text_prefix": "honour and sometimes falling; sometimes rich and sometimes poor;",
+      "source": "human"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "Letters, Petitions, and Public Addresses (1823–1833)",
+      "start_anchor": {
+        "page_number": 465,
+        "block_id": "p0465-b0001",
+        "bbox_y0": 470.0,
+        "anchor_text_prefix": "APPENDICES",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 552,
+        "block_id": "p0552-b0005",
+        "bbox_y0": 223.0,
+        "anchor_text_prefix": "Rammohun Roy*",
+        "source": "human"
+      }
+    }
+  ]
+}

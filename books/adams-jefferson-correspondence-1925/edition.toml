@@ -1,0 +1,61 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "The Bobbs-Merrill Company"  # copyright leaf (scan leaf 6): "Copyright, 1925 / By The Bobbs-Merrill Company"
+
+[about]
+paragraphs = [
+  "After fifteen years of political estrangement following the election of 1800, former presidents John Adams (then seventy-six) and Thomas Jefferson (sixty-eight) renewed their friendship in January 1812 at the urging of their mutual friend Dr. Benjamin Rush. Over the next fourteen years—writing between Quincy, Massachusetts, and Monticello, Virginia—they debated natural aristocracy, religion, classics, American history, books, and old age right up to their final months in 1826.",
+  "Paul Wilstach selected and linked seventy-three letters from that reconciliation correspondence for The Bobbs-Merrill Company in 1925. This Paper Lanterns edition is transcribed from the unaugmented 1966 Capricorn Books reprint, keeping the editor's narrative bridges and the printed spelling and classical Greek and Latin quotations verbatim."
+]
+
+[[correspondents]]
+name = "John Adams"
+printed = ["Adams"]
+
+[[correspondents]]
+name = "Thomas Jefferson"
+printed = ["Jefferson"]
+
+[[correspondents]]
+name = "Benjamin Rush"
+printed = ["Rush"]
+
+[[people]]
+name = "John Adams"
+dates = "1735–1826"
+bio = "Second President of the United States and leading theorist of constitutional balance, writing candidly in retirement from Quincy, Massachusetts, about history, classics, religion, and the American Revolution."
+wikipedia = "https://en.wikipedia.org/wiki/John_Adams"
+wikisource = "https://en.wikisource.org/wiki/Author:John_Adams"
+
+[[people]]
+name = "Thomas Jefferson"
+dates = "1743–1826"
+bio = "Principal author of the Declaration of Independence and third President of the United States, answering Adams from Monticello on philosophy, science, ancient Greek, and republican self-government."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Jefferson"
+wikisource = "https://en.wikisource.org/wiki/Author:Thomas_Jefferson"
+
+[[people]]
+name = "Benjamin Rush"
+dates = "1746–1813"
+bio = "Philadelphia physician, educator, and signer of the Declaration of Independence whose long friendship with both statesmen helped bring about the 1812 reconciliation."
+wikipedia = "https://en.wikipedia.org/wiki/Benjamin_Rush"
+wikisource = "https://en.wikisource.org/wiki/Author:Benjamin_Rush"
+
+[[people]]
+name = "Paul Wilstach"
+dates = "1870–1952"
+bio = "American author and editor who selected, arranged, and supplied connective commentary for this 1925 volume of the Adams–Jefferson correspondence."
+
+[[links]]
+label = "John Adams on Wikipedia"
+url = "https://en.wikipedia.org/wiki/John_Adams"
+
+[[links]]
+label = "Thomas Jefferson on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Thomas_Jefferson"
+
+[[links]]
+label = "Benjamin Rush on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Benjamin_Rush"

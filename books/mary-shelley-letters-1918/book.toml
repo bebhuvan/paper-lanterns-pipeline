@@ -1,0 +1,21 @@
+[book]
+book_id = "mary-shelley-letters-1918"
+title = "Letters of Mary W. Shelley (Mostly Unpublished)"
+author_or_editor = "Mary Wollstonecraft Shelley, Henry Howard Harper (ed.)"
+authors = ["Mary Wollstonecraft Shelley", "Henry Howard Harper (ed.)"]
+publication_year = 1918
+subtitle = "With Introduction and Notes by Henry H. Harper"
+imprint = "Minneapolis: Printed for Edmund D. Brooks (The Bibliophile Society / The Plimpton Press), 1918"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofmarywshe00shel"
+source_pdf = "sources/lettersofmarywshe00shel/lettersofmarywshe00shel.originals.pdf"
+source_pdf_sha256 = "0cae3a3592bd12cff7e3993aa87700dc786825e12fce55145155a258c3143b5e"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

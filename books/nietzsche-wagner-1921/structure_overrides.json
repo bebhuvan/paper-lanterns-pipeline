@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "nietzsche-wagner-1921",
+  "notes": "Anchor Chapter II at its printed p. 34 heading so Chapter I's closing letter_excerpt does not swallow pp. 34-35.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 34,
+        "block_id": "p0034-b0001",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "CHAPTER II.",
+        "source": "human"
+      },
+      "kind": "narrative"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER II. First visit to Tribschen.",
+      "start_anchor": {
+        "page_number": 34,
+        "block_id": "p0034-b0001",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "CHAPTER II.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 47,
+        "block_id": "p0047-b0003",
+        "bbox_y0": 370.0,
+        "anchor_text_prefix": "“Spielt nur ihr Nebelzwerge mit dem Ringe, Wohl dien’ er euch zu",
+        "source": "human"
+      }
+    }
+  ]
+}

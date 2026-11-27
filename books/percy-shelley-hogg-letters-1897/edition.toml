@@ -1,0 +1,76 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Privately Printed"  # title/limitation leaves (scan leaves 7 and 9): "London : Privately Printed. / 1897." and "Thirty Copies only have been Printed"
+
+[about]
+paragraphs = [
+  "Between December 1810 and April 1811, eighteen-year-old Percy Bysshe Shelley wrote rapidly from Field Place, Horsham, and London to his Oxford friend Thomas Jefferson Hogg—arguing religious skepticism, recounting his engagement break with Harriet Grove, reacting to his expulsion from University College over The Necessity of Atheism, and reporting early negotiations with his father in London.",
+  "William Michael Rossetti and Harry Buxton Forman edited and annotated Volume I in London in 1897 in a privately printed edition limited to thirty copies."
+]
+
+# Title page (scan leaf 7): "Letters from Percy Bysshe Shelley to Thomas Jefferson Hogg."
+[default_sender]
+name = "Percy Bysshe Shelley"
+source = "Title page (scan leaf 7): 'Letters from Percy Bysshe Shelley to Thomas Jefferson Hogg.'"
+
+[[correspondents]]
+name = "Percy Bysshe Shelley"
+printed = ["P. B. S.", "P. B. Shelley", "Percy B. Shelley"]
+
+[[correspondents]]
+name = "Thomas Jefferson Hogg"
+printed = ["T. J. Hogg"]
+
+[[correspondents]]
+name = "John Hogg"
+printed = ["John Hogg"]
+
+[[people]]
+name = "Percy Bysshe Shelley"
+dates = "1792–1822"
+bio = "English Romantic poet writing here at eighteen during his Oxford term and the weeks immediately following his expulsion in spring 1811."
+wikipedia = "https://en.wikipedia.org/wiki/Percy_Bysshe_Shelley"
+wikisource = "https://en.wikisource.org/wiki/Author:Percy_Bysshe_Shelley"
+
+[[people]]
+name = "Thomas Jefferson Hogg"
+dates = "1792–1862"
+bio = "Barrister, writer, and Shelley's close University College confidant, co-expelled from Oxford in March 1811 and later author of a celebrated life of Shelley."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Jefferson_Hogg"
+wikisource = "https://en.wikisource.org/wiki/Author:Thomas_Jefferson_Hogg"
+
+[[people]]
+name = "John Hogg"
+bio = "Father of Thomas Jefferson Hogg (as identified on scan leaf 82, footnote to Letter XIV), to whom Shelley wrote in April 1811 regarding settlement terms."
+
+[[people]]
+name = "William Michael Rossetti"
+dates = "1829–1919"
+bio = "English man of letters, co-founder of the Pre-Raphaelite Brotherhood, and joint editor with H. Buxton Forman of these annotated 1897 volumes."
+wikipedia = "https://en.wikipedia.org/wiki/William_Michael_Rossetti"
+wikisource = "https://en.wikisource.org/wiki/Author:William_Michael_Rossetti"
+
+[[people]]
+name = "Harry Buxton Forman"
+dates = "1842–1917"
+bio = "English bibliographer and Shelley scholar who co-edited this privately printed annotated edition with W. M. Rossetti."
+wikipedia = "https://en.wikipedia.org/wiki/Harry_Buxton_Forman"
+wikisource = "https://en.wikisource.org/wiki/Author:Harry_Buxton_Forman"
+
+[[links]]
+label = "Percy Bysshe Shelley on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Percy_Bysshe_Shelley"
+
+[[links]]
+label = "Thomas Jefferson Hogg on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Thomas_Jefferson_Hogg"
+
+[[links]]
+label = "William Michael Rossetti on Wikipedia"
+url = "https://en.wikipedia.org/wiki/William_Michael_Rossetti"
+
+[[links]]
+label = "Harry Buxton Forman on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Harry_Buxton_Forman"

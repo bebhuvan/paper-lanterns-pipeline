@@ -1,0 +1,60 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "The Bibliophile Society / Edmund D. Brooks"  # title/colophon (scan leaves 9-10): "PRINTED FOR EDMUND D. BROOKS / MINNEAPOLIS · MDCDXVIII" and "THE PLIMPTON PRESS"
+
+[about]
+paragraphs = [
+  "Written between 1817 and 1844 from Marlow, Italy (Pisa, Leghorn, the Baths of Lucca, Rome, and Genoa), and London, these thirty-six letters—most addressed to Leigh Hunt and his wife Marianne—record Mary Wollstonecraft Shelley's daily reading, travels with Percy Bysshe Shelley, bereavement, literary friendships, and later efforts to edit Shelley's prose.",
+  "Henry Howard Harper introduced and annotated the manuscripts for a private edition of one hundred and fifty copies printed in 1918 at the Plimpton Press for Edmund D. Brooks of Minneapolis under the auspices of the Bibliophile Society."
+]
+
+# Title page (scan leaf 9): "LETTERS OF MARY W. SHELLEY (MOSTLY UNPUBLISHED)".
+[default_sender]
+name = "Mary Wollstonecraft Shelley"
+source = "Title page (scan leaf 9): 'LETTERS OF MARY W. SHELLEY (MOSTLY UNPUBLISHED)'"
+
+[[correspondents]]
+name = "Mary Wollstonecraft Shelley"
+printed = ["M. S.", "M. W. Shelley", "Marina", "Marina W. S.", "Mary Shelley", "Mary W. S.", "Mary W. Shelley"]
+
+[[correspondents]]
+name = "Leigh Hunt"
+printed = ["Hunt"]
+
+[[correspondents]]
+name = "Marianne Hunt"
+printed = ["Marianne", "Mary Anne", "Mrs. Hunt"]
+
+[[people]]
+name = "Mary Wollstonecraft Shelley"
+dates = "1797–1851"
+bio = "English novelist, essayist, and editor, author of Frankenstein, whose letters here chronicle life in England and Italy alongside Percy Bysshe Shelley and her widowhood work preserving his writings."
+wikipedia = "https://en.wikipedia.org/wiki/Mary_Shelley"
+wikisource = "https://en.wikisource.org/wiki/Author:Mary_Shelley"
+
+[[people]]
+name = "Leigh Hunt"
+dates = "1784–1859"
+bio = "English poet, essayist, and editor of The Examiner who championed the younger Romantics and received many of Mary Shelley's letters from Italy and England."
+wikipedia = "https://en.wikipedia.org/wiki/Leigh_Hunt"
+wikisource = "https://en.wikisource.org/wiki/Author:Leigh_Hunt"
+
+[[people]]
+name = "Marianne Hunt"
+dates = "1788–1857"
+bio = "Silhouette artist and sculptor, wife of Leigh Hunt, and close friend and frequent confidante of Mary Shelley."
+
+[[people]]
+name = "Henry Howard Harper"
+dates = "1871–1953"
+bio = "Bibliophile Society officer, author, and editor who wrote the introduction and notes to this 1918 collection."
+
+[[links]]
+label = "Mary Shelley on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Mary_Shelley"
+
+[[links]]
+label = "Leigh Hunt on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Leigh_Hunt"
