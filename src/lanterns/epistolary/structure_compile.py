@@ -502,6 +502,7 @@ def compile_from_structure_plan(
                     ublks,
                     enclosure_block_ids={bid for ch in children for bid in ch.block_ids},
                     trust_header_correspondents=False,
+                    trust_explicit_enclosures=True,
                 )
                 hdr_s, hdr_r, _ = parse_header_metadata_lines(
                     [b.tagged_text for b in ublks if b.type == "letter_header"]

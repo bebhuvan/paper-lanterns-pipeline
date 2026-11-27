@@ -89,3 +89,53 @@ def test_headline_does_not_cut_at_three_letter_titles_and_supports_unicode_capit
 
     fr = "Il écrivit la lettre. À Paris tout le monde parlait déjà de cette affaire très importante pour l'avenir."
     assert opening_headline(fr) == "Il écrivit la lettre."
+
+
+def test_overlay_parses_about_people_and_links_and_rejects_bad_inputs() -> None:
+    from lanterns.core.edition_overlay import PersonBio
+
+    overlay = parse_edition_overlay(
+        {
+            "about": {"paragraphs": ["First intro paragraph.", "  Second paragraph.  "]},
+            "people": [
+                {
+                    "name": "John Adams",
+                    "dates": "1735–1826",
+                    "bio": "Second President of the United States.",
+                    "wikipedia": "https://en.wikipedia.org/wiki/John_Adams",
+                },
+                {"name": "Benjamin Rush", "bio": "Physician and signer of the Declaration."},
+            ],
+            "links": [{"label": "John Adams on Wikipedia", "url": "https://en.wikipedia.org/wiki/John_Adams"}],
+        }
+    )
+    assert overlay.about == ("First intro paragraph.", "Second paragraph.")
+    assert len(overlay.people) == 2
+    assert isinstance(overlay.people[0], PersonBio)
+    assert overlay.people[0].to_dict() == {
+        "name": "John Adams",
+        "bio": "Second President of the United States.",
+        "dates": "1735–1826",
+        "wikipedia": "https://en.wikipedia.org/wiki/John_Adams",
+    }
+    assert overlay.people[1].to_dict() == {
+        "name": "Benjamin Rush",
+        "bio": "Physician and signer of the Declaration.",
+    }
+    assert overlay.links[0].label == "John Adams on Wikipedia"
+    assert overlay.links[0].url == "https://en.wikipedia.org/wiki/John_Adams"
+
+    for bad in (
+        {"about": "not a table"},
+        {"about": {"paragraphs": "not a list"}},
+        {"about": {"paragraphs": ["   "]}},
+        {"people": "not a list"},
+        {"people": [{"name": "A"}]},
+        {"people": [{"name": "A", "bio": "B"}, {"name": "A", "bio": "B2"}]},
+        {"people": [{"name": "A", "bio": "B", "wikipedia": "http://en.wikipedia.org/wiki/A"}]},
+        {"links": [{"label": "Wiki", "url": "http://example.org"}]},
+        {"links": [{"label": "", "url": "https://example.org"}]},
+    ):
+        with pytest.raises(EditionOverlayError):
+            parse_edition_overlay(bad)
+

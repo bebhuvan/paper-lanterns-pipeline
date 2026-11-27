@@ -676,8 +676,10 @@ def _format_corresp_sent_action(ltr: LetterUnit) -> str:
     when_attr = f' when="{iso}"' if is_valid_calendar_date_iso(iso) else ""
     date_txt = (meta.dateline_plain or iso).strip()
     if place and date_txt.startswith(place):
-        date_txt = date_txt[len(place) :].lstrip(" ,.;—-") or date_txt
-    if date_txt:
+        date_txt = date_txt[len(place) :].lstrip(" ,.;—-")
+    if not date_txt and when_attr:
+        date_txt = iso
+    if date_txt and (when_attr or any(ch.isdigit() for ch in date_txt)):
         parts.append(f"<date{when_attr}>{html.escape(date_txt)}</date>")
     return f'        <correspAction type="sent">{"".join(parts)}</correspAction>' if parts else ""
 
@@ -703,7 +705,7 @@ def _render_tei_footnote(fn: FootnoteItem, nid: str, ctx: _TeiCtx) -> str:
     inner_fns = [f for bid in fn.block_ids for f in ctx.fn_by_block.get(bid, ()) if f.footnote_id != fn.footnote_id]
     fn_queue = _build_tei_callout_queue(inner_fns)
     p_xml = "".join(
-        f"<p>{orphan if i == 0 else ''}{_render_tei_inline(p_txt, None, ctx, callout_queue=fn_queue)}</p>"
+        f"<p>{orphan if i == 0 else ''}{_render_tei_inline(p_txt, None, ctx, callout_queue=fn_queue, preserve_lb=True)}</p>"
         for i, p_txt in enumerate(paras)
     )
     return f'<note place="foot" xml:id="{html.escape(nid, quote=True)}" n="{n_attr}">{p_xml}</note>'

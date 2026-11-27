@@ -990,3 +990,185 @@ def test_phase_a3_coalesce_hygiene_and_torn_runin_salutations() -> None:
     ltr_ix = ast.letters[-1]
     assert ltr_ix.blocks[1].type == "salutation"
 
+
+def test_life_and_letters_coalesce_severed_headers_and_signed_excerpts() -> None:
+    from lanterns.extraction.structure_pass import coalesce_phantom_plan_units
+
+    blks = [
+        # 1. Fused editorial_bridge: prior post-note + severed header + headnote w/ verse before headerless letter
+        make_block("p0010-b0001", 10, "editorial", "Prior letter commentary."),
+        make_block("p0010-b0002", 10, "letter_header", "43\nLONGFELLOW TO A CHILD"),
+        make_block("p0010-b0003", 10, "editorial", "Headnote introducing the poet."),
+        make_block("p0010-b0004", 10, "verse", "What would the world be to us?"),
+        make_block("p0011-b0001", 11, "dateline", "Cambridge, March 1880."),
+        make_block("p0011-b0002", 11, "body", "Thank you for your kind greeting."),
+        make_block("p0011-b0003", 11, "signature", "H. W. L."),
+        # 2. Calendared EIC missing-document stub with ornamental_break before numbered letter 99 -> MUST stay bridge
+        make_block("p0012-b0001", 12, "letter_header", "98", epistolary_transition="starts_new_letter"),
+        make_block("p0012-b0002", 12, "editorial", "[This document is missing from the collection.]"),
+        make_block("p0012-b0003", 12, "ornamental_break", "* * *"),
+        make_block("p0012-b0004", 12, "letter_header", "99", epistolary_transition="starts_new_letter"),
+        make_block("p0012-b0005", 12, "body", "Right Worshipful Sirs, we arrived safely."),
+        # 3. Complete numbered signed note misclassified as editorial_bridge (Bapu-Mira #174) -> rescued to letter
+        make_block("p0013-b0001", 13, "letter_header", "174", epistolary_transition="starts_new_letter"),
+        make_block("p0013-b0002", 13, "body", "Letter of 25th I never received."),
+        make_block("p0013-b0003", 13, "signature", "M."),
+        # 4. Chapter complete signed letter_excerpt -> promoted to standalone letter
+        make_block("p0020-b0001", 20, "editorial", "In London the reformer replied as follows:"),
+        make_block("p0020-b0002", 20, "body", "I had on the 27th the pleasure of your note.", epistolary_transition="starts_new_letter"),
+        make_block("p0020-b0003", 20, "signature", "Rammohun Roy."),
+        # 5. Chapter partial excerpt ending only in postscript without signature/valediction -> stays letter_excerpt
+        make_block("p0021-b0001", 21, "body", "But (he adds) urgent business detained me here.", epistolary_transition="starts_new_letter"),
+        make_block("p0021-b0002", 21, "postscript", "P.S.—I hope you escaped the influenza."),
+    ]
+    plan = {
+        "schema_version": "1.0.0",
+        "book_id": "life-letters-coalesce-test",
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "kind": "epistolary_part",
+                "title_plain": "Anthology",
+                "start_block_id": "p0010-b0001",
+                "end_block_id": "p0013-b0003",
+                "units": [
+                    {
+                        "unit_id": "u1",
+                        "kind": "editorial_bridge",
+                        "start_block_id": "p0010-b0001",
+                        "end_block_id": "p0010-b0004",
+                        "block_ids": ["p0010-b0001", "p0010-b0002", "p0010-b0003", "p0010-b0004"],
+                        "children": [],
+                    },
+                    {
+                        "unit_id": "u2",
+                        "kind": "letter",
+                        "start_block_id": "p0011-b0001",
+                        "end_block_id": "p0011-b0003",
+                        "block_ids": ["p0011-b0001", "p0011-b0002", "p0011-b0003"],
+                        "children": [],
+                    },
+                    {
+                        "unit_id": "u3",
+                        "kind": "editorial_bridge",
+                        "start_block_id": "p0012-b0001",
+                        "end_block_id": "p0012-b0003",
+                        "block_ids": ["p0012-b0001", "p0012-b0002", "p0012-b0003"],
+                        "children": [],
+                    },
+                    {
+                        "unit_id": "u4",
+                        "kind": "letter",
+                        "start_block_id": "p0012-b0004",
+                        "end_block_id": "p0012-b0005",
+                        "block_ids": ["p0012-b0004", "p0012-b0005"],
+                        "children": [],
+                    },
+                    {
+                        "unit_id": "u5",
+                        "kind": "editorial_bridge",
+                        "start_block_id": "p0013-b0001",
+                        "end_block_id": "p0013-b0003",
+                        "block_ids": ["p0013-b0001", "p0013-b0002", "p0013-b0003"],
+                        "children": [],
+                    },
+                ],
+            },
+            {
+                "section_id": "sec-02",
+                "kind": "chapter",
+                "title_plain": "Chapter IX",
+                "start_block_id": "p0020-b0001",
+                "end_block_id": "p0021-b0002",
+                "units": [
+                    {
+                        "unit_id": "u6",
+                        "kind": "narrative",
+                        "start_block_id": "p0020-b0001",
+                        "end_block_id": "p0020-b0001",
+                        "block_ids": ["p0020-b0001"],
+                        "children": [],
+                    },
+                    {
+                        "unit_id": "u7",
+                        "kind": "letter_excerpt",
+                        "start_block_id": "p0020-b0002",
+                        "end_block_id": "p0020-b0003",
+                        "block_ids": ["p0020-b0002", "p0020-b0003"],
+                        "children": [],
+                    },
+                    {
+                        "unit_id": "u8",
+                        "kind": "letter_excerpt",
+                        "start_block_id": "p0021-b0001",
+                        "end_block_id": "p0021-b0002",
+                        "block_ids": ["p0021-b0001", "p0021-b0002"],
+                        "children": [],
+                    },
+                ],
+            },
+        ],
+    }
+    cleaned = coalesce_phantom_plan_units(plan, blks)
+    s1 = cleaned["sections"][0]["units"]
+    s2 = cleaned["sections"][1]["units"]
+    assert [u["kind"] for u in s1] == ["editorial_bridge", "letter", "editorial_bridge", "letter", "letter"]
+    assert s1[0]["block_ids"] == ["p0010-b0001"]
+    assert s1[1]["block_ids"] == [
+        "p0010-b0002",
+        "p0010-b0003",
+        "p0010-b0004",
+        "p0011-b0001",
+        "p0011-b0002",
+        "p0011-b0003",
+    ]
+    assert s1[2]["block_ids"] == ["p0012-b0001", "p0012-b0002", "p0012-b0003"]
+    assert s1[3]["block_ids"] == ["p0012-b0004", "p0012-b0005"]
+    assert s1[4]["block_ids"] == ["p0013-b0001", "p0013-b0002", "p0013-b0003"]
+    assert [u["kind"] for u in s2] == ["narrative", "letter", "letter_excerpt"]
+
+
+def test_pass2c_biographical_boundary_candidates_and_mid_unit_narrative_split() -> None:
+    from lanterns.extraction.structure_pass import _apply_boundary_verdict, _find_boundary_candidates
+
+    blocks = [
+        make_block("p0001-b0001", 1, "editorial", "He wrote from Bedford Square:"),
+        make_block("p0001-b0002", 1, "salutation", "Sir,"),
+        make_block("p0001-b0003", 1, "body", "I beg to acknowledge your favour."),
+        make_block("p0001-b0004", 1, "signature", "Rammohun Roy."),
+        make_block("p0002-b0001", 2, "blockquote", "Quoted excerpt from her letter."),
+        make_block("p0002-b0002", 2, "editorial", "In the letters I have quoted, three traits stand out."),
+        make_block("p0003-b0001", 3, "body", "Of her voyage to America we know very little."),
+        make_block("p0004-b0001", 4, "body", "She arrived in New York in the summer."),
+    ]
+    units = [
+        {
+            "unit_id": "u1",
+            "kind": "narrative",
+            "start_block_id": "p0001-b0001",
+            "end_block_id": "p0001-b0004",
+            "block_ids": ["p0001-b0001", "p0001-b0002", "p0001-b0003", "p0001-b0004"],
+            "children": [],
+        },
+        {
+            "unit_id": "u2",
+            "kind": "letter_excerpt",
+            "start_block_id": "p0002-b0001",
+            "end_block_id": "p0004-b0001",
+            "block_ids": ["p0002-b0001", "p0002-b0002", "p0003-b0001", "p0004-b0001"],
+            "children": [],
+        },
+    ]
+    cands = _find_boundary_candidates(blocks, units, max_boundaries=20)
+    cand_bids = {c["block"].block_id for c in cands}
+    assert "p0001-b0002" in cand_bids
+    assert "p0002-b0002" in cand_bids
+
+    split_units = _apply_boundary_verdict(units, blocks, "p0002-b0002", "narrative_or_document")
+    assert len(split_units) == 3
+    assert split_units[1]["kind"] == "letter_excerpt"
+    assert split_units[1]["block_ids"] == ["p0002-b0001"]
+    assert split_units[2]["kind"] == "narrative"
+    assert split_units[2]["block_ids"] == ["p0002-b0002", "p0003-b0001", "p0004-b0001"]
+
+

@@ -296,6 +296,16 @@ def _parse_json_text(text: str) -> dict[str, Any] | None:
         return None
 
 
+def _resolve_anthropic_api_key(explicit_key: str | None = None) -> str | None:
+    """Resolve primary or secondary Anthropic key via `LANTERNS_ANTHROPIC_KEY_SLOT`."""
+    if explicit_key is not None:
+        return explicit_key
+    slot = os.getenv("LANTERNS_ANTHROPIC_KEY_SLOT", "1").strip().lower()
+    if slot in {"2", "secondary"}:
+        return os.getenv("ANTHROPIC_API_KEY_2") or os.getenv("ANTHROPIC_API_KEY")
+    return os.getenv("ANTHROPIC_API_KEY")
+
+
 class AnthropicProvider:
     """Official `anthropic` SDK provider supporting all Opus, Sonnet, and Haiku models."""
 
@@ -315,7 +325,7 @@ class AnthropicProvider:
         load_env()
         self.model = model
         self.api_model = model.split(":", 1)[0]
-        self.api_key = os.getenv("ANTHROPIC_API_KEY") if api_key is None else api_key
+        self.api_key = _resolve_anthropic_api_key(api_key)
         self.max_retries = max_retries
         self.base_backoff_s = base_backoff_s
         self._client = client

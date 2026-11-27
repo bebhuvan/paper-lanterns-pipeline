@@ -423,3 +423,57 @@ class TestEpistolaryBoundarySegmentation:
         assert len(ast.letters) == 1
         assert ast.letters[0].start_page == 25
         assert [s.kind for s in ast.sections] == ["frontmatter", "frontmatter", "frontmatter", "chapter"]
+
+    def test_structure_plan_trusts_explicit_enclosures_over_stale_transitions(self) -> None:
+        pages = [
+            make_page(
+                40,
+                [
+                    make_block("p0040-b0001", 40, "editorial", "From Rome she wrote to her friend."),
+                    make_block(
+                        "p0040-b0002",
+                        40,
+                        "dateline",
+                        "Rome, May 1, 1820.",
+                        alignment="right",
+                        epistolary_transition="starts_enclosure",
+                    ),
+                    make_block("p0040-b0003", 40, "body", "We arrived safely after a quiet journey."),
+                    make_block("p0040-b0004", 40, "signature", "MARY.", alignment="right"),
+                ],
+                printed_folio="40",
+            ),
+        ]
+        plan = {
+            "sections": [
+                {
+                    "kind": "epistolary_part",
+                    "title_plain": "LETTERS",
+                    "start_block_id": "p0040-b0001",
+                    "end_block_id": "p0040-b0004",
+                    "units": [
+                        {
+                            "kind": "letter",
+                            "start_block_id": "p0040-b0001",
+                            "end_block_id": "p0040-b0004",
+                            "children": [],
+                        }
+                    ],
+                }
+            ]
+        }
+        ast = compile_collection_ast(
+            pages,
+            book_id="stale-enc-plan-test",
+            title="Stale Enclosure Plan Test",
+            active_run_id="exp-enc",
+            structure_plan=plan,
+        )
+        assert len(ast.letters) == 1
+        meta = ast.letters[0].metadata
+        assert meta.has_enclosure is False
+        assert meta.dateline_plain == "Rome, May 1, 1820."
+        assert meta.date_iso == "1820-05-01"
+        assert meta.sender_display == "MARY."
+        assert meta.incipit == "We arrived safely after a quiet journey."
+

@@ -252,3 +252,161 @@ def test_phase_a4_compiled_gate_js_csp_and_hugo_checks(tmp_path: Path) -> None:
     hugo_files = {e["file"] for e in gate["errors"] if e["surface"] == "hugo"}
     assert "hugo/1.md" not in hugo_files
     assert "hugo/broken.md" in hugo_files
+
+
+def test_mixed_script_homoglyph_detection() -> None:
+    from lanterns.epistolary.compiler import compile_collection_ast
+    from lanterns.validation.validators import diacritic_and_script_integrity
+
+    pages = [
+        make_page(
+            55,
+            [
+                make_block("p0055-b0001", 55, "letter_header", "TO JEFFERSON", epistolary_transition="starts_new_letter"),
+                make_block(
+                    "p0055-b0002",
+                    55,
+                    "body",
+                    "The natural αριστ\u043eι differs from pure αριστοι, привет, and Rájput.",
+                ),
+                make_block("p0055-b0003", 55, "signature", "J. ADAMS.", alignment="right"),
+            ],
+            printed_folio="55",
+        )
+    ]
+    ast = compile_collection_ast(
+        pages,
+        book_id="homoglyph-test",
+        title="Homoglyph Detection Test",
+        active_run_id="exp-homo",
+        structure_plan={},
+    )
+    findings = diacritic_and_script_integrity(ast)
+    homo = [f for f in findings if f.code == "mixed_script_homoglyph"]
+    assert len(homo) == 1
+    assert homo[0].severity == "warning"
+    assert homo[0].block_id == "p0055-b0002"
+    assert homo[0].page_number == 55
+    assert "CYRILLIC" in homo[0].evidence["scripts"]
+    assert "GREEK" in homo[0].evidence["scripts"]
+
+
+def test_unit_level_epistolary_structure_validators_and_rubric() -> None:
+    from lanterns.core.models import (
+        BookSection,
+        BoundaryAnchor,
+        CollectionAST,
+        EpistolaryMetadata,
+        LetterUnit,
+        SectionItem,
+        StructuralUnit,
+    )
+    from lanterns.validation.rubric import score_collection_rubric
+    from lanterns.validation.validators import epistolary_boundary_anomalies
+
+    def anc(bid: str, p: int) -> BoundaryAnchor:
+        return BoundaryAnchor(page_number=p, block_id=bid, bbox_y0=100.0, anchor_text_prefix="x")
+
+    b_hdr = make_block("p0001-b0001", 1, "letter_header", "XXIV. TO M. DE MISSY")
+    b_ed = make_block("p0001-b0002", 1, "editorial", "[Headnote on tolerance.]")
+    b_lbody = make_block("p0002-b0001", 2, "body", "Letter body paragraph.")
+    b_c_hdr = make_block("p0003-b0001", 3, "letter_header", "174", epistolary_transition="starts_new_letter")
+    b_c_body = make_block("p0003-b0002", 3, "body", "Letter of 25th I never received.")
+    b_c_sig = make_block("p0003-b0003", 3, "signature", "M.")
+    b_ex_body = make_block("p0004-b0001", 4, "body", "My dear Sir, I thank you.", epistolary_transition="starts_new_letter")
+    b_ex_sig = make_block("p0004-b0002", 4, "signature", "Rammohun Roy.")
+    b_run_1 = make_block("p0010-b0001", 10, "blockquote", "Quoted excerpt.")
+    b_run_2 = make_block("p0011-b0001", 11, "editorial", "In the letters quoted above...")
+    b_run_3 = make_block("p0015-b0001", 15, "heading", "CHAPTER IX", heading_level=1)
+
+    pages = [
+        make_page(1, [b_hdr, b_ed], printed_folio="1"),
+        make_page(2, [b_lbody], printed_folio="2"),
+        make_page(3, [b_c_hdr, b_c_body, b_c_sig], printed_folio="3"),
+        make_page(4, [b_ex_body, b_ex_sig], printed_folio="4"),
+        make_page(10, [b_run_1], printed_folio="10"),
+        make_page(11, [b_run_2], printed_folio="11"),
+        make_page(15, [b_run_3], printed_folio="15"),
+    ]
+    lu1 = LetterUnit(
+        letter_id="letter-0001",
+        slug="letter-0001",
+        sequence_index=1,
+        section_id="sec-01",
+        start_page=2,
+        end_page=2,
+        block_ids=["p0002-b0001"],
+        blocks=[b_lbody],
+        metadata=EpistolaryMetadata(),
+    )
+    sec = BookSection(
+        section_id="sec-01",
+        kind="chapter",
+        title_tagged="Chapter I",
+        title_plain="Chapter I",
+        start_page=1,
+        end_page=15,
+        items=[
+            SectionItem(kind="blocks", blocks=[b_hdr, b_ed]),
+            SectionItem(kind="letter", letter_id="letter-0001", blocks=[b_lbody]),
+            SectionItem(kind="blocks", blocks=[b_c_hdr, b_c_body, b_c_sig, b_ex_body, b_ex_sig, b_run_1, b_run_2, b_run_3]),
+        ],
+        units=[
+            StructuralUnit(
+                unit_id="u1",
+                kind="editorial_bridge",
+                start_anchor=anc("p0001-b0001", 1),
+                end_anchor=anc("p0001-b0002", 1),
+                block_ids=["p0001-b0001", "p0001-b0002"],
+            ),
+            StructuralUnit(
+                unit_id="u2",
+                kind="letter",
+                start_anchor=anc("p0002-b0001", 2),
+                end_anchor=anc("p0002-b0001", 2),
+                block_ids=["p0002-b0001"],
+            ),
+            StructuralUnit(
+                unit_id="u3",
+                kind="editorial_bridge",
+                start_anchor=anc("p0003-b0001", 3),
+                end_anchor=anc("p0003-b0003", 3),
+                block_ids=["p0003-b0001", "p0003-b0002", "p0003-b0003"],
+            ),
+            StructuralUnit(
+                unit_id="u4",
+                kind="letter_excerpt",
+                start_anchor=anc("p0004-b0001", 4),
+                end_anchor=anc("p0004-b0002", 4),
+                block_ids=["p0004-b0001", "p0004-b0002"],
+            ),
+            StructuralUnit(
+                unit_id="u5",
+                kind="letter_excerpt",
+                start_anchor=anc("p0010-b0001", 10),
+                end_anchor=anc("p0015-b0001", 15),
+                block_ids=["p0010-b0001", "p0011-b0001", "p0015-b0001"],
+            ),
+        ],
+    )
+    ast = CollectionAST(
+        book_id="unit-val-test",
+        title="Unit Validator Test",
+        active_run_id="exp-uv",
+        total_pages=15,
+        pages=pages,
+        sections=[sec],
+        letters=[lu1],
+        footnotes={},
+    )
+    findings = epistolary_boundary_anomalies(ast)
+    codes = {f.code for f in findings if f.severity == "warning"}
+    assert "severed_letter_header_in_bridge" in codes
+    assert "complete_letter_in_editorial_bridge" in codes
+    assert "unpromoted_signed_letter_excerpt" in codes
+    assert "runaway_letter_excerpt_span" in codes
+
+    ast.findings = findings
+    rub = score_collection_rubric(ast)
+    assert rub.epistolary_structure_and_layout < 25.0
+

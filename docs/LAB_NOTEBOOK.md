@@ -85,3 +85,29 @@ Artifact ledgers and `cost_ledger.jsonl` files live strictly in gitignored `work
 - **10 Offline Hardening Workstreams (`WS-01`..`WS-10` + `WS-09b`):** Resolved all `111` blind-verified `CONFIRMED_PIPELINE_BUG` defects (`15,927` pages, `5,718` letters, `8,436` footnotes, `47/47` Hugo manifests, `47/47` `validate-edition --external-tools --require-hugo` green, `0` invalid script `lang="Latin"` attributes across all HTML/EPUB/TEI outputs after blind pixel audit catch `WS-09b`).
 - **Two-Stage 20-Page Blind Pixel Audits (`12` Phase-1 unflagged + `8` Phase-4 end-to-end across all 6 formats):** Surfaced zero hidden text omissions while isolating remaining Plane-2 / baseline OCR/layout items (`bapu-mira` p. `36` multi-line table cell `\n` & 2-col total row, `tipu` p. `61` heading italic wrap, `literature-in-letters-1870` p. `25` Book I opener unit bound, `toru-dutt` p. `348` cross-plate `continues_to_next`, `tolstoy` p. `120` single-block blockquote correction, `newton` p. `13` `.align-indented` first-line indent CSS).
 
+---
+
+## 7. Anthropic Schema & Batch Optimization A/B (`E5`, `2026-11-26`, `18` Calls, `$0.5275`)
+
+Artifacts and `cost_ledger.jsonl` preserved in gitignored `workspace/experiments/_anthropic_schema_ab/`:
+
+- **Hypothesis (`E5`):** Keeping optional properties optional in `claude_clean_schema()` (instead of forcing all 12 block properties into `required` as nullable `anyOf`) reduces Sonnet 5.5 output JSON tokens without hurting diplomatic or structural accuracy.
+- **Arms Tested across `6` diverse hard pages (`anandabai` pp. `123, 153`, `emily-dickinson` pp. `218, 240`, `dostoevsky` pp. `277, 299`):**
+  - **Arm A (Control — all-required `claude_clean_schema`):** `10,809` output tokens (`$0.1697` across `6` sync calls).
+  - **Arm B (All 9 optional block fields optional + omit hint):** Cut output tokens by **`47.84%`** (`5,638` out-tokens, `$0.1517`), **but degraded spatial/structural fidelity** (dropped `alignment="indented"`/`"right"` to `"left"`, dropped `line_breaks_preserved=True` to `False`, merged `running_header` + `folio` on `dostoevsky` p. `277`, and misread `LXXXVII` as `LXXVII` on `dostoevsky` p. `299`).
+  - **Arm C (Hybrid — 5 structural flags required, only 4 nullable sparse fields optional + omit hint):** Cut output tokens by `16.8%` (`8,993` out-tokens, `$0.1684`), **but still introduced layout/block regressions** (`alignment="indented"`/`"right"` dropped on `anandabai` p. `123`, `verse`/`footnote` boundary drift on `emily-dickinson` p. `218`, `+6.7%` token growth on `p. 218`).
+- **Verdict (`KILLED` for schema relaxation; transport optimizations retained):** Keep `claude_clean_schema()` all-required as the invariant control for maximum spatial/structural fidelity. Retain only zero-semantics transport wins: per-book `LANTERNS_ANTHROPIC_KEY_SLOT` (`ANTHROPIC_API_KEY_2`) throughput scaling and 50%-discounted Wave-2 batched `[L01]` scanline rescue (`tier2_scanline_batch`) in `batch_runner.py`.
+
+---
+
+## 8. 51-Book *Life and Letters* & Severed-Header Multi-Loop Falsification (`2026-11-27`, `$0.00` Sim + `$0.1227` Canary, `D30`)
+
+Five-loop in-memory `compile_collection_ast()` + `run_ast_validators()` + `score_collection_rubric()` evaluation across all `51` active canonical volumes before modifying `src/lanterns/`:
+
+| Loop & Hypothesis Tested | Scope | Result & Falsified Edge Cases |
+| :--- | :--- | :--- |
+| **L1–L2:** Merge `editorial_bridge` containing `letter_header` into following `letter` | `51` books (`161` bridges) | **FALSIFIED NAIVE MERGE -> TIGHTENED:** Naive merge corrupted `12/161` genuine calendared missing/duplicate stubs in `eic-letters-received-vol-1..5` (`98 [Missing] -> 99`, `160 (Duplicate of 159) -> 161`) and missed `14` bridges with prior-letter commentary fused ahead of `letter_header` (`fifty-famous` `12`, `adams-jefferson` `2`) plus `1` complete signed letter mislabelled `editorial_bridge` (`bapu-mira` `#174`, `p. 222`). Pre-splitting bridge commentary + guarding against trailing `ornamental_break` and numbered follower `letter_header` reunited **`148/148` true severed headers** (`voltaire` `37`, `fifty-famous` `44`, `selected-english` `30`, `old-love-letters` `24`, `bapu-mira` `8` + `#174` rescued, `adams-jefferson` `2`, `emily-dickinson` `2`, `mill` `1`) with **`0/12` EIC false merges**. |
+| **L3–L4:** Promote `letter_excerpt` with opener + closer; `$0` split of `letter_excerpt` on internal `editorial` | `51` books (`98` excerpts) | **FALSIFIED TWO TRAPS -> TIGHTENED:** (1) Allowing `postscript` (`P.S.`) without `signature`/`valediction` falsely promoted `2` mid-letter partial excerpts (`rammohun-roy-1914` pp. `294, 304`); restricting closers to `{signature, valediction}` promoted `3/3` genuine complete signed letters (`rammohun-roy-1914` pp. `301–302`, `toru-dutt` p. `348`, `nietzsche-wagner` p. `82`) with `0` false promotions. (2) Non-visual `$0` splitting of `letter_excerpt` on `editorial` tore a mislabelled cross-page quoted continuation in `nietzsche-wagner` `unit-0150` (`pp. 231–232`, `+1` warning); moved mid-unit exit splitting to Pass 2C visual adjudication + `runaway_letter_excerpt_span` validator (`2/2` true positives on `anandabai-joshee` `15p` `unit-0052` and `nietzsche-wagner` `CHAPTER II` spill `unit-0008`, `0` false alarms across `51` books). |
+| **L5 + Canary:** End-to-end recompile (`12` changed, `39` byte-identical) + `lifelettersofraj00coll` 4-page JP2 canary (`pp. 501, 507, 532, 539`) | `51` books + `4` canary pages (`$0.122655`) | **ADOPTED (`0` new warnings, `0` blockers, `12/12` `EPUBCheck 5.1.0` + `tei_all.rng` green):** `gemini-4-hydrogen` on unblotted `300`-DPI JP2 assembly preserved dense Bengali conjuncts (`p. 507`), `untill (sic,)` (`p. 539`), and Bentham/Amherst correspondence (`99.5/100` preview rubric). |
+
+

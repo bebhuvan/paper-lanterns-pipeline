@@ -595,3 +595,29 @@ class TestFootnotesAndCompiler:
         ]
         ast_num = _compile_pages(num_pages, book_id="num-facing")
         assert [f for f in _run_validators(ast_num) if f.code == "cross_page_symbolic_footnote_collision"] == []
+
+
+def test_reconcile_sandwiched_verse_inside_footnote() -> None:
+    pages = [
+        make_page(
+            33,
+            [
+                make_block("p0033-b0001", 33, "letter_header", "LETTER V", epistolary_transition="starts_new_letter"),
+                make_block("p0033-b0002", 33, "body", "Consider his early lines<fnref>*</fnref> carefully."),
+                make_block("p0033-b0003", 33, "signature", "BYSSHE.", alignment="right"),
+                make_block("p0033-b0004", 33, "footnote", "* Compare the stanza below:", note_label="*"),
+                make_block("p0033-b0005", 33, "verse", "Line 1\nLine 2", line_breaks_preserved=True),
+                make_block("p0033-b0006", 33, "footnote", "So printed in the pamphlet.", note_label=None),
+            ],
+            printed_folio="33",
+        )
+    ]
+    ast = _compile_pages(pages, book_id="sandwiched-fn-verse")
+    assert len(ast.footnotes) == 1
+    fn = next(iter(ast.footnotes.values()))
+    assert fn.is_orphan is False
+    assert fn.block_ids == ["p0033-b0004", "p0033-b0005", "p0033-b0006"]
+    assert "Line 1\nLine 2" in fn.tagged_text
+    assert "So printed in the pamphlet." in fn.tagged_text
+    assert len(ast.letters) == 1
+    assert "p0033-b0005" not in [b.block_id for b in ast.letters[0].blocks]

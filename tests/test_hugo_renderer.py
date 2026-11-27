@@ -354,3 +354,40 @@ def test_phase_a5_hugo_coalescing_framing_enclosures_cells_and_dates() -> None:
     assert doc["preceding_editorial"] and "Editorial preface" in doc["preceding_editorial"][0]["lines"][0][0]["t"]
     assert doc["following_editorial"] and "Editorial bridge" in doc["following_editorial"][0]["lines"][0][0]["t"]
     assert doc["children"] and doc["children"][0]["title"] == "Enclosed Table"
+
+
+def test_book_front_matter_emits_about_people_and_links() -> None:
+    from lanterns.core.edition_overlay import PersonBio, ReferenceLink
+    from lanterns.renderers.render_hugo import build_book_front_matter
+
+    ast = _two_letter_ast()
+    plain_fm = build_book_front_matter(ast, HugoEditionMeta())
+    assert plain_fm["about"] == []
+    assert plain_fm["people"] == []
+    assert plain_fm["links"] == []
+
+    overlay = EditionOverlay(
+        about=("Intro about the collection.", "Editorial history."),
+        people=(
+            PersonBio(
+                name="John Adams",
+                dates="1735–1826",
+                bio="Second President of the United States.",
+                wikipedia="https://en.wikipedia.org/wiki/John_Adams",
+            ),
+        ),
+        links=(ReferenceLink(label="John Adams on Wikipedia", url="https://en.wikipedia.org/wiki/John_Adams"),),
+    )
+    rich_fm = build_book_front_matter(ast, HugoEditionMeta(overlay=overlay))
+    assert rich_fm["about"] == ["Intro about the collection.", "Editorial history."]
+    assert rich_fm["people"] == [
+        {
+            "name": "John Adams",
+            "bio": "Second President of the United States.",
+            "dates": "1735–1826",
+            "wikipedia": "https://en.wikipedia.org/wiki/John_Adams",
+        }
+    ]
+    assert rich_fm["links"] == [
+        {"label": "John Adams on Wikipedia", "url": "https://en.wikipedia.org/wiki/John_Adams"}
+    ]

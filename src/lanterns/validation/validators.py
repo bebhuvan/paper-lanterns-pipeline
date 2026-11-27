@@ -628,6 +628,99 @@ def epistolary_boundary_anomalies(
                 )
             )
     findings.extend(_check_frontmatter_and_salutation_dates(ast, confirmed))
+    findings.extend(_check_unit_level_structure_anomalies(ast, confirmed))
+    return findings
+
+
+_NUMBERED_HEADER_START_RE = re.compile(
+    r"^(?:(?:[Ll]etter|[Ll]ettre|[Ee]pistle|[Ee]pistola|[Bb]rief|[Cc]arta|[Dd]ispatch)\s+[IVXLCDM\d]+|[IVXLCDM]{1,7}(?:\.|\)|\b)|[(\[]?\d{1,4}[a-z]?\b|[A-Z]\.)"
+)
+_SIGNED_CLOSER_TYPES = frozenset({"signature", "valediction"})
+
+
+def _check_single_unit_anomaly(
+    u: Any,
+    nxt: Any | None,
+    by_id: dict[str, BlockIR],
+    confirmed: set[str],
+    is_sparse_slice: bool,
+) -> list[ValidationFinding]:
+    ublks = [by_id[bid] for bid in (u.block_ids or []) if bid in by_id]
+    if not ublks:
+        return []
+    out: list[ValidationFinding] = []
+    types = [b.type for b in ublks]
+    first_b = ublks[0]
+    is_human_anc = getattr(getattr(u, "start_anchor", None), "source", None) == "human"
+    sev = "info" if (is_human_anc or first_b.block_id in confirmed) else "warning"
+    has_opener = any(
+        b.epistolary_transition == "starts_new_letter" or b.type in {"letter_header", "salutation"}
+        for b in ublks[:3]
+    )
+    has_signed_closer = any(b.type in _SIGNED_CLOSER_TYPES for b in ublks[-2:])
+
+    if u.kind == "editorial_bridge":
+        if types[0] == "letter_header" and "editorial" not in types and "body" in types and has_signed_closer:
+            out.append(
+                ValidationFinding(
+                    code="complete_letter_in_editorial_bridge",
+                    severity=sev,
+                    page_number=first_b.page_number,
+                    block_id=first_b.block_id,
+                    message=f"Unit {u.unit_id} is classified as editorial_bridge but contains a complete signed letter.",
+                )
+            )
+        elif "letter_header" in types and types[-1] != "ornamental_break" and nxt is not None and nxt.kind == "letter":
+            n_blks = [by_id[bid] for bid in (nxt.block_ids or []) if bid in by_id]
+            nxt_numbered = bool(n_blks) and n_blks[0].type == "letter_header" and bool(
+                _NUMBERED_HEADER_START_RE.match(n_blks[0].plain_text.strip())
+            )
+            if not nxt_numbered:
+                out.append(
+                    ValidationFinding(
+                        code="severed_letter_header_in_bridge",
+                        severity=sev,
+                        page_number=first_b.page_number,
+                        block_id=first_b.block_id,
+                        message=f"Editorial bridge {u.unit_id} strands a letter_header ahead of {nxt.unit_id}.",
+                    )
+                )
+    elif u.kind == "letter_excerpt":
+        if has_opener and has_signed_closer and "heading" not in types:
+            out.append(
+                ValidationFinding(
+                    code="unpromoted_signed_letter_excerpt",
+                    severity=sev,
+                    page_number=first_b.page_number,
+                    block_id=first_b.block_id,
+                    message=f"Letter excerpt {u.unit_id} has both structural opener and signed closer; verify standalone promotion.",
+                )
+            )
+        span_pages = len({b.page_number for b in ublks}) if is_sparse_slice else (ublks[-1].page_number - first_b.page_number + 1)
+        has_ch_break = any(b.heading_level == 1 for b in ublks[1:])
+        if has_ch_break or (span_pages >= 5 and "editorial" in types[1:]):
+            out.append(
+                ValidationFinding(
+                    code="runaway_letter_excerpt_span",
+                    severity=sev,
+                    page_number=first_b.page_number,
+                    block_id=first_b.block_id,
+                    message=f"Letter excerpt {u.unit_id} spans {span_pages} pages or crosses a chapter heading; verify end-of-quote split.",
+                    evidence={"span_pages": span_pages},
+                )
+            )
+    return out
+
+
+def _check_unit_level_structure_anomalies(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    by_id = {b.block_id: b for p in ast.pages for b in p.blocks}
+    is_sparse_slice = bool(ast.total_pages and len(ast.pages) < ast.total_pages)
+    findings: list[ValidationFinding] = []
+    for sec in ast.sections:
+        units = sec.units or []
+        for idx, u in enumerate(units):
+            nxt = units[idx + 1] if idx + 1 < len(units) else None
+            findings.extend(_check_single_unit_anomaly(u, nxt, by_id, confirmed, is_sparse_slice))
     return findings
 
 
@@ -890,6 +983,37 @@ def _unclear_findings_for_block(
     return out
 
 
+_MIXED_SCRIPT_TOKEN_RE = re.compile(r"[^\W\d_]{2,}")
+
+
+def _detect_mixed_script_homoglyphs(
+    content_blocks: list[BlockIR],
+    confirmed: set[str],
+) -> list[ValidationFinding]:
+    """Flag intra-word mixed Cyrillic+Greek/Latin homoglyph substitutions."""
+    findings: list[ValidationFinding] = []
+    for blk in content_blocks:
+        for tok in _MIXED_SCRIPT_TOKEN_RE.findall(_strip_folio_prefix(blk.plain_text)):
+            scripts = {
+                unicodedata.name(ch, "").split(" ", 1)[0]
+                for ch in tok
+                if ch.isalpha() and not unicodedata.category(ch).startswith("M")
+            }
+            if "CYRILLIC" in scripts and ("GREEK" in scripts or "LATIN" in scripts):
+                sev = "info" if blk.block_id in confirmed else "warning"
+                findings.append(
+                    ValidationFinding(
+                        code="mixed_script_homoglyph",
+                        severity=sev,
+                        page_number=blk.page_number,
+                        block_id=blk.block_id,
+                        message=f"Mixed-script homoglyph token {tok!r} combines {', '.join(sorted(scripts))}; verify against scan.",
+                        evidence={"token": tok, "scripts": sorted(scripts)},
+                    )
+                )
+    return findings
+
+
 def diacritic_and_script_integrity(
     ast: CollectionAST,
     *,
@@ -930,6 +1054,7 @@ def diacritic_and_script_integrity(
                     char_first_loc.setdefault(ch, (page.page_number, blk.block_id))
 
     findings.extend(_detect_diacritic_drift(content_blocks, confirmed))
+    findings.extend(_detect_mixed_script_homoglyphs(content_blocks, confirmed))
 
     rare_emitted = 0
     for ch, cnt in char_counts.items():

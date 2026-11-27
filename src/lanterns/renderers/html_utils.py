@@ -486,7 +486,7 @@ def format_markdown_footnote(
         render_inline_markdown(p, callout_queue=fn_queue, allow_legacy_sup=allow_legacy_sup)
         for p in split_tagged_paragraphs_balanced(fn.tagged_text)
     ]
-    indented_paras = ["\n    ".join(p.splitlines()) for p in paras if p.strip()] or [
+    indented_paras = ["  \n    ".join(p.splitlines()) for p in paras if p.strip()] or [
         render_inline_markdown(fn.tagged_text, inner_fns, allow_legacy_sup=allow_legacy_sup)
     ]
     first = f"[^{fn.footnote_id}]: ({fn.label}) {orphan}{indented_paras[0]}"
@@ -1405,6 +1405,7 @@ def render_footnotes_apparatus_html(
                 proof_href_prefix=proof_href_prefix,
                 epub=epub,
                 allow_legacy_sup=allow_legacy_sup,
+                preserve_line_breaks=True,
             )
             for p in raw_paras
         ]

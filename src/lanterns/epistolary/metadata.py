@@ -78,8 +78,14 @@ def _strip_folio_markers(text: str) -> str:
 def _partition_outer_and_enclosed(
     blocks: list[BlockIR],
     enclosure_ids: set[str] | None = None,
+    *,
+    trust_explicit_enclosures: bool = False,
 ) -> tuple[list[BlockIR], bool]:
     explicit_enc = enclosure_ids or set()
+    if trust_explicit_enclosures:
+        outer_only = [blk for blk in blocks if blk.block_id not in explicit_enc]
+        has_blockquote = any(blk.type == "blockquote" for blk in blocks)
+        return (outer_only or list(blocks)), (bool(explicit_enc) or has_blockquote)
     outer: list[BlockIR] = []
     depth = 0
     has_enclosure = False
@@ -293,9 +299,14 @@ def extract_epistolary_metadata(
     enclosure_block_ids: set[str] | None = None,
     explicit_override: dict[str, Any] | None = None,
     trust_header_correspondents: bool = True,
+    trust_explicit_enclosures: bool = False,
 ) -> EpistolaryMetadata:
     """Extract diplomatic `EpistolaryMetadata` strictly from block types and Unicode scripts."""
-    outer, has_enc = _partition_outer_and_enclosed(blocks, enclosure_block_ids)
+    outer, has_enc = _partition_outer_and_enclosed(
+        blocks,
+        enclosure_block_ids,
+        trust_explicit_enclosures=trust_explicit_enclosures,
+    )
     headers = [b for b in outer if b.type == "letter_header"] or _leading_heading_blocks(outer)
     datelines = [b for b in outer if b.type == "dateline"]
     salutations = [b for b in outer if b.type == "salutation"]

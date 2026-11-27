@@ -736,6 +736,144 @@ def test_batch_runner_resumes_chunk_by_pages_after_earlier_chunks_complete(tmp_p
     assert saved["chunks"]["chunk_009_p0204_p0205"]["status"] == "completed"
 
 
+def test_anthropic_key_slot_selection_and_redaction(monkeypatch) -> None:
+    import lanterns.providers.anthropic as ant_mod
+    from lanterns.providers.anthropic import AnthropicProvider
+
+    monkeypatch.setattr(ant_mod, "load_env", lambda *a, **kw: {})
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-primary-secret")
+    monkeypatch.setenv("ANTHROPIC_API_KEY_2", "sk-secondary-secret")
+    monkeypatch.delenv("LANTERNS_ANTHROPIC_KEY_SLOT", raising=False)
+    ap1 = AnthropicProvider(model="claude-sonnet-5-5")
+    assert ap1.api_key == "sk-primary-secret"
+
+    monkeypatch.setenv("LANTERNS_ANTHROPIC_KEY_SLOT", "2")
+    ap2 = AnthropicProvider(model="claude-sonnet-5-5")
+    assert ap2.api_key == "sk-secondary-secret"
+    assert "[REDACTED]" in ap2._redact("bad sk-secondary-secret")
+    assert "sk-secondary-secret" not in ap2._redact("bad sk-secondary-secret")
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY_2", raising=False)
+    ap_fallback = AnthropicProvider(model="claude-sonnet-5-5")
+    assert ap_fallback.api_key == "sk-primary-secret"
+
+
+def test_batch_runner_batches_anthropic_recitation_scanline_rescue(tmp_path: Path) -> None:
+    from lanterns.core.cost import CostLedger
+    from lanterns.core.models import PageIR
+    from lanterns.extraction.batch_runner import execute_batch_candidate_pages
+    from lanterns.extraction.pdf_ingest import PagePreflight
+    from lanterns.providers.base import ProviderError, ProviderErrorKind, ProviderRequest, ProviderSuccess
+    from lanterns.providers.router import FallbackRouter
+
+    class FakeWaveAnthropic:
+        name = "anthropic"
+        model = "claude-sonnet-5-5"
+
+        def __init__(self) -> None:
+            self.batches: list[list[tuple[str, ProviderRequest]]] = []
+            self.sync_calls = 0
+
+        def submit_message_batch(self, items: list[tuple[str, ProviderRequest]]) -> dict[str, str]:
+            self.batches.append(items)
+            return {"id": f"msgbatch_w{len(self.batches)}"}
+
+        def retrieve_message_batch(self, batch_id: str) -> dict[str, object]:
+            return {"id": batch_id, "processing_status": "ended", "request_counts": {"succeeded": 1}}
+
+        def collect_message_batch_results(self, batch_id: str, reqs: dict[str, ProviderRequest]) -> dict[str, object]:
+            out: dict[str, object] = {}
+            for cid in reqs:
+                if batch_id == "msgbatch_w1" and cid == "page-0002":
+                    out[cid] = ProviderError(ProviderErrorKind.RECITATION, "Output blocked by content filtering policy")
+                elif batch_id == "msgbatch_w2" and cid == "page-0003":
+                    out[cid] = ProviderError(ProviderErrorKind.RECITATION, "Still blocked in Wave 2")
+                else:
+                    out[cid] = ProviderSuccess(
+                        data={
+                            "printed_folio": cid,
+                            "warning_codes": [],
+                            "blocks": [{"type": "body", "bbox": [10, 10, 900, 200], "text": f"OK {batch_id} {cid}"}],
+                        },
+                        raw_response={},
+                        provenance={"provider": "anthropic", "model": "claude-sonnet-5-5", "harness": "anthropic_batch", "is_batch": True, "cost_estimate_usd": 0.009},
+                    )
+                if batch_id == "msgbatch_w1" and cid == "page-0003":
+                    out[cid] = ProviderError(ProviderErrorKind.RECITATION, "Output blocked by content filtering policy")
+            return out
+
+        def generate(self, request: ProviderRequest) -> ProviderError:
+            self.sync_calls += 1
+            return ProviderError(ProviderErrorKind.RECITATION, "Sync blocked too")
+
+    class FakeCrossFallback:
+        name = "gemini"
+        model = "gemini-4-hydrogen"
+
+        def generate(self, request: ProviderRequest) -> ProviderSuccess:
+            return ProviderSuccess(
+                data={
+                    "printed_folio": "3",
+                    "warning_codes": [],
+                    "blocks": [{"type": "body", "bbox": [10, 10, 900, 200], "text": "Cross fallback p3."}],
+                },
+                raw_response={},
+                provenance={"provider": "gemini", "model": "gemini-4-hydrogen", "harness": "sdk", "cost_estimate_usd": 0.015},
+            )
+
+    run_root = tmp_path / "wave2_run"
+    raw_dir = run_root / "raw_wire"
+    pages_dir = run_root / "pages"
+    raw_dir.mkdir(parents=True)
+    pages_dir.mkdir(parents=True)
+
+    primary = FakeWaveAnthropic()
+    router = FallbackRouter(primary, fallback_providers=[FakeCrossFallback()])
+    ledger = CostLedger(run_root / "cost_ledger.jsonl", ceiling_usd=2.0, default_reservation_usd=0.04)
+    preflights = {
+        p: PagePreflight(
+            page_number=p,
+            width_pt=400.0,
+            height_pt=600.0,
+            witness_text="",
+            witness_char_count=0,
+            global_ink_ratio=0.1,
+            max_tile_ink_ratio=0.2,
+            is_blank_or_tissue=False,
+            uses_jbig2=False,
+            is_mrc_derivative=False,
+            source_page_sha256=f"sha-{p}",
+        )
+        for p in (1, 2, 3)
+    }
+    page_map: dict[int, PageIR] = {}
+    execute_batch_candidate_pages(
+        to_extract=[1, 2, 3],
+        primary_provider=primary,
+        build_request_fn=lambda p: ProviderRequest(prompt="Test", schema_name="page_extract_wire", settings={"page_number": p}),
+        router=router,
+        ledger=ledger,
+        preflights=preflights,
+        run_root=run_root,
+        raw_wire_dir=raw_dir,
+        pages_out_dir=pages_dir,
+        page_map=page_map,
+        resume=False,
+        chunk_size=25,
+        poll_interval_s=0.01,
+    )
+    assert len(primary.batches) == 2
+    assert [cid for cid, _ in primary.batches[1]] == ["page-0002", "page-0003"]
+    assert all((r.dynamic_suffix or "").count(SCANLINE_PREFIX_SUFFIX) == 1 for _, r in primary.batches[1])
+    assert primary.sync_calls == 0  # Wave 2 failure skips redundant sync L01 retry and falls back cleanly
+    assert page_map[2].rescued is True
+    assert "msgbatch_w2" in page_map[2].blocks[0].plain_text
+    assert page_map[3].rescued is True
+    assert "Cross fallback p3." in page_map[3].blocks[0].plain_text
+    assert any(e.get("stage") == "tier2_scanline_batch" and e.get("is_batch") is True for e in ledger.entries)
+
+
+
 
 
 

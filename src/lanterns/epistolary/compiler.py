@@ -46,6 +46,7 @@ from lanterns.extraction.normalize import (
     match_callout_with_guard as _match_callout_with_guard,
     promote_attested_legacy_sup_callouts as _promote_attested_legacy_sup_callouts,
     promote_page_symbol_callouts as _promote_page_symbol_callouts,
+    reconcile_sandwiched_footnote_blocks as _reconcile_sandwiched_footnote_blocks,
     repair_pages_for_compile as _repair_pages_for_compile,
 )
 from lanterns.extraction.pipeline import (
@@ -595,13 +596,16 @@ def compile_collection_ast(
         witness_dir=witness_dir,
         protected_pages=protected_pages,
     )
-    folio_pages = _promote_page_symbol_callouts(
-        _repair_pages_for_compile(
-            dehyphenated_pages,
-            locked_note_label_block_ids=proof_summary.get("locked_note_label_block_ids"),
+    folio_pages = _reconcile_sandwiched_footnote_blocks(
+        _promote_page_symbol_callouts(
+            _repair_pages_for_compile(
+                dehyphenated_pages,
+                locked_note_label_block_ids=proof_summary.get("locked_note_label_block_ids"),
+                protected_pages=protected_pages,
+            ),
             protected_pages=protected_pages,
         ),
-        protected_pages=protected_pages,
+        protected_pages=frozenset(protected_pages),
     )
 
     footnotes = _stitch_footnotes(folio_pages)

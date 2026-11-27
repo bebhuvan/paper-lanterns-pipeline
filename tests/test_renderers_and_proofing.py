@@ -1132,3 +1132,60 @@ def test_phase_a5_epub_standard_ebooks_craft_zero_inline_style_and_tei_relaxng(t
     assert gate["ok"], f"Stage A5 edition failed external compiled_gate: {gate['errors']}"
 
 
+def test_multiline_footnote_line_breaks_and_tei_dateline_without_calendar_date(tmp_path: Path) -> None:
+    pages = [
+        make_page(
+            15,
+            [
+                make_block("p0015-b0001", 15, "letter_header", "TO MISS HUNT", epistolary_transition="starts_new_letter"),
+                make_block("p0015-b0002", 15, "dateline", "Pisa (direct to us here).", alignment="right"),
+                make_block("p0015-b0003", 15, "body", "Do not forget the verses<fnref>*</fnref> we copied."),
+                make_block("p0015-b0004", 15, "signature", "MARY S.", alignment="right"),
+                make_block("p0015-b0005", 15, "footnote", "* Intro—\nLine 1\nLine 2", note_label="*", line_breaks_preserved=True),
+            ],
+            printed_folio="15",
+        )
+    ]
+    plan = {
+        "sections": [
+            {
+                "kind": "epistolary_part",
+                "title_plain": "LETTERS",
+                "start_block_id": "p0015-b0001",
+                "end_block_id": "p0015-b0004",
+                "units": [
+                    {
+                        "kind": "letter",
+                        "start_block_id": "p0015-b0001",
+                        "end_block_id": "p0015-b0004",
+                        "senders": [{"name": "Mary Shelley", "kind": "person"}],
+                        "recipients": [{"name": "Marianne Hunt", "kind": "person"}],
+                        "place": "Pisa",
+                        "date_iso": None,
+                        "date_raw": None,
+                    }
+                ],
+            }
+        ]
+    }
+    ast = compile_collection_ast(
+        pages,
+        book_id="fn-lb-and-tei-place",
+        title="Test Multiline Footnote and TEI Place",
+        active_run_id="exp-fn-lb",
+        structure_plan=plan,
+    )
+    out_dir = tmp_path / "dist"
+    render_info = render_complete_edition(ast, out_dir)
+
+    html_text = sorted((out_dir / "web" / "sections").glob("sec-*.html"))[0].read_text(encoding="utf-8")
+    letter_html = next(p for p in (out_dir / "letters").glob("*.html") if p.name != "index.html").read_text(encoding="utf-8")
+    md_text = Path(render_info["markdown_tei"]["markdown_path"]).read_text(encoding="utf-8")
+    tei_text = Path(render_info["markdown_tei"]["tei_path"]).read_text(encoding="utf-8")
+
+    assert "Intro—<br />\nLine 1<br />\nLine 2" in html_text
+    assert "Intro—<br />\nLine 1<br />\nLine 2" in letter_html
+    assert "Intro—  \n    Line 1  \n    Line 2" in md_text
+    assert "Intro—<lb/>Line 1<lb/>Line 2" in tei_text
+    assert "<placeName>Pisa</placeName></correspAction>" in tei_text
+    assert "(direct to us here).</date>" not in tei_text

@@ -1186,6 +1186,75 @@ def _page_has_dual_open_streams(page: PageIR) -> tuple[bool, bool]:
     return True, bool(_TRAILING_HYPHEN_RE.search(fn_tail))
 
 
+_SANDWICHED_FN_INNER_TYPES = frozenset({"verse", "blockquote"})
+
+
+def _reconcile_sandwiched_page_footnotes(page: PageIR) -> PageIR:
+    if page.failed_closed:
+        return page
+    content_idx = [
+        i for i, b in enumerate(page.blocks) if b.type not in FURNITURE_BLOCK_TYPES and b.type != "margin_note"
+    ]
+    convert_idx: set[int] = set()
+    pos = 0
+    while pos < len(content_idx):
+        if page.blocks[content_idx[pos]].type != "footnote":
+            pos += 1
+            continue
+        end = pos + 1
+        while end < len(content_idx):
+            cand = page.blocks[content_idx[end]]
+            if cand.type in _SANDWICHED_FN_INNER_TYPES and cand.epistolary_transition == "none":
+                end += 1
+                continue
+            break
+        if (
+            end > pos + 1
+            and end < len(content_idx)
+            and page.blocks[content_idx[end]].type == "footnote"
+            and not (page.blocks[content_idx[end]].note_label or "").strip()
+        ):
+            convert_idx.update(content_idx[pos + 1 : end])
+            pos = end
+            continue
+        pos += 1
+    if not convert_idx:
+        return page
+    new_blocks: list[BlockIR] = []
+    for i, blk in enumerate(page.blocks):
+        if i in convert_idx:
+            ct, cp, csp = parse_tagged_text(blk.tagged_text)
+            new_blocks.append(
+                blk.model_copy(
+                    update={
+                        "type": "footnote",
+                        "note_label": None,
+                        "epistolary_transition": "none",
+                        "continues_from_prev": False,
+                        "line_breaks_preserved": blk.line_breaks_preserved or blk.type == "verse",
+                        "tagged_text": ct,
+                        "plain_text": cp,
+                        "spans": csp,
+                    }
+                )
+            )
+        else:
+            new_blocks.append(blk)
+    return page.model_copy(update={"blocks": new_blocks})
+
+
+def reconcile_sandwiched_footnote_blocks(
+    pages: list[PageIR],
+    *,
+    protected_pages: frozenset[int] = frozenset(),
+) -> list[PageIR]:
+    """Fold verse/blockquote blocks sandwiched between a footnote and its continuation into the footnote stream."""
+    return [
+        p if p.page_number in protected_pages else _reconcile_sandwiched_page_footnotes(p)
+        for p in pages
+    ]
+
+
 def reconcile_dual_stream_footnotes(
     pages: list[PageIR],
     *,

@@ -15,6 +15,7 @@ ALLOWED_FALLBACK_KEYS: frozenset[str] = frozenset(
         "DASHSCOPE_API_KEY",
         "QWEN_CLOUD_API_KEY",
         "ANTHROPIC_API_KEY",
+        "ANTHROPIC_API_KEY_2",
         "OPENAI_API_KEY",
         "DEEPSEEK_API_KEY",
     }

@@ -277,6 +277,9 @@ def _persist_batch_success(
     ledger: CostLedger,
     raw_wire_dir: Path,
     pages_out_dir: Path,
+    *,
+    stage: str = "tier1_batch",
+    rescued: bool = False,
 ) -> PageIR:
     prov = dict(succ.provenance or {})
     cost = float(prov.get("cost_estimate_usd") or 0.0)
@@ -285,7 +288,7 @@ def _persist_batch_success(
     harness = str(prov.get("harness") or "batch")
     ledger.release_and_record(
         reserved_usd,
-        stage="tier1_batch",
+        stage=stage,
         provider=prov_name,
         model=model_name,
         harness=harness,
@@ -308,7 +311,7 @@ def _persist_batch_success(
             "page_number": pnum,
             "wire": final_succ.data,
             "provenance": final_prov,
-            "attempts": [{"stage": "tier1_batch", "status": "ok"}],
+            "attempts": [{"stage": stage, "status": "ok"}],
         },
     )
     page_ir = normalize_wire_to_page_ir(
@@ -318,12 +321,39 @@ def _persist_batch_success(
         provider=str(final_prov.get("provider") or prov_name),
         model=str(final_prov.get("model") or model_name),
         harness=str(final_prov.get("harness") or harness),
-        rescued=up_rescued,
+        rescued=rescued or up_rescued,
         cost_usd=total_cost,
         extra_warnings=extra_warns,
     )
     atomic_write_json(pages_out_dir / f"page_{pnum:04d}.json", page_ir.model_dump(mode="json"))
     return page_ir
+
+
+def _record_batch_item_error(
+    ledger: CostLedger,
+    pnum: int,
+    err: ProviderError,
+    reserved_usd: float,
+    primary_provider: Any,
+    *,
+    stage: str = "tier1_batch",
+) -> None:
+    eprov = err.provenance or {}
+    ledger.release_and_record(
+        reserved_usd,
+        stage=stage,
+        provider=str(eprov.get("provider") or getattr(primary_provider, "name", "")),
+        model=str(eprov.get("model") or getattr(primary_provider, "model", "")),
+        harness="batch",
+        page_number=pnum,
+        cost_usd=float(eprov.get("cost_estimate_usd") or 0.0),
+        input_tokens=int(eprov.get("input_tokens") or 0),
+        cached_input_tokens=int(eprov.get("cached_input_tokens") or 0),
+        output_tokens=int(eprov.get("output_tokens") or 0),
+        thoughts_tokens=int(eprov.get("thoughts_tokens") or 0),
+        is_batch=True,
+        status=f"error:{err.kind.value}",
+    )
 
 
 def _rescue_failed_batch_page(
@@ -337,23 +367,10 @@ def _rescue_failed_batch_page(
     ledger: CostLedger,
     raw_wire_dir: Path,
     pages_out_dir: Path,
+    *,
+    stage: str = "tier1_batch",
 ) -> PageIR:
-    eprov = err.provenance or {}
-    ledger.release_and_record(
-        reserved_usd,
-        stage="tier1_batch",
-        provider=str(eprov.get("provider") or getattr(primary_provider, "name", "")),
-        model=str(eprov.get("model") or getattr(primary_provider, "model", "")),
-        harness="batch",
-        page_number=pnum,
-        cost_usd=float(eprov.get("cost_estimate_usd") or 0.0),
-        input_tokens=int(eprov.get("input_tokens") or 0),
-        cached_input_tokens=int(eprov.get("cached_input_tokens") or 0),
-        output_tokens=int(eprov.get("output_tokens") or 0),
-        thoughts_tokens=int(eprov.get("thoughts_tokens") or 0),
-        is_batch=True,
-        status=f"error:{err.kind.value}",
-    )
+    _record_batch_item_error(ledger, pnum, err, reserved_usd, primary_provider, stage=stage)
     outcome = router.execute_page(req, page_number=pnum, ledger=ledger, initial_error=err)
     if outcome.failed_closed or outcome.success is None:
         failed_ir = make_failed_closed_page_ir(
@@ -471,8 +488,9 @@ def _submit_single_chunk(
     manifest: dict[str, Any],
     manifest_path: Path,
     staging_dir: Path,
+    chunk_id_override: str | None = None,
 ) -> tuple[list[tuple[str, str, str, list[int], dict[str, ProviderRequest], dict[int, float]]], bool]:
-    chunk_id = f"chunk_{c_idx:03d}_p{c_pages[0]:04d}_p{c_pages[-1]:04d}"
+    chunk_id = chunk_id_override or f"chunk_{c_idx:03d}_p{c_pages[0]:04d}_p{c_pages[-1]:04d}"
     while chunk_id in chunks_meta:
         chunk_id = f"{chunk_id}_r"
     reserved_by_p, halted = _acquire_batch_slots(c_pages, ledger, preflights, pages_out_dir, page_map)
@@ -534,13 +552,16 @@ def _finalize_completed_chunk(
     raw_wire_dir: Path,
     pages_out_dir: Path,
     page_map: dict[int, PageIR],
+    stage: str = "tier1_batch",
+    rescued: bool = False,
+    deferred_recitation: list[tuple[int, ProviderRequest, ProviderError]] | None = None,
 ) -> None:
     batch_results = _collect_provider_chunk(primary_provider, backend, jid, reqs)
     for pnum in pgs:
         key = f"page-{pnum:04d}"
         r_item = batch_results.get(key)
         if isinstance(r_item, ProviderSuccess):
-            page_ir = _persist_batch_success(
+            page_map[pnum] = _persist_batch_success(
                 pnum,
                 r_item,
                 reqs[key],
@@ -550,26 +571,159 @@ def _finalize_completed_chunk(
                 ledger,
                 raw_wire_dir,
                 pages_out_dir,
+                stage=stage,
+                rescued=rescued,
             )
-        else:
-            err_obj = (
-                r_item
-                if isinstance(r_item, ProviderError)
-                else ProviderError(ProviderErrorKind.UNKNOWN, f"Missing batch item {key}")
-            )
-            page_ir = _rescue_failed_batch_page(
-                pnum,
-                reqs[key],
-                err_obj,
-                preflights[pnum],
-                res_map[pnum],
-                primary_provider,
-                router,
-                ledger,
-                raw_wire_dir,
-                pages_out_dir,
-            )
-        page_map[pnum] = page_ir
+            continue
+        err_obj = (
+            r_item
+            if isinstance(r_item, ProviderError)
+            else ProviderError(ProviderErrorKind.UNKNOWN, f"Missing batch item {key}")
+        )
+        if (
+            deferred_recitation is not None
+            and backend == "anthropic"
+            and err_obj.kind == ProviderErrorKind.RECITATION
+            and not router.use_scanline_prefix
+        ):
+            _record_batch_item_error(ledger, pnum, err_obj, res_map[pnum], primary_provider, stage=stage)
+            deferred_recitation.append((pnum, reqs[key], err_obj))
+            continue
+        page_map[pnum] = _rescue_failed_batch_page(
+            pnum,
+            reqs[key],
+            err_obj,
+            preflights[pnum],
+            res_map[pnum],
+            primary_provider,
+            router,
+            ledger,
+            raw_wire_dir,
+            pages_out_dir,
+            stage=stage,
+        )
+
+
+def _poll_pending_chunks(
+    *,
+    pending: dict[str, tuple[str, str, list[int], dict[str, ProviderRequest], dict[int, float]]],
+    primary_provider: Any,
+    router: FallbackRouter,
+    ledger: CostLedger,
+    preflights: dict[int, PagePreflight],
+    raw_wire_dir: Path,
+    pages_out_dir: Path,
+    page_map: dict[int, PageIR],
+    chunks_meta: dict[str, Any],
+    manifest: dict[str, Any],
+    manifest_path: Path,
+    poll_interval_s: float,
+    max_wait_s: float,
+    stage: str = "tier1_batch",
+    rescued: bool = False,
+    deferred_recitation: list[tuple[int, ProviderRequest, ProviderError]] | None = None,
+) -> None:
+    deadline = time.monotonic() + max_wait_s
+    while pending:
+        for cid, (backend, jid, pgs, reqs, res_map) in list(pending.items()):
+            done, status_txt = _check_chunk_finished(primary_provider, backend, jid)
+            print(f"[batch] {cid} ({jid}): {status_txt}", file=sys.stderr, flush=True)
+            if done:
+                _finalize_completed_chunk(
+                    cid=cid,
+                    backend=backend,
+                    jid=jid,
+                    pgs=pgs,
+                    reqs=reqs,
+                    res_map=res_map,
+                    primary_provider=primary_provider,
+                    router=router,
+                    ledger=ledger,
+                    preflights=preflights,
+                    raw_wire_dir=raw_wire_dir,
+                    pages_out_dir=pages_out_dir,
+                    page_map=page_map,
+                    stage=stage,
+                    rescued=rescued,
+                    deferred_recitation=deferred_recitation,
+                )
+                chunks_meta[cid]["status"] = "completed"
+                chunks_meta[cid]["completed_at"] = datetime.now(timezone.utc).isoformat()
+                atomic_write_json(manifest_path, manifest)
+                pending.pop(cid, None)
+        if pending:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"Batch jobs still pending after {max_wait_s}s: {sorted(pending)}")
+            time.sleep(poll_interval_s)
+
+
+def _run_batched_scanline_rescue(
+    *,
+    deferred: list[tuple[int, ProviderRequest, ProviderError]],
+    primary_provider: Any,
+    router: FallbackRouter,
+    ledger: CostLedger,
+    preflights: dict[int, PagePreflight],
+    raw_wire_dir: Path,
+    pages_out_dir: Path,
+    page_map: dict[int, PageIR],
+    chunks_meta: dict[str, Any],
+    manifest: dict[str, Any],
+    manifest_path: Path,
+    staging_dir: Path,
+    chunk_size: int,
+    poll_interval_s: float,
+    max_wait_s: float,
+) -> None:
+    """Submit a 50%-discounted Wave-2 `[L01]` scanline Message Batch for Anthropic content-filter hits."""
+    if not deferred or not hasattr(primary_provider, "submit_message_batch"):
+        return
+    req_by_page = {pnum: req for pnum, req, _err in deferred}
+    wave2_router = copy.copy(router)
+    wave2_router.use_scanline_prefix = True
+    pending: dict[str, tuple[str, str, list[int], dict[str, ProviderRequest], dict[int, float]]] = {}
+    deferred_pages = [pnum for pnum, _r, _e in deferred]
+    for idx, c_pages in enumerate(_chunk_pages(deferred_pages, chunk_size), start=1):
+        cid_prefix = f"t2_scanline_{idx:03d}_p{c_pages[0]:04d}_p{c_pages[-1]:04d}"
+        entries, chunk_halted = _submit_single_chunk(
+            c_idx=idx,
+            c_pages=c_pages,
+            primary_provider=primary_provider,
+            build_request_fn=lambda p, m=req_by_page: m[p],
+            router=wave2_router,
+            ledger=ledger,
+            preflights=preflights,
+            pages_out_dir=pages_out_dir,
+            page_map=page_map,
+            chunks_meta=chunks_meta,
+            manifest=manifest,
+            manifest_path=manifest_path,
+            staging_dir=staging_dir,
+            chunk_id_override=cid_prefix,
+        )
+        for entry in entries:
+            pending[entry[0]] = entry[1:]
+        if chunk_halted:
+            break
+    if pending:
+        _poll_pending_chunks(
+            pending=pending,
+            primary_provider=primary_provider,
+            router=wave2_router,
+            ledger=ledger,
+            preflights=preflights,
+            raw_wire_dir=raw_wire_dir,
+            pages_out_dir=pages_out_dir,
+            page_map=page_map,
+            chunks_meta=chunks_meta,
+            manifest=manifest,
+            manifest_path=manifest_path,
+            poll_interval_s=poll_interval_s,
+            max_wait_s=max_wait_s,
+            stage="tier2_scanline_batch",
+            rescued=True,
+            deferred_recitation=None,
+        )
 
 
 def execute_batch_candidate_pages(
@@ -644,32 +798,42 @@ def execute_batch_candidate_pages(
             if chunk_halted:
                 break
 
-    deadline = time.monotonic() + max_wait_s
-    while pending:
-        for cid, (backend, jid, pgs, reqs, res_map) in list(pending.items()):
-            done, status_txt = _check_chunk_finished(primary_provider, backend, jid)
-            print(f"[batch] {cid} ({jid}): {status_txt}", file=sys.stderr, flush=True)
-            if done:
-                _finalize_completed_chunk(
-                    cid=cid,
-                    backend=backend,
-                    jid=jid,
-                    pgs=pgs,
-                    reqs=reqs,
-                    res_map=res_map,
-                    primary_provider=primary_provider,
-                    router=router,
-                    ledger=ledger,
-                    preflights=preflights,
-                    raw_wire_dir=raw_wire_dir,
-                    pages_out_dir=pages_out_dir,
-                    page_map=page_map,
-                )
-                chunks_meta[cid]["status"] = "completed"
-                chunks_meta[cid]["completed_at"] = datetime.now(timezone.utc).isoformat()
-                atomic_write_json(manifest_path, manifest)
-                pending.pop(cid, None)
-        if pending:
-            if time.monotonic() >= deadline:
-                raise TimeoutError(f"Batch jobs still pending after {max_wait_s}s: {sorted(pending)}")
-            time.sleep(poll_interval_s)
+    deferred_recitation: list[tuple[int, ProviderRequest, ProviderError]] = []
+    if pending:
+        _poll_pending_chunks(
+            pending=pending,
+            primary_provider=primary_provider,
+            router=router,
+            ledger=ledger,
+            preflights=preflights,
+            raw_wire_dir=raw_wire_dir,
+            pages_out_dir=pages_out_dir,
+            page_map=page_map,
+            chunks_meta=chunks_meta,
+            manifest=manifest,
+            manifest_path=manifest_path,
+            poll_interval_s=poll_interval_s,
+            max_wait_s=max_wait_s,
+            stage="tier1_batch",
+            rescued=False,
+            deferred_recitation=deferred_recitation,
+        )
+
+    if deferred_recitation:
+        _run_batched_scanline_rescue(
+            deferred=deferred_recitation,
+            primary_provider=primary_provider,
+            router=router,
+            ledger=ledger,
+            preflights=preflights,
+            raw_wire_dir=raw_wire_dir,
+            pages_out_dir=pages_out_dir,
+            page_map=page_map,
+            chunks_meta=chunks_meta,
+            manifest=manifest,
+            manifest_path=manifest_path,
+            staging_dir=staging_dir,
+            chunk_size=chunk_size,
+            poll_interval_s=poll_interval_s,
+            max_wait_s=max_wait_s,
+        )

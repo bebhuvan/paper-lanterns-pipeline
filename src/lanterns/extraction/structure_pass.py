@@ -922,6 +922,37 @@ def _post_closer_candidate_bids(
     return out
 
 
+def _biographical_boundary_candidate_bids(
+    units: list[dict[str, Any]],
+    idx_by_id: dict[str, int],
+    blocks: list[BlockIR],
+) -> tuple[set[str], set[str]]:
+    embedded_starts: set[str] = set()
+    excerpt_exits: set[str] = set()
+    for u in units:
+        ukind = str(u.get("kind") or "")
+        bids = [bid for bid in (u.get("block_ids") or ()) if bid in idx_by_id]
+        if len(bids) < 2:
+            continue
+        if ukind in {"narrative", "editorial_bridge"}:
+            for pos in range(1, len(bids)):
+                blk = blocks[idx_by_id[bids[pos]]]
+                tail = [blocks[idx_by_id[tb]] for tb in bids[pos : pos + 4]]
+                has_signed_tail = any(tb.type in {"signature", "valediction"} for tb in tail[1:])
+                if blk.type in {"salutation", "dateline"} or (blk.type == "blockquote" and has_signed_tail):
+                    embedded_starts.add(blk.block_id)
+        elif ukind == "letter_excerpt":
+            for pos in range(1, len(bids)):
+                blk = blocks[idx_by_id[bids[pos]]]
+                rem = [blocks[idx_by_id[tb]] for tb in bids[pos:]]
+                rem_pages = {rb.page_number for rb in rem}
+                no_epistolary_rem = not any(rb.type in {"salutation", "signature", "valediction"} for rb in rem[1:])
+                if blk.heading_level == 1 or (blk.type == "editorial" and len(rem_pages) >= 2 and no_epistolary_rem):
+                    excerpt_exits.add(blk.block_id)
+                    break
+    return embedded_starts, excerpt_exits
+
+
 def _find_boundary_candidates(
     blocks: list[BlockIR],
     units: list[dict[str, Any]],
@@ -932,7 +963,8 @@ def _find_boundary_candidates(
     unit_by_start = {u["start_block_id"]: u for u in units}
     unit_by_bid = {u_bid: u for u in units for u_bid in (u.get("block_ids") or ())}
     child_starts = {c["start_block_id"] for u in units for c in u.get("children") or []}
-    post_closer_bids = _post_closer_candidate_bids(units, idx_by_id, blocks)
+    bio_starts, bio_exits = _biographical_boundary_candidate_bids(units, idx_by_id, blocks)
+    post_closer_bids = _post_closer_candidate_bids(units, idx_by_id, blocks) | bio_exits
     cands: list[dict[str, Any]] = []
 
     for idx, blk in enumerate(blocks):
@@ -945,7 +977,12 @@ def _find_boundary_candidates(
             left_slice = [blocks[idx_by_id[ub]] for ub in enc_u["block_ids"][:split_pos] if ub in idx_by_id]
             has_left_body = _has_substantive_content(left_slice)
         is_enc = blk.epistolary_transition == "starts_enclosure" or bid in child_starts
-        is_missed_p1 = blk.epistolary_transition == "starts_new_letter" and not in_units_start and idx > 0 and has_left_body
+        is_missed_p1 = (
+            (blk.epistolary_transition == "starts_new_letter" or bid in bio_starts)
+            and not in_units_start
+            and idx > 0
+            and has_left_body
+        )
         u = unit_by_start.get(bid)
         is_unanchored_split = (
             u is not None
@@ -1186,6 +1223,36 @@ def _split_unit_for_new_letter(
     return left_unit, right_unit
 
 
+def _split_unit_for_narrative_tail(
+    unit: dict[str, Any],
+    left_blks: list[BlockIR],
+    right_blks: list[BlockIR],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    left_ids = {b.block_id for b in left_blks}
+    right_ids = {b.block_id for b in right_blks}
+    left_unit = {
+        **unit,
+        "end_block_id": left_blks[-1].block_id,
+        "end_anchor": make_boundary_anchor(left_blks[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in left_blks],
+        "children": [c for c in unit.get("children", []) if set(c["block_ids"]) <= left_ids],
+        "boundary_confidence": "adjudicated",
+    }
+    right_kind = "narrative" if unit.get("kind") == "letter_excerpt" else "editorial_bridge"
+    right_unit = {
+        "unit_id": f"{unit['unit_id']}-nar",
+        "kind": right_kind,
+        "start_block_id": right_blks[0].block_id,
+        "end_block_id": right_blks[-1].block_id,
+        "start_anchor": make_boundary_anchor(right_blks[0]).model_dump(mode="json"),
+        "end_anchor": make_boundary_anchor(right_blks[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in right_blks],
+        "children": [c for c in unit.get("children", []) if set(c["block_ids"]) <= right_ids],
+        "boundary_confidence": "adjudicated",
+    }
+    return left_unit, right_unit
+
+
 def _apply_boundary_verdict(
     sec_units: list[dict[str, Any]],
     sec_blocks: list[BlockIR],
@@ -1210,9 +1277,17 @@ def _apply_boundary_verdict(
         prev["boundary_confidence"] = "adjudicated"
         return [*sec_units[:u_pos], *sec_units[u_pos + 1 :]]
 
-    if verdict == "narrative_or_document" and target_bid == unit["start_block_id"]:
-        unit["kind"] = "document" if len(unit["block_ids"]) > 2 else "narrative"
-        unit["boundary_confidence"] = "adjudicated"
+    if verdict == "narrative_or_document":
+        if target_bid == unit["start_block_id"]:
+            unit["kind"] = "document" if len(unit["block_ids"]) > 2 else "narrative"
+            unit["boundary_confidence"] = "adjudicated"
+            return sec_units
+        split_at = unit["block_ids"].index(target_bid)
+        left_blks = [sec_blocks[idx_by_id[bid]] for bid in unit["block_ids"][:split_at]]
+        right_blks = [sec_blocks[idx_by_id[bid]] for bid in unit["block_ids"][split_at:]]
+        if left_blks and right_blks:
+            left_unit, right_unit = _split_unit_for_narrative_tail(unit, left_blks, right_blks)
+            return [*sec_units[:u_pos], left_unit, right_unit, *sec_units[u_pos + 1 :]]
         return sec_units
 
     if verdict == "starts_enclosure":
@@ -1651,6 +1726,131 @@ def _hoist_frontmatter_trailing_arabic_letters(
             sections[si + 1]["start_anchor"] = make_boundary_anchor(new_next_start).model_dump(mode="json")
 
 
+_BRIDGE_HEADNOTE_ALLOWED_TYPES = _FORWARD_HEADNOTE_TYPES | frozenset({"blockquote", "verse"})
+_BRIDGE_PRE_HEADER_TYPES = frozenset({"editorial", "blockquote", "verse", "ornamental_break", "heading"})
+_SIGNED_CLOSER_TYPES = frozenset({"signature", "valediction"})
+_NUMBERED_HEADER_START_RE = re.compile(
+    r"^(?:(?:[Ll]etter|[Ll]ettre|[Ee]pistle|[Ee]pistola|[Bb]rief|[Cc]arta|[Dd]ispatch)\s+[IVXLCDM\d]+|[IVXLCDM]{1,7}(?:\.|\)|\b)|[(\[]?\d{1,4}[a-z]?\b|[A-Z]\.)"
+)
+
+
+def _split_bridge_before_header(
+    unit: dict[str, Any],
+    sec_kind: str,
+    by_id: dict[str, BlockIR],
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    ublks = [by_id[bid] for bid in (unit.get("block_ids") or ()) if bid in by_id]
+    types = [b.type for b in ublks]
+    if "letter_header" not in types:
+        return None, unit
+    first_lh = types.index("letter_header")
+    if first_lh == 0 or not all(t in _BRIDGE_PRE_HEADER_TYPES for t in types[:first_lh]):
+        return None, unit
+    lead = ublks[:first_lh]
+    tail = ublks[first_lh:]
+    lead_kind = "narrative" if sec_kind in _NON_EPISTOLARY_SECTION_KINDS else "editorial_bridge"
+    lead_unit = {
+        "unit_id": f"{unit.get('unit_id', 'unit')}-ed",
+        "kind": lead_kind,
+        "start_block_id": lead[0].block_id,
+        "end_block_id": lead[-1].block_id,
+        "start_anchor": make_boundary_anchor(lead[0]).model_dump(mode="json"),
+        "end_anchor": make_boundary_anchor(lead[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in lead],
+        "children": [],
+    }
+    tail_unit = {
+        **unit,
+        "start_block_id": tail[0].block_id,
+        "end_block_id": tail[-1].block_id,
+        "start_anchor": make_boundary_anchor(tail[0]).model_dump(mode="json"),
+        "end_anchor": make_boundary_anchor(tail[-1]).model_dump(mode="json"),
+        "block_ids": [b.block_id for b in tail],
+    }
+    return lead_unit, tail_unit
+
+
+def _is_severed_bridge_headnote(
+    tail_blks: list[BlockIR],
+    nxt_blks: list[BlockIR],
+) -> bool:
+    if not tail_blks or tail_blks[0].type != "letter_header" or tail_blks[-1].type == "ornamental_break":
+        return False
+    t_types = [b.type for b in tail_blks]
+    if not all(t in _BRIDGE_HEADNOTE_ALLOWED_TYPES for t in t_types):
+        return False
+    if any(t in {"dateline", "salutation", "signature", "valediction", "body"} for t in t_types):
+        return False
+    nxt_numbered = (
+        bool(nxt_blks)
+        and nxt_blks[0].type == "letter_header"
+        and bool(_NUMBERED_HEADER_START_RE.match(nxt_blks[0].plain_text.strip()))
+    )
+    return not nxt_numbered
+
+
+def _rescue_and_reunite_bridge_headers(
+    units: list[dict[str, Any]],
+    sec_kind: str,
+    by_id: dict[str, BlockIR],
+) -> list[dict[str, Any]]:
+    rescued: list[dict[str, Any]] = []
+    for raw_u in units:
+        u = dict(raw_u)
+        if u.get("boundary_confidence") != "human_mapped" and u.get("kind") == "editorial_bridge":
+            ublks = [by_id[bid] for bid in (u.get("block_ids") or ()) if bid in by_id]
+            types = [b.type for b in ublks]
+            if ublks and types[0] == "letter_header" and "editorial" not in types and "body" in types and any(t in _SIGNED_CLOSER_TYPES for t in types):
+                u = {**u, "kind": "letter"}
+        rescued.append(u)
+
+    out: list[dict[str, Any]] = []
+    idx = 0
+    while idx < len(rescued):
+        curr = rescued[idx]
+        nxt = rescued[idx + 1] if idx + 1 < len(rescued) else None
+        can_check = (
+            curr.get("kind") == "editorial_bridge"
+            and curr.get("boundary_confidence") != "human_mapped"
+            and nxt is not None
+            and nxt.get("kind") in {"letter", "letter_excerpt"}
+            and nxt.get("boundary_confidence") != "human_mapped"
+        )
+        if can_check:
+            lead_u, tail_u = _split_bridge_before_header(curr, sec_kind, by_id)
+            t_blks = [by_id[bid] for bid in (tail_u.get("block_ids") or ()) if bid in by_id]
+            n_blks = [by_id[bid] for bid in (nxt.get("block_ids") or ()) if bid in by_id] if nxt else []
+            if _is_severed_bridge_headnote(t_blks, n_blks) and nxt is not None:
+                if lead_u is not None:
+                    out.append(lead_u)
+                rescued[idx + 1] = _merge_unit_pair(tail_u, nxt, primary_is_second=True)
+                idx += 1
+                continue
+        out.append(curr)
+        idx += 1
+    return out
+
+
+def _promote_complete_signed_excerpts(
+    units: list[dict[str, Any]],
+    by_id: dict[str, BlockIR],
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for u in units:
+        if u.get("kind") == "letter_excerpt" and u.get("boundary_confidence") != "human_mapped":
+            ublks = [by_id[bid] for bid in (u.get("block_ids") or ()) if bid in by_id]
+            types = [b.type for b in ublks]
+            has_opener = any(
+                b.epistolary_transition == "starts_new_letter" or b.type in {"letter_header", "salutation"}
+                for b in ublks[:3]
+            )
+            has_closer = any(b.type in _SIGNED_CLOSER_TYPES for b in ublks[-2:])
+            if has_opener and has_closer and "heading" not in types:
+                u = {**u, "kind": "letter"}
+        out.append(u)
+    return out
+
+
 def coalesce_phantom_plan_units(plan: dict[str, Any], content_blocks: list[BlockIR]) -> dict[str, Any]:
     """Deterministically normalize mistagged framing/editorial units without mutating human_mapped spans."""
     by_id = {b.block_id: b for b in content_blocks}
@@ -1660,11 +1860,11 @@ def coalesce_phantom_plan_units(plan: dict[str, Any], content_blocks: list[Block
     new_sections: list[dict[str, Any]] = []
     for sec in raw_sections:
         sec_copy = dict(sec)
-        sec_copy["units"] = _coalesce_section_units(
-            list(sec.get("units") or ()),
-            by_id,
-            sec_kind=str(sec.get("kind") or "epistolary_part"),
-        )
+        sec_kind = str(sec.get("kind") or "epistolary_part")
+        norm_units = _normalize_plan_units_hygiene(list(sec.get("units") or ()), sec_kind, by_id)
+        reunited_units = _rescue_and_reunite_bridge_headers(norm_units, sec_kind, by_id)
+        coalesced_units = _coalesce_section_units(reunited_units, by_id, sec_kind=sec_kind)
+        sec_copy["units"] = _promote_complete_signed_excerpts(coalesced_units, by_id)
         new_sections.append(sec_copy)
     return {**plan, "sections": new_sections}
 

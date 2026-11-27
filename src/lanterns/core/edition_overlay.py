@@ -31,6 +31,31 @@ class LifePeriod:
 
 
 @dataclass(frozen=True)
+class PersonBio:
+    name: str
+    bio: str
+    dates: str = ""
+    wikipedia: str = ""
+    wikisource: str = ""
+
+    def to_dict(self) -> dict[str, str]:
+        out = {"name": self.name, "bio": self.bio}
+        if self.dates:
+            out["dates"] = self.dates
+        if self.wikipedia:
+            out["wikipedia"] = self.wikipedia
+        if self.wikisource:
+            out["wikisource"] = self.wikisource
+        return out
+
+
+@dataclass(frozen=True)
+class ReferenceLink:
+    label: str
+    url: str
+
+
+@dataclass(frozen=True)
 class EditionOverlay:
     periods: tuple[LifePeriod, ...] = ()
     name_forms: dict[str, str] = field(default_factory=dict)
@@ -38,6 +63,9 @@ class EditionOverlay:
     default_sender_source: str = ""
     translators: tuple[str, ...] = ()
     publisher: str = ""
+    about: tuple[str, ...] = ()
+    people: tuple[PersonBio, ...] = ()
+    links: tuple[ReferenceLink, ...] = ()
 
     def full_name(self, printed: str | None) -> str:
         """The overlay's full form of a printed name, or the printed name unchanged."""
@@ -86,6 +114,66 @@ def _parse_names(rows: Any) -> dict[str, str]:
     return forms
 
 
+def _https_url(row: dict[str, Any], key: str, where: str, *, required: bool = False) -> str:
+    raw = row.get(key)
+    if raw is None:
+        if required:
+            raise EditionOverlayError(f"{where}: `{key}` must be an https:// URL")
+        return ""
+    if not isinstance(raw, str) or not raw.strip().startswith("https://"):
+        raise EditionOverlayError(f"{where}: `{key}` must be an https:// URL")
+    return raw.strip()
+
+
+def _parse_about(raw_about: Any) -> tuple[str, ...]:
+    if raw_about is None:
+        return ()
+    if not isinstance(raw_about, dict):
+        raise EditionOverlayError("`about` must be a table with a `paragraphs` list")
+    raw_paras = raw_about.get("paragraphs", [])
+    if not isinstance(raw_paras, list):
+        raise EditionOverlayError("about.paragraphs must be a list of non-empty strings")
+    paras: list[str] = []
+    for idx, item in enumerate(raw_paras):
+        if not isinstance(item, str) or not item.strip():
+            raise EditionOverlayError(f"about.paragraphs[{idx}] must be a non-empty string")
+        paras.append(item.strip())
+    return tuple(paras)
+
+
+def _parse_people(rows: Any) -> tuple[PersonBio, ...]:
+    if not isinstance(rows, list):
+        raise EditionOverlayError("`people` must be an array of tables")
+    seen: set[str] = set()
+    out: list[PersonBio] = []
+    for idx, row in enumerate(rows):
+        where = f"people[{idx}]"
+        if not isinstance(row, dict):
+            raise EditionOverlayError(f"{where} must be a table")
+        name = _text(row, "name", where)
+        if name in seen:
+            raise EditionOverlayError(f"{where}: duplicate person name {name!r}")
+        seen.add(name)
+        bio = _text(row, "bio", where)
+        dates = str(row.get("dates") or "").strip()
+        wiki = _https_url(row, "wikipedia", where)
+        wsrc = _https_url(row, "wikisource", where)
+        out.append(PersonBio(name=name, bio=bio, dates=dates, wikipedia=wiki, wikisource=wsrc))
+    return tuple(out)
+
+
+def _parse_links(rows: Any) -> tuple[ReferenceLink, ...]:
+    if not isinstance(rows, list):
+        raise EditionOverlayError("`links` must be an array of tables")
+    out: list[ReferenceLink] = []
+    for idx, row in enumerate(rows):
+        where = f"links[{idx}]"
+        if not isinstance(row, dict):
+            raise EditionOverlayError(f"{where} must be a table")
+        out.append(ReferenceLink(label=_text(row, "label", where), url=_https_url(row, "url", where, required=True)))
+    return tuple(out)
+
+
 def parse_edition_overlay(raw: dict[str, Any]) -> EditionOverlay:
     """Validate the parsed TOML of an edition.toml."""
     sender = raw.get("default_sender") or {}
@@ -99,6 +187,9 @@ def parse_edition_overlay(raw: dict[str, Any]) -> EditionOverlay:
         default_sender_source=_text(sender, "source", "default_sender") if sender else "",
         translators=tuple(str(t).strip() for t in edition.get("translators", []) if str(t).strip()),
         publisher=str(edition.get("publisher", "")).strip(),
+        about=_parse_about(raw.get("about")),
+        people=_parse_people(raw.get("people", [])),
+        links=_parse_links(raw.get("links", [])),
     )
 
 
