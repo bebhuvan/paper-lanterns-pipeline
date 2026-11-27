@@ -1189,3 +1189,35 @@ def test_multiline_footnote_line_breaks_and_tei_dateline_without_calendar_date(t
     assert "Intro—<lb/>Line 1<lb/>Line 2" in tei_text
     assert "<placeName>Pisa</placeName></correspAction>" in tei_text
     assert "(direct to us here).</date>" not in tei_text
+
+
+def test_letters_catalog_uses_script_labels_while_preserving_filter_id_and_json_key(tmp_path: Path) -> None:
+    from lanterns.epistolary.compiler import compile_collection_ast
+    from lanterns.renderers.render_letters import render_letters_edition
+
+    pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "letter_header", "I", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0002", 1, "body", "Plain café text."),
+            ],
+        )
+    ]
+    ast = compile_collection_ast(pages, book_id="script-label-test", title="Script Label Test")
+    out_dir = tmp_path / "ed"
+    render_letters_edition(ast, out_dir, has_book_web=False, has_proofing=False)
+
+    idx_html = (out_dir / "letters" / "index.html").read_text(encoding="utf-8")
+    letters_js = (out_dir / "letters" / "letters.js").read_text(encoding="utf-8")
+    idx_json = json.loads((out_dir / "letters" / "index.json").read_text(encoding="utf-8"))
+
+    assert '<select id="filter-language"><option value="">All Scripts</option></select>' in idx_html
+    assert "<label>Script\n" in idx_html
+    assert '<th scope="col">Scripts</th>' in idx_html
+    assert "All Languages" not in idx_html
+    assert '<th scope="col">Languages</th>' not in idx_html
+    assert '"All Scripts"' in letters_js
+    assert '"All Languages"' not in letters_js
+    assert "languages" in idx_json["letters"][0]
+

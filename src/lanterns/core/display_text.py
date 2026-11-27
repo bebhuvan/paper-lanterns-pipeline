@@ -112,6 +112,7 @@ def is_valid_header_person_fragment(
         and (allow_quotes or not any(q in s for q in ('"', "“", "”")))
         and sum(ch.isalpha() for ch in s) >= 2
         and s.count("[") == s.count("]")
+        and s.count("(") == s.count(")")
         and len(words) <= max_words
         and (not s.isupper() or (allow_all_caps and len(words) <= 6))
         and (

@@ -450,7 +450,7 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
         letters.forEach(function (x) {
           (x.languages || []).forEach(function (lg) { allLangs.push(lg); });
         });
-        populateSelect(langSel, uniqueSorted(allLangs), "All Languages");
+        populateSelect(langSel, uniqueSorted(allLangs), "All Scripts");
         populateSelect(secSel, uniqueSorted(letters.map(function (x) { return x.section_title; })), "All Sections");
         renderRows();
       })
@@ -513,8 +513,8 @@ def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, ha
       <label>Dateline / Date
         <input type="search" id="filter-date" placeholder="Year, place, or date..." />
       </label>
-      <label>Language
-        <select id="filter-language"><option value="">All Languages</option></select>
+      <label>Script
+        <select id="filter-language"><option value="">All Scripts</option></select>
       </label>
       <label>Section
         <select id="filter-section"><option value="">All Sections</option></select>
@@ -526,7 +526,7 @@ def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, ha
           <th scope="col">#</th>
           <th scope="col">Sender → Recipient</th>
           <th scope="col">Dateline</th>
-          <th scope="col">Languages</th>
+          <th scope="col">Scripts</th>
           <th scope="col">Incipit</th>
           <th scope="col">Folio</th>
         </tr>

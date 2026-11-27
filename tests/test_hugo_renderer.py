@@ -391,3 +391,28 @@ def test_book_front_matter_emits_about_people_and_links() -> None:
     assert rich_fm["links"] == [
         {"label": "John Adams on Wikipedia", "url": "https://en.wikipedia.org/wiki/John_Adams"}
     ]
+
+
+def test_hugo_bundle_handles_signed_bc_year_counts_and_life_periods() -> None:
+    pages = [
+        make_page(1, [make_block("p0001-b0001", 1, "heading", "LETTERS", heading_level=1)]),
+        make_page(2, [make_block("p0002-b0001", 2, "letter_header", "I", epistolary_transition="starts_new_letter"), make_block("p0002-b0002", 2, "body", "One.")]),
+        make_page(3, [make_block("p0003-b0001", 3, "letter_header", "II", epistolary_transition="starts_new_letter"), make_block("p0003-b0002", 3, "body", "Two.")]),
+        make_page(4, [make_block("p0004-b0001", 4, "letter_header", "III", epistolary_transition="starts_new_letter"), make_block("p0004-b0002", 4, "body", "Three.")]),
+        make_page(5, [make_block("p0005-b0001", 5, "letter_header", "IV", epistolary_transition="starts_new_letter"), make_block("p0005-b0002", 5, "body", "Four.")]),
+    ]
+    ast = compile_collection_ast(pages, book_id="cicero-bc-test", title="Cicero Test")
+    for idx, iso in enumerate(["-0067-11", "-0058-04-29", "-0056-01", "-0052"]):
+        ast.letters[idx].metadata.date_iso = iso
+    bc_overlay = EditionOverlay(
+        periods=(LifePeriod(label="Early & Exile", start="-0067", end="-0057", source="Shuckburgh"),)
+    )
+    files = build_hugo_bundle(ast, HugoEditionMeta(overlay=bc_overlay))
+    book = json.loads(files["_index.md"])
+    assert book["year_counts"] == [[-67, 1], [-58, 1], [-56, 1], [-52, 1]]
+    assert book["periods"] == [
+        {"label": "Early & Exile", "start": "-0067", "end": "-0057", "source": "Shuckburgh", "count": 2}
+    ]
+    assert json.loads(files["2.md"])["period"] == "Early & Exile"
+    assert json.loads(files["3.md"])["period"] == ""
+

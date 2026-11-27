@@ -374,14 +374,54 @@ def book_uses_numeric_fnref(pages: Sequence[Any]) -> bool:
     )
 
 
+def _block_tagged_sources(block: Any) -> list[str]:
+    texts = [getattr(block, "tagged_text", "") or ""]
+    for cell in getattr(block, "cells", None) or ():
+        texts.append(getattr(cell, "text", "") or "")
+    return texts
+
+
+def page_fnref_labels(page: Any) -> set[str]:
+    """Return normalized explicit `<fnref>` callout labels present on non-footnote blocks (incl. cells)."""
+    labels: set[str] = set()
+    for blk in getattr(page, "blocks", ()):
+        if getattr(blk, "type", None) in FURNITURE_BLOCK_TYPES or getattr(blk, "type", None) == "footnote":
+            continue
+        for raw_txt in _block_tagged_sources(blk):
+            for marker in extract_inline_markers(raw_txt, allow_legacy_sup=False):
+                if norm := normalize_note_label(marker):
+                    labels.add(norm)
+    return labels
+
+
+def _page_legacy_sup_only_labels(page: Any) -> set[str]:
+    labels: set[str] = set()
+    for blk in getattr(page, "blocks", ()):
+        if getattr(blk, "type", None) in FURNITURE_BLOCK_TYPES or getattr(blk, "type", None) == "footnote":
+            continue
+        for raw_txt in _block_tagged_sources(blk):
+            _, plain_text, spans = parse_tagged_text(raw_txt)
+            for span in spans:
+                if span.tag != "sup":
+                    continue
+                if lbl := _callout_label_for_span(plain_text, span, spans, allow_legacy_sup=True):
+                    if norm := normalize_note_label(lbl):
+                        labels.add(norm)
+    return labels
+
+
 def build_page_legacy_sup_map(
     pages: Sequence[Any],
     notes_by_page: Mapping[int, Sequence[Any]] | None = None,
 ) -> dict[int, bool]:
     """Return per-page `allow_legacy_sup`, preserving attested legacy `<sup>` pages inside mixed books."""
-    book_num = book_uses_numeric_fnref(pages)
-    if not book_num:
+    if not book_uses_numeric_fnref(pages):
         return {getattr(p, "page_number", 0): True for p in pages}
+    fnref_by_p = {
+        getattr(p, "page_number", 0): page_fnref_labels(p)
+        for p in pages
+        if not getattr(p, "failed_closed", False)
+    }
     out: dict[int, bool] = {}
     for p in pages:
         pnum = getattr(p, "page_number", 0)
@@ -393,22 +433,17 @@ def build_page_legacy_sup_map(
             normalize_note_label(getattr(b, "note_label", None))
             for b in blocks
             if getattr(b, "type", None) == "footnote" and getattr(b, "note_label", None)
-        }
+        } - fnref_by_p.get(pnum, set())
         if notes_by_page:
             for off in (-1, 0, 1):
+                q = pnum + off
                 fn_labels.update(
-                    normalize_note_label(getattr(fn, "label", None))
-                    for fn in notes_by_page.get(pnum + off, ())
-                    if getattr(fn, "label", None)
+                    lbl
+                    for fn in notes_by_page.get(q, ())
+                    if (lbl := normalize_note_label(getattr(fn, "label", None))) and lbl not in fnref_by_p.get(q, set())
                 )
         fn_labels.discard("")
-        sup_labels = {
-            normalize_note_label(m)
-            for b in blocks
-            if getattr(b, "type", None) not in FURNITURE_BLOCK_TYPES and getattr(b, "type", None) != "footnote"
-            for m in extract_inline_markers(getattr(b, "tagged_text", "") or "", allow_legacy_sup=True)
-        }
-        out[pnum] = bool(fn_labels & sup_labels)
+        out[pnum] = bool(fn_labels & _page_legacy_sup_only_labels(p))
     return out
 
 

@@ -139,3 +139,37 @@ def test_overlay_parses_about_people_and_links_and_rejects_bad_inputs() -> None:
         with pytest.raises(EditionOverlayError):
             parse_edition_overlay(bad)
 
+
+def test_bc_iso_date_sort_key_life_periods_and_header_paren_balance() -> None:
+    from lanterns.core.display_text import is_valid_header_person_fragment
+    from lanterns.core.edition_overlay import iso_date_sort_key
+
+    assert iso_date_sort_key("-0067") < iso_date_sort_key("-0058-04") < iso_date_sort_key("-0056-08-04") < iso_date_sort_key("0386")
+
+    bc_overlay = parse_edition_overlay(
+        {
+            "life_periods": [
+                {"label": "Early Letters", "start": "-0067", "end": "-0058-04", "source": "Shuckburgh"},
+                {"label": "Exile", "start": "-0058-04", "end": "-0056-08-04", "source": "Shuckburgh"},
+            ]
+        }
+    )
+    assert [p.label for p in bc_overlay.periods] == ["Early Letters", "Exile"]
+
+    for bad_periods in (
+        [{"label": "Reversed B.C.", "start": "-0052", "end": "-0067", "source": "p. i"}],
+        [
+            {"label": "First", "start": "-0067", "end": "-0057", "source": "p. i"},
+            {"label": "Overlap", "start": "-0058-04", "end": "-0052", "source": "p. ii"},
+        ],
+        [{"label": "Year Zero", "start": "0000", "end": "0010", "source": "p. i"}],
+    ):
+        with pytest.raises(EditionOverlayError):
+            parse_edition_overlay({"life_periods": bad_periods})
+
+    assert is_valid_header_person_fragment("Atticus (at Athens)") is True
+    assert is_valid_header_person_fragment("EPIRUS)", allow_all_caps=True) is False
+    assert is_valid_header_person_fragment("EXILE)", allow_all_caps=True) is False
+    assert is_valid_header_person_fragment("(AT ROME", allow_all_caps=True) is False
+
+

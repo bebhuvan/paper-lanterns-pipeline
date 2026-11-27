@@ -15,7 +15,21 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-_ISO_RE = re.compile(r"\d{4}(?:-\d{2}(?:-\d{2})?)?")
+_ISO_RE = re.compile(r"(-?)(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?")
+
+
+def iso_date_sort_key(date_iso: str) -> tuple[int, int, int]:
+    """Return chronological `(signed_year, month_or_0, day_or_0)` sort key for ISO partial/full dates."""
+    m = _ISO_RE.fullmatch(date_iso.strip())
+    if m is None:
+        raise EditionOverlayError(f"Invalid ISO date {date_iso!r} (expected [-]YYYY[-MM[-DD]])")
+    sign, y_str, m_str, d_str = m.group(1), m.group(2), m.group(3), m.group(4)
+    year = -int(y_str) if sign == "-" else int(y_str)
+    month = int(m_str) if m_str else 0
+    day = int(d_str) if d_str else 0
+    if year == 0 or (m_str is not None and not (1 <= month <= 12)) or (d_str is not None and not (1 <= day <= 31)):
+        raise EditionOverlayError(f"Invalid ISO date {date_iso!r}")
+    return (year, month, day)
 
 
 class EditionOverlayError(ValueError):
@@ -89,9 +103,9 @@ def _parse_periods(rows: Any) -> tuple[LifePeriod, ...]:
         if not isinstance(row, dict):
             raise EditionOverlayError(f"{where} must be a table")
         period = LifePeriod(*(_text(row, k, where) for k in ("label", "start", "end", "source")))
-        if not (_ISO_RE.fullmatch(period.start) and _ISO_RE.fullmatch(period.end)):
-            raise EditionOverlayError(f"{where}: start and end must be ISO dates (YYYY, YYYY-MM or YYYY-MM-DD)")
-        if period.end <= period.start or (periods and period.start < periods[-1].end):
+        start_key = iso_date_sort_key(period.start)
+        end_key = iso_date_sort_key(period.end)
+        if end_key <= start_key or (periods and start_key < iso_date_sort_key(periods[-1].end)):
             raise EditionOverlayError(f"{where}: periods must be non-empty and in order without overlap")
         periods.append(period)
     return tuple(periods)

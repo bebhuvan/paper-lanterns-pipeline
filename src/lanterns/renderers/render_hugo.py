@@ -28,7 +28,7 @@ from lanterns.core.display_text import (
     letter_page_title,
     opening_headline,
 )
-from lanterns.core.edition_overlay import EditionOverlay, LifePeriod
+from lanterns.core.edition_overlay import EditionOverlay, LifePeriod, iso_date_sort_key
 from lanterns.core.hashes import sha256_file
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit, RubricBreakdown, TableCell
 from lanterns.core.tags import (
@@ -263,8 +263,11 @@ def _letter_heading(letter: LetterUnit) -> str:
 
 
 def _period_for(date_iso: str, periods: tuple[LifePeriod, ...]) -> str:
+    if not date_iso:
+        return ""
+    d_key = iso_date_sort_key(date_iso)
     for period in periods:
-        if date_iso and period.start <= date_iso < period.end:
+        if iso_date_sort_key(period.start) <= d_key < iso_date_sort_key(period.end):
             return period.label
     return ""
 
@@ -449,7 +452,7 @@ def build_book_front_matter(ast: CollectionAST, meta: HugoEditionMeta) -> dict[s
     dates = [format_letter_date(lt.metadata.date_iso)["iso"] for lt in ast.letters]
     periods = meta.overlay.periods
     period_counts = Counter(_period_for(d, periods) for d in dates)
-    year_counts = Counter(d[:4] for d in dates if d)
+    year_counts = Counter(iso_date_sort_key(d)[0] for d in dates if d)
     title_page = _first_page_with(ast, {"heading", "imprint"}) or _first_page_with(ast, {"imprint"})
     proof = ast.proof_summary
     return {
@@ -492,7 +495,7 @@ def build_book_front_matter(ast: CollectionAST, meta: HugoEditionMeta) -> dict[s
         "parts": [
             {"label": s.title_plain, "kind": s.kind, "start": s.start_page, "end": s.end_page} for s in ast.sections
         ],
-        "year_counts": [[int(y), n] for y, n in sorted(year_counts.items())],
+        "year_counts": [[y, n] for y, n in sorted(year_counts.items())],
         "periods": [
             {"label": p.label, "start": p.start, "end": p.end, "source": p.source, "count": period_counts[p.label]}
             for p in periods

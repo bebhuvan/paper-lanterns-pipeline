@@ -492,3 +492,64 @@ def test_ws03_round2_r1_r2_regression_guards(tmp_path: Path) -> None:
     idx_r = make_block("p0368-b0002", 368, "index_entry", "American stars.", alignment="indented", continues_from_prev=True)
     res_idx = apply_cross_page_prose_joins([make_page(367, [idx_l]), make_page(368, [idx_r])])
     assert res_idx[0].continues_to_next is True and res_idx[1].continues_from_prev is True
+
+
+def test_wave2a_app3_concordance_volume_sup_not_promoted_to_fnref() -> None:
+    from lanterns.core.models import TableCell
+
+    p20 = make_page(
+        20,
+        [
+            make_block(
+                "p0020-b0004",
+                20,
+                "table_row",
+                "15 a | 382<sup>2</sup> <fnref>*</fnref> | 499<sup>3</sup>",
+                cells=[
+                    TableCell(text="15 a"),
+                    TableCell(text="382<sup>2</sup> <fnref>*</fnref>"),
+                    TableCell(text="499<sup>3</sup>"),
+                ],
+            ),
+            make_block("p0020-b0052", 20, "footnote", "Also in F. viii. 16.", note_label="*"),
+        ],
+    )
+    p22 = make_page(
+        22,
+        [
+            make_block(
+                "p0022-b0004",
+                22,
+                "table_row",
+                "13 a<fnref>1</fnref> | 799<sup>4</sup> | 840<sup>4</sup>",
+                cells=[
+                    TableCell(text="13 a<fnref>1</fnref>"),
+                    TableCell(text="799<sup>4</sup>"),
+                    TableCell(text="840<sup>4</sup>"),
+                ],
+            ),
+            make_block("p0022-b0020", 22, "footnote", "Teubner arrangement.", note_label="1"),
+        ],
+    )
+    p23 = make_page(
+        23,
+        [
+            make_block(
+                "p0023-b0001",
+                23,
+                "body",
+                "Intro<fnref>1</fnref> quote<fnref>2</fnref> more<fnref>3</fnref> end<fnref>4</fnref>.",
+            ),
+            make_block("p0023-b0005", 23, "footnote", "Note one.", note_label="1"),
+            make_block("p0023-b0006", 23, "footnote", "Note two.", note_label="2"),
+            make_block("p0023-b0007", 23, "footnote", "Note three.", note_label="3"),
+            make_block("p0023-b0008", 23, "footnote", "Note four.", note_label="4"),
+        ],
+    )
+    ast = compile_collection_ast([p20, p22, p23], book_id="concordance-sup-test", title="Concordance Sup Test")
+    fn_findings = [f for f in ast.findings if f.code in {"unmatched_callout", "unlinked_footnote"}]
+    assert not fn_findings, f"Volume superscripts promoted into false callouts: {fn_findings}"
+    p22_row = next(b for b in ast.pages[1].blocks if b.block_id == "p0022-b0004")
+    assert "799<sup>4</sup>" in p22_row.tagged_text
+    assert "<fnref>4</fnref>" not in p22_row.tagged_text
+

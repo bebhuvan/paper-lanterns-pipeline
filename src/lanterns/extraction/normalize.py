@@ -37,6 +37,7 @@ from lanterns.core.tags import (
     has_unescapable_html_entity,
     is_fraction_superscript_context,
     normalize_note_label,
+    page_fnref_labels,
     parse_tagged_text,
     promote_bare_symbol_in_tagged,
     split_tagged_cells_balanced,
@@ -1456,18 +1457,26 @@ def promote_attested_legacy_sup_callouts(
     for fn in footnotes.values():
         if lbl := normalize_note_label(fn.label):
             fns_by_page.setdefault(fn.origin_page, set()).add(lbl)
+    present_by_page = {
+        p.page_number: page_fnref_labels(p)
+        for p in pages
+        if not p.failed_closed
+    }
+    unclaimed_fns_by_page = {
+        pnum: labels - present_by_page.get(pnum, set())
+        for pnum, labels in fns_by_page.items()
+    }
     out: list[PageIR] = []
     for page in pages:
+        present = present_by_page.get(page.page_number, set())
         window = {
             lbl
             for off in (-1, 0, 1)
-            for lbl in fns_by_page.get(page.page_number + off, ())
-        } | {normalize_note_label(b.note_label) for b in page.blocks if b.type == "margin_note" and b.note_label}
-        present = {
-            normalize_note_label(m)
+            for lbl in unclaimed_fns_by_page.get(page.page_number + off, ())
+        } | {
+            normalize_note_label(b.note_label)
             for b in page.blocks
-            if b.type not in FURNITURE_BLOCK_TYPES and b.type != "footnote"
-            for m in extract_inline_markers(b.tagged_text, allow_legacy_sup=False)
+            if b.type == "margin_note" and b.note_label
         }
         missing = [
             lbl
