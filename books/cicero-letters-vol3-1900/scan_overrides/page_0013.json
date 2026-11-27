@@ -1,0 +1,2238 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 13,
+  "reviewer": "cicero-v3-phase4",
+  "checked_at": "2026-11-28T01:45:00Z",
+  "notes": "Pixel-verified full 6-col concordance table LETTERS IN VOLUME III (p. 13, folio vii, replacing VLM placeholder).",
+  "wire": {
+    "printed_folio": "vii",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "tabular_layout"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          275,
+          40,
+          720,
+          65
+        ],
+        "text": "LETTERS IN VOLUME III",
+        "alignment": "center"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          875,
+          40,
+          920,
+          65
+        ],
+        "text": "vii",
+        "alignment": "right"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          75,
+          960,
+          115
+        ],
+        "text": " |  | Number in this Translation |  |  | Number in this Translation",
+        "alignment": "left",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Number in this Translation",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Number in this Translation",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          120,
+          960,
+          134
+        ],
+        "text": "Att. XI. | 10 | 423 | Att. XII. | 31 §§ 1-2 | 568",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Att. XI.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "423",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Att. XII.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "31 §§ 1-2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "568",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          136,
+          960,
+          150
+        ],
+        "text": "„ | 11 | 424 | „ | 31 § 3, 32 | 567",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "424",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "31 § 3, 32",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "567",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          152,
+          960,
+          166
+        ],
+        "text": "„ | 12 | 425 | „ | 33 | 565",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "425",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "33",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "565",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          168,
+          960,
+          182
+        ],
+        "text": "„ | 13 | 426 | „ | 34, 35 § 1 | 569",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "426",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "34, 35 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "569",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          184,
+          960,
+          198
+        ],
+        "text": "„ | 14 | 427 | „ | 35 § 2 | 576",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "427",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "35 § 2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "576",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          200,
+          960,
+          214
+        ],
+        "text": "„ | 15 | 428 | „ | 36 | 577",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "428",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "36",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "577",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          216,
+          960,
+          230
+        ],
+        "text": "„ | 16 | 429 | „ | 37 §§ 1-3 | 578",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "429",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "37 §§ 1-3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "578",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          232,
+          960,
+          246
+        ],
+        "text": "„ | 17 | 430 | „ | 37 § 4 | 579",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "430",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "37 § 4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "579",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          248,
+          960,
+          262
+        ],
+        "text": "„ | 18 | 432 | „ | 38 §§ 1-2 | 580",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "432",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "38 §§ 1-2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "580",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          264,
+          960,
+          278
+        ],
+        "text": "„ | 19 | 438 | „ | 38 §§ 3-4 | 581",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "438",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "38 §§ 3-4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "581",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          280,
+          960,
+          294
+        ],
+        "text": "„ | 20 | 442 | „ | 39 | 582",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "442",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "39",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "582",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          296,
+          960,
+          310
+        ],
+        "text": "„ | 21 | 443 | „ | 40 | 583",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "443",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "40",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "583",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          312,
+          960,
+          326
+        ],
+        "text": "„ | 22 | 444 | „ | 41 | 587",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "444",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "41",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "587",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          328,
+          960,
+          342
+        ],
+        "text": "„ | 23 | 435 | „ | 42 §§ 1-3 | 585",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "23",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "435",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "42 §§ 1-3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "585",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          344,
+          960,
+          358
+        ],
+        "text": "„ | 24 | 439 | „ | 42 § 3, 43 | 588",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "24",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "439",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "42 § 3, 43",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "588",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          360,
+          960,
+          374
+        ],
+        "text": "„ | 25 | 434 | „ | 44, 45 § 1 | 589",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "434",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "44, 45 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "589",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          376,
+          960,
+          390
+        ],
+        "text": "Att. XII. | 1 | 503 | „ | 45 §§ 2-3 | 594",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Att. XII.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "503",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "45 §§ 2-3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "594",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          392,
+          960,
+          406
+        ],
+        "text": "„ | 2 | 457 | „ | 46, 47 § 1 | 591",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "457",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "46, 47 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "591",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          408,
+          960,
+          422
+        ],
+        "text": "„ | 3 | 466 | „ | 47 § 2 | 592",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "466",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "47 § 2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "592",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          424,
+          960,
+          438
+        ],
+        "text": "„ | 4 | 467 | „ | 47 § 3, 48 § 1 | 593",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "467",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "47 § 3, 48 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "593",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          440,
+          960,
+          454
+        ],
+        "text": "„ | 5 § 1 | 469 | „ | 48 § 2, 49 | 596",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "469",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "48 § 2, 49",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "596",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          456,
+          960,
+          470
+        ],
+        "text": "„ | 5 § 2 | 611 | „ | 50 | 595",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5 § 2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "611",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "50",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "595",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          472,
+          960,
+          486
+        ],
+        "text": "„ | 5 § 4 | 465 | „ | 51 | 597",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5 § 4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "465",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "51",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "597",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          488,
+          960,
+          502
+        ],
+        "text": "„ | 6 | 497 | „ | 52 | 598",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "497",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "52",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "598",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          504,
+          960,
+          518
+        ],
+        "text": "„ | 7 | 498 | „ | 53 | 599",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "498",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "53",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "599",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          520,
+          960,
+          534
+        ],
+        "text": "„ | 8 | 499 | Att. XIII. | 1 | 600",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "499",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Att. XIII.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "600",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          536,
+          960,
+          550
+        ],
+        "text": "„ | 9 | 646 | „ | 2 § 1 | 601",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "646",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "601",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          552,
+          960,
+          566
+        ],
+        "text": "„ | 10 | 648 | „ | 2 § 2 | 605",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "648",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2 § 2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "605",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          568,
+          960,
+          582
+        ],
+        "text": "„ | 11 | 500 | „ | 2 § 3, 3 § 1 | 608",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "500",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2 § 3, 3 § 1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "608",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          584,
+          960,
+          598
+        ],
+        "text": "„ | 12 | 555 | „ | 3 | 610",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "555",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "610",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          600,
+          960,
+          614
+        ],
+        "text": "„ | 13 | 544 | „ | 4 | 613",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "544",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "613",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          616,
+          960,
+          630
+        ],
+        "text": "„ | 14 | 545 | „ | 5 | 614",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "545",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "614",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          632,
+          960,
+          646
+        ],
+        "text": "„ | 15 | 546 | „ | 6 §§ 1-3 | 553",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "546",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6 §§ 1-3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "553",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          648,
+          960,
+          662
+        ],
+        "text": "„ | 16 | 547 | „ | 6 § 4 | 616",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "547",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6 § 4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "616",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          664,
+          960,
+          678
+        ],
+        "text": "„ | 17 | 549 | „ | 7 | 618",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "549",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "618",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          680,
+          960,
+          694
+        ],
+        "text": "„ | 18 | 548 | „ | 8 | 617",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "548",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "617",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          696,
+          960,
+          710
+        ],
+        "text": "„ | 18 a | 550 | „ | 9 | 620",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18 a",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "550",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "620",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          712,
+          960,
+          726
+        ],
+        "text": "„ | 19 | 551 | „ | 10 | 621",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "551",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "621",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          728,
+          960,
+          742
+        ],
+        "text": "„ | 20 | 552 | „ | 11 | 622",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "552",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "622",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          744,
+          960,
+          758
+        ],
+        "text": "„ | 21 | 556 | „ | 12 | 623",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "556",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "623",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          760,
+          960,
+          774
+        ],
+        "text": "„ | 22 | 557 | „ | 13 | 624",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "557",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "624",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          776,
+          960,
+          790
+        ],
+        "text": "„ | 23 | 558 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "23",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "558",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          792,
+          960,
+          806
+        ],
+        "text": "„ | 24 | 559 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "24",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "559",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          808,
+          960,
+          822
+        ],
+        "text": "„ | 25 | 560 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "560",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          824,
+          960,
+          838
+        ],
+        "text": "„ | 26 | 561 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "26",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "561",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          840,
+          960,
+          854
+        ],
+        "text": "„ | 27 | 562 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "562",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          856,
+          960,
+          870
+        ],
+        "text": "„ | 28 | 563 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "563",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          872,
+          960,
+          886
+        ],
+        "text": "„ | 29 | 564 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "29",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "564",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          888,
+          960,
+          902
+        ],
+        "text": "„ | 30 | 566 |  |  | ",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "566",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  }
+}

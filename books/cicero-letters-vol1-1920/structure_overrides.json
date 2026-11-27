@@ -1,0 +1,561 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "cicero-letters-vol1-1920",
+  "notes": "Phase 4 Plane-2 boundary, sender, and astronomical B.C. date_iso overrides per #63, #67, #71.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 101,
+        "block_id": "p0101-b0004",
+        "bbox_y0": 320.0,
+        "anchor_text_prefix": "XXIII (A I, 18)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XXIII (A I, 18)",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Titus Pomponius Atticus",
+          "kind": "person"
+        }
+      ],
+      "place": "Rome",
+      "date_raw": "Rome, 20 January",
+      "date_iso": "-0059-01-20"
+    },
+    {
+      "anchor": {
+        "page_number": 139,
+        "block_id": "p0139-b0004",
+        "bbox_y0": 640.0,
+        "anchor_text_prefix": "XXX (A II, 4)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XXX (A II, 4)",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Titus Pomponius Atticus",
+          "kind": "person"
+        }
+      ],
+      "place": "Tusculum",
+      "date_raw": "Tusculum (April)",
+      "date_iso": "-0058-04"
+    },
+    {
+      "anchor": {
+        "page_number": 264,
+        "block_id": "p0264-b0006",
+        "bbox_y0": 690.0,
+        "anchor_text_prefix": "C (a IV, 4 a)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 276,
+        "block_id": "p0276-b0005",
+        "bbox_y0": 330.0,
+        "anchor_text_prefix": "CVI (A iv, 4 b)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 296,
+        "block_id": "p0296-b0004",
+        "bbox_y0": 148.0,
+        "anchor_text_prefix": "CXVII (A iv, 8 b)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-01"
+    },
+    {
+      "anchor": {
+        "page_number": 298,
+        "block_id": "p0298-b0002",
+        "bbox_y0": 138.0,
+        "anchor_text_prefix": "CXVIII (F i, 8)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-01"
+    },
+    {
+      "anchor": {
+        "page_number": 300,
+        "block_id": "p0300-b0002",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "CXIX (Q Fr II, 7)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-02"
+    },
+    {
+      "anchor": {
+        "page_number": 301,
+        "block_id": "p0301-b0004",
+        "bbox_y0": 415.0,
+        "anchor_text_prefix": "CXX (a iv, 10)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-04-20"
+    },
+    {
+      "anchor": {
+        "page_number": 302,
+        "block_id": "p0302-b0005",
+        "bbox_y0": 412.0,
+        "anchor_text_prefix": "CXXI (A iv, 9)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-04-28"
+    },
+    {
+      "anchor": {
+        "page_number": 303,
+        "block_id": "p0303-b0003",
+        "bbox_y0": 468.0,
+        "anchor_text_prefix": "CXXII (Q fr ii, 8)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-04"
+    },
+    {
+      "anchor": {
+        "page_number": 305,
+        "block_id": "p0305-b0003",
+        "bbox_y0": 418.0,
+        "anchor_text_prefix": "CXXIII (A IV, 11)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-04"
+    },
+    {
+      "anchor": {
+        "page_number": 306,
+        "block_id": "p0306-b0004",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "CXXIV (A IV, 12)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-04"
+    },
+    {
+      "anchor": {
+        "page_number": 307,
+        "block_id": "p0307-b0003",
+        "bbox_y0": 310.0,
+        "anchor_text_prefix": "CXXV (f vii, 23)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-05"
+    },
+    {
+      "anchor": {
+        "page_number": 314,
+        "block_id": "p0314-b0004",
+        "bbox_y0": 185.0,
+        "anchor_text_prefix": "CXXIX (a IV, 13)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0054-11-15"
+    },
+    {
+      "anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0002",
+        "bbox_y0": 150.0,
+        "anchor_text_prefix": "CXXX (f v, 8)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-01"
+    },
+    {
+      "anchor": {
+        "page_number": 317,
+        "block_id": "p0317-b0003",
+        "bbox_y0": 536.0,
+        "anchor_text_prefix": "CXXXI (Q Fr ii, 9)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-02"
+    },
+    {
+      "anchor": {
+        "page_number": 318,
+        "block_id": "p0318-b0003",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "CXXXII (Q fr II, 10)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-02"
+    },
+    {
+      "anchor": {
+        "page_number": 320,
+        "block_id": "p0320-b0005",
+        "bbox_y0": 490.0,
+        "anchor_text_prefix": "CXXXIII (F VII, 5)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-02"
+    },
+    {
+      "anchor": {
+        "page_number": 322,
+        "block_id": "p0322-b0005",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "CXXXIV (Q FR II, II [13])",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-02-15"
+    },
+    {
+      "anchor": {
+        "page_number": 324,
+        "block_id": "p0324-b0003",
+        "bbox_y0": 335.0,
+        "anchor_text_prefix": "CXXXV (F VII, 6)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-04"
+    },
+    {
+      "anchor": {
+        "page_number": 325,
+        "block_id": "p0325-b0006",
+        "bbox_y0": 652.0,
+        "anchor_text_prefix": "CXXXVII (a iv, 14) TO ATTICUS (ON A JOURNEY)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-05"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0003",
+        "bbox_y0": 580.0,
+        "anchor_text_prefix": "CXXXVIII (Q FR II, 12 [14])",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-05"
+    },
+    {
+      "anchor": {
+        "page_number": 327,
+        "block_id": "p0327-b0003",
+        "bbox_y0": 618.0,
+        "anchor_text_prefix": "CXXXIX (F vii, 8)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-06"
+    },
+    {
+      "anchor": {
+        "page_number": 328,
+        "block_id": "p0328-b0003",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "CXL (Q FR II, 13)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-06-03"
+    },
+    {
+      "anchor": {
+        "page_number": 330,
+        "block_id": "p0330-b0004",
+        "bbox_y0": 305.0,
+        "anchor_text_prefix": "CXLI (Q Fr II, 14 [15 b])",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-07"
+    },
+    {
+      "anchor": {
+        "page_number": 336,
+        "block_id": "p0336-b0003",
+        "bbox_y0": 440.0,
+        "anchor_text_prefix": "CXLIII (a iv, 15)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-07-27"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0004",
+        "bbox_y0": 345.0,
+        "anchor_text_prefix": "CXLIV (F VII, 9)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-09"
+    },
+    {
+      "anchor": {
+        "page_number": 340,
+        "block_id": "p0340-b0002",
+        "bbox_y0": 160.0,
+        "anchor_text_prefix": "CXLV (F VII, 17)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-09"
+    },
+    {
+      "anchor": {
+        "page_number": 341,
+        "block_id": "p0341-b0003",
+        "bbox_y0": 605.0,
+        "anchor_text_prefix": "CXLVI (Q FR II, 15)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-09"
+    },
+    {
+      "anchor": {
+        "page_number": 343,
+        "block_id": "p0343-b0003",
+        "bbox_y0": 230.0,
+        "anchor_text_prefix": "CXLVII (Q FR III, 1)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-09-28"
+    },
+    {
+      "anchor": {
+        "page_number": 352,
+        "block_id": "p0352-b0002",
+        "bbox_y0": 160.0,
+        "anchor_text_prefix": "CXLVIII (A IV, 17 AND PARTS OF 16) TO ATTICUS (ABROAD)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0053-10-01"
+    },
+    {
+      "anchor": {
+        "page_number": 395,
+        "block_id": "p0395-b0003",
+        "bbox_y0": 430.0,
+        "anchor_text_prefix": "CLXV (F II, I)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 397,
+        "block_id": "p0397-b0003",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "CLXVI (F VII, II)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 398,
+        "block_id": "p0398-b0005",
+        "bbox_y0": 465.0,
+        "anchor_text_prefix": "CLXVII (F II, 2)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 399,
+        "block_id": "p0399-b0004",
+        "bbox_y0": 160.0,
+        "anchor_text_prefix": "CLXVIII (f II, 3)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 400,
+        "block_id": "p0400-b0003",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "CLXIX (F VII, 12)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 401,
+        "block_id": "p0401-b0003",
+        "bbox_y0": 325.0,
+        "anchor_text_prefix": "CLXX (f vii, 13)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0052-03-04"
+    },
+    {
+      "anchor": {
+        "page_number": 403,
+        "block_id": "p0403-b0002",
+        "bbox_y0": 127.0,
+        "anchor_text_prefix": "CLXXI (f VII, 14) TO C. TREBATIUS TESTA (IN GAUL)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 403,
+        "block_id": "p0403-b0005",
+        "bbox_y0": 745.0,
+        "anchor_text_prefix": "CLXXII (f VII, 18) TO C. TREBATIUS TESTA (IN GAUL)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0052-04-08"
+    },
+    {
+      "anchor": {
+        "page_number": 406,
+        "block_id": "p0406-b0005",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "CLXXIV (f ii, 4)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 407,
+        "block_id": "p0407-b0003",
+        "bbox_y0": 400.0,
+        "anchor_text_prefix": "CLXXV (f ii, 5)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 408,
+        "block_id": "p0408-b0005",
+        "bbox_y0": 330.0,
+        "anchor_text_prefix": "CLXXVI (f ii, 6) TO C. SCRIBONIUS CURIO (ARRIVED IN ITALY)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 411,
+        "block_id": "p0411-b0003",
+        "bbox_y0": 500.0,
+        "anchor_text_prefix": "CLXXVIII (F V, 17)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0051"
+    },
+    {
+      "anchor": {
+        "page_number": 416,
+        "block_id": "p0416-b0006",
+        "bbox_y0": 600.0,
+        "anchor_text_prefix": "CLXXXI (f vii, 2)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "date_iso": "-0051-12"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 101,
+      "block_id": "p0101-b0005",
+      "bbox_y0": 415.0,
+      "anchor_text_prefix": "B.C. 60. Coss.",
+      "source": "human"
+    },
+    {
+      "page_number": 101,
+      "block_id": "p0101-b0007",
+      "bbox_y0": 675.0,
+      "anchor_text_prefix": "TO ATTICUS (IN EPIRUS)",
+      "source": "human"
+    },
+    {
+      "page_number": 139,
+      "block_id": "p0139-b0005",
+      "bbox_y0": 775.0,
+      "anchor_text_prefix": "b.c. 59. Coss.",
+      "source": "human"
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0005",
+      "bbox_y0": 215.0,
+      "anchor_text_prefix": "TO ATTICUS (AT ROME)",
+      "source": "human"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "T. & T. Clark"  # series title leaf (scan leaf 7): "EDINBURGH: / T. & T. CLARK, 38, GEORGE STREET. / MDCCCLXXII." ; volume title leaf (scan leaf 9): "LETTERS OF SAINT AUGUSTINE, BISHOP OF HIPPO. / Translated by THE REV. J. G. CUNNINGHAM, M.A. / EDINBURGH: T. & T. CLARK, 38, GEORGE STREET. / MDCCCLXXII." ; imprint leaf (scan leaf 8): "PRINTED BY MURRAY AND GIBB, FOR T. & T. CLARK, EDINBURGH. / LONDON, HAMILTON, ADAMS, AND CO. / DUBLIN, JOHN ROBERTSON AND CO. / NEW YORK, SCRIBNER, WELFORD, AND CO." ; colophon (scan leaf 456, p. 440): "MURRAY AND GIBB, EDINBURGH, PRINTERS TO HER MAJESTY'S STATIONERY OFFICE."
+
+[default_sender]
+name = "Saint Augustine of Hippo"
+source = "volume title leaf (scan leaf 9): 'LETTERS OF SAINT AUGUSTINE, BISHOP OF HIPPO.'"
+
+[about]
+paragraphs = [
+  "The early correspondence of Aurelius Augustine (354–430), Bishop of Hippo Regius in Roman North Africa, spans his philosophical retirement at Cassiciacum, his ordination as presbyter and consecration as bishop, and his sustained pastoral and theological controversies with Donatists, Manichæans, and Pelagians. Volume I of this translation covers Letters I through XCIII (A.D. 386–408), including intimate exchanges with Nebridius, Romanianus, Paulinus of Nola and Therasia, Alypius, and Jerome on Scripture, liturgy, monastic discipline, and civic ethics.",
+  "Translated into English by the Rev. J. G. Cunningham, M.A. (1835–1907), under the general editorship of the Rev. Marcus Dods, M.A. (1834–1909), for T. & T. Clark's 'Works of Aurelius Augustine, Bishop of Hippo' (Vol. VI, Edinburgh, 1872; scan leaves 7–9). The Table of Contents (scan leaves 15–16, pp. xi–xii) lists 83 translated letters (with editorial summaries for omitted Letters 12, 24, 32, 45, 49, 52, 56, 57, 70, and 80) ending at Letter XCIII (scan leaf 456, p. 440). This Paper Lanterns edition preserves Cunningham's preface, editorial headnotes, ligatures, polytonic Greek, scriptural and historical footnotes, and epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Saint Augustine of Hippo"
+printed = ["Augustine", "AUGUSTINE", "augustine", "St. Augustine", "Bishop Augustine", "Aurelius Augustine"]
+
+[[correspondents]]
+name = "Rev. John George Cunningham"
+printed = ["J. G. Cunningham", "The Rev. J. G. Cunningham, M.A."]
+
+[[correspondents]]
+name = "Rev. Marcus Dods"
+printed = ["Marcus Dods", "Rev. Marcus Dods, M.A."]
+
+[[correspondents]]
+name = "Nebridius"
+printed = ["Nebridius", "NEBRIDIUS", "nebridius", "To Nebridius", "Nebridius to Augustine"]
+
+[[correspondents]]
+name = "Saint Jerome"
+printed = ["Jerome", "JEROME", "jerome", "To Jerome", "Jerome to Augustine"]
+
+[[correspondents]]
+name = "Saint Paulinus of Nola"
+printed = ["Paulinus", "PAULINUS", "paulinus", "To Paulinus", "Paulinus and Therasia", "Paulinus and Therasia to Augustine"]
+
+[[correspondents]]
+name = "Therasia of Nola"
+printed = ["Therasia", "THERASIA", "therasia"]
+
+[[correspondents]]
+name = "Saint Alypius of Thagaste"
+printed = ["Alypius", "ALYPIUS", "alypius", "To Alypius"]
+
+[[correspondents]]
+name = "Aurelius of Carthage"
+printed = ["Aurelius", "AURELIUS", "Bishop Aurelius", "To Bishop Aurelius", "To Aurelius"]
+
+[[correspondents]]
+name = "Romanianus"
+printed = ["Romanianus", "ROMANIANUS", "To Romanianus"]
+
+[[correspondents]]
+name = "Januarius"
+printed = ["Januarius", "JANUARIUS", "To Januarius"]
+
+[[correspondents]]
+name = "Publicola"
+printed = ["Publicola", "PUBLICOLA", "To Publicola", "Publicola to Augustine"]
+
+[[correspondents]]
+name = "Nectarius of Calama"
+printed = ["Nectarius", "NECTARIUS", "To Nectarius", "Nectarius to Augustine"]
+
+[[correspondents]]
+name = "Vincentius"
+printed = ["Vincentius", "VINCENTIUS", "To Vincentius"]
+
+[[correspondents]]
+name = "Crispinus of Calama"
+printed = ["Crispinus", "CRISPINUS", "To Crispinus"]
+
+[[people]]
+name = "Saint Augustine of Hippo"
+dates = "354–430"
+bio = "Bishop of Hippo Regius in Roman North Africa (395–430), theologian, and Doctor of the Church, whose Confessions, City of God, and extensive correspondence shaped Latin Christianity."
+wikipedia = "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+wikisource = "https://en.wikisource.org/wiki/Author:Augustine_of_Hippo"
+
+[[people]]
+name = "Rev. John George Cunningham"
+dates = "1835–1907"
+bio = "Scottish Free Church minister of Lochwinnoch (later of St. Luke's, Edinburgh) who translated the two-volume selection of St. Augustine's Letters (Vols. VI and XIII) for T. & T. Clark's series."
+
+[[people]]
+name = "Rev. Marcus Dods"
+dates = "1834–1909"
+bio = "Scottish Presbyterian theologian, New Testament scholar, and Principal of New College, Edinburgh, who served as general editor of T. & T. Clark's English translation of the Works of Aurelius Augustine."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Dods_(theologian_born_1834)"
+
+[[people]]
+name = "Saint Jerome"
+dates = "c. 347–420"
+bio = "Christian priest, confessor, theologian, and translator of the Latin Vulgate Bible, with whom Augustine maintained a frank and learned correspondence over scriptural interpretation and the Septuagint."
+wikipedia = "https://en.wikipedia.org/wiki/Jerome"
+
+[[people]]
+name = "Saint Paulinus of Nola"
+dates = "c. 354–431"
+bio = "Roman senator, poet, and Bishop of Nola who, with his wife Therasia, corresponded warmly with Augustine on asceticism, Scripture, and ecclesiastical affairs."
+wikipedia = "https://en.wikipedia.org/wiki/Paulinus_of_Nola"
+
+[[people]]
+name = "Saint Alypius of Thagaste"
+dates = "c. 360–c. 430"
+bio = "Lifelong friend of Augustine from Thagaste, companion in Milan and Cassiciacum, and Bishop of Thagaste."
+wikipedia = "https://en.wikipedia.org/wiki/Alypius_of_Thagaste"
+
+[[people]]
+name = "Nebridius"
+dates = "d. c. 390"
+bio = "Carthaginian friend and philosophical interlocutor of Augustine during his Milanese conversion and early African retirement, represented in Letters III–XIV."
+
+[[people]]
+name = "Aurelius of Carthage"
+dates = "d. c. 430"
+bio = "Bishop of Carthage and primate of North Africa, close collaborator of Augustine in African church councils and anti-Donatist and anti-Pelagian synods."
+wikipedia = "https://en.wikipedia.org/wiki/Aurelius_of_Carthage"
+
+[[links]]
+label = "Augustine of Hippo on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+
+[[links]]
+label = "Marcus Dods on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Marcus_Dods_(theologian_born_1834)"
+
+[[links]]
+label = "The Works of Aurelius Augustine, Vol. VI (Letters Vol. I) at Internet Archive"
+url = "https://archive.org/details/worksofaureliusa06augu"

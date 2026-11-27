@@ -1,0 +1,3619 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 489,
+  "reviewer": "augustine-v2",
+  "checked_at": "2026-11-27T20:18:06.198142+00:00",
+  "notes": "Phase 4 Plane-2 verbatim scan_override from 400-PPI PNG",
+  "wire": {
+    "printed_folio": "473",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          100,
+          50,
+          900,
+          90
+        ],
+        "text": "INDEX OF TEXTS. 473",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "JEREMIAH—continued.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ix. 24, | Vol. ii. 233",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ix. 24,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. ii. 233",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xvii. 5, | i. 378",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xvii. 5,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 378",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xvii. 5, | ii. 411",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xvii. 5,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 411",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxi. 31, 32, | i. 291",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxi. 31, 32,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 291",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxi. 31, | i. 331",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxi. 31,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 331",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxi. 32, | ii. 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxi. 32,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxvi. 23, | i. 187",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxvi. 23,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 187",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxvi. 23–30, | i. 304",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxvi. 23–30,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 304",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "EZEKIEL.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ix. 46, | i. 356",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ix. 46,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 356",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xiv. 18–20, | ii. 81",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xiv. 18–20,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 81",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xviii. 4, | i. 171",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xviii. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 171",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xviii. 4, | ii. 15",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xviii. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 15",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xviii. 14, | ii. 455",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xviii. 14,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 455",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xx. 25, | i. 291",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xx. 25,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 291",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "EZEKIEL—continued.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xx. 25, | Vol. i. 326",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xx. 25,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. i. 326",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxviii. 3, | ii. 81",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxviii. 3,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 81",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxiv. 4, | ii. 347",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxiv. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 347",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxviii. 39, | ii. 295",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxviii. 39,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 295",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xl. 43, | ii. 295",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xl. 43,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 295",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xliii. 19, | i. 213",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xliii. 19,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 213",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "DANIEL.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. 32, | ii. 230",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. 32,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 230",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. 34, 35, | ii. 288",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. 34, 35,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 288",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 28, | ii. 349",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 28,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 349",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "vi. 23, 24, | i. 412",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "vi. 23, 24,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 412",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ix. 3, 20, | ii. 83",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ix. 3, 20,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 83",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "JONAH.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. iv. | ii. 53–59",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. iv.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 53–59",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "JONAH—continued.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iv. 6, | Vol. i. 263",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iv. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. i. 263",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iv. 6, | i. 345",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iv. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 345",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "HABAKKUK.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. 4, | i. 206",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 206",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. 4, | i. 224",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 224",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. 4, | ii. 328",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 328",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ZECHARIAH.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 4, | ii. 128",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 128",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xii. 1, | ii. 315",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xii. 1,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 315",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "MALACHI.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "i. 2, | i. 313",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "i. 2,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 313",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "APOCRYPHA.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "WISDOM.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 6, | Vol. ii. 369",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. ii. 369",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iv. 9, | ii. 410",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iv. 9,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 410",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 3, 4, | i. 211",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 3, 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 211",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 6, | i. 210",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 210",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "vii. 22, | ii. 339",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "vii. 22,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 339",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "viii. 1, | ii. 186",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "viii. 1,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 186",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "viii. 20, | ii. 411",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "viii. 20,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 411",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "viii. 21, | ii. 227",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "viii. 21,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 227",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "viii. 21, | ii. 362",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "viii. 21,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 362",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "viii. 21, | ii. 365",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "viii. 21,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 365",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ix. 15, | ii. 166",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ix. 15,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 166",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ix. 15, | ii. 221",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ix. 15,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 221",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "x. 1, 2, | ii. 280",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "x. 1, 2,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 280",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xiii. 9, | i. 209",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xiii. 9,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 209",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "TOBIAS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xii. 8, | ii. 165",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xii. 8,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 165",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "TOBIAS—continued.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xii. 12, | Vol. ii. 156",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xii. 12,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. ii. 156",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xii. 16, | ii. 267",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xii. 16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 267",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ECCLESIASTICUS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 1, | i. 120",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 1,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 120",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iv. 21, | i. 439",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iv. 21,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 439",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 8, | ii. 418",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 8,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 418",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "vi. 18, | ii. 410",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "vi. 18,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 410",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xi. 7, | i. 147",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xi. 7,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 147",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xviii. 6, | ii. 178",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xviii. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 178",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxii. 6, | i. 256",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxii. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 256",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxiii. 6, | ii. 159",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxiii. 6,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 159",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxvii. 12, | i. 210",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxvii. 12,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 210",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxvii. 29, | i. 368",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxvii. 29,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 368",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxx. 12, | ii. 347",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxx. 12,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 347",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxiv. 25, | ii. 351",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxiv. 25,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 351",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxvi. 4, | ii. 158",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxvi. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 158",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ECCLESIASTICUS—cont.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxvi. 18, | Vol. ii. 158",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxvi. 18,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. ii. 158",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "xxxviii. 16–18, | ii. 463",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "xxxviii. 16–18,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 463",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "BARUCH.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 37, | ii. 289",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 37,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 289",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "2 MACCABEES.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "vii. 1, | i. 133",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "vii. 1,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 133",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "vii. 1, | i. 292",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "vii. 1,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 292",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "vii. 18, 19, | ii. 84",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "vii. 18, 19,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 84",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "HYMN OF THE THREE CHILDREN.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 15–22, | ii. 86",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 15–22,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 86",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "NEW TESTAMENT.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "MATTHEW.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "i. 22, | Vol. ii. 191",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "i. 22,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. ii. 191",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "ii. 16, | i. 66",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "ii. 16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 66",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 12, | i. 424",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 12,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 424",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 12, | i. 437",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 12,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 437",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iii. 12, | ii. 381",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iii. 12,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 381",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iv. 2, | i. 220",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iv. 2,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 220",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "iv. 4, | i. 373",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "iv. 4,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 373",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 7, | ii. 331",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 7,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 331",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 8, | i. 393",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 8,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 393",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 8, | ii. 146",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 8,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 146",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 8, | ii. 243",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 8,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 243",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 8, | ii. 335",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 8,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 335",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "MATTHEW—continued.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 9, | Vol. i. 140",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 9,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. i. 140",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 9, | ii. 369",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 9,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 369",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 9, | ii. 436",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 9,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 436",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 10, | i. 164",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 10,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 164",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 10, | i. 360",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 10,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 360",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 10, | i. 401",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 10,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 401",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 14, | i. 420",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 14,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 420",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 14–16, | ii. 382",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 14–16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 382",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 16, | i. 98",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 98",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 16, | i. 137",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 137",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 16, | ii. 170",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 170",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 16, | ii. 232",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 16,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 232",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "MATTHEW—continued.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CHAP. | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "CHAP.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 21, | Vol. i. 118",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 21,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Vol. i. 118",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 32–36, | i. 178",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 32–36,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 178",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 37, | i. 335",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 37,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 335",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 39, | i. 175",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 39,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 175",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 39, | i. 181",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 39,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 181",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 39, | ii. 203",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 39,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 203",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 39–41, | ii. 175",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 39–41,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 175",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 39–41, | ii. 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 39–41,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 40, | i. 404",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 40,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 404",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 41, | i. 183",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 41,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "i. 183",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 41, | ii. 215",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 41,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 215",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "v. 44, | ii. 27",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "v. 44,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "ii. 27",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  }
+}

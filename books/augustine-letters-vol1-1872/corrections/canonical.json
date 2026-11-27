@@ -1,0 +1,2461 @@
+{
+  "version": "correction-v2",
+  "book_id": "augustine-letters-vol1-1872",
+  "created_at": "2026-11-27T20:17:33.402721+00:00",
+  "corrections": [
+    {
+      "correction_id": "a1-p4-001-cells",
+      "page_number": 15,
+      "block_id": "p0015-b0003",
+      "anchor_text": "LETTER |  | PAGE",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "LETTER",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "PAGE",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "LETTER | PAGE",
+      "source": "machine",
+      "note": "A1-L1: normalize 3-col header to 2-col matching rows"
+    },
+    {
+      "correction_id": "a1-p4-002-type",
+      "page_number": 16,
+      "block_id": "p0016-b0003",
+      "anchor_text": "44. To Eleusius, Glorius, and the two Felixes, . . . . . 161",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-003-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0003",
+      "anchor_text": "44. To Eleusius, Glorius, and the two Felixes, . . . . . 161",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "44. To Eleusius, Glorius, and the two Felixes,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "161",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "44. To Eleusius, Glorius, and the two Felixes, | 161",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-004-type",
+      "page_number": 16,
+      "block_id": "p0016-b0004",
+      "anchor_text": "46. Publicola to Augustine, . . . . . . 172",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-005-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0004",
+      "anchor_text": "46. Publicola to Augustine, . . . . . . 172",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "46. Publicola to Augustine,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "172",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "46. Publicola to Augustine, | 172",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-006-type",
+      "page_number": 16,
+      "block_id": "p0016-b0005",
+      "anchor_text": "47. To Publicola, . . . . . . . 176",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-007-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0005",
+      "anchor_text": "47. To Publicola, . . . . . . . 176",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "47. To Publicola,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "176",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "47. To Publicola, | 176",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-008-type",
+      "page_number": 16,
+      "block_id": "p0016-b0006",
+      "anchor_text": "48. To Eudoxius, . . . . . . . 182",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-009-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0006",
+      "anchor_text": "48. To Eudoxius, . . . . . . . 182",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "48. To Eudoxius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "182",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "48. To Eudoxius, | 182",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-010-type",
+      "page_number": 16,
+      "block_id": "p0016-b0007",
+      "anchor_text": "50. To the Magistrates of Suffectum, . . . . . 185",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-011-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0007",
+      "anchor_text": "50. To the Magistrates of Suffectum, . . . . . 185",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "50. To the Magistrates of Suffectum,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "185",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "50. To the Magistrates of Suffectum, | 185",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-012-type",
+      "page_number": 16,
+      "block_id": "p0016-b0008",
+      "anchor_text": "51. To Crispinus, . . . . . . . 186",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-013-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0008",
+      "anchor_text": "51. To Crispinus, . . . . . . . 186",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "51. To Crispinus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "186",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "51. To Crispinus, | 186",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-014-type",
+      "page_number": 16,
+      "block_id": "p0016-b0009",
+      "anchor_text": "53. To Generosus, . . . . . . . 191",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-015-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0009",
+      "anchor_text": "53. To Generosus, . . . . . . . 191",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "53. To Generosus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "191",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "53. To Generosus, | 191",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-016-type",
+      "page_number": 16,
+      "block_id": "p0016-b0010",
+      "anchor_text": "54. To Januarius, . . . . . . . 196",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-017-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0010",
+      "anchor_text": "54. To Januarius, . . . . . . . 196",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "54. To Januarius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "196",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "54. To Januarius, | 196",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-018-type",
+      "page_number": 16,
+      "block_id": "p0016-b0011",
+      "anchor_text": "55. To Januarius, . . . . . . . 204",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-019-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0011",
+      "anchor_text": "55. To Januarius, . . . . . . . 204",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "55. To Januarius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "204",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "55. To Januarius, | 204",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-020-type",
+      "page_number": 16,
+      "block_id": "p0016-b0012",
+      "anchor_text": "58. To Pammachius, . . . . . . . 235",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-021-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0012",
+      "anchor_text": "58. To Pammachius, . . . . . . . 235",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "58. To Pammachius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "235",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "58. To Pammachius, | 235",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-022-type",
+      "page_number": 16,
+      "block_id": "p0016-b0013",
+      "anchor_text": "59. To Victorinus, . . . . . . . 237",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-023-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0013",
+      "anchor_text": "59. To Victorinus, . . . . . . . 237",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "59. To Victorinus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "237",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "59. To Victorinus, | 237",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-024-type",
+      "page_number": 16,
+      "block_id": "p0016-b0014",
+      "anchor_text": "60. To Aurelius, . . . . . . . 239",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-025-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0014",
+      "anchor_text": "60. To Aurelius, . . . . . . . 239",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "60. To Aurelius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "239",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "60. To Aurelius, | 239",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-026-type",
+      "page_number": 16,
+      "block_id": "p0016-b0015",
+      "anchor_text": "61. To Theodorus, . . . . . . . 240",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-027-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0015",
+      "anchor_text": "61. To Theodorus, . . . . . . . 240",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "61. To Theodorus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "240",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "61. To Theodorus, | 240",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-028-type",
+      "page_number": 16,
+      "block_id": "p0016-b0016",
+      "anchor_text": "62. To Severus, . . . . . . . 242",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-029-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0016",
+      "anchor_text": "62. To Severus, . . . . . . . 242",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "62. To Severus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "242",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "62. To Severus, | 242",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-030-type",
+      "page_number": 16,
+      "block_id": "p0016-b0017",
+      "anchor_text": "63. To Severus, . . . . . . . 244",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-031-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0017",
+      "anchor_text": "63. To Severus, . . . . . . . 244",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "63. To Severus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "244",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "63. To Severus, | 244",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-032-type",
+      "page_number": 16,
+      "block_id": "p0016-b0018",
+      "anchor_text": "64. To Quintianus, . . . . . . . 247",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-033-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0018",
+      "anchor_text": "64. To Quintianus, . . . . . . . 247",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "64. To Quintianus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "247",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "64. To Quintianus, | 247",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-034-type",
+      "page_number": 16,
+      "block_id": "p0016-b0019",
+      "anchor_text": "65. To Xantippus, . . . . . . . 250",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-035-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0019",
+      "anchor_text": "65. To Xantippus, . . . . . . . 250",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "65. To Xantippus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "250",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "65. To Xantippus, | 250",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-036-type",
+      "page_number": 16,
+      "block_id": "p0016-b0020",
+      "anchor_text": "66. To Crispinus, . . . . . . . 252",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-037-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0020",
+      "anchor_text": "66. To Crispinus, . . . . . . . 252",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "66. To Crispinus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "252",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "66. To Crispinus, | 252",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-038-type",
+      "page_number": 16,
+      "block_id": "p0016-b0021",
+      "anchor_text": "67. To Jerome, . . . . . . . 254",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-039-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0021",
+      "anchor_text": "67. To Jerome, . . . . . . . 254",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "67. To Jerome,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "254",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "67. To Jerome, | 254",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-040-type",
+      "page_number": 16,
+      "block_id": "p0016-b0022",
+      "anchor_text": "68. Jerome to Augustine, . . . . . . 255",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-041-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0022",
+      "anchor_text": "68. Jerome to Augustine, . . . . . . 255",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "68. Jerome to Augustine,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "255",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "68. Jerome to Augustine, | 255",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-042-type",
+      "page_number": 16,
+      "block_id": "p0016-b0023",
+      "anchor_text": "69. To Castorius, . . . . . . . 257",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-043-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0023",
+      "anchor_text": "69. To Castorius, . . . . . . . 257",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "69. To Castorius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "257",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "69. To Castorius, | 257",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-044-type",
+      "page_number": 16,
+      "block_id": "p0016-b0024",
+      "anchor_text": "71. To Jerome, . . . . . . . 260",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-045-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0024",
+      "anchor_text": "71. To Jerome, . . . . . . . 260",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "71. To Jerome,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "260",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "71. To Jerome, | 260",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-046-type",
+      "page_number": 16,
+      "block_id": "p0016-b0025",
+      "anchor_text": "72. Jerome to Augustine, . . . . . . 264",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-047-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0025",
+      "anchor_text": "72. Jerome to Augustine, . . . . . . 264",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "72. Jerome to Augustine,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "264",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "72. Jerome to Augustine, | 264",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-048-type",
+      "page_number": 16,
+      "block_id": "p0016-b0026",
+      "anchor_text": "73. To Jerome, . . . . . . . 268",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-049-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0026",
+      "anchor_text": "73. To Jerome, . . . . . . . 268",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "73. To Jerome,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "268",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "73. To Jerome, | 268",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-050-type",
+      "page_number": 16,
+      "block_id": "p0016-b0027",
+      "anchor_text": "74. To Præsidius, . . . . . . . 276",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-051-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0027",
+      "anchor_text": "74. To Præsidius, . . . . . . . 276",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "74. To Præsidius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "276",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "74. To Præsidius, | 276",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-052-type",
+      "page_number": 16,
+      "block_id": "p0016-b0028",
+      "anchor_text": "75. Jerome to Augustine, . . . . . . 277",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-053-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0028",
+      "anchor_text": "75. Jerome to Augustine, . . . . . . 277",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "75. Jerome to Augustine,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "277",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "75. Jerome to Augustine, | 277",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-054-type",
+      "page_number": 16,
+      "block_id": "p0016-b0029",
+      "anchor_text": "76. To the Donatists, . . . . . . 300",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-055-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0029",
+      "anchor_text": "76. To the Donatists, . . . . . . 300",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "76. To the Donatists,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "300",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "76. To the Donatists, | 300",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-056-type",
+      "page_number": 16,
+      "block_id": "p0016-b0030",
+      "anchor_text": "77. To Felix and Hilarinus, . . . . . . 304",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-057-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0030",
+      "anchor_text": "77. To Felix and Hilarinus, . . . . . . 304",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "77. To Felix and Hilarinus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "304",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "77. To Felix and Hilarinus, | 304",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-058-type",
+      "page_number": 16,
+      "block_id": "p0016-b0031",
+      "anchor_text": "78. To the Clergy, etc., of the Church of Hippo, . . . 306",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-059-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0031",
+      "anchor_text": "78. To the Clergy, etc., of the Church of Hippo, . . . 306",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "78. To the Clergy, etc., of the Church of Hippo,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "306",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "78. To the Clergy, etc., of the Church of Hippo, | 306",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-060-type",
+      "page_number": 16,
+      "block_id": "p0016-b0032",
+      "anchor_text": "79. A Challenge to a Manichæan Teacher, . . . . 314",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-061-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0032",
+      "anchor_text": "79. A Challenge to a Manichæan Teacher, . . . . 314",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "79. A Challenge to a Manichæan Teacher,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "314",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "79. A Challenge to a Manichæan Teacher, | 314",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-062-type",
+      "page_number": 16,
+      "block_id": "p0016-b0033",
+      "anchor_text": "81. Jerome to Augustine, . . . . . . 316",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-063-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0033",
+      "anchor_text": "81. Jerome to Augustine, . . . . . . 316",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "81. Jerome to Augustine,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "316",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "81. Jerome to Augustine, | 316",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-064-type",
+      "page_number": 16,
+      "block_id": "p0016-b0034",
+      "anchor_text": "82. To Jerome, . . . . . . . 317",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-065-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0034",
+      "anchor_text": "82. To Jerome, . . . . . . . 317",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "82. To Jerome,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "317",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "82. To Jerome, | 317",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-066-type",
+      "page_number": 16,
+      "block_id": "p0016-b0035",
+      "anchor_text": "83. To Alypius, . . . . . . . 346",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-067-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0035",
+      "anchor_text": "83. To Alypius, . . . . . . . 346",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "83. To Alypius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "346",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "83. To Alypius, | 346",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-068-type",
+      "page_number": 16,
+      "block_id": "p0016-b0036",
+      "anchor_text": "84. To Novatus, . . . . . . . 350",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-069-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0036",
+      "anchor_text": "84. To Novatus, . . . . . . . 350",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "84. To Novatus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "350",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "84. To Novatus, | 350",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-070-type",
+      "page_number": 16,
+      "block_id": "p0016-b0037",
+      "anchor_text": "85. To Paulus, . . . . . . . 352",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-071-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0037",
+      "anchor_text": "85. To Paulus, . . . . . . . 352",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "85. To Paulus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "352",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "85. To Paulus, | 352",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-072-type",
+      "page_number": 16,
+      "block_id": "p0016-b0038",
+      "anchor_text": "86. To Cæcilianus, . . . . . . . 354",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-073-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0038",
+      "anchor_text": "86. To Cæcilianus, . . . . . . . 354",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "86. To Cæcilianus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "354",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "86. To Cæcilianus, | 354",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-074-type",
+      "page_number": 16,
+      "block_id": "p0016-b0039",
+      "anchor_text": "87. To Emeritus, . . . . . . . 355",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-075-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0039",
+      "anchor_text": "87. To Emeritus, . . . . . . . 355",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "87. To Emeritus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "355",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "87. To Emeritus, | 355",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-076-type",
+      "page_number": 16,
+      "block_id": "p0016-b0040",
+      "anchor_text": "88. To Januarius, . . . . . . . 364",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-077-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0040",
+      "anchor_text": "88. To Januarius, . . . . . . . 364",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "88. To Januarius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "364",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "88. To Januarius, | 364",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-078-type",
+      "page_number": 16,
+      "block_id": "p0016-b0041",
+      "anchor_text": "89. To Festus, . . . . . . . 375",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-079-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0041",
+      "anchor_text": "89. To Festus, . . . . . . . 375",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "89. To Festus,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "375",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "89. To Festus, | 375",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-080-type",
+      "page_number": 16,
+      "block_id": "p0016-b0042",
+      "anchor_text": "90. Nectarius to Augustine, . . . . . . 381",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-081-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0042",
+      "anchor_text": "90. Nectarius to Augustine, . . . . . . 381",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "90. Nectarius to Augustine,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "381",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "90. Nectarius to Augustine, | 381",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-082-type",
+      "page_number": 16,
+      "block_id": "p0016-b0043",
+      "anchor_text": "91. To Nectarius, . . . . . . . 382",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-083-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0043",
+      "anchor_text": "91. To Nectarius, . . . . . . . 382",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "91. To Nectarius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "382",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "91. To Nectarius, | 382",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-084-type",
+      "page_number": 16,
+      "block_id": "p0016-b0044",
+      "anchor_text": "92. To the Lady Italica, . . . . . . 390",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-085-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0044",
+      "anchor_text": "92. To the Lady Italica, . . . . . . 390",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "92. To the Lady Italica,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "390",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "92. To the Lady Italica, | 390",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-086-type",
+      "page_number": 16,
+      "block_id": "p0016-b0045",
+      "anchor_text": "93. To Vincentius, . . . . . . . 395",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "source": "machine",
+      "note": "A1-L1: unify CONTENTS. p. 16 as 2-col table_row"
+    },
+    {
+      "correction_id": "a1-p4-087-cells",
+      "page_number": 16,
+      "block_id": "p0016-b0045",
+      "anchor_text": "93. To Vincentius, . . . . . . . 395",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "93. To Vincentius,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "395",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "replacement_tagged_text": "93. To Vincentius, | 395",
+      "source": "machine",
+      "note": "A1-L1: 2-col table_row cells"
+    },
+    {
+      "correction_id": "a1-p4-088-text",
+      "page_number": 17,
+      "block_id": "p0017-b0006",
+      "anchor_text": "to Hermogenianus1 Augustine sends greeting.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>To Hermogenianus</sc><fnref>1</fnref> <sc>Augustine sends greeting.</sc>",
+      "source": "machine",
+      "note": "A1-L2: preserve initial cap in <sc>To Hermogenianus</sc>"
+    },
+    {
+      "correction_id": "a1-p4-089-type",
+      "page_number": 276,
+      "block_id": "p0276-b0005",
+      "anchor_text": "LETTER LXX.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B1: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-090-tr",
+      "page_number": 276,
+      "block_id": "p0276-b0005",
+      "anchor_text": "LETTER LXX.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B1: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-091-type",
+      "page_number": 332,
+      "block_id": "p0332-b0004",
+      "anchor_text": "LETTER LXXX.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B1: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-092-tr",
+      "page_number": 332,
+      "block_id": "p0332-b0004",
+      "anchor_text": "LETTER LXXX.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B1: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-093-type",
+      "page_number": 45,
+      "block_id": "p0045-b0004",
+      "anchor_text": "LETTER XII.\n(a.d. 389.)",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-094-tr",
+      "page_number": 45,
+      "block_id": "p0045-b0004",
+      "anchor_text": "LETTER XII.\n(a.d. 389.)",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-095-type",
+      "page_number": 80,
+      "block_id": "p0080-b0004",
+      "anchor_text": "LETTER XXIV.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-096-tr",
+      "page_number": 80,
+      "block_id": "p0080-b0004",
+      "anchor_text": "LETTER XXIV.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-097-type",
+      "page_number": 117,
+      "block_id": "p0117-b0003",
+      "anchor_text": "LETTER XXXII.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-098-tr",
+      "page_number": 117,
+      "block_id": "p0117-b0003",
+      "anchor_text": "LETTER XXXII.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-099-type",
+      "page_number": 188,
+      "block_id": "p0188-b0004",
+      "anchor_text": "LETTER XLV.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-100-tr",
+      "page_number": 188,
+      "block_id": "p0188-b0004",
+      "anchor_text": "LETTER XLV.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-101-type",
+      "page_number": 201,
+      "block_id": "p0201-b0003",
+      "anchor_text": "LETTER XLIX.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-102-tr",
+      "page_number": 201,
+      "block_id": "p0201-b0003",
+      "anchor_text": "LETTER XLIX.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-103-type",
+      "page_number": 207,
+      "block_id": "p0207-b0003",
+      "anchor_text": "LETTER LII.",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter editorial summary heading"
+    },
+    {
+      "correction_id": "a1-p4-104-tr",
+      "page_number": 207,
+      "block_id": "p0207-b0003",
+      "anchor_text": "LETTER LII.",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter stub does not start a LetterUnit"
+    },
+    {
+      "correction_id": "a1-p4-105-type",
+      "page_number": 188,
+      "block_id": "p0188-b0005",
+      "anchor_text": "A short letter to Paulinus and Therasia repeating the request made in Letter XLII., and again complaining of the long si",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "A1-B2: omitted-letter XLV summary body"
+    },
+    {
+      "correction_id": "a1-p4-106-type",
+      "page_number": 188,
+      "block_id": "p0188-b0007",
+      "anchor_text": "(a.d. 398.)",
+      "op": "set_type",
+      "replacement_type": "dateline",
+      "source": "machine",
+      "note": "A1-B2 bonus (@verifier #63): dateline on Letter XLVI"
+    },
+    {
+      "correction_id": "a1-p4-107-type",
+      "page_number": 188,
+      "block_id": "p0188-b0008",
+      "anchor_text": "A letter propounding several cases of conscience.",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "A1-B2 bonus (@verifier #63): editorial headnote on Letter XLVI"
+    },
+    {
+      "correction_id": "a1-p4-108-text",
+      "page_number": 42,
+      "block_id": "p0042-b0006",
+      "anchor_text": "1 Aliquid præter invicem faciunt.",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Aliquid præter invicem faciunt.</i>",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-109-text",
+      "page_number": 42,
+      "block_id": "p0042-b0007",
+      "anchor_text": "2 Species.",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Species.</i>",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-110-text",
+      "page_number": 51,
+      "block_id": "p0051-b0011",
+      "anchor_text": "1 Mene salis placidi vultum fluctusque quietos\nIgnorare jubes?—Æn. v. 848, 849.",
+      "op": "set_text",
+      "replacement_tagged_text": "Mene salis placidi vultum fluctusque quietos\nIgnorare jubes?—<i>Æn.</i> v. 848, 849.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-111-text",
+      "page_number": 55,
+      "block_id": "p0055-b0003",
+      "anchor_text": "1 Virg. Æneid, viii. 302: Et nos et tua dexter adi pede sacra secundo.",
+      "op": "set_text",
+      "replacement_tagged_text": "Virg. <i>Æneid,</i> viii. 302: Et nos et tua dexter adi pede sacra secundo.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-112-text",
+      "page_number": 77,
+      "block_id": "p0077-b0004",
+      "anchor_text": "1 John iv. 22.",
+      "op": "set_text",
+      "replacement_tagged_text": "John iv. 22.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-113-text",
+      "page_number": 122,
+      "block_id": "p0122-b0004",
+      "anchor_text": "1 During Lent and the Easter holidays.",
+      "op": "set_text",
+      "replacement_tagged_text": "During Lent and the Easter holidays.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-114-text",
+      "page_number": 141,
+      "block_id": "p0141-b0003",
+      "anchor_text": "1 Ps. xlv. 13.",
+      "op": "set_text",
+      "replacement_tagged_text": "Ps. xlv. 13.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-115-text",
+      "page_number": 148,
+      "block_id": "p0148-b0007",
+      "anchor_text": "1 [Obolis meis.]",
+      "op": "set_text",
+      "replacement_tagged_text": "[Obolis meis.]",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-116-text",
+      "page_number": 148,
+      "block_id": "p0148-b0008",
+      "anchor_text": "2 1 Cor. ix. 20.",
+      "op": "set_text",
+      "replacement_tagged_text": "1 Cor. ix. 20.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-117-text",
+      "page_number": 148,
+      "block_id": "p0148-b0009",
+      "anchor_text": "3 Gal. ii. 14.",
+      "op": "set_text",
+      "replacement_tagged_text": "Gal. ii. 14.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-118-text",
+      "page_number": 174,
+      "block_id": "p0174-b0006",
+      "anchor_text": "1 Augustine holds that Judas was present at the institution of the Lord's Supper. See Letter XLIV. sec. 10, p. 169.",
+      "op": "set_text",
+      "replacement_tagged_text": "Augustine holds that Judas was present at the institution of the Lord's Supper. See Letter XLIV. sec. 10, p. 169.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-119-text",
+      "page_number": 197,
+      "block_id": "p0197-b0004",
+      "anchor_text": "1 For Augustine's mature view on this subject, see his work, De Libero Arbitrio, i. 5. 13: “That it is wrong to shed the",
+      "op": "set_text",
+      "replacement_tagged_text": "For Augustine's mature view on this subject, see his work, <i>De Libero Arbitrio</i>, i. 5. 13: “That it is wrong to shed the blood of our fellow-men in defence of those things which ought to be despised by us.”",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-120-text",
+      "page_number": 197,
+      "block_id": "p0197-b0005",
+      "anchor_text": "2 Matt. v. 39.",
+      "op": "set_text",
+      "replacement_tagged_text": "Matt. v. 39.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-121-text",
+      "page_number": 197,
+      "block_id": "p0197-b0006",
+      "anchor_text": "3 Acts xxiii. 17–24.",
+      "op": "set_text",
+      "replacement_tagged_text": "Acts xxiii. 17–24.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-122-text",
+      "page_number": 247,
+      "block_id": "p0247-b0005",
+      "anchor_text": "1 He refers to the significance of the standing upright as an emblem of resurrection.",
+      "op": "set_text",
+      "replacement_tagged_text": "He refers to the significance of the standing upright as an emblem of resurrection.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-123-text",
+      "page_number": 282,
+      "block_id": "p0282-b0007",
+      "anchor_text": "1 Virgil, Eclogue ix.",
+      "op": "set_text",
+      "replacement_tagged_text": "Virgil, <i>Eclogue</i> ix.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-124-text",
+      "page_number": 301,
+      "block_id": "p0301-b0005",
+      "anchor_text": "1 Gal. ii. 1, 2, 14.",
+      "op": "set_text",
+      "replacement_tagged_text": "Gal. ii. 1, 2, 14.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-125-text",
+      "page_number": 310,
+      "block_id": "p0310-b0003",
+      "anchor_text": "1 Letter XL. 6, p. 133.",
+      "op": "set_text",
+      "replacement_tagged_text": "Letter XL. 6, p. 133.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-126-text",
+      "page_number": 344,
+      "block_id": "p0344-b0006",
+      "anchor_text": "1 See Letter LXXV. sec. 13, p. 289.",
+      "op": "set_text",
+      "replacement_tagged_text": "See Letter LXXV. sec. 13, p. 289.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-127-text",
+      "page_number": 348,
+      "block_id": "p0348-b0007",
+      "anchor_text": "5 Jerome, Letter LXXV. sec. 14, p. 291.",
+      "op": "set_text",
+      "replacement_tagged_text": "Jerome, Letter LXXV. sec. 14, p. 291.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-128-text",
+      "page_number": 364,
+      "block_id": "p0364-b0006",
+      "anchor_text": "1 Solidi.",
+      "op": "set_text",
+      "replacement_tagged_text": "Solidi.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-129-text",
+      "page_number": 367,
+      "block_id": "p0367-b0004",
+      "anchor_text": "1 The text here gives latinâ. All that we know of the languages then spoken in Hippo would lead us to suppose that punic",
+      "op": "set_text",
+      "replacement_tagged_text": "The text here gives latinâ. All that we know of the languages then spoken in Hippo would lead us to suppose that punicâ must have been written here by Augustine.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-130-text",
+      "page_number": 369,
+      "block_id": "p0369-b0003",
+      "anchor_text": "1 Cataqua (?).",
+      "op": "set_text",
+      "replacement_tagged_text": "Cataqua (?).",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-131-text",
+      "page_number": 379,
+      "block_id": "p0379-b0004",
+      "anchor_text": "1 Rogatus, bishop of Cartenna in Mauritania, who left the Donatists and suffered much persecution at the hands of Firmus",
+      "op": "set_text",
+      "replacement_tagged_text": "Rogatus, bishop of Cartenna in Mauritania, who left the Donatists and suffered much persecution at the hands of Firmus, a brother of Gildo; hence the Donatists were named by the Rogatists Firmiani. See Augustine, <i>Contra</i> <i>Literas Petiliani</i>, book ii. ch. 83.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-132-text",
+      "page_number": 422,
+      "block_id": "p0422-b0004",
+      "anchor_text": "1 See Letter LXXXVIII. § 2.",
+      "op": "set_text",
+      "replacement_tagged_text": "See Letter LXXXVIII. § 2.",
+      "source": "machine",
+      "note": "Strip leading <fnref>N</fnref> echo inside footnote body"
+    },
+    {
+      "correction_id": "a1-p4-133-split",
+      "page_number": 221,
+      "block_id": "p0221-b0003",
+      "anchor_text": "Sancte accipiendum.    2 Pascha.    3 Rom. iv. 25.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Sancte accipiendum."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Pascha."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Rom. iv. 25."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 1-3"
+    },
+    {
+      "correction_id": "a1-p4-134-split",
+      "page_number": 265,
+      "block_id": "p0265-b0004",
+      "anchor_text": "1 Ibid. Can. 21.     2 Council of Carthage, 13th Sept. 401.     3 The same.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<i>Ibid.</i> Can. 21."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Council of Carthage, 13th Sept. 401."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "The same."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 1-3"
+    },
+    {
+      "correction_id": "a1-p4-135-split",
+      "page_number": 331,
+      "block_id": "p0331-b0003",
+      "anchor_text": "Commiscuit. 2 Phil. iii. 2. 3 2 Tim. ii. 17.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Commiscuit."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Phil. iii. 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "2 Tim. ii. 17."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 1-3"
+    },
+    {
+      "correction_id": "a1-p4-136-split",
+      "page_number": 348,
+      "block_id": "p0348-b0006",
+      "anchor_text": "1 Gal. v. 2.    2 Gal. ii. 21.    3 Gal. v. 4.    4 Gal. v. 18.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Gal. v. 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Gal. ii. 21."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Gal. v. 4."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Gal. v. 18."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 1-4"
+    },
+    {
+      "correction_id": "a1-p4-137-split",
+      "page_number": 435,
+      "block_id": "p0435-b0004",
+      "anchor_text": "1 Cant. ii. 2.    2 Ps. lxi. 2.\n3 In this and the other passages quoted, Augustine translates from the LXX.\n4 Ps. cxix. ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Cant. ii. 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ps. lxi. 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "In this and the other passages quoted, Augustine translates from the LXX."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Ps. cxix. 53 and 158."
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Cant. i. 7."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 1-5"
+    },
+    {
+      "correction_id": "a1-p4-138-split",
+      "page_number": 437,
+      "block_id": "p0437-b0004",
+      "anchor_text": "Ps. xlv. 11–16.    2 1 John ii. 19.    3 John xxi. 17.    4 John x. 16.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Ps. xlv. 11–16."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 John ii. 19."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "John xxi. 17."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "John x. 16."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 1-4"
+    },
+    {
+      "correction_id": "a1-p4-139-split",
+      "page_number": 437,
+      "block_id": "p0437-b0005",
+      "anchor_text": "Matt. vii. 14.    6 Gen. xxii. 14.    7 Matt. viii. 11.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Matt. vii. 14."
+        },
+        {
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "Gen. xxii. 14."
+        },
+        {
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "Matt. viii. 11."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 5-7"
+    },
+    {
+      "correction_id": "a1-p4-140-split",
+      "page_number": 437,
+      "block_id": "p0437-b0006",
+      "anchor_text": "Tit. ii. 14 ; περιούσιος being translated by Augustine “abundans,” where our version has “peculiar.”    9 Rev. vii. 9.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "8",
+          "tagged_text": "Tit. ii. 14 ; περιούσιος being translated by Augustine “abundans,” where our version has “peculiar.”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "9",
+          "tagged_text": "Rev. vii. 9."
+        }
+      ],
+      "source": "machine",
+      "note": "Split merged footnotes 8-9"
+    },
+    {
+      "correction_id": "a1-p4-141-split",
+      "page_number": 172,
+      "block_id": "p0172-b0006",
+      "anchor_text": "Rev. ii. 1-3. Rev. ii. 4, 5.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Rev. ii. 1–3."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Rev. ii. 4, 5."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A1: split merged footnotes 3-4"
+    },
+    {
+      "correction_id": "a1-p4-142-split",
+      "page_number": 237,
+      "block_id": "p0237-b0005",
+      "anchor_text": "Ex illo habere coepit festivitatem suam. 1 Cor. xv. 53.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<i>Ex illo habere cœpit festivitatem suam.</i>"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 Cor. xv. 53."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A2: split merged footnotes 1-2 and restore cœpit ligature"
+    },
+    {
+      "correction_id": "a1-p4-143-split",
+      "page_number": 240,
+      "block_id": "p0240-b0004",
+      "anchor_text": "Hab. ii. 4.   Rom. vi. 3, 4.   Rom. viii. 23, 25.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Hab. ii. 4."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Rom. vi. 3, 4."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Rom. viii. 23, 25."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A3: split merged footnotes 1-3"
+    },
+    {
+      "correction_id": "a1-p4-144-split",
+      "page_number": 240,
+      "block_id": "p0240-b0005",
+      "anchor_text": "Ps. xciv. 19.   Rom. xii. 12.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Ps. xciv. 19."
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Rom. xii. 12."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A3: split merged footnotes 4-5"
+    },
+    {
+      "correction_id": "a1-p4-145-split",
+      "page_number": 294,
+      "block_id": "p0294-b0006",
+      "anchor_text": "1 Eph. vi. 13–17. 2 1 Sam. xvii. 40–51. 3 2 Chron. xvi. 19.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Eph. vi. 13–17."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 Sam. xvii. 40–51."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "2 Chron. xvi. 19."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A4: split merged footnotes 1-3"
+    },
+    {
+      "correction_id": "a1-p4-146-split",
+      "page_number": 294,
+      "block_id": "p0294-b0007",
+      "anchor_text": "4 Ps. iv. 7, according to the LXX. 5 Ps. lvii. 7, 8.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Ps. iv. 7, according to the LXX."
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Ps. lvii. 7, 8."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A4: split merged footnotes 4-5"
+    },
+    {
+      "correction_id": "a1-p4-147-split",
+      "page_number": 294,
+      "block_id": "p0294-b0008",
+      "anchor_text": "6 Ps. lxxxi. 10. 7 Ps. lxviii. 11, in LXX. version.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "Ps. lxxxi. 10."
+        },
+        {
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "Ps. lxviii. 11, in LXX. version."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A4: split merged footnotes 6-7"
+    },
+    {
+      "correction_id": "a1-p4-148-split",
+      "page_number": 417,
+      "block_id": "p0417-b0005",
+      "anchor_text": "παραδόντος.\nJohn xiii. 2.\n1 Tim. i. 20.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "παράδοντος."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "John xiii. 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "1 Tim. i. 20."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A5 + A1-G4: split col 1 (1, 4, 7) and preserve παράδοντος."
+    },
+    {
+      "correction_id": "a1-p4-149-split",
+      "page_number": 417,
+      "block_id": "p0417-b0006",
+      "anchor_text": "Gal. ii. 20.\nActs xxi. 23, 24.\nMatt. v. 10.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Gal. ii. 20."
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Acts xxi. 23, 24."
+        },
+        {
+          "type": "footnote",
+          "note_label": "8",
+          "tagged_text": "Matt. v. 10."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A5: split col 2 (2, 5, 8)"
+    },
+    {
+      "correction_id": "a1-p4-150-split",
+      "page_number": 417,
+      "block_id": "p0417-b0007",
+      "anchor_text": "παραδῶ.\n1 Cor. v. 5.\nPs. ci. 5.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "παραδῷ."
+        },
+        {
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "1 Cor. v. 5."
+        },
+        {
+          "type": "footnote",
+          "note_label": "9",
+          "tagged_text": "Ps. ci. 5."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A5 + A1-G4: split col 3 (3, 6, 9) and restore παραδῷ."
+    },
+    {
+      "correction_id": "a1-p4-151-split",
+      "page_number": 441,
+      "block_id": "p0441-b0005",
+      "anchor_text": "Eph. v. 27. Agrippinus, successor of Cyprian in the see of Carthage.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Eph. v. 27."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Agrippinus, successor of Cyprian in the see of Carthage."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A6: split merged footnotes 1-2"
+    },
+    {
+      "correction_id": "a1-p4-152-split",
+      "page_number": 442,
+      "block_id": "p0442-b0007",
+      "anchor_text": "Ps. lxvii. 1, 2.  See Clark's Ante-Nicene Library, vol. viii. p. 260.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Ps. lxvii. 1, 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "See Clark’s Ante-Nicene Library, vol. viii. p. 260."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A7: split merged footnotes 1-2"
+    },
+    {
+      "correction_id": "a1-p4-153-split",
+      "page_number": 445,
+      "block_id": "p0445-b0004",
+      "anchor_text": "1 Pet. iv. 8.  John xv. 2.  1 Cor. xiii. 3.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "1 Pet. iv. 8."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "John xv. 2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "1 Cor. xiii. 3."
+        }
+      ],
+      "source": "machine",
+      "note": "A1-A8: split merged footnotes 1-3"
+    },
+    {
+      "correction_id": "a1-p4-154-text",
+      "page_number": 136,
+      "block_id": "p0136-b0003",
+      "anchor_text": "Chap. xii. 27. As to the seventh day of the week there is less difficulty in acting on the rule above quoted, because bo",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Chap. xii.</sc> 27. As to the seventh day of the week there is less difficulty in acting on the rule above quoted, because both the Roman Church and some other churches, though few, near to it or remote from it, observe a fast on that day; but to fast on the Lord’s day is a great offence, especially since the rise of that detestable heresy of the Manichæans, so manifestly and grievously contradicting the Catholic faith and the divine Scriptures: for the Manichæans have prescribed to their followers the obligation of fasting upon that day; whence it has resulted that the fast upon the Lord’s day is regarded with the greater abhorrence. Unless, perchance, some one be able to continue an unbroken fast for more than a week, so as to approach as nearly as may be to the fast of forty days, as we have known some do; and we have even been assured by brethren most worthy of credit, that one person did attain to the full period of forty days. For as, in the time of the Old Testament fathers, Moses and Elijah did not do anything against liberty of eating on the seventh day of the week, when they fasted forty days; so the man who has been able to go beyond seven days in fasting has not chosen the Lord’s day as a day of fasting, but has only come upon it in course among the days for which, so far as he might be able, he had vowed to prolong his fast. If, however, a continuous fast is to be concluded within a week, there is no day upon which it may more suitably be concluded than the Lord’s day; but if the body is not refreshed until more than a week has elapsed, the Lord’s day is not in that case selected as a day of fasting, but is found occurring within the number of days for which it had seemed good to the person to make a vow.",
+      "source": "machine",
+      "note": "A1-G1: strip <unclear> on legible 'suitably'"
+    },
+    {
+      "correction_id": "a1-p4-155-text",
+      "page_number": 204,
+      "block_id": "p0204-b0005",
+      "anchor_text": "3. Again, you are wont to reproach us with persecuting you by the help of the civil power. In regard to this, I do not d",
+      "op": "set_text",
+      "replacement_tagged_text": "3. Again, you are wont to reproach us with persecuting you by the help of the civil power. In regard to this, I do not draw an argument either from the demerit involved in the enormity of so great an impiety, nor from the Christian meekness moderating the severity of our measures. I take up this position : if this be a crime, why have you harshly persecuted the Maximianists by the help of judges appointed by those emperors whose spiritual birth by the gospel was due to",
+      "source": "machine",
+      "note": "A1-G1: strip <unclear> on legible 'birth'"
+    },
+    {
+      "correction_id": "a1-p4-156-text",
+      "page_number": 416,
+      "block_id": "p0416-b0005",
+      "anchor_text": "7. Look also to the New Testament times, in which the essential gentleness of love was to be not only kept in the heart,",
+      "op": "set_text",
+      "replacement_tagged_text": "7. Look also to the New Testament times, in which the essential gentleness of love was to be not only kept in the heart, but also manifested openly: in these the sword of Peter is called back into its sheath by Christ, and we are taught that it ought not to be taken from its sheath even in Christ’s defence.<fnref>4</fnref> We read, however, not only that the Jews beat the Apostle Paul, but also that the Greeks beat Sosthenes, a Jew, on account of the Apostle Paul.<fnref>5</fnref> Does not the similarity of the events apparently join both; and, at the same time, does not the dissimilarity of the causes make a real difference? Again, God spared not His own Son, but delivered Him up<fnref>6</fnref> for us all.<fnref>7</fnref> Of the Son also it is said, “who loved",
+      "source": "machine",
+      "note": "A1-G1: strip <unclear> on 8 legible spans"
+    },
+    {
+      "correction_id": "a1-p4-157-text",
+      "page_number": 358,
+      "block_id": "p0358-b0005",
+      "anchor_text": "32. Wherefore let us rather do our utmost to set before our beloved friends, who most cordially wish us well in our labo",
+      "op": "set_text",
+      "replacement_tagged_text": "32. Wherefore let us rather do our utmost to set before our beloved friends, who most cordially wish us well in our labours, such an example that they may know that it is possible for the most intimate friends to differ so much in opinion, that the views of the one may be contradicted by the other without any diminution of their mutual affection, an<unclear>d</unclear> without hatred being kindled by that truth which is due <unclear>to</unclear> genuine friendship, whether the contradiction be in itself <unclear>in</unclear> accordance with truth, or at least, whatever its intrinsic val<unclear>ue</unclear> is, be spoken from a sincere heart by one who is resolved <unclear>not</unclear> “to hide in his heart anything which does not agree w<unclear>it</unclear>h the utterance of his lips.” Let therefore our brethren, your friends, of whom you bear testimony that they are vessels of Christ, believe me when I say that it was wholly against my will that my letter came into the hands of many others before it reached your own, and that my heart is filled with no small sorrow for this mistake. How it happened would take long to tell, and this is now, if I am not mistaken, unnecessary; since, if my word is to be taken at all in regard to this, it suffices for me to say that it was not done by me with the sinister intention which is supposed by some, and that it was not by my wish, or arrangement, or consent, or design that this has taken place. If they do not believe this, which I affirm in the sight of God, I can do no more to satisfy them. Far be it, however, from me to believe that they made this suggestion to your Holiness with the malicious desire to kindle enmity between you and me, from which may God in His",
+      "source": "machine",
+      "note": "A1-G2: resolve 6 crisp spans, restore dropped to/in/ue/not, narrow tape obscuration"
+    },
+    {
+      "correction_id": "a1-p4-158-text",
+      "page_number": 207,
+      "block_id": "p0207-b0009",
+      "anchor_text": "We conjecture this to be the meaning of the elliptical expression ΕΤΤΤΧΩΣ with which the letter ends.",
+      "op": "set_text",
+      "replacement_tagged_text": "We conjecture this to be the meaning of the elliptical expression ΕΥΤΥΧΩΣ with which the letter ends.",
+      "source": "machine",
+      "note": "Bonus (@verifier #63): fix ΕΤΤΤΧΩΣ -> ΕΥΤΥΧΩΣ"
+    },
+    {
+      "correction_id": "a1-p4-159-text",
+      "page_number": 221,
+      "block_id": "p0221-b0004",
+      "anchor_text": "Had Augustine not been obliged to take his Hebrew at second hand, he might have seen that the word פסח does not bear out",
+      "op": "set_text",
+      "replacement_tagged_text": "Had Augustine not been obliged to take his Hebrew at second hand, he might have seen that the word פָּסַח does not bear out his interpretation. Ex. xii. 13, 27.",
+      "source": "machine",
+      "note": "A1-G5 (@verifier #68): restore pointed Hebrew פָּסַח (Qamatz)"
+    },
+    {
+      "correction_id": "a1-p4-160-text",
+      "page_number": 227,
+      "block_id": "p0227-b0006",
+      "anchor_text": "Ps. xi. 3; in the LXX. version, τοῦ κατατοξεῦσαι ἐν σκοτομήνη τοὺς εὐθεῖς τῷ καρδίᾳ.",
+      "op": "set_text",
+      "replacement_tagged_text": "Ps. xi. 3; in the LXX. version, <i>τοῦ κατατοξεῦσαι ἐν σκοτομήνῃ τοὺς εὐθεῖς τῇ καρδίᾳ.</i>",
+      "source": "machine",
+      "note": "A1-G3: restore σκοτομήνῃ iota subscript and τῇ καρδίᾳ."
+    },
+    {
+      "correction_id": "a1-p4-161-text",
+      "page_number": 443,
+      "block_id": "p0443-b0004",
+      "anchor_text": "1 Prov. xxx. 12, ἐκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δ’ ἔξοδον αὐτοῦ οὐκ ἀπενίψεν.",
+      "op": "set_text",
+      "replacement_tagged_text": "Prov. xxx. 12, ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δ’ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν.",
+      "source": "machine",
+      "note": "A1-G4 (@verifier #68): fix ἔκγονον and ἀπένιψεν. and strip leading <sup>1</sup>"
+    }
+  ]
+}

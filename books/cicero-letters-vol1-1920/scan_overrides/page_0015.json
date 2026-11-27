@@ -1,0 +1,366 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 15,
+  "reviewer": "cicero-v1-phase4",
+  "checked_at": "2026-11-28T02:00:00Z",
+  "notes": "Normalized 8-column concordance table LETTERS IN VOLUME I (p. xi) matching p. 13.",
+  "wire": {
+    "printed_folio": "xi",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "tabular_layout"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          310,
+          60,
+          720,
+          80
+        ],
+        "text": "LETTERS IN VOLUME I",
+        "alignment": "center",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          915,
+          60,
+          950,
+          80
+        ],
+        "text": "xi",
+        "alignment": "right",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          100,
+          950,
+          145
+        ],
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "text": "Number\nin this\nTranslation",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "text": "Number\nin this\nTranslation",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        "text": " | Number\nin this\nTranslation |  | Number\nin this\nTranslation"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          145,
+          950,
+          165
+        ],
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Att. IV.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8 b",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 117",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Att. IV.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 137",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        "text": "Att. IV. | 8 b | ... | ... 117 | Att. IV. | 14 | ... | ... 137"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          165,
+          950,
+          182
+        ],
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 121",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 143",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        "text": "” | 9 | ... | ... 121 | ” | 15 | ... | ... 143"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          182,
+          950,
+          199
+        ],
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 120",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16 }",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "142, 148, 157",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ],
+        "text": "” | 10 | ... | ... 120 | ” | 16 } |  | 142, 148, 157"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          199,
+          950,
+          216
+        ],
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 123",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17 }",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        "text": "” | 11 | ... | ... 123 | ” | 17 }"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          216,
+          950,
+          232
+        ],
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 124",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 153",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        "text": "” | 12 | ... | ... 124 | ” | 18 | ... | ... 153"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          232,
+          950,
+          250
+        ],
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "... 129",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 4,
+            "rowspan": 1
+          }
+        ],
+        "text": "” | 13 | ... | ... 129 | "
+      }
+    ]
+  }
+}

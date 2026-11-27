@@ -1,0 +1,65 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "augustine-letters-vol2-1875",
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "Frontmatter",
+      "start_anchor": {
+        "page_number": 7,
+        "block_id": "p0007-b0001",
+        "anchor_text_prefix": "NOTICE TO SUBSCRIBERS."
+      },
+      "end_anchor": {
+        "page_number": 16,
+        "block_id": "p0016-b0043",
+        "anchor_text_prefix": "269. To Nobilius,"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "Letters XCV–CXXII",
+      "start_anchor": {
+        "page_number": 17,
+        "block_id": "p0017-b0002",
+        "anchor_text_prefix": "LETTERS OF ST. AUGUSTINE."
+      },
+      "end_anchor": {
+        "page_number": 139,
+        "block_id": "p0139-b0004"
+      }
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 17,
+        "block_id": "p0017-b0004",
+        "anchor_text_prefix": "LETTER XCIV."
+      },
+      "kind": "editorial_bridge",
+      "label": "Letter XCIV (Omitted)"
+    },
+    {
+      "anchor": {
+        "page_number": 17,
+        "block_id": "p0017-b0006",
+        "anchor_text_prefix": "LETTER XCV."
+      },
+      "kind": "letter",
+      "label": "Letter XCV",
+      "date_iso": "0408"
+    },
+    {
+      "anchor": {
+        "page_number": 421,
+        "block_id": "p0421-b0004",
+        "anchor_text_prefix": "LETTER CCXIII."
+      },
+      "kind": "letter",
+      "label": "Letter CCXIII",
+      "date_iso": "0426-09-26"
+    }
+  ],
+  "forbid_unit_splits": []
+}

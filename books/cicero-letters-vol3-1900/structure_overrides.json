@@ -1,0 +1,539 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "cicero-letters-vol3-1900",
+  "notes": "Phase 4 Plane-2 boundary, B.C. astronomical date (-0044), uncertain date_iso=null, and sender overrides.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 114,
+        "block_id": "p0114-b0003",
+        "bbox_y0": 610.0,
+        "anchor_text_prefix": "CCCCLXIV (f ix, 4)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "CCCCLXIV",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "M. Terentius Varro",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 132,
+        "block_id": "p0132-b0002",
+        "bbox_y0": 147.0,
+        "anchor_text_prefix": "CCCCLXXV (f VII, 28)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "CCCCLXXV",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Manius Curius",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 389,
+        "block_id": "p0389-b0002",
+        "bbox_y0": 150.0,
+        "anchor_text_prefix": "DCXCI (f VII, 30)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "DCXCI",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Manius Curius",
+          "kind": "person"
+        }
+      ],
+      "place": "Rome",
+      "date_raw": "January",
+      "date_iso": "-0043-01"
+    },
+    {
+      "anchor": {
+        "page_number": 158,
+        "block_id": "p0158-b0003",
+        "bbox_y0": 610.0,
+        "anchor_text_prefix": "CCCCLXXXVIII (f vi, 12)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Marcus Tullius Cicero",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 36,
+        "block_id": "p0036-b0004",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "CCCCVI (f VIII, 17)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 38,
+        "block_id": "p0038-b0002",
+        "bbox_y0": 155.0,
+        "anchor_text_prefix": "CCCCVII (F IX, 9)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 336,
+        "block_id": "p0336-b0004",
+        "bbox_y0": 128.0,
+        "anchor_text_prefix": "DCXXXVII (A XIII, 24 AND 25, § 1)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-11"
+    },
+    {
+      "anchor": {
+        "page_number": 336,
+        "block_id": "p0336-b0009",
+        "bbox_y0": 602.0,
+        "anchor_text_prefix": "DCXXXVIII (F IX, 8)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 338,
+        "block_id": "p0338-b0002",
+        "bbox_y0": 150.0,
+        "anchor_text_prefix": "DCXXXIX (A xiii, 25, §§ 2 and 3)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-12"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0003",
+        "bbox_y0": 535.0,
+        "anchor_text_prefix": "DCXL (a xiii, 35 and 36)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-13"
+    },
+    {
+      "anchor": {
+        "page_number": 340,
+        "block_id": "p0340-b0006",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "DCXLI (a XIII, 43)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-14"
+    },
+    {
+      "anchor": {
+        "page_number": 341,
+        "block_id": "p0341-b0002",
+        "bbox_y0": 182.0,
+        "anchor_text_prefix": "DCXLII (f VI, 20)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07"
+    },
+    {
+      "anchor": {
+        "page_number": 342,
+        "block_id": "p0342-b0005",
+        "bbox_y0": 345.0,
+        "anchor_text_prefix": "DCXLIII (A XIII, 44)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-20"
+    },
+    {
+      "anchor": {
+        "page_number": 343,
+        "block_id": "p0343-b0003",
+        "bbox_y0": 325.0,
+        "anchor_text_prefix": "DCXLIV (a XIII, 34)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-26"
+    },
+    {
+      "anchor": {
+        "page_number": 344,
+        "block_id": "p0344-b0002",
+        "bbox_y0": 138.0,
+        "anchor_text_prefix": "DCXLV (f vi, 19)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 345,
+        "block_id": "p0345-b0003",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "DCXLVI (A xii, 9) TO ATTICUS (AT ROME)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-27"
+    },
+    {
+      "anchor": {
+        "page_number": 345,
+        "block_id": "p0345-b0006",
+        "bbox_y0": 545.0,
+        "anchor_text_prefix": "DCXLVII (F xi, 22) TO TIRO (AT ROME)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-27"
+    },
+    {
+      "anchor": {
+        "page_number": 347,
+        "block_id": "p0347-b0003",
+        "bbox_y0": 148.0,
+        "anchor_text_prefix": "DCXLVIII (a XII, 10)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-28"
+    },
+    {
+      "anchor": {
+        "page_number": 347,
+        "block_id": "p0347-b0007",
+        "bbox_y0": 570.0,
+        "anchor_text_prefix": "DCXLIX (a XIII, 21, §§ 1-3)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-28"
+    },
+    {
+      "anchor": {
+        "page_number": 349,
+        "block_id": "p0349-b0002",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "DCL (f XVI, 17)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-29"
+    },
+    {
+      "anchor": {
+        "page_number": 350,
+        "block_id": "p0350-b0002",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "DCLI (a xiii, 47 b)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-07-30"
+    },
+    {
+      "anchor": {
+        "page_number": 350,
+        "block_id": "p0350-b0006",
+        "bbox_y0": 680.0,
+        "anchor_text_prefix": "DCLII (f xvi, 19)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08"
+    },
+    {
+      "anchor": {
+        "page_number": 351,
+        "block_id": "p0351-b0003",
+        "bbox_y0": 280.0,
+        "anchor_text_prefix": "DCLIII (a xiii, 48)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-02"
+    },
+    {
+      "anchor": {
+        "page_number": 352,
+        "block_id": "p0352-b0003",
+        "bbox_y0": 260.0,
+        "anchor_text_prefix": "DCLIV (a XIII, 37)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-02"
+    },
+    {
+      "anchor": {
+        "page_number": 353,
+        "block_id": "p0353-b0003",
+        "bbox_y0": 325.0,
+        "anchor_text_prefix": "DCLV (a XIII, 38)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-04"
+    },
+    {
+      "anchor": {
+        "page_number": 355,
+        "block_id": "p0355-b0002",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "DCLVI (a xiii, 39)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-05"
+    },
+    {
+      "anchor": {
+        "page_number": 356,
+        "block_id": "p0356-b0002",
+        "bbox_y0": 155.0,
+        "anchor_text_prefix": "DCLVII (A XIII, 40)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-07"
+    },
+    {
+      "anchor": {
+        "page_number": 357,
+        "block_id": "p0357-b0003",
+        "bbox_y0": 355.0,
+        "anchor_text_prefix": "DCLVIII (A xiii, 41)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-08"
+    },
+    {
+      "anchor": {
+        "page_number": 358,
+        "block_id": "p0358-b0003",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "DCLIX (A XIII, 45)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-11"
+    },
+    {
+      "anchor": {
+        "page_number": 359,
+        "block_id": "p0359-b0003",
+        "bbox_y0": 455.0,
+        "anchor_text_prefix": "DCLX (a xiii, 46)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-12"
+    },
+    {
+      "anchor": {
+        "page_number": 360,
+        "block_id": "p0360-b0006",
+        "bbox_y0": 740.0,
+        "anchor_text_prefix": "DCLXI (a XIII, 47)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-15"
+    },
+    {
+      "anchor": {
+        "page_number": 361,
+        "block_id": "p0361-b0003",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "DCLXII (f vii, 24)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08"
+    },
+    {
+      "anchor": {
+        "page_number": 363,
+        "block_id": "p0363-b0004",
+        "bbox_y0": 145.0,
+        "anchor_text_prefix": "DCLXIII (a xiii, 49)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-20"
+    },
+    {
+      "anchor": {
+        "page_number": 364,
+        "block_id": "p0364-b0003",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "DCLXIV (A xiii, 50)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-22"
+    },
+    {
+      "anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0004",
+        "bbox_y0": 360.0,
+        "anchor_text_prefix": "DCLXV (f vii, 25)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08"
+    },
+    {
+      "anchor": {
+        "page_number": 366,
+        "block_id": "p0366-b0005",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "DCLXVI (a xiii, 51)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-08-24"
+    },
+    {
+      "anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0003",
+        "bbox_y0": 145.0,
+        "anchor_text_prefix": "DCLXVII (f xii, 18)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-10"
+    },
+    {
+      "anchor": {
+        "page_number": 368,
+        "block_id": "p0368-b0003",
+        "bbox_y0": 408.0,
+        "anchor_text_prefix": "DCLXVIII (f XII, 19)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 376,
+        "block_id": "p0376-b0007",
+        "bbox_y0": 620.0,
+        "anchor_text_prefix": "DCLXXIV (F vii, 29)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-10-29"
+    },
+    {
+      "anchor": {
+        "page_number": 377,
+        "block_id": "p0377-b0005",
+        "bbox_y0": 465.0,
+        "anchor_text_prefix": "DCLXXV (f v, 10 a)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-12-05"
+    },
+    {
+      "anchor": {
+        "page_number": 378,
+        "block_id": "p0378-b0003",
+        "bbox_y0": 128.0,
+        "anchor_text_prefix": "DCLXXVI (A xiii, 52)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "-0044-12-21"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "bbox_y0": 670.0,
+      "anchor_text_prefix": "TO M. TERENTIUS VARRO (? AT CUMÆ)",
+      "source": "model"
+    },
+    {
+      "page_number": 132,
+      "block_id": "p0132-b0003",
+      "bbox_y0": 195.0,
+      "anchor_text_prefix": "TO MANIUS CURIUS (IN ACHAIA)",
+      "source": "model"
+    },
+    {
+      "page_number": 389,
+      "block_id": "p0389-b0003",
+      "bbox_y0": 262.0,
+      "anchor_text_prefix": "b.c. 44, æt. 62.\nDictat. r. p. ger.\nC. Iulius Cæsa",
+      "source": "model"
+    },
+    {
+      "page_number": 389,
+      "block_id": "p0389-b0005",
+      "bbox_y0": 725.0,
+      "anchor_text_prefix": "TO MANIUS CURIUS (AT PATRÆ)",
+      "source": "model"
+    },
+    {
+      "page_number": 389,
+      "block_id": "p0389-b0007",
+      "bbox_y0": 810.0,
+      "anchor_text_prefix": "No, I now neither urge nor ask you to return home.",
+      "source": "model"
+    }
+  ]
+}

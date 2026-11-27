@@ -1,0 +1,1234 @@
+{
+  "version": "correction-v2",
+  "book_id": "augustine-letters-vol2-1875",
+  "created_at": "2026-11-27T20:20:45.500059+00:00",
+  "corrections": [
+    {
+      "correction_id": "p4-001",
+      "op": "set_type",
+      "page_number": 17,
+      "block_id": "p0017-b0002",
+      "anchor_text": "LETTERS OF ST. AUGUSTINE.",
+      "source": "machine",
+      "note": "A2-B1: p. 1 drop-head LETTERS OF ST. AUGUSTINE. is heading, not running_header",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "p4-002",
+      "op": "set_type",
+      "page_number": 17,
+      "block_id": "p0017-b0004",
+      "anchor_text": "LETTER XCIV.\n(<sc>a.d.</sc> 408.)",
+      "source": "machine",
+      "note": "A2-B1: omitted-letter stub LETTER XCIV. is heading",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "p4-003",
+      "op": "set_transition",
+      "page_number": 17,
+      "block_id": "p0017-b0004",
+      "anchor_text": "LETTER XCIV.\n(<sc>a.d.</sc> 408.)",
+      "source": "machine",
+      "note": "A2-B1: isolate LETTER XCIV. stub as editorial_bridge",
+      "replacement_transition": "none"
+    },
+    {
+      "correction_id": "p4-004",
+      "op": "set_alignment",
+      "page_number": 27,
+      "block_id": "p0027-b0006",
+      "anchor_text": "<sc>To Olympius, my excellent and justly distinguished lord,</sc>\n<sc>and my son worthy of much honour in Christ,</sc>\n<sc>Augustine sends greeting in the Lord.</sc>",
+      "source": "machine",
+      "note": "A2-L3: salutation is hanging indent, not cascading",
+      "replacement_alignment": "left"
+    },
+    {
+      "correction_id": "p4-005",
+      "op": "set_text",
+      "page_number": 40,
+      "block_id": "p0040-b0006",
+      "anchor_text": "<sc>to the very devout italica, an handmaid of god, praised</sc>\n<sc>justly and piously by the members of christ, augus-</sc>\n<sc>tine sends greeting in the lord.</sc>",
+      "source": "machine",
+      "note": "A2-L3: restore proper-noun capitalization in <sc> salutation",
+      "replacement_tagged_text": "<sc>To the very devout Italica, an handmaid of God, praised</sc>\n<sc>justly and piously by the members of Christ, Augus-</sc>\n<sc>tine sends greeting in the Lord.</sc>"
+    },
+    {
+      "correction_id": "p4-006",
+      "op": "set_text",
+      "page_number": 74,
+      "block_id": "p0074-b0005",
+      "anchor_text": "Ps. xxii. The title in the LXX. is, \" ὑπὲρ τῆς ἀντιλήψεως τῆς ἑωθινῆς,\" which Augustine translates, \"pro susceptione matutina.\"",
+      "source": "machine",
+      "note": "A2-G5: restore 1875 printed Greek accent ἀντιληψέως per PNG",
+      "replacement_tagged_text": "Ps. xxii. The title in the LXX. is, \" ὑπὲρ τῆς ἀντιληψέως τῆς ἑωθινῆς,\" which Augustine translates, \"pro susceptione matutina.\""
+    },
+    {
+      "correction_id": "p4-007",
+      "op": "set_text",
+      "page_number": 77,
+      "block_id": "p0077-b0003",
+      "anchor_text": "2. I therefore listened with pleasure when you urged us to the worship and religion of the only supreme God; and when you counselled us to look to our heavenly fatherland, I received the exhortation with joy. For you were obviously speaking to me not of any city confined by encircling ramparts, nor of that commonwealth on this earth which the writings of philosophers have mentioned and declared to have all mankind as its citizens, but of that City which is inhabited and possessed by the great God, and by the spirits which have earned this recompense from Him, to which, by diverse roads and pathways, all religions aspire,—the City which we are not able in language to describe, but which perhaps we might by thinking apprehend. But while this City ought therefore to be, a<unclear>b</unclear>ove all others, desired and loved, I am nevertheless of <unclear>o</unclear>pinion that we are bound not to prove unfaithful to our own native land,—the land which first imparted to us the enjoyment of the light of day, in which we were nursed and educated, and (to pass to what is specially relevant in this case) the land by rendering services to which men obtain a home prepared for them in heaven after the death of the body; for, in the opinion of the most learned, promotion to that celestial City is granted to those men who have deserved well of the cities which gave them birth, and a higher experience of fellowship with God is the portion of those who are proved to have contributed by their counsels or by their labours to the welfare of their native land.",
+      "source": "machine",
+      "note": "A2-G4: resolve legible <unclear>o</unclear>pinion -> opinion while retaining genuine physical rub a<unclear>b</unclear>ove",
+      "replacement_tagged_text": "2. I therefore listened with pleasure when you urged us to the worship and religion of the only supreme God; and when you counselled us to look to our heavenly fatherland, I received the exhortation with joy. For you were obviously speaking to me not of any city confined by encircling ramparts, nor of that commonwealth on this earth which the writings of philosophers have mentioned and declared to have all mankind as its citizens, but of that City which is inhabited and possessed by the great God, and by the spirits which have earned this recompense from Him, to which, by diverse roads and pathways, all religions aspire,—the City which we are not able in language to describe, but which perhaps we might by thinking apprehend. But while this City ought therefore to be, a<unclear>b</unclear>ove all others, desired and loved, I am nevertheless of opinion that we are bound not to prove unfaithful to our own native land,—the land which first imparted to us the enjoyment of the light of day, in which we were nursed and educated, and (to pass to what is specially relevant in this case) the land by rendering services to which men obtain a home prepared for them in heaven after the death of the body; for, in the opinion of the most learned, promotion to that celestial City is granted to those men who have deserved well of the cities which gave them birth, and a higher experience of fellowship with God is the portion of those who are proved to have contributed by their counsels or by their labours to the welfare of their native land."
+    },
+    {
+      "correction_id": "p4-008",
+      "op": "set_text",
+      "page_number": 95,
+      "block_id": "p0095-b0002",
+      "anchor_text": "scarcely any place where such things as you describe are not being committed and complained of. A short time ago some brethren were massacred by the barbarians even in those deserts of Egypt in which, in order to perfect security, they had chosen places remote from all disturbance as the sites of their monasteries. I suppose, moreover, that the outrages which they have perpetrated in the regions of Italy and Gaul are known to you also; and now similar events begin to be announced to us from many provinces of Spain, which for long seemed exempt from these evils. But why go to a distance for examples? Behold! in our own county of Hippo, which the barbarians have not yet touched, the ravages of the Donatist clergy and Circumcelliones make such havoc in our churches, that perhaps the cruelties of barbarians <unclear>would</unclear> be light in comparison. For what barbarian could ever have devised what these have done, viz. casting lime and vinegar into the eyes of our clergymen, besides atrociously beating and wounding every part of their bodies? They also sometimes plunder and burn houses, rob granaries, and pour out oil and wine; and by threatening to do this to all others in the district, they compel many even to be re-baptized. Only yesterday, tidings came to me of forty-eight souls in one place having submitted, under fear of such things, to be re-baptized.",
+      "source": "machine",
+      "note": "A2-G4: resolve legible <unclear>would</unclear> -> would",
+      "replacement_tagged_text": "scarcely any place where such things as you describe are not being committed and complained of. A short time ago some brethren were massacred by the barbarians even in those deserts of Egypt in which, in order to perfect security, they had chosen places remote from all disturbance as the sites of their monasteries. I suppose, moreover, that the outrages which they have perpetrated in the regions of Italy and Gaul are known to you also; and now similar events begin to be announced to us from many provinces of Spain, which for long seemed exempt from these evils. But why go to a distance for examples? Behold! in our own county of Hippo, which the barbarians have not yet touched, the ravages of the Donatist clergy and Circumcelliones make such havoc in our churches, that perhaps the cruelties of barbarians would be light in comparison. For what barbarian could ever have devised what these have done, viz. casting lime and vinegar into the eyes of our clergymen, besides atrociously beating and wounding every part of their bodies? They also sometimes plunder and burn houses, rob granaries, and pour out oil and wine; and by threatening to do this to all others in the district, they compel many even to be re-baptized. Only yesterday, tidings came to me of forty-eight souls in one place having submitted, under fear of such things, to be re-baptized."
+    },
+    {
+      "correction_id": "p4-009",
+      "op": "set_text",
+      "page_number": 162,
+      "block_id": "p0162-b0010",
+      "anchor_text": "Ps. cxvi. 9. In the LXX., <unclear>εὐαρεστήσω</unclear>; in Aug., “placebo.”",
+      "source": "machine",
+      "note": "A2-G4: resolve crisp <unclear>εὐαρεστήσω</unclear> -> εὐαρεστήσω",
+      "replacement_tagged_text": "Ps. cxvi. 9. In the LXX., εὐαρεστήσω; in Aug., “placebo.”"
+    },
+    {
+      "correction_id": "p4-010",
+      "op": "set_text",
+      "page_number": 215,
+      "block_id": "p0215-b0006",
+      "anchor_text": "Ps. xvi. 3. <i>οὐ μὴ συναγάγω τὰς συναγωγὰς αὐτῶν ἐξ αἱμάτων</i>, <sc>lxx.</sc>",
+      "source": "machine",
+      "note": "A2-G5: restore 1875 printed Greek αὐτων (no circumflex) per PNG",
+      "replacement_tagged_text": "Ps. xvi. 3. <i>οὐ μὴ συναγάγω τὰς συναγωγὰς αὐτων ἐξ αἱμάτων</i>, <sc>lxx.</sc>"
+    },
+    {
+      "correction_id": "p4-011",
+      "op": "set_text",
+      "page_number": 376,
+      "block_id": "p0376-b0003",
+      "anchor_text": "5. You see, doubtless, how dangerous is the doctrine in these words, against which you must be on your guard. For the affirmation, indeed, that these spiritual riches can exist only in yourself, is very well and truly said: that evidently is food; but the affirmation that they cannot exist except from you is unmixed poison. Far be it from any virgin of Christ willingly to listen to statements like these. Every virgin of Christ understands the innate poverty of the human heart, and therefore declines to have it adorned otherwise than by the gifts of her Spouse. Let her rather listen to the apostle when he says: “ I have espoused you to one husband, that I may present you as a chaste virgin to Christ. But I fear, lest by any means, as the serpent beguiled Eve through his subtilty, so your minds should be corrupted from the simplicity that is in Christ.”<fnref>2</fnref> And therefore in regard to these spiritual riches le<unclear>t</unclear> her listen, not to him who says: “ No one can confer them on you except yourself, and they cannot exist except from you and in you;” but to him who says: “ We have this treasure in earthen vessels, that the excellency of the power may be of God, and not of us.”<fnref>3</fnref>",
+      "source": "machine",
+      "note": "A2-G4: resolve legible le<unclear>t</unclear> -> let",
+      "replacement_tagged_text": "5. You see, doubtless, how dangerous is the doctrine in these words, against which you must be on your guard. For the affirmation, indeed, that these spiritual riches can exist only in yourself, is very well and truly said: that evidently is food; but the affirmation that they cannot exist except from you is unmixed poison. Far be it from any virgin of Christ willingly to listen to statements like these. Every virgin of Christ understands the innate poverty of the human heart, and therefore declines to have it adorned otherwise than by the gifts of her Spouse. Let her rather listen to the apostle when he says: “ I have espoused you to one husband, that I may present you as a chaste virgin to Christ. But I fear, lest by any means, as the serpent beguiled Eve through his subtilty, so your minds should be corrupted from the simplicity that is in Christ.”<fnref>2</fnref> And therefore in regard to these spiritual riches let her listen, not to him who says: “ No one can confer them on you except yourself, and they cannot exist except from you and in you;” but to him who says: “ We have this treasure in earthen vessels, that the excellency of the power may be of God, and not of us.”<fnref>3</fnref>"
+    },
+    {
+      "correction_id": "p4-012",
+      "op": "set_text",
+      "page_number": 414,
+      "block_id": "p0414-b0003",
+      "anchor_text": "<sup>1</sup> Prov. xxvii. 20, LXX. βδέλυγμα κυρίῳ στηρίζων ὀφθαλμόν.",
+      "source": "machine",
+      "note": "A2-P2/A2-G5: restore 1875 printed Greek grave accent ὀφθαλμὸν. per PNG",
+      "replacement_tagged_text": "<sup>1</sup> Prov. xxvii. 20, LXX. βδέλυγμα κυρίῳ στηρίζων ὀφθαλμὸν."
+    },
+    {
+      "correction_id": "p4-013",
+      "op": "set_text",
+      "page_number": 283,
+      "block_id": "p0283-b0005",
+      "anchor_text": "<fnref>1</fnref> Tob. xii. 16.",
+      "source": "machine",
+      "note": "A2-A1: strip compositor-misprinted <fnref>1</fnref> echo on note_label=2 (confirmed_original_compositor_ink)",
+      "replacement_tagged_text": "Tob. xii. 16."
+    },
+    {
+      "correction_id": "p4-014",
+      "op": "set_text",
+      "page_number": 19,
+      "block_id": "p0019-b0004",
+      "anchor_text": "<fnref>1</fnref> 2 Cor. xii. 7.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "2 Cor. xii. 7."
+    },
+    {
+      "correction_id": "p4-015",
+      "op": "set_text",
+      "page_number": 26,
+      "block_id": "p0026-b0004",
+      "anchor_text": "<fnref>1</fnref> This Olympius was appointed in 408 (<sc>a.d.</sc>) to the office of highest authority in the court of Honorius (magister officiorum), in room of Stilicho, who was put to death at Ravenna on account of suspected complicity with the authors of the sedition which threatened the life of the emperor at Pavia.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "This Olympius was appointed in 408 (<sc>a.d.</sc>) to the office of highest authority in the court of Honorius (magister officiorum), in room of Stilicho, who was put to death at Ravenna on account of suspected complicity with the authors of the sedition which threatened the life of the emperor at Pavia."
+    },
+    {
+      "correction_id": "p4-016",
+      "op": "set_text",
+      "page_number": 33,
+      "block_id": "p0033-b0004",
+      "anchor_text": "<fnref>1</fnref> Cyprian, <i>de Lapsis.</i> See Clark’s Ante-Nicene Library, vol. viii. p. 357.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Cyprian, <i>de Lapsis.</i> See Clark’s Ante-Nicene Library, vol. viii. p. 357."
+    },
+    {
+      "correction_id": "p4-017",
+      "op": "set_text",
+      "page_number": 35,
+      "block_id": "p0035-b0004",
+      "anchor_text": "<fnref>1</fnref> Ps. lxviii. 13.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Ps. lxviii. 13."
+    },
+    {
+      "correction_id": "p4-018",
+      "op": "set_text",
+      "page_number": 45,
+      "block_id": "p0045-b0004",
+      "anchor_text": "<fnref>1</fnref> John viii. 36.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "John viii. 36."
+    },
+    {
+      "correction_id": "p4-019",
+      "op": "set_text",
+      "page_number": 45,
+      "block_id": "p0045-b0005",
+      "anchor_text": "<fnref>2</fnref> John viii. 38.",
+      "source": "machine",
+      "note": "Strip leading <fnref>2</fnref> echo inside footnote body",
+      "replacement_tagged_text": "John viii. 38."
+    },
+    {
+      "correction_id": "p4-020",
+      "op": "set_text",
+      "page_number": 50,
+      "block_id": "p0050-b0005",
+      "anchor_text": "<fnref>1</fnref> Rom. vi. 9.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Rom. vi. 9."
+    },
+    {
+      "correction_id": "p4-021",
+      "op": "set_text",
+      "page_number": 57,
+      "block_id": "p0057-b0005",
+      "anchor_text": "<fnref>1</fnref> Augustine, having been informed by Hilary (<i>Ep.</i> 219) that this passage was quoted by Semipelagians in defence of their error, made the following remark on it in his work <i>De Prœdestinatione Sanctorum</i>, c. ix : “ Do you not observe that my design in this sentence was, without excluding the secret counsel of",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Augustine, having been informed by Hilary (<i>Ep.</i> 219) that this passage was quoted by Semipelagians in defence of their error, made the following remark on it in his work <i>De Prœdestinatione Sanctorum</i>, c. ix : “ Do you not observe that my design in this sentence was, without excluding the secret counsel of"
+    },
+    {
+      "correction_id": "p4-022",
+      "op": "set_text",
+      "page_number": 109,
+      "block_id": "p0109-b0005",
+      "anchor_text": "<fnref>1</fnref> “Scire tuum nihil est nisi te scire hoc sciat alter.”—Persius, <i>Sat.</i> i. 27.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "“Scire tuum nihil est nisi te scire hoc sciat alter.”—Persius, <i>Sat.</i> i. 27."
+    },
+    {
+      "correction_id": "p4-023",
+      "op": "set_text",
+      "page_number": 130,
+      "block_id": "p0130-b0004",
+      "anchor_text": "<fnref>1</fnref> <i>Litteriones ut militariter loquar.</i>",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "<i>Litteriones ut militariter loquar.</i>"
+    },
+    {
+      "correction_id": "p4-024",
+      "op": "set_text",
+      "page_number": 141,
+      "block_id": "p0141-b0005",
+      "anchor_text": "<fnref>1</fnref> 2 Cor. xi. 29.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "2 Cor. xi. 29."
+    },
+    {
+      "correction_id": "p4-025",
+      "op": "set_text",
+      "page_number": 159,
+      "block_id": "p0159-b0005",
+      "anchor_text": "<fnref>1</fnref> 1 Tim. v. 5.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "1 Tim. v. 5."
+    },
+    {
+      "correction_id": "p4-026",
+      "op": "set_text",
+      "page_number": 166,
+      "block_id": "p0166-b0007",
+      "anchor_text": "<fnref>1</fnref> Epimenides.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Epimenides."
+    },
+    {
+      "correction_id": "p4-027",
+      "op": "set_text",
+      "page_number": 166,
+      "block_id": "p0166-b0008",
+      "anchor_text": "<fnref>2</fnref> Titus i. 13.",
+      "source": "machine",
+      "note": "Strip leading <fnref>2</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Titus i. 13."
+    },
+    {
+      "correction_id": "p4-028",
+      "op": "set_text",
+      "page_number": 184,
+      "block_id": "p0184-b0006",
+      "anchor_text": "<fnref>1</fnref> Marcellinus was commissioned by the Emperor Honorius to convene a conference of Catholic and Donatist bishops, with a view to the final peaceful settlement of their differences. He accordingly summoned both parties to a conference, held in the summer of 411, in which he pronounced the Catholic party to have completely gained their cause in argument. He proceeded to carry out with considerable rigour the laws passed for the repression of the Donatist schism, and thus becoming obnoxious to that faction, fell at length a victim to their revenge when a turn of fortune favoured their plots against his life. The honour of a place among the martyrs of the early Church has been assigned to him. His character may be learned from Letters CXXXVI., CXXXVIII., CXXXIX., and CXLIII., and particularly from the beautiful tribute to his worth given in Letter CLI., in which the circumstances of his death are recorded.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Marcellinus was commissioned by the Emperor Honorius to convene a conference of Catholic and Donatist bishops, with a view to the final peaceful settlement of their differences. He accordingly summoned both parties to a conference, held in the summer of 411, in which he pronounced the Catholic party to have completely gained their cause in argument. He proceeded to carry out with considerable rigour the laws passed for the repression of the Donatist schism, and thus becoming obnoxious to that faction, fell at length a victim to their revenge when a turn of fortune favoured their plots against his life. The honour of a place among the martyrs of the early Church has been assigned to him. His character may be learned from Letters CXXXVI., CXXXVIII., CXXXIX., and CXLIII., and particularly from the beautiful tribute to his worth given in Letter CLI., in which the circumstances of his death are recorded."
+    },
+    {
+      "correction_id": "p4-029",
+      "op": "set_text",
+      "page_number": 198,
+      "block_id": "p0198-b0004",
+      "anchor_text": "<fnref>1</fnref> See Pliny, <i>Nat. Hist.</i> Book vii. 2 : \"In India sub una ficu turmæ conduntur equitum.\" See also Book xii. c. 5.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "See Pliny, <i>Nat. Hist.</i> Book vii. 2 : \"In India sub una ficu turmæ conduntur equitum.\" See also Book xii. c. 5."
+    },
+    {
+      "correction_id": "p4-030",
+      "op": "set_text",
+      "page_number": 206,
+      "block_id": "p0206-b0003",
+      "anchor_text": "<fnref>1</fnref> Gen. xii.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Gen. xii."
+    },
+    {
+      "correction_id": "p4-031",
+      "op": "set_text",
+      "page_number": 214,
+      "block_id": "p0214-b0007",
+      "anchor_text": "<fnref>1</fnref> Ps. xvi. 2. ὅτι τῶν ἀγαθῶν μου οὐ χρείαν ἔχεις, LXX. ; quoniam bonorum meorum non eges, <sc>Aug.</sc>",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Ps. xvi. 2. ὅτι τῶν ἀγαθῶν μου οὐ χρείαν ἔχεις, LXX. ; quoniam bonorum meorum non eges, <sc>Aug.</sc>"
+    },
+    {
+      "correction_id": "p4-032",
+      "op": "set_text",
+      "page_number": 226,
+      "block_id": "p0226-b0004",
+      "anchor_text": "<fnref>1</fnref> Madaura.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Madaura."
+    },
+    {
+      "correction_id": "p4-033",
+      "op": "set_text",
+      "page_number": 257,
+      "block_id": "p0257-b0005",
+      "anchor_text": "<fnref>1</fnref> Hieron. lib. i. <i>in Isai,</i> i.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Hieron. lib. i. <i>in Isai,</i> i."
+    },
+    {
+      "correction_id": "p4-034",
+      "op": "set_text",
+      "page_number": 257,
+      "block_id": "p0257-b0006",
+      "anchor_text": "<fnref>2</fnref> 2 Cor. iii. 18.",
+      "source": "machine",
+      "note": "Strip leading <fnref>2</fnref> echo inside footnote body",
+      "replacement_tagged_text": "2 Cor. iii. 18."
+    },
+    {
+      "correction_id": "p4-035",
+      "op": "set_text",
+      "page_number": 258,
+      "block_id": "p0258-b0007",
+      "anchor_text": "<fnref>1</fnref> Hieron. lib. iii. <i>in Isai</i>, i.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Hieron. lib. iii. <i>in Isai</i>, i."
+    },
+    {
+      "correction_id": "p4-036",
+      "op": "set_text",
+      "page_number": 262,
+      "block_id": "p0262-b0006",
+      "anchor_text": "<fnref>1</fnref> Jerome, <i>in loc.</i>",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Jerome, <i>in loc.</i>"
+    },
+    {
+      "correction_id": "p4-037",
+      "op": "set_text",
+      "page_number": 274,
+      "block_id": "p0274-b0004",
+      "anchor_text": "<fnref>1</fnref> See note to Letter CXXXIII. p. 168.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "See note to Letter CXXXIII. p. 168."
+    },
+    {
+      "correction_id": "p4-038",
+      "op": "set_text",
+      "page_number": 283,
+      "block_id": "p0283-b0004",
+      "anchor_text": "<fnref>1</fnref> Gen. xviii. 6.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Gen. xviii. 6."
+    },
+    {
+      "correction_id": "p4-039",
+      "op": "set_text",
+      "page_number": 324,
+      "block_id": "p0324-b0005",
+      "anchor_text": "<fnref>1</fnref> Hieron. <i>Adv. Ruffin.</i> lib. iii.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Hieron. <i>Adv. Ruffin.</i> lib. iii."
+    },
+    {
+      "correction_id": "p4-040",
+      "op": "set_text",
+      "page_number": 333,
+      "block_id": "p0333-b0004",
+      "anchor_text": "<fnref>1</fnref> Luke xvi. 22, 23.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Luke xvi. 22, 23."
+    },
+    {
+      "correction_id": "p4-041",
+      "op": "set_text",
+      "page_number": 359,
+      "block_id": "p0359-b0004",
+      "anchor_text": "<fnref>5</fnref> The work on <i>Nature and Grace,</i> addressed to Timasius and Jacobus— translated in the fourth volume of this series, <i>Antipelagian Writings,</i> i. 233.",
+      "source": "machine",
+      "note": "Strip leading <fnref>5</fnref> echo inside footnote body",
+      "replacement_tagged_text": "The work on <i>Nature and Grace,</i> addressed to Timasius and Jacobus— translated in the fourth volume of this series, <i>Antipelagian Writings,</i> i. 233."
+    },
+    {
+      "correction_id": "p4-042",
+      "op": "set_text",
+      "page_number": 374,
+      "block_id": "p0374-b0005",
+      "anchor_text": "<fnref>1</fnref> 2 Tim. iii. 2.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "2 Tim. iii. 2."
+    },
+    {
+      "correction_id": "p4-043",
+      "op": "set_text",
+      "page_number": 376,
+      "block_id": "p0376-b0005",
+      "anchor_text": "<fnref>1</fnref> <i>Epistle to Demetrias</i>, ch. xi.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "<i>Epistle to Demetrias</i>, ch. xi."
+    },
+    {
+      "correction_id": "p4-044",
+      "op": "set_text",
+      "page_number": 376,
+      "block_id": "p0376-b0006",
+      "anchor_text": "<fnref>4</fnref> 1 Cor. vii. 7.",
+      "source": "machine",
+      "note": "Strip leading <fnref>4</fnref> echo inside footnote body",
+      "replacement_tagged_text": "1 Cor. vii. 7."
+    },
+    {
+      "correction_id": "p4-045",
+      "op": "set_text",
+      "page_number": 376,
+      "block_id": "p0376-b0007",
+      "anchor_text": "<fnref>2</fnref> 2 Cor. xi. 2, 3.",
+      "source": "machine",
+      "note": "Strip leading <fnref>2</fnref> echo inside footnote body",
+      "replacement_tagged_text": "2 Cor. xi. 2, 3."
+    },
+    {
+      "correction_id": "p4-046",
+      "op": "set_text",
+      "page_number": 376,
+      "block_id": "p0376-b0008",
+      "anchor_text": "<fnref>5</fnref> Matt. xix. 11.",
+      "source": "machine",
+      "note": "Strip leading <fnref>5</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Matt. xix. 11."
+    },
+    {
+      "correction_id": "p4-047",
+      "op": "set_text",
+      "page_number": 376,
+      "block_id": "p0376-b0009",
+      "anchor_text": "<fnref>3</fnref> 2 Cor. iv. 7.",
+      "source": "machine",
+      "note": "Strip leading <fnref>3</fnref> echo inside footnote body",
+      "replacement_tagged_text": "2 Cor. iv. 7."
+    },
+    {
+      "correction_id": "p4-048",
+      "op": "set_text",
+      "page_number": 423,
+      "block_id": "p0423-b0010",
+      "anchor_text": "<fnref>1</fnref> Ps. lxviii. 28.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Ps. lxviii. 28."
+    },
+    {
+      "correction_id": "p4-049",
+      "op": "set_text",
+      "page_number": 424,
+      "block_id": "p0424-b0011",
+      "anchor_text": "<fnref>1</fnref> Referring to their last words, giving to Eraclius the title of bishop.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "Referring to their last words, giving to Eraclius the title of bishop."
+    },
+    {
+      "correction_id": "p4-050",
+      "op": "set_text",
+      "page_number": 429,
+      "block_id": "p0429-b0006",
+      "anchor_text": "<fnref>1</fnref> 1 Thess. v. 14.",
+      "source": "machine",
+      "note": "Strip leading <fnref>1</fnref> echo inside footnote body",
+      "replacement_tagged_text": "1 Thess. v. 14."
+    },
+    {
+      "correction_id": "p4-051",
+      "op": "set_text",
+      "page_number": 429,
+      "block_id": "p0429-b0007",
+      "anchor_text": "<fnref>2</fnref> John i. 1, 14.",
+      "source": "machine",
+      "note": "Strip leading <fnref>2</fnref> echo inside footnote body",
+      "replacement_tagged_text": "John i. 1, 14."
+    },
+    {
+      "correction_id": "p4-052",
+      "op": "split_block",
+      "page_number": 46,
+      "block_id": "p0046-b0004",
+      "anchor_text": "<sup>1</sup> Rom. i. 21–25. <sup>2</sup> Rom. vii. 24, 25.\n<sup>3</sup> <i>Quid numeri valeant.</i> <sup>4</sup> Wisd. vi. 17.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Rom. i. 21–25.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Rom. vii. 24, 25.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<i>Quid numeri valeant.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Wisd. vi. 17.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-053",
+      "op": "split_block",
+      "page_number": 51,
+      "block_id": "p0051-b0004",
+      "anchor_text": "<fnref>1</fnref> 1 Cor. xv. 52.   <fnref>2</fnref> Ineffabili nutui.   <fnref>3</fnref> Rom. i. 20.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "1 Cor. xv. 52.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ineffabili nutui.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Rom. i. 20.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-054",
+      "op": "split_block",
+      "page_number": 73,
+      "block_id": "p0073-b0004",
+      "anchor_text": "<fnref>1</fnref> Luke v. 32.  <fnref>2</fnref> Col. ii. 17.  <fnref>3</fnref> Vermis matutinus.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Luke v. 32.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Col. ii. 17.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Vermis matutinus.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-055",
+      "op": "split_block",
+      "page_number": 178,
+      "block_id": "p0178-b0004",
+      "anchor_text": "<fnref>1</fnref> Matt. xxvi. 39. <fnref>2</fnref> Rom. v. 19. <fnref>3</fnref> Ps. xxvii. 4 <fnref>4</fnref> Ps. xxxvi. 8–10.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Matt. xxvi. 39.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Rom. v. 19.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Ps. xxvii. 4",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Ps. xxxvi. 8–10.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-056",
+      "op": "split_block",
+      "page_number": 204,
+      "block_id": "p0204-b0004",
+      "anchor_text": "<fnref>1</fnref> “ Assyrium vulgo nascetur amomum.”—Eclogue iv. <fnref>2</fnref> <i>Ibid.</i>\n<fnref>3</fnref> Letter CXXXV. sec. 2, p. 173. <fnref>4</fnref> 1 Kings xvii. 22 ; 2 Kings iv. 35.\n<fnref>5</fnref> Ex. vii., viii.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "“ Assyrium vulgo nascetur amomum.”—Eclogue iv.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<i>Ibid.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Letter CXXXV. sec. 2, p. 173.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "1 Kings xvii. 22 ; 2 Kings iv. 35.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Ex. vii., viii.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-057",
+      "op": "split_block",
+      "page_number": 279,
+      "block_id": "p0279-b0005",
+      "anchor_text": "Dissolvi et esse cum Christo. Phil. i. 23. Ps. lxxxiv. 2, LXX.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Dissolvi et esse cum Christo. Phil. i. 23.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Ps. lxxxiv. 2, LXX.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-058",
+      "op": "split_block",
+      "page_number": 311,
+      "block_id": "p0311-b0009",
+      "anchor_text": "Ezek. ch. xxxviii.-xxxix. <i>Ibid.</i> ch. xl.-xliii.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Ezek. ch. xxxviii.-xxxix.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<i>Ibid.</i> ch. xl.-xliii.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-059",
+      "op": "split_block",
+      "page_number": 319,
+      "block_id": "p0319-b0004",
+      "anchor_text": "John iii. 10.  Matt. xxiii. 8.  Ex. xviii. 14-25.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "John iii. 10.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Matt. xxiii. 8.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Ex. xviii. 14-25.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-060",
+      "op": "split_block",
+      "page_number": 319,
+      "block_id": "p0319-b0005",
+      "anchor_text": "Acts x. 25-48.  Gal. ii. 11-21.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Acts x. 25-48.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Gal. ii. 11-21.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-061",
+      "op": "split_block",
+      "page_number": 339,
+      "block_id": "p0339-b0004",
+      "anchor_text": "Astutia.    Matt. x. 16.    Prov. i. 4.\nSallust, <i>De Bello Catilinario.</i>    <i>Ibid.</i>",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Astutia.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Matt. x. 16.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Prov. i. 4.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Sallust, <i>De Bello Catilinario.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<i>Ibid.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-062",
+      "op": "split_block",
+      "page_number": 348,
+      "block_id": "p0348-b0004",
+      "anchor_text": "<sup>1</sup> Ps. ci. 1. <sup>2</sup> Ps. cxliii. 2. <sup>3</sup> Jer. ii. 28, LXX. <sup>4</sup> 2 Cor. ix. 7.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Ps. ci. 1.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ps. cxliii. 2.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Jer. ii. 28, LXX.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "2 Cor. ix. 7.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-063",
+      "op": "split_block",
+      "page_number": 350,
+      "block_id": "p0350-b0004",
+      "anchor_text": "<fnref>1</fnref> <i>De Civitate Dei</i>, lib. I. ch. xxxvi., vol. i. p. 47.\n<fnref>2</fnref> 1 Cor. xiv. 38.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<i>De Civitate Dei</i>, lib. I. ch. xxxvi., vol. i. p. 47.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 Cor. xiv. 38.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-064",
+      "op": "split_block",
+      "page_number": 351,
+      "block_id": "p0351-b0004",
+      "anchor_text": "<fnref>1</fnref> 1 Cor. ii. 15.    <fnref>2</fnref> 1 Cor. xiv. 33.    <fnref>3</fnref> Luke xiii. 27.\n<fnref>4</fnref> Matt. v. 8.    <fnref>5</fnref> 1 Cor. i. 21, 25.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "1 Cor. ii. 15.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 Cor. xiv. 33.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Luke xiii. 27.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Matt. v. 8.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "1 Cor. i. 21, 25.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-065",
+      "op": "split_block",
+      "page_number": 359,
+      "block_id": "p0359-b0003",
+      "anchor_text": "<fnref>1</fnref> Par. 1, p. 334.     <fnref>2</fnref> Letter CLXVI.     <fnref>3</fnref> 1 Cor. xv. 22.     <fnref>4</fnref> Letter CLXVII.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Par. 1, p. 334.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Letter CLXVI.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "1 Cor. xv. 22.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Letter CLXVII.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-066",
+      "op": "split_block",
+      "page_number": 372,
+      "block_id": "p0372-b0009",
+      "anchor_text": "<i>Adversus Pelagium,</i> book i.    <fnref>4</fnref> <i>Letters</i> of Cyprian, LXXI.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<i>Adversus Pelagium,</i> book i.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<i>Letters</i> of Cyprian, LXXI.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-067",
+      "op": "split_block",
+      "page_number": 378,
+      "block_id": "p0378-b0005",
+      "anchor_text": "<sup>1</sup> Ps. lvi. 12. <sup>2</sup> Ps. xxx. 7, LXX. <sup>3</sup> Phil. ii. 13. <sup>4</sup> Wisd. viii. 21.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Ps. lvi. 12.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ps. xxx. 7, LXX.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Phil. ii. 13.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Wisd. viii. 21.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-068",
+      "op": "split_block",
+      "page_number": 379,
+      "block_id": "p0379-b0005",
+      "anchor_text": "<fnref>1</fnref> Gal. vi. 4.          <fnref>2</fnref> Ps. iii. 3.          <fnref>3</fnref> Ps. xxxiv. 2.          <fnref>4</fnref> Ps. ciii. 5.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Gal. vi. 4.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ps. iii. 3.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Ps. xxxiv. 2.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Ps. ciii. 5.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-069",
+      "op": "split_block",
+      "page_number": 384,
+      "block_id": "p0384-b0004",
+      "anchor_text": "<fnref>1</fnref> 1 John iii. 2. <fnref>2</fnref> Matt. viii. 8-10. <fnref>3</fnref> Acts x. 4. <fnref>4</fnref> Matt. xi. 11.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "1 John iii. 2.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Matt. viii. 8-10.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Acts x. 4.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Matt. xi. 11.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-070",
+      "op": "split_block",
+      "page_number": 385,
+      "block_id": "p0385-b0005",
+      "anchor_text": "<fnref>1</fnref> Luke iii. 14.   <fnref>2</fnref> 1 Cor. vii. 7.   <fnref>3</fnref> Wisd. iii. 6.   <fnref>4</fnref> Matt. v. 9.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Luke iii. 14.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 Cor. vii. 7.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Wisd. iii. 6.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Matt. v. 9.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    },
+    {
+      "correction_id": "p4-071",
+      "op": "split_block",
+      "page_number": 447,
+      "block_id": "p0447-b0004",
+      "anchor_text": "<sup>1</sup> Phil. ii. 21.    <sup>2</sup> 1 Cor. xiii. 5.    <sup>3</sup> 1 Cor. x. 33.\nPhil. i. 23, 24.    <sup>5</sup> 2 Sam. xxi. 17.",
+      "source": "machine",
+      "note": "Split merged side-by-side/stacked footnotes per PNG",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Phil. ii. 21.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "1 Cor. xiii. 5.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "1 Cor. x. 33.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Phil. i. 23, 24.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "2 Sam. xxi. 17.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ]
+    }
+  ]
+}

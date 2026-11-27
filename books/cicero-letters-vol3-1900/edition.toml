@@ -1,0 +1,156 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "George Bell and Sons"  # title leaf (scan leaf 9): "LONDON / GEORGE BELL AND SONS / 1900" ; imprint leaf (scan leaf 8): "LONDON: YORK STREET, COVENT GARDEN / NEW YORK: 66, FIFTH AVENUE, AND / BOMBAY: 53, ESPLANADE ROAD / CAMBRIDGE: DEIGHTON, BELL & CO." ; colophon leaf (scan leaf 10): "CHISWICK PRESS: CHARLES WHITTINGHAM AND CO. / TOOKS COURT, CHANCERY LANE, LONDON."
+
+[default_sender]
+name = "Marcus Tullius Cicero"
+source = "title leaf (scan leaf 9): THE LETTERS OF CICERO"
+
+[about]
+paragraphs = [
+  "Following Pompey's defeat at Pharsalus in 48 B.C., Marcus Tullius Cicero spent a miserable year at Brundisium awaiting Julius Caesar's pardon, then returned to Rome under Caesar's dictatorship. Between 46 and February 44 B.C.—shadowed by divorce from Terentia, the death of his beloved daughter Tullia, and the eclipse of Republican liberty—Cicero turned to intense philosophical and rhetorical composition while corresponding with Republican exiles, Caesarian partisans, and lifelong confidants.",
+  "Evelyn Shirley Shuckburgh (1843–1906), classical scholar and late Fellow of Emmanuel College, Cambridge, translated Cicero's whole extant correspondence in chronological order for George Bell and Sons (1899–1900). Volume III (published 1900; scan leaves 9, 11–14) collects 292 numbered letters (Letters CCCCIV through DCXCV, scan leaves 33–394) covering 48 to February 44 B.C., together with Appendix A (undated letters of recommendation, scan leaves 395–400) and Appendix B (chronological dates in Cicero's life, scan leaves 401–414). This Paper Lanterns edition preserves Shuckburgh's historical introduction, Roman calendar datelines, classical Greek and Latin quotations, textual footnotes, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Marcus Tullius Cicero"
+printed = ["Cicero", "M. Tullius Cicero"]
+
+[[correspondents]]
+name = "Evelyn Shirley Shuckburgh"
+printed = ["Evelyn S. Shuckburgh", "Shuckburgh"]
+
+[[correspondents]]
+name = "Titus Pomponius Atticus"
+printed = ["Atticus", "ATTICUS", "To Atticus", "T. Pomponius Atticus"]
+
+[[correspondents]]
+name = "Terentia"
+printed = ["Terentia", "TERENTIA", "To Terentia"]
+
+[[correspondents]]
+name = "Marcus Terentius Varro"
+printed = ["Varro", "VARRO", "To Varro", "M. Terentius Varro", "M. TERENTIUS VARRO", "M. Tarentius Varro", "M. TARENTIUS VARRO"]
+
+[[correspondents]]
+name = "Lucius Papirius Paetus"
+printed = ["Paetus", "Pætus", "L. Papirius Paetus", "L. Papirius Pætus", "L. PAPIRIUS PÆTUS", "To L. Papirius Paetus", "To L. Papirius Pætus"]
+
+[[correspondents]]
+name = "Servius Sulpicius Rufus"
+printed = ["Ser. Sulpicius", "Servius Sulpicius", "Servius Sulpicius Rufus", "SERVIUS SULPICIUS RUFUS"]
+
+[[correspondents]]
+name = "Marcus Claudius Marcellus"
+printed = ["M. Marcellus", "Marcellus", "M. CLAUDIUS MARCELLUS", "To M. Claudius Marcellus"]
+
+[[correspondents]]
+name = "Gaius Cassius Longinus"
+printed = ["Cassius", "C. Cassius", "C. CASSIUS", "To C. Cassius"]
+
+[[correspondents]]
+name = "Marcus Junius Brutus"
+printed = ["Brutus", "M. Brutus", "M. Iunius Brutus", "M. IUNIUS BRUTUS", "To M. Junius Brutus"]
+
+[[correspondents]]
+name = "Publius Cornelius Dolabella"
+printed = ["Dolabella", "DOLABELLA", "P. Cornelius Dolabella"]
+
+[[correspondents]]
+name = "Marcus Tullius Tiro"
+printed = ["Tiro", "TIRO", "To Tiro"]
+
+[[correspondents]]
+name = "Gaius Julius Caesar"
+printed = ["Caesar", "Cæsar", "C. Julius Caesar", "C. Iulius Cæsar"]
+
+[[correspondents]]
+name = "Quintus Cornificius"
+printed = ["Cornificius", "Q. Cornificius", "Q. CORNIFICIUS"]
+
+[[correspondents]]
+name = "Manius Acilius Glabrio"
+printed = ["Manius Acilius Glabrio", "MANIUS ACILIUS GLABRIO"]
+
+[[correspondents]]
+name = "Manius Curius"
+printed = ["Manius Curius", "MANIUS CURIUS"]
+
+[[correspondents]]
+name = "Titus Ampius Balbus"
+printed = ["T. Ampius Balbus", "T. AMPIUS BALBUS"]
+
+[[people]]
+name = "Marcus Tullius Cicero"
+dates = "106–43 B.C."
+bio = "Roman orator, statesman, philosopher, and consul of 63 B.C. whose letters of 48–44 B.C. chronicle his return to Rome after Pharsalus, private grief at Tullia's death, and life under Caesar's dictatorship."
+wikipedia = "https://en.wikipedia.org/wiki/Cicero"
+wikisource = "https://en.wikisource.org/wiki/Author:Marcus_Tullius_Cicero"
+
+[[people]]
+name = "Evelyn Shirley Shuckburgh"
+dates = "1843–1906"
+bio = "English classical scholar, translator, and Fellow of Emmanuel College, Cambridge, who produced the first comprehensive chronological English translation of Cicero's letters alongside translations of Polybius and works on Roman history."
+wikipedia = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[people]]
+name = "Titus Pomponius Atticus"
+dates = "110–32 B.C."
+bio = "Roman eques, banker, and publisher, lifelong intimate friend and confidant of Cicero, to whom Cicero wrote almost daily during 45 B.C. following Tullia's death."
+wikipedia = "https://en.wikipedia.org/wiki/Titus_Pomponius_Atticus"
+
+[[people]]
+name = "Gaius Julius Caesar"
+dates = "100–44 B.C."
+bio = "Roman general, dictator, and statesman who pardoned Cicero after Pharsalus and whose autocratic rule forms the political backdrop of Volume III up to February 44 B.C."
+wikipedia = "https://en.wikipedia.org/wiki/Julius_Caesar"
+
+[[people]]
+name = "Servius Sulpicius Rufus"
+dates = "c. 106–43 B.C."
+bio = "Roman jurist, consul of 51 B.C., and proconsul of Achaia, author of the famous letter of consolation to Cicero upon Tullia's death in 45 B.C. (Fam. IV, 5)."
+wikipedia = "https://en.wikipedia.org/wiki/Servius_Sulpicius_Rufus"
+
+[[people]]
+name = "Marcus Claudius Marcellus"
+dates = "d. 45 B.C."
+bio = "Roman senator and consul of 51 B.C. who went into voluntary exile at Mytilene after Pharsalus, was pardoned by Caesar in 46 B.C., and was murdered at Piraeus on his return journey."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Claudius_Marcellus_(consul_51_BC)"
+
+[[people]]
+name = "Gaius Cassius Longinus"
+dates = "before 85–42 B.C."
+bio = "Roman senator and general who corresponded with Cicero on philosophy and politics under Caesar's dictatorship before helping lead the conspiracy of the Ides of March."
+wikipedia = "https://en.wikipedia.org/wiki/Gaius_Cassius_Longinus"
+
+[[people]]
+name = "Marcus Junius Brutus"
+dates = "85–42 B.C."
+bio = "Roman senator, Stoic-Academic philosopher, and close literary correspondent of Cicero, to whom Cicero dedicated major philosophical and rhetorical treatises in 46–45 B.C."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Junius_Brutus"
+
+[[people]]
+name = "Marcus Tullius Tiro"
+dates = "c. 103–4 B.C."
+bio = "Cicero's freedman, confidential secretary, and literary executor, to whom Cicero wrote affectionate letters concerning his health, household, and library."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Tullius_Tiro"
+
+[[people]]
+name = "Terentia"
+dates = "c. 98 B.C.–A.D. 6"
+bio = "Cicero's first wife of three decades, whose correspondence with Cicero in 48–47 B.C. reflects the strain of the civil war and precedes their divorce."
+wikipedia = "https://en.wikipedia.org/wiki/Terentia"
+
+[[links]]
+label = "Cicero on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Cicero"
+
+[[links]]
+label = "Evelyn Shirley Shuckburgh on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[links]]
+label = "The Letters of Cicero Vol. III at Internet Archive"
+url = "https://archive.org/details/lettersofcicero03ciceuoft"

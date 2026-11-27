@@ -1,0 +1,134 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "George Bell and Sons"  # title leaf (scan leaf 9): "LONDON / GEORGE BELL AND SONS / 1900" ; imprint leaf (scan leaf 8): "LONDON: YORK STREET, COVENT GARDEN / NEW YORK: 66, FIFTH AVENUE, AND / BOMBAY: 53, ESPLANADE ROAD / CAMBRIDGE: DEIGHTON, BELL & CO." ; colophon leaf (scan leaf 10): "CHISWICK PRESS: CHARLES WHITTINGHAM AND CO. / TOOKS COURT, CHANCERY LANE, LONDON."
+
+[about]
+paragraphs = [
+  "Following the assassination of Julius Caesar on the Ides of March, 44 B.C., Marcus Tullius Cicero returned to the center of Roman political life, rallying the Senate against Mark Antony through his Philippic orations and an intense correspondence with the Republican generals in the provinces. Across 44 and 43 B.C., these letters—exchanged with Atticus, Decimus Brutus, Marcus Brutus, Cassius, Lucius Munatius Plancus, and Gaius Asinius Pollio—chronicle the fragile senatorial coalition, the Siege of Mutina, Octavian's march on Rome, and the formation of the Second Triumvirate.",
+  "Evelyn Shirley Shuckburgh (1843–1906), classical scholar and late Fellow of Emmanuel College, Cambridge, translated the whole extant correspondence of Cicero in chronological order for George Bell and Sons between 1899 and 1900 (title leaf, scan leaf 9). Volume IV collects Letters DCXCVI (scan leaf 53, p. 1) through DCCCCXI (scan leaf 378, p. 326), together with Mark Antony's letter to Hirtius and Octavian from the Thirteenth Philippic (Preface, scan leaf 11, p. v), the Appendix letter of Pseudo-Cicero to Octavian (scan leaves 381–385, pp. 329–333), and the General Index to Volumes I–IV (scan leaves 387–438, pp. 335–386). This Paper Lanterns edition preserves Shuckburgh's introduction, Roman calendar datelines, Greek and Latin quotations, textual footnotes, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Marcus Tullius Cicero"
+printed = ["Cicero", "M. Tullius Cicero"]
+
+[[correspondents]]
+name = "Evelyn Shirley Shuckburgh"
+printed = ["Evelyn S. Shuckburgh", "Shuckburgh"]
+
+[[correspondents]]
+name = "Titus Pomponius Atticus"
+printed = ["Atticus", "To Atticus", "T. Pomponius Atticus"]
+
+[[correspondents]]
+name = "Decimus Junius Brutus Albinus"
+printed = ["D. Brutus", "Dec. Brutus", "Decimus Brutus"]
+
+[[correspondents]]
+name = "Marcus Junius Brutus"
+printed = ["M. Brutus", "Brutus", "M. Iunius Brutus", "Marcus Iunius Brutus"]
+
+[[correspondents]]
+name = "Gaius Cassius Longinus"
+printed = ["Cassius", "C. Cassius", "C. Cassius Longinus"]
+
+[[correspondents]]
+name = "Lucius Munatius Plancus"
+printed = ["Plancus", "L. Munatius Plancus"]
+
+[[correspondents]]
+name = "Marcus Antonius"
+printed = ["Antony", "M. Antonius"]
+
+[[correspondents]]
+name = "Gaius Julius Caesar Octavianus"
+printed = ["Octavian", "Octavius", "C. Octavius"]
+
+[[correspondents]]
+name = "Gaius Asinius Pollio"
+printed = ["Pollio", "C. Asinius Pollio", "Asinius Pollio"]
+
+[[correspondents]]
+name = "Publius Cornelius Lentulus Spinther (younger)"
+printed = ["Lentulus", "P. Lentulus", "P. Cornelius Lentulus Spinther"]
+
+[[correspondents]]
+name = "Gaius Trebonius"
+printed = ["Trebonius", "C. Trebonius"]
+
+[[correspondents]]
+name = "Quintus Cornificius"
+printed = ["Cornificius", "Q. Cornificius", "Quintus Cornificius"]
+
+[[correspondents]]
+name = "Marcus Tullius Tiro"
+printed = ["Tiro", "M. Tullius Tiro"]
+
+[[people]]
+name = "Marcus Tullius Cicero"
+dates = "106–43 B.C."
+bio = "Roman orator, statesman, philosopher, and consul of 63 B.C. who led the senatorial opposition to Mark Antony in 44–43 B.C. before being proscribed and executed by the Second Triumvirate."
+wikipedia = "https://en.wikipedia.org/wiki/Cicero"
+wikisource = "https://en.wikisource.org/wiki/Author:Marcus_Tullius_Cicero"
+
+[[people]]
+name = "Evelyn Shirley Shuckburgh"
+dates = "1843–1906"
+bio = "English classical scholar, translator, and Fellow of Emmanuel College, Cambridge, who produced the first comprehensive chronological English translation of Cicero's letters alongside translations of Polybius and works on Roman history."
+wikipedia = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[people]]
+name = "Titus Pomponius Atticus"
+dates = "110–32 B.C."
+bio = "Roman eques, banker, and publisher, lifelong intimate friend and confidant of Cicero, to whom Cicero addressed hundreds of letters discussing private finances, literary works, and state affairs."
+wikipedia = "https://en.wikipedia.org/wiki/Titus_Pomponius_Atticus"
+
+[[people]]
+name = "Decimus Junius Brutus Albinus"
+dates = "c. 85–43 B.C."
+bio = "Roman general, governor of Cisalpine Gaul, and one of the assassins of Julius Caesar, who held Mutina against Mark Antony during the winter of 44–43 B.C. and corresponded frequently with Cicero."
+wikipedia = "https://en.wikipedia.org/wiki/Decimus_Junius_Brutus_Albinus"
+
+[[people]]
+name = "Marcus Junius Brutus"
+dates = "85–42 B.C."
+bio = "Roman senator and leader of the Liberatores who assassinated Julius Caesar in 44 B.C., later commanding Republican forces in Macedonia and Greece."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Junius_Brutus"
+
+[[people]]
+name = "Gaius Cassius Longinus"
+dates = "before 85–42 B.C."
+bio = "Roman senator, general, and co-leader with Marcus Brutus of the conspiracy against Julius Caesar, who secured Syria and the eastern provinces for the Republican cause in 43 B.C."
+wikipedia = "https://en.wikipedia.org/wiki/Gaius_Cassius_Longinus"
+
+[[people]]
+name = "Lucius Munatius Plancus"
+dates = "c. 87–c. 15 B.C."
+bio = "Roman senator and governor of Gallia Comata in 44–43 B.C. whose dispatches to Cicero and the Senate document his shifting allegiance during the Mutina campaign."
+wikipedia = "https://en.wikipedia.org/wiki/Lucius_Munatius_Plancus"
+
+[[people]]
+name = "Marcus Antonius"
+dates = "83–30 B.C."
+bio = "Roman politician and general ('Mark Antony'), consul with Caesar in 44 B.C., who sought to succeed to Caesar's power, besieged Decimus Brutus at Mutina, and formed the Second Triumvirate in 43 B.C."
+wikipedia = "https://en.wikipedia.org/wiki/Mark_Antony"
+
+[[people]]
+name = "Gaius Julius Caesar Octavianus"
+dates = "63 B.C.–A.D. 14"
+bio = "Julius Caesar's adopted son and heir ('Octavian', later Emperor Augustus), whose rapid rise in 44–43 B.C. first allied him with Cicero and the Senate against Antony before his pact with Antony and Lepidus."
+wikipedia = "https://en.wikipedia.org/wiki/Augustus"
+
+[[links]]
+label = "Cicero on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Cicero"
+
+[[links]]
+label = "Evelyn Shirley Shuckburgh on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[links]]
+label = "The Letters of Cicero Vol. IV at Internet Archive"
+url = "https://archive.org/details/letterswholeexta04ciceuoft"

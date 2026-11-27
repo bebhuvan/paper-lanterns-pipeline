@@ -1,0 +1,979 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 15,
+  "reviewer": "augustine-v2",
+  "checked_at": "2026-11-27T20:18:06.122150+00:00",
+  "notes": "Phase 4 Plane-2 verbatim scan_override from 400-PPI PNG",
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "CONTENTS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 1
+      },
+      {
+        "type": "ornamental_break",
+        "bbox": [
+          400,
+          225,
+          500,
+          240
+        ],
+        "text": "—♦—",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "LETTER | PAGE",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "LETTER",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "PAGE",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "95. To Brother Paulinus and Sister Therasia, | 1",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "95. To Brother Paulinus and Sister Therasia,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "96. To Olympius, | 9",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "96. To Olympius,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "97. To Olympius, | 11",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "97. To Olympius,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "98. To Boniface, | 14",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "98. To Boniface,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "99. To the very devout Italica, | 24",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "99. To the very devout Italica,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "24",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "100. To Donatus, | 26",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "100. To Donatus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "26",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "101. To Memor, | 28",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "101. To Memor,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "102. To Deogratias, | 32",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "102. To Deogratias,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "32",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "103. To my Lord and Brother, Augustine, | 60",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "103. To my Lord and Brother, Augustine,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "60",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "104. To Nectarius, | 63",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "104. To Nectarius,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "63",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "111. To Victorianus, | 78",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "111. To Victorianus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "78",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "115. To Fortunatus, | 87",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "115. To Fortunatus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "87",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "116. To Generosus, | 88",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "116. To Generosus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "88",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "117. From Dioscorus to Augustine, | 89",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "117. From Dioscorus to Augustine,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "89",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "118. Augustine to Dioscorus, | 90",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "118. Augustine to Dioscorus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "90",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "122. To his well-beloved Brethren the Clergy, etc., | 121",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "122. To his well-beloved Brethren the Clergy, etc.,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "121",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "123. From Jerome to Augustine, | 123",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "123. From Jerome to Augustine,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "123",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "124. To Albina, Pinianus, and Melania, | 124",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "124. To Albina, Pinianus, and Melania,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "124",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "125. To Alypius, | 128",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "125. To Alypius,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "128",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "126. To Albina, | 131",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "126. To Albina,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "131",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "130. To Proba, | 142",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "130. To Proba,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "142",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "131. To Lady Proba, | 166",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "131. To Lady Proba,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "166",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "132. To Volusianus, | 167",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "132. To Volusianus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "167",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "133. To Marcellinus, | 168",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "133. To Marcellinus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "168",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "135. To Bishop Augustine, | 171",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "135. To Bishop Augustine,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "171",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "136. Marcellinus to Augustine, | 174",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "136. Marcellinus to Augustine,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "174",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "137. To Lord Volusianus, | 176",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "137. To Lord Volusianus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "176",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "138. To Marcellinus, | 195",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "138. To Marcellinus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "195",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "139. To Marcellinus, | 212",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "139. To Marcellinus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "212",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "143. To Marcellinus, | 216",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "143. To Marcellinus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "216",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "144. To the Inhabitants of Cirta, | 226",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "144. To the Inhabitants of Cirta,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "226",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "145. To Anastasius, | 229",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "145. To Anastasius,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "229",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "146. To Pelagius, | 235",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "146. To Pelagius,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "235",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "148. To Fortunatianus, | 235",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "148. To Fortunatianus,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "235",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "text": "150. To Proba and Juliana, | 249",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "150. To Proba and Juliana,",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "249",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  }
+}

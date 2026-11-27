@@ -1,0 +1,21 @@
+[book]
+book_id = "augustine-letters-vol1-1872"
+title = "The Letters of Saint Augustine, Volume I (Works of Aurelius Augustine, Vol. VI)"
+author_or_editor = "Saint Augustine; J. G. Cunningham (tr.); Marcus Dods (ed.)"
+authors = ["Saint Augustine", "J. G. Cunningham (tr.)", "Marcus Dods (ed.)"]
+publication_year = 1872
+subtitle = "The Works of Aurelius Augustine, Bishop of Hippo: A New Translation, Vol. VI"
+imprint = "Edinburgh: T. & T. Clark, 1872"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "worksofaureliusa06augu"
+source_pdf = "sources/worksofaureliusa06augu/worksofaureliusa06augu.originals.pdf"
+source_pdf_sha256 = "402e18e2c61c397231516af43b31393bd46e07d094889d78959d3325372c08ee"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

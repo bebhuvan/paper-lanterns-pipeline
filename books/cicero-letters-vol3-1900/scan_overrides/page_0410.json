@@ -1,0 +1,121 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 410,
+  "reviewer": "cicero-v3-phase4",
+  "checked_at": "2026-11-28T01:45:00Z",
+  "notes": "Pixel-verified 2-col Appendix B table (p. 410, folio 378).",
+  "wire": {
+    "printed_folio": "378",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "tabular_layout"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          110,
+          40,
+          175,
+          65
+        ],
+        "text": "378",
+        "alignment": "left"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          385,
+          40,
+          710,
+          65
+        ],
+        "text": "CICERO’S LETTERS",
+        "alignment": "center"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          895,
+          40,
+          965,
+          65
+        ],
+        "text": "APP. B",
+        "alignment": "right"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          95,
+          960,
+          420
+        ],
+        "text": "B.C. 48. Coss., C. Iulius Cæsar II., P. Servilius Vatia Isauricus. | Æt. 58. Cicero remains at Pompey’s headquarters in Epīrus for the first part of the year, but was also invalided and retired to Dyrrhachium for some time. After the battle of Pharsalia (August 9th), at which he was not present, he went on board the fleet at Corcyra. But refusing to continue the war, he retired to Patrǣ; thence by special permission of Cæsar he returned to Brundisium about the end of October, where he remained till the following September.\nPompey murdered in Egypt (October).\nCæsar engaged in the Alexandrine war.\nCælius attempts a revolution and is killed.\nAntony after Pharsalia still in charge of Italy as proprætor.\nLETTERS CCCCIV–CCCCXX.",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "B.C. 48. Coss., C. Iulius Cæsar II., P. Servilius Vatia Isauricus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Æt. 58. Cicero remains at Pompey’s headquarters in Epīrus for the first part of the year, but was also invalided and retired to Dyrrhachium for some time. After the battle of Pharsalia (August 9th), at which he was not present, he went on board the fleet at Corcyra. But refusing to continue the war, he retired to Patrǣ; thence by special permission of Cæsar he returned to Brundisium about the end of October, where he remained till the following September.\nPompey murdered in Egypt (October).\nCæsar engaged in the Alexandrine war.\nCælius attempts a revolution and is killed.\nAntony after Pharsalia still in charge of Italy as proprætor.\nLETTERS CCCCIV–CCCCXX.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          435,
+          960,
+          615
+        ],
+        "text": "B.C. 47. Dict. r. p. c., C. Iulius Cæsar II. Mag. Eq., M. Antonius. Coss., Q. Fufius Calenus, P. Vatinius. | Æt. 59. Cicero remains at Brundisium till Cæsar returns from Alexandria and Asia (after battle of Zela).\nDolabella as tribune proposes revolutionary laws. Great riots at Rome.\nCicero returns to Tusculum, October 7th.\nLETTERS CCCCXXI–CCCCXLVIII.",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "B.C. 47. Dict. r. p. c., C. Iulius Cæsar II. Mag. Eq., M. Antonius. Coss., Q. Fufius Calenus, P. Vatinius.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Æt. 59. Cicero remains at Brundisium till Cæsar returns from Alexandria and Asia (after battle of Zela).\nDolabella as tribune proposes revolutionary laws. Great riots at Rome.\nCicero returns to Tusculum, October 7th.\nLETTERS CCCCXXI–CCCCXLVIII.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          60,
+          630,
+          960,
+          960
+        ],
+        "text": "B.C. 46. Coss., C. Iulius Cæsar III., M. Æmilius Lepidus. | Æt. 60. Cæsar attacks Cato and the Pompeians in Africa. News of the battle of Thapsus reaches Rome, April 20th. Cato kills himself at Utica.\nCæsar returns to Rome at the beginning of September. His four triumphs.\nCicero lives at Rome and his country villas.\nComposes <i>Paradoxa</i>, <i>Partitiones Oratoriæ</i>, <i>Orator</i>, <i>Brutus de Claris Oratoribus</i>, <i>Paradoxa</i>. He also writes a panegyric on Cato, which is not extant.\nHe divorces Terentia at the end of the year.\nCæsar’s reformation of the Calendar. Ninety extra days in this year.\nSpeeches: <i>pro Marcello</i> (in the senate), <i>pro Ligario</i> (before Cæsar).",
+        "alignment": "left",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "B.C. 46. Coss., C. Iulius Cæsar III., M. Æmilius Lepidus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Æt. 60. Cæsar attacks Cato and the Pompeians in Africa. News of the battle of Thapsus reaches Rome, April 20th. Cato kills himself at Utica.\nCæsar returns to Rome at the beginning of September. His four triumphs.\nCicero lives at Rome and his country villas.\nComposes <i>Paradoxa</i>, <i>Partitiones Oratoriæ</i>, <i>Orator</i>, <i>Brutus de Claris Oratoribus</i>, <i>Paradoxa</i>. He also writes a panegyric on Cato, which is not extant.\nHe divorces Terentia at the end of the year.\nCæsar’s reformation of the Calendar. Ninety extra days in this year.\nSpeeches: <i>pro Marcello</i> (in the senate), <i>pro Ligario</i> (before Cæsar).",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  }
+}

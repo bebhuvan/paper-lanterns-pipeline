@@ -1,0 +1,304 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol1-1920",
+  "created_at": "2026-11-27T20:25:03.612308+00:00",
+  "corrections": [
+    {
+      "correction_id": "c1-p4-001",
+      "page_number": 101,
+      "block_id": "p0101-b0007",
+      "anchor_text": "TO ATTICUS (IN EPIRUS)",
+      "op": "set_transition",
+      "source": "machine",
+      "replacement_transition": "none"
+    },
+    {
+      "correction_id": "c1-p4-002",
+      "page_number": 140,
+      "block_id": "p0140-b0005",
+      "anchor_text": "TO ATTICUS (AT ROME)",
+      "op": "set_transition",
+      "source": "machine",
+      "replacement_transition": "none"
+    },
+    {
+      "correction_id": "c1-p4-003",
+      "page_number": 52,
+      "block_id": "p0052-b0004",
+      "anchor_text": "1 Vol. I., p. 265; Pliny, Ep. vii. 22.",
+      "op": "set_type",
+      "source": "machine",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "c1-p4-004",
+      "page_number": 58,
+      "block_id": "p0058-b0009",
+      "anchor_text": "1 Thyillus (sometimes written Chilius), a Greek poet living at Rome. See Letters",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Thyillus (sometimes written Chilius), a Greek poet living at Rome. See Letters XVI and XXI. The Eumolpidæ were a family of priests at Athens who had charge of the temple of Demeter at Eleusis. The πάτρια Εὐμολπιδῶν (the phrase used by Cicero here) may be either books of ritual or records such as priests usually kept: πάτρια is an appropriate word for such rituals or records handed down by priests of one race or family."
+    },
+    {
+      "correction_id": "c1-p4-005",
+      "page_number": 58,
+      "block_id": "p0058-b0010",
+      "anchor_text": "2 Lucceius, as in the first letter and the next.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Lucceius, as in the first letter and the next."
+    },
+    {
+      "correction_id": "c1-p4-006",
+      "page_number": 204,
+      "block_id": "p0204-b0008",
+      "anchor_text": "1 Quintus was a candidate in b.c. 66 for the ædileship of the following year. Th",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Quintus was a candidate in <sc>b.c.</sc> 66 for the ædileship of the following year. The <i>lex Aurelia</i>, which divided the juries between the"
+    },
+    {
+      "correction_id": "c1-p4-007",
+      "page_number": 281,
+      "block_id": "p0281-b0003",
+      "anchor_text": "1 Cicero appears by a slip to have written Themistocles instead of Aristeides. T",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Cicero appears by a slip to have written Themistocles instead of Aristeides. The dramatic return of the latter just before the battle of Salamis is narrated in Herodotus: whereas the former never returned, though his dead body was said to have been brought to Athens."
+    },
+    {
+      "correction_id": "c1-p4-008",
+      "page_number": 320,
+      "block_id": "p0320-b0009",
+      "anchor_text": "1 Quintus was expecting, what he got, the offer of serving under Cæsar as legatu",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Quintus was expecting, what he got, the offer of serving under Cæsar as <i>legatus.</i> Cæsar was preparing for his second invasion of Britain."
+    },
+    {
+      "correction_id": "c1-p4-009",
+      "page_number": 320,
+      "block_id": "p0320-b0010",
+      "anchor_text": "2 Which will prevent meetings of the senate, and so give me no news to send you.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Which will prevent meetings of the senate, and so give me no news to send you."
+    },
+    {
+      "correction_id": "c1-p4-010",
+      "page_number": 320,
+      "block_id": "p0320-b0011",
+      "anchor_text": "3 There is a double entendre. Cold weather will prevent the meetings of the sena",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "There is a <i>double entendre.</i> Cold weather will prevent the meetings of the senate actually, but metaphorically politics will be also cold and dull, and that dullness will probably be nowhere so evident as in the deserted state of the consul Appius's house, which in all probability will miss its usual bevy of callers. This explanation—put forward by Prof. Tyrrell—is not wholly satisfactory, yet it is the best that has been given."
+    },
+    {
+      "correction_id": "c1-p4-011",
+      "page_number": 289,
+      "block_id": "p0289-b0004",
+      "anchor_text": "See Letter XCV.     2 See Letter CII.",
+      "op": "split_block",
+      "source": "machine",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "See Letter XCV."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "See Letter CII."
+        }
+      ]
+    },
+    {
+      "correction_id": "c1-p4-012",
+      "page_number": 355,
+      "block_id": "p0355-b0008",
+      "anchor_text": "1 Drusus was probably Livius Drusus, the father of Livia, wife of Augustus; he w",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Drusus was probably Livius Drusus, the father of Livia, wife of Augustus; he was accused by Lucretius of <i>prævaricatio</i>, “collusion.”"
+    },
+    {
+      "correction_id": "c1-p4-013",
+      "page_number": 355,
+      "block_id": "p0355-b0009",
+      "anchor_text": "2 This time for ambitus. 3 The de Oratore.",
+      "op": "split_block",
+      "source": "machine",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "This time for <i>ambitus.</i>"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "The <i>de Oratore.</i>"
+        }
+      ]
+    },
+    {
+      "correction_id": "c1-p4-014",
+      "page_number": 355,
+      "block_id": "p0355-b0010",
+      "anchor_text": "4 C. Memmius, a tribune of this year, not the same as the C. Memmius Gemellus of",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "C. Memmius, a tribune of this year, not the same as the C. Memmius Gemellus of the last letter."
+    },
+    {
+      "correction_id": "c1-p4-015",
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "anchor_text": "Reading prid. Kal. instead of a. d. II. Kal., which Tyrrell calls audacius in Sc",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "c1-p4-016",
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "anchor_text": "Reading prid. Kal. instead of a. d. II. Kal., which Tyrrell calls audacius in Sc",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "c1-p4-017",
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "anchor_text": "Reading prid. Kal. instead of a. d. II. Kal., which Tyrrell calls audacius in Sc",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "c1-p4-018",
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "anchor_text": "Reading prid. Kal. instead of a. d. II. Kal., which Tyrrell calls audacius in Sc",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "c1-p4-019",
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "anchor_text": "Reading prid. Kal. instead of a. d. II. Kal., which Tyrrell calls audacius in Sc",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Reading <i>prid. Kal.</i> instead of <i>a. d. II. Kal.</i>, which Tyrrell calls <i>audacius</i> in Schutz. But absolute nonsense is not to be kept even for a MS.\n(1) Cicero says that he has been thirteen days at Brundisium. In the next letter he tells Atticus he arrived on the 17th. That, in the Roman way of counting, brings it to <i>prid.</i> (29th).\n(2) Either the date at the end of the letter is wrong, or <i>prid.</i> must be used here.\n(3) There is no such date properly as <i>a. d. II. Kal.</i> The day before <i>prid.</i> is <i>a. d. III.</i>\nIn regard to dates we must remember that Cicero is using the præ-Julian calendar, in which all months, except February, March, May, July, and October, had twenty-nine days. These last four had thirty-one and February twenty-eight."
+    },
+    {
+      "correction_id": "c1-p4-020",
+      "page_number": 34,
+      "block_id": "p0034-b0006",
+      "anchor_text": "Cæsar said, οὐ μὴν καὶ προσήκειν ἐπὶ τοῖς παρελθοῦσι τοιοῦτόν τινα νόμον συγγράφ",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Cæsar said, οὐ μὴν καὶ προσήκειν ἐπὶ τοῖς παρεληλυθόσι τοιοῦτόν τινα νόμον συγγράφεσθαι (Dio, xxxviii. 17)."
+    },
+    {
+      "correction_id": "c1-p4-021",
+      "page_number": 85,
+      "block_id": "p0085-b0004",
+      "anchor_text": "πανήγυρις. Cicero uses the word (an honourable one in Greek) contemptuously of t",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "πανήγυρις. Cicero uses the word (an honourable one in Greek) contemptuously of the rabble brought together at a market."
+    },
+    {
+      "correction_id": "c1-p4-022",
+      "page_number": 101,
+      "block_id": "p0101-b0006",
+      "anchor_text": "This was the year in which Cæsar, returning from his propraetorship in Spain, fo",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "This was the year in which Cæsar, returning from his proprætorship in Spain, found Pompey in difficulties with the senate (1) as to the confirmation <i>en bloc</i> of his <i>acta</i> in the East, (2) as to the assignation of lands to his veterans; and being met with opposition himself as to the triumph that he claimed, and his candidatureship for the consulship, he formed with Pompey and Crassus the agreement known as the first triumvirate. Cicero saw his favourite political object, the <i>concordia ordinum</i>, threatened by any opposition to the triumvirate, which he yet distrusted as dangerous to the constitution. We shall find him, therefore, vacillating between giving his support to its policy or standing by the extreme Optimates. P. Clodius is taking measures to be adopted into a plebeian gens, in order to stand for the tribuneship. Quintus is still in Asia. Pompey's triumph had taken place in the previous September."
+    },
+    {
+      "correction_id": "c1-p4-023",
+      "page_number": 106,
+      "block_id": "p0106-b0008",
+      "anchor_text": "Cn. Cornelius Lentulus Clodianus, consul in B.C. 72. Cicero puns on the name Len",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Cn. Cornelius Lentulus Clodianus, consul in <sc>B.C.</sc> 72. Cicero puns on the name Lentulus from <i>lens</i> (pulse, φακή), and quotes a Greek proverb for things incongruous. See Athenæus, 160 (from the <i>Necuia</i> of Sopater):"
+    },
+    {
+      "correction_id": "c1-p4-024",
+      "page_number": 106,
+      "block_id": "p0106-b0009",
+      "anchor_text": "᾽Ιθακος Ὀδυσσεύς, τὸ ἐπὶ τῷ φακῷ μύρον\nπάρεστι· θάρσει, θυμέ.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Ἴθακος Ὀδυσσεὺς, τὸ ἐπὶ τῇ φακῇ μύρον\nπάρεστι· θάρσει, θυμέ."
+    },
+    {
+      "correction_id": "c1-p4-025",
+      "page_number": 111,
+      "block_id": "p0111-b0007",
+      "anchor_text": "Σπάρτην ελαχες κείνην κοσμεῖ. “Sparta is your lot, do it credit,” a line of Euri",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Σπάρτην ἔλαχες κείνην κοσμεῖ. “Sparta is your lot, do it credit,” a line of Euripides which had become proverbial."
+    },
+    {
+      "correction_id": "c1-p4-026",
+      "page_number": 111,
+      "block_id": "p0111-b0008",
+      "anchor_text": "οἰ μὲν παρ’ οὐδὲν εἰσι, τοῖς δ’ οὐδὲν μέλει. Rhinton, a dramatist, circa b.c. 32",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "οἱ μὲν παρ’ οὐδὲν εἰσι, τοῖς δ’ οὐδὲν μέλει. Rhinton, a dramatist, <i>circa</i> <sc>b.c.</sc> 320-280 (of Tarentum or Syracuse)."
+    },
+    {
+      "correction_id": "c1-p4-027",
+      "page_number": 286,
+      "block_id": "p0286-b0013",
+      "anchor_text": "We must suppose Atticus to have mentioned some money loss (see last letter), and",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "We must suppose Atticus to have mentioned some money loss (see last letter), and to have added that, though a ruinous one, his tastes were simple, and he could live on simple fare. Cicero laughs at the affectation of the rich Atticus. <i>Raudusculum</i>, “a piece of bronze,” was the ancient term for the piece of bronze money used in sales, <i>per æs et libram</i> (Varro, <i>L. L.</i> v. 163)."
+    },
+    {
+      "correction_id": "c1-p4-028",
+      "page_number": 286,
+      "block_id": "p0286-b0014",
+      "anchor_text": "μήπω μέγ' εἴπῃς πρὶν τελευτήσαντ' ἴδῃς, “Do not boast till you see a man dead”—a",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "μήπω μέγ' εἶπῃς πρὶν τελευτήσαντ' ἴδῃς, “Do not boast till you see a man dead”—a well-known line from a lost play of Sophocles, containing a sentiment elsewhere often repeated, especially in Herodotus's account of the interview of Solon and Crœsus."
+    },
+    {
+      "correction_id": "c1-p4-029",
+      "page_number": 286,
+      "block_id": "p0286-b0015",
+      "anchor_text": "εἴη μοι οὗτος φίλος οἶκος, according to a probable restoration of the Greek word",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "εἴη μοὶ οὗτος φίλος οἶκος, according to a probable restoration of the Greek words (instead of εἴη μισητὸς φίλος οἶκος, “I might even hate my town house in comparison”); cp. Hor. <i>Od.</i> ii. 6, 7."
+    },
+    {
+      "correction_id": "c1-p4-030",
+      "page_number": 349,
+      "block_id": "p0349-b0008",
+      "anchor_text": "δευτέρας φροντίδας from Eurip. Hipp. 436, αἱ δεύτεραι πως φροντίδες σοφωτέραι",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "<i>δευτέρας φροντίδας</i> from Eurip. <i>Hipp.</i> 436, <i>αἱ δεύτεραι πως φροντίδες σοφωτέραι.</i>"
+    },
+    {
+      "correction_id": "c1-p4-031",
+      "page_number": 436,
+      "block_id": "p0436-b0005",
+      "anchor_text": "The following letters to Tiro, with one from Quintus in regard to his manumissio",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "<sc>The</sc> following letters to Tiro, with one from Quintus in regard to his manumission, are given here because of the difficulty of dating them. The indications of time are as follows. I. Those addressed to Tiro are earlier than that of Quintus, because they refer to a promised emancipation, while that of Quintus speaks of it as accomplished. II. The letter of Quintus is after the emancipation of his own freedman Statius, which apparently took place <sc>b.c.</sc> 59. III. Quintus is at a distance from Italy, and is looking forward to rejoin his brother and family. IV Cicero is engaged on some more than ordinary literary work. V. Pompey is visiting Cicero in his Cuman villa. Now after his return from Asia (<sc>b.c.</sc> 58), Quintus was only twice thus distant, in <sc>b.c.</sc> 57-56 in Sardinia, and in <sc>b.c.</sc> 54-53 in Britain and Gaul. In both of these periods Cicero was engaged on literary work ; in the former on the <i>de Oratore</i>, in the latter on the <i>de Republica</i>. There is really no means of deciding between these two. It is even possible that they might be placed some time during the proprætorship of Quintus in Asia (<sc>b.c.</sc> 62-59), during which Cicero was engaged, among other things, on a poem on his own times and a history of his consulship. Tiro— or M. Tullius Tiro, as he was called after his emancipation—was not a young man, and may well have been emancipated even in <sc>b.c.</sc> 59. According to Hieronymus, he died in <sc>b.c.</sc> 5 in his hundredth year. He was therefore little more than a year younger than Cicero himself. The illness of Tiro must have been an earlier one than that of which we shall hear much in <sc>b.c.</sc> 50-49."
+    }
+  ]
+}

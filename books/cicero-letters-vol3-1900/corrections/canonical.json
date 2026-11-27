@@ -1,0 +1,214 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol3-1900",
+  "created_at": "2026-11-27T20:17:31.596357+00:00",
+  "corrections": [
+    {
+      "correction_id": "c3-p4-001",
+      "page_number": 20,
+      "block_id": "p0020-b0005",
+      "anchor_text": "P. 113. Pp. 137, 171, 172. P. 70.",
+      "op": "split_block",
+      "source": "machine",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "P. 113."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Pp. 137, 171, 172."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "P. 70."
+        }
+      ]
+    },
+    {
+      "correction_id": "c3-p4-002",
+      "page_number": 20,
+      "block_id": "p0020-b0007",
+      "anchor_text": "Pp. 76, 93, 95. P. 247.",
+      "op": "split_block",
+      "source": "machine",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Pp. 76, 93, 95."
+        },
+        {
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "P. 247."
+        }
+      ]
+    },
+    {
+      "correction_id": "c3-p4-003",
+      "page_number": 33,
+      "block_id": "p0033-b0001",
+      "anchor_text": "CICERO'S LETTERS",
+      "op": "set_type",
+      "source": "machine",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "c3-p4-004",
+      "page_number": 48,
+      "block_id": "p0048-b0004",
+      "anchor_text": "given me by the people? They cannot be taken from me as long",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "given me by the people? They cannot be taken from <unclear>me</unclear> as long as I am possessed of my civil rights. These lictors as a temporary measure, when approaching the town, <unclear>I</unclear> caused to mingle with the crowd with only sticks in <unclear>their</unclear> hands, to prevent any attack on the part of the soldiery.<fnref>1</fnref> Since then I have confined myself to my house.<fnref>2</fnref> I wrote to ask Oppius and Balbus to turn over in their minds as to how they thought that I should approach Rome. I think they will advise my doing so. For they undertake that Cæsar will be anxious not only to preserve, but to enhance my position, and they exhort me to be of good courage, and to hope for the most distinguished treatment in all respects. This they pledge themselves to and affirm. Yet I should have felt more sure of it, if I had remained where I was. But I am harping upon what is past. Look therefore, I beg of you, to what remains to be done and investigate the case in conjunction with them; and if you think it necessary and they approve, let Trebonius and Pansa and anyone else be called into council, that Cæsar's approbation of my step may be the better secured as having been taken in accordance with the opinion of his own friends, and let them write and tell Cæsar that whatever I have done I have done in accordance with their judgment."
+    },
+    {
+      "correction_id": "c3-p4-005",
+      "page_number": 114,
+      "block_id": "p0114-b0007",
+      "anchor_text": "1 His father, L. Domitius Ahenobarbus, killed in the cavalry",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "His father, L. Domitius Ahenobarbus, killed in the cavalry pursuit after Pharsalia (2 <i>Phil.</i> §§ 27, 71; Cæs. <i>B. C.</i> iii. 99), and his uncle Cato, who had committed suicide at Utica, rather than fall into Cæsar's hands after Thapsus."
+    },
+    {
+      "correction_id": "c3-p4-006",
+      "page_number": 114,
+      "block_id": "p0114-b0008",
+      "anchor_text": "2 Porcia, sister of Cato.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Porcia, sister of Cato."
+    },
+    {
+      "correction_id": "c3-p4-007",
+      "page_number": 127,
+      "block_id": "p0127-b0007",
+      "anchor_text": "From a Greek proverb, ὗς ’Αθηνᾶν. See Theocr. v. 53; Acad. I",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "From a Greek proverb, ὗς Ἀθηνᾶν. See <i>Theocr.</i> v. 53; <i>Acad.</i> I, § 18."
+    },
+    {
+      "correction_id": "c3-p4-008",
+      "page_number": 150,
+      "block_id": "p0150-b0006",
+      "anchor_text": "1 From the time of Sulla and Marius onwards.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "From the time of Sulla and Marius onwards."
+    },
+    {
+      "correction_id": "c3-p4-009",
+      "page_number": 222,
+      "block_id": "p0222-b0008",
+      "anchor_text": "Τλαῦκ' εἰς 'Αθήνας. See vol. i., p. 290 ; vol. iii., p. 73.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Τλαῦκ’ εἰς Ἀθήνας. See vol. i., p. 290 ; vol. iii., p. 73."
+    },
+    {
+      "correction_id": "c3-p4-010",
+      "page_number": 315,
+      "block_id": "p0315-b0008",
+      "anchor_text": "οὐ ταὐτὸν εἶδος φαίνεται τῶν πραγμάτων\nπρόσωθεν ὄντων, ἐγγύθ",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "<i>οὐ ταὐτὸν εἶδος φαίνεται τῶν πραγμάτων\nπρόσωθεν ὄντων, ἔγγυθεν θ’ ὁρωμένων.</i>"
+    },
+    {
+      "correction_id": "c3-p4-011",
+      "page_number": 319,
+      "block_id": "p0319-b0012",
+      "anchor_text": "1 The Academica.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "The <i>Academica</i>."
+    },
+    {
+      "correction_id": "c3-p4-012",
+      "page_number": 324,
+      "block_id": "p0324-b0005",
+      "anchor_text": "Hermodorus, a pupil of Plato, was said to have made money in",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "Hermodorus, a pupil of Plato, was said to have made money in Sicily by selling his master's discourses, which he had taken down. Cicero, as usual, does not give the whole quotation: λόγοισιν Ἑρμόδωρος ἐμπορεύεται."
+    },
+    {
+      "correction_id": "c3-p4-013",
+      "page_number": 354,
+      "block_id": "p0354-b0006",
+      "anchor_text": "πότερον δίκᾳ τεῖχος ὑψιον\nἢ σκολιαῖς ἀπάταις ἀναβαίνει\nἐπιχθ",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "<i>πότερον δίκᾳ τεῖχος ὕψιον\nἢ σκολιαῖς ἀπάταις ἀναβαίνει\nἐπιχθόνιον γένος ἀνδρῶν,\nδίχα μοι νόος ἀτρέκειαν εἰπεῖν.</i>"
+    },
+    {
+      "correction_id": "c3-p4-014",
+      "page_number": 355,
+      "block_id": "p0355-b0007",
+      "anchor_text": "The title of the second book mentioned is unintelligible in ",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "The title of the second book mentioned is unintelligible in the MSS. περὶ Παλλάδος, Ἑλλάδος, Ἄπολλοδώρου have been proposed by various editors."
+    },
+    {
+      "correction_id": "c3-p4-015",
+      "page_number": 389,
+      "block_id": "p0389-b0007",
+      "anchor_text": "No, I now neither urge nor ask you to return home. Nay, I am",
+      "op": "set_transition",
+      "source": "machine",
+      "replacement_transition": "none"
+    },
+    {
+      "correction_id": "c3-p4-016",
+      "page_number": 445,
+      "block_id": "p0445-b0008",
+      "anchor_text": "* These volumes may also be had bound in Irish linen, with d",
+      "op": "set_type",
+      "source": "machine",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "c3-p4-017",
+      "page_number": 447,
+      "block_id": "p0447-b0001",
+      "anchor_text": "THE CATHEDRAL SERIES.",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "<unclear>BELL'S</unclear> CATHEDRAL SERIES."
+    },
+    {
+      "correction_id": "c3-p4-018",
+      "page_number": 447,
+      "block_id": "p0447-b0011",
+      "anchor_text": "‘The volumes are handy in size, moderate in price, well illu",
+      "op": "set_text",
+      "source": "machine",
+      "replacement_tagged_text": "‘The volumes are handy in size, moderate in price, well illustrated, and written in a <unclear>scholarly</unclear> spirit, The history of cathedral and city is intelligently set forth and accompanied <unclear>by a</unclear> descriptive survey of the building in all its detail. The illustrations are copious and well <unclear>sel</unclear>ected, and the series bids fair to become an indispensable companion to the cathedral tourist in England.’—<i>Times.</i>"
+    },
+    {
+      "correction_id": "c3-p4-019",
+      "page_number": 455,
+      "block_id": "p0455-b0001",
+      "anchor_text": "",
+      "op": "set_type",
+      "source": "machine",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "c3-p4-020",
+      "page_number": 456,
+      "block_id": "p0456-b0001",
+      "anchor_text": "",
+      "op": "set_type",
+      "source": "machine",
+      "replacement_type": "scanner_residue"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "T. & T. Clark"  # series title leaf (scan leaf 9): "THE WORKS OF AURELIUS AUGUSTINE, BISHOP OF HIPPO. / VOL. XIII. / THE LETTERS OF SAINT AUGUSTINE. / VOLUME II. / EDINBURGH: T. & T. CLARK, 38, GEORGE STREET. / MDCCCLXXV." ; imprint leaf (scan leaf 10): "PRINTED BY MURRAY AND GIBB FOR T. & T. CLARK, EDINBURGH. / LONDON, HAMILTON, ADAMS, AND CO. / DUBLIN, JOHN ROBERTSON AND CO. / NEW YORK, SCRIBNER, WELFORD, AND ARMSTRONG." ; volume title leaf (scan leaf 11): "Translated by THE REV. J. G. CUNNINGHAM, LOCHWINNOCH." ; subscriber notice (scan leaf 7): "EDINBURGH, November 1875."
+
+[about]
+paragraphs = [
+  "Volume II of the Letters of Saint Augustine (Vol. XIII of T. & T. Clark's 'Works of Aurelius Augustine,' edited by the Rev. Marcus Dods and published in Edinburgh in November 1875; scan leaves 7, 9–11) completes the Rev. J. G. Cunningham's English translation of the correspondence of Augustine, Bishop of Hippo. Spanning Benedictine Letters XCV through CCLXIX (A.D. 408–429), this volume captures Augustine's mature theological, pastoral, and civic engagement across late Roman North Africa and the wider Mediterranean world.",
+  "As explained in the Prefatory Note (scan leaves 13–14, p. vi), Cunningham and Dods selected 160 of the 272 letters in the Benedictine edition across Volumes I and II, excluding letters already covered in the series' Donatist, anti-Pelagian, and Trinitarian volumes. Volume II presents 76 numbered items in the Table of Contents (scan leaves 15–16, pp. vii–viii)—75 translated letters plus Letter CCXIII, Augustine's official ecclesiastical record (gesta) designating Eraclius as his successor—including Augustine's celebrated exchanges with St. Jerome on Scripture and the origin of the soul, Flavius Marcellinus on Christianity and the Roman state after the sack of Rome, Count Boniface, Anicia Faltonia Proba on prayer, Evodius of Uzalis, and Possidius, followed by five scholarly indices (scan leaves 483–496, pp. 467–480)."
+]
+
+[[correspondents]]
+name = "Saint Augustine of Hippo"
+printed = ["Augustine", "AUGUSTINE", "augustine", "St. Augustine", "Bishop Augustine", "Aurelius Augustine"]
+
+[[correspondents]]
+name = "Rev. John George Cunningham"
+printed = ["Rev. J. G. Cunningham", "J. G. Cunningham"]
+
+[[correspondents]]
+name = "Rev. Marcus Dods"
+printed = ["Rev. Marcus Dods", "Marcus Dods"]
+
+[[correspondents]]
+name = "Saint Jerome"
+printed = ["Jerome", "JEROME", "jerome", "To Jerome", "Jerome to Augustine", "From Jerome to Augustine"]
+
+[[correspondents]]
+name = "Saint Paulinus of Nola"
+printed = ["Paulinus", "PAULINUS", "To Brother Paulinus and Sister Therasia"]
+
+[[correspondents]]
+name = "Flavius Marcellinus"
+printed = ["Marcellinus", "MARCELLINUS", "marcellinus", "To Marcellinus", "Marcellinus to Augustine"]
+
+[[correspondents]]
+name = "Evodius of Uzalis"
+printed = ["Evodius", "EVODIUS", "To Evodius", "Evodius to Augustine"]
+
+[[correspondents]]
+name = "Anicia Faltonia Proba"
+printed = ["Proba", "PROBA", "To Proba", "To Lady Proba", "To Proba and Juliana"]
+
+[[correspondents]]
+name = "Rufius Antonius Agrypnius Volusianus"
+printed = ["Volusianus", "VOLUSIANUS", "To Volusianus", "To Lord Volusianus"]
+
+[[correspondents]]
+name = "Count Bonifacius"
+printed = ["Boniface", "BONIFACE", "boniface", "To Boniface"]
+
+[[correspondents]]
+name = "Saint Alypius of Thagaste"
+printed = ["Alypius", "ALYPIUS", "To Alypius"]
+
+[[correspondents]]
+name = "Deogratias"
+printed = ["Deogratias", "To Deogratias"]
+
+[[correspondents]]
+name = "Possidius of Calama"
+printed = ["Possidius", "To Possidius"]
+
+[[people]]
+name = "Saint Augustine of Hippo"
+dates = "354–430"
+bio = "Bishop of Hippo Regius in Roman North Africa, theologian, and Doctor of the Church, whose correspondence addresses biblical exegesis, pastoral care, imperial politics, and the Pelagian and Donatist controversies."
+wikipedia = "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+wikisource = "https://en.wikisource.org/wiki/Author:Augustine_of_Hippo"
+
+[[people]]
+name = "Rev. John George Cunningham"
+dates = "1835–1907"
+bio = "Scottish Free Church minister of Lochwinnoch (later of St. Luke's, Edinburgh) who translated the two-volume selection of St. Augustine's Letters for T. & T. Clark's series."
+
+[[people]]
+name = "Rev. Marcus Dods"
+dates = "1834–1909"
+bio = "Scottish Presbyterian theologian, New Testament scholar, and Principal of New College, Edinburgh, who served as general editor of T. & T. Clark's English translation of the Works of Aurelius Augustine."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Dods_(theologian_born_1834)"
+
+[[people]]
+name = "Saint Jerome"
+dates = "c. 347–420"
+bio = "Christian priest, confessor, theologian, and translator of the Latin Vulgate Bible, with whom Augustine maintained a frank and learned correspondence over scriptural interpretation and the origin of the soul."
+wikipedia = "https://en.wikipedia.org/wiki/Jerome"
+
+[[people]]
+name = "Flavius Marcellinus"
+dates = "d. 413"
+bio = "Roman imperial tribune and notary sent to Africa by Emperor Honorius to preside over the Conference of Carthage (411), and a close friend to whom Augustine dedicated De Civitate Dei and several major letters."
+wikipedia = "https://en.wikipedia.org/wiki/Marcellinus_of_Carthage"
+
+[[people]]
+name = "Evodius of Uzalis"
+dates = "d. c. 424"
+bio = "Fellow townsman and lifelong friend of Augustine from Thagaste who became Bishop of Uzalis and corresponded with Augustine on the nature of the soul and Christ's descent into hell."
+wikipedia = "https://en.wikipedia.org/wiki/Evodius"
+
+[[people]]
+name = "Anicia Faltonia Proba"
+dates = "d. 432"
+bio = "Roman Christian noblewoman of the Anicii family who fled to North Africa after the 410 sack of Rome and received Augustine's celebrated treatise-letter on prayer (Letter CXXX)."
+wikipedia = "https://en.wikipedia.org/wiki/Anicia_Faltonia_Proba"
+
+[[people]]
+name = "Count Bonifacius"
+dates = "d. 432"
+bio = "Roman general and Comes Africae whose military campaigns, personal grief, and political turmoil prompted Augustine's counsel on Christian duty and loyalty."
+wikipedia = "https://en.wikipedia.org/wiki/Bonifacius"
+
+[[links]]
+label = "Augustine of Hippo on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+
+[[links]]
+label = "Works of Aurelius Augustine, Vol. XIII (Letters Vol. II) at Internet Archive"
+url = "https://archive.org/details/worksofaureliusa13augu"

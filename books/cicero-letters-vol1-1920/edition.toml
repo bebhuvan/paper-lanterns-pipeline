@@ -1,0 +1,124 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "G. Bell and Sons, Ltd."  # title leaf (scan leaf 7): "LONDON / G. BELL AND SONS, LTD. / 1920" ; imprint leaf (scan leaf 6): "LONDON: G. BELL & SONS, LIMITED, / PORTUGAL ST. LINCOLN'S INN, W.C. / CAMBRIDGE: DEIGHTON, BELL & CO. / NEW YORK: THE MACMILLAN CO. / BOMBAY: A. H. WHEELER & CO." ; colophon leaf (scan leaf 440): "LONDON : PRINTED AT THE CHISWICK PRESS / TOOKS COURT, CHANCERY LANE."
+
+[default_sender]
+name = "Marcus Tullius Cicero"
+source = "title leaf (scan leaf 7): \"THE LETTERS OF CICERO\"; epistolary_part letters addressed \"TO ATTICUS\" etc. omit printed sender."
+
+[about]
+paragraphs = [
+  "Opening in 68 B.C. in the thirty-ninth year of Cicero's life and running through 52 B.C., Volume I of Evelyn S. Shuckburgh's chronological translation captures the rise and crisis of Marcus Tullius Cicero's public career: his early letters to Atticus from Rome, the silence of his consulship in 63 B.C., the aftermath of the Catilinarian conspiracy, the formation of the First Triumvirate, his bitter exile to Thessalonica and Dyrrhachium in 58–57 B.C., his triumphant return, and his reluctant accommodation with Caesar and Pompey.",
+  "Evelyn Shirley Shuckburgh (1843–1906), classical scholar and Fellow of Emmanuel College, Cambridge, translated Cicero's whole extant correspondence in chronological order for George Bell and Sons (first issued 1899–1900; this G. Bell and Sons, Ltd. Vol. I printing dated 1920 on scan leaf 7). Volume I contains 181 numbered letters (I–CLXXXI), Shuckburgh's general Introduction on Cicero's life and correspondence, Quintus Cicero's De Petitione Consulatus (Commentariolum Petitionis), and Appendices A–C (including early letters to Tiro). This Paper Lanterns edition preserves Shuckburgh's historical introductions, outer-margin consular notes, classical Greek and Latin quotations, textual footnotes, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Marcus Tullius Cicero"
+printed = ["Cicero", "M. Tullius Cicero", "M. Cicero", "M. CICERO"]
+
+[[correspondents]]
+name = "Evelyn Shirley Shuckburgh"
+printed = ["Evelyn S. Shuckburgh", "Shuckburgh"]
+
+[[correspondents]]
+name = "Titus Pomponius Atticus"
+printed = ["Atticus", "ATTICUS", "To Atticus", "T. Pomponius Atticus"]
+
+[[correspondents]]
+name = "Quintus Tullius Cicero"
+printed = ["Quintus", "QUINTUS", "Q. Cicero", "To His Brother Quintus", "Q. CICERO"]
+
+[[correspondents]]
+name = "Terentia"
+printed = ["Terentia", "TERENTIA", "To Terentia"]
+
+[[correspondents]]
+name = "Gnaeus Pompeius Magnus"
+printed = ["Pompey", "Cn. Pompeius Magnus", "CN. POMPEIUS MAGNUS", "To Cn. Pompeius Magnus"]
+
+[[correspondents]]
+name = "Publius Cornelius Lentulus Spinther"
+printed = ["Lentulus", "P. Lentulus", "P. LENTULUS SPINTHER", "P. Cornelius Lentulus", "To P. Lentulus"]
+
+[[correspondents]]
+name = "Gaius Scribonius Curio"
+printed = ["Curio", "C. Scribonius Curio", "C. SCRIBONIUS CURIO", "To C. Scribonius Curio"]
+
+[[correspondents]]
+name = "Marcus Fadius Gallus"
+printed = ["M. Fadius Gallus", "M. FADIUS GALLUS", "Gallus", "To M. Fadius Gallus"]
+
+[[correspondents]]
+name = "Gaius Trebatius Testa"
+printed = ["Trebatius", "C. Trebatius Testa", "C. TREBATIUS TESTA", "To Trebatius"]
+
+[[correspondents]]
+name = "Quintus Caecilius Metellus Celer"
+printed = ["Q. Metellus Celer", "Q. METELLUS CELER", "Metellus Celer"]
+
+[[correspondents]]
+name = "Marcus Tullius Tiro"
+printed = ["Tiro", "TIRO", "To Tiro"]
+
+[[people]]
+name = "Marcus Tullius Cicero"
+dates = "106–43 B.C."
+bio = "Roman orator, statesman, philosopher, and consul of 63 B.C. whose surviving letters begin in 68 B.C. and chronicle his political ascent, exile in 58–57 B.C., and entanglement with the First Triumvirate."
+wikipedia = "https://en.wikipedia.org/wiki/Cicero"
+wikisource = "https://en.wikisource.org/wiki/Author:Marcus_Tullius_Cicero"
+
+[[people]]
+name = "Evelyn Shirley Shuckburgh"
+dates = "1843–1906"
+bio = "English classical scholar, translator, and Fellow of Emmanuel College, Cambridge, who produced the first comprehensive chronological English translation of Cicero's letters alongside translations of Polybius and works on Roman history."
+wikipedia = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[people]]
+name = "Titus Pomponius Atticus"
+dates = "110–32 B.C."
+bio = "Roman eques, banker, and publisher, lifelong intimate friend and confidant of Cicero, to whom Cicero addressed the majority of the letters in Volume I."
+wikipedia = "https://en.wikipedia.org/wiki/Titus_Pomponius_Atticus"
+
+[[people]]
+name = "Quintus Tullius Cicero"
+dates = "102–43 B.C."
+bio = "Younger brother of Marcus Cicero, praetor in 62 B.C., governor of Asia, and legate to Caesar in Gaul; author of the De Petitione Consulatus included in Volume I."
+wikipedia = "https://en.wikipedia.org/wiki/Quintus_Tullius_Cicero"
+
+[[people]]
+name = "Terentia"
+dates = "c. 98 B.C.–A.D. 6"
+bio = "Cicero's first wife, to whom he wrote poignant letters from exile in Thessalonica and Dyrrhachium in 58 B.C. (Fam. XIV. 1–4)."
+wikipedia = "https://en.wikipedia.org/wiki/Terentia"
+
+[[people]]
+name = "Gnaeus Pompeius Magnus"
+dates = "106–48 B.C."
+bio = "Renowned Roman general and statesman ('Pompey the Great'), partner in the First Triumvirate with Caesar and Crassus, whose shifting political support shaped Cicero's exile and recall."
+wikipedia = "https://en.wikipedia.org/wiki/Pompey"
+
+[[people]]
+name = "Publius Cornelius Lentulus Spinther"
+dates = "c. 100–48 B.C."
+bio = "Roman consul of 57 B.C. who championed Cicero's recall from exile and subsequently governed Cilicia, receiving major political letters from Cicero in 56–54 B.C. (Fam. I. 1–9)."
+wikipedia = "https://en.wikipedia.org/wiki/Publius_Cornelius_Lentulus_Spinther"
+
+[[people]]
+name = "Gaius Trebatius Testa"
+dates = "c. 84 B.C.–A.D. 4"
+bio = "Roman jurist whom Cicero recommended to Julius Caesar in Gaul and teased affectionately in a lively series of letters (Fam. VII. 6–18)."
+wikipedia = "https://en.wikipedia.org/wiki/Gaius_Trebatius_Testa"
+
+[[links]]
+label = "Cicero on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Cicero"
+
+[[links]]
+label = "Evelyn Shirley Shuckburgh on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Evelyn_Shuckburgh_(scholar)"
+
+[[links]]
+label = "The Letters of Cicero Vol. I at Internet Archive"
+url = "https://archive.org/details/lettersofcicero01ciceiala"

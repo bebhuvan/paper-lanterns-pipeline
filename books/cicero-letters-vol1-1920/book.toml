@@ -1,0 +1,21 @@
+[book]
+book_id = "cicero-letters-vol1-1920"
+title = "The Letters of Cicero: The Whole Extant Correspondence in Chronological Order, Vol. I (B.C. 68–52)"
+author_or_editor = "Marcus Tullius Cicero; Evelyn S. Shuckburgh (tr.)"
+authors = ["Marcus Tullius Cicero", "Evelyn S. Shuckburgh (tr.)"]
+publication_year = 1920
+subtitle = "The Whole Extant Correspondence in Chronological Order, Translated into English"
+imprint = "London: G. Bell and Sons, Ltd., 1920"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofcicero01ciceiala"
+source_pdf = "sources/lettersofcicero01ciceiala/lettersofcicero01ciceiala.originals.pdf"
+source_pdf_sha256 = "4af012d7f2cc932897517b1ffd0d01546a0ebea2bd28a3e4f56348ccfc1abfd8"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

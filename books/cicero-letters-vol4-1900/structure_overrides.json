@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "cicero-letters-vol4-1900",
+  "notes": "Phase 4 Plane-2 overrides: p.114 Hirtius enclosure inside DCCXXXV (C4-B1) and p.333 DCCCLXXXI recipients OCR fix (C4-P4).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 333,
+        "block_id": "p0333-b0004",
+        "bbox_y0": 350.0,
+        "anchor_text_prefix": "DCCCLXXXI (f x, 35)",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "DCCCLXXXI",
+      "senders": [
+        {
+          "name": "M. Lepidus",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "prætors",
+          "kind": "org"
+        },
+        {
+          "name": "tribunes",
+          "kind": "org"
+        },
+        {
+          "name": "senate",
+          "kind": "org"
+        },
+        {
+          "name": "populace",
+          "kind": "org"
+        }
+      ],
+      "place": "Pons Argenteus",
+      "date_raw": "30 May",
+      "date_iso": null
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0005",
+      "bbox_y0": 235.0,
+      "anchor_text_prefix": "Hirtius to his friend Cicero.",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 114,
+        "block_id": "p0114-b0005",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "Hirtius to his friend Cicero.",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 114,
+        "block_id": "p0114-b0006",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "You want to know whether I have yet retu",
+        "source": "model"
+      },
+      "title": "Hirtius to his friend Cicero."
+    }
+  ]
+}
