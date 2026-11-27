@@ -1,0 +1,236 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol2-1899",
+  "created_at": "2026-11-27T15:22:03.746741+00:00",
+  "corrections": [
+    {
+      "correction_id": "cic-c001",
+      "page_number": 261,
+      "block_id": "p0261-b0004",
+      "anchor_text": "purchaser or contractor (<i>mancеps</i>)",
+      "op": "set_text",
+      "replacement_tagged_text": "Apparently Cicero, having satisfied himself that the proportion of the 1,900 sestertia paid by Valerius was sufficient to save the treasury from loss, entered the balance on the debit side as “remitted” or “returned” on his authority as proconsul. We cannot tell what the debt was, perhaps for some contract, for which Volusius had bid too high, and for which Valerius (a banker) gave securities, and because he became thereby the purchaser or contractor (<i>manceps</i>) was liable to the state for the whole.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Replace Cyrillic е (U+0435) in manceps with Latin e.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c002",
+      "page_number": 228,
+      "block_id": "p0228-b0009",
+      "anchor_text": "ὁδοῦ πάρεργον.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0228-b0009-s1",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "ὁδοῦ πάρεργον."
+        },
+        {
+          "block_id": "p0228-b0009-s2",
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "ἐπίτηκτα."
+        }
+      ],
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Split fused Greek footnotes 5 and 6 and restore smooth breathing on ἐπίτηκτα.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c003",
+      "page_number": 116,
+      "block_id": "p0116-b0006",
+      "anchor_text": "IN ASIA<sup>1</sup>",
+      "op": "set_text",
+      "replacement_tagged_text": "TO Q. MINUCIUS THERMUS (PROPRÆTOR\nIN ASIA<fnref>1</fnref>)",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Tag footnote callout 1 as <fnref>1</fnref> instead of typographic <sup>1</sup>.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c004",
+      "page_number": 420,
+      "block_id": "p0420-b0006",
+      "anchor_text": "(εκιτασονον)",
+      "op": "set_text",
+      "replacement_tagged_text": "Some unintelligible Greek letters (εκιταονον) have been emended in several (unsatisfactory) ways. The sense required is shewn from Letter CCCCII (end). Cicero imagines that Atticus has obtained a special permit or <i>diploma</i> to leave Italy. He may well have done so, as a man of business, known not to take part in politics.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Fix Greek letters typo (εκιτασονον) -> (εκιταονον).",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c005",
+      "page_number": 229,
+      "block_id": "p0229-b0005",
+      "anchor_text": "εκβολὴ λόγου",
+      "op": "set_text",
+      "replacement_tagged_text": "ἐκβολὴ λόγου (Thucyd. i. 97).",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Restore smooth breathing accent on ἐ in ἐκβολὴ λόγου.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c006",
+      "page_number": 254,
+      "block_id": "p0254-b0006",
+      "anchor_text": "ξυνὸς 'Ενυάλιος",
+      "op": "set_text",
+      "replacement_tagged_text": "ξυνὸς Ἐνυάλιος (Hom. <i>Il.</i> xviii. 309).",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Replace apostrophe breath mark with precomposed capital Ἐ in Ἐνυάλιος.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c007",
+      "page_number": 243,
+      "block_id": "p0243-b0009",
+      "anchor_text": "<i>ποῦ σκάφος τὸ τῶν ʼΑτρειδῶν</i>",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>ποῦ σκάφος τὸ τῶν Ἀτρειδῶν</i>, altered from Eurip. <i>Troad.</i> 455.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Replace modifier letter apostrophe with precomposed capital Ἀ in Ἀτρειδῶν.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c008",
+      "page_number": 155,
+      "block_id": "p0155-b0007",
+      "anchor_text": "præator",
+      "op": "set_text",
+      "replacement_tagged_text": "There is no record of Cæsar having done this, either as prætor or in his first consulship, and Boot is probably right in referring it to a C. Iulius who was killed in the time of Marius.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Correct typographical error præator -> prætor.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c009",
+      "page_number": 98,
+      "block_id": "p0098-b0005",
+      "anchor_text": "2",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Retype patron handwritten pencil numeral \"2\" to scanner_residue.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c010",
+      "page_number": 155,
+      "block_id": "p0155-b0003",
+      "anchor_text": "135.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Retype patron handwritten pencil number \"135.\" to scanner_residue.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c011",
+      "page_number": 65,
+      "block_id": "p0065-b0004",
+      "anchor_text": "<fnref>1</fnref> Messalla, convicted",
+      "op": "set_text",
+      "replacement_tagged_text": "Messalla, convicted (after his acquittal for <i>ambitus</i>) under the Licinian law <i>de sodalitiis</i> (see Letter CXCV). M. Calidius, prætor <sc>b.c.</sc> 57, accused now of <i>ambitus</i>, had himself formerly accused Q. Gallius on the same charge. P. Cornelius Dolabella, afterwards son-in-law of Cicero, but a partisan of Cæsar in the Civil War, is now elected as one of the <i>quindecimviri sacris faciendis</i>. L. Cornelius Lentulus Crus, consul in <sc>b.c.</sc> 49, had been prætor <sc>b.c.</sc> 58, a strong Optimate. Of Servæus nothing is known; he is prosecuted for <i>ambitus</i> between his election and the day of entering office, and being condemned, is <i>ipso facto</i> incapable of taking it up. C. Curio, of whom we have heard so often, the pupil and friend of Cicero, of whom he hoped such high things, had ruined himself by his extravagant funeral games, and during his year of office was won over to Cæsar's side by being relieved by him from his enormous debts.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c012",
+      "page_number": 90,
+      "block_id": "p0090-b0005",
+      "anchor_text": "<fnref>1</fnref> Of these petty princes",
+      "op": "set_text",
+      "replacement_tagged_text": "Of these petty princes, Antiochus had been established in Commagene in <sc>b.c.</sc> 63-62 by Pompey, as also probably Tarcondimotus in part of Cilicia. Iamblichus, the Bedouin chief, was put to death by Antony in <sc>b.c.</sc> 31, but his son was restored by Augustus. He had also no doubt owed his establishment or restoration to Pompey in <sc>b.c.</sc> 63.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c013",
+      "page_number": 93,
+      "block_id": "p0093-b0004",
+      "anchor_text": "<fnref>1</fnref> These complimentary",
+      "op": "set_text",
+      "replacement_tagged_text": "These complimentary <i>legationes</i>, he means, were not heard in the senate. Their number created a certain effect, just as petitions are not noticed in the House of Commons, though if numerous they may form some ground for action.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c014",
+      "page_number": 200,
+      "block_id": "p0200-b0005",
+      "anchor_text": "<fnref>1</fnref> <i>De hostiis, i.e.,</i>",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>De hostiis, i.e.,</i> as to the kind and perhaps number of victims, as we find often in Livy. The change to <i>de hostibus</i> makes a considerable ambiguity, for it was on the claim of a triumph, not a <i>supplicatio,</i> that the general had to make a return of the numbers of the enemy that had fallen. Besides, if we read <i>de hostibus,</i> it would be better (with Schütz) to read <i>ut numerarentur,</i> for the singular number refers to “counting out” the senate.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c015",
+      "page_number": 289,
+      "block_id": "p0289-b0007",
+      "anchor_text": "<fnref>1</fnref> See Letter CCCVII.",
+      "op": "set_text",
+      "replacement_tagged_text": "See Letter CCCVII.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c016",
+      "page_number": 292,
+      "block_id": "p0292-b0009",
+      "anchor_text": "<fnref>1</fnref> Cicero seems throughout",
+      "op": "set_text",
+      "replacement_tagged_text": "Cicero seems throughout to exaggerate Pompey's failure to obtain troops. When Cæsar arrived at Brundisium he found Pompey there with two legions, although the consuls had already crossed with the main army (<i>cum magna parte exercitus</i>, Cæsar, <i>B. C.</i> i. 25). Ahenobarbus's obstinacy in staying at Corfinium, however, had deprived Pompey of considerable reinforcements.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-c017",
+      "page_number": 394,
+      "block_id": "p0394-b0010",
+      "anchor_text": "<fnref>1</fnref> As Vettienus got the lodge",
+      "op": "set_text",
+      "replacement_tagged_text": "As Vettienus got the lodge for £240 instead of £450, it is not easy to see why Cicero was offended. At the end of Letter CCCXCV it appears that one offence was that he addressed the letter to “Cicero proconsul” instead of “imperator.” Another, perhaps, was something unceremonious in the style of the letter itself, or unbusinesslike in the arrangement for payment. The lodge purchased was one of those small houses of call (<i>deversoria</i>) which rich men purchased along the great high roads, in which to put up for the night, rather than burden their friends who might have villas in the neighbourhood (see vol. i., p. 256). Italy was not without inns, rather celebrated for goodness and cheapness (Polyb. ii. 15), but men of high position seemed to think it undignified to use them.",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>1</fnref> from footnote body.",
+      "created_at": "2026-11-27T13:45:00Z"
+    },
+    {
+      "correction_id": "cic-ba-c001",
+      "page_number": 146,
+      "block_id": "p0146-b0001",
+      "anchor_text": "CICERO'S LETTERS",
+      "op": "set_text",
+      "replacement_tagged_text": "122 CICERO'S LETTERS <sc>b.c.</sc> 50, <sc>Æt.</sc> 56",
+      "reviewer": "blind-audit-remediation",
+      "source": "machine",
+      "note": "Fix running header Arabic folio I22 -> 122 against page_0146.png.",
+      "created_at": "2026-11-27T15:15:00Z"
+    }
+  ]
+}
