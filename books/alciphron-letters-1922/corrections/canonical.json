@@ -1,0 +1,139 @@
+{
+  "version": "correction-v2",
+  "book_id": "alciphron-letters-1922",
+  "created_at": "2026-11-27T15:54:24.686157+00:00",
+  "corrections": [
+    {
+      "correction_id": "alc-c001",
+      "page_number": 29,
+      "block_id": "p0029-b0004",
+      "anchor_text": "Alciphron to Lucian",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Retype embedded Aristaenetus I. 5 excerpt from letter_header to heading.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c002",
+      "page_number": 29,
+      "block_id": "p0029-b0004",
+      "anchor_text": "Alciphron to Lucian",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Clear starts_new_letter transition on embedded excerpt.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c003",
+      "page_number": 129,
+      "block_id": "p0129-b0006",
+      "anchor_text": "Vide",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Reclassify modern patron pencil graffiti from margin_note to scanner_residue.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c004",
+      "page_number": 137,
+      "block_id": "p0137-b0006",
+      "anchor_text": "attacke",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Reclassify modern patron pencil graffiti from margin_note to scanner_residue.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c005",
+      "page_number": 152,
+      "block_id": "p0152-b0005",
+      "anchor_text": "first",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Reclassify modern patron pencil graffiti from margin_note to scanner_residue.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c006",
+      "page_number": 168,
+      "block_id": "p0168-b0005",
+      "anchor_text": "butt",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Reclassify modern patron pencil graffiti from margin_note to scanner_residue.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c007",
+      "page_number": 173,
+      "block_id": "p0173-b0005",
+      "anchor_text": "go-betw",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Reclassify modern patron pencil graffiti from margin_note to scanner_residue.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c008",
+      "page_number": 11,
+      "block_id": "p0011-b0004",
+      "anchor_text": "On The Beginnings of Romance . . . I",
+      "op": "set_text",
+      "replacement_tagged_text": "On The Beginnings of Romance . . . 1",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Correct Arabic numeral 1 misread as Roman numeral I in TOC.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-c009",
+      "page_number": 11,
+      "block_id": "p0011-b0012",
+      "anchor_text": "(1) The Parasites . . . . . III",
+      "op": "set_text",
+      "replacement_tagged_text": "(1) The Parasites . . . . . 111",
+      "reviewer": "verifier-pixel-adjudication",
+      "source": "machine",
+      "note": "Correct Arabic numerals 111 misread as Roman numerals III in TOC.",
+      "created_at": "2026-11-27T12:35:00Z"
+    },
+    {
+      "correction_id": "alc-pl-c001",
+      "page_number": 52,
+      "block_id": "p0052-b0001",
+      "anchor_text": "show-through",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Reclassify blank verso reverse show-through on page_0052.png from noise to scanner_residue.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "alc-pl-c002",
+      "page_number": 164,
+      "block_id": "p0164-b0004",
+      "anchor_text": "pencil",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Reclassify reader's handwritten marginal pencil word 'pimp' on page_0164.png from noise to scanner_residue.",
+      "created_at": "2026-11-27T15:55:00Z"
+    }
+  ]
+}

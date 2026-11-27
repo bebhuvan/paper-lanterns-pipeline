@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "sidonius-letters-vol1-1915",
-  "created_at": "2026-11-27T15:22:01.507410+00:00",
+  "created_at": "2026-11-27T15:54:28.404393+00:00",
   "corrections": [
     {
       "correction_id": "sid1-c001",
@@ -241,6 +241,90 @@
       "source": "machine",
       "note": "Split side-by-side two-column footnotes 3 and 4 merged into p0126-b0006 against page_0126.png.",
       "created_at": "2026-11-27T15:15:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-c001",
+      "page_number": 18,
+      "block_id": "p0018-b0003",
+      "anchor_text": "three daughters, Alcima",
+      "op": "set_text",
+      "replacement_tagged_text": "was he deficient in other gifts; he must have possessed some talent for diplomacy, since he was instrumental in rallying the Burgundians to the cause of Auvergne at a very critical moment. Sidonius and Papianilla<fnref>1</fnref> had one son, Apollinaris, and three daughters, Alcima, Roscia, and Severiana.<fnref>2</fnref> The boy, whose early promise is mentioned in one of the most pleasing passages of the Letters (IV. xii. 1), was destined to disappoint his parents, first in his failure to maintain the intellectual promise of his youth, and later by more serious deficiencies, recorded by other hands than those of his own father.<fnref>3</fnref> Of the girls, only Roscia and Severiana are",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Resolve '<unclear>xii. 1</unclear>' under pencil underline; clearly printed 'IV. xii. 1' on page_0018.png.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-c002",
+      "page_number": 82,
+      "block_id": "p0082-b0005",
+      "anchor_text": "Frankish kings exerted an influence",
+      "op": "set_text",
+      "replacement_tagged_text": "In the sixth century, though the Frankish kings exerted an influence over the elections, scandals continued to occur, if not quite in the same way as at Bourges and Châlon (Gregory of Tours, <i>Hist. Franc.</i> IV. xxxv; VI. vii, xxxviii).",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Restore circumflex on 'Châlon' against page_0082.png.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-s001",
+      "page_number": 41,
+      "block_id": "p0041-b0006",
+      "anchor_text": "The Burgundians may even have driven him by forc",
+      "op": "set_text",
+      "replacement_tagged_text": "The Burgundians may even have driven him by force from this district (Schmidt, <i>Geschichte</i>, p. 377). It may be that Euric was to some degree influenced by a desire to avenge Arvandus and Seronatus, who had given him such practical advice. Except that he had not come to terms with the Burgundians, his present policy was that recommended by Arvandus in the famous letter which caused his condemnation (cf. p. xxxi above, and Fauriel, <i>Hist. de la Gaule méridionale</i>, i. 214).",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref> label echo inside footnote body.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-s002",
+      "page_number": 59,
+      "block_id": "p0059-b0005",
+      "anchor_text": "Cf. II. xiv.",
+      "op": "set_text",
+      "replacement_tagged_text": "Cf. II. xiv.",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref> label echo inside footnote body.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-s003",
+      "page_number": 59,
+      "block_id": "p0059-b0006",
+      "anchor_text": "Even Theodoric II had shown his desire of territ",
+      "op": "set_text",
+      "replacement_tagged_text": "Even Theodoric II had shown his desire of territorial aggrandizement in Gaul (Schmidt, in C. M. H. i. 283).",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref> label echo inside footnote body.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-s004",
+      "page_number": 124,
+      "block_id": "p0124-b0004",
+      "anchor_text": "Cf. above, p. lxxvi. The address of Sidonius at ",
+      "op": "set_text",
+      "replacement_tagged_text": "Cf. above, p. lxxvi. The address of Sidonius at Bourges (VII. ix. 5) shows what skilful rhetoric could still accomplish.",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref> label echo inside footnote body.",
+      "created_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "correction_id": "sid1-pl-s005",
+      "page_number": 124,
+      "block_id": "p0124-b0005",
+      "anchor_text": "The oration of the young Burgundio on Julius Cae",
+      "op": "set_text",
+      "replacement_tagged_text": "The oration of the young Burgundio on Julius Caesar is a case in point (IX. xiv). Sidonius promises to attend with a <i>claque</i> of applauding supporters (IX. xiv). This at least was a sensible subject : those of ‘school declamations’ were often far-fetched or absurd (cf. Dill, p. 370). On the <i>Declamatio</i>, cf. Nettleship, <i>Lectures and Essays</i>, 2nd series, 112, 113.",
+      "reviewer": "wave1-rubric-polish",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref> label echo inside footnote body.",
+      "created_at": "2026-11-27T15:55:00Z"
     }
   ]
 }
