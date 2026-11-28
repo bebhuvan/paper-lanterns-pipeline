@@ -131,11 +131,14 @@ def _md_block_prefix(
     *,
     heading_base: int,
     letter_header_level: int,
+    inside_quote: bool = False,
 ) -> str:
     if blk.type == "letter_header":
         return "#" * min(6, letter_header_level) + " "
     if blk.type == "heading":
         return "#" * min(6, heading_base + max(1, blk.heading_level or 1)) + " "
+    if inside_quote and blk.type in {"blockquote", "epigraph"}:
+        return ""
     return {"blockquote": "> ", "epigraph": "> "}.get(blk.type, "")
 
 
@@ -146,6 +149,7 @@ def _render_md_single_block(
     heading_base: int,
     letter_header_level: int,
     allow_legacy_sup: bool,
+    inside_quote: bool = False,
 ) -> str:
     txt = render_inline_markdown(blk.tagged_text, fn_by_block.get(blk.block_id), allow_legacy_sup=allow_legacy_sup)
     if blk.type == "list_item":
@@ -157,7 +161,12 @@ def _render_md_single_block(
         return f"> *[Margin: {txt.replace(chr(10), ' ')}]*\n"
     if blk.type in _PLATE_MD_LABELS and not FNREF_TAG_RE.sub("", blk.tagged_text).strip():
         return f"*[{_PLATE_MD_LABELS[blk.type]}, p. {blk.printed_folio or blk.page_number}]*{txt.strip()}\n"
-    prefix = _md_block_prefix(blk, heading_base=heading_base, letter_header_level=letter_header_level)
+    prefix = _md_block_prefix(
+        blk,
+        heading_base=heading_base,
+        letter_header_level=letter_header_level,
+        inside_quote=inside_quote,
+    )
     if blk.alignment == "cascading" and "\n" in txt:
         casc_lines = [ln.strip() for ln in txt.split("\n") if ln.strip()]
         txt = "\n".join(f"{'\u00a0' * (4 * min(5, i))}{ln}" for i, ln in enumerate(casc_lines))
@@ -209,21 +218,22 @@ def _render_child_span_md(
     }
     show_title = bool(title) and " ".join(title.split()).casefold() not in head_norms
     kind_esc = _escape_md_banner(ch.kind)
-    hdr = f"> **[{kind_esc}: {_escape_md_banner(title)}]**" if show_title else f"> **[{kind_esc}]**"
+    quoted: list[str] = [f"> **[{kind_esc}: {_escape_md_banner(title)}]**", ">"] if show_title else []
     inner = md_render_block_lines(
         c_blks,
         merged_fns,
         heading_base=min(5, heading_base + 1),
         letter_header_level=min(6, letter_header_level + 1),
         allow_legacy_sup=allow_legacy_sup,
+        inside_quote=True,
     )
-    quoted: list[str] = [hdr, ">"]
     for item_ln in inner:
         for sub_ln in item_ln.split("\n"):
             quoted.append(f"> {sub_ln}" if sub_ln else ">")
     while len(quoted) > 1 and quoted[-1] == ">":
         quoted.pop()
-    quoted.append("")
+    if quoted:
+        quoted.append("")
     return quoted
 
 
@@ -236,6 +246,7 @@ def md_render_block_lines(
     heading_base: int = 2,
     letter_header_level: int = 3,
     allow_legacy_sup: bool = True,
+    inside_quote: bool = False,
 ) -> list[str]:
     """Render coalesced `BlockIR`s into Markdown lines, wrapping any `ChildSpan` enclosures cleanly."""
     merged, merged_fns, id_remap = coalesce_continued_blocks_with_map(blocks, fn_by_block, include_folio_tokens=False)
@@ -280,6 +291,7 @@ def md_render_block_lines(
                 heading_base=heading_base,
                 letter_header_level=lh_lvl,
                 allow_legacy_sup=allow_legacy_sup,
+                inside_quote=inside_quote,
             )
         )
         idx += 1

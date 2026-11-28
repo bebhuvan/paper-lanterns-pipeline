@@ -146,14 +146,14 @@ def test_a4_01_02_03_06_08_12_a6_s06_markdown_and_letters_parity(tmp_path: Path)
     assert "|  | Clara again | 157 |" in book_md
     assert "|  | Clara again | 157 |" in ltr_md
 
-    # A4-06 & B1: ChildSpan suppresses duplicate inner title in banner, preserves multi-para gaps & verse hard breaks
-    assert "> **[verse_insert]**" in book_md
+    # A4-06 & B1: ChildSpan suppresses duplicate/untitled banner in Markdown, preserves multi-para gaps & verse hard breaks
+    assert "> **[verse_insert]**" not in book_md
     assert "> **[verse_insert: Enclosed Ode]**" not in book_md
     assert "> ###### Enclosed Ode" in book_md
     assert "> First enclosed paragraph.\n>\n> Second enclosed paragraph." in book_md
     assert "> First enclosed paragraph.\n>\n> Second enclosed paragraph." in ltr_md
     assert "> Line one  \n> Line two" in book_md
-    assert "> **[verse_insert]**" in ltr_md
+    assert "> **[verse_insert]**" not in ltr_md
     assert "> #### Enclosed Ode" in ltr_md
     assert "> Line one  \n> Line two" in ltr_md
     assert "<div type=\"enclosure_metadata\"><p>Enclosed Ode</p></div>" not in tei_xml
@@ -514,3 +514,76 @@ def test_fnref_only_plate_blocks_preserve_placeholder_and_callout_across_surface
             check=False,
         )
         assert proc.returncode == 0, proc.stderr
+
+
+def test_enclosure_child_span_flattens_inner_blockquote_and_omits_untitled_banner(tmp_path: Path) -> None:
+    import zipfile
+
+    pages = [
+        make_page(
+            1,
+            [
+                make_block("p0001-b0001", 1, "letter_header", "I", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0002", 1, "body", "I send you Antony's letter."),
+                make_block(
+                    "p0001-b0003",
+                    1,
+                    "blockquote",
+                    "“Your decision is perfectly right.”",
+                    epistolary_transition="starts_enclosure",
+                ),
+                make_block("p0001-b0004", 1, "body", "There is a Laconic despatch!", epistolary_transition="ends_enclosure"),
+                make_block("p0001-b0005", 1, "letter_header", "II", epistolary_transition="starts_new_letter"),
+                make_block("p0001-b0006", 1, "body", "I enclose the bill."),
+                make_block("p0001-b0007", 1, "blockquote", "Item one.", epistolary_transition="starts_enclosure"),
+                make_block("p0001-b0008", 1, "body", "Paid in full.", epistolary_transition="ends_enclosure"),
+            ],
+            printed_folio="1",
+        )
+    ]
+    ast = compile_collection_ast(pages, book_id="enc-nest-test", title="Enclosure Nesting Test")
+    ast.letters[0].children = [
+        ChildSpan(
+            child_id="child-0001",
+            kind="enclosure",
+            title=None,
+            start_anchor=_anchor(ast.letters[0].blocks[2]),
+            end_anchor=_anchor(ast.letters[0].blocks[2]),
+            block_ids=["p0001-b0003"],
+        )
+    ]
+    ast.letters[1].children = [
+        ChildSpan(
+            child_id="child-0002",
+            kind="enclosure",
+            title="INVOICE",
+            start_anchor=_anchor(ast.letters[1].blocks[2]),
+            end_anchor=_anchor(ast.letters[1].blocks[2]),
+            block_ids=["p0001-b0007"],
+        )
+    ]
+    ed = tmp_path / "ed"
+    render_complete_edition(ast, ed, include_proofing=False)
+
+    book_md = (ed / "markdown" / "enc-nest-test.md").read_text(encoding="utf-8")
+    ltr1_md = (ed / "letters" / f"{ast.letters[0].slug}.md").read_text(encoding="utf-8")
+    ltr2_md = (ed / "letters" / f"{ast.letters[1].slug}.md").read_text(encoding="utf-8")
+
+    for txt in (book_md, ltr1_md):
+        assert "> “Your decision is perfectly right.”" in txt
+        assert "> > " not in txt
+        assert "**[enclosure]**" not in txt
+    for txt in (book_md, ltr2_md):
+        assert "> **[enclosure: INVOICE]**\n>\n> Item one." in txt
+        assert "> > " not in txt
+
+    web_css = (ed / "web" / "styles.css").read_text(encoding="utf-8")
+    ltr_css = (ed / "letters" / "styles.css").read_text(encoding="utf-8")
+    with zipfile.ZipFile(ed / "epub" / "enc-nest-test.epub") as zf:
+        epub_css_name = next(n for n in zf.namelist() if n.endswith(".css"))
+        epub_css = zf.read(epub_css_name).decode("utf-8")
+    for css in (web_css, ltr_css, epub_css):
+        assert ".enclosure-span > .block-blockquote" in css
+        assert ".unit-letter-excerpt > .block-blockquote" in css
+        assert "border-left: none;" in css
+

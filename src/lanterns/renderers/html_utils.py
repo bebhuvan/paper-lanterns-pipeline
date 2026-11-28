@@ -1621,6 +1621,13 @@ a:hover { color: var(--ink-primary); }
   padding-left: 0.95rem;
   border-left: 2px solid var(--rule-hairline);
 }
+.enclosure-span > .block-blockquote,
+.unit-letter-excerpt > .block-blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  border-left: none;
+}
 .block-ornamental-break {
   text-align: center;
   letter-spacing: 0.35em;
@@ -2040,6 +2047,13 @@ body {
   margin: 1em 1.4em;
   padding-left: 0.9em;
   border-left: 2px solid rgba(128, 128, 128, 0.55);
+}
+.enclosure-span > .block-blockquote,
+.unit-letter-excerpt > .block-blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  border-left: none;
 }
 .block-verse {
   margin: 1em 1.6em;
