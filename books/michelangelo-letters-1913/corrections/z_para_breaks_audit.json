@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "michelangelo-letters-1913",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0585-p0153-b0003",
+      "page_number": 153,
+      "block_id": "p0153-b0003",
+      "anchor_text": "I ought to tell you that the Overseers [of Santa Maria del Fiore] have set great",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0585, INDENTED_NEW_PARA): Line 1 'I ought to tell...' is visibly indented; p.152 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0589-p0259-b0003",
+      "page_number": 259,
+      "block_id": "p0259-b0003",
+      "anchor_text": "I do not write this because I have no desire to buy. I intend to do so for mysel",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0589, INDENTED_NEW_PARA): Line 1 'I do not write this...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "correction-v2",
+  "book_id": "mary-shelley-letters-1918",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0571-p0064-b0001",
+      "page_number": 64,
+      "block_id": "p0064-b0001",
+      "anchor_text": "I suppose that Peacock shows you Shelley's letters, so I need not describe those",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0571, INDENTED_NEW_PARA): Line 1 'I suppose that Peacock...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0572-p0068-b0001",
+      "page_number": 68,
+      "block_id": "p0068-b0001",
+      "anchor_text": "Polypheme, have I not?)—You say that you think that he has a good heart, and so ",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0572, OTHER_BREAK): Distinct block across type/page discontinuity: p.67 lb_id is small-type editorial note (printed folio 63) ending '...decline it.\"', whereas p.68 rb_id is larger-type letter body continuing mid-parenthesis ('Polypheme, have I not?)') from transposed page; must not merge."
+    },
+    {
+      "correction_id": "para-break-pair_0573-p0075-b0001",
+      "page_number": 75,
+      "block_id": "p0075-b0001",
+      "anchor_text": "Well, here we live. I never am in good spirits — often in very bad; and Hunt's p",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0573, INDENTED_NEW_PARA): Line 1 'Well, here we live.' is visibly first-line indented despite flush-right end on p.74."
+    },
+    {
+      "correction_id": "para-break-pair_0575-p0112-b0001",
+      "page_number": 112,
+      "block_id": "p0112-b0001",
+      "anchor_text": "He was done up by some alliance, I believe, with Ali Pacha and has taken refuge ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0575, INDENTED_NEW_PARA): Line 1 'He' is clearly indented relative to line 2 'believe,'; p.111 ends noticeably short of right margin above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_1060-p0129-b0001",
+      "page_number": 129,
+      "block_id": "p0129-b0001",
+      "anchor_text": "But lo and behold! I found myself famous. Frankenstein had prodigious success as",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1060, INDENTED_NEW_PARA): Line 1 'But lo and behold!...' is visibly first-line indented relative to line 2, although p.128 ended flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0576-p0155-b0001",
+      "page_number": 155,
+      "block_id": "p0155-b0001",
+      "anchor_text": "Poor Pierino is now in London, Non fosse male questo paese, he says, se vi vedes",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0576, INDENTED_NEW_PARA): Line 1 ('Poor Pierino...') is clearly indented relative to line 2 ('fosse male')."
+    },
+    {
+      "correction_id": "para-break-pair_0577-p0164-b0001",
+      "page_number": 164,
+      "block_id": "p0164-b0001",
+      "anchor_text": "I forget whether such things are recorded by “Galignani,” or, if recorded, wheth",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0577, INDENTED_NEW_PARA): Line 1 'I forget whether...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0578-p0166-b0001",
+      "page_number": 166,
+      "block_id": "p0166-b0001",
+      "anchor_text": "I suppose you will receive with these letters Bessy's new book, which she has do",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0578, INDENTED_NEW_PARA): Line 1 'I suppose you will' is visibly first-line indented; p.165 ends with short line 'little girl.'"
+    },
+    {
+      "correction_id": "para-break-pair_0579-p0194-b0001",
+      "page_number": 194,
+      "block_id": "p0194-b0001",
+      "anchor_text": "God grant a happier and a better day is near! Percy — my all-in-all — will, I tr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0579, INDENTED_NEW_PARA): Line 1 'God grant...' is visibly indented; p.193 ends short (~82% width)."
+    }
+  ]
+}

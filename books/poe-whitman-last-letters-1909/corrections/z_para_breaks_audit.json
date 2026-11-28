@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "poe-whitman-last-letters-1909",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0674-p0053-b0003",
+      "page_number": 53,
+      "block_id": "p0053-b0003",
+      "anchor_text": "[The original letter contained in a P. S. a grateful acknowledgment of Mr. Wm. J",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0674, OTHER_BREAK): Separate bracketed editorial note ('[The original letter contained...') under 'Fourth Letter' heading on p.53 following end of Third Letter on p.52; also first-line indented."
+    },
+    {
+      "correction_id": "para-break-pair_0675-p0057-b0003",
+      "page_number": 57,
+      "block_id": "p0057-b0003",
+      "anchor_text": "You allude to your having been “tortured by reports which have all since been ex",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0675, INDENTED_NEW_PARA): Line 1 'You allude...' is visibly indented; p.56 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_1114-p0068-b0003",
+      "page_number": 68,
+      "block_id": "p0068-b0003",
+      "anchor_text": "Benjamin Allen: Notes for Eight Hundred and Eighteen Dollars. Weston A Fisher's ",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1114, OTHER_BREAK): Distinct schedule list_item 'Benjamin Allen: Notes for Eight Hundred and Eighteen Dollars.' on p.68 must NOT be merged into preceding 'Tallman and Bucklin's Note for Two thousand Dollars.' on p.67."
+    }
+  ]
+}

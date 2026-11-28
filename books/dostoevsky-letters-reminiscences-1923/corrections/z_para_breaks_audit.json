@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "dostoevsky-letters-reminiscences-1923",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0414-p0041-b0003",
+      "page_number": 41,
+      "block_id": "p0041-b0003",
+      "anchor_text": "The first part, in my opinion, is weak. But it seems to me there is still hope f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0414, INDENTED_NEW_PARA): Line 1 ('The first part...') is clearly indented relative to line 2 ('seems to me')."
+    },
+    {
+      "correction_id": "para-break-pair_0417-p0209-b0003",
+      "page_number": 209,
+      "block_id": "p0209-b0003",
+      "anchor_text": "But I believe I shall decide to remain here for certain. If only I could be sure",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0417, INDENTED_NEW_PARA): Line 1 'But I believe...' is visibly first-line indented (~94% width end on p.208)."
+    },
+    {
+      "correction_id": "para-break-pair_0419-p0281-b0003",
+      "page_number": 281,
+      "block_id": "p0281-b0003",
+      "anchor_text": "Will not Your Highness support this application? You knew and valued the decease",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0419, INDENTED_NEW_PARA): Line 1 'Will' is clearly indented relative to line 2 'tion ?'; p.280 ends with short line 'an interest.'."
+    }
+  ]
+}

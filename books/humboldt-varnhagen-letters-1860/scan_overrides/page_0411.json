@@ -1,0 +1,265 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 411,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.983357+00:00",
+  "notes": "pair_0254: set p0411-b0013.continues_to_next=false",
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column",
+      "two_column_index",
+      "bleed_through"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          430,
+          110,
+          970,
+          230
+        ],
+        "text": "<unclear>Humboldt's Letters.</unclear>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          1000,
+          170,
+          1000,
+          240
+        ],
+        "text": "<unclear>411</unclear>",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          230,
+          560,
+          1000,
+          640
+        ],
+        "text": "<sc>Alphabetical Index</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          385,
+          675,
+          995,
+          725
+        ],
+        "text": "OF PERSONS ALLUDED TO.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          80,
+          795,
+          1000,
+          905
+        ],
+        "text": "<i>The figures opposite the names refer to the numbers of the letters in\nwhich they are mentioned.</i>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "ornamental_break",
+        "bbox": [
+          595,
+          985,
+          785,
+          1000
+        ],
+        "text": "——o——",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          345,
+          1000,
+          395,
+          1000
+        ],
+        "text": "A.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          65,
+          1000,
+          670,
+          1000
+        ],
+        "text": "<sc>Aberdeen</sc>, Lord, 106.\nAlbert, Prince Consort, 124, 131, 132.\nAlembert, d', 143.\nAllan, 46.\nAlvensleben, 46, 61.\nAmerigo Vespucci, 36.\nAncillon, 22, 217.\nArago, Francis, 50, 68, 75, 76, 78, 153, 155, 157.\nArndt, E. M., 48.\nArnim, Achim von, 64.\nAssing, Ludmilla, 213, 214, 217, 222, 224, 225.\nAugustus, Prince of Prussia, 4, 87.\nAuguste, Princess, 22.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          345,
+          1000,
+          395,
+          1000
+        ],
+        "text": "B.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          65,
+          1000,
+          670,
+          1000
+        ],
+        "text": "Baader, Francis, 145, 205.\nBalzac, 75, 83.\nBaudin, 128.\nBauer, Bruno, 60, 66, 94.\nBaumgarten, 42.\nBavaria, Crown Prince of, 123.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          700,
+          1000,
+          1000,
+          1000
+        ],
+        "text": "Belgium, King of, 48.\nBettina, 43, 48, 51, 52, 63, 71, 75, 88, 120, 133, 144, 162, 178.\nBessel, 48, 111.\nBeyme, 168.\nBeust, 175.\nBeuth, 11.\nBigelow, John, 192.\nBodelschwingh, von, 106, 107, 116\nBollmann, 19.\nBopp, 48.\nBresson, 22, 75, 76, 78.\nBrown, R., 76, 84.\nBrunel, 75, 76.\nBuch, Leopold von, 31, 41, 150.\nBuchanan, James, 176, 208.\nBuelow, von, 8, 48, 49, 61, 65, 69, 70, 71, 72, 97, 101, 103, 106, 111.\nBugeaud, Marshal, 27.\nBunsen, 11, 61, 68, 75, 159, 168.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          980,
+          1000,
+          1000,
+          1000
+        ],
+        "text": "C.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          700,
+          1000,
+          1000,
+          1000
+        ],
+        "text": "Cados, 80.\nCanino, Princess, 116.\nCanitz, von, 61, 74, 75, 126, 134.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

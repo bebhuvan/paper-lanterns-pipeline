@@ -1,0 +1,78 @@
+{
+  "version": "correction-v2",
+  "book_id": "nietzsche-wagner-1921",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0590-p0059-b0002",
+      "page_number": 59,
+      "block_id": "p0059-b0002",
+      "anchor_text": "“Your lectures to the ‘mothers’ * made me shudder. But you can console yourself ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0590, INDENTED_NEW_PARA): Line 1 '\"Your lectures' is visibly first-line indented; p.58 final line reaches ~92% width (~4 chars shy of right margin)."
+    },
+    {
+      "correction_id": "para-break-pair_1063-p0096-b0002",
+      "page_number": 96,
+      "block_id": "p0096-b0002",
+      "anchor_text": "“Indeed it was by the aid of this study that I am enabled to grasp your argument",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1063, INDENTED_NEW_PARA): Line 1 '\"Indeed it was by the aid...' is visibly first-line indented relative to line 2 with new opening paragraph quote; p.95 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_1064-p0143-b0002",
+      "page_number": 143,
+      "block_id": "p0143-b0002",
+      "anchor_text": "“The third movement is a moment snatched from passion in its highest flights. It",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1064, INDENTED_NEW_PARA): Line 1 '“The third movement...' is visibly first-line indented relative to lines 2-6 'in its highest...' (matching '“And then...' below); p.142 ends short at 'and yet mournfully.'."
+    },
+    {
+      "correction_id": "para-break-pair_1066-p0180-b0002",
+      "page_number": 180,
+      "block_id": "p0180-b0002",
+      "anchor_text": "“Let the Society offer an entire Patron's Certificate as a prize, the money for ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1066, INDENTED_NEW_PARA): Line 1 '\"Let the Society offer...' is visibly first-line indented relative to line 2 with new opening paragraph quote; p.179 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_1068-p0284-b0002",
+      "page_number": 284,
+      "block_id": "p0284-b0002",
+      "anchor_text": "“I, myself, stand midway between those deficient in perception and the inarticul",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1068, INDENTED_NEW_PARA): p.283 'personal experiences.' reaches right margin, but p.284 line 1 '“I, myself, stand midway...' is visibly first-line indented relative to line 2 'ception' and opens a new multi-paragraph quoted paragraph."
+    },
+    {
+      "correction_id": "para-break-pair_0790-p0287-b0002",
+      "page_number": 287,
+      "block_id": "p0287-b0002",
+      "anchor_text": "“Unfortunately, I have reached the point where I am only able to rescue myself f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0790, INDENTED_NEW_PARA): p.286 ends short (~52% width); line 1 on p.287 ('“Unfortunately, I have...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0593-p0325-b0002",
+      "page_number": 325,
+      "block_id": "p0325-b0002",
+      "anchor_text": "“I will restore to mankind that repose without which no culture can grow and exi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0593, INDENTED_NEW_PARA): Line 1 '\"I will' is clearly indented relative to line 2 'culture' (opening a new quotation after p.324 closed with 'ended.\"'); p.324 final line reaches ~94% width."
+    }
+  ]
+}

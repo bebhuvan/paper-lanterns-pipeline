@@ -1,0 +1,288 @@
+{
+  "version": "correction-v2",
+  "book_id": "hugo-letters-vol1-1896",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0463-p0028-b0003",
+      "page_number": 28,
+      "block_id": "p0028-b0003",
+      "anchor_text": "Our Uncle Francis has been spending a few days here with his wife, and this has ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0463, INDENTED_NEW_PARA): Line 1 'Our Uncle Francis...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0995-p0029-b0003",
+      "page_number": 29,
+      "block_id": "p0029-b0003",
+      "anchor_text": "The patients in M. Esquirol's establishment have the greatest attention paid the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0995, INDENTED_NEW_PARA): Line 1 'The patients in M. Esquirol's...' is visibly first-line indented relative to line 2+ 'greatest attention...'; p.28 ends short (~66% width) at 'him so well.'."
+    },
+    {
+      "correction_id": "para-break-pair_0464-p0033-b0003",
+      "page_number": 33,
+      "block_id": "p0033-b0003",
+      "anchor_text": "These details break my heart, dear papa, and I need all my joy at the thought of",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0464, INDENTED_NEW_PARA): Line 1 'These details break' is visibly first-line indented; p.32 final line ends short (~82% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0465-p0041-b0003",
+      "page_number": 41,
+      "block_id": "p0041-b0003",
+      "anchor_text": "We hope that his new diet continues to agree with the poor little lamb. Paul tol",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0465, INDENTED_NEW_PARA): Line 1 'We hope...' is visibly indented; p.40 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0466-p0045-b0003",
+      "page_number": 45,
+      "block_id": "p0045-b0003",
+      "anchor_text": "Farewell, dear papa; Adèle and I send you our best love, and the same to your go",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0466, INDENTED_NEW_PARA): p.44 ends short ('for six months.'); line 1 on p.45 ('Farewell, dear papa...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0467-p0049-b0003",
+      "page_number": 49,
+      "block_id": "p0049-b0003",
+      "anchor_text": "Farewell, my good father. I have only time to close this letter and to send you ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0467, INDENTED_NEW_PARA): Line 1 'Farewell,' is clearly indented relative to line 2 'this'; p.48 ends with short line 'to the King.'."
+    },
+    {
+      "correction_id": "para-break-pair_0468-p0053-b0003",
+      "page_number": 53,
+      "block_id": "p0053-b0003",
+      "anchor_text": "It is unfortunately impossible for me to do anything for the professor whose let",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0468, INDENTED_NEW_PARA): Line 1 ('It is unfortunately...') is clearly indented relative to line 2 ('for the professor')."
+    },
+    {
+      "correction_id": "para-break-pair_0469-p0058-b0003",
+      "page_number": 58,
+      "block_id": "p0058-b0003",
+      "anchor_text": "Paul ought to have received a letter from me to-day, the first I have written fr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0469, INDENTED_NEW_PARA): Line 1 'Paul ought to...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0470-p0071-b0003",
+      "page_number": 71,
+      "block_id": "p0071-b0003",
+      "anchor_text": "Farewell; a thousand caresses to you and my Didine; tell her from me she must no",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0470, INDENTED_NEW_PARA): Line 1 'Farewell ; a thousand caresses' is visibly first-line indented; p.70 ends with short line 'find an angel like you ?'"
+    },
+    {
+      "correction_id": "para-break-pair_0471-p0094-b0003",
+      "page_number": 94,
+      "block_id": "p0094-b0003",
+      "anchor_text": "I should have long ago had to reproach myself for not having responded to all yo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0471, INDENTED_NEW_PARA): Line 1 'I should have...' is visibly indented; p.93 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0472-p0106-b0003",
+      "page_number": 106,
+      "block_id": "p0106-b0003",
+      "anchor_text": "Farewell, my dear, good friend. Soumet was delighted with your note. But he is g",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0472, INDENTED_NEW_PARA): p.105 ends short (~81% width); line 1 on p.106 ('Farewell, my dear...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0999-p0120-b0003",
+      "page_number": 120,
+      "block_id": "p0120-b0003",
+      "anchor_text": "This is the explanation which I am prepared to concede to our old friend. I regr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0999, INDENTED_NEW_PARA): p.119 'pleasantly in the Journal des Débats.' ends short (~70% width); p.120 line 1 'This is the explanation...' is visibly first-line indented relative to line 2 'cede to our old friend.'."
+    },
+    {
+      "correction_id": "para-break-pair_1000-p0122-b0003",
+      "page_number": 122,
+      "block_id": "p0122-b0003",
+      "anchor_text": "And by the way, why should you not write the book, for instance, of which you gi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1000, INDENTED_NEW_PARA): Line 1 'And by the way...' is visibly first-line indented relative to line 2, although p.121 ended flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0473-p0133-b0003",
+      "page_number": 133,
+      "block_id": "p0133-b0003",
+      "anchor_text": "Farewell! farewell. Paul complains of the rarity of your letters. He is right, t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0473, INDENTED_NEW_PARA): Line 1 'Farewell!' is clearly indented relative to line 2 'your'; p.132 ends with short line (~34%)."
+    },
+    {
+      "correction_id": "para-break-pair_0474-p0136-b0002",
+      "page_number": 136,
+      "block_id": "p0136-b0002",
+      "anchor_text": "I have seen the poor portrait which you mention; it seems to me that I am flatte",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0474, INDENTED_NEW_PARA): Line 1 ('I have seen...') is clearly indented relative to line 2 ('it seems')."
+    },
+    {
+      "correction_id": "para-break-pair_0476-p0155-b0003",
+      "page_number": 155,
+      "block_id": "p0155-b0003",
+      "anchor_text": "We are now back here, my dear friend, satisfied but uneasy; thinking, however, o",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0476, INDENTED_NEW_PARA): Line 1 'We are now back here' is visibly first-line indented; p.154 final line reaches ~94% width."
+    },
+    {
+      "correction_id": "para-break-pair_0478-p0171-b0003",
+      "page_number": 171,
+      "block_id": "p0171-b0003",
+      "anchor_text": "I must also ask your pardon on my own account for having taken the liberty of se",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0478, INDENTED_NEW_PARA): p.170 ends very short ('them.'); line 1 on p.171 ('I must also ask...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0479-p0175-b0003",
+      "page_number": 175,
+      "block_id": "p0175-b0003",
+      "anchor_text": "My own loyalty, in fact, imposes on me the duty of leaving no slur on yours. My ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0479, INDENTED_NEW_PARA): Line 1 'My' is clearly indented relative to line 2 'leaving'; p.174 ends with single-word line 'protest.'."
+    },
+    {
+      "correction_id": "para-break-pair_0480-p0176-b0003",
+      "page_number": 176,
+      "block_id": "p0176-b0003",
+      "anchor_text": "You will receive with this note your copy of Le roi s’amuse and of Notre-Dame de",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0480, INDENTED_NEW_PARA): Line 1 ('You will receive...') is clearly indented relative to line 2 ('s’amuse')."
+    },
+    {
+      "correction_id": "para-break-pair_0481-p0185-b0003",
+      "page_number": 185,
+      "block_id": "p0185-b0003",
+      "anchor_text": "I do not write more about it, because on this occasion it is not I who owe you a",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0481, INDENTED_NEW_PARA): Line 1 'I do not write...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0781-p0195-b0003",
+      "page_number": 195,
+      "block_id": "p0195-b0003",
+      "anchor_text": "While you are thus rushing from one new sensation to another, one day is like an",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0781, INDENTED_NEW_PARA): Line 1 'While you are thus...' is visibly first-line indented relative to line 2; p.194 ends flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0482-p0215-b0003",
+      "page_number": 215,
+      "block_id": "p0215-b0003",
+      "anchor_text": "It is indeed a sad, but at the same time a fine subject for a poem, all this fol",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0482, INDENTED_NEW_PARA): Line 1 'It is indeed a sad' is visibly first-line indented; p.214 ends with short line 'a fifth.'"
+    },
+    {
+      "correction_id": "para-break-pair_1004-p0234-b0003",
+      "page_number": 234,
+      "block_id": "p0234-b0003",
+      "anchor_text": "Write to me as often as you can, my little pet. I have no doubt I shall often ne",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1004, INDENTED_NEW_PARA): Line 1 'Write to me as often...' is visibly first-line indented relative to line 2 'have no doubt...'; p.233 ends short at 'own child.'."
+    },
+    {
+      "correction_id": "para-break-pair_0483-p0237-b0003",
+      "page_number": 237,
+      "block_id": "p0237-b0003",
+      "anchor_text": "Good-by. Think of your daddy, my beloved little daughter. And write to me.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0483, INDENTED_NEW_PARA): Line 1 'Good-by. Think...' is visibly first-line indented (~93% width end on p.236)."
+    },
+    {
+      "correction_id": "para-break-pair_0484-p0275-b0003",
+      "page_number": 275,
+      "block_id": "p0275-b0003",
+      "anchor_text": "I hope, dear sir, that you will continue to treat me with the kindliness of whic",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0484, INDENTED_NEW_PARA): p.274 ends short (~47% width); line 1 on p.275 ('I hope, dear sir...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0485-p0279-b0003",
+      "page_number": 279,
+      "block_id": "p0279-b0003",
+      "anchor_text": "Farewell, my dear friend ; I have sufficient confidence in your indulgence to se",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0485, INDENTED_NEW_PARA): Line 1 'Farewell,' is clearly indented relative to line 2 'in your'; p.278 ends with short line (~71%)."
+    },
+    {
+      "correction_id": "para-break-pair_0486-p0280-b0003",
+      "page_number": 280,
+      "block_id": "p0280-b0003",
+      "anchor_text": "I am aware that M. de Rességuier has been in Paris for four or five days; he cam",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0486, INDENTED_NEW_PARA): Line 1 ('I am aware...') is clearly indented relative to line 2 ('for four or five days')."
+    },
+    {
+      "correction_id": "para-break-pair_1005-p0286-b0003",
+      "page_number": 286,
+      "block_id": "p0286-b0003",
+      "anchor_text": "I beg you to accept the assurance of the profound respect with which I have the ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1005, INDENTED_NEW_PARA): p.285 'to No. 18 Rue des Petits Augustins.' ends short (~65% width); p.286 line 1 'I beg you to accept...' is visibly first-line indented relative to line 2 'respect with which'."
+    }
+  ]
+}

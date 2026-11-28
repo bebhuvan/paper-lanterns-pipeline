@@ -1,0 +1,98 @@
+{
+  "version": "correction-v2",
+  "book_id": "pliny-letters-vol2-1915",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0663-p0033-b0002",
+      "page_number": 33,
+      "block_id": "p0033-b0002",
+      "anchor_text": "I regret your immersion in business, as it prevents your devoting yourself to le",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0663, INDENTED_NEW_PARA): Line 1 'I regret your immersion...' is visibly first-line indented despite flush-right end on p.31."
+    },
+    {
+      "correction_id": "para-break-pair_0664-p0037-b0002",
+      "page_number": 37,
+      "block_id": "p0037-b0002",
+      "anchor_text": "I know your main bent at present is towards forensic oratory; but I would not fo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0664, INDENTED_NEW_PARA): p.35 ends short (~80% width); line 1 on p.37 ('I know your main bent...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0665-p0087-b0002",
+      "page_number": 87,
+      "block_id": "p0087-b0002",
+      "anchor_text": "This story I believe upon the affirmation of others; I can myself affirm to othe",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0665, INDENTED_NEW_PARA): Line 1 'This' is clearly indented relative to line 2 'others ;'; p.85 ends with short line (~53%)."
+    },
+    {
+      "correction_id": "para-break-pair_0666-p0095-b0002",
+      "page_number": 95,
+      "block_id": "p0095-b0002",
+      "anchor_text": "We served in the army together, and I had a nearer view of his character, than m",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0666, INDENTED_NEW_PARA): Line 1 ('We served in the army...') is clearly indented relative to line 2 ('nearer view')."
+    },
+    {
+      "correction_id": "para-break-pair_0667-p0097-b0002",
+      "page_number": 97,
+      "block_id": "p0097-b0002",
+      "anchor_text": "Receive then this worthy man, greatly desirous (believe me) of your friendship, ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0667, INDENTED_NEW_PARA): Line 1 'Receive then...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0668-p0147-b0002",
+      "page_number": 147,
+      "block_id": "p0147-b0002",
+      "anchor_text": "Permit me then, notwithstanding the point is determined, to go over it again as ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0668, INDENTED_NEW_PARA): Line 1 'Permit me then' is visibly first-line indented; p.145 ends with single-word line 'together.'"
+    },
+    {
+      "correction_id": "para-break-pair_0669-p0231-b0002",
+      "page_number": 231,
+      "block_id": "p0231-b0002",
+      "anchor_text": "Yet hardly could I name a man, who had performed such great achievements, so mod",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0669, INDENTED_NEW_PARA): Line 1 'Yet hardly...' is visibly indented; p.229 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_1111-p0235-b0002",
+      "page_number": 235,
+      "block_id": "p0235-b0002",
+      "anchor_text": "I know you are angry with him, and I know too, it is not without reason; but cle",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1111, INDENTED_NEW_PARA): Line 1 'I know you are angry...' is visibly first-line indented relative to line 2; p.233 ends short ('...sensible of his delinquency.')."
+    },
+    {
+      "correction_id": "para-break-pair_0671-p0395-b0002",
+      "page_number": 395,
+      "block_id": "p0395-b0002",
+      "anchor_text": "The Censors elect having desired my sentiments upon this point, I was of opinion",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0671, INDENTED_NEW_PARA): Line 1 'The' is clearly indented relative to line 2 'upon'; p.393 ends with short line (~67%) above footnote."
+    }
+  ]
+}

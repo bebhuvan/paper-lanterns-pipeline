@@ -1,0 +1,68 @@
+{
+  "version": "correction-v2",
+  "book_id": "bapu-mira-letters",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0006-p0081-b0001",
+      "page_number": 81,
+      "block_id": "p0081-b0001",
+      "anchor_text": "( Here I had to stop for the prayer. )",
+      "op": "set_alignment",
+      "replacement_alignment": "center",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0006, OTHER_BREAK): Centered parenthetical interruption note '( Here I had to stop for the prayer. )' before timestamp '4-15 p. m.'; distinct item, must not merge."
+    },
+    {
+      "correction_id": "para-break-pair_0007-p0097-b0001",
+      "page_number": 97,
+      "block_id": "p0097-b0001",
+      "anchor_text": "Surendra is making headway with his tannery. He is steadily gaining experience. ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0007, INDENTED_NEW_PARA): Line 1 'Surendra...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0014-p0191-b0001",
+      "page_number": 191,
+      "block_id": "p0191-b0001",
+      "anchor_text": ". . . We should learn the poor man’s art of living. I know that I am the greates",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0014, INDENTED_NEW_PARA): Line 1 '. . . We should' is visibly first-line indented matching 'We are all' and 'Whilst this' below; p.190 final line reaches ~94% width."
+    },
+    {
+      "correction_id": "para-break-pair_0015-p0237-b0001",
+      "page_number": 237,
+      "block_id": "p0237-b0001",
+      "anchor_text": "All my reading is suspended. Nothing but correspondence and interviews. Ba has g",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0015, INDENTED_NEW_PARA): Line 1 'All my reading...' is visibly indented; p.236 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0016-p0250-b0001",
+      "page_number": 250,
+      "block_id": "p0250-b0001",
+      "anchor_text": "If you are allowed to drop a p. c. to acknowledge this, and if it is delivered o",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0016, INDENTED_NEW_PARA): Line 1 on p.250 ('If you are allowed...') has clear first-line indent relative to line 2; p.249 ends near right margin (~94% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0019-p0374-b0001",
+      "page_number": 374,
+      "block_id": "p0374-b0001",
+      "anchor_text": "(6) Your answer about the arms found on the wayside is most tempting and perfect",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0019, INDENTED_NEW_PARA): Line 1 '(6) Your answer...' is visibly first-line indented numbered item following '(5)'; p.373 ends ~95% width."
+    }
+  ]
+}

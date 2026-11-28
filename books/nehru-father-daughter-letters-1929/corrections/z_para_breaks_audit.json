@@ -1,0 +1,18 @@
+{
+  "version": "correction-v2",
+  "book_id": "nehru-father-daughter-letters-1929",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0132-p0020-b0001",
+      "page_number": 20,
+      "block_id": "p0020-b0001",
+      "anchor_text": "As cities grew people learnt many beautiful arts. They also learnt how to write.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0132, INDENTED_NEW_PARA): Line 1 ('As cities grew...') is clearly indented relative to line 2 ('They also learnt')."
+    }
+  ]
+}

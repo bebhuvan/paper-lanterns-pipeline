@@ -1,0 +1,108 @@
+{
+  "version": "correction-v2",
+  "book_id": "pascal-provincial-letters-1847",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0279-p0184-b0003",
+      "page_number": 184,
+      "block_id": "p0184-b0003",
+      "anchor_text": "“ If you really feel such an interest in the matter,” he rejoined, “ I cannot re",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0279, INDENTED_NEW_PARA): Line 1 '\" If you really...' is visibly indented (new dialogue paragraph); p.183 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0280-p0190-b0003",
+      "page_number": 190,
+      "block_id": "p0190-b0003",
+      "anchor_text": "“ My Father,” said I, “ I give up, if it be indeed so ; but I can never believe ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0280, INDENTED_NEW_PARA): p.189 ends short (~45% width); line 1 on p.190 ('“ My Father,” said I...') has clear first-line indent (and starts a new dialogue turn)."
+    },
+    {
+      "correction_id": "para-break-pair_0281-p0236-b0003",
+      "page_number": 236,
+      "block_id": "p0236-b0003",
+      "anchor_text": "“ Well! my excellent Father,” I exclaimed, “I certainly did not know till now th",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0281, INDENTED_NEW_PARA): Line 1 '\" Well !' is clearly indented relative to line 2 'tainly'; p.235 ends with short line (~58%)."
+    },
+    {
+      "correction_id": "para-break-pair_0283-p0258-b0003",
+      "page_number": 258,
+      "block_id": "p0258-b0003",
+      "anchor_text": "“ Hear now the sentiments of Escobar, who condenses the several opinions of our ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0283, INDENTED_NEW_PARA): Line 1 '“ Hear now...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0284-p0284-b0003",
+      "page_number": 284,
+      "block_id": "p0284-b0003",
+      "anchor_text": "And truly, my Fathers, your case is one of more suspicion than my own. Little pr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0284, INDENTED_NEW_PARA): Line 1 'And truly, my Fathers' is visibly first-line indented; p.283 ends with short line 'to me.'"
+    },
+    {
+      "correction_id": "para-break-pair_0285-p0295-b0003",
+      "page_number": 295,
+      "block_id": "p0295-b0003",
+      "anchor_text": "You say nothing respecting the opinions of Valentia; and his doctrines, therefor",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0285, INDENTED_NEW_PARA): Line 1 'You say nothing...' is visibly indented; p.294 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0286-p0317-b0003",
+      "page_number": 317,
+      "block_id": "p0317-b0003",
+      "anchor_text": "The author of the Letters has thought fit to apply the doctrine of Valentia and ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0286, INDENTED_NEW_PARA): Line 1 on p.317 ('The author of the Letters...') has clear first-line indent relative to line 2; p.316 ends near right margin (~90% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0288-p0393-b0003",
+      "page_number": 393,
+      "block_id": "p0393-b0003",
+      "anchor_text": "Every one knows that the heresy of Geneva consists essentially, as you state you",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0288, INDENTED_NEW_PARA): Line 1 ('Every one knows...') is clearly indented relative to line 2 ('essentially,')."
+    },
+    {
+      "correction_id": "para-break-pair_0290-p0422-b0003",
+      "page_number": 422,
+      "block_id": "p0422-b0003",
+      "anchor_text": "There is, however, an important difference between the Jesuits and those opposed",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0290, INDENTED_NEW_PARA): Line 1 'There is, however' is visibly first-line indented; p.421 ends with short line 'acts of the whole.'"
+    },
+    {
+      "correction_id": "para-break-pair_0295-p0529-b0003",
+      "page_number": 529,
+      "block_id": "p0529-b0003",
+      "anchor_text": "“If, therefore, Madam, you would follow the rules of our faith—as I know indeed ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0295, INDENTED_NEW_PARA): Line 1 '“ If, therefore, Madam...' is visibly first-line indented relative to line 2; p.528 ends ~85% width."
+    }
+  ]
+}

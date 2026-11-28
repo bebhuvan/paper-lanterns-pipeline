@@ -1,0 +1,109 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 174,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:15.059376+00:00",
+  "notes": "pair_0739: set p0174-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "168",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          200,
+          40,
+          240,
+          60
+        ],
+        "text": "[L01] 168",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          500,
+          38,
+          640,
+          62
+        ],
+        "text": "[L01] SYNESIUS",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          70,
+          945,
+          530
+        ],
+        "text": "[L01] Assisted by God and led by you, they have gained the greatest and [L02] most glorious victories. The barbarians had scarcely shown them- [L03] selves when some were killed on the spot and others put to flight. [L04] They still patrol the heights, ever on the watch to drive back [L05] attacks of the enemy, like whelps springing out from the court- [L06] yard, that no wild beast may attack the flock. But we blush [L07] when we see these brave fellows weeping in the very midst of their [L08] strenuous service in our cause. It is not without sadness that [L09] I have read a letter which they have sent me, and I think that you [L10] also ought not to remain unmoved at their prayer. They make [L11] a request of you through me, and of the Emperor through you, [L12] which it were only fair that we ourselves should have made, even [L13] had they been silent, to wit, that their men should not be enrolled [L14] amongst the native units. They would be useless both to them- [L15] selves and to us if they were deprived of the Emperor's largesses, [L16] and if, moreover, they were deprived of their relays of horses and of [L17] their equipment, and of the pay which is due to troops on active [L18] service. I beg of you who were the bravest amongst these, not to [L19] allow your comrades-in-arms to enter an inferior rank, but to let [L20] them remain without loss of their honours, in the security of their [L21] former position.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          535,
+          945,
+          765
+        ],
+        "text": "[L01] This might well be, if our most kind Emperor should learn [L02] through your representation how useful they have been to Pentapolis. [L03] Make of the Emperor another request on my behalf in your letter, [L04] namely, to add one hundred and sixty of these soldiers to the forty [L05] that we have already ; for who would not admit that two hundred [L06] Unnigardae, with the aid of God, like unto these in heart and hand, [L07] and no less docile than brave, would suffice, when commanded by [L08] you, to bring the Ausurian war to an end for the Emperor? Ot [L09] what use are many levies and the annual cost of maintaining the [L10] troops here? For war we need hands, not a list of names.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          200,
+          790,
+          945,
+          850
+        ],
+        "text": "[L01] some of their bravest . . . you never lost a man, &c., &c. (Dalton's translation.) [L02] Dalton quotes a passage from Gregory of Tours confirming the above, only [L03] estimating the troops of Ecdicius as <i>ten</i> in number instead of eighteen.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

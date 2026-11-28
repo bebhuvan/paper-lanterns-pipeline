@@ -1,0 +1,187 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 68,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:15.040885+00:00",
+  "notes": "pair_1114: set p0068-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "48",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "archaic_orthography"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          190,
+          118,
+          222,
+          138
+        ],
+        "text": "48",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          368,
+          108,
+          696,
+          145
+        ],
+        "text": "Poe to Mrs. Whitman",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          190,
+          160,
+          880,
+          300
+        ],
+        "text": "Benjamin Allen: Notes for Eight Hundred and Eighteen Dollars.\nWeston A Fisher's Note for Fifteen Hundred Dollars.\nAll of which Notes are secured by the Mortgage of Real Estate.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          190,
+          310,
+          540,
+          400
+        ],
+        "text": "Signed this fifteenth day\nof December 1848 in presence of\nHenry Martin\nWilliam J. Pabodie",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          660,
+          350,
+          860,
+          400
+        ],
+        "text": "<sc>Anna Power</sc>\n<sc>Edgar A. Poe</sc>",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          540,
+          436,
+          850,
+          462
+        ],
+        "text": "<sc>Providence</sc>, <i>December</i> 15, 1848.",
+        "alignment": "right",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          190,
+          465,
+          880,
+          880
+        ],
+        "text": "We Sarah Helen Whitman and Susan Anna Power legatees named in the will of the within named Ruth Marsh and to whom such part of the principal or interest of the Estate of the said Ruth Marsh as shall remained undisposed of at the decease of our mother the within named Anna Power is given hereby unite in the preceding request of Anna Power that the whole of the Estate of the said Ruth Marsh now in his possession be transferred to her our said Mother for her own use. And in consideration of such conveyance to be made by him we hereby release him the said Charles F. Tillinghast from all claims and demands which we have or may have on account of the said Estate of the said Ruth Marsh.\nIn witness whereof we have hereto set our Hands and Seals this fifteenth day of December 1848.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          190,
+          925,
+          420,
+          980
+        ],
+        "text": "In presence of\nHenry Martin",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          530,
+          925,
+          860,
+          980
+        ],
+        "text": "Sarah H. Whitman [Seal]\nSusan Anna Power [Seal]",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

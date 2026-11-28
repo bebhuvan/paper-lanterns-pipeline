@@ -1,0 +1,80 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 134,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.882421+00:00",
+  "notes": "pair_0333: set p0134-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "108",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          155,
+          62,
+          203,
+          76
+        ],
+        "text": "108",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          387,
+          56,
+          763,
+          76
+        ],
+        "text": "JOHANNES BRAHMS",
+        "alignment": "center",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          155,
+          97,
+          963,
+          159
+        ],
+        "text": "I simply can’t understand why that third voice should push itself in. But forgive this possibly very impertinent criticism.",
+        "alignment": "left",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          155,
+          162,
+          964,
+          224
+        ],
+        "text": "Finally, let me thank you once more for giving me—<i>me</i>—these particular pieces. I cannot tell you how great a joy they are to me.",
+        "alignment": "indented",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          154,
+          227,
+          964,
+          882
+        ],
+        "text": "And now the ‘Hungarians’! I can well believe that they amuse you. Delicious as the earlier ones were, I hardly think you hit off the indescribable and unique character of a Hungarian band so miraculously then as now. This medley of twirls and grace-notes, this jingling, whistling, gurgling clatter, is all reproduced in such a way that the piano ceases to be a piano, and one is carried right away into the midst of the fiddlers. What a splendid selection you borrowed from them this time, and how much more you give back than you take! For instance, it is impossible to imagine—though I may be mistaken—that a melody like that E minor, Number 20, could ever have taken on such a perfect form, particularly in the second part, but for you. Your touch was the magic which gave life and freedom to so many of these melodies. What impresses me most of all in your performance, though, is that you are able out of these more or less hidden elements of beauty to make an artistic whole, and raise it to the highest level, without diminishing its primitive wildness and vigour. What was originally just noise is refined into a beautiful <i>fortissimo</i>, without ever degenerating into a civilized <i>fortissimo</i> either. The various rhythmical combinations at the end, which seem to have come to you so apropos, would only fit just there, and are amazingly effective—as, for example, the delightful basses in tumultuous Number 15. That one would be my favourite, anyway, if it were not",
+        "alignment": "indented",
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "epistolary_transition": "none"
+      }
+    ],
+    "page_orientation": "upright"
+  }
+}

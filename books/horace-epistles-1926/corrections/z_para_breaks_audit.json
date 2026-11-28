@@ -1,0 +1,18 @@
+{
+  "version": "correction-v2",
+  "book_id": "horace-epistles-1926",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0462-p0431-b0002",
+      "page_number": 431,
+      "block_id": "p0431-b0002",
+      "anchor_text": "We poets, I know, often behave foolishly. We are tactless, over-sensitive to cri",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0462, INDENTED_NEW_PARA): Line 1 ('We poets, I know...') is clearly indented relative to line 2 ('are tactless,')."
+    }
+  ]
+}

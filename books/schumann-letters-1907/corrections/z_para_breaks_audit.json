@@ -1,0 +1,48 @@
+{
+  "version": "correction-v2",
+  "book_id": "schumann-letters-1907",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0685-p0063-b0003",
+      "page_number": 63,
+      "block_id": "p0063-b0003",
+      "anchor_text": "Distance, which dulls the visual world, only renders the world of memory more di",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0685, INDENTED_NEW_PARA): Line 1 'Distance, which dulls...' is visibly first-line indented relative to line 2 (pencil mark in margin)."
+    },
+    {
+      "correction_id": "para-break-pair_1117-p0116-b0003",
+      "page_number": 116,
+      "block_id": "p0116-b0003",
+      "anchor_text": "For the present, be as amusing as possible, and write English letters to brighte",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1117, INDENTED_NEW_PARA): Line 1 'For the present, be as amusing...' is visibly first-line indented relative to line 2; p.115 ends short ('to ensure the victory.')."
+    },
+    {
+      "correction_id": "para-break-pair_1119-p0125-b0003",
+      "page_number": 125,
+      "block_id": "p0125-b0003",
+      "anchor_text": "Another thing that helped to drive me from Leipzig1 was Schunke’s illness ; its ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1119, INDENTED_NEW_PARA): p.124 'as I know only too well.' ends short (~47% width); p.125 line 1 'Another thing that helped...' is visibly first-line indented relative to line 2 'Leipzig1'."
+    },
+    {
+      "correction_id": "para-break-pair_0687-p0183-b0003",
+      "page_number": 183,
+      "block_id": "p0183-b0003",
+      "anchor_text": "Say nothing of this letter to anyone ; it might spoil everything. And do not for",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0687, INDENTED_NEW_PARA): Line 1 'Say nothing...' is visibly indented; p.182 ends short (~82% width)."
+    }
+  ]
+}

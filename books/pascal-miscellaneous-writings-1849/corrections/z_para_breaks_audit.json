@@ -1,0 +1,108 @@
+{
+  "version": "correction-v2",
+  "book_id": "pascal-miscellaneous-writings-1849",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0265-p0058-b0003",
+      "page_number": 58,
+      "block_id": "p0058-b0003",
+      "anchor_text": "These were my expressions; in which I thought there was nothing that could viola",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0265, INDENTED_NEW_PARA): Line 1 'These were my expressions...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0266-p0059-b0003",
+      "page_number": 59,
+      "block_id": "p0059-b0003",
+      "anchor_text": "Now let me particularly request you not to draw any unfavourable conclusions fro",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0266, INDENTED_NEW_PARA): Line 1 'Now let me particularly' is visibly first-line indented; p.58 final line ends short (~78% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0268-p0092-b0003",
+      "page_number": 92,
+      "block_id": "p0092-b0003",
+      "anchor_text": "I am much concerned at M. Laporte's * illness. Believe me, I respect him with al",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0268, INDENTED_NEW_PARA): p.91 ends short ('treat . . . . . . . †'); line 1 on p.92 ('I am much concerned...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0269-p0116-b0003",
+      "page_number": 116,
+      "block_id": "p0116-b0003",
+      "anchor_text": "These are the motives, Madam, which have led me to offer to Your Majesty this pr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0269, INDENTED_NEW_PARA): Line 1 'These' is clearly indented relative to line 2 'offer'; p.115 ends with short line 'my fealty.'."
+    },
+    {
+      "correction_id": "para-break-pair_0270-p0118-b0003",
+      "page_number": 118,
+      "block_id": "p0118-b0003",
+      "anchor_text": "The moral which I would venture to deduce from this digressive reference is this",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0270, INDENTED_NEW_PARA): Line 1 ('The moral which...') is clearly indented relative to line 2 ('reference is this'), resuming main prose after blockquote."
+    },
+    {
+      "correction_id": "para-break-pair_0273-p0360-b0003",
+      "page_number": 360,
+      "block_id": "p0360-b0003",
+      "anchor_text": "All may do their part and endeavour, that refinement of the intellect may keep p",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0273, OTHER_BREAK): lb_id is an inset verse blockquote line ('\" Clear spring...'); rb_id resumes flush-left main editorial prose after displayed verse and must NOT merge into blockquote."
+    },
+    {
+      "correction_id": "para-break-pair_0274-p0382-b0003",
+      "page_number": 382,
+      "block_id": "p0382-b0003",
+      "anchor_text": "+ “Nisi videritis signa, non creditis :” he blames them, not for not believing w",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0274, INDENTED_NEW_PARA): Line 1 on p.382 ('+ “Nisi videritis...') is visibly first-line indented relative to line 2 (and marked with '+' new-thought symbol)."
+    },
+    {
+      "correction_id": "para-break-pair_0275-p0403-b0003",
+      "page_number": 403,
+      "block_id": "p0403-b0003",
+      "anchor_text": "I am suspicious of their union, on account of their individual contrarieties. I ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0275, INDENTED_NEW_PARA): Line 1 'I am' is clearly indented relative to line 2 'individual' (separate Pascal fragment note); p.402 line ends short (~86%) above footnotes."
+    },
+    {
+      "correction_id": "para-break-pair_0276-p0407-b0003",
+      "page_number": 407,
+      "block_id": "p0407-b0003",
+      "anchor_text": "“ My good father,” I said, “your reasons are excellent !” “ Ah !” he replied, “ ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0276, INDENTED_NEW_PARA): Line 1 ('“My good father,”...') is clearly indented relative to line 2 ('lent !”')."
+    },
+    {
+      "correction_id": "para-break-pair_0277-p0428-b0003",
+      "page_number": 428,
+      "block_id": "p0428-b0003",
+      "anchor_text": "— Therefore it is that the shortest way to prevent heresies is to instruct men i",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0277, INDENTED_NEW_PARA): Line 1 '— Therefore it is...' is visibly first-line indented relative to line 2, starting a new Pensées fragment."
+    }
+  ]
+}

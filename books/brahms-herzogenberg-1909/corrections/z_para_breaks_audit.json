@@ -1,0 +1,78 @@
+{
+  "version": "correction-v2",
+  "book_id": "brahms-herzogenberg-1909",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0327-p0044-b0003",
+      "page_number": 44,
+      "block_id": "p0044-b0003",
+      "anchor_text": "If I were to tell how the drawing had been taken for a portrait of one of my dir",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0327, INDENTED_NEW_PARA): Line 1 'If I were...' is visibly indented; p.43 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0329-p0057-b0003",
+      "page_number": 57,
+      "block_id": "p0057-b0003",
+      "anchor_text": "You can imagine the respect with which your last letter inspired me. It was a tr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0329, INDENTED_NEW_PARA): Line 1 'You' is clearly indented relative to line 2 'letter'; p.56 ends with single-word line 'letter.'."
+    },
+    {
+      "correction_id": "para-break-pair_0330-p0099-b0003",
+      "page_number": 99,
+      "block_id": "p0099-b0003",
+      "anchor_text": "But I am letting my pen run away with me to-day. Many apologies ; it is too late",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0330, INDENTED_NEW_PARA): Line 1 ('But I am letting...') is clearly indented relative to line 2 ('Many apologies')."
+    },
+    {
+      "correction_id": "para-break-pair_0331-p0109-b0003",
+      "page_number": 109,
+      "block_id": "p0109-b0003",
+      "anchor_text": "I can strongly recommend him as a teacher. I send him everyone who comes my way,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0331, INDENTED_NEW_PARA): Line 1 'I can strongly recommend...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0333-p0134-b0003",
+      "page_number": 134,
+      "block_id": "p0134-b0003",
+      "anchor_text": "I simply can’t understand why that third voice should push itself in. But forgiv",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0333, OTHER_BREAK): Intervening inline musical staff (facsimile_plate) at bottom of p.133 separates lb_id from unindented post-illustration prose rb_id on p.134; must not merge across musical example."
+    },
+    {
+      "correction_id": "para-break-pair_0336-p0186-b0003",
+      "page_number": 186,
+      "block_id": "p0186-b0003",
+      "anchor_text": "51 Salzburgerstrasse.* Write that down now on a few envelopes, and send one occa",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0336, INDENTED_NEW_PARA): Line 1 ('51 Salzburgerstrasse.*...') is clearly indented relative to line 2 ('a few envelopes,')."
+    },
+    {
+      "correction_id": "para-break-pair_0344-p0370-b0003",
+      "page_number": 370,
+      "block_id": "p0370-b0003",
+      "anchor_text": "Do arrange accordingly, and permit yourselves this recreation and change at Stut",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0344, INDENTED_NEW_PARA): Line 1 'Do arrange accordingly' is visibly first-line indented; p.369 ends with short line 'been too shy to go before.'"
+    }
+  ]
+}

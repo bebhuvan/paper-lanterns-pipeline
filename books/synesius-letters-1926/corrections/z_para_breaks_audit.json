@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "synesius-letters-1926",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0738-p0145-b0003",
+      "page_number": 145,
+      "block_id": "p0145-b0003",
+      "anchor_text": "All men cannot do all things.1 Living by myself and communing with God through m",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0738, INDENTED_NEW_PARA): Line 1 ('All men cannot...') is clearly indented relative to line 2 ('with God')."
+    },
+    {
+      "correction_id": "para-break-pair_0739-p0174-b0003",
+      "page_number": 174,
+      "block_id": "p0174-b0003",
+      "anchor_text": "Assisted by God and led by you, they have gained the greatest and most glorious ",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0739, OTHER_BREAK): p.173 ends very short (~26% width: 'over a thousand.1'), proving a quad-filled paragraph break on p.173 even though compositor set 'Assisted by God...' flush left at top of p.174 (must NOT merge)."
+    },
+    {
+      "correction_id": "para-break-pair_0741-p0216-b0003",
+      "page_number": 216,
+      "block_id": "p0216-b0003",
+      "anchor_text": "As to the matter in which Diogenes is implicated, and for which he stands in nee",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0741, INDENTED_NEW_PARA): Line 1 'As to the matter...' is visibly indented; p.215 ends short."
+    }
+  ]
+}

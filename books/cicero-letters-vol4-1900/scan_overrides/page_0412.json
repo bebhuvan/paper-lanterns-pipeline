@@ -1,0 +1,757 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 412,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.918131+00:00",
+  "notes": "pair_0393: set p0412-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "360",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "two_column_index"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          150,
+          55,
+          215,
+          80
+        ],
+        "text": "360",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          415,
+          55,
+          710,
+          80
+        ],
+        "text": "CICERO'S LETTERS",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          170,
+          95,
+          545,
+          135
+        ],
+        "text": "344 ; iii. 248-249, 251-253, 296, 311, 327, 332 ; iv. 8, 12, 16, 45, 56, 66, 76.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          138,
+          545,
+          235
+        ],
+        "text": "Laodicea, in Phrygia, ii. 39, 43-44, 47, 55, 70-71, 86, 89, 101, 117, 119, 120, 125-126 ; 132-133, 138, 144, 146, 149, 150, 160, 181, 184, 236 ; iii. 149 ; iv. 279, 280, 306.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          240,
+          545,
+          262
+        ],
+        "text": "Largus, iii. 167-168.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          265,
+          545,
+          290
+        ],
+        "text": "Larinum, i. 254 ; ii. 243, 250.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          292,
+          545,
+          345
+        ],
+        "text": "Laterensis, Iuventius, i. 110, 123 ; ii. 74-75 ; iii. 204 ; iv. 224, 239, 258, 293.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          350,
+          545,
+          405
+        ],
+        "text": "Laterium, an estate of Q. Cicero near Arpinum, i. 234, 292-293, 305, 323 ; ii. 357.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          410,
+          545,
+          450
+        ],
+        "text": "Latin festival, the, i. 10, 220 ; ii. 115.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          455,
+          545,
+          480
+        ],
+        "text": "Latinus, iv. 303.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          482,
+          545,
+          507
+        ],
+        "text": "Laurentia, Acca, iv. 321.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          510,
+          545,
+          535
+        ],
+        "text": "Lavernium, ii. 230.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          538,
+          545,
+          700
+        ],
+        "text": "<i>Laws</i>, Cincian, i. 283 ; Cornelian, ii. 53, 55, 161 ; of Curio, ii. 145 ; Gabinian, i. 271 ; ii. 130, 152 ; Iulian, i. 110 ; ii. 25, 45, 181, 183 ; iii. 180, 338 ; iv. 70 ; Iunia Licinia, i. 281 ; Licinian, i. 97 ; ii. 22 ; Papian, i. 326 ; Pompeian, ii. 364 ; Scantinian, ii. 195, 197.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          705,
+          545,
+          745
+        ],
+        "text": "Lentuli, the, iii. 232. <i>See</i> Cornelius.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          750,
+          545,
+          775
+        ],
+        "text": "Lentulism, ii. 118.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          778,
+          545,
+          815
+        ],
+        "text": "Lentulus, Cicero's grandson, iii. 222, 224.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          820,
+          545,
+          860
+        ],
+        "text": "Leonides, a rhetor at Athens, iv. 32, 42, 72, 130.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          865,
+          545,
+          890
+        ],
+        "text": "Lepidus. <i>See</i> Æmilius.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          893,
+          545,
+          918
+        ],
+        "text": "Lepreon, in Arcadia, ii. 150.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          922,
+          545,
+          1000
+        ],
+        "text": "Lepta, Q., Cicero's <i>præfectus fabrum</i>, i. 269 ; ii. 46, 118, 143, 198, 210, 237, 283, 341, 348, 391 ; iii. 21, 180-181, 196-197, 302, 319, 320, 327 ; iv. 83, 90, 159.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          1000,
+          545,
+          1000
+        ],
+        "text": "Lesbos, ii. 331.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          1000,
+          545,
+          1000
+        ],
+        "text": "<i>Letters of Cicero collected</i>, iv. 102 ; different styles of, iii. 59.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          1000,
+          545,
+          1000
+        ],
+        "text": "<i>Letters of introduction with special mark</i>, i. 241.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          95,
+          975,
+          130
+        ],
+        "text": "Leucas, ii. 207-208, 210, 212.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          135,
+          975,
+          160
+        ],
+        "text": "Leucatas, ii. 20.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          163,
+          975,
+          188
+        ],
+        "text": "Leucopetra, iv. 111, 119.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          190,
+          975,
+          215
+        ],
+        "text": "Leuctra, battle of, ii. 146.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          218,
+          975,
+          265
+        ],
+        "text": "<i>Liberalia</i>, the (17th March), ii. 139 ; iv. 17.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          268,
+          975,
+          310
+        ],
+        "text": "Liberty, Hall of, i. 283 ; statue of, i. 190.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          313,
+          975,
+          338
+        ],
+        "text": "Libo. <i>See</i> Scribonius.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          341,
+          975,
+          385
+        ],
+        "text": "Licinia, half-sister of Cassius, i. 257.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          388,
+          975,
+          430
+        ],
+        "text": "<i>Licinia lex</i>, i. 97 ; ii. 22 ; <i>Licinia Iunia lex</i>, i. 281.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          433,
+          975,
+          540
+        ],
+        "text": "Licinius, house of, i. 216 ; a friend of Q. Cicero, i. 198 ; a kidnapper in Asia, i. 128 ; slave of Æsopus, i. 132.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          545,
+          975,
+          590
+        ],
+        "text": "Licinius Archias, A., of Antioch, i. 44.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          593,
+          975,
+          640
+        ],
+        "text": "Licinius Aristoteles, A., of Malta, iii. 368.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          643,
+          975,
+          695
+        ],
+        "text": "Licinius Calvus, C., orator and poet, i. 292 ; iii. 58-59, 330.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          698,
+          975,
+          745
+        ],
+        "text": "Licinius Crassus, L., the orator (Cos. <sc>b.c.</sc> 95), iii. 140 ; iv. 13.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          748,
+          975,
+          805
+        ],
+        "text": "Licinius Crassus Dives, P., a jurisconsult (Prætor <sc>b.c.</sc> 59), i. 123 ; ii. 7.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          580,
+          808,
+          975,
+          1000
+        ],
+        "text": "Licinius Crassus Dives, M. (Cos. <sc>b.c.</sc> 70 and 55), his wealth, i. 12, 88 ; compliments Cicero's consulship, 33-34 ; supports the <i>publicani</i>, 48 ; does not support Cicero against Clodius, 52 ; reconciled to Pompey, 69 ; speculation as to his consulship, 90 ; his surname Dives, 102 ; his envy of Pompey, 117 ; incited Pompey against Cicero, 119 ; Q. Cicero to apply to him for help, 151 ; his freedman visits Cicero in exile, 160-161 ; Cicero distrusts him, 170, 178 ; his suggestion as to the restoration of Ptolemy, 204 ; Clodius wishes him to go to Egypt, 214 ; supports C. Cato against Pompey, 215 ; visits Cæsar at Ravenna (<sc>b.c.</sc> 56), 313 ; Cicero escorts him home as consul (<sc>b.c.</sc> 55), 248-249 ; visits Pompey at Alba,",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

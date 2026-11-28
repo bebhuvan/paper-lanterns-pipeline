@@ -1,0 +1,58 @@
+{
+  "version": "correction-v2",
+  "book_id": "broughton-mahratta-1809",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0021-p0072-b0003",
+      "page_number": 72,
+      "block_id": "p0072-b0003",
+      "anchor_text": "In spite, however, of all his difficulties, the Muha Raj seldom loses his gaiety",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0021, INDENTED_NEW_PARA): Line 1 'In spite...' is visibly indented; p.71 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0022-p0120-b0003",
+      "page_number": 120,
+      "block_id": "p0120-b0003",
+      "anchor_text": "Such is the progress made by a powerful chieftain, during twenty-five days, in t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0022, INDENTED_NEW_PARA): Line 1 on p.120 ('Such is the progress...') has clear first-line indent relative to line 2; p.119 ends near right margin (~94% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0025-p0224-b0002",
+      "page_number": 224,
+      "block_id": "p0224-b0002",
+      "anchor_text": "A report has been circulated, which has afforded no small degree of alarm to the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0025, INDENTED_NEW_PARA): Line 1 'A report...' is visibly first-line indented relative to line 2; p.223 final line ~91% width."
+    },
+    {
+      "correction_id": "para-break-pair_0026-p0239-b0003",
+      "page_number": 239,
+      "block_id": "p0239-b0003",
+      "anchor_text": "The first instalment of the Jypoor contribution has at length been honestly paid",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0026, INDENTED_NEW_PARA): Line 1 'The first instalment' is visibly first-line indented; p.238 ends with short line 'had none herself.'"
+    },
+    {
+      "correction_id": "para-break-pair_0027-p0248-b0002",
+      "page_number": 248,
+      "block_id": "p0248-b0002",
+      "anchor_text": "The Mamma, as usual, has borne his share, both passively and actively, in the di",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0027, INDENTED_NEW_PARA): Line 1 'The Mamma...' is visibly indented; p.247 ends short."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "correction-v2",
+  "book_id": "hammurabi-letters-1900",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0993-p0213-b0003",
+      "page_number": 213,
+      "block_id": "p0213-b0003",
+      "anchor_text": "Rev. [ . . . . . . . . . . . . . ]\n[ . . . . ] an [ . . . ] ik [ . . . . ]\n[ . .",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0993, OTHER_BREAK): p.212 lb_id is a centered bracketed editorial note ('[Some lines are missing... Reverse.]', short centered line); p.213 rb_id starts the cuneiform transliteration block of the tablet Reverse ('REV. [ . . . ]'). Must not merge."
+    }
+  ]
+}

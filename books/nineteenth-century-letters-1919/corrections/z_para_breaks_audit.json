@@ -1,0 +1,138 @@
+{
+  "version": "correction-v2",
+  "book_id": "nineteenth-century-letters-1919",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_1069-p0045-b0002",
+      "page_number": 45,
+      "block_id": "p0045-b0002",
+      "anchor_text": "For ourselves, this last year, owing to my sister's dangerous illness, the effec",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1069, INDENTED_NEW_PARA): Line 1 'For ourselves, this last year...' is visibly first-line indented relative to line 2, although p.44 ended flush right."
+    },
+    {
+      "correction_id": "para-break-pair_1070-p0054-b0004",
+      "page_number": 54,
+      "block_id": "p0054-b0004",
+      "anchor_text": "The greatest of all human mysteries are the Westminster holidays. If you can get",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1070, INDENTED_NEW_PARA): Line 1 'The greatest of all...' is visibly first-line indented relative to lines 2-4 'minster holidays...'; p.53 ends short at 'in all particulars.'."
+    },
+    {
+      "correction_id": "para-break-pair_1071-p0056-b0002",
+      "page_number": 56,
+      "block_id": "p0056-b0002",
+      "anchor_text": "We were delighted with the hotel of Dessein, at Calais; eggs, butter, bread, cof",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1071, INDENTED_NEW_PARA): p.55 'alive.' ends short (~10% width); p.56 line 1 'We were delighted...' is visibly first-line indented relative to line 2 'eggs, butter'."
+    },
+    {
+      "correction_id": "para-break-pair_1072-p0135-b0002",
+      "page_number": 135,
+      "block_id": "p0135-b0002",
+      "anchor_text": "He must have been the least of his race. His little foots would have gone into t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1072, INDENTED_NEW_PARA): Line 1 'He must have been...' is visibly first-line indented relative to line 2; p.134 ends short ('...wore them to look taller.')."
+    },
+    {
+      "correction_id": "para-break-pair_0595-p0146-b0004",
+      "page_number": 146,
+      "block_id": "p0146-b0004",
+      "anchor_text": "If there is anything new in politics or literature in France, keep it till I see",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0595, INDENTED_NEW_PARA): Line 1 'If there is anything...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_1074-p0186-b0002",
+      "page_number": 186,
+      "block_id": "p0186-b0002",
+      "anchor_text": "I have sent for my daughter from Venice, and I ride daily, and walk in a Garden,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1074, INDENTED_NEW_PARA): p.185 'alone and unhappy.' ends short (~35% width); p.186 line 1 'I have sent for my daughter...' is visibly first-line indented relative to line 2 'daily, and walk'."
+    },
+    {
+      "correction_id": "para-break-pair_0596-p0198-b0002",
+      "page_number": 198,
+      "block_id": "p0198-b0002",
+      "anchor_text": "This, as near as I recollect, was the substance of what cool consideration can e",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0596, INDENTED_NEW_PARA): Line 1 'This, as near as I recollect' is visibly first-line indented; p.197 ends with short line 'the very next day.'"
+    },
+    {
+      "correction_id": "para-break-pair_1078-p0308-b0002",
+      "page_number": 308,
+      "block_id": "p0308-b0002",
+      "anchor_text": "The youngest is Allegra; which, you know, means merry; and she is the merriest l",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1078, INDENTED_NEW_PARA): Line 1 'The youngest is Allegra...' is visibly first-line indented relative to line 2; p.307 ends short ('and wears gray boots.')."
+    },
+    {
+      "correction_id": "para-break-pair_1080-p0398-b0002",
+      "page_number": 398,
+      "block_id": "p0398-b0002",
+      "anchor_text": "You know what the feeling is, after having written a letter, sealed it, and sent",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1080, INDENTED_NEW_PARA): p.397 'nected style, and become gradually rational.' ends short (~78% width); p.398 line 1 'You know what the feeling is...' is visibly first-line indented relative to line 2 'letter, sealed it'."
+    },
+    {
+      "correction_id": "para-break-pair_0599-p0400-b0004",
+      "page_number": 400,
+      "block_id": "p0400-b0004",
+      "anchor_text": "Freedom of opinion! Macready, if I had been born here and had written my books i",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0599, INDENTED_NEW_PARA): Line 1 'Freedom' is clearly indented relative to line 2 'here'; p.399 ends with single-word line 'suspicious.\"'."
+    },
+    {
+      "correction_id": "para-break-pair_0600-p0411-b0002",
+      "page_number": 411,
+      "block_id": "p0411-b0002",
+      "anchor_text": "Holland House has four-and-twenty youthful pages in it now—twelve for my lord, a",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0600, INDENTED_NEW_PARA): Line 1 ('Holland House...') is clearly indented relative to line 2 ('it now')."
+    },
+    {
+      "correction_id": "para-break-pair_0798-p0418-b0002",
+      "page_number": 418,
+      "block_id": "p0418-b0002",
+      "anchor_text": "Dolby (who sends a word of messages) found his wife much better than he expected",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0798, INDENTED_NEW_PARA): FALSE MERGE in both_true_term_upper: p.417 ends short (~83% width) and p.418 line 1 ('Dolby (who sends...') is clearly first-line indented relative to line 2 ('much better'), matching 'It is time' below."
+    },
+    {
+      "correction_id": "para-break-pair_1083-p0515-b0002",
+      "page_number": 515,
+      "block_id": "p0515-b0002",
+      "anchor_text": "Pardon me if I do not correspond regularly. I am compelled to shun writing as mu",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1083, INDENTED_NEW_PARA): p.514 single-line indented paragraph 'My thanks are due to you for your articles on my works.' reaches right margin, and p.515 line 1 'Pardon me if I do not correspond regularly...' is visibly first-line indented relative to line 2 'compelled'."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": "correction-v2",
+  "book_id": "augustine-letters-vol1-1872",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0920-p0025-b0002",
+      "page_number": 25,
+      "block_id": "p0025-b0002",
+      "anchor_text": "Now here I used the word “ cupi:”1 will you tell me whether it should be “ cupi”",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0920, INDENTED_NEW_PARA): Line 1 'Now here I used...' is visibly first-line indented relative to line 2+ 'it should be...'; p.24 ends short at 'fear or desire.'."
+    },
+    {
+      "correction_id": "para-break-pair_0301-p0071-b0002",
+      "page_number": 71,
+      "block_id": "p0071-b0002",
+      "anchor_text": "8. It is a great matter not to exult in the honours and praises which come from ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0301, INDENTED_NEW_PARA): Line 1 '8. It is a great matter...' is visibly first-line indented relative to line 2 (numbered section 8)."
+    },
+    {
+      "correction_id": "para-break-pair_0304-p0154-b0004",
+      "page_number": 154,
+      "block_id": "p0154-b0004",
+      "anchor_text": "We warmly commend to you our brother Hilarinus, leading physician and magistrate",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0304, INDENTED_NEW_PARA): p.153 ends short (~83% width); line 1 on p.154 ('We warmly commend...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0305-p0211-b0002",
+      "page_number": 211,
+      "block_id": "p0211-b0002",
+      "anchor_text": "Chap. iii. 6. We rely, however, not so much on these documents as on the Holy Sc",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0305, INDENTED_NEW_PARA): Line 1 'CHAP. III. 6.' is clearly indented relative to line 2 'documents' (new numbered chapter/section); p.210 ends with short line (~66%)."
+    },
+    {
+      "correction_id": "para-break-pair_0307-p0277-b0002",
+      "page_number": 277,
+      "block_id": "p0277-b0002",
+      "anchor_text": "2. As I have sent you two letters already to which I have received no reply, I h",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0307, INDENTED_NEW_PARA): Line 1 '2. As I have sent...' is visibly first-line indented relative to line 2 (numbered section 2)."
+    },
+    {
+      "correction_id": "para-break-pair_0309-p0318-b0004",
+      "page_number": 318,
+      "block_id": "p0318-b0004",
+      "anchor_text": "2. Your imagination that you are separating yourselves, before the time of the h",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0309, INDENTED_NEW_PARA): Line 1 '2. Your imagination...' is visibly first-line indented (numbered section 2) despite flush-right end on p.317."
+    },
+    {
+      "correction_id": "para-break-pair_0310-p0324-b0003",
+      "page_number": 324,
+      "block_id": "p0324-b0003",
+      "anchor_text": "3. For when this case had long disquieted me, and I could find no way of convict",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0310, INDENTED_NEW_PARA): p.323 ends very short ('the other.'); line 1 on p.324 ('3. For when this case...') has clear first-line indent (starting numbered section 3)."
+    },
+    {
+      "correction_id": "para-break-pair_0312-p0385-b0002",
+      "page_number": 385,
+      "block_id": "p0385-b0002",
+      "anchor_text": "6. You have therefore no ground for complaint against us: nay more, the clemency",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0312, INDENTED_NEW_PARA): Line 1 ('6. You have therefore...') is clearly indented relative to line 2 ('nay more,'), starting numbered section 6."
+    }
+  ]
+}

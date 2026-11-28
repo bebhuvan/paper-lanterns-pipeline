@@ -1,0 +1,68 @@
+{
+  "version": "correction-v2",
+  "book_id": "adams-jefferson-correspondence-1925",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0228-p0013-b0002",
+      "page_number": 13,
+      "block_id": "p0013-b0002",
+      "anchor_text": "When they had folded and sealed their letters, they addressed each other by supe",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0228, INDENTED_NEW_PARA): Line 1 ('When they had folded...') is clearly indented relative to line 2 ('they addressed')."
+    },
+    {
+      "correction_id": "para-break-pair_0229-p0043-b0002",
+      "page_number": 43,
+      "block_id": "p0043-b0002",
+      "anchor_text": "“I am weary of contemplating nations from the lowest and most beastly degradatio",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0229, INDENTED_NEW_PARA): Line 1 '“I am weary...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0230-p0057-b0002",
+      "page_number": 57,
+      "block_id": "p0057-b0002",
+      "anchor_text": "“ ‘The same political parties, which now agitate the United States, have existed",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0230, INDENTED_NEW_PARA): Line 1 '\" ‘The same political parties' is visibly first-line indented matching '\"Aristotle wrote' below; p.56 ends with short line 'to begin. . . .'"
+    },
+    {
+      "correction_id": "para-break-pair_0232-p0101-b0002",
+      "page_number": 101,
+      "block_id": "p0101-b0002",
+      "anchor_text": "“Despotical, monarchical, aristocratical, and democratical fury, have all been e",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0232, INDENTED_NEW_PARA): Line 1 on p.101 ('“Despotical...') has clear first-line indent relative to line 2; p.100 ends with ellipsis at right margin."
+    },
+    {
+      "correction_id": "para-break-pair_0234-p0149-b0002",
+      "page_number": 149,
+      "block_id": "p0149-b0002",
+      "anchor_text": "“The result of your fifty or sixty years of religious reading, in the four words",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0234, INDENTED_NEW_PARA): Line 1 ('“The result of your fifty...') is clearly indented relative to line 2 ('ligious reading,')."
+    },
+    {
+      "correction_id": "para-break-pair_0895-p0167-b0002",
+      "page_number": 167,
+      "block_id": "p0167-b0002",
+      "anchor_text": "“Our winter sets in a fortnight earlier than usual, and is pretty severe. I hope",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0895, INDENTED_NEW_PARA): Line 1 '\"Our winter sets in...' is visibly first-line indented relative to line 2 with a new opening paragraph quote, although p.166 ended flush right."
+    }
+  ]
+}

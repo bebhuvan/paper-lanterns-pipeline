@@ -1,0 +1,138 @@
+{
+  "version": "correction-v2",
+  "book_id": "seneca-epistles-vol1-1917",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0692-p0020-b0002",
+      "page_number": 20,
+      "block_id": "p0020-b0002",
+      "anchor_text": "The Epistles contain also, of course, the usual literary types which every Roman",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0692, INDENTED_NEW_PARA): Line 1 'The Epistles contain' is visibly first-line indented; p.19 ends with short line 'also analyzed and rebuked (XV.).'"
+    },
+    {
+      "correction_id": "para-break-pair_0693-p0037-b0002",
+      "page_number": 37,
+      "block_id": "p0037-b0002",
+      "anchor_text": "There is a class of men who communicate, to anyone whom they meet, matters which",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0693, INDENTED_NEW_PARA): Line 1 'There is a class...' is visibly indented; p.35 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0694-p0059-b0002",
+      "page_number": 59,
+      "block_id": "p0059-b0002",
+      "anchor_text": "But both courses are to be avoided; you should not copy the bad simply because t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0694, INDENTED_NEW_PARA): p.57 ends short (~73% width); line 1 on p.59 ('But both courses...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0695-p0063-b0002",
+      "page_number": 63,
+      "block_id": "p0063-b0002",
+      "anchor_text": "I point other men to the right path, which I have found late in life, when weari",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0695, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'found'; p.61 ends with short line 'to spread.'."
+    },
+    {
+      "correction_id": "para-break-pair_0696-p0127-b0002",
+      "page_number": 127,
+      "block_id": "p0127-b0002",
+      "anchor_text": "Fix a limit which you will not even desire to pass, should you have the power. A",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0696, INDENTED_NEW_PARA): Line 1 ('Fix a limit...') is clearly indented relative to line 2 ('pass,')."
+    },
+    {
+      "correction_id": "para-break-pair_0697-p0183-b0002",
+      "page_number": 183,
+      "block_id": "p0183-b0002",
+      "anchor_text": "A man has caught the message of wisdom, if he can die as free from care as he wa",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0697, INDENTED_NEW_PARA): Line 1 'A man has caught...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0698-p0209-b0002-s1",
+      "page_number": 209,
+      "block_id": "p0209-b0002-s1",
+      "anchor_text": "But do you yourself, as indeed you are doing, show me that you are stout-hearted",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0698, INDENTED_NEW_PARA): Line 1 'But do you yourself' is visibly first-line indented; p.207 ends with short line 'thing can be done.'"
+    },
+    {
+      "correction_id": "para-break-pair_0699-p0211-b0002",
+      "page_number": 211,
+      "block_id": "p0211-b0002",
+      "anchor_text": "You ought to make yourself of a different stamp from the multitude. Therefore, w",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0699, INDENTED_NEW_PARA): Line 1 'You ought to make...' is visibly first-line indented (~95% width end on p.209)."
+    },
+    {
+      "correction_id": "para-break-pair_0701-p0267-b0002",
+      "page_number": 267,
+      "block_id": "p0267-b0002",
+      "anchor_text": "“What else do you want of me, then?” you ask; “the will is still mine.” Well, th",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0701, INDENTED_NEW_PARA): Line 1 '\"What' is clearly indented relative to line 2 '\"the will'; p.265 ends with short line (~33%)."
+    },
+    {
+      "correction_id": "para-break-pair_0702-p0293-b0002",
+      "page_number": 293,
+      "block_id": "p0293-b0002",
+      "anchor_text": "“What then?” you say; “should not philosophy sometimes take a loftier tone?” Of ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0702, INDENTED_NEW_PARA): Line 1 ('“What then?”...') is clearly indented relative to line 2 ('sometimes')."
+    },
+    {
+      "correction_id": "para-break-pair_1130-p0323-b0002",
+      "page_number": 323,
+      "block_id": "p0323-b0002",
+      "anchor_text": "What, then? Shall you not rather transfer your efforts to making it clear to all",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1130, INDENTED_NEW_PARA): Line 1 'What, then?...' is visibly first-line indented relative to line 2+ 'efforts to making...' (matching 'But I must...' below); p.321 happens to end flush right at 'humdrum utilities.'."
+    },
+    {
+      "correction_id": "para-break-pair_0703-p0331-b0002",
+      "page_number": 331,
+      "block_id": "p0331-b0002",
+      "anchor_text": "But how many masters is he creating in these very men! I have seen standing in t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0703, INDENTED_NEW_PARA): Line 1 'But how many masters...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0704-p0405-b0002",
+      "page_number": 405,
+      "block_id": "p0405-b0002",
+      "anchor_text": "For the present, however, we are seeking the primary idea of genus, on which the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0704, INDENTED_NEW_PARA): Line 1 'For the present, however' is visibly first-line indented; p.403 ends with short line 'called species.'"
+    }
+  ]
+}

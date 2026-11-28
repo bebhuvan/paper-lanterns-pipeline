@@ -1,0 +1,48 @@
+{
+  "version": "correction-v2",
+  "book_id": "faraday-schoenbein-1899",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0899-p0170-b0002",
+      "page_number": 170,
+      "block_id": "p0170-b0002",
+      "anchor_text": "In entertaining the pleasing hopes of shaking very soon hands with you and payin",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0899, INDENTED_NEW_PARA): Line 1 'In entertaining the pleasing hopes...' is visibly first-line indented relative to lines 2-3 'hands with you...'; p.169 ends short at 'Royal Institution.'."
+    },
+    {
+      "correction_id": "para-break-pair_0237-p0238-b0002",
+      "page_number": 238,
+      "block_id": "p0238-b0002",
+      "anchor_text": "Pray transmit leisurely the volume laid by to Mr. Grove, who I think now and the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0237, INDENTED_NEW_PARA): Line 1 'Pray transmit...' is visibly indented; p.237 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0238-p0262-b0002",
+      "page_number": 262,
+      "block_id": "p0262-b0002",
+      "anchor_text": "I said we were in the country and I met lately here the Dr. Drew (that I believe",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0238, INDENTED_NEW_PARA): Line 1 on p.262 ('I said we were...') has clear first-line indent relative to line 2; p.261 ends near right margin (~94% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0239-p0343-b0002",
+      "page_number": 343,
+      "block_id": "p0343-b0002",
+      "anchor_text": "You seem to me to be leading a very gay life. Well, I am happy you have health, ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0239, INDENTED_NEW_PARA): Line 1 'You' is clearly indented relative to line 2 'I am happy'; p.342 ends with short line 'is a clumsy way.' above footnote."
+    }
+  ]
+}

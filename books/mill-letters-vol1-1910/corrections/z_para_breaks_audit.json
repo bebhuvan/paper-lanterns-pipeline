@@ -1,0 +1,88 @@
+{
+  "version": "correction-v2",
+  "book_id": "mill-letters-vol1-1910",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0256-p0099-b0004",
+      "page_number": 99,
+      "block_id": "p0099-b0004",
+      "anchor_text": "Though I am sick of politics myself, I do not despair of improvement that way; y",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0256, INDENTED_NEW_PARA): p.98 ends very short ('of view.'); line 1 on p.99 ('Though I am sick...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0257-p0119-b0004",
+      "page_number": 119,
+      "block_id": "p0119-b0004",
+      "anchor_text": "I am now reading very sedulously Voltaire's Correspondence: I never read it befo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0257, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'spondence :'; p.118 ends with short line (~46%)."
+    },
+    {
+      "correction_id": "para-break-pair_0806-p0164-b0004",
+      "page_number": 164,
+      "block_id": "p0164-b0004",
+      "anchor_text": "I agree entirely in the greater part of the views set forth in the first article",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0806, INDENTED_NEW_PARA): Line 1 'I agree entirely' is visibly first-line indented relative to 'in the first article' despite p.163 ending flush right (active false merge in both_true_term_upper)."
+    },
+    {
+      "correction_id": "para-break-pair_0258-p0178-b0004",
+      "page_number": 178,
+      "block_id": "p0178-b0004",
+      "anchor_text": "The preliminary remarks are very delightful reading, and I think they do as much",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0258, INDENTED_NEW_PARA): Line 1 ('The preliminary remarks...') is clearly indented relative to line 2 ('and I think')."
+    },
+    {
+      "correction_id": "para-break-pair_0259-p0206-b0004",
+      "page_number": 206,
+      "block_id": "p0206-b0004",
+      "anchor_text": "I am very glad to see you active, and on so important a subject. There is someth",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0259, INDENTED_NEW_PARA): Line 1 'I am very glad...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0260-p0292-b0003",
+      "page_number": 292,
+      "block_id": "p0292-b0003",
+      "anchor_text": "If I am asked what is the nature of this feeling, and whence it comes, I do not ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0260, INDENTED_NEW_PARA): Line 1 'If I am asked' is visibly first-line indented; p.291 final line ends short (~80% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0261-p0303-b0003",
+      "page_number": 303,
+      "block_id": "p0303-b0003",
+      "anchor_text": "I have made a few cursory remarks in the margin of your book, but what I have no",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0261, INDENTED_NEW_PARA): Line 1 'I have made...' is visibly indented; p.302 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0262-p0342-b0003",
+      "page_number": 342,
+      "block_id": "p0342-b0003",
+      "anchor_text": "Among the many lessons which have been impressed on me by what is now going on, ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0262, INDENTED_NEW_PARA): p.341 ends short ('when the tide turns.'); line 1 on p.342 ('Among the many lessons...') has clear first-line indent."
+    }
+  ]
+}

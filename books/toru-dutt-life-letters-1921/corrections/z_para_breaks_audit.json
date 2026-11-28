@@ -1,0 +1,158 @@
+{
+  "version": "correction-v2",
+  "book_id": "toru-dutt-life-letters-1921",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0188-p0048-b0002",
+      "page_number": 48,
+      "block_id": "p0048-b0002",
+      "anchor_text": "The roads were very muddy, and Mamma, Aru, Papa and myself walked a little, whic",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0188, INDENTED_NEW_PARA): Line 1 'The roads were' is visibly first-line indented; p.47 final line ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0189-p0077-b0003",
+      "page_number": 77,
+      "block_id": "p0077-b0003",
+      "anchor_text": "Il faut que je m’arrête ici, je ne veux plus empiéter sur votre temps. Comme M. ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0189, INDENTED_NEW_PARA): Line 1 'Il faut que...' is visibly indented; p.76 ends short (~81% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0190-p0092-b0003",
+      "page_number": 92,
+      "block_id": "p0092-b0003",
+      "anchor_text": "I was so glad to receive Miss A. L.'s photograph ; I will try and write a note t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0190, INDENTED_NEW_PARA): Line 1 on p.92 ('I was so glad...') has clear first-line indent relative to line 2; p.91 ends near right margin (~93% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0191-p0111-b0003",
+      "page_number": 111,
+      "block_id": "p0111-b0003",
+      "anchor_text": "I have not done any arithmetic lately. It is optional to me to do it or not, as ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0191, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'me'; p.110 ends with single-word line 'there.'."
+    },
+    {
+      "correction_id": "para-break-pair_0192-p0119-b0003",
+      "page_number": 119,
+      "block_id": "p0119-b0003",
+      "anchor_text": "The books we sent for from England have at last come to hand ; there are only tw",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0192, INDENTED_NEW_PARA): Line 1 ('The books we sent...') is clearly indented relative to line 2 ('there are only')."
+    },
+    {
+      "correction_id": "para-break-pair_0195-p0153-b0003",
+      "page_number": 153,
+      "block_id": "p0153-b0003",
+      "anchor_text": "The Christmas holidays will not begin till about the 18th. I do not think we sha",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0195, INDENTED_NEW_PARA): Line 1 'The Christmas holidays...' is visibly indented; p.152 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0197-p0189-b0003",
+      "page_number": 189,
+      "block_id": "p0189-b0003",
+      "anchor_text": "It is now 2 p.m., and the sun is at its height; it is quite dazzling to look on ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0197, INDENTED_NEW_PARA): Line 1 'It' is clearly indented relative to line 2 'dazzling'; p.188 ends with short line (~68%)."
+    },
+    {
+      "correction_id": "para-break-pair_0198-p0190-b0003",
+      "page_number": 190,
+      "block_id": "p0190-b0003",
+      "anchor_text": "Last night Papa and I, sitting out in the verandah, were expatiating on the calm",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0198, INDENTED_NEW_PARA): Line 1 ('Last night Papa and I...') is clearly indented relative to line 2 ('expatiating')."
+    },
+    {
+      "correction_id": "para-break-pair_0199-p0207-b0003",
+      "page_number": 207,
+      "block_id": "p0207-b0003",
+      "anchor_text": "The papers say that Lord Lytton will resign and return to England by the end of ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0199, INDENTED_NEW_PARA): Line 1 'The papers say...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0200-p0210-b0002",
+      "page_number": 210,
+      "block_id": "p0210-b0002",
+      "anchor_text": "Our bishopric seems to be going a-begging. Nobody apparently will take it. The R",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0200, INDENTED_NEW_PARA): Line 1 'Our bishopric' is visibly first-line indented; p.209 ends with short line 'there was the phao ’.'"
+    },
+    {
+      "correction_id": "para-break-pair_0201-p0225-b0003",
+      "page_number": 225,
+      "block_id": "p0225-b0003",
+      "anchor_text": "Give Mamma's and Papa's best regards to your father and mother, and mine too, of",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0201, INDENTED_NEW_PARA): Line 1 'Give Mamma\\'s...' is visibly indented; p.224 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0203-p0260-b0002",
+      "page_number": 260,
+      "block_id": "p0260-b0002",
+      "anchor_text": "I got a rather amusing packet by the post to-day, containing a small poem of som",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0203, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'a small'; p.259 ends with short line (~72%)."
+    },
+    {
+      "correction_id": "para-break-pair_0205-p0274-b0002",
+      "page_number": 274,
+      "block_id": "p0274-b0002",
+      "anchor_text": "A few nights ago I was bitten by a scorpion ; I was at that time very ill with m",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0205, INDENTED_NEW_PARA): Line 1 'A few nights ago...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0206-p0277-b0003",
+      "page_number": 277,
+      "block_id": "p0277-b0003",
+      "anchor_text": "I have four of your dear letters lying unanswered in my desk. Is it not shameful",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0206, INDENTED_NEW_PARA): Line 1 'I have four' is visibly first-line indented; p.276 ends with short line 'write to you.'"
+    },
+    {
+      "correction_id": "para-break-pair_0207-p0278-b0003",
+      "page_number": 278,
+      "block_id": "p0278-b0003",
+      "anchor_text": "René was a king and a great patron of the Troubadours ; you will find an account",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0207, INDENTED_NEW_PARA): Line 1 'René was a king...' is visibly indented; p.277 ends short."
+    }
+  ]
+}

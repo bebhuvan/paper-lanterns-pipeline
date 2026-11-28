@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "selected-english-letters-1914",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0690-p0083-b0003",
+      "page_number": 83,
+      "block_id": "p0083-b0003",
+      "anchor_text": "I have stated my purpose according to my view of official duty; and I intend no ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0690, INDENTED_NEW_PARA): Line 1 ('I have stated...') is clearly indented relative to line 2 ('official duty ;')."
+    },
+    {
+      "correction_id": "para-break-pair_0691-p0085-b0003",
+      "page_number": 85,
+      "block_id": "p0085-b0003",
+      "anchor_text": "Enough! But I have been forlorn and ailing and fastidious — but I am feeling a l",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0691, INDENTED_NEW_PARA): Line 1 'Enough! But I have...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

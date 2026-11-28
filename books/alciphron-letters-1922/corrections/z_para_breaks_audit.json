@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "alciphron-letters-1922",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0298-p0227-b0003",
+      "page_number": 227,
+      "block_id": "p0227-b0003",
+      "anchor_text": "It is a fine wonderful thing to see the Nile, men say. But would it not be fine ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0298, INDENTED_NEW_PARA): p.226 ends short (~58% width); line 1 on p.227 ('It is a fine...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0299-p0234-b0002",
+      "page_number": 234,
+      "block_id": "p0234-b0002",
+      "anchor_text": "As for your kings, if all the monarchs in the world send for you, I have more ki",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0299, INDENTED_NEW_PARA): Line 1 'As' is clearly indented relative to line 2 'world'; p.233 ends noticeably short (~83%)."
+    }
+  ]
+}

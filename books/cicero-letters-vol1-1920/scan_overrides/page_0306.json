@@ -1,0 +1,299 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 306,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.892472+00:00",
+  "notes": "pair_0355: set p0306-b0002.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "254",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          55,
+          52,
+          945,
+          72
+        ],
+        "text": "254 CICERO'S LETTERS B.C. 55, ÆT. 51",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          240,
+          92,
+          775,
+          112
+        ],
+        "text": "“ No bliss so great as knowing all that is.”",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          118,
+          945,
+          350
+        ],
+        "text": "Wherefore indulge my thirst for knowledge by telling what happened on the first and on the second day of the shows: what about the censors,<fnref>1</fnref> what about Appius,<fnref>2</fnref> what about that she-Appuleius of the people ?<fnref>3</fnref> Finally, pray write me word what you are doing yourself. For, to tell the truth, revolutions don't give me so much pleasure as a letter from you. I took no one out of town with me except Dionysius: yet I am in no fear of wanting conversation—so delightful do I find that youth. Pray give my book to Lucceius.<fnref>4</fnref> I send you the book of Demetrius of Magnesia,<fnref>5</fnref> that there may be a messenger on the spot to bring me back a letter from you.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          330,
+          410,
+          670,
+          450
+        ],
+        "text": "CXXIV (<sc>A IV, 12</sc>)",
+        "alignment": "center",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          270,
+          462,
+          730,
+          500
+        ],
+        "text": "TO ATTICUS (AT ROME)",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          390,
+          510,
+          610,
+          540
+        ],
+        "text": "<sc>Cumæ, April</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          548,
+          945,
+          698
+        ],
+        "text": "<sc>Egnatius</sc><fnref>6</fnref> is at Rome. But I spoke strongly to him at Antium about Halimetus's business. He assured me that he would speak seriously to Aquilius.<fnref>7</fnref> You will see the man therefore, if you please. I think I can scarcely be ready for Macro:<fnref>8</fnref> for I see that the auction at Larinum is on the Ides and the two days following. Pray forgive me for that, since you think so much of Macro. But, as you love me, dine",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          712,
+          945,
+          757
+        ],
+        "text": "See p. 250. Censors were elected this year, but the powers of the censorship had been much curtailed by a law of Clodius in <sc>b.c.</sc> 58.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          758,
+          945,
+          802
+        ],
+        "text": "Appius Claudius (brother of Clodius) was a candidate for the consulship of <sc>b.c.</sc> 54.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          803,
+          945,
+          848
+        ],
+        "text": "Clodius, a revolutionary, like Appuleius Saturninus. The feminine gender is an insult.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          849,
+          945,
+          893
+        ],
+        "text": "Either his poem “On his own Times,” or the notes of events which he had promised in Letter CVIII, p. 231.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          894,
+          945,
+          938
+        ],
+        "text": "A treatise on union (<i>περὶ ὁμονοίας</i>). The rhetorician Dionysius of Magnesia had been with Cicero during his tour in Asia.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          939,
+          945,
+          962
+        ],
+        "text": "L. Egnatius, who owed Q. Cicero money.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          963,
+          945,
+          1000
+        ],
+        "text": "C. Aquilius Gallus, Cicero's colleague in the prætorship, and a busy advocate. See p. 13.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "7",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          1000,
+          500,
+          1000
+        ],
+        "text": "Apparently a money-lender.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "8",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": "correction-v2",
+  "book_id": "tolstoy-essays-letters-1903",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0743-p0040-b0002",
+      "page_number": 40,
+      "block_id": "p0040-b0002",
+      "anchor_text": "‘If a man smokes opium or hashish, or intoxicates himself with wine till he fall",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0743, INDENTED_NEW_PARA): Line 1 ''If' is indented (under '8' of folio '28') relative to line 2 'himself' (flush left under '2' of '28'); p.39 final line is flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0744-p0050-b0003",
+      "page_number": 50,
+      "block_id": "p0050-b0003",
+      "anchor_text": "And in order that they may not behave so, it is necessary that this view of sex-",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0744, INDENTED_NEW_PARA): Line 1 ('And in order...') is clearly indented relative to line 2 ('necessary')."
+    },
+    {
+      "correction_id": "para-break-pair_0745-p0056-b0003",
+      "page_number": 56,
+      "block_id": "p0056-b0003",
+      "anchor_text": "In this lies the difference between Christ's teaching and all other religious te",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0745, INDENTED_NEW_PARA): Line 1 'In this lies...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0749-p0177-b0003",
+      "page_number": 177,
+      "block_id": "p0177-b0003",
+      "anchor_text": "About such deeds one cannot 'most humbly pray,' nor 'lay our petition at the foo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0749, INDENTED_NEW_PARA): Line 1 'About' is clearly indented relative to line 2 'nor'; p.176 ends with short line (~53%) above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_0750-p0209-b0002",
+      "page_number": 209,
+      "block_id": "p0209-b0002",
+      "anchor_text": "The other method is, in my opinion, even less effectual or rational. It is ineff",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0750, INDENTED_NEW_PARA): Line 1 ('The other method...') is clearly indented relative to line 2 ('tual or rational.')."
+    },
+    {
+      "correction_id": "para-break-pair_0751-p0269-b0003",
+      "page_number": 269,
+      "block_id": "p0269-b0003",
+      "anchor_text": "‘My neighbour in the ranks had his jaw broken by a bullet. The poor wretch went ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0751, INDENTED_NEW_PARA): Line 1 '‘My neighbour...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

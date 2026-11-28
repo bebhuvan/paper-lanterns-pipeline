@@ -1,0 +1,238 @@
+{
+  "version": "correction-v2",
+  "book_id": "literature-in-letters-1870",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_1039-p0038-b0004",
+      "page_number": 38,
+      "block_id": "p0038-b0004",
+      "anchor_text": "“ Ah ! ” said she, “ you remember what you said to me yesterday? What foresight!",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1039, INDENTED_NEW_PARA): Line 1 '\" Ah ! \" said she...' is visibly first-line indented relative to line 2; p.37 ends short ('...overwhelmed me with tears.')."
+    },
+    {
+      "correction_id": "para-break-pair_0544-p0052-b0004",
+      "page_number": 52,
+      "block_id": "p0052-b0004",
+      "anchor_text": "I have a good story to tell you of Lord Bath, whose name you have not heard very",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0544, INDENTED_NEW_PARA): p.51 ends short (~61% width); line 1 on p.52 ('I have a good story...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0545-p0084-b0003",
+      "page_number": 84,
+      "block_id": "p0084-b0003",
+      "anchor_text": "Public matters grow worse and worse. When they are at the worst they will mend t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0545, INDENTED_NEW_PARA): Line 1 'Public' is clearly indented relative to line 2 'the worst'; p.83 ends with short line (~77%)."
+    },
+    {
+      "correction_id": "para-break-pair_0546-p0112-b0004",
+      "page_number": 112,
+      "block_id": "p0112-b0004",
+      "anchor_text": "It is the way to subscribe for every thing here—to the library, etc.; and among ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0546, INDENTED_NEW_PARA): Line 1 ('It is the way...') is clearly indented relative to line 2 ('library, etc.')."
+    },
+    {
+      "correction_id": "para-break-pair_0547-p0140-b0004",
+      "page_number": 140,
+      "block_id": "p0140-b0004",
+      "anchor_text": "I was heartily tired, and posted to —— Park; there we had an excellent discourse",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0547, INDENTED_NEW_PARA): Line 1 'I was heartily tired...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0549-p0177-b0004",
+      "page_number": 177,
+      "block_id": "p0177-b0004",
+      "anchor_text": "I found a once much loved, and still much loved female, literally and truly, cas",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0549, INDENTED_NEW_PARA): Line 1 'I found...' is visibly indented; p.176 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0550-p0180-b0004",
+      "page_number": 180,
+      "block_id": "p0180-b0004",
+      "anchor_text": "On a summer's evening, about the time that nature puts on her sable to mourn the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0550, INDENTED_NEW_PARA): Line 1 on p.180 ('On a summer's evening...') has clear first-line indent relative to line 2; p.179 ends near right margin (~91% width)."
+    },
+    {
+      "correction_id": "para-break-pair_1042-p0204-b0003",
+      "page_number": 204,
+      "block_id": "p0204-b0003",
+      "anchor_text": "Wishing you a safe and agreeable passage, with a perfect restoration of your hea",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1042, INDENTED_NEW_PARA): Line 1 'Wishing you a safe...' is visibly first-line indented relative to line 2; p.203 ends short ('...malice and detraction.')."
+    },
+    {
+      "correction_id": "para-break-pair_0552-p0208-b0004",
+      "page_number": 208,
+      "block_id": "p0208-b0004",
+      "anchor_text": "Her information various. Her eye watchful in minutest observation of nature; and",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0552, OTHER_BREAK): lb_id (p0207-b0014) is an inset centered verse blockquote ('“Guilt was a thing impossible in her.”'); rb_id (p0208-b0004) resumes body prose flush-left after the verse quote and must NOT merge into the blockquote."
+    },
+    {
+      "correction_id": "para-break-pair_0554-p0262-b0004",
+      "page_number": 262,
+      "block_id": "p0262-b0004",
+      "anchor_text": "Old ——— is a trifle uglier than when I first arrived. He has periodical parties,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0554, INDENTED_NEW_PARA): Line 1 'Old ——— is a trifle' is visibly first-line indented; p.261 final line ends short (~81% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0555-p0286-b0004",
+      "page_number": 286,
+      "block_id": "p0286-b0004",
+      "anchor_text": "At the time the aqueduct was built, a large reservoir was made for its waste wat",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0555, INDENTED_NEW_PARA): Line 1 'At the time...' is visibly indented; p.285 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0556-p0327-b0004",
+      "page_number": 327,
+      "block_id": "p0327-b0004",
+      "anchor_text": "This I thought would delight your grace, and no man hath it but myself, and such",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0556, INDENTED_NEW_PARA): p.326 ends short (~56% width); line 1 on p.327 ('This I thought...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0558-p0336-b0004",
+      "page_number": 336,
+      "block_id": "p0336-b0004",
+      "anchor_text": "The Caledonian “Mercury” never calls them “the rebels,” but “the Highlanders.”",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0558, INDENTED_NEW_PARA): Line 1 ('The Caledonian...') is clearly indented relative to line 2 ('but “the Highlanders.”')."
+    },
+    {
+      "correction_id": "para-break-pair_0559-p0342-b0004",
+      "page_number": 342,
+      "block_id": "p0342-b0004",
+      "anchor_text": "Great intercession is made for the two Earls: Duke Hamilton, who has never been ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0559, INDENTED_NEW_PARA): Line 1 'Great intercession...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0562-p0410-b0004",
+      "page_number": 410,
+      "block_id": "p0410-b0004",
+      "anchor_text": "A recovery in my case, and at my age, is impossible; the kindest wish of my frie",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0562, INDENTED_NEW_PARA): p.409 ends short ('ted safe to me.'); line 1 on p.410 ('A recovery in my case...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0563-p0414-b0004",
+      "page_number": 414,
+      "block_id": "p0414-b0004",
+      "anchor_text": "I confess I cannot apprehend where lies the trifling in all this. It is the most",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0563, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'It is'; p.413 ends with short line (~57%) above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_0564-p0422-b0003",
+      "page_number": 422,
+      "block_id": "p0422-b0003",
+      "anchor_text": "When, upon some slight encouragement, I first visited your Lordship, I was overp",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0564, INDENTED_NEW_PARA): Line 1 ('When, upon some slight...') is clearly indented relative to line 2 ('Lordship,')."
+    },
+    {
+      "correction_id": "para-break-pair_1051-p0423-b0004",
+      "page_number": 423,
+      "block_id": "p0423-b0004",
+      "anchor_text": "Having carried on my work thus far with so little obligation to any favorer of l",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1051, INDENTED_NEW_PARA): Line 1 'Having carried on my work...' is visibly first-line indented relative to line 2, although p.422 ended flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0565-p0442-b0003",
+      "page_number": 442,
+      "block_id": "p0442-b0003",
+      "anchor_text": "“I only proposed it to make my peace with Mr. Burke,” said Sir Joshua, passively",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0565, INDENTED_NEW_PARA): Line 1 '“ I only proposed...' is visibly first-line indented relative to line 2 (new dialogue paragraph)."
+    },
+    {
+      "correction_id": "para-break-pair_0566-p0449-b0004",
+      "page_number": 449,
+      "block_id": "p0449-b0004",
+      "anchor_text": "Would you believe it, my daddy, everybody now—myself and my father excepted—turn",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0566, INDENTED_NEW_PARA): Line 1 'Would you believe it' is visibly first-line indented; p.448 ends with short line 'for by a man.”'"
+    },
+    {
+      "correction_id": "para-break-pair_0567-p0461-b0004",
+      "page_number": 461,
+      "block_id": "p0461-b0004",
+      "anchor_text": "I pray you to accept, in addition, assurances of the sincere esteem and respect ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0567, INDENTED_NEW_PARA): Line 1 'I pray you...' is visibly indented; p.460 ends short (~84% width)."
+    },
+    {
+      "correction_id": "para-break-pair_1054-p0503-b0004",
+      "page_number": 503,
+      "block_id": "p0503-b0004",
+      "anchor_text": "Please to remember me affectionately and respectfully to your cousin, and all in",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1054, INDENTED_NEW_PARA): Line 1 'Please to remember me...' is visibly first-line indented relative to line 2; p.502 ends short ('...at least a twelvemonth.')."
+    },
+    {
+      "correction_id": "para-break-pair_0568-p0514-b0004",
+      "page_number": 514,
+      "block_id": "p0514-b0004",
+      "anchor_text": "The luxuries of the great, as to personal comfort, might be dispensed with; but,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0568, INDENTED_NEW_PARA): p.513 ends very short ('wisdom?'); line 1 on p.514 ('The luxuries...') has clear first-line indent."
+    }
+  ]
+}

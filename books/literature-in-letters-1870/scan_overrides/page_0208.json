@@ -1,0 +1,244 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 208,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.993474+00:00",
+  "notes": "pair_0552: set p0208-b0004.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "186",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_letter_page"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          110,
+          66,
+          160,
+          84
+        ],
+        "text": "186",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          300,
+          66,
+          760,
+          84
+        ],
+        "text": "LETTERS OF PLEASANTRY,",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          105,
+          104,
+          925,
+          120
+        ],
+        "text": "<i>Robert Southey to Bertha, Kate, and Isabel Southey</i>—Mode of making a Doctor of Law.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          145,
+          925,
+          240
+        ],
+        "text": "Her information various. Her eye watchful in minutest observation of nature; and her taste a perfect electrometer. It bends, protrudes, and draws in at subtlest beauties and most recondite faults.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          252,
+          760,
+          276
+        ],
+        "text": "She and W. desire their kindest respects to you.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "valediction",
+        "bbox": [
+          345,
+          277,
+          900,
+          302
+        ],
+        "text": "Your ever affectionate friend,      S. T. C.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "ornamental_break",
+        "bbox": [
+          460,
+          337,
+          575,
+          342
+        ],
+        "text": "",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          230,
+          375,
+          810,
+          400
+        ],
+        "text": "XLII.—MODE OF MAKING A DOCTOR OF LAW.",
+        "alignment": "center",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          245,
+          418,
+          785,
+          447
+        ],
+        "text": "<i>Robert Southey to Bertha, Kate, and Isabel Southey.</i>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          715,
+          447,
+          905,
+          470
+        ],
+        "text": "June 26th, 1820.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          480,
+          925,
+          645
+        ],
+        "text": "Bertha, Kate, and Isabel, you have been very good girls, and have written me very nice letters, with which I was much pleased. This is the last letter which I can write in return; and as I happen to have a quiet hour to myself, here at Streatham, on Monday noon, I will employ that hour in relating to you the whole history and manner of my being ell-ell-deed at Oxford by the Vice-Chancellor.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          655,
+          925,
+          945
+        ],
+        "text": "You must know, then, that because I had written a great many good books, and more especially the Life of Wesley, it was made known to me by the Vice-Chancellor, through Mr. Heber, that the University of Oxford were desirous of showing me the only mark of honor in their power to bestow, which was that of making me an LL.D.—that is to say, a doctor of law. Now you are to know that some persons are ell-ell-deed every year at Oxford, at the great annual meeting, which is called the Commemoration. There are two reasons for this: first, that the University may do itself honor by bringing persons of distinction to receive the degree publicly as a mark of honor; and, second-",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

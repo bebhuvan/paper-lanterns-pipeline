@@ -1,0 +1,68 @@
+{
+  "version": "correction-v2",
+  "book_id": "seneca-epistles-vol2-1920",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0707-p0151-b0002",
+      "page_number": 151,
+      "block_id": "p0151-b0002",
+      "anchor_text": "I prefer, however, that our conversation on matters so important should not be m",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0707, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'so' (matching 'A sick man' below); p.149 final line reaches ~92% width."
+    },
+    {
+      "correction_id": "para-break-pair_0708-p0273-b0002-s1",
+      "page_number": 273,
+      "block_id": "p0273-b0002-s1",
+      "anchor_text": "To-day has been unbroken; no one has filched the slightest part of it from me. T",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0708, INDENTED_NEW_PARA): Line 1 ('To-day has been...') is clearly indented relative to line 2 ('the slightest')."
+    },
+    {
+      "correction_id": "para-break-pair_0709-p0341-b0002",
+      "page_number": 341,
+      "block_id": "p0341-b0002",
+      "anchor_text": "Marcus Cato the Censor, whose existence helped the state as much as did Scipio's",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0709, INDENTED_NEW_PARA): Line 1 'Marcus Cato...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0710-p0393-b0002",
+      "page_number": 393,
+      "block_id": "p0393-b0002",
+      "anchor_text": "In the first place, therefore, if you approve, I shall draw the distinction betw",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0710, INDENTED_NEW_PARA): Line 1 'In the first place' is visibly first-line indented relative to 'shall draw' despite p.391 ending flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0712-p0433-b0002",
+      "page_number": 433,
+      "block_id": "p0433-b0002",
+      "anchor_text": "But Posidonius again remarks: “Democritus is said to have discovered the arch,a ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0712, INDENTED_NEW_PARA): p.431 ends very short ('wisdom.'); line 1 on p.433 ('But Posidonius...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0713-p0459-b0002",
+      "page_number": 459,
+      "block_id": "p0459-b0002",
+      "anchor_text": "Meanwhile it is foolhardy to condemn that of which you are ignorant. This one th",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0713, INDENTED_NEW_PARA): Line 1 'Meanwhile' is clearly indented relative to line 2 'which'; p.457 ends with short line (~48%)."
+    }
+  ]
+}

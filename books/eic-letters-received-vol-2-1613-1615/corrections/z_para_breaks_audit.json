@@ -1,0 +1,128 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-letters-received-vol-2-1613-1615",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0043-p0102-b0003",
+      "page_number": 102,
+      "block_id": "p0102-b0003",
+      "anchor_text": "Your things in your chamber is and shall be safe ; your chest in the godown. A r",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0043, INDENTED_NEW_PARA): Line 1 'Your things...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0044-p0121-b0003",
+      "page_number": 121,
+      "block_id": "p0121-b0003",
+      "anchor_text": "Now seeing it is my chance to remain in these parts time beyond my reckoning, I ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0044, INDENTED_NEW_PARA): Line 1 'Now seeing' is visibly first-line indented relative to line 2 despite p.120 ending flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0045-p0131-b0003",
+      "page_number": 131,
+      "block_id": "p0131-b0003",
+      "anchor_text": "Now your Worships shall perceive that William More at his going herehence left w",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0045, INDENTED_NEW_PARA): Line 1 'Now your Worships...' is visibly first-line indented (~95% width end on p.130)."
+    },
+    {
+      "correction_id": "para-break-pair_0046-p0148-b0003",
+      "page_number": 148,
+      "block_id": "p0148-b0003",
+      "anchor_text": "If the private trade continue as it is begun in the James, the trade of cloth fr",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0046, INDENTED_NEW_PARA): p.147 ends very short ('being there.'); line 1 on p.148 ('If the private trade...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0047-p0157-b0003",
+      "page_number": 157,
+      "block_id": "p0157-b0003",
+      "anchor_text": "Here was landed 40½ bales goods amounting to some 4,400 pagodas at 7 pagodas the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0047, INDENTED_NEW_PARA): Line 1 'Here' is clearly indented relative to line 2 'pagodas'; p.156 ends with short line 'ashore etc.'."
+    },
+    {
+      "correction_id": "para-break-pair_0048-p0159-b0003",
+      "page_number": 159,
+      "block_id": "p0159-b0003",
+      "anchor_text": "I am in this and other letters something bold and plain because if I could I wou",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0048, INDENTED_NEW_PARA): Line 1 ('I am in this...') is clearly indented relative to line 2 ('because if I could')."
+    },
+    {
+      "correction_id": "para-break-pair_0049-p0177-b0003",
+      "page_number": 177,
+      "block_id": "p0177-b0003",
+      "anchor_text": "Note that all parts of the king of Perscia's dominions are free rom dache or cus",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0049, INDENTED_NEW_PARA): Line 1 'Note that...' is visibly first-line indented relative to lines 2-5."
+    },
+    {
+      "correction_id": "para-break-pair_0050-p0186-b0003",
+      "page_number": 186,
+      "block_id": "p0186-b0003",
+      "anchor_text": "Our good friend Mr. Nich. Emsworth deceased the [blank] and the same day died Ti",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0050, INDENTED_NEW_PARA): Line 1 'Our good friend' is visibly first-line indented; p.185 ends with short line 'these parts.'"
+    },
+    {
+      "correction_id": "para-break-pair_0051-p0190-b0003",
+      "page_number": 190,
+      "block_id": "p0190-b0003",
+      "anchor_text": "5. For which cause, and many other disorders, he was left behind the James when ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0051, OTHER_BREAK): Numbered list/charge entry '5. For which cause...' (indented) following list_item 4 on p.189; must not merge."
+    },
+    {
+      "correction_id": "para-break-pair_0052-p0235-b0003",
+      "page_number": 235,
+      "block_id": "p0235-b0003",
+      "anchor_text": "I am not of opinion, neither will give you counsel, to land any goods on the coa",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0052, INDENTED_NEW_PARA): p.234 ends short (~46% width); line 1 on p.235 ('I am not of opinion...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0053-p0236-b0002",
+      "page_number": 236,
+      "block_id": "p0236-b0002",
+      "anchor_text": "And for a present to be given to the king of Syam or any others, take the counse",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0053, INDENTED_NEW_PARA): Line 1 'And' is clearly indented relative to line 2 'others,'; p.235 ends with short line (~63%)."
+    },
+    {
+      "correction_id": "para-break-pair_0054-p0237-b0003",
+      "page_number": 237,
+      "block_id": "p0237-b0003",
+      "anchor_text": "And the time of the monsoon for the return of this junk the Sea Adventure toward",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0054, INDENTED_NEW_PARA): Line 1 ('And the time...') is clearly indented relative to line 2 ('Sea Adventure'); p.236 last line reaches ~92% width."
+    }
+  ]
+}

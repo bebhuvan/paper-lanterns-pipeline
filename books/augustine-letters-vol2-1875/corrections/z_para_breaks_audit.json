@@ -1,0 +1,48 @@
+{
+  "version": "correction-v2",
+  "book_id": "augustine-letters-vol2-1875",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0318-p0271-b0002",
+      "page_number": 271,
+      "block_id": "p0271-b0002",
+      "anchor_text": "5. Meanwhile, as it was rumoured that the power of the Church might deliver them",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0318, INDENTED_NEW_PARA): Line 1 ('5. Meanwhile,...') is clearly indented relative to line 2 ('Church'), starting numbered section 5."
+    },
+    {
+      "correction_id": "para-break-pair_0319-p0279-b0002",
+      "page_number": 279,
+      "block_id": "p0279-b0002",
+      "anchor_text": "Give me your attention while I relate an event in which you will kindly take an ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0319, INDENTED_NEW_PARA): Line 1 'Give me your attention...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0320-p0320-b0002",
+      "page_number": 320,
+      "block_id": "p0320-b0002",
+      "anchor_text": "10. Teach me, therefore, I beseech you, what I may teach to others; teach me wha",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0320, INDENTED_NEW_PARA): Line 1 '10. Teach me, therefore' is visibly first-line indented (numbered paragraph 10); p.319 ends with short line 'instruction from the learned ?'"
+    },
+    {
+      "correction_id": "para-break-pair_0321-p0440-b0004",
+      "page_number": 440,
+      "block_id": "p0440-b0004",
+      "anchor_text": "The president of the medical faculty,1 Dioscorus, has also professed the Christi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0321, INDENTED_NEW_PARA): Line 1 'The president...' is visibly indented; p.439 ends short."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 360,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:15.011724+00:00",
+  "notes": "pair_0273: set p0360-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "310",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          90,
+          85,
+          150,
+          110
+        ],
+        "text": "310",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          345,
+          85,
+          670,
+          110
+        ],
+        "text": "EDITORIAL NOTICES.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          90,
+          120,
+          920,
+          255
+        ],
+        "text": "All may do their part and endeavour, that refinement of the intellect may keep pace with the enlargement of its acquisitions; that the amenities of life may adorn and solace its labours; and that a graceful literature may fulfil its fitting vocation, of ennobling the sentiments, purifying the heart, and rectifying the principles.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          85,
+          265,
+          920,
+          790
+        ],
+        "text": "To return, however, from this too-extended digression:— Collections such as these that follow, are, as far as I am aware, unknown in our literature. Our libraries possess curious variations of eminent works; and they can show manuscripts, which the student would not exchange for volumes embossed with gold, or clasped with diamonds. But repositories, such as these, of the raw material of thought,— heaps of ore, out of which ingots of the purest specimens of national eloquence have been fused, and drawn out, are wanting among our learned treasures. Its novelty may, therefore, perhaps justify the copiousness of the assemblage, which otherwise might have demanded some reduction;—and, indeed, after the enthusiastic expressions with which M. Faugère has introduced these papers, it would have been scarcely consistent with good taste, to deviate from the rule upon which he has acted, in suppressing no portion, however imperfect, of these Notes. In a subsequent part of the work, however, I may find it expedient to exercise somewhat of an editorial discretion, in a measure of curtailment of the ample materials of a similar description furnished by the French Editor; not altogether unmindful of the caution (although a somewhat fastidious one) offered by his learned contemporary, M. Cousin, against the production of a <i>fac-simile</i> in the form of an edition.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          690,
+          745,
+          910,
+          790
+        ],
+        "text": "(<i>Translator.</i>)",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

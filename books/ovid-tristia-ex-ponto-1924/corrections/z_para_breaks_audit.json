@@ -1,0 +1,78 @@
+{
+  "version": "correction-v2",
+  "book_id": "ovid-tristia-ex-ponto-1924",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0620-p0040-b0002",
+      "page_number": 40,
+      "block_id": "p0040-b0002",
+      "anchor_text": "Thus the letters of P. iv., so far as they can be dated, were composed a.d. 13-1",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0620, INDENTED_NEW_PARA): Line 1 'Thus the letters of P. iv.' is visibly first-line indented (new body paragraph after 'P. iv.' list item); p.39 ends with short line 'A.D. 16.'"
+    },
+    {
+      "correction_id": "para-break-pair_0627-p0243-b0002",
+      "page_number": 243,
+      "block_id": "p0243-b0002",
+      "anchor_text": "45 Nothing is so strong, though it be bound with adamant, as to withstand by gre",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0627, INDENTED_NEW_PARA): Line 1 '45 Nothing is so strong...' is visibly first-line indented relative to 'adamant,' despite flush-right end on p.241."
+    },
+    {
+      "correction_id": "para-break-pair_0628-p0335-b0002",
+      "page_number": 335,
+      "block_id": "p0335-b0002",
+      "anchor_text": "85 And so let your wisdom pardon one in grief; what he does that is in accord wi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0628, INDENTED_NEW_PARA): Line 1 on p.335 ('85 And so let your wisdom...') has clear first-line indent relative to line 2; p.333 ends near right margin (~93% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0634-p0475-b0002",
+      "page_number": 475,
+      "block_id": "p0475-b0002",
+      "anchor_text": "23 Never has your grace1 been slow to meet my need nor has your coffer ever deni",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0634, INDENTED_NEW_PARA): p.473 ends short (~43% width); line 1 on p.475 ('23 Never has your grace...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0635-p0483-b0002",
+      "page_number": 483,
+      "block_id": "p0483-b0002",
+      "anchor_text": "49 Divine power plays with human affairs, and sure trust can scarce be placed in",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0635, INDENTED_NEW_PARA): Line 1 '49 Divine' is clearly indented relative to line 2 'trust'; p.481 ends with short line 'a man.' above footnotes."
+    },
+    {
+      "correction_id": "para-break-pair_0638-p0523-b0002",
+      "page_number": 523,
+      "block_id": "p0523-b0002",
+      "anchor_text": "39 Only do you—by the gods of whom He is most trustworthy under whose lead your ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0638, INDENTED_NEW_PARA): Line 1 '39 Only do you' is visibly first-line indented (new verse-numbered paragraph); p.521 final line ends short (~76% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0639-p0525-b0002",
+      "page_number": 525,
+      "block_id": "p0525-b0002",
+      "anchor_text": "17 Nor should you wonder if my verse prove faulty, for I am almost a Getic poet.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0639, INDENTED_NEW_PARA): Line 1 '17 Nor should you...' is visibly first-line indented relative to 'for I am'; p.523 ends short."
+    }
+  ]
+}

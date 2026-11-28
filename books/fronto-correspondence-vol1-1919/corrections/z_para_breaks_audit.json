@@ -1,0 +1,58 @@
+{
+  "version": "correction-v2",
+  "book_id": "fronto-correspondence-vol1-1919",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0443-p0089-b0002",
+      "page_number": 89,
+      "block_id": "p0089-b0002",
+      "anchor_text": "5. And do not ignore the fact that you are yourself wronged and subjected to no ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0443, INDENTED_NEW_PARA): Line 1 '5. And' is clearly indented relative to line 2 'self' (new numbered section); p.87 ends with short line 'done wrong.'."
+    },
+    {
+      "correction_id": "para-break-pair_0445-p0161-b0002",
+      "page_number": 161,
+      "block_id": "p0161-b0002",
+      "anchor_text": "What, again, do you think of that, of which its most eloquent advocate says what",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0445, INDENTED_NEW_PARA): Line 1 'What, again...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0446-p0193-b0002",
+      "page_number": 193,
+      "block_id": "p0193-b0002",
+      "anchor_text": "That part of your speech, which you most kindly devoted to honouring my Faustina",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0446, INDENTED_NEW_PARA): Line 1 'That part of your speech' is visibly first-line indented (postscript paragraph after 'Farewell...'); p.191 ends with short line."
+    },
+    {
+      "correction_id": "para-break-pair_0447-p0231-b0002",
+      "page_number": 231,
+      "block_id": "p0231-b0002",
+      "anchor_text": "3. So much more fortunate am I than was Hercules or Achilles, for their armour a",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0447, INDENTED_NEW_PARA): Line 1 '3. So much more...' is visibly first-line indented (numbered section 3); p.229 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0450-p0369-b0002",
+      "page_number": 369,
+      "block_id": "p0369-b0002",
+      "anchor_text": "As to my praises of yourself, which I pronounced the same day in the Senate, I w",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0450, INDENTED_NEW_PARA): Line 1 ('As to my praises...') is clearly indented relative to line 2 ('the same day')."
+    }
+  ]
+}

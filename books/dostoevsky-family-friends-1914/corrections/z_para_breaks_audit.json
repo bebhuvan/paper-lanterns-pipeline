@@ -1,0 +1,168 @@
+{
+  "version": "correction-v2",
+  "book_id": "dostoevsky-family-friends-1914",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0958-p0043-b0002",
+      "page_number": 43,
+      "block_id": "p0043-b0002",
+      "anchor_text": "I got five hundred roubles from the Moscow folk. But I had so many old and new d",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0958, INDENTED_NEW_PARA): Line 1 'I got five hundred roubles...' is visibly first-line indented relative to line 2; p.42 ends short ('...sent you a word.')."
+    },
+    {
+      "correction_id": "para-break-pair_0397-p0049-b0002",
+      "page_number": 49,
+      "block_id": "p0049-b0002",
+      "anchor_text": "But as to money, I have none, alas! The devil knows where it's gone to. But, at ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0397, INDENTED_NEW_PARA): Line 1 'But as to money...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0398-p0050-b0002",
+      "page_number": 50,
+      "block_id": "p0050-b0002",
+      "anchor_text": "At the beginning of this month Nekrassov1 came to me and paid me back part of hi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0398, INDENTED_NEW_PARA): Line 1 'At the beginning' is visibly first-line indented; p.49 ends with short line 'controllably.'"
+    },
+    {
+      "correction_id": "para-break-pair_0399-p0056-b0002",
+      "page_number": 56,
+      "block_id": "p0056-b0002",
+      "anchor_text": "I have a lot of new ideas—and if I confide any of them to anybody, for instance ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0399, INDENTED_NEW_PARA): Line 1 'I have a lot...' is visibly indented; p.55 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0401-p0085-b0002",
+      "page_number": 85,
+      "block_id": "p0085-b0002",
+      "anchor_text": "While I was in Tobolsk, I gathered information about my future superiors. They t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0401, INDENTED_NEW_PARA): Line 1 'While' is clearly indented relative to line 2 'about'; p.84 ends with short line 'in three days.' above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_0402-p0086-b0002",
+      "page_number": 86,
+      "block_id": "p0086-b0002",
+      "anchor_text": "“ You nobles have iron beaks, you have torn us to pieces. When you were masters,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0402, INDENTED_NEW_PARA): Line 1 ('“You nobles...') is clearly indented relative to line 2 ('to pieces.'), matching 'This theme' below."
+    },
+    {
+      "correction_id": "para-break-pair_0404-p0135-b0002",
+      "page_number": 135,
+      "block_id": "p0135-b0002",
+      "anchor_text": "But I’m beginning to philosophize again. I have heard little or no news. Pissems",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0404, INDENTED_NEW_PARA): Line 1 'But I'm beginning' is visibly first-line indented; p.134 ends with short line 'by itself more than suffice.'"
+    },
+    {
+      "correction_id": "para-break-pair_0405-p0136-b0004",
+      "page_number": 136,
+      "block_id": "p0136-b0004",
+      "anchor_text": "I have a frightful character, but not always—only at times. That's my solace.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0405, INDENTED_NEW_PARA): Line 1 'I have a frightful...' is visibly indented; p.135 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0406-p0138-b0002",
+      "page_number": 138,
+      "block_id": "p0138-b0002",
+      "anchor_text": "But to the point. I have, dear Varvara Dmitry-evna, won 5,000 francs; or rather,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0406, INDENTED_NEW_PARA): Line 1 on p.138 ('But to the point...') has clear first-line indent relative to line 2; p.137 ends flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0407-p0145-b0002",
+      "page_number": 145,
+      "block_id": "p0145-b0002",
+      "anchor_text": ". . . The burden was unbearable. I departed, with death in my heart. I had no fa",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0407, OTHER_BREAK): lb_id is standalone bracketed editorial omission note '[He pursues the topic of his debts.]'; rb_id resumes letter body with first-line indent on '. . . The burden' relative to line 2 'death'."
+    },
+    {
+      "correction_id": "para-break-pair_0408-p0154-b0002",
+      "page_number": 154,
+      "block_id": "p0154-b0002",
+      "anchor_text": "Then we took leave of one another very politely, and I promised myself that I wo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0408, INDENTED_NEW_PARA): Line 1 ('Then we took leave...') is clearly indented relative to line 2 ('and I promised'), matching 'Hear now,' below."
+    },
+    {
+      "correction_id": "para-break-pair_0409-p0213-b0003",
+      "page_number": 213,
+      "block_id": "p0213-b0003",
+      "anchor_text": "Till the next time, my dear friend. Write me a great deal about yourself. And ab",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0409, INDENTED_NEW_PARA): Line 1 'Till the next time...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0410-p0251-b0002",
+      "page_number": 251,
+      "block_id": "p0251-b0002",
+      "anchor_text": "Your letters give me great delight. But about your last opinion on my novel I wa",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0410, INDENTED_NEW_PARA): Line 1 'Your letters give me' is visibly first-line indented; p.250 ends with short line 'treatment.'"
+    },
+    {
+      "correction_id": "para-break-pair_0411-p0275-b0002",
+      "page_number": 275,
+      "block_id": "p0275-b0002",
+      "anchor_text": "Suppose now that your child at sixteen or seventeen (after some intercourse with",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0411, INDENTED_NEW_PARA): Line 1 'Suppose now...' is visibly indented; p.274 ends slightly short (~87% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0412-p0301-b0002",
+      "page_number": 301,
+      "block_id": "p0301-b0002",
+      "anchor_text": "Because I preach faith in God and in the people, the gentry here would like to s",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0412, INDENTED_NEW_PARA): p.300 ends short (~57% width); line 1 on p.301 ('Because I preach...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0966-p0377-b0003",
+      "page_number": 377,
+      "block_id": "p0377-b0003",
+      "anchor_text": "“ You are a shallow, silly creature,” he suddenly declares.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0966, INDENTED_NEW_PARA): p.376 'moments.' ends short (~20% width); p.377 line 1 '“ You are a shallow, silly creature,” he suddenly' is visibly first-line indented relative to line 2 'declares.', opening a new dialogue paragraph."
+    }
+  ]
+}

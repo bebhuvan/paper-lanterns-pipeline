@@ -1,0 +1,58 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol3-1900",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0372-p0049-b0002",
+      "page_number": 49,
+      "block_id": "p0049-b0002",
+      "anchor_text": "Am I to condole with you about Fannius?1 He used to indulge in mischievous talk ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0372, INDENTED_NEW_PARA): Line 1 ('Am I to condole...') is clearly indented relative to line 2 ('indulge')."
+    },
+    {
+      "correction_id": "para-break-pair_0374-p0137-b0003",
+      "page_number": 137,
+      "block_id": "p0137-b0003",
+      "anchor_text": "But I am going too far. I forgot that I am writing to you. However, let me assur",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0374, INDENTED_NEW_PARA): Line 1 'But I am going too far.' is visibly first-line indented; p.136 ends with short line 'many other people.'"
+    },
+    {
+      "correction_id": "para-break-pair_0375-p0220-b0002",
+      "page_number": 220,
+      "block_id": "p0220-b0002",
+      "anchor_text": "And yet, as I write this, it occurs to me that I am the man whose despair you we",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0375, INDENTED_NEW_PARA): Line 1 'And yet, as I write...' is visibly first-line indented despite flush-right end on p.219."
+    },
+    {
+      "correction_id": "para-break-pair_0376-p0255-b0002",
+      "page_number": 255,
+      "block_id": "p0255-b0002",
+      "anchor_text": "I am quite convinced—and the more so because I perceive that you think the same—",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0376, INDENTED_NEW_PARA): p.254 ends short ('me what you advise.'); line 1 on p.255 ('I am quite convinced...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0379-p0393-b0002",
+      "page_number": 393,
+      "block_id": "p0393-b0002",
+      "anchor_text": "Pray defend me at Rome if there is any occasion for it. Cæsar is still treating ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0379, INDENTED_NEW_PARA): Line 1 'Pray defend me...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

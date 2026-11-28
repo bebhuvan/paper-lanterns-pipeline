@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "vivekananda-letters-1944",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0212-p0073-b0003",
+      "page_number": 73,
+      "block_id": "p0073-b0003",
+      "anchor_text": "May the blows you have received draw thee closer to that Being who is the only o",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0212, INDENTED_NEW_PARA): Line 1 'May the blows' is visibly first-line indented; p.72 ends with short line 'in the Gita.'"
+    },
+    {
+      "correction_id": "para-break-pair_0883-p0337-b0003",
+      "page_number": 337,
+      "block_id": "p0337-b0003",
+      "anchor_text": "We want great spirit, tremendous energy and boundless enthusiasm, no womanishnes",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0883, INDENTED_NEW_PARA): Line 1 'We want great spirit...' is visibly first-line indented relative to line 2; p.336 ends short ('...tell him to be ready. . . .')."
+    },
+    {
+      "correction_id": "para-break-pair_0225-p0355-b0003",
+      "page_number": 355,
+      "block_id": "p0355-b0003",
+      "anchor_text": "May you be like Uma, chaste and pure throughout life—may your husband be like Sh",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0225, INDENTED_NEW_PARA): Line 1 'May you be like Uma...' is visibly indented; p.354 ends short (~78% width)."
+    }
+  ]
+}

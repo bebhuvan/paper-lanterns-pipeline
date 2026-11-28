@@ -1,0 +1,168 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 67,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:15.031089+00:00",
+  "notes": "pair_1114: set p0067-b0007.continues_to_next=false",
+  "wire": {
+    "printed_folio": "47",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "show_through"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          160,
+          95,
+          840,
+          255
+        ],
+        "text": "",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          195,
+          330,
+          810,
+          415
+        ],
+        "text": "CONTRACT CONCERNING MARRIAGE BE-\nTWEEN POE AND MRS. WHITMAN",
+        "alignment": "center",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          520,
+          435,
+          815,
+          462
+        ],
+        "text": "<sc>Providence</sc>, <i>December</i> 15, 1848.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "salutation",
+        "bbox": [
+          160,
+          470,
+          840,
+          545
+        ],
+        "text": "TO Charles F. Tillinghast Administrator with the Will annexed of the estate of Ruth Marsh late of Providence deceased.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          550,
+          840,
+          720
+        ],
+        "text": "You are hereby required in conformity to the provisions of the Will of the above named Ruth Marsh to pay to me the Subscriber the whole of the Estate of the said Ruth Marsh now in your possession or Control—the said Estate consisting of Bank Stock and Notes as follows namely",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          730,
+          840,
+          905
+        ],
+        "text": "Fifteen Shares of the Merchants Bank.\nTen do. of the Globe Bank.\nFive do. of the Manufactures Bank.\nFourteen do. of the Blackstone Canal Bank.\nSixteen do. of the Arcade Bank.\nSix do. of the Exchange Bank.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          915,
+          840,
+          975
+        ],
+        "text": "William H Cook's Note for One thousand Dollars.\nTallman and Bucklin's Note for Two thousand Dollars.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          490,
+          985,
+          515,
+          1000
+        ],
+        "text": "47",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

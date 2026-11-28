@@ -1,0 +1,88 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol4-1900",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0380-p0012-b0002",
+      "page_number": 12,
+      "block_id": "p0012-b0002",
+      "anchor_text": "Vol. I., p. 122, l. 15, for “5th” read “13th.”\n„ p. 253, for “(a iv, 1)” read “(",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0380, OTHER_BREAK): Distinct errata list entry ('Vol. I., p. 122, l. 15...') on p.12 following 'p. 104, l. 11...' on p.11; must not be merged."
+    },
+    {
+      "correction_id": "para-break-pair_0381-p0084-b0004",
+      "page_number": 84,
+      "block_id": "p0084-b0004",
+      "anchor_text": "But to come to business. What a gallant coup de main of my Dolabella! What a mag",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0381, INDENTED_NEW_PARA): Line 1 'But to come to business...' is visibly first-line indented (~96% width end on p.83)."
+    },
+    {
+      "correction_id": "para-break-pair_0382-p0086-b0004",
+      "page_number": 86,
+      "block_id": "p0086-b0004",
+      "anchor_text": "Lucius Cæsar, for instance, when I visited him on his sick bed at Naples, though",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0382, INDENTED_NEW_PARA): Line 1 on p.86 ('Lucius Cæsar...') has clear first-line indent relative to line 2; p.85 ends near right margin (~90% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0384-p0101-b0002",
+      "page_number": 101,
+      "block_id": "p0101-b0002",
+      "anchor_text": "As to Antony, I have already told you that I did not meet him. For he came to Mi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0384, INDENTED_NEW_PARA): Line 1 ('As to Antony,...') is clearly indented relative to line 2 ('meet him.'), despite p.100 ending flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0385-p0111-b0002",
+      "page_number": 111,
+      "block_id": "p0111-b0002",
+      "anchor_text": "What you at home are doing in politics I am at the moment of despatching this qu",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0385, INDENTED_NEW_PARA): Line 1 'What you at home...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0386-p0145-b0002",
+      "page_number": 145,
+      "block_id": "p0145-b0002",
+      "anchor_text": "I am much moved at your having wept after parting from me. If you had done so in",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0386, INDENTED_NEW_PARA): Line 1 'I am much moved' is visibly first-line indented relative to 'me. If you had' despite p.144 ending flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0388-p0164-b0002",
+      "page_number": 164,
+      "block_id": "p0164-b0002",
+      "anchor_text": "But enough on these matters, and I fear you will think too much. Now just notice",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0388, INDENTED_NEW_PARA): p.163 ends short ('it fully discharged.'); line 1 on p.164 ('But enough...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0393-p0412-b0003",
+      "page_number": 412,
+      "block_id": "p0412-b0003",
+      "anchor_text": "344 ; iii. 248-249, 251-253, 296, 311, 327, 332 ; iv. 8, 12, 16, 45, 56, 66, 76.",
+      "op": "set_alignment",
+      "replacement_alignment": "two_column_left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0393, OTHER_BREAK): lb_id (p0411-b0018) is 'Lælii, the... i. 114-115.' near top of p.411 col 2, whereas rb_id (p0412-b0003 '344 ; iii. 248-249...') continues 'Lanuvium, in Latium, ii. 332,' at bottom of p.411 col 2; merging would corrupt Lælii."
+    }
+  ]
+}

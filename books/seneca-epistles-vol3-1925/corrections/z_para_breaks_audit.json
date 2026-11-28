@@ -1,0 +1,88 @@
+{
+  "version": "correction-v2",
+  "book_id": "seneca-epistles-vol3-1925",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0714-p0051-b0002-s1",
+      "page_number": 51,
+      "block_id": "p0051-b0002-s1",
+      "anchor_text": "We are indeed uplifted merely by meeting wise men ; and one can be helped by a g",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0714, INDENTED_NEW_PARA): Line 1 ('We are indeed...') is clearly indented relative to line 2 ('men ;')."
+    },
+    {
+      "correction_id": "para-break-pair_0715-p0167-b0002",
+      "page_number": 167,
+      "block_id": "p0167-b0002",
+      "anchor_text": "In addition to this, you say that everything in Fabianus seems to you commonplac",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0715, INDENTED_NEW_PARA): Line 1 'In addition to this...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0775-p0207-b0002",
+      "page_number": 207,
+      "block_id": "p0207-b0002",
+      "anchor_text": "But the mere place avails little for this purpose, unless the mind is fully mast",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0775, INDENTED_NEW_PARA): Line 1 'But the mere place...' is visibly first-line indented relative to line 2; p.205 final line reaches ~97% width."
+    },
+    {
+      "correction_id": "para-break-pair_0716-p0291-b0002",
+      "page_number": 291,
+      "block_id": "p0291-b0002",
+      "anchor_text": "He, however, who has practised philosophy to effect his own cure, becomes high-s",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0716, INDENTED_NEW_PARA): Line 1 'He, however' is visibly first-line indented; p.289 final line ends short (~85% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0717-p0331-b0002",
+      "page_number": 331,
+      "block_id": "p0331-b0002",
+      "anchor_text": "Now is it not madness, Lucilius, for none of us to reflect that he is mortal? Or",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0717, INDENTED_NEW_PARA): Line 1 'Now is it not madness...' is visibly indented; p.329 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0718-p0365-b0002",
+      "page_number": 365,
+      "block_id": "p0365-b0002",
+      "anchor_text": "Try rather to show me the way by which I may attain those ends.a Tell me what to",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0718, INDENTED_NEW_PARA): p.363 ends short (~62% width); line 1 on p.365 ('Try rather...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0719-p0385-b0002",
+      "page_number": 385,
+      "block_id": "p0385-b0002",
+      "anchor_text": "But I do not counsel you to deny anything to nature—for nature is insistent and ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0719, INDENTED_NEW_PARA): Line 1 'But' is clearly indented relative to line 2 'nature—'; p.383 ends noticeably short (~86%) left of folio '371'."
+    },
+    {
+      "correction_id": "para-break-pair_0770-p0389-b0002-s1",
+      "page_number": 389,
+      "block_id": "p0389-b0002-s1",
+      "anchor_text": "To sum up, you may hale forth for our inspection any of the millionaires whose n",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0770, INDENTED_NEW_PARA): Line 1 'To sum up' is visibly first-line indented relative to 'any of the millionaires' despite p.387 ending flush right (active false merge in both_true_term_upper)."
+    }
+  ]
+}

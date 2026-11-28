@@ -1,0 +1,267 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 39,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:15.051811+00:00",
+  "notes": "pair_0141: set p0039-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "xxxi",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          252,
+          54,
+          675,
+          71
+        ],
+        "text": "OF SOPHIA DOBSON COLLET",
+        "alignment": "center",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          883,
+          53,
+          955,
+          70
+        ],
+        "text": "xxxi",
+        "alignment": "right",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          34,
+          96,
+          954,
+          134
+        ],
+        "text": "Your favourite qualities in woman—Sweetness and sense, bracketed equal, with conscience to take care of them.",
+        "alignment": "left",
+        "continues_from_prev": false,
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          37,
+          135,
+          713,
+          154
+        ],
+        "text": "Your favourite occupation—Writing theology.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          37,
+          155,
+          954,
+          189
+        ],
+        "text": "Your chief characteristic—Enthusiasm streaked with cowardice.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          40,
+          193,
+          955,
+          231
+        ],
+        "text": "Your idea of happiness—Listening to perfect music perfectly executed.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          40,
+          232,
+          956,
+          251
+        ],
+        "text": "Your idea of misery—Tooth-ache in the middle of the night.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          40,
+          251,
+          955,
+          270
+        ],
+        "text": "Your favourite colour and flower—Blue. White garden lily.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          42,
+          271,
+          956,
+          310
+        ],
+        "text": "If not yourself, who would you be?—An accomplished M. A. Oxon, just beginning active life.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          42,
+          310,
+          958,
+          329
+        ],
+        "text": "Where would you like to live?—In the suburbs of London.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          42,
+          330,
+          959,
+          368
+        ],
+        "text": "Your favourite prose authors—R. H. Hutton, F. W. Newman, Emerson Colonel Higginson.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          44,
+          369,
+          959,
+          408
+        ],
+        "text": "Your favourite poets—Tennyson, Matthew Arnold, Whittier, Lowell.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          44,
+          409,
+          959,
+          447
+        ],
+        "text": "Your favourite painters and composers—Raphael, Guido, Handel, Mendelssohn, Miss Flower.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          45,
+          448,
+          960,
+          487
+        ],
+        "text": "Your favourite heroes in real life—St. Augustine, Mendelssohn, Mr. Gladstone, Keshub C. Sen.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          47,
+          488,
+          961,
+          523
+        ],
+        "text": "Your favourite heroines in real life—Vivia Perpetua and Mrs. Adams",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          48,
+          527,
+          824,
+          546
+        ],
+        "text": "Your pet aversion—Hypocrisy and overbearingness.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          49,
+          546,
+          966,
+          565
+        ],
+        "text": "What character in history do you most dislike?—John Calvin.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          49,
+          566,
+          945,
+          585
+        ],
+        "text": "What is your present state of mind?—Tranquil satisfaction.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          52,
+          585,
+          725,
+          604
+        ],
+        "text": "Your favourite motto—“Open to the light.”",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          55,
+          605,
+          847,
+          624
+        ],
+        "text": "(November 27. 1876—(Signed) Sophy Dobson Collet.",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          57,
+          624,
+          969,
+          958
+        ],
+        "text": "A word or two about Miss Collet’s religious views will perhaps be looked for here. From her enthusiasm for the Brahmo Samaj one is likely to conclude that she was a pure theist ; but that impression would notbe correct. Miss Collet was, as we have seen, born in a Unitarian family. But her religious views underwent many changes. She had passed through many and interesting phases of religious experience. When she had passed out of her inherited Unitarian convictions, she was for some time a sceptic. Subsequently she came under the influence of the late Mr. R. H. Hutton, the editor of the <i>Spectator</i>, who had been in his earlier life trained for the Unitarian ministry. With Mr. Hutton she approached, if not actually joined, the Church of England, though of course she was always very broad and liberal. She has left an autobiographical sketch describing the successive phases of her religious experience. Unfortunately, however, it has not been published.",
+        "alignment": "indented",
+        "epistolary_transition": "none"
+      }
+    ],
+    "page_orientation": "upright"
+  }
+}

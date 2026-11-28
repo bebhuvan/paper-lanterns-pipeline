@@ -1,0 +1,340 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 11,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.903528+00:00",
+  "notes": "pair_0380: set p0011-b0017.continues_to_next=false",
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus",
+      "show_through"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          380,
+          255,
+          590,
+          275
+        ],
+        "text": "PREFACE",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          305,
+          890,
+          565
+        ],
+        "text": "I HAVE inserted in the correspondence of this volume a letter which is not usually so included, namely, that addressed by Antony to Hirtius and Octavian, and preserved, as it seems, in its entirety, in the thirteenth Philippic. It falls easily into its place, and is nearly the only statement we have of Antony's view of the political situation during his siege of Mutina.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          565,
+          890,
+          562
+        ],
+        "text": "I take this opportunity of giving a list of additions and corrections which I hope my readers will make in the text of the translation and notes. Most of them I have discovered myself, but some have been pointed out by friends and by critics in the press. Secondly, I have put together the alterations of the text which I have made by my own conjecture.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          250,
+          597,
+          720,
+          620
+        ],
+        "text": "I. <sc>Additions and Corrections.</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          82,
+          628,
+          890,
+          642
+        ],
+        "text": "Vol. I., p. vii, l. 22, <i>for</i> “Hebenden” <i>read</i> “Heberden.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          645,
+          890,
+          683
+        ],
+        "text": ",, p. vii, l. 24, <i>for</i> “discovered since” <i>read</i> “omitted by them.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          690,
+          790,
+          708
+        ],
+        "text": ",, p. xxviii, l. 9, <i>for</i> “feverously” <i>read</i> “feverishly.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          712,
+          660,
+          730
+        ],
+        "text": ",, p. xliv, l. 19, <i>for</i> “crops” <i>read</i> “crop.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          735,
+          760,
+          753
+        ],
+        "text": ",, p. 62, l. 16, <i>before</i> “which” <i>insert</i> “an eighth.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          758,
+          890,
+          815
+        ],
+        "text": ",, p. 64, l. 24, <i>before</i> “What if” <i>insert</i> “What advantage to me his doing so is I do not know: it is certainly good for the state.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          820,
+          760,
+          838
+        ],
+        "text": ",, p. 65, l. 16, <i>for</i> “equites” <i>read</i> “publicani.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          842,
+          790,
+          862
+        ],
+        "text": ",, p. 66, note 1, <i>for</i> ᾿Απολλόνιος <i>read</i> ᾿Απολλώνιος.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          866,
+          890,
+          905
+        ],
+        "text": ",, p. 89, l. 20, <i>after</i> “Alexandria” <i>insert</i> “and the rest of Egypt.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          910,
+          760,
+          928
+        ],
+        "text": ",, p. 93, l. 2, <i>for</i> “you when” <i>read</i> “when you.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          932,
+          760,
+          952
+        ],
+        "text": ",, p. 96, Letter XXXV, <i>for</i> “May” <i>read</i> “April.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          955,
+          890,
+          995
+        ],
+        "text": ",, pp. 99-100, <i>for</i> “12 April,” “18th April,” and “12 April,” <i>read in all cases</i> “19th April.”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          130,
+          1000,
+          890,
+          1000
+        ],
+        "text": ",, p. 104, l. 11, <i>after</i> “town” <i>insert</i> “escaped from society! when I have fallen in with such fellows as these!”",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

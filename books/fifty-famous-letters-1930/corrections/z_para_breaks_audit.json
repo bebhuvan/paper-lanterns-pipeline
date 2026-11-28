@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "fifty-famous-letters-1930",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0441-p0066-b0002",
+      "page_number": 66,
+      "block_id": "p0066-b0002",
+      "anchor_text": "Now, though I have hitherto been so severe upon the fair sex in general, yet mus",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0441, INDENTED_NEW_PARA): Line 1 'Now, though...' is visibly indented; p.65 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0442-p0091-b0002",
+      "page_number": 91,
+      "block_id": "p0091-b0002",
+      "anchor_text": "Therefore, my dear little son Hansichen, learn thy lessons, and pray with a chee",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0442, INDENTED_NEW_PARA): p.90 ends very short ('him thus.”'); line 1 on p.91 ('Therefore, my dear...') has clear first-line indent."
+    }
+  ]
+}

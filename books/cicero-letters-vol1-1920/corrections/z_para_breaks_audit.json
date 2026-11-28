@@ -1,0 +1,68 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol1-1920",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0347-p0039-b0003",
+      "page_number": 39,
+      "block_id": "p0039-b0003",
+      "anchor_text": "But though Clodius had somehow been prevented from hindering his recall, he by n",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0347, INDENTED_NEW_PARA): Line 1 'But' is clearly indented relative to line 2 'hindering' (matching 'But Cicero' below); p.38 final line reaches ~95% width."
+    },
+    {
+      "correction_id": "para-break-pair_0348-p0112-b0002",
+      "page_number": 112,
+      "block_id": "p0112-b0002",
+      "anchor_text": "As to the Sicyonians, as I wrote to you before,1 there is not much to be hoped f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0348, INDENTED_NEW_PARA): Line 1 ('As to the Sicyonians...') is clearly indented relative to line 2 ('not much')."
+    },
+    {
+      "correction_id": "para-break-pair_0349-p0138-b0004",
+      "page_number": 138,
+      "block_id": "p0138-b0004",
+      "anchor_text": "XV. And since chance has assigned to me among the magistracies the conduct of pu",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0349, INDENTED_NEW_PARA): Line 1 'XV. And since chance...' is visibly first-line indented relative to line 2 (numbered section XV); p.137 ends flush right."
+    },
+    {
+      "correction_id": "para-break-pair_0355-p0306-b0002",
+      "page_number": 306,
+      "block_id": "p0306-b0002",
+      "anchor_text": "“ No bliss so great as knowing all that is.”",
+      "op": "set_alignment",
+      "replacement_alignment": "center",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0355, OTHER_BREAK): rb_id is a centered single-line verse quotation ('No bliss so great as knowing all that is.') between paragraphs."
+    },
+    {
+      "correction_id": "para-break-pair_0356-p0351-b0004",
+      "page_number": 351,
+      "block_id": "p0351-b0004",
+      "anchor_text": "From the fact of this letter having been in hand during many days, owing to the ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0356, INDENTED_NEW_PARA): Line 1 'From the fact' is visibly first-line indented; p.350 ends with short line 'the young man to your intimacy.'"
+    },
+    {
+      "correction_id": "para-break-pair_0357-p0376-b0004",
+      "page_number": 376,
+      "block_id": "p0376-b0004",
+      "anchor_text": "Appius used some time back to repeat in conversation, and afterwards said openly",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0357, INDENTED_NEW_PARA): Line 1 'Appius used...' is visibly indented; p.375 ends short (~80% width)."
+    }
+  ]
+}

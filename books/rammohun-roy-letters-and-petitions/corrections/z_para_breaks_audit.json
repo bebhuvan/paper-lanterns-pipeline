@@ -1,0 +1,18 @@
+{
+  "version": "correction-v2",
+  "book_id": "rammohun-roy-letters-and-petitions",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0140-p0548-b0003",
+      "page_number": 548,
+      "block_id": "p0548-b0003",
+      "anchor_text": "Sir Francis Burdett, at Mr. Byng’s, liberally and spontaneously offered to give ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0140, INDENTED_NEW_PARA): Line 1 'Sir Francis Burdett' is visibly first-line indented; p.547 ends with short line 'liberal principles.'"
+    }
+  ]
+}

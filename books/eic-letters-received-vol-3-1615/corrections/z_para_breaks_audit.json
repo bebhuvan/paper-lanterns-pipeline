@@ -1,0 +1,138 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-letters-received-vol-3-1615",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0058-p0062-b0003",
+      "page_number": 62,
+      "block_id": "p0062-b0003",
+      "anchor_text": "Thus, with my prayers to God for your healths and prosperities, I commit you to ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0058, INDENTED_NEW_PARA): p.61 ends short (~35% width); line 1 on p.62 ('Thus, with my prayers...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0059-p0079-b0003",
+      "page_number": 79,
+      "block_id": "p0079-b0003",
+      "anchor_text": "As you have seen the Nabob by the hand of one man to buy all the trifles amongst",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0059, INDENTED_NEW_PARA): Line 1 'As' is clearly indented relative to line 2 'buy'; p.78 ends with short line (~38%)."
+    },
+    {
+      "correction_id": "para-break-pair_0061-p0133-b0003",
+      "page_number": 133,
+      "block_id": "p0133-b0003",
+      "anchor_text": "Now may you please to understand that the 2nd of February we arrived at the cour",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0061, INDENTED_NEW_PARA): Line 1 'Now may you...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0062-p0136-b0002",
+      "page_number": 136,
+      "block_id": "p0136-b0002",
+      "anchor_text": "Six pair of fine silk stockings, whereof three pair after the manner of stirrup ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0062, OTHER_BREAK): Distinct itemized inventory entry ('Six pair of fine silk stockings...') under 'Presents.', visibly first-line indented relative to line 2; must not merge with prior item."
+    },
+    {
+      "correction_id": "para-break-pair_0063-p0154-b0003",
+      "page_number": 154,
+      "block_id": "p0154-b0003",
+      "anchor_text": "Thus most humbly I take my leave, committing you in all your affairs to the prot",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0063, INDENTED_NEW_PARA): Line 1 'Thus most humbly...' is visibly indented; p.153 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0064-p0173-b0003",
+      "page_number": 173,
+      "block_id": "p0173-b0003",
+      "anchor_text": "To the King.",
+      "op": "set_alignment",
+      "replacement_alignment": "center",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0064, OTHER_BREAK): rb_id ('To the King.') is a centered subheading introducing an itemized gift schedule, not a continuation of lb_id."
+    },
+    {
+      "correction_id": "para-break-pair_0067-p0232-b0003",
+      "page_number": 232,
+      "block_id": "p0232-b0003",
+      "anchor_text": "Lastly, for such moneys as serve for the Ambassador's expense in his journey and",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0067, INDENTED_NEW_PARA): Line 1 'Lastly,...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0068-p0238-b0003",
+      "page_number": 238,
+      "block_id": "p0238-b0003",
+      "anchor_text": "Their King is very cruel, keeping his people in great slavedom. He was setting f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0068, INDENTED_NEW_PARA): Line 1 'Their King is very cruel' is visibly first-line indented; p.237 final line ends short of right margin (~88% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0069-p0244-b0003",
+      "page_number": 244,
+      "block_id": "p0244-b0003",
+      "anchor_text": "I am glad to hear so good a report of our factors there resident, and sorry for ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0069, INDENTED_NEW_PARA): Line 1 'I am glad...' is visibly indented; p.243 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0070-p0248-b0003",
+      "page_number": 248,
+      "block_id": "p0248-b0003",
+      "anchor_text": "We departed from the ship with our pinnace the 29th ditto and entered the river'",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0070, INDENTED_NEW_PARA): p.247 ends short ('until the end.'); line 1 on p.248 ('We departed...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0071-p0270-b0003",
+      "page_number": 270,
+      "block_id": "p0270-b0003",
+      "anchor_text": "But it being noised abroad that the great ship was going for Bantam, the Polima ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0071, INDENTED_NEW_PARA): Line 1 'But' is clearly indented relative to line 2 'Bantam,'; p.269 ends with short line 'not have it.'."
+    },
+    {
+      "correction_id": "para-break-pair_0072-p0300-b0003",
+      "page_number": 300,
+      "block_id": "p0300-b0003",
+      "anchor_text": "You write in your letter to will me to assist Captain Coppendall to provide cert",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0072, INDENTED_NEW_PARA): Line 1 ('You write in your letter...') is clearly indented relative to line 2 ('to provide'); p.299 last line reaches ~93% width."
+    },
+    {
+      "correction_id": "para-break-pair_0073-p0305-b0003",
+      "page_number": 305,
+      "block_id": "p0305-b0003",
+      "anchor_text": "I know not what else to write; but give you many thanks for the present you sent",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0073, INDENTED_NEW_PARA): Line 1 'I know not...' is visibly first-line indented relative to lines 2-3."
+    }
+  ]
+}

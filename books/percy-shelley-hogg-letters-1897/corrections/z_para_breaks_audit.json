@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "percy-shelley-hogg-letters-1897",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0641-p0032-b0002",
+      "page_number": 32,
+      "block_id": "p0032-b0002",
+      "anchor_text": "Thanks, truly thanks for opening your heart to me, for telling me your feelings ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0641, INDENTED_NEW_PARA): Line 1 'Thanks,' is clearly indented relative to line 2 'your'; p.31 ends with short line (~34%)."
+    },
+    {
+      "correction_id": "para-break-pair_0642-p0067-b0003",
+      "page_number": 67,
+      "block_id": "p0067-b0003",
+      "anchor_text": "I here take God (and a God exists) to witness, that I wish torments which beggar",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0642, INDENTED_NEW_PARA): Line 1 ('I here take God...') is clearly indented relative to line 2 ('to witness,'); p.66 last line reaches ~92% width."
+    },
+    {
+      "correction_id": "para-break-pair_0643-p0068-b0003",
+      "page_number": 68,
+      "block_id": "p0068-b0003",
+      "anchor_text": "Stay! I have an idea. I think I can prove the existence of a Deity—a First Cause",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0643, INDENTED_NEW_PARA): Line 1 'Stay! I have an idea...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

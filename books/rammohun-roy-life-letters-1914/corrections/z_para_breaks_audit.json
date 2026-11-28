@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "rammohun-roy-life-letters-1914",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0141-p0039-b0003",
+      "page_number": 39,
+      "block_id": "p0039-b0003",
+      "anchor_text": "Your favourite qualities in woman—Sweetness and sense, bracketed equal, with con",
+      "op": "set_alignment",
+      "replacement_alignment": "left",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0141, OTHER_BREAK): Separate hanging-indent confession-album list item ('Your favourite qualities in woman—...') following 'Your favourite qualities in man—...'; must not merge."
+    },
+    {
+      "correction_id": "para-break-pair_0146-p0271-b0003",
+      "page_number": 271,
+      "block_id": "p0271-b0003",
+      "anchor_text": "The first impression produced by the Hindu in the drawing-rooms of Liverpool mag",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0146, INDENTED_NEW_PARA): Line 1 'The first impression' is visibly first-line indented; p.270 final line ends short (~84% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0147-p0290-b0003",
+      "page_number": 290,
+      "block_id": "p0290-b0003",
+      "anchor_text": "We presently began a delightful nonsense conversation, which lasted a considerab",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0147, INDENTED_NEW_PARA): Line 1 'We presently began...' is visibly first-line indented (small-type quoted extract after large-type editorial prose); p.289 ends short."
+    }
+  ]
+}

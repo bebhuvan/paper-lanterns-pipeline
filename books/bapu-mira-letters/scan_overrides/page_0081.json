@@ -1,0 +1,128 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 81,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.873014+00:00",
+  "notes": "pair_0006: set p0081-b0001.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "71",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "body",
+        "bbox": [
+          153,
+          62,
+          777,
+          85
+        ],
+        "text": "( Here I had to stop for the prayer. )",
+        "alignment": "center",
+        "continues_from_prev": false
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          31,
+          88,
+          193,
+          110
+        ],
+        "text": "4-15 p. m.",
+        "alignment": "left"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          34,
+          114,
+          902,
+          229
+        ],
+        "text": "Harjivan Kotak sends the enclosed telegram from Shrinagar. If you do not go to Nepal, I would like you to retrace your steps and visit Kashmir. You should see it for its mountains as well as its Khadi work.",
+        "alignment": "indented"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          103,
+          234,
+          589,
+          254
+        ],
+        "text": "Pandit Motilalji is here today.",
+        "alignment": "indented"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          38,
+          257,
+          905,
+          298
+        ],
+        "text": "I expect to go to Wardha during the last week of November.",
+        "alignment": "indented"
+      },
+      {
+        "type": "valediction",
+        "bbox": [
+          423,
+          323,
+          506,
+          342
+        ],
+        "text": "Love,",
+        "alignment": "center"
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          776,
+          360,
+          854,
+          381
+        ],
+        "text": "Bapu",
+        "alignment": "right"
+      },
+      {
+        "type": "address_block",
+        "bbox": [
+          35,
+          384,
+          307,
+          472
+        ],
+        "text": "Shrimati Mirabai,\nKhadi Karyalaya,\nMuzaffarpur,\nBihar.",
+        "alignment": "left",
+        "line_breaks_preserved": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          28,
+          490,
+          912,
+          875
+        ],
+        "text": "great suffering for many days. Bapu decided that the kindest thing would be to relieve it of its tortured life. But he did not wish to take the step without carrying with him the approval of the inmates of the Ashram. For two or three days, intense discussion prevailed. Ba and Kashiben could not tolerate the idea of taking the heifer’s life. So Bapu said, “ Then you both go to the cowshed and nurse the heifer just as you would nurse your own child.” They went and sat with the heifer for hours. The sight of its suffering and their own helplessness to do anything to relieve it, convinced them of the truth of what Bapu had said. They, with the rest who had thought like them, withdrew their opposition. Then Seth Ambalal Sarabhai was asked to arrange for the most painless death possible. Accordingly he came personally with his family doctor. Bapu, the dairyman and myself accompanied them to the cowshed, where the heifer was lying. Bapu stooped down and gently held one of its front legs for a few moments. The doctor then gave an injection and all was over. Bapu took a cloth and silently placed it over the heifer’s face and we all walked away in silence. For weeks after this, Bapu was bombarded with letters on the subject.",
+        "alignment": "left",
+        "continues_from_prev": true,
+        "note_label": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          445,
+          899,
+          479,
+          916
+        ],
+        "text": "71",
+        "alignment": "center"
+      }
+    ],
+    "page_orientation": "upright"
+  }
+}

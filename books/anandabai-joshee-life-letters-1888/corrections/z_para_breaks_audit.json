@@ -1,0 +1,38 @@
+{
+  "version": "correction-v2",
+  "book_id": "anandabai-joshee-life-letters-1888",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0001-p0014-b0003",
+      "page_number": 14,
+      "block_id": "p0014-b0003",
+      "anchor_text": "This school is probably at Poonah, and here I suppose Mr. Joshee deposited all t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0001, INDENTED_NEW_PARA): Line 1 'This school...' is visibly first-line indented resuming editorial prose after p.13 blockquote."
+    },
+    {
+      "correction_id": "para-break-pair_0002-p0026-b0003",
+      "page_number": 26,
+      "block_id": "p0026-b0003",
+      "anchor_text": "It is a sort of lingua franca, and is used in all the provinces in addition to t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0002, INDENTED_NEW_PARA): Line 1 'It is a sort of...' is visibly first-line indented matching subsequent paragraphs; p.25 final line ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0003-p0054-b0003",
+      "page_number": 54,
+      "block_id": "p0054-b0003",
+      "anchor_text": "Any thing prepared in water is not carried and eaten. If eaten it must be prepar",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0003, INDENTED_NEW_PARA): Line 1 'Any thing...' is visibly first-line indented; p.53 ends short."
+    }
+  ]
+}

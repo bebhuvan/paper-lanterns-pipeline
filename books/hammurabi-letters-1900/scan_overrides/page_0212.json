@@ -1,0 +1,101 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 212,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.958504+00:00",
+  "notes": "pair_0993: set p0212-b0007.continues_to_next=false",
+  "wire": {
+    "printed_folio": null,
+    "warning_codes": [
+      "mixed_scripts"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          139,
+          181,
+          241,
+          822
+        ],
+        "text": "III.\nLETTERS OF ABĒŠU’, KING OF\nBABYLON.",
+        "alignment": "center",
+        "heading_level": 1,
+        "line_breaks_preserved": true
+      },
+      {
+        "type": "ornamental_break",
+        "bbox": [
+          260,
+          424,
+          265,
+          577
+        ],
+        "text": "———",
+        "alignment": "center"
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          287,
+          155,
+          361,
+          847
+        ],
+        "text": "I.\nDIRECTIONS FOR DEALING WITH A FLOOD\nON THE IRNINA-CANAL.",
+        "alignment": "center",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": true
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          378,
+          286,
+          396,
+          718
+        ],
+        "text": "[Brit. Mus., No. 26,970 ; pl. 168, No. 88.]",
+        "alignment": "center"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          411,
+          390,
+          426,
+          610
+        ],
+        "text": "<sc>Transliteration</sc>.",
+        "alignment": "center",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          440,
+          168,
+          886,
+          854
+        ],
+        "text": "<sc>Obv.</sc> <i>a - na <sup>ilu</sup>Si</i>[<i>n - i</i>] - <i>din - nam</i>\n<i>Kār - Sippar <sup>KI</sup> u daianē<sup>pl</sup> Sippar <sup>KI</sup></i>\n<i>ki - bi - ma</i>\n[<i>um</i>] <i>ma A - bi e - šu - ’ - ma</i>\n5 <i>aš-šum ša ta-aš-pu-ra-nim um-ma at-tu-nu-ma</i> 5\n<i>i - na Kār - <sup>nāru</sup>Ir - ni - na</i>\n2 <i>šu-ši</i> UŠ <i>ša-at-ti-ša-am eḳallu i-ib-bi-eš</i>\n44 UŠ <i>ni - nu ni - ib - bi - eš</i>\n<i>i - na - an - na mi lum il - li - kam - ma</i>\n10 <i><sup>nāru</sup>Ir - ni - na a - na dūr kāri iz-za-</i>[<i>a</i>]<i>z</i>\n<i>ša ta - aš - pu - ra - nim</i>\n[<i>a-na am</i>]<i>ēlē<sup>pl</sup> šu-ut bi-ḫa-a-tim ša i-na Sippar<sup>KI</sup> wa-aš-bu</i>\n[<i>li - it</i>] - <i>ta - aš - pa - ar</i>\n[ . . . . ] <i>ṣāb bi-ir-tim ša i-na Sippar<sup>KI</sup> wa-aš-bu</i>\n15 [ . . . . . . ] <i>ša-ka-nim i-ša-ak-ka-nu-ma</i> 15\n[ . . . . . . ] <i>-tim Kār- <sup>nāru</sup>Ir-ni-na</i>\n[ . . . . . u</i> ] - <i>da - an - na - nu</i>\n[ . . . . . . ]<i><sup>pl</sup> kāri ša nā</i>[<i>ru</i> . . . ]\n[ . . . . . . . . . . . . . . ]",
+        "alignment": "left",
+        "line_breaks_preserved": true
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          895,
+          286,
+          922,
+          744
+        ],
+        "text": "[Some lines are missing at the end of the Obverse and\nat the beginning of the Reverse.]",
+        "alignment": "center",
+        "continues_to_next": false,
+        "line_breaks_preserved": true
+      }
+    ],
+    "page_orientation": "upright"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "correction-v2",
+  "book_id": "tagore-letters-1917",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0157-p0010-b0002",
+      "page_number": 10,
+      "block_id": "p0010-b0002",
+      "anchor_text": "Then, to our right hand there spreads a large lake-like sheet of water beyond wh",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0157, INDENTED_NEW_PARA): Line 1 'Then, to our right hand...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

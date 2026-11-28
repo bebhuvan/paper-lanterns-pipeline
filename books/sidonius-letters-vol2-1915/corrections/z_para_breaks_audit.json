@@ -1,0 +1,48 @@
+{
+  "version": "correction-v2",
+  "book_id": "sidonius-letters-vol2-1915",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0727-p0065-b0003",
+      "page_number": 65,
+      "block_id": "p0065-b0003",
+      "anchor_text": "If we come down to the years between their time and our own, we find our fathers",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0727, INDENTED_NEW_PARA): Line 1 'If we come down...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0728-p0103-b0003",
+      "page_number": 103,
+      "block_id": "p0103-b0003",
+      "anchor_text": "The bearer, then, is a native of Clermont, born of humble but free parents, peop",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0728, INDENTED_NEW_PARA): Line 1 'The bearer, then' is visibly first-line indented; p.102 final line reaches ~94% width (~3 chars shy of right margin)."
+    },
+    {
+      "correction_id": "para-break-pair_0732-p0215-b0003",
+      "page_number": 215,
+      "block_id": "p0215-b0003",
+      "anchor_text": "But I, whose thought and style merit contempt, how should I raise my babbling vo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0732, INDENTED_NEW_PARA): Line 1 ('But I, whose thought...') is clearly indented relative to line 2 ('should I raise'), matching 'Do not, now,' below."
+    },
+    {
+      "correction_id": "para-break-pair_0733-p0217-b0003",
+      "page_number": 217,
+      "block_id": "p0217-b0003",
+      "anchor_text": "For I, having recked nought of the heaving storms, with the steersman's guardian",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0733, INDENTED_NEW_PARA): Line 1 'For I, having recked...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}

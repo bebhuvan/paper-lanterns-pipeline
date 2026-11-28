@@ -1,0 +1,104 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 213,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.969714+00:00",
+  "notes": "pair_0993: set p0213-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "131",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          389,
+          86,
+          616,
+          100
+        ],
+        "text": "A FLOODED CANAL.",
+        "alignment": "center",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          811,
+          86,
+          845,
+          100
+        ],
+        "text": "131",
+        "alignment": "right",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          165,
+          130,
+          849,
+          279
+        ],
+        "text": "R<sc>ev</sc>. [ . . . . . . . . . . . . . ]\n[ . . . . ] <i>an</i> [ . . . ] <i>ik</i> [ . . . . ]\n[ . . . . ] <i>ṣa - bi - it a -</i> [ . . . . ]\n[ . . . . . k</i>]<i>i</i> <i>i</i>[<i>b</i> . . . . . ]\n5 [ . . . . ] <i>bi -</i> [ . . . . ] <i>- tim</i> 5\n[ . . . . . š</i>]<i>a</i> <sup><i>nāru</i></sup> <i>Purattu</i> [ . . . . ]\n[ . . . . . . . ] <i>- bi - ku</i>",
+        "alignment": "left",
+        "continues_from_prev": false,
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          417,
+          290,
+          588,
+          307
+        ],
+        "text": "<sc>Translation.</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "heading_level": 3
+      },
+      {
+        "type": "salutation",
+        "bbox": [
+          155,
+          315,
+          854,
+          367
+        ],
+        "text": "Unto Sin-idinnam, Kār-Sippar, and the Judges of Sippar<fnref>1</fnref> say :—",
+        "alignment": "left",
+        "epistolary_transition": "none"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          227,
+          372,
+          853,
+          527
+        ],
+        "text": "“ Thus saith Abēšu’. Concerning the matter about which ye wrote unto me, saying, ‘ Of the palace in Kār-Irnina, one hundred and twenty measures have been built every year, but (this year) forty-four measures (only) have we built, and now the flood hath come",
+        "alignment": "left",
+        "continues_to_next": true,
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          154,
+          554,
+          853,
+          920
+        ],
+        "text": "<fnref>1</fnref> The thirteen letters of Abēšu’ here published are, with one exception, written to men in authority in the city of Sippar, and they are here arranged according to the names of those to whom they are addressed. Nos. I–III are written to Sin-idinnam, Kār-Sippar, and the Judges of Sippar ; No. IV to Ibni-Šamaš, Sin-idinnam, Kār-Sippar, and the Judges of Sippar, i.e. to the same men as those addressed in Nos. I–III, with the addition of Ibni-Šamaš ; No. V is addressed to five men who were probably rulers of the city of Kār-Šamaš, and it is placed after Nos. I–IV as it was written in consequence of a report received by the king from Sin-idinnam, Kār-Sippar, and the Judges of Sippar. No. VI is addressed to Sin-idinnam, whom we may identify with the Sin-idinnam of Nos. I–V. Nos. VII–X are written to Marduk-naṣir, Kār-Sippar, and the Judges of Sippar. No. XI is addressed to [ . . . . . ], Šamaš-šumu[ . . . . ], Kār-Sippar, and the Judges of Sippar ; and No. XIII to [ . . . . . ]ṣu-Sin, who, to judge from the contents of the letter, was probably a high official in the same city. For an explanation of the phrase “ Kār-Sippar and the Judges of Sippar,” see above, p. 122.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "note_label": "1"
+      }
+    ],
+    "page_orientation": "upright"
+  }
+}

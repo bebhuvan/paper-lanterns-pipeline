@@ -1,0 +1,68 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol2-1899",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0359-p0113-b0004",
+      "page_number": 113,
+      "block_id": "p0113-b0004",
+      "anchor_text": "I am now composing an official despatch to send to Rome. It will be somewhat ful",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0359, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'It will'; p.112 ends with short line (~68%) above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_0364-p0169-b0004",
+      "page_number": 169,
+      "block_id": "p0169-b0004",
+      "anchor_text": "But look here! Have you yet wrung out of Cæsar by the agency of Herodes the fift",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0364, INDENTED_NEW_PARA): p.168 ends short (~81% width); line 1 on p.169 ('But look here!...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0365-p0178-b0002",
+      "page_number": 178,
+      "block_id": "p0178-b0002",
+      "anchor_text": "Now for the rest. I do all I can here for Appius, yet only so far as my duty all",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0365, INDENTED_NEW_PARA): Line 1 'Now' is clearly indented relative to line 2 'only'; p.177 ends with short line (~31%) above footnotes."
+    },
+    {
+      "correction_id": "para-break-pair_0366-p0203-b0002",
+      "page_number": 203,
+      "block_id": "p0203-b0002",
+      "anchor_text": "I cannot express the extent of my fear. Pray let a letter from you fly to meet m",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0366, INDENTED_NEW_PARA): Line 1 ('I cannot express...') is clearly indented relative to line 2 ('from you')."
+    },
+    {
+      "correction_id": "para-break-pair_0367-p0261-b0002",
+      "page_number": 261,
+      "block_id": "p0261-b0002",
+      "anchor_text": "As to what you say of Volusius, that has nothing to do with the accounts. I have",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0367, INDENTED_NEW_PARA): Line 1 'As to what you say...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0368-p0399-b0002",
+      "page_number": 399,
+      "block_id": "p0399-b0002",
+      "anchor_text": "I gave it to young Quintus when he returned! I perceive that it was a piece of a",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0368, INDENTED_NEW_PARA): Line 1 'I gave it to young Quintus' is visibly first-line indented relative to 'that it was' despite p.398 ending flush right."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "version": "correction-v2",
+  "book_id": "pliny-letters-vol1-1915",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0648-p0012-b0002",
+      "page_number": 12,
+      "block_id": "p0012-b0002",
+      "anchor_text": "On the other hand, Melmoth carried too far the principle that the letter killeth",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0648, INDENTED_NEW_PARA): Line 1 ('On the other hand...') is clearly indented relative to line 2 ('principle')."
+    },
+    {
+      "correction_id": "para-break-pair_0649-p0131-b0002",
+      "page_number": 131,
+      "block_id": "p0131-b0002",
+      "anchor_text": "You will tell me, I know, that you cannot do so with proper accuracy till you ar",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0649, INDENTED_NEW_PARA): Line 1 'You will tell me...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0650-p0193-b0002",
+      "page_number": 193,
+      "block_id": "p0193-b0002",
+      "anchor_text": "Nevertheless it is possible the objections which lie against this piece may be g",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0650, INDENTED_NEW_PARA): Line 1 'Nevertheless it is possible' is visibly first-line indented; p.191 ends with short line 'the place of the jury.'"
+    },
+    {
+      "correction_id": "para-break-pair_0651-p0195-b0002",
+      "page_number": 195,
+      "block_id": "p0195-b0002",
+      "anchor_text": "Verania, the wife of that Piso who was adopted by Galba, lay extremely ill : upo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0651, INDENTED_NEW_PARA): Line 1 'Verania, the wife...' is visibly indented; p.193 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0652-p0213-b0002",
+      "page_number": 213,
+      "block_id": "p0213-b0002",
+      "anchor_text": "I will venture to recommend Julius Genitor to you under that character. I love h",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0652, INDENTED_NEW_PARA): p.211 ends short ('and his guide.'); line 1 on p.213 ('I will venture...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0653-p0259-b0002",
+      "page_number": 259,
+      "block_id": "p0259-b0002",
+      "anchor_text": "I cannot therefore but be highly sensible of the advantageous terms in which he ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0653, INDENTED_NEW_PARA): Line 1 'I' is clearly indented relative to line 2 'advantageous' (matching 'I ACCEPT' below); p.257 final line reaches ~96% width."
+    },
+    {
+      "correction_id": "para-break-pair_0654-p0263-b0002",
+      "page_number": 263,
+      "block_id": "p0263-b0002",
+      "anchor_text": "But I forget that I am talking to one who is so complete a judge of these matter",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0654, INDENTED_NEW_PARA): Line 1 ('But I forget...') is clearly indented relative to line 2 ('complete')."
+    },
+    {
+      "correction_id": "para-break-pair_0655-p0273-b0002",
+      "page_number": 273,
+      "block_id": "p0273-b0002",
+      "anchor_text": "When, too, Thrasea, who married her daughter, was dissuading her from her purpos",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0655, INDENTED_NEW_PARA): Line 1 'When, too, Thrasea...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_1107-p0351-b0002",
+      "page_number": 351,
+      "block_id": "p0351-b0002",
+      "anchor_text": "The image of that excellent person, than whom this age has not produced a man of",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1107, INDENTED_NEW_PARA): p.349 'of Corellius whom I am to defend.' ends short (~65% width); p.351 line 1 'The image of that excellent person...' is visibly first-line indented relative to line 2 'this age'."
+    },
+    {
+      "correction_id": "para-break-pair_0656-p0391-b0002",
+      "page_number": 391,
+      "block_id": "p0391-b0002",
+      "anchor_text": "But I am not at all displeased to find my character held so high that those who ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0656, INDENTED_NEW_PARA): Line 1 'But I am not at all' is visibly first-line indented; p.389 final line ends short (~68% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0657-p0423-b0002",
+      "page_number": 423,
+      "block_id": "p0423-b0002",
+      "anchor_text": "“ Yet O ! ”—a However, the former fate is enough for me, and History seems almos",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0657, INDENTED_NEW_PARA): Line 1 '\" Yet O ! \"—a However...' is visibly indented; p.421 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0658-p0437-b0002",
+      "page_number": 437,
+      "block_id": "p0437-b0002",
+      "anchor_text": "Afranius Dexter, the consul-elect, moved his acquittal in words to this effect: ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0658, INDENTED_NEW_PARA): p.435 ends short (~52% width); line 1 on p.437 ('Afranius Dexter...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0659-p0493-b0002",
+      "page_number": 493,
+      "block_id": "p0493-b0002",
+      "anchor_text": "Claudius Capito acted as their counsel ; thereby displaying ill-manners rather t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0659, INDENTED_NEW_PARA): Line 1 'Claudius' is clearly indented relative to line 2 'displaying'; p.491 ends with short line (~46%) above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_0660-p0525-b0002",
+      "page_number": 525,
+      "block_id": "p0525-b0002",
+      "anchor_text": "Bruttianus, as a proof of the implicit confidence he had reposed in his friend, ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0660, INDENTED_NEW_PARA): Line 1 ('Bruttianus,...') is clearly indented relative to line 2 ('he had reposed')."
+    },
+    {
+      "correction_id": "para-break-pair_0662-p0555-b0002",
+      "page_number": 555,
+      "block_id": "p0555-b0002",
+      "anchor_text": "I have given you these details, firstly that you might learn from my letter what",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0662, INDENTED_NEW_PARA): Line 1 'I have given you' is visibly first-line indented; p.553 final line ends short (~80% width)."
+    }
+  ]
+}

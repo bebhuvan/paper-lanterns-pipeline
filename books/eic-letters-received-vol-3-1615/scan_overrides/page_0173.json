@@ -1,0 +1,420 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 173,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:14.947333+00:00",
+  "notes": "pair_0064: set p0173-b0003.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "125",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_letter_page",
+      "archaic_orthography"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          258,
+          50,
+          745,
+          66
+        ],
+        "text": "<i>EAST INDIA COMPANY'S RECORDS</i>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          893,
+          50,
+          925,
+          66
+        ],
+        "text": "125",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          410,
+          86,
+          590,
+          104
+        ],
+        "text": "To the King.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          110,
+          930,
+          176
+        ],
+        "text": "One cable and anchor with a minion,<sup>1</sup> ladle, and scourer, 20 great shot and a barrel of powder, according to the King's demand, and to confirm our trade at Tecoo for two years.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          70,
+          176,
+          930,
+          255
+        ],
+        "text": "To Laxaman for procuring of the said trade, limiting the charges of the officers and for effecting our despatch within 14 days, to Laxaman, we say, given on the said conditions . . . . . . . . . 70 tayle",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "To Laxaman for procuring of the said trade, limiting the charges of the officers and for effecting our despatch within 14 days, to Laxaman, we say, given on the said conditions",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "70 tayle",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          258,
+          850,
+          308
+        ],
+        "text": "To the customers for their fees set down by Laxaman. . . . . . . 30",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "To the customers for their fees set down by Laxaman.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          308,
+          850,
+          328
+        ],
+        "text": "To Laxaman's man to solicit our business . 05",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "To Laxaman's man to solicit our business",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "05",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          328,
+          850,
+          368
+        ],
+        "text": "To the eunuch that brought the King's letter for Tecoo . . . . . . . . 05",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "To the eunuch that brought the King's letter for Tecoo",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "05",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          372,
+          850,
+          392
+        ],
+        "text": "To the clerk that writ the said letter . . 02",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "To the clerk that writ the said letter",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "02",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          800,
+          398,
+          850,
+          418
+        ],
+        "text": "112",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "112",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          690,
+          430,
+          900,
+          500
+        ],
+        "text": "John Millward.\nWm. Nicolls.\nJohn Yeates.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          70,
+          510,
+          930,
+          552
+        ],
+        "text": "<i>Endorsed:</i> Presents given in Achein by the merchants of the Thomas to the King.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "ornamental_break",
+        "bbox": [
+          375,
+          580,
+          630,
+          615
+        ],
+        "text": "",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          465,
+          648,
+          525,
+          675
+        ],
+        "text": "283",
+        "alignment": "center",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          235,
+          675,
+          770,
+          700
+        ],
+        "text": "Laus Deo in Achin, the 3rd of July 1615.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          705,
+          930,
+          762
+        ],
+        "text": "A remembrance given our loving friends Mr. Samuell Juxon and Mr. Wm. Nicolls, merchants, to remain in Achin, as in this commission more largely appeareth.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "salutation",
+        "bbox": [
+          75,
+          770,
+          930,
+          800
+        ],
+        "text": "LOVING Friends, Our hearty commendations remembered unto you, with desire of your good healths and prosperity to the pleasure of Almighty God etc.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          800,
+          930,
+          905
+        ],
+        "text": "Whereas the King of Achin hath desired that the Hector should leave a merchant in this [place ?] to the end to draw commerce and trade hither, and the better to dispose [of",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 68,
+  "reviewer": "para-breaks-pixel-audit",
+  "checked_at": "2026-11-28T16:27:15.000957+00:00",
+  "notes": "pair_0572: set p0068-b0001.continues_from_prev=false",
+  "wire": {
+    "printed_folio": "64",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          108,
+          885,
+          603
+        ],
+        "text": "Polypheme, have I not?)—You say that you think that he has a good heart, and so do I; but who can be sure of it? He wraps himself up in a triple veil and places, or appears to place, a high wall between himself and his fellows. This want of confidence and frankness must in its natural course be repaid by a kind of mistrust; and that, with his manners which when unrelieved by the presence of half a dozen people, always disgust me—make him as a constant daily-hourly visitor—which he insists upon being with us—absolutely intolerable. I hope when we return we shall be out of the reach of any but his Sunday visits.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          610,
+          885,
+          945
+        ],
+        "text": "Shelley's doctor (not an Italian—they never do any good) has been of service to him and I hope that he will be of more but the bright sun of this blue sky is of more use than a myriad of medicines and a cold day (we have none of them now) casts him back. The rest of us are well—if it is not that I suffer from ill spirits. God knows why, but I have suffered more from them, ten times over, than I ever did before I came to Italy. Evil thoughts will hang about me—but this is only now and then.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          488,
+          955,
+          528,
+          985
+        ],
+        "text": "64",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

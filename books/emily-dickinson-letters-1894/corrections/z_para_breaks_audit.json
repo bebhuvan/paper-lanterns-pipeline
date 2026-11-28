@@ -1,0 +1,198 @@
+{
+  "version": "correction-v2",
+  "book_id": "emily-dickinson-letters-1894",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0421-p0036-b0004",
+      "page_number": 36,
+      "block_id": "p0036-b0004",
+      "anchor_text": "Have n't we had delightful weather for a week or two? It seems as if Old Winter ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0421, INDENTED_NEW_PARA): Line 1 'Have n't we had...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0422-p0065-b0003",
+      "page_number": 65,
+      "block_id": "p0065-b0003",
+      "anchor_text": "On Sunday my mother was taken, had been perfectly well before, and could remembe",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0422, INDENTED_NEW_PARA): Line 1 'On Sunday my mother' is visibly first-line indented; p.64 final line reaches ~92% width (~3 chars shy of right margin)."
+    },
+    {
+      "correction_id": "para-break-pair_0423-p0077-b0002",
+      "page_number": 77,
+      "block_id": "p0077-b0002",
+      "anchor_text": "Amherst and Philadelphia, separate indeed, and yet how near, bridged by a thousa",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0423, INDENTED_NEW_PARA): Line 1 'Amherst and Philadelphia...' is visibly indented; p.76 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0426-p0136-b0002",
+      "page_number": 136,
+      "block_id": "p0136-b0002",
+      "anchor_text": "Mr Dwight has not answered yet; he probably will this week. I do think he will c",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0426, INDENTED_NEW_PARA): Line 1 ('Mr Dwight...') is clearly indented relative to line 2 ('this week.')."
+    },
+    {
+      "correction_id": "para-break-pair_0428-p0162-b0004",
+      "page_number": 162,
+      "block_id": "p0162-b0004",
+      "anchor_text": "Your home looks very silent — I try to think of things funny, and turn the other",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0428, INDENTED_NEW_PARA): Line 1 'Your home looks' is visibly first-line indented; p.161 ends with short line 'my arms?'"
+    },
+    {
+      "correction_id": "para-break-pair_0983-p0180-b0002",
+      "page_number": 180,
+      "block_id": "p0180-b0002",
+      "anchor_text": "Then will I not repine, knowing that bird of mine, though flown — learneth beyon",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0983, INDENTED_NEW_PARA): Line 1 'Then will I not repine...' is visibly first-line indented relative to lines 2-3 'though flown...'; p.179 ends noticeably short (~75% width) at 'sit together.'."
+    },
+    {
+      "correction_id": "para-break-pair_0429-p0185-b0002",
+      "page_number": 185,
+      "block_id": "p0185-b0002",
+      "anchor_text": "We shall sit in a parlor ‘not made with hands’ unless we are very careful!",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0429, INDENTED_NEW_PARA): Line 1 'We shall sit...' is visibly indented; p.184 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0430-p0190-b0002",
+      "page_number": 190,
+      "block_id": "p0190-b0002",
+      "anchor_text": "Yours was my first arbutus. It was a rosy boast. I will send you the first witch",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0430, INDENTED_NEW_PARA): p.189 ends short (~64% width); line 1 on p.190 ('Yours was my first arbutus...') is clearly first-line indented ~2 ems from the left margin."
+    },
+    {
+      "correction_id": "para-break-pair_0431-p0192-b0002",
+      "page_number": 192,
+      "block_id": "p0192-b0002",
+      "anchor_text": "We talk of you together, then diverge on life, then hide in you again, as a safe",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0431, INDENTED_NEW_PARA): Line 1 'We' is clearly indented relative to line 2 'hide'; p.191 ends with short line (~34%)."
+    },
+    {
+      "correction_id": "para-break-pair_0432-p0193-b0003",
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "anchor_text": "I should be glad to be with you, or to open your letter. Blossoms belong to the ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0432, INDENTED_NEW_PARA): Line 1 ('I should be glad...') is clearly indented relative to line 2 ('letter.')."
+    },
+    {
+      "correction_id": "para-break-pair_0433-p0206-b0002",
+      "page_number": 206,
+      "block_id": "p0206-b0002",
+      "anchor_text": "To thank you for its fragrance would be impossible, but then its other blissful ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0433, INDENTED_NEW_PARA): Line 1 'To thank you...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0434-p0210-b0002",
+      "page_number": 210,
+      "block_id": "p0210-b0002",
+      "anchor_text": "Do you think we shall ‘see God’? Think of Abraham strolling with Him in genial p",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0434, INDENTED_NEW_PARA): Line 1 'Do you think' is visibly first-line indented; p.209 ends with short line 'another species.'"
+    },
+    {
+      "correction_id": "para-break-pair_0435-p0213-b0002",
+      "page_number": 213,
+      "block_id": "p0213-b0002",
+      "anchor_text": "Dear Mrs Bowles, dear Mr Bowles, dear Sally — Sam and Mamie, now all shut your e",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0435, INDENTED_NEW_PARA): Line 1 'Dear Mrs Bowles...' is visibly indented; p.212 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0436-p0223-b0004",
+      "page_number": 223,
+      "block_id": "p0223-b0004",
+      "anchor_text": "Not to see what we love is very terrible, and talking does n't ease it, and noth",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0436, INDENTED_NEW_PARA): p.222 ends short (~69% width); line 1 on p.223 ('Not to see...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0437-p0225-b0002",
+      "page_number": 225,
+      "block_id": "p0225-b0002",
+      "anchor_text": "Father and mother, and Vinnie and Carlo, send their love to you, and warm wish f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0437, INDENTED_NEW_PARA): Line 1 'Father' is clearly indented relative to line 2 'their'; p.224 ends with short line (~44%)."
+    },
+    {
+      "correction_id": "para-break-pair_0984-p0232-b0002",
+      "page_number": 232,
+      "block_id": "p0232-b0002",
+      "anchor_text": "The topic did not tire us, so we chose no new. We voted to remember you so long ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0984, INDENTED_NEW_PARA): p.231 'Bowles.' ends short (~15% width); p.232 line 1 'The topic did not tire us...' is visibly first-line indented relative to line 2 'We voted'."
+    },
+    {
+      "correction_id": "para-break-pair_0438-p0234-b0004",
+      "page_number": 234,
+      "block_id": "p0234-b0004",
+      "anchor_text": "Won't you decide soon to be the strong man we first knew? 'T would lighten thing",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0438, INDENTED_NEW_PARA): Line 1 ('Won't you decide...') is clearly indented relative to line 2 ('first knew?')."
+    },
+    {
+      "correction_id": "para-break-pair_0439-p0240-b0004",
+      "page_number": 240,
+      "block_id": "p0240-b0004",
+      "anchor_text": "In your own beautiful words — for the voice is the palace of all of us, —",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0439, INDENTED_NEW_PARA): Line 1 'In your own beautiful words...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0440-p0243-b0002",
+      "page_number": 243,
+      "block_id": "p0243-b0002",
+      "anchor_text": "How fondly we hope they look like him — that his beautiful face may be abroad.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0440, INDENTED_NEW_PARA): Line 1 'How fondly we hope' is visibly first-line indented; p.242 final line ends short (~72% width)."
+    }
+  ]
+}

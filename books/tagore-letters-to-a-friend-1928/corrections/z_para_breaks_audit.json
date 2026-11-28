@@ -1,0 +1,78 @@
+{
+  "version": "correction-v2",
+  "book_id": "tagore-letters-to-a-friend-1928",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0158-p0099-b0003",
+      "page_number": 99,
+      "block_id": "p0099-b0003",
+      "anchor_text": "The establishment of perfect co-operation of life and mind among ourselves must ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0158, INDENTED_NEW_PARA): Line 1 'The establishment' is visibly first-line indented; p.98 ends with short line 'of begging, then let us reject it.'"
+    },
+    {
+      "correction_id": "para-break-pair_0159-p0107-b0003",
+      "page_number": 107,
+      "block_id": "p0107-b0003",
+      "anchor_text": "What I object to is the artificial arrangement by which this foreign education t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0159, INDENTED_NEW_PARA): Line 1 'What I object...' is visibly indented; p.106 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0160-p0118-b0003",
+      "page_number": 118,
+      "block_id": "p0118-b0003",
+      "anchor_text": "I have often felt the desire that you were with me in my adventure. And yet I am",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0160, INDENTED_NEW_PARA): p.117 ends very short ('Good.1'); line 1 on p.118 ('I have often felt...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0161-p0135-b0003",
+      "page_number": 135,
+      "block_id": "p0135-b0003",
+      "anchor_text": "When I know for certain that I shall never be able to go back to that sweet obsc",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0161, INDENTED_NEW_PARA): Line 1 'When' is clearly indented relative to line 2 'go back' (matching 'Your' and 'The' below); p.134 final line reaches ~92% width."
+    },
+    {
+      "correction_id": "para-break-pair_0162-p0147-b0003",
+      "page_number": 147,
+      "block_id": "p0147-b0003",
+      "anchor_text": "When the touch of spring is in the air, I suddenly wake up from my nightmare of ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0162, INDENTED_NEW_PARA): Line 1 ('When the touch...') is clearly indented relative to line 2 ('up from my nightmare')."
+    },
+    {
+      "correction_id": "para-break-pair_0164-p0181-b0003",
+      "page_number": 181,
+      "block_id": "p0181-b0003",
+      "anchor_text": "Do you think that Post Office has some meaning at this time for my country in th",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0164, INDENTED_NEW_PARA): Line 1 'Do you think' is visibly first-line indented; p.180 ends with short line 'garlands to the Queen.'"
+    },
+    {
+      "correction_id": "para-break-pair_0165-p0200-b0003",
+      "page_number": 200,
+      "block_id": "p0200-b0003",
+      "anchor_text": "This has proved to be true of all religions which crystallize themselves into se",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0165, INDENTED_NEW_PARA): Line 1 'This has proved...' is visibly indented; p.199 ends short."
+    }
+  ]
+}

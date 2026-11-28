@@ -1,0 +1,98 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-letters-received-vol-1-1602-1613",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0769-p0064-b0003",
+      "page_number": 64,
+      "block_id": "p0064-b0003",
+      "anchor_text": "Good quantities of Iron sold, 15 bars for a bahar of pepper. Benjamin bought the",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0769, INDENTED_NEW_PARA): Line 1 'Good quantities of Iron sold...' is visibly first-line indented relative to body left margin, starting a new journal note."
+    },
+    {
+      "correction_id": "para-break-pair_0031-p0077-b0003",
+      "page_number": 77,
+      "block_id": "p0077-b0003",
+      "anchor_text": "Olibanum about 4 or 5 m. per maund, but is a yellowish sort which comes from wit",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0031, INDENTED_NEW_PARA): Line 1 'Olibanum...' is visibly first-line indented commodity entry following short 'Spikenard...' line."
+    },
+    {
+      "correction_id": "para-break-pair_0032-p0080-b0003",
+      "page_number": 80,
+      "block_id": "p0080-b0003",
+      "anchor_text": "Balasses in tables, as I have formerly written, bright and clear, will sell to v",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0032, INDENTED_NEW_PARA): Line 1 'Balasses in tables' is visibly first-line indented; p.79 ends with single-word line 'Turk.'"
+    },
+    {
+      "correction_id": "para-break-pair_0034-p0117-b0003",
+      "page_number": 117,
+      "block_id": "p0117-b0003",
+      "anchor_text": "Selebes or Makassar, wherein are spent and uttered these wares following.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0034, INDENTED_NEW_PARA): p.116 ends short (~52% width); line 1 on p.117 ('Selebes or Makassar...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0035-p0148-b0003",
+      "page_number": 148,
+      "block_id": "p0148-b0003",
+      "anchor_text": "Thus with very hearty commendations and prayers to the Almighty for your safety,",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0035, INDENTED_NEW_PARA): Line 1 'Thus' is clearly indented relative to line 2 'Almighty'; p.147 ends with short line (~62%)."
+    },
+    {
+      "correction_id": "para-break-pair_0826-p0157-b0003",
+      "page_number": 157,
+      "block_id": "p0157-b0003",
+      "anchor_text": "The Malabar master and owner of the small ship that rideth next the shore, would",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0826, INDENTED_NEW_PARA): Line 1 'The Malabar master...' is visibly first-line indented relative to line 2; p.156 ends short ('...some limes.')."
+    },
+    {
+      "correction_id": "para-break-pair_0036-p0202-b0003",
+      "page_number": 202,
+      "block_id": "p0202-b0003",
+      "anchor_text": "Beloved Friends, It cannot be unknown to all present, with what great care, pain",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0036, INDENTED_NEW_PARA): Line 1 ('Beloved Friends,...') is clearly indented relative to line 2 ('great care,')."
+    },
+    {
+      "correction_id": "para-break-pair_0038-p0333-b0003",
+      "page_number": 333,
+      "block_id": "p0333-b0003",
+      "anchor_text": "Mr. Aldworth and the rest, I greatly doubt shipping from the southwards will not",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0038, INDENTED_NEW_PARA): Line 1 'Mr. Aldworth' is visibly first-line indented relative to line 2; p.332 final line ends short (~86% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0039-p0340-b0002",
+      "page_number": 340,
+      "block_id": "p0340-b0002",
+      "anchor_text": "Some of my treacherous drunkards, whether to gather a crew of rascals together o",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0039, INDENTED_NEW_PARA): Line 1 'Some of my...' is visibly first-line indented (~94% width end on p.339)."
+    }
+  ]
+}

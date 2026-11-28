@@ -1,0 +1,238 @@
+{
+  "version": "correction-v2",
+  "book_id": "hugo-letters-vol2-1898",
+  "generated_by": "para-breaks-pixel-audit",
+  "created_at": "2026-11-28T16:28:16.667651+00:00",
+  "corrections": [
+    {
+      "correction_id": "para-break-pair_0487-p0038-b0003",
+      "page_number": 38,
+      "block_id": "p0038-b0003",
+      "anchor_text": "Always follow the grave and mysterious monitions of your conscience. I have said",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0487, INDENTED_NEW_PARA): Line 1 'Always follow...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0488-p0040-b0003",
+      "page_number": 40,
+      "block_id": "p0040-b0003",
+      "anchor_text": "Scold Gatayes for me ; he has been of infinite service to me, and now neglects m",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0488, INDENTED_NEW_PARA): Line 1 'Scold Gatayes for me' is visibly first-line indented; p.39 ends with short line 'noble heart and a noble mind.'"
+    },
+    {
+      "correction_id": "para-break-pair_1010-p0063-b0003",
+      "page_number": 63,
+      "block_id": "p0063-b0003",
+      "anchor_text": "We must all labor to restore him this feeling for and love of the ideal. We must",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1010, INDENTED_NEW_PARA): Line 1 'We must all labor...' is visibly first-line indented relative to line 2+ 'love of the ideal...'; p.62 ends short at 'love of the ideal.'."
+    },
+    {
+      "correction_id": "para-break-pair_0489-p0064-b0003",
+      "page_number": 64,
+      "block_id": "p0064-b0003",
+      "anchor_text": "How blest you are among your flowers and trees, with the conversation of your go",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0489, INDENTED_NEW_PARA): Line 1 'How blest...' is visibly indented; p.63 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0490-p0075-b0003",
+      "page_number": 75,
+      "block_id": "p0075-b0003",
+      "anchor_text": "Perhaps it will be advisable for you to come here for a few days, to settle a nu",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0490, INDENTED_NEW_PARA): p.74 ends short (~53% width); line 1 on p.75 ('Perhaps it will be...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0491-p0090-b0003",
+      "page_number": 90,
+      "block_id": "p0090-b0003",
+      "anchor_text": "All kinds of attentions are showered on me here. There is no “people” at present",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0491, INDENTED_NEW_PARA): Line 1 'All' is clearly indented relative to line 2 'There'; p.89 ends with short line (~30%)."
+    },
+    {
+      "correction_id": "para-break-pair_0492-p0113-b0003",
+      "page_number": 113,
+      "block_id": "p0113-b0003",
+      "anchor_text": "Now you know all about my dialogue with the Elysée. I hope that this will silenc",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0492, INDENTED_NEW_PARA): Line 1 ('Now you know...') is clearly indented relative to line 2 ('Elysée.'), resuming letter body after newspaper blockquote (~92% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0493-p0127-b0003",
+      "page_number": 127,
+      "block_id": "p0127-b0003",
+      "anchor_text": "My book will not appear till Thursday. There have been delays enjoined by pruden",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0493, INDENTED_NEW_PARA): Line 1 'My book will...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0494-p0132-b0003",
+      "page_number": 132,
+      "block_id": "p0132-b0003",
+      "anchor_text": "I have spent my winter in writing some sombre lines. They will be called Châtime",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0494, INDENTED_NEW_PARA): Line 1 'I have spent my winter' is visibly first-line indented; p.131 ends with short line 'the songs of the birds.'"
+    },
+    {
+      "correction_id": "para-break-pair_0495-p0148-b0003",
+      "page_number": 148,
+      "block_id": "p0148-b0003",
+      "anchor_text": "The reception was good; there was a crowd on the quay, silent, but sympathetic, ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0495, INDENTED_NEW_PARA): Line 1 'The reception...' is visibly indented; p.147 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0797-p0181-b0003",
+      "page_number": 181,
+      "block_id": "p0181-b0003",
+      "anchor_text": "I kiss your hand, and I thank it and congratulate it on having written so many b",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0797, INDENTED_NEW_PARA): Line 1 'I kiss' is clearly indented relative to line 2 'on having'; p.180 ends with short line (~78%)."
+    },
+    {
+      "correction_id": "para-break-pair_1014-p0191-b0003",
+      "page_number": 191,
+      "block_id": "p0191-b0003",
+      "anchor_text": "The end of war and the abolition of the scaffold mean the suppression of the swo",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1014, INDENTED_NEW_PARA): p.190 'abolition of the scaffold.' reaches ~95% width, but p.191 line 1 'The end of war...' is visibly first-line indented (~2 ems) relative to line 2 'mean the suppression', matching 'You send me...' below."
+    },
+    {
+      "correction_id": "para-break-pair_0496-p0192-b0003",
+      "page_number": 192,
+      "block_id": "p0192-b0003",
+      "anchor_text": "It is for you, who are the torch-bearer, to point out a less cruel way ; it is f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0496, INDENTED_NEW_PARA): p.191 ends short ('sought in vain.'); line 1 on p.192 ('It is for you...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_1015-p0197-b0003",
+      "page_number": 197,
+      "block_id": "p0197-b0003",
+      "anchor_text": "I am more radical than you, as you are aware. You deal tenderly with parasitism;",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1015, INDENTED_NEW_PARA): Line 1 'I am more radical...' is visibly first-line indented relative to line 2; p.196 ends short ('...for I do not know English.')."
+    },
+    {
+      "correction_id": "para-break-pair_0497-p0214-b0003",
+      "page_number": 214,
+      "block_id": "p0214-b0003",
+      "anchor_text": "We shall be in Brussels about the 10th of September, and, if the equinox does no",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0497, INDENTED_NEW_PARA): Line 1 'We' is clearly indented relative to line 2 'ber,'; p.213 ends with short line (~64%) above footnote."
+    },
+    {
+      "correction_id": "para-break-pair_0498-p0219-b0003",
+      "page_number": 219,
+      "block_id": "p0219-b0003",
+      "anchor_text": "The Hugos from whom I am descended are, I believe, a younger and possibly illegi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0498, INDENTED_NEW_PARA): Line 1 ('The Hugos from whom...') is clearly indented relative to line 2 ('a younger')."
+    },
+    {
+      "correction_id": "para-break-pair_0499-p0223-b0003",
+      "page_number": 223,
+      "block_id": "p0223-b0003",
+      "anchor_text": "The liberty of the world is made up of the liberty of each people.",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0499, INDENTED_NEW_PARA): Line 1 'The liberty of the world...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0500-p0224-b0002",
+      "page_number": 224,
+      "block_id": "p0224-b0002",
+      "anchor_text": "Your exquisite, your beautiful odes in the Charivari appeal to La voix de Guerne",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0500, INDENTED_NEW_PARA): Line 1 'Your exquisite' is visibly first-line indented; p.223 ends with short line 'is taste ; where you are, is art.'"
+    },
+    {
+      "correction_id": "para-break-pair_0501-p0226-b0003",
+      "page_number": 226,
+      "block_id": "p0226-b0003",
+      "anchor_text": "Power of the poet! Here are the private soldier and the nursemaid transfigured. ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0501, INDENTED_NEW_PARA): Line 1 'Power of the poet!...' is visibly indented; p.225 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0502-p0230-b0002",
+      "page_number": 230,
+      "block_id": "p0230-b0002",
+      "anchor_text": "One word more. Your correspondent is right if he meant that I had an income of 7",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0502, INDENTED_NEW_PARA): p.229 ends short ('such matters.'); line 1 on p.230 ('One word more...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_1016-p0237-b0003",
+      "page_number": 237,
+      "block_id": "p0237-b0003",
+      "anchor_text": "I belong to Greece as much as to France. I am ready to give my stanzas for Greec",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_1016, INDENTED_NEW_PARA): Line 1 'I belong to Greece...' is visibly first-line indented relative to lines 2-5 'ready to give...'; p.236 ends short at 'do it again.'."
+    },
+    {
+      "correction_id": "para-break-pair_0504-p0241-b0003",
+      "page_number": 241,
+      "block_id": "p0241-b0003",
+      "anchor_text": "Go on with your great successes; you will end, I hope, by turning altogether, li",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0504, INDENTED_NEW_PARA): Line 1 ('Go on with your...') is clearly indented relative to line 2 ('hope,')."
+    },
+    {
+      "correction_id": "para-break-pair_0505-p0262-b0003",
+      "page_number": 262,
+      "block_id": "p0262-b0003",
+      "anchor_text": "France and England are a single nation to me, as truth and liberty are a single ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0505, INDENTED_NEW_PARA): Line 1 'France and England...' is visibly first-line indented relative to line 2."
+    }
+  ]
+}
