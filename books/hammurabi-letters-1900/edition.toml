@@ -1,0 +1,167 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition (IA: cu31924104781285) so a reader can verify it.
+
+[edition]
+publisher = "Luzac and Co."  # title leaf (scan leaf 15, IA leaf n14): "London : / LUZAC AND CO. / 1900." ; imprint verso (scan leaf 16, IA leaf n15): "PRINTED BY / STEPHEN AUSTIN AND SONS, / HERTFORD." ; series half-title & list (scan leaves 9–10, IA leaves n8–n9): "Luzac’s Semitic Text and Translation Series. Vol. VIII."
+translators = ["L. W. King"]  # title leaf (scan leaf 15, IA leaf n14): "BY L. W. KING, M.A., F.S.A., ASSISTANT IN THE DEPARTMENT OF EGYPTIAN AND ASSYRIAN ANTIQUITIES, BRITISH MUSEUM." ; Preface (scan leaf 20, p. xii): signed "L. W. KING. LONDON, September 1st, 1900."
+
+[default_sender]
+name = "Hammurabi"
+source = "title leaf (scan leaf 15, IA leaf n14): \"THE LETTERS AND INSCRIPTIONS OF HAMMURABI, KING OF BABYLON, ABOUT B.C. 2200\" ; Section I heading (scan leaf 85, p. 3): \"I. LETTERS FROM ḪAMMURABI TO SIN-IDINNAM\"."
+
+[about]
+paragraphs = [
+  "Excavated from Old Babylonian clay tablets in southern Mesopotamia and preserved in the British Museum, the eighty-three cuneiform letters translated in this volume offer an immediate, unvarnished record of royal administration under the First Dynasty of Babylon in the eighteenth and seventeenth centuries B.C. (dated on the 1900 title page to 'about B.C. 2200' from Nabonidus's round figures before twentieth-century Mari and Venus-tablet chronology placed Hammurabi's reign at c. 1792–1750 B.C.; Introduction, scan leaves 80–81, pp. lxx–lxxi). Fifty-five royal dispatches pass directly from Hammurabi (Ḫammurabi) to Sin-idinnam, his high official in southern Babylonia at Larsam (Section I, scan leaves 85–198, pp. 3–116), directing troop movements (Letter I, scan leaf 85, p. 3), the conveyance and return of Elamite goddesses (Letters II–III, scan leaves 88–93, pp. 6–11), the insertion of an intercalary second Elul in the calendar (Letter IV, scan leaf 94, p. 12), the dredging of the Damanum and Erech canals (Letters V–VII, scan leaves 96–101, pp. 14–19), bribery inquiries and restitution against money-lenders (Letters VIII–XIII, scan leaves 102–114, pp. 20–32), temple and tax audits (Letters XIX–XXI, scan leaves 127–133, pp. 45–51), timber and grain convoys to Babylon (Letters XXII–XXVIII, scan leaves 134–148, pp. 52–66), royal sheep-shearing accounts (Letters XXX–XXXV, scan leaves 150–162, pp. 68–80), and arrest warrants for insubordinate officials (Letters LIII–LV, scan leaves 192–198, pp. 110–116). Sections II–VI add twenty-six royal letters of Hammurabi's successors—Samsu-iluna (6 letters, scan leaves 199–211, pp. 117–129), Abēšu’ / Abi-eshuh (13 letters, scan leaves 212–238, pp. 130–156), Ammiditana / Ammi-ditana (2 letters, scan leaves 239–243, pp. 157–161), and Ammizaduga / Ammi-saduqa (5 sheep-shearing summonses to Ibni-Sin, scan leaves 244–249, pp. 162–167)—addressed largely to the merchant guild (Kār-Sippar) and judges of Sippar, together with two Miscellaneous Letters involving Sin-idinnam, the court in Kutalla, and Sin-idinnam's wife Aḫatim (scan leaves 250–253, pp. 168–171).",
+  "Assyriologist Leonard William King, M.A., F.S.A. (1869–1919), Assistant in the Department of Egyptian and Assyrian Antiquities at the British Museum, edited the cuneiform autographs in Volumes I–II (1898–1900) and completed the work with Volume III: English Translations, etc., issued as Vol. VIII of Luzac’s Semitic Text and Translation Series (London: Luzac and Co., printed by Stephen Austin and Sons at Hertford, Preface dated September 1st, 1900; scan leaves 9–20). Alongside paired Akkadian transliterations (Obv./Rev.), line-numbered English translations, and historical headnotes for all eighty-three letters, Volume III contains the Frontispiece portrait sculpture of Hammurabi (Brit. Mus., No. 22,454; scan leaf 14), King's Introduction on Old Babylonian postal convoys, clay tablets and envelopes, greeting formulae, provincial administration, and First Dynasty chronology (scan leaves 27–81, pp. xix–lxxi), Royal Inscriptions of Hammurabi and later kings of the dynasty (Sections VII–IX, scan leaves 254–293, pp. 172–211), the Chronicle of the Kings of the First Dynasty (Section X, scan leaves 294–335, pp. 212–253), the Appendix (scan leaves 336–340, pp. 254–258), and complete Babylonian and Sumerian Vocabularies and Indices (scan leaves 341–417, pp. 259–335). This Paper Lanterns edition preserves King's Assyriological diacritics (Ḫ, Š, Ṣ, Ṭ, Ḳ, macrons), determinative superscripts, outer-margin shoulder notes, and critical footnotes verbatim.",
+  "Source Text & Copyright Provenance: Edited and translated by Leonard William King (1869–1919), published in London by Luzac and Co. in 1900 (digitized from Cornell University Library at Internet Archive as cu31924104781285). Published in 1900 by an editor-translator who died in 1919, this work is in the public domain worldwide."
+]
+
+[[correspondents]]
+name = "Hammurabi"
+printed = ["Ḫammurabi", "Ḥammurabi"]
+
+[[correspondents]]
+name = "Sin-idinnam"
+printed = ["Sin-idinnam"]
+
+[[correspondents]]
+name = "Samsu-iluna"
+printed = ["Samsu-iluna"]
+
+[[correspondents]]
+name = "Abi-eshuh"
+printed = ["Abēšu’", "Abēšu'"]
+
+[[correspondents]]
+name = "Ammi-ditana"
+printed = ["Ammiditana"]
+
+[[correspondents]]
+name = "Ammi-saduqa"
+printed = ["Ammizaduga"]
+
+[[correspondents]]
+name = "Ibni-Sin"
+printed = ["Ibni-Sin"]
+
+[[correspondents]]
+name = "Sin-idinnam, Kār-Sippar, and the Judges of Sippar"
+printed = ["Sin-idinnam / Kār-Sippar / Judges of Sippar"]
+
+[[correspondents]]
+name = "Marduk-naṣir, Kār-Sippar, and the Judges of Sippar"
+printed = ["Marduk-naṣir / Kār-Sippar / Judges of Sippar"]
+
+[[correspondents]]
+name = "Marduk-naṣir, Kār-Sippar, and the Judges of Sippar-amnanu"
+printed = ["Marduk-naṣir / Kār-Sippar / Judges of Sippar-amnanu"]
+
+[[correspondents]]
+name = "Ibni-Marduk, Sin-idinnam, and the Judges of Sippar"
+printed = ["Ibni-Marduk / Sin-idinnam / Judges of Sippar"]
+
+[[correspondents]]
+name = "Ibni-Šamaš, Sin-idinnam, Kār-Sippar, and the Judges of Sippar"
+printed = ["Ibni-Šamaš / Sin-idinnam / Kār-Sippar / Judges of Sippar"]
+
+[[correspondents]]
+name = "Šamaš-šumu[...], Kār-Sippar, and the Judges of Sippar"
+printed = ["Šamaš-šumu[ . . . . ] / Kār-Sippar / Judges of Sippar"]
+
+[[correspondents]]
+name = "Sin-ilu, Bītu-rabi, and Nīḳ-Sin"
+printed = ["Sin-ilu / Bītu-rabi / Nīḳ-Sin"]
+
+[[correspondents]]
+name = "Samsu-iluna-nūr[...], Apil-Nabium, Taribatum, Ibni-Marduk, and Rīš-Šamaš"
+printed = ["Samsu-iluna-nūr[ . . . ] / Apil-Nabium / Taribatum / Ibni-Marduk / Rīš-Šamaš"]
+
+[[correspondents]]
+name = "Marduk-mušalim, Sin-idinnam, and Apil-Sin"
+printed = ["Marduk-mušalim / Sin-idinnam / Apil-Sin"]
+
+[[correspondents]]
+name = "Merchants of Sippar"
+printed = ["merchants of Sippar"]
+
+[[correspondents]]
+name = "Scribe of the Merchants of Sippar-iaḫrurum"
+printed = ["the scribe of the merchants of Sippar-iaḫrurum"]
+
+[[correspondents]]
+name = "President of the Court in Kutalla"
+printed = ["President of the Court in Kutalla"]
+
+[[correspondents]]
+name = "Tabbiwadi and Mār-Šamaš"
+printed = ["Tabbiwadi / Mār-Šamaš"]
+
+[[correspondents]]
+name = "Aḫatim"
+printed = ["Aḫatim"]
+
+[[people]]
+name = "Hammurabi"
+dates = "r. c. 1792–1750 B.C."
+bio = "Sixth Amorite king of the First Dynasty of Babylon (dated in King's 1900 edition to 'about B.C. 2200'; scan leaves 15, 80–81), conqueror of Rim-Sin of Larsa and promulgator of the Code of Hammurabi, whose fifty-five administrative and judicial letters to Sin-idinnam open this volume (scan leaves 85–198, pp. 3–116)."
+wikipedia = "https://en.wikipedia.org/wiki/Hammurabi"
+wikisource = "https://en.wikisource.org/wiki/Author:Hammurabi"
+
+[[people]]
+name = "Leonard William King"
+dates = "1869–1919"
+bio = "British Assyriologist, Assistant in the Department of Egyptian and Assyrian Antiquities at the British Museum and later Professor of Assyrian and Babylonian Archaeology at King's College London, who edited, transliterated, and translated this three-volume corpus of First Dynasty letters and inscriptions (scan leaves 15, 17–20)."
+wikipedia = "https://en.wikipedia.org/wiki/Leonard_William_King"
+wikisource = "https://en.wikisource.org/wiki/Author:Leonard_William_King"
+
+[[people]]
+name = "Sin-idinnam"
+dates = "fl. 18th century B.C."
+bio = "High Babylonian royal administrator stationed at Larsam under Hammurabi (and bearer of a common Old Babylonian official name recurring in Sippar judicial dispatches under Samsu-iluna, Abi-eshuh, and Ammi-ditana; Introduction, scan leaves 34–36, pp. xxvi–xxviii; Letter LXXXIII, scan leaf 251, p. 169)."
+
+[[people]]
+name = "Samsu-iluna"
+dates = "r. c. 1749–1712 B.C."
+bio = "Seventh king of the First Dynasty of Babylon, son and successor of Hammurabi, represented here by six royal letters on fishing rights, temple grain, tax relief, and judicial administration at Sippar alongside his bilingual building inscription (scan leaves 199–211, 281–288; pp. 117–129, 199–206)."
+wikipedia = "https://en.wikipedia.org/wiki/Samsu-iluna"
+
+[[people]]
+name = "Abi-eshuh"
+dates = "r. c. 1711–1684 B.C."
+bio = "Eighth king of the First Dynasty of Babylon (printed Abēšu’), son of Samsu-iluna, author of thirteen administrative and judicial letters to Sin-idinnam, Marduk-naṣir, the merchant guild (Kār-Sippar), and the judges of Sippar concerning canal floods, fugitive slaves, tribute, and corn harvests (scan leaves 212–238, pp. 130–156)."
+wikipedia = "https://en.wikipedia.org/wiki/Abi-eshuh"
+
+[[people]]
+name = "Ammi-ditana"
+dates = "r. c. 1683–1647 B.C."
+bio = "Ninth king of the First Dynasty of Babylon (printed Ammiditana), son of Abi-eshuh, represented by two letters concerning grain shipments to Šamaš-natsir upon favourable omens and overdue shepherd tribute at Sippar-iaḫrurum (scan leaves 239–243, pp. 157–161)."
+wikipedia = "https://en.wikipedia.org/wiki/Ammi-ditana"
+
+[[people]]
+name = "Ammi-saduqa"
+dates = "r. c. 1646–1626 B.C."
+bio = "Tenth king of the First Dynasty of Babylon (printed Ammizaduga), son of Ammi-ditana, represented by five royal summonses ordering Ibni-Sin and other Sippar officials to attend the annual New Year sheep-shearing at the House of the New Year's Festival in Babylon (scan leaves 244–249, pp. 162–167)."
+wikipedia = "https://en.wikipedia.org/wiki/Ammi-Saduqa"
+
+[[people]]
+name = "E. A. Wallis Budge"
+dates = "1857–1934"
+bio = "Keeper of Egyptian and Assyrian Antiquities at the British Museum, general editor of Luzac's Semitic Text and Translation Series (scan leaf 10), who acquired many of the First Dynasty tablets in Babylonia and assisted King during the preparation of the work (Preface, scan leaf 20, p. xii)."
+wikipedia = "https://en.wikipedia.org/wiki/E._A._Wallis_Budge"
+wikisource = "https://en.wikisource.org/wiki/Author:Ernest_Alfred_Thompson_Wallis_Budge"
+
+[[links]]
+label = "Hammurabi on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Hammurabi"
+
+[[links]]
+label = "Leonard William King on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Leonard_William_King"
+
+[[links]]
+label = "First Dynasty of Babylon on Wikipedia"
+url = "https://en.wikipedia.org/wiki/First_Dynasty_of_Babylon"
+
+[[links]]
+label = "The Letters and Inscriptions of Hammurabi Vol. III (1900) at Internet Archive"
+url = "https://archive.org/details/cu31924104781285"

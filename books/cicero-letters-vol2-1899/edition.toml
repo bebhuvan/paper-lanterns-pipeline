@@ -3,6 +3,11 @@
 
 [edition]
 publisher = "George Bell and Sons"  # title leaf (scan leaf 9): "LONDON / GEORGE BELL AND SONS / 1899" ; imprint leaf (scan leaf 8): "LONDON: YORK STREET, COVENT GARDEN / NEW YORK: 66, FIFTH AVENUE, AND BOMBAY: 53, ESPLANADE ROAD / CAMBRIDGE: DEIGHTON, BELL & CO." ; colophon leaf (scan leaf 10): "CHISWICK PRESS: CHARLES WHITTINGHAM AND CO. / TOOKS COURT, CHANCERY LANE, LONDON."
+translators = ["Evelyn S. Shuckburgh"]
+
+[default_sender]
+name = "Marcus Tullius Cicero"
+source = "title leaf (scan leaf 9): \"THE LETTERS OF CICERO\""
 
 [about]
 paragraphs = [
@@ -12,7 +17,7 @@ paragraphs = [
 
 [[correspondents]]
 name = "Marcus Tullius Cicero"
-printed = ["Cicero", "M. Tullius Cicero"]
+printed = ["Cicero", "CICERO", "M. Tullius Cicero", "M. Cicero", "M. CICERO"]
 
 [[correspondents]]
 name = "Evelyn Shirley Shuckburgh"
@@ -20,43 +25,127 @@ printed = ["Evelyn S. Shuckburgh", "Shuckburgh"]
 
 [[correspondents]]
 name = "Titus Pomponius Atticus"
-printed = ["Atticus", "To Atticus", "T. Pomponius Atticus"]
+printed = ["Atticus", "ATTICUS", "To Atticus", "T. Pomponius Atticus"]
 
 [[correspondents]]
 name = "Marcus Caelius Rufus"
-printed = ["Caelius", "M. Caelius Rufus", "Caelius to Cicero"]
+printed = ["Caelius", "M. Caelius Rufus", "M. Cælius Rufus", "M. CÆLIUS RUFUS", "Caelius to Cicero"]
 
 [[correspondents]]
 name = "Appius Claudius Pulcher"
-printed = ["Appius Pulcher", "Appius Claudius", "To Appius Claudius Pulcher"]
+printed = ["Appius Pulcher", "Appius Claudius", "APPIUS CLAUDIUS PULCHER", "To Appius Claudius Pulcher"]
 
 [[correspondents]]
 name = "Gaius Julius Caesar"
-printed = ["Caesar", "C. Julius Caesar", "Caesar to Cicero"]
+printed = ["Caesar", "Cæsar", "CÆSAR", "Iulius Cæsar", "C. Julius Caesar", "Caesar to Cicero"]
 
 [[correspondents]]
 name = "Gnaeus Pompeius Magnus"
-printed = ["Pompey", "Cn. Pompeius Magnus", "Pompey to Cicero"]
+printed = ["Pompey", "POMPEY", "Cn. Pompeius Magnus", "CN. POMPEIUS MAGNUS", "Pompey to Cicero"]
 
 [[correspondents]]
 name = "Marcus Porcius Cato"
-printed = ["Cato", "M. Cato", "Cato to Cicero"]
+printed = ["Cato", "M. Cato", "M. Porcius Cato", "M. PORCIUS CATO", "Cato to Cicero"]
 
 [[correspondents]]
 name = "Gaius Scribonius Curio"
-printed = ["Curio", "C. Scribonius Curio"]
+printed = ["Curio", "C. Scribonius Curio", "C. SCRIBONIUS CURIO"]
 
 [[correspondents]]
 name = "Quintus Tullius Cicero"
-printed = ["Quintus", "Q. Cicero"]
+printed = ["Quintus", "QUINTUS", "Q. Cicero", "Q. CICERO"]
 
 [[correspondents]]
 name = "Terentia"
-printed = ["Terentia", "To Terentia"]
+printed = ["Terentia", "TERENTIA", "To Terentia"]
+
+[[correspondents]]
+name = "Terentia and Tullia"
+printed = ["TERENTIA / TULLIA", "Terentia / Tullia"]
 
 [[correspondents]]
 name = "Servius Sulpicius Rufus"
-printed = ["Ser. Sulpicius", "Servius Sulpicius Rufus"]
+printed = ["Ser. Sulpicius", "Servius Sulpicius Rufus", "SERVIUS SULPICIUS RUFUS"]
+
+[[correspondents]]
+name = "Marcus Tullius Tiro"
+printed = ["Tiro", "TIRO", "To Tiro"]
+
+[[correspondents]]
+name = "Quintus Minucius Thermus"
+printed = ["Q. Minucius Thermus", "Q. MINUCIUS THERMUS"]
+
+[[correspondents]]
+name = "Publius Silius Nerva"
+printed = ["P. Silius Nerva", "P. SILIUS NERVA"]
+
+[[correspondents]]
+name = "Lucius Domitius Ahenobarbus"
+printed = ["L. Domitius Ahenobarbus", "L. DOMITIUS AHENOBARBUS"]
+
+[[correspondents]]
+name = "Gaius Memmius"
+printed = ["Gaius Memmius", "GAIUS MEMMIUS"]
+
+[[correspondents]]
+name = "Gaius Claudius Marcellus"
+printed = ["Gaius Claudius Marcellus", "C. Claudius Marcellus", "C. CLAUDIUS MARCELLUS"]
+
+[[correspondents]]
+name = "Marcus Claudius Marcellus"
+printed = ["M. Claudius Marcellus", "M. CLAUDIUS MARCELLUS"]
+
+[[correspondents]]
+name = "Lucius Claudius Marcellus"
+printed = ["L. Claudius Marcellus", "L. CLAUDIUS MARCELLUS"]
+
+[[correspondents]]
+name = "Lucius Aemilius Paullus"
+printed = ["L. Æmilius Paullus", "L. ÆMILIUS PAULLUS"]
+
+[[correspondents]]
+name = "Gaius Cassius Longinus"
+printed = ["C. Cassius Longinus", "C. CASSIUS LONGINUS"]
+
+[[correspondents]]
+name = "Lucius Papirius Paetus"
+printed = ["L. Papirius Paetus", "L. Papirius Pætus", "L. PAPIRIUS PÆTUS", "L. PAPINIUS PÆTUS"]
+
+[[correspondents]]
+name = "Lucius Mescinius Rufus"
+printed = ["L. Mescinius Rufus", "MESCINIUS RUFUS"]
+
+[[correspondents]]
+name = "Publius Volumnius Eutrapelus"
+printed = ["P. Volumnius Eutrapelus", "P. VOLUMNIUS EUTRAPELUS"]
+
+[[correspondents]]
+name = "Publius Furius Crassipes"
+printed = ["P. Furius Crassipes", "P. FURIUS CRASSIPES"]
+
+[[correspondents]]
+name = "Gaius Curtius Peducaeanus"
+printed = ["C. Curtius Peducæanus", "C. CURTIUS PEDUCÆANUS"]
+
+[[correspondents]]
+name = "Gaius Titius Rufus"
+printed = ["C. Titius Rufus", "C. TITUS RUFUS"]
+
+[[correspondents]]
+name = "Gaius Coelius Caldus"
+printed = ["C. Cælius Caldus", "C. CÆLIUS CALDUS"]
+
+[[correspondents]]
+name = "Gnaeus Sallustius"
+printed = ["Gnæus Sallustius", "GNÆUS SALLUSTIUS"]
+
+[[correspondents]]
+name = "Lucius Cornelius Balbus"
+printed = ["L. Cornelius Balbus", "C. Cornelius Balbus", "Balbus"]
+
+[[correspondents]]
+name = "Marcus Antonius"
+printed = ["M. Antonius", "Antony"]
 
 [[people]]
 name = "Marcus Tullius Cicero"

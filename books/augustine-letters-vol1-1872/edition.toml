@@ -3,6 +3,7 @@
 
 [edition]
 publisher = "T. & T. Clark"  # series title leaf (scan leaf 7): "EDINBURGH: / T. & T. CLARK, 38, GEORGE STREET. / MDCCCLXXII." ; volume title leaf (scan leaf 9): "LETTERS OF SAINT AUGUSTINE, BISHOP OF HIPPO. / Translated by THE REV. J. G. CUNNINGHAM, M.A. / EDINBURGH: T. & T. CLARK, 38, GEORGE STREET. / MDCCCLXXII." ; imprint leaf (scan leaf 8): "PRINTED BY MURRAY AND GIBB, FOR T. & T. CLARK, EDINBURGH. / LONDON, HAMILTON, ADAMS, AND CO. / DUBLIN, JOHN ROBERTSON AND CO. / NEW YORK, SCRIBNER, WELFORD, AND CO." ; colophon (scan leaf 456, p. 440): "MURRAY AND GIBB, EDINBURGH, PRINTERS TO HER MAJESTY'S STATIONERY OFFICE."
+translators = ["J. G. Cunningham"]
 
 [default_sender]
 name = "Saint Augustine of Hippo"

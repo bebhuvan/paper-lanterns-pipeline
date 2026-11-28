@@ -3,6 +3,11 @@
 
 [edition]
 publisher = "Oxford University Press"  # title page (scan leaf 9): "OXFORD UNIVERSITY PRESS / LONDON: HUMPHREY MILFORD / 1926"; imprint leaf (scan leaf 10): "Printed in England / At the OXFORD UNIVERSITY PRESS / By John Johnson / Printer to the University"
+translators = ["Augustine FitzGerald"]
+
+[default_sender]
+name = "Synesius of Cyrene"
+source = "title page (scan leaf 9): \"The Letters of Synesius of Cyrene\""
 
 [about]
 paragraphs = [
@@ -24,7 +29,7 @@ printed = ["Hypatia", "To the Philosopher (Hypatia)", "To the Philosopher", "The
 
 [[correspondents]]
 name = "Evoptius"
-printed = ["Evoptius", "To his Brother", "To his Brother Evoptius"]
+printed = ["Evoptius", "Brother", "his Brother", "To his Brother", "To his Brother Evoptius"]
 
 [[correspondents]]
 name = "Herculian"

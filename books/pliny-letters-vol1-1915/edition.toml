@@ -2,7 +2,7 @@
 # Every value is cited to the scans of this edition so a reader can verify it.
 
 [edition]
-publisher = "William Heinemann / The Macmillan Co."  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : THE MACMILLAN CO. / MCMXXXI" ; imprint leaf (scan leaf 10): "First Printed 1915. / Reprinted 1923. / Reprinted 1927. / Reprinted 1931. / Printed in Great Britain." ; colophon leaf (scan leaf 558): "PRINTED IN GREAT BRITAIN BY RICHARD CLAY & SONS, LIMITED, BUNGAY, SUFFOLK."
+publisher = "William Heinemann; The Macmillan Co."  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : THE MACMILLAN CO. / MCMXXXI" ; imprint leaf (scan leaf 10): "First Printed 1915. / Reprinted 1923. / Reprinted 1927. / Reprinted 1931. / Printed in Great Britain." ; colophon leaf (scan leaf 558): "PRINTED IN GREAT BRITAIN BY RICHARD CLAY & SONS, LIMITED, BUNGAY, SUFFOLK."
 translators = ["William Melmoth", "W. M. L. Hutchinson"]
 
 [default_sender]
@@ -11,8 +11,9 @@ source = "title leaf (scan leaf 9): \"PLINY / LETTERS\" ; Introduction (scan lea
 
 [about]
 paragraphs = [
-  "Covering Books I–VI of the correspondence of Gaius Plinius Caecilius Secundus (Pliny the Younger, A.D. 61/62–c. 113; scan leaf 17, p. xi), Volume I of the Loeb Classical Library edition presents 150 letters spanning Rome under Nerva and Trajan: senatorial trials such as the prosecution of Marius Priscus (Book II. xi, scan leaves 145–157), literary circles, villas in Tuscany and Laurentum, domestic life, and the two celebrated eyewitness letters to Cornelius Tacitus on the eruption of Mount Vesuvius and the death of the elder Pliny (Book VI. xvi, scan leaves 497–505, and VI. xx, scan leaves 511–519).",
-  "William Melmoth's classic eighteenth-century English translation (first published 1746) was revised by classical scholar Winifred Margaret Lambart Hutchinson (1868–1937) for the Loeb Classical Library (title leaf, scan leaf 9; first printed 1915, this printing 1931 on scan leaves 9–10). Volume I includes the Preface (pp. v–vii, scan leaves 11–13), Table of Contents (p. ix, scan leaf 15), Hutchinson's Introduction on Pliny's life, letters, and manuscripts (pp. xi–xvi, scan leaves 17, 20), and the English translations of Books I–VI (scan leaves 23–557 odd). This Paper Lanterns edition preserves Melmoth and Hutchinson's historical orthography, small-caps openings, textual footnotes, and epistolary headers verbatim."
+  "Covering Books I–VI of the correspondence of Gaius Plinius Caecilius Secundus (Pliny the Younger, A.D. 61/62–c. 113; scan leaf 17, p. xi), Volume I of this two-volume edition presents 150 letters spanning Rome under Nerva and Trajan: senatorial trials such as the prosecution of Marius Priscus (Book II. xi, scan leaves 145–157), literary circles, villas in Tuscany and Laurentum, domestic life, and the two celebrated eyewitness letters to Cornelius Tacitus on the eruption of Mount Vesuvius and the death of the elder Pliny (Book VI. xvi, scan leaves 497–505, and VI. xx, scan leaves 511–519).",
+  "William Melmoth's classic eighteenth-century English translation (first published 1746) was revised by classical scholar Winifred Margaret Lambart Hutchinson (1868–1937) and first printed in 1915 (prepared here from the unmodified 1931 impression of the 1915 edition; title and imprint leaves, scan leaves 9–10). Volume I includes the Preface (pp. v–vii, scan leaves 11–13), Table of Contents (p. ix, scan leaf 15), Hutchinson's Introduction on Pliny's life, letters, and manuscripts (pp. xi–xvi, scan leaves 17, 20), and the English translations of Books I–VI (scan leaves 23–557 odd). This Paper Lanterns edition preserves Melmoth and Hutchinson's historical orthography, small-caps openings, textual footnotes, and epistolary headers verbatim.",
+  "Source Text: Prepared from the unmodified 1931 impression (title leaf MCMXXXI, scan leaf 9; imprint verso 'First Printed 1915. / Reprinted 1923. / Reprinted 1927. / Reprinted 1931.', scan leaf 10) of the 1915 edition translated by William Melmoth (1710–1799) and revised by W. M. L. Hutchinson (1868–1937)."
 ]
 
 [[correspondents]]
@@ -33,7 +34,7 @@ printed = ["Voconius Romanus", "Romanus", "To Voconius Romanus"]
 
 [[correspondents]]
 name = "Lucius Calpurnius Fabatus"
-printed = ["Fabatus", "To Fabatus"]
+printed = ["Fabatus", "To Fabatus", "Calpurnius Fabatus"]
 
 [[correspondents]]
 name = "Maturus Arrianus"
@@ -65,13 +66,13 @@ wikisource = "https://en.wikisource.org/wiki/Author:Pliny_the_Younger"
 [[people]]
 name = "William Melmoth"
 dates = "1710–1799"
-bio = "English man of letters and translator whose 1746 translation of Pliny's Letters was praised as an English classic and served as the basis for the 1915 Loeb Classical Library edition (scan leaf 9)."
+bio = "English man of letters and translator whose 1746 translation of Pliny's Letters was praised as an English classic and served as the basis for W. M. L. Hutchinson's 1915 revised edition (scan leaf 9)."
 wikipedia = "https://en.wikipedia.org/wiki/William_Melmoth_(1710%E2%80%931799)"
 
 [[people]]
 name = "W. M. L. Hutchinson"
 dates = "1868–1937"
-bio = "Winifred Margaret Lambart Hutchinson, British classical scholar who revised William Melmoth's translation and wrote the Introduction for the two-volume Loeb Classical Library edition of Pliny's Letters (scan leaves 9, 17–22)."
+bio = "Winifred Margaret Lambart Hutchinson, British classical scholar who revised William Melmoth's translation and wrote the Introduction for the 1915 two-volume edition of Pliny's Letters (scan leaves 9, 17–22)."
 
 [[people]]
 name = "Publius Cornelius Tacitus"

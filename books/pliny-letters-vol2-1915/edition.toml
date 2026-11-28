@@ -2,7 +2,7 @@
 # Every value is cited to the scans of this edition so a reader can verify it.
 
 [edition]
-publisher = "William Heinemann / G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXVII" ; imprint leaf (scan leaf 10): "First printed 1915. / Reprinted 1924, 1927. / Printed in Great Britain." ; colophon (scan leaf 452): "PRINTED IN GREAT BRITAIN BY RICHARD CLAY & SONS, LIMITED, BUNGAY, SUFFOLK."
+publisher = "William Heinemann; G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXVII" ; imprint leaf (scan leaf 10): "First printed 1915. / Reprinted 1924, 1927. / Printed in Great Britain." ; colophon (scan leaf 452): "PRINTED IN GREAT BRITAIN BY RICHARD CLAY & SONS, LIMITED, BUNGAY, SUFFOLK."
 translators = ["William Melmoth", "W. M. L. Hutchinson"]
 
 [default_sender]
@@ -11,7 +11,7 @@ source = "title leaf (scan leaf 9): \"PLINY / LETTERS\"; Books VII–IX letters 
 
 [about]
 paragraphs = [
-  "Volume II of the Loeb Classical Library edition of Pliny the Younger's Letters (Books VII–X), translated by William Melmoth (1746) and revised by Winifred Margaret Lambart Hutchinson (1915), spans Pliny's late senatorial correspondence in Rome and his celebrated official dispatches as imperial governor of Bithynia and Pontus to the Emperor Trajan (Book X, c. A.D. 109–113), including Trajan's replies on municipal finance, building projects, civic privileges, and the treatment of Christians.",
+  "Volume II of Pliny the Younger's Letters (Books VII–X), translated by William Melmoth (1746) and revised by Winifred Margaret Lambart Hutchinson (1915), spans Pliny's late senatorial correspondence in Rome and his celebrated official dispatches as imperial governor of Bithynia and Pontus to the Emperor Trajan (Book X, c. A.D. 109–113), including Trajan's replies on municipal finance, building projects, civic privileges, and the treatment of Christians.",
   "This volume (first printed 1915; 1927 impression on scan leaves 9–10) contains Book VII (scan leaf 13), Book VIII (scan leaf 103), Book IX (scan leaf 187), Book X (scan leaf 285), a Biographical Index of notable persons addressed or mentioned by Pliny (scan leaves 447–452), and an Index Siglorum of manuscript witnesses and early printed editions (scan leaf 452). This Paper Lanterns edition preserves Melmoth and Hutchinson's English translation, historical footnotes, small-caps headings, and epistolary layouts verbatim from the 400 PPI continuous-tone scans."
 ]
 
@@ -28,8 +28,8 @@ name = "Publius Cornelius Tacitus"
 printed = ["Tacitus", "TACITUS", "To Tacitus", "Cornelius Tacitus"]
 
 [[correspondents]]
-name = "Calpurnius Fabatus"
-printed = ["Fabatus", "FABATUS", "To Fabatus", "Calpurnius Fabatus"]
+name = "Lucius Calpurnius Fabatus"
+printed = ["Fabatus", "FABATUS", "To Fabatus", "Calpurnius Fabatus", "Fabatus, His Wife's Grandfather"]
 
 [[correspondents]]
 name = "Calpurnia"
@@ -48,7 +48,7 @@ name = "Gaius Septicius Clarus"
 printed = ["Septicius", "SEPTICIUS", "To Septicius", "Septicius Clarus"]
 
 [[correspondents]]
-name = "Voconius Romanus"
+name = "Gaius Voconius Romanus"
 printed = ["Romanus", "ROMANUS", "To Romanus", "Voconius Romanus"]
 
 [[correspondents]]
@@ -71,13 +71,13 @@ wikipedia = "https://en.wikipedia.org/wiki/Trajan"
 [[people]]
 name = "William Melmoth"
 dates = "1710–1799"
-bio = "English man of letters and translator whose graceful 1746 English rendering of Pliny's Letters remained the standard classic revised by W. M. L. Hutchinson for the Loeb Classical Library."
+bio = "English man of letters and translator whose graceful 1746 English rendering of Pliny's Letters remained the standard classic revised by W. M. L. Hutchinson in 1915."
 wikipedia = "https://en.wikipedia.org/wiki/William_Melmoth_(1710%E2%80%931799)"
 
 [[people]]
-name = "Winifred Margaret Lambart Hutchinson"
+name = "W. M. L. Hutchinson"
 dates = "1868–1937"
-bio = "British classical scholar and author (Newnham College, Cambridge) who revised Melmoth's translation and supplied the historical notes, Biographical Index, and Index Siglorum for the 1915 Loeb Classical Library edition."
+bio = "Winifred Margaret Lambart Hutchinson, British classical scholar and author (Newnham College, Cambridge) who revised Melmoth's translation and supplied the historical notes, Biographical Index, and Index Siglorum for the 1915 two-volume edition."
 
 [[people]]
 name = "Publius Cornelius Tacitus"

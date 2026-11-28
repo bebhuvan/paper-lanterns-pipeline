@@ -1,0 +1,61 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "sidonius-letters-vol1-1915",
+  "notes": "Mark Books I–III (sec-02..sec-04) as epistolary_part matching Volume II (Books IV–IX) so Hugo default_sender applies to Sidonius's own letters.",
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK I",
+      "start_anchor": {
+        "page_number": 189,
+        "block_id": "p0189-b0001",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "BOOK I",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 221,
+        "block_id": "p0221-b0005",
+        "bbox_y0": 605.0,
+        "anchor_text_prefix": "17",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK II",
+      "start_anchor": {
+        "page_number": 222,
+        "block_id": "p0222-b0001",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "BOOK II",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 250,
+        "block_id": "p0250-b0007",
+        "bbox_y0": 740.0,
+        "anchor_text_prefix": "2 When your granaries and stores are full, you may decide to pas",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK III",
+      "start_anchor": {
+        "page_number": 251,
+        "block_id": "p0251-b0001",
+        "bbox_y0": 148.0,
+        "anchor_text_prefix": "BOOK III",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 274,
+        "block_id": "p0274-b0004",
+        "bbox_y0": 445.0,
+        "anchor_text_prefix": "2",
+        "source": "human"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 # Every value is cited to the scans of this edition so a reader can verify it.
 
 [edition]
-publisher = "William Heinemann / G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXIII" ; imprint leaf (scan leaf 10): "Printed in Great Britain" ; colophon leaf (scan leaf 522): "MADE AND PRINTED IN GREAT BRITAIN. RICHARD CLAY & SONS, LTD., PRINTERS, BUNGAY, SUFFOLK."
+publisher = "William Heinemann; G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXIII" ; imprint leaf (scan leaf 10): "Printed in Great Britain" ; colophon leaf (scan leaf 522): "MADE AND PRINTED IN GREAT BRITAIN. RICHARD CLAY & SONS, LTD., PRINTERS, BUNGAY, SUFFOLK."
 translators = ["Wilmer Cave Wright"]
 
 [default_sender]
@@ -11,8 +11,9 @@ source = "title leaf (scan leaf 9): \"THE WORKS OF THE EMPEROR JULIAN\"; epistol
 
 [about]
 paragraphs = [
-  "Spanning A.D. 354 to 363 from Julian's student days and his campaigns in Gaul as Caesar to his sole reign as Augustus and final Persian expedition, Volume III of Wilmer Cave Wright's Loeb Classical Library edition gathers Julian's extant correspondence alongside his polemical treatise Against the Galilaeans. The letters illuminate his philosophical circle (Priscus, Maximus of Ephesus, Iamblichus, Libanius, Oribasius), his religious reforms as Pontifex Maximus, his edicts on Christian teachers and Alexandrian civic affairs, and his private correspondence with family and officials.",
-  "Wilmer Cave Wright, Ph.D. (1868–1951), late of Girton College, Cambridge, and Professor of Greek in Bryn Mawr College, Pennsylvania (title leaf, scan leaf 9), published Volume III in 1923 (MCMXXIII). As detailed in the Contents (scan leaf 11), the volume comprises an Introduction to the Letters and Bibliography (pp. vii–lxvii), Letters 1–58 with Dates (pp. 3–209), Letters 59–73 Undated (pp. 209–237), Apocryphal Letters 74–83 (pp. 237–293), The Shorter Fragments 1–14 (pp. 295–303), Epigrams (pp. 305–309), Introduction to Against the Galilaeans (pp. 313–317), Against the Galilaeans Book I and Fragments (pp. 319–433), a Hertlein/Wright/Bidez-Cumont Table of Numbers (pp. 435–438), and an Index (pp. 439–448). This Paper Lanterns edition preserves Wright's English translation, outer-margin chronological notes, polytonic Greek citations, textual footnotes, and concordance tables verbatim."
+  "Spanning A.D. 354 to 363 from Julian's student days and his campaigns in Gaul as Caesar to his sole reign as Augustus and final Persian expedition, Volume III of Wilmer Cave Wright's edition and translation gathers Julian's extant correspondence alongside his polemical treatise Against the Galilaeans. The letters illuminate his philosophical circle (Priscus, Maximus of Ephesus, Iamblichus, Libanius, Oribasius), his religious reforms as Pontifex Maximus, his edicts on Christian teachers and Alexandrian civic affairs, and his private correspondence with family and officials.",
+  "Wilmer Cave Wright, Ph.D. (1868–1951), late of Girton College, Cambridge, and Professor of Greek in Bryn Mawr College, Pennsylvania (title leaf, scan leaf 9), published Volume III in 1923 (MCMXXIII). As detailed in the Contents (scan leaf 11), the volume comprises an Introduction to the Letters and Bibliography (pp. vii–lxvii), Letters 1–58 with Dates (pp. 3–209), Letters 59–73 Undated (pp. 209–237), Apocryphal Letters 74–83 (pp. 237–293), The Shorter Fragments 1–14 (pp. 295–303), Epigrams (pp. 305–309), Introduction to Against the Galilaeans (pp. 313–317), Against the Galilaeans Book I and Fragments (pp. 319–433), a Hertlein/Wright/Bidez-Cumont Table of Numbers (pp. 435–438), and an Index (pp. 439–448). This Paper Lanterns edition preserves Wright's English translation, outer-margin chronological notes, polytonic Greek citations, textual footnotes, and concordance tables verbatim.",
+  "Source Text: Translated by Wilmer Cave Wright (1868–1951) and published in 1923 (The Works of the Emperor Julian, Vol. III, London: William Heinemann; New York: G. P. Putnam's Sons, MCMXXIII; scan leaves 9–10). Published in 1923, this edition is in the public domain in the United States and in jurisdictions applying a life-plus-seventy-years copyright term; readers accessing this work from jurisdictions with longer post-mortem terms (such as eighty or one hundred years post mortem auctoris) should check applicable local copyright laws."
 ]
 
 [[correspondents]]
@@ -62,14 +63,14 @@ printed = ["Alexandrians", "To the Alexandrians"]
 [[people]]
 name = "Emperor Julian"
 dates = "331–363"
-bio = "Flavius Claudius Julianus, Roman Emperor (361–363), Neoplatonist philosopher, and author, whose extant letters and polemical treatise Against the Galilaeans survive in this third and final Loeb volume."
+bio = "Flavius Claudius Julianus, Roman Emperor (361–363), Neoplatonist philosopher, and author, whose extant letters and polemical treatise Against the Galilaeans survive in this third and final volume of his collected works."
 wikipedia = "https://en.wikipedia.org/wiki/Julian_(emperor)"
 wikisource = "https://en.wikisource.org/wiki/Author:Julian"
 
 [[people]]
 name = "Wilmer Cave Wright"
 dates = "1868–1951"
-bio = "English-born classical scholar, alumna of Girton College, Cambridge, and Professor of Greek at Bryn Mawr College, who translated the three-volume Loeb Classical Library edition of the Works of the Emperor Julian (1913–1923)."
+bio = "English-born classical scholar, alumna of Girton College, Cambridge, and Professor of Greek at Bryn Mawr College, who translated the three-volume edition of the Works of the Emperor Julian (1913–1923)."
 wikipedia = "https://en.wikipedia.org/wiki/Wilmer_Cave_Wright"
 
 [[people]]

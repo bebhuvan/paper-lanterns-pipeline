@@ -2,7 +2,7 @@
 # Every value is cited to the scans of this edition so a reader can verify it.
 
 [edition]
-publisher = "Harvard University Press"  # title leaf (scan leaf 9): "HARVARD UNIVERSITY PRESS / CAMBRIDGE, MASSACHUSETTS / LONDON, ENGLAND" ; imprint leaf (scan leaf 10): "First published 1920 / Revised and reprinted 1929 / ISBN 978-0-674-99125-5"
+publisher = "William Heinemann; G. P. Putnam's Sons"  # historical 1920/1929 co-imprint (cf. Vol. I, scan leaf 11); imprint leaf (scan leaf 10): "First published 1920 / Revised and reprinted 1929"
 translators = ["C. R. Haines"]
 
 [default_sender]
@@ -11,7 +11,7 @@ source = "title leaf (scan leaf 9): \"FRONTO / CORRESPONDENCE / II\"; running he
 
 [about]
 paragraphs = [
-  "Volume II of C. R. Haines's Loeb Classical Library edition of the Correspondence of Marcus Cornelius Fronto (first published 1920; revised and reprinted 1929, scan leaf 10) continues the letters between Fronto and Marcus Aurelius from 162 A.D. through the Parthian War and Fronto's correspondence with Lucius Verus, Antoninus Pius, and friends such as Praecilius Pompeianus, Arrius Antoninus, Claudius Julianus, and Aufidius Victorinus.",
+  "Volume II of C. R. Haines's edition and translation of the Correspondence of Marcus Cornelius Fronto (first published 1920; revised and reprinted 1929, scan leaf 10) continues the letters between Fronto and Marcus Aurelius from 162 A.D. through the Parthian War and Fronto's correspondence with Lucius Verus, Antoninus Pius, and friends such as Praecilius Pompeianus, Arrius Antoninus, Claudius Julianus, and Aufidius Victorinus.",
   "Alongside the main correspondence (pp. 1–247, scan leaves 13–259), this volume preserves Other Miscellaneous Remains of Fronto (pp. 249–285, scan leaves 261–297), Miscellaneous Letters of Marcus Aurelius with Haines's critical Introduction and Addendum (pp. 287–320, scan leaves 299–332), and the complete volume Indexes (Index of Names, Latin and Greek Index, Table of Matters, and Conspectus of Pages, pp. 321–371, scan leaves 333–383). This Paper Lanterns edition preserves Haines's English translation, textual footnotes, classical quotations, and epistolary layouts verbatim."
 ]
 
@@ -98,7 +98,7 @@ wikipedia = "https://en.wikipedia.org/wiki/Gaius_Aufidius_Victorinus"
 [[people]]
 name = "Charles Reginald Haines"
 dates = "1856–1935"
-bio = "English classical scholar who edited and produced the first complete English translation of Fronto's correspondence for the Loeb Classical Library (2 vols., 1919–1920; revised 1929)."
+bio = "English classical scholar who edited and produced the first complete English translation of Fronto's correspondence (2 vols., 1919–1920; revised 1929)."
 
 [[links]]
 label = "Marcus Cornelius Fronto on Wikipedia"

@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "pliny-letters-vol1-1915",
-  "created_at": "2026-11-28T03:52:20.317203+00:00",
+  "created_at": "2026-11-28T11:40:37.831695+00:00",
   "corrections": [
     {
       "correction_id": "loeb-verso-fn-0001",
@@ -3304,6 +3304,18 @@
       "replacement_tagged_text": "A favourite freedman of Nero.",
       "source": "machine",
       "note": "Strip redundant leading <fnref>a</fnref> from footnote body (note_label='a' preserved); verified against 300 DPI scan."
+    },
+    {
+      "correction_id": "pf-pliny1-0001",
+      "page_number": 139,
+      "block_id": "p0139-b0007",
+      "anchor_text": "candidatature",
+      "op": "set_text",
+      "replacement_tagged_text": "I <sc>am</sc> extremely anxious and uneasy about the candidature of my friend Sextus Erucius. I am a prey to care, and feel for him as for an <i>alter ego</i> a solicitude I never felt for myself; and apart from that, my own honour, credit and character are at stake. 'Twas I obtained for him of our Emperor the honour",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Fix OCR dittography 'candidatature' -> 'candidature' on p. 117 (verified on p0139.png).",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
     }
   ]
 }

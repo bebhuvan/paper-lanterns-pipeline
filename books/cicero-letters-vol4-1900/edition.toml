@@ -3,6 +3,11 @@
 
 [edition]
 publisher = "George Bell and Sons"  # title leaf (scan leaf 9): "LONDON / GEORGE BELL AND SONS / 1900" ; imprint leaf (scan leaf 8): "LONDON: YORK STREET, COVENT GARDEN / NEW YORK: 66, FIFTH AVENUE, AND / BOMBAY: 53, ESPLANADE ROAD / CAMBRIDGE: DEIGHTON, BELL & CO." ; colophon leaf (scan leaf 10): "CHISWICK PRESS: CHARLES WHITTINGHAM AND CO. / TOOKS COURT, CHANCERY LANE, LONDON."
+translators = ["Evelyn S. Shuckburgh"]
+
+[default_sender]
+name = "Marcus Tullius Cicero"
+source = "title leaf (scan leaf 9): \"THE LETTERS OF CICERO\""
 
 [about]
 paragraphs = [

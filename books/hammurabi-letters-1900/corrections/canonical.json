@@ -1,10 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "hammurabi-letters-1900",
-  "run_id": "canonical-hydrogen-batch-v1",
-  "reviewer": "native-vision-scan-check",
-  "generated_by": "scan-check",
-  "created_at": "2026-11-21T15:58:09.952408+00:00",
+  "created_at": "2026-11-28T11:40:34.913215+00:00",
   "corrections": [
     {
       "correction_id": "corr-0001",
@@ -65,6 +62,139 @@
       "source": "machine",
       "note": "Restore underdot on 'Rabiḳu' (printed with visible dot beneath 'k' on page_0416.png).",
       "created_at": "2026-11-21T15:58:09.952408+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0001",
+      "page_number": 5,
+      "block_id": "p0005-b0001",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify Cornell 2007 replacement-paper copyright notice to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0002",
+      "page_number": 5,
+      "block_id": "p0005-b0002",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify Cornell 2007 replacement-paper year line to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0003",
+      "page_number": 76,
+      "block_id": "p0076-b0003",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVI (= p0074) body block to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0004",
+      "page_number": 76,
+      "block_id": "p0076-b0004",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVI (= p0074) margin_note to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0005",
+      "page_number": 76,
+      "block_id": "p0076-b0005",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVI (= p0074) body block to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0006",
+      "page_number": 76,
+      "block_id": "p0076-b0006",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVI (= p0074) footnote to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0007",
+      "page_number": 77,
+      "block_id": "p0077-b0003",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVII (= p0075) body block to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0008",
+      "page_number": 77,
+      "block_id": "p0077-b0004",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVII (= p0075) margin_note to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0009",
+      "page_number": 77,
+      "block_id": "p0077-b0005",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVII (= p0075) body block to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0010",
+      "page_number": 77,
+      "block_id": "p0077-b0006",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVII (= p0075) margin_note to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0011",
+      "page_number": 77,
+      "block_id": "p0077-b0007",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Reclassify camera double-captured Introduction p. LXVII (= p0075) footnote to scanner_residue.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-hamm-0012",
+      "page_number": 115,
+      "block_id": "p0115-b0006",
+      "anchor_text": "Ḥa - am - mu - ra - bi - ma",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Obv.</sc> <i>a - na</i> <i><sup>ilu</sup> Sin - i din - nam ki - bi - ma</i>\n<i>um - ma Ḫa - am - mu - ra - bi - ma</i>\n<i>aš - šum še - im mi - ki - is eḳlim</i>(<i>im</i>)\n<i>ša Ib-ni-<sup>ilu</sup> Mar-tu ša i-na ga-at E-nu-bi-<sup>ilu</sup> Marduk</i>\n5 <i>a - na Ib - ni - <sup>ilu</sup> Mar - tu na - da - nim</i> 5\n<i>ša iš - ta - ap - ra - ak - ḳu - ma um - ma at - ta - ma</i>\n<i><sup>m</sup> E-nu-bi-<sup>ilu</sup> Marduk ki-a-am iḳ-bi-a-am um-ma šu-ma</i>\n<i>it - ti eḳlim</i>(<i>im</i>) <i>ša Ib - ni - <sup>ilu</sup> Mar - tu</i>\n<i>eḳlam</i>(<i>am</i>) <i>a - ḫi - a - am e -</i> [ . . . . . ] <i>- iš - ma</i>\n10 <i>še - um a - šar iš - te -</i> [ . . . . . . ] <i>- šu ša - bi - ik</i>\n<i>i-na</i> E-KU-ŠA-AN <i>še-am m</i>[<i>a-la</i>]<i>i-na eḳli Ib-ni-<sup>ilu</sup> Mar-tu</i>\n<i>ib - ba - šu - u</i>\n<i>li - bi - ir - ru - ma mi - ik - sa - am li - il - ku - u</i>\n<i>ki - a - am iḳ - bi - ma</i>\n15 <i>ma - ḫa - ar Ib - ni - <sup>ilu</sup> Mar - tu u - ul im - gur</i> 15\n<sc>Edge.</sc> <i>um - ma šu - ma</i>\n<sc>Rev.</sc> <i>ba - lum Ib - ni - <sup>ilu</sup> Mar - tu u - ul</i> [ . . . . . ]\n<i>ki - a - am iḳ - bi - ma</i>\n<i>it - ta - la - ak</i>\n20 <i>še - am ma - la i - na eḳli - šu ib - ba - šu - u</i> 20\n<i>i - na</i> E-KU-ŠA-AN <i>u - ba - ar - ru - ma</i>\n<i>mi - ik - sa - am i - na - ad - di - nu - šum</i>\n<i>ša ta - aš - pur - am</i>\n<i>ki - ma ta - aš - pur - am</i>\n25 <i>še - am ma - la i - na eḳli Ib - ni - <sup>ilu</sup> Mar - tu</i> 25\n<i>ib - šu - u</i>",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Fix OCR diacritic Ḥ (dot-below) -> Ḫ (breve-below) in 'Ḫa - am - mu - ra - bi - ma' (verified on p0115.png).",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
     }
   ]
 }

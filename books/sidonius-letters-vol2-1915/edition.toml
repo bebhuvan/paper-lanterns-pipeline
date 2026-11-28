@@ -2,13 +2,18 @@
 # Every value is cited to the scans of this edition so a reader can verify it.
 
 [edition]
-publisher = "Oxford: At the Clarendon Press, 1915"  # title page (scan leaf 5): "OXFORD / AT THE CLARENDON PRESS / 1915"; imprint verso (scan leaf 6): "OXFORD UNIVERSITY PRESS / HUMPHREY MILFORD M.A. / PUBLISHER TO THE UNIVERSITY"
+publisher = "Clarendon Press"  # title page (scan leaf 5): "OXFORD / AT THE CLARENDON PRESS / 1915"; imprint verso (scan leaf 6): "OXFORD UNIVERSITY PRESS / HUMPHREY MILFORD M.A. / PUBLISHER TO THE UNIVERSITY"
+translators = ["O. M. Dalton"]
+
+[default_sender]
+name = "Sidonius Apollinaris"
+source = "title page (scan leaf 5): \"THE LETTERS OF SIDONIUS\""
 
 [about]
 paragraphs = [
   "Gaius Sollius Modestus Apollinaris Sidonius (c. 430–c. 489 A.D.), patrician of Lugdunum (modern Lyon), son-in-law to the Emperor Avitus, and Bishop of Clermont in the Auvergne, was the pre-eminent man of letters in fifth-century Roman Gaul during the collapse of imperial authority in the West.",
   "This second volume of O. M. Dalton's translation for the Oxford Library of Translations completes the epistolary corpus, comprising Books IV through IX. These 108 letters record Sidonius's episcopal ministry, his defense of Clermont against the Visigoths under King Euric, his correspondence with contemporary bishops such as Lupus of Troyes, Claudianus Mamertus, and Faustus of Riez, and the literary leisure and rural estates of the Gallo-Roman senatorial nobility.",
-  "Ormonde Maddock Dalton (1866–1945), keeper of British and Medieval Antiquities at the British Museum, published this English translation with introduction, notes, and index through the Clarendon Press, Oxford, in 1915. This Paper Lanterns diplomatic edition transcribes the volume verbatim from the University of Toronto (PIMS) copy, conserving all marginal section numerals, inline Latin and Greek phrases, metrical verse inscriptions, and scholarly endnotes."
+  "Ormonde Maddock Dalton (1866–1945), keeper of British and Medieval Antiquities at the British Museum, published this English translation with introduction, notes, and index through the Clarendon Press, Oxford, in 1915. This Paper Lanterns diplomatic edition transcribes the volume verbatim from the University of Toronto (PIMS) copy, conserving inline Latin and Greek phrases, metrical verse inscriptions, and scholarly endnotes."
 ]
 
 [[correspondents]]
@@ -53,8 +58,8 @@ wikisource = "https://en.wikisource.org/wiki/Author:Sidonius_Apollinaris"
 [[people]]
 name = "O. M. Dalton"
 dates = "1866–1945"
-bio = "British archaeologist and historian at the British Museum, authority on early Christian, Byzantine, and medieval antiquities, and translator of Sidonius Apollinaris and Gregory of Tours."
-wikipedia = "https://en.wikipedia.org/wiki/Ormonde_Dalton"
+bio = "Ormonde Maddock Dalton, British archaeologist and historian at the British Museum, authority on early Christian, Byzantine, and medieval antiquities, and translator of Sidonius Apollinaris and Gregory of Tours."
+wikipedia = "https://en.wikipedia.org/wiki/Ormonde_Maddock_Dalton"
 
 [[people]]
 name = "Claudianus Mamertus"
@@ -86,7 +91,7 @@ url = "https://en.wikipedia.org/wiki/Sidonius_Apollinaris"
 
 [[links]]
 label = "O. M. Dalton on Wikipedia"
-url = "https://en.wikipedia.org/wiki/Ormonde_Dalton"
+url = "https://en.wikipedia.org/wiki/Ormonde_Maddock_Dalton"
 
 [[links]]
 label = "Sidonius Apollinaris on Wikisource"

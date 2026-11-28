@@ -2,11 +2,16 @@
 # Every value is cited to the scans of this edition so a reader can verify it.
 
 [edition]
-publisher = "Clarendon Press / Oxford University Press"  # title page (scan leaf 5): "OXFORD / AT THE CLARENDON PRESS / 1915"; imprint leaf (scan leaf 6): "OXFORD UNIVERSITY PRESS / LONDON EDINBURGH GLASGOW NEW YORK / TORONTO MELBOURNE BOMBAY / HUMPHREY MILFORD M.A. / PUBLISHER TO THE UNIVERSITY"
+publisher = "Clarendon Press"  # title page (scan leaf 5): "OXFORD / AT THE CLARENDON PRESS / 1915"; imprint leaf (scan leaf 6): "OXFORD UNIVERSITY PRESS / LONDON EDINBURGH GLASGOW NEW YORK / TORONTO MELBOURNE BOMBAY / HUMPHREY MILFORD M.A. / PUBLISHER TO THE UNIVERSITY"
+translators = ["O. M. Dalton"]
+
+[default_sender]
+name = "Sidonius Apollinaris"
+source = "title page (scan leaf 5): \"THE LETTERS OF SIDONIUS\""
 
 [about]
 paragraphs = [
-  "Gaius Sollius Apollinaris Sidonius (c. 431 – c. 489 A.D.)—Gallo-Roman aristocrat, prefect of Rome, poet, and bishop of Clermont (Arverni) in Auvergne—was the preeminent literary chronicler of the twilight of Roman Gaul. Spanning the tumultuous decades when imperial authority fragmented under Visigothic and Burgundian advance, his nine books of letters provide an unmatched, firsthand window into late antique aristocratic life, diplomacy, religious leadership, and epistolary culture.",
+  "Gaius Sollius Apollinaris Sidonius (c. 430–c. 489 A.D.)—Gallo-Roman aristocrat, prefect of Rome, poet, and bishop of Clermont (Arverni) in Auvergne—was the preeminent literary chronicler of the twilight of Roman Gaul. Spanning the tumultuous decades when imperial authority fragmented under Visigothic and Burgundian advance, his nine books of letters provide an unmatched, firsthand window into late antique aristocratic life, diplomacy, religious leadership, and epistolary culture.",
   "Ormonde Maddock Dalton (1866–1945), British Museum archaeologist and classical scholar, published this definitive two-volume first complete English translation of Sidonius's correspondence for the Clarendon Press, Oxford, in 1915. Volume I contains Dalton's comprehensive 160-page introductory essay, critical bibliography, list of correspondents, and the complete text of Books I–III (comprising thirty-nine letters). Transcribed directly from the 1915 Clarendon Press edition, this Paper Lanterns edition preserves Dalton's scholarly apparatus, Latin notes citing Luetjohann, Mommsen, and Hodgkin, period orthography, and the authentic spatial layout of late Roman letter-craft."
 ]
 
@@ -15,8 +20,8 @@ name = "Sidonius Apollinaris"
 printed = ["Sidonius", "Sidonius Apollinaris"]
 
 [[correspondents]]
-name = "Ormonde Maddock Dalton"
-printed = ["O. M. Dalton", "Dalton"]
+name = "O. M. Dalton"
+printed = ["Ormonde Maddock Dalton", "Dalton"]
 
 [[correspondents]]
 name = "Constantius"
@@ -52,15 +57,15 @@ printed = ["Pegasius", "To his friend Pegasius"]
 
 [[people]]
 name = "Sidonius Apollinaris"
-dates = "c. 431 – c. 489"
+dates = "c. 430–c. 489"
 bio = "Gallo-Roman senator, poet, diplomat, and bishop of Clermont-Ferrand whose letters and carmina provide the central literary portrait of fifth-century Roman Gaul in transition."
 wikipedia = "https://en.wikipedia.org/wiki/Sidonius_Apollinaris"
 wikisource = "https://en.wikisource.org/wiki/Author:Sidonius_Apollinaris"
 
 [[people]]
-name = "Ormonde Maddock Dalton"
+name = "O. M. Dalton"
 dates = "1866–1945"
-bio = "British archaeologist and classical scholar, Keeper of British and Mediaeval Antiquities at the British Museum, who produced the first complete English translation of the letters of Sidonius Apollinaris."
+bio = "Ormonde Maddock Dalton, British archaeologist and classical scholar, Keeper of British and Mediaeval Antiquities at the British Museum, who produced the first complete English translation of the letters of Sidonius Apollinaris."
 wikipedia = "https://en.wikipedia.org/wiki/Ormonde_Maddock_Dalton"
 
 [[people]]

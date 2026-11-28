@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "horace-epistles-1926",
-  "created_at": "2026-11-28T09:31:28.661884+00:00",
+  "created_at": "2026-11-28T11:40:17.955230+00:00",
   "corrections": [
     {
       "correction_id": "horace-p2-0001",
@@ -5041,6 +5041,17 @@
         }
       ],
       "note": "Pixel-verified page_0542.png: split right column into 18 individual index_entry blocks"
+    },
+    {
+      "correction_id": "pf-horace-0001",
+      "page_number": 9,
+      "block_id": "p0009-b0004",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Exclude 1942 Harvard University Press reprint imprint block on p. 9.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
     }
   ]
 }

@@ -3,6 +3,11 @@
 
 [edition]
 publisher = "T. & T. Clark"  # series title leaf (scan leaf 9): "THE WORKS OF AURELIUS AUGUSTINE, BISHOP OF HIPPO. / VOL. XIII. / THE LETTERS OF SAINT AUGUSTINE. / VOLUME II. / EDINBURGH: T. & T. CLARK, 38, GEORGE STREET. / MDCCCLXXV." ; imprint leaf (scan leaf 10): "PRINTED BY MURRAY AND GIBB FOR T. & T. CLARK, EDINBURGH. / LONDON, HAMILTON, ADAMS, AND CO. / DUBLIN, JOHN ROBERTSON AND CO. / NEW YORK, SCRIBNER, WELFORD, AND ARMSTRONG." ; volume title leaf (scan leaf 11): "Translated by THE REV. J. G. CUNNINGHAM, LOCHWINNOCH." ; subscriber notice (scan leaf 7): "EDINBURGH, November 1875."
+translators = ["J. G. Cunningham"]
+
+[default_sender]
+name = "Saint Augustine of Hippo"
+source = "series and volume title leaves (scan leaves 9, 11): \"THE LETTERS OF SAINT AUGUSTINE.\""
 
 [about]
 paragraphs = [

@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "fronto-correspondence-vol2-1929",
-  "created_at": "2026-11-28T03:56:09.388435+00:00",
+  "created_at": "2026-11-28T11:40:12.787923+00:00",
   "corrections": [
     {
       "correction_id": "fix-p0366-cyrillic-homoglyph",
@@ -3488,6 +3488,61 @@
       "replacement_tagged_text": "From an unknown work of Cato.",
       "source": "machine",
       "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 163 (151)."
+    },
+    {
+      "correction_id": "pf-fronto2-0001",
+      "page_number": 9,
+      "block_id": "p0009-b0003",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Exclude modern post-2007 reprint Minerva seal from compiled frontmatter.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-fronto2-0002",
+      "page_number": 9,
+      "block_id": "p0009-b0004",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Exclude modern post-2007 Harvard University Press reprint imprint from compiled frontmatter.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-fronto2-0003",
+      "page_number": 10,
+      "block_id": "p0010-b0002",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Exclude modern registered-trademark notice from compiled frontmatter.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-fronto2-0004",
+      "page_number": 10,
+      "block_id": "p0010-b0003",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Exclude modern ISBN-13 from compiled frontmatter.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
+    },
+    {
+      "correction_id": "pf-fronto2-0005",
+      "page_number": 10,
+      "block_id": "p0010-b0004",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "pipeline-finalizer",
+      "source": "machine",
+      "note": "Exclude modern Edwards Brothers POD printer notice from compiled frontmatter.",
+      "created_at": "2026-11-28T11:40:05.791470+00:00"
     }
   ]
 }
