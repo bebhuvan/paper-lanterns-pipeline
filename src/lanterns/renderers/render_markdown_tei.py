@@ -405,7 +405,9 @@ def _render_tei_list(items: list[_DivItem], start: int, ctx: _TeiCtx) -> tuple[s
         cur = items[idx]
         assert isinstance(cur, BlockIR)
         ipb = _tei_pb_if_needed(cur, ctx.seen_pb_pages, ctx.used_ids)
-        li_xml.append(f"{ipb}<item>{_render_tei_inline(cur.tagged_text, ctx.fn_by_block.get(cur.block_id), ctx)}</item>")
+        li_xml.append(
+            f"{ipb}<item>{_render_tei_inline(cur.tagged_text, ctx.fn_by_block.get(cur.block_id), ctx, preserve_lb=cur.line_breaks_preserved)}</item>"
+        )
         idx += 1
     return f"{list_pb}<list>{''.join(li_xml)}</list>", idx
 
@@ -413,7 +415,7 @@ def _render_tei_list(items: list[_DivItem], start: int, ctx: _TeiCtx) -> tuple[s
 def _format_tei_cell(cell: TableCell, callout_queue: dict[str, list[FootnoteItem]], ctx: _TeiCtx) -> str:
     cols_attr = f' cols="{cell.colspan}"' if cell.colspan > 1 else ""
     rows_attr = f' rows="{cell.rowspan}"' if cell.rowspan > 1 else ""
-    inner = _render_tei_inline(cell.text, None, ctx, callout_queue=callout_queue)
+    inner = _render_tei_inline(cell.text, None, ctx, callout_queue=callout_queue, preserve_lb=("\n" in cell.text))
     return f"<cell{cols_attr}{rows_attr}>{inner}</cell>"
 
 

@@ -1326,6 +1326,16 @@ def _check_wave1_block_and_unit_gates(ast: CollectionAST, confirmed: set[str]) -
                         message=f"Footnote block {blk.block_id} contains <fnref> inside its body.",
                     )
                 )
+            if blk.type == "running_header" and "<fnref>" in blk.tagged_text:
+                findings.append(
+                    ValidationFinding(
+                        code="running_header_with_fnref",
+                        severity=sev,
+                        page_number=page.page_number,
+                        block_id=blk.block_id,
+                        message=f"Running header block {blk.block_id} contains <fnref>; likely a misclassified heading.",
+                    )
+                )
     for lu in ast.letters:
         non_furn = [b for b in lu.blocks if b.type not in FURNITURE_BLOCK_TYPES]
         if non_furn and non_furn[-1].type == "letter_header" and non_furn[-1].epistolary_transition == "starts_new_letter":

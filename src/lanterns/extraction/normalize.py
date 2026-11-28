@@ -1071,6 +1071,7 @@ _FOOTNOTE_TAIL_STOP_TYPES = frozenset(
         "table_caption",
         "table_row",
         "ornamental_break",
+        "editorial",
     }
 )
 _DUAL_STREAM_MAIN_TYPES = frozenset({"body", "editorial", "blockquote", "list_item"})

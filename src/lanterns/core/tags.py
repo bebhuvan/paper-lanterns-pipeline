@@ -47,6 +47,7 @@ SYMBOL_NOTE_LABELS = frozenset({"*", "**", "†", "‡", "§", "‖", "||", "¶"
 _LEADING_NOTE_SUP_RE = re.compile(r"^\s*<(?:sup|fnref)>\s*([^<]+?)\s*</(?:sup|fnref)>\s*")
 _STAR_GLYPH_TRANSLATE = str.maketrans("★✱✳﹡＊☆⁎∗", "********")
 _NUMERIC_FNREF_RE = re.compile(r"<fnref>\s*\d+\s*</fnref>", re.IGNORECASE)
+_EXPLICIT_FNREF_RE = re.compile(r"<fnref>\s*(?:\d+|[a-z]{1,2})\s*</fnref>")
 _HTML_ENTITY_SAFE_RE = re.compile(
     r"&(?!(?:lt|gt|#0*60|#0*62|#x0*3[ce]);)(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#x[0-9A-Fa-f]{1,6});",
     re.IGNORECASE,
@@ -374,6 +375,18 @@ def book_uses_numeric_fnref(pages: Sequence[Any]) -> bool:
     )
 
 
+def book_uses_explicit_fnref(pages: Sequence[Any]) -> bool:
+    """Return True when non-furniture content blocks use explicit numeric or alphabetic `<fnref>` tags."""
+    return any(
+        getattr(b, "type", None) not in FURNITURE_BLOCK_TYPES
+        and getattr(b, "type", None) != "footnote"
+        and bool(_EXPLICIT_FNREF_RE.search(getattr(b, "tagged_text", "") or ""))
+        for p in pages
+        if not getattr(p, "failed_closed", False)
+        for b in getattr(p, "blocks", ())
+    )
+
+
 def _block_tagged_sources(block: Any) -> list[str]:
     texts = [getattr(block, "tagged_text", "") or ""]
     for cell in getattr(block, "cells", None) or ():
@@ -415,7 +428,7 @@ def build_page_legacy_sup_map(
     notes_by_page: Mapping[int, Sequence[Any]] | None = None,
 ) -> dict[int, bool]:
     """Return per-page `allow_legacy_sup`, preserving attested legacy `<sup>` pages inside mixed books."""
-    if not book_uses_numeric_fnref(pages):
+    if not book_uses_explicit_fnref(pages):
         return {getattr(p, "page_number", 0): True for p in pages}
     fnref_by_p = {
         getattr(p, "page_number", 0): page_fnref_labels(p)

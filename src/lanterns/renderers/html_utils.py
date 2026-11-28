@@ -638,6 +638,7 @@ def _render_table_row_html(
             folio_to_page=folio_to_page,
             default_page=r_blk.page_number,
             proof_href_prefix=proof_href_prefix,
+            preserve_line_breaks=("\n" in cell.text),
             epub=epub,
             allow_legacy_sup=allow_legacy_sup,
         )
