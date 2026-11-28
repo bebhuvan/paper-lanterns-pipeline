@@ -480,9 +480,12 @@ def strip_footnote_callouts_plain(tagged_text: str) -> str:
 
 
 def sanitize_plan_unit_label(raw_label: str | None, unit_blocks: Sequence[Any]) -> str | None:
-    """Strip callout markers glued into Pass-2 unit labels ONLY when attested in leading header `<fnref>`/`<sup>` tags."""
-    if not raw_label or not unit_blocks:
+    """Strip wire tags and header-attested callout markers glued into Pass-2 unit labels."""
+    if not raw_label:
         return raw_label
+    cleaned_raw = " ".join(strip_constrained_tags(raw_label).split()).strip()
+    if not cleaned_raw or not unit_blocks:
+        return cleaned_raw or raw_label
     hdr_blks: list[Any] = []
     for blk in unit_blocks:
         btype = getattr(blk, "type", None)
@@ -492,7 +495,7 @@ def sanitize_plan_unit_label(raw_label: str | None, unit_blocks: Sequence[Any]) 
                 break
         elif btype not in {"margin_note", "ornamental_break"}:
             break
-    out = raw_label
+    out = cleaned_raw
     for blk in hdr_blks:
         tagged = getattr(blk, "tagged_text", "") or ""
         if "<fnref>" not in tagged and "<sup>" not in tagged:
@@ -514,7 +517,7 @@ def sanitize_plan_unit_label(raw_label: str | None, unit_blocks: Sequence[Any]) 
                 if count == 0 and post_ch:
                     nxt = re.sub(rf"(?<!\w)({re.escape(pre_tok)}){re.escape(marker)}(?=$|\s|[.,:;!?)\]])", r"\1", out, count=1)
                 out = nxt
-    return " ".join(out.split()).strip() or raw_label
+    return " ".join(out.split()).strip() or cleaned_raw
 
 
 _GLUED_DIGITS_ALPHA_RE = re.compile(r"(?<=[A-Za-z\u00C0-\u024F][a-z\u00DF-\u00F6\u00F8-\u024F])\d{1,2}\b")

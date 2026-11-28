@@ -675,7 +675,8 @@ def _format_corresp_sent_action(ltr: LetterUnit) -> str:
     if place:
         parts.append(f"<placeName>{html.escape(place)}</placeName>")
     iso = (meta.date_iso or "").strip()
-    when_attr = f' when="{iso}"' if is_valid_calendar_date_iso(iso) else ""
+    date_attr = "when-iso" if iso.startswith("0000") else "when"
+    when_attr = f' {date_attr}="{iso}"' if is_valid_calendar_date_iso(iso) else ""
     date_txt = (meta.dateline_plain or iso).strip()
     if place and date_txt.startswith(place):
         date_txt = date_txt[len(place) :].lstrip(" ,.;—-")

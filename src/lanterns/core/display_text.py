@@ -149,20 +149,20 @@ def assign_header_correspondent_pair(
 def is_valid_calendar_date_iso(val: str) -> bool:
     """Return True if `val` is a valid calendar ISO partial/full date (`YYYY`, `-YYYY`, `YYYY-MM`, or `YYYY-MM-DD`)."""
     s = val.strip()
+    if s.startswith("-0000"):
+        return False
     if _YEAR_RE.fullmatch(s):
-        y = int(s)
-        return y != 0 and -9999 <= y <= 9999
+        return -9999 <= int(s) <= 9999
     if m_ym := _YEAR_MONTH_RE.fullmatch(s):
-        y = int(m_ym.group(1))
-        return y != 0 and -9999 <= y <= 9999 and 1 <= int(m_ym.group(2)) <= 12
+        return -9999 <= int(m_ym.group(1)) <= 9999 and 1 <= int(m_ym.group(2)) <= 12
     m_ymd = _YEAR_MONTH_DAY_RE.fullmatch(s)
     if not m_ymd:
         return False
     y = int(m_ymd.group(1))
-    if y == 0 or not (-9999 <= y <= 9999):
+    if not (-9999 <= y <= 9999):
         return False
     try:
-        datetime.date(abs(y), int(m_ymd.group(2)), int(m_ymd.group(3)))
+        datetime.date(2000 if y == 0 else abs(y), int(m_ymd.group(2)), int(m_ymd.group(3)))
     except ValueError:
         return False
     return True

@@ -867,7 +867,7 @@ def render_single_block_html(
         lvl = _compute_heading_level(block, heading_base, max_heading_level)
         return f'<h{lvl} id="{bid}" class="{cls}">{inner}</h{lvl}>'
     if block.type == "margin_note":
-        side_cls = "margin-right" if (block.bbox and block.bbox[0] >= 500) else "margin-left"
+        side_cls = "margin-right" if (block.alignment == "right" or (block.bbox and block.bbox[0] >= 500)) else "margin-left"
         return f'<aside id="{bid}" class="{cls} {side_cls}" role="note">{inner}</aside>'
     if block.type in {"illustration", "facsimile_plate"}:
         label = "Facsimile plate" if block.type == "facsimile_plate" else "Illustration"

@@ -24,10 +24,11 @@ def iso_date_sort_key(date_iso: str) -> tuple[int, int, int]:
     if m is None:
         raise EditionOverlayError(f"Invalid ISO date {date_iso!r} (expected [-]YYYY[-MM[-DD]])")
     sign, y_str, m_str, d_str = m.group(1), m.group(2), m.group(3), m.group(4)
-    year = -int(y_str) if sign == "-" else int(y_str)
+    y_abs = int(y_str)
+    year = -y_abs if sign == "-" else y_abs
     month = int(m_str) if m_str else 0
     day = int(d_str) if d_str else 0
-    if year == 0 or (m_str is not None and not (1 <= month <= 12)) or (d_str is not None and not (1 <= day <= 31)):
+    if (sign == "-" and y_abs == 0) or (m_str is not None and not (1 <= month <= 12)) or (d_str is not None and not (1 <= day <= 31)):
         raise EditionOverlayError(f"Invalid ISO date {date_iso!r}")
     return (year, month, day)
 

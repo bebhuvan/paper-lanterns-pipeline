@@ -162,7 +162,7 @@ def test_bc_iso_date_sort_key_life_periods_and_header_paren_balance() -> None:
             {"label": "First", "start": "-0067", "end": "-0057", "source": "p. i"},
             {"label": "Overlap", "start": "-0058-04", "end": "-0052", "source": "p. ii"},
         ],
-        [{"label": "Year Zero", "start": "0000", "end": "0010", "source": "p. i"}],
+        [{"label": "Negative Year Zero", "start": "-0000", "end": "0010", "source": "p. i"}],
     ):
         with pytest.raises(EditionOverlayError):
             parse_edition_overlay({"life_periods": bad_periods})

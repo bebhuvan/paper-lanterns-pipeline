@@ -109,7 +109,11 @@ def format_letter_date(date_iso: str | None) -> dict[str, str]:
     if m is None:
         raise HugoRenderError(f"Letter date {date_iso!r} is not ISO 8601 (YYYY, YYYY-MM or YYYY-MM-DD)")
     sign, year_digits, month, day = m.group(1), m.group(2), m.group(3), m.group(4)
-    display_year = f"{1 + int(year_digits)} B.C." if sign == "-" else year_digits
+    y_num = int(year_digits)
+    if sign == "-" or y_num == 0:
+        display_year = f"{1 + y_num} B.C."
+    else:
+        display_year = str(y_num)
     if month is None:
         return {"iso": m.group(0), "display": display_year, "short": display_year}
     mi = int(month) - 1
@@ -435,7 +439,7 @@ def _first_page_with(ast: CollectionAST, required: set[str]) -> int | None:
 
 
 def _plate(ast: CollectionAST) -> dict[str, Any]:
-    pnum = _first_page_with(ast, {"illustration", "caption"})
+    pnum = _first_page_with(ast, {"illustration", "caption"}) or _first_page_with(ast, {"facsimile_plate", "caption"})
     if pnum is None:
         return {}
     page = next(p for p in ast.pages if p.page_number == pnum)

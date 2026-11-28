@@ -144,7 +144,7 @@ def test_bc_negative_iso_dates_and_hugo_formatting() -> None:
     assert is_valid_calendar_date_iso("-0050-05")
     assert is_valid_calendar_date_iso("-0050-05-10")
     assert is_valid_calendar_date_iso("-0004-02-29")
-    assert not is_valid_calendar_date_iso("0000")
+    assert is_valid_calendar_date_iso("0000")
     assert not is_valid_calendar_date_iso("-0000")
     assert not is_valid_calendar_date_iso("-0050-13-01")
     assert not is_valid_calendar_date_iso("-0050-02-30")

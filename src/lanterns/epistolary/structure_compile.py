@@ -159,10 +159,10 @@ def populate_section_units_from_items(
         sec_units: list[StructuralUnit] = []
         for item in sec.items:
             blks = item.blocks
-            lu = by_first_bid.get(blks[0].block_id) if blks else None
-            if lu is None:
-                lu = letters_by_id.get(str(item.letter_id or ""))
-            if item.kind == "letter" and blks:
+            if not blks:
+                continue
+            if item.kind == "letter":
+                lu = by_first_bid.get(blks[0].block_id) or letters_by_id.get(str(item.letter_id or ""))
                 u_seq += 1
                 meta = lu.metadata if lu is not None else EpistolaryMetadata()
                 children, c_seq = (
@@ -185,7 +185,7 @@ def populate_section_units_from_items(
                         footnote_ids=lu.footnote_ids if lu is not None else [],
                     )
                 )
-            elif blks:
+            else:
                 run_units, u_seq = _flush_block_run_units(sec.kind, blks, u_seq)
                 sec_units.extend(run_units)
         sec.units = sec_units
@@ -221,18 +221,21 @@ def _clamp_indexed_spans(
     return out
 
 
-def _unanchored_warning(raw_anchor: Any, role: str) -> ValidationFinding:
+def _record_unanchored(findings_out: list[ValidationFinding] | None, raw_anchor: Any, role: str) -> None:
+    if findings_out is None:
+        return
     anc = raw_anchor if isinstance(raw_anchor, dict) else {}
-    raw_p = int(anc.get("page_number") or 1)
-    pnum = max(1, raw_p)
+    pnum = max(1, int(anc.get("page_number") or 1))
     bid = str(anc.get("block_id") or "") or None
-    return ValidationFinding(
-        code="unanchored_structure_override",
-        severity="warning",
-        page_number=pnum,
-        block_id=bid,
-        message=f"Human structure override ({role}) could not anchor to live blocks ({bid or 'unknown'} on p. {pnum}).",
-        evidence={"role": role, "anchor": anc},
+    findings_out.append(
+        ValidationFinding(
+            code="unanchored_structure_override",
+            severity="warning",
+            page_number=pnum,
+            block_id=bid,
+            message=f"Human structure override ({role}) could not anchor to live blocks ({bid or 'unknown'} on p. {pnum}).",
+            evidence={"role": role, "anchor": anc},
+        )
     )
 
 
@@ -247,16 +250,16 @@ def _index_overrides(
         bid = rebase_boundary_anchor(BoundaryAnchor.model_validate(anc), content_blocks)
         if bid:
             forbid_ids.add(bid)
-        elif findings_out is not None:
-            findings_out.append(_unanchored_warning(anc, "forbid_unit_splits"))
+        else:
+            _record_unanchored(findings_out, anc, "forbid_unit_splits")
 
     force_by_bid: dict[str, dict[str, Any]] = {}
     for fs in ovr.get("force_unit_starts") or []:
         bid = rebase_boundary_anchor(BoundaryAnchor.model_validate(fs["anchor"]), content_blocks)
         if bid:
-            force_by_bid[bid] = {**fs, "boundary_confidence": "human_mapped"}
-        elif findings_out is not None:
-            findings_out.append(_unanchored_warning(fs.get("anchor"), "force_unit_starts"))
+            force_by_bid[bid] = {**fs, "boundary_confidence": "human_mapped", "_locked_keys": frozenset(fs)}
+        else:
+            _record_unanchored(findings_out, fs.get("anchor"), "force_unit_starts")
 
     encs_by_start_bid: dict[str, list[dict[str, Any]]] = {}
     for enc in ovr.get("enclosure_spans") or []:
@@ -266,8 +269,8 @@ def _index_overrides(
             encs_by_start_bid.setdefault(s_bid, []).append(
                 {**enc, "start_block_id": s_bid, "end_block_id": e_bid or s_bid, "_source": "human"}
             )
-        elif findings_out is not None:
-            findings_out.append(_unanchored_warning(enc.get("start_anchor"), "enclosure_spans"))
+        else:
+            _record_unanchored(findings_out, enc.get("start_anchor"), "enclosure_spans")
     return forbid_ids, force_by_bid, encs_by_start_bid
 
 
@@ -329,11 +332,17 @@ def _build_rebased_children(
     out: list[ChildSpan] = []
     for s_i, e_i, rc in chosen:
         span = unit_blocks[s_i : e_i + 1]
+        kind = cast(ChildSpanKind, str(rc.get("kind") or "enclosure"))
+        if rc.get("_source") != "human" and kind == "verse_insert":
+            v_idxs = [i for i, b in enumerate(span) if b.type in {"verse", "blockquote"}]
+            if not v_idxs:
+                continue
+            span = span[v_idxs[0] : v_idxs[-1] + 1]
         child_seq += 1
         out.append(
             ChildSpan(
                 child_id=f"child-{child_seq:04d}",
-                kind=cast(ChildSpanKind, str(rc.get("kind") or "enclosure")),
+                kind=kind,
                 start_anchor=make_boundary_anchor(span[0]),
                 end_anchor=make_boundary_anchor(span[-1]),
                 block_ids=[b.block_id for b in span],
@@ -348,6 +357,20 @@ def _build_rebased_children(
     return out, child_seq
 
 
+def _rebase_cleared_section_start(
+    start_anc: Any,
+    end_anc: Any,
+    e_i: int | None,
+    content_blocks: list[BlockIR],
+) -> int | None:
+    s_page = int((start_anc or {}).get("page_number") or 0)
+    max_page = content_blocks[e_i].page_number if e_i is not None else int((end_anc or {}).get("page_number") or 0)
+    if s_page < 1 or max_page < s_page or any(b.page_number == s_page for b in content_blocks):
+        return None
+    limit = e_i + 1 if e_i is not None else None
+    return next((i for i, b in enumerate(content_blocks[:limit]) if s_page <= b.page_number <= max_page), None)
+
+
 def _index_section_cands(
     raw_secs: list[dict[str, Any]],
     content_blocks: list[BlockIR],
@@ -360,11 +383,13 @@ def _index_section_cands(
     cands: list[tuple[int, int | None, dict[str, Any]]] = []
     for rs in raw_secs:
         s_i = _rebase_spec_anchor(rs.get("start_anchor"), str(rs.get("start_block_id") or ""), content_blocks, id_to_idx)
-        if s_i is None:
-            if warn_role and findings_out is not None:
-                findings_out.append(_unanchored_warning(rs.get("start_anchor"), warn_role))
-            continue
         e_i = _rebase_spec_anchor(rs.get("end_anchor"), str(rs.get("end_block_id") or ""), content_blocks, id_to_idx)
+        if s_i is None:
+            s_i = _rebase_cleared_section_start(rs.get("start_anchor"), rs.get("end_anchor"), e_i, content_blocks)
+        if s_i is None:
+            if warn_role:
+                _record_unanchored(findings_out, rs.get("start_anchor"), warn_role)
+            continue
         cands.append((s_i, max(s_i, e_i) if e_i is not None else default_end, rs))
     return cands
 
@@ -399,6 +424,20 @@ def _merge_section_specs(
                     merged[he_i + 1] = {**prs, "units": [], "start_idx": he_i + 1}
         merged[hs_i] = {**hrs, "start_idx": hs_i}
     return list(merged.values())
+
+
+def _resolve_correspondents(
+    explicit_refs: list[CorrespondentRef],
+    hdr_name: str | None,
+    meta_refs: list[CorrespondentRef],
+    meta_disp: str | None,
+    *,
+    locked: bool,
+) -> tuple[list[CorrespondentRef], str | None]:
+    if locked:
+        return explicit_refs, (" / ".join(c.name for c in explicit_refs) or None)
+    eff = explicit_refs or [CorrespondentRef(name=n) for n in (hdr_name,) if n]
+    return (eff or meta_refs), (" / ".join(c.name for c in eff) or meta_disp)
 
 
 def compile_from_structure_plan(
@@ -507,8 +546,13 @@ def compile_from_structure_plan(
                 hdr_s, hdr_r, _ = parse_header_metadata_lines(
                     [b.tagged_text for b in ublks if b.type == "letter_header"]
                 )
-                eff_senders = senders or [CorrespondentRef(name=n) for n in (hdr_s,) if n]
-                eff_recipients = recipients or [CorrespondentRef(name=n) for n in (hdr_r,) if n]
+                locked_keys = usp.get("_locked_keys") or frozenset()
+                fin_senders, s_disp = _resolve_correspondents(
+                    senders, hdr_s, meta.senders, meta.sender_display, locked=("senders" in locked_keys)
+                )
+                fin_recipients, r_disp = _resolve_correspondents(
+                    recipients, hdr_r, meta.recipients, meta.recipient_display, locked=("recipients" in locked_keys)
+                )
                 eff_date_iso = (
                     usp.get("date_iso")
                     or meta.date_iso
@@ -517,10 +561,10 @@ def compile_from_structure_plan(
                 meta = meta.model_copy(
                     update={
                         "letter_number_label": clean_label or meta.letter_number_label,
-                        "sender_display": " / ".join(c.name for c in eff_senders) or meta.sender_display,
-                        "recipient_display": " / ".join(c.name for c in eff_recipients) or meta.recipient_display,
-                        "senders": eff_senders or meta.senders,
-                        "recipients": eff_recipients or meta.recipients,
+                        "sender_display": s_disp,
+                        "recipient_display": r_disp,
+                        "senders": fin_senders,
+                        "recipients": fin_recipients,
                         "place": usp.get("place") or meta.place,
                         "date_iso": eff_date_iso,
                         "dateline_plain": meta.dateline_plain or usp.get("date_raw"),
