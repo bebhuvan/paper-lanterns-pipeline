@@ -3470,6 +3470,24 @@
         }
       ],
       "source": "machine"
+    },
+    {
+      "correction_id": "strip-fnref-p0069-b0003",
+      "page_number": 69,
+      "block_id": "p0069-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Probably one of Fronto's teachers, <i>i.e.</i> Dionysius or Athenodotus, who must have been mentioned in a lost part of the letter.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 69 (57)."
+    },
+    {
+      "correction_id": "strip-fnref-p0163-b0008",
+      "page_number": 163,
+      "block_id": "p0163-b0008",
+      "op": "set_text",
+      "replacement_tagged_text": "From an unknown work of Cato.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 163 (151)."
     }
   ]
 }

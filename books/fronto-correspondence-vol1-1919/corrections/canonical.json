@@ -1367,6 +1367,60 @@
       "replacement_type": "editorial",
       "source": "machine",
       "note": "Reclassify overflow apparatus to editorial."
+    },
+    {
+      "correction_id": "strip-fnref-p0019-b0006",
+      "page_number": 19,
+      "block_id": "p0019-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "See Hauler, <i>Wien. Stud.</i> (1912), 24. p. 259 ; Fröhner, <i>Phil.</i> v. 1889 ; and Brock, <i>Studies in Fronto</i>, p. 5, for a much more favourable view.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 19 (xi)."
+    },
+    {
+      "correction_id": "strip-fnref-p0019-b0007",
+      "page_number": 19,
+      "block_id": "p0019-b0007",
+      "op": "set_text",
+      "replacement_tagged_text": "Hauler, <i>Wien. Stud.</i> 12 and 31 (p. 267), and Naber, <i>Proleg.</i> viii., xiv. But Stud. <i>Epist. ad Klussm.</i> p. 6, seems to differ on this point.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>2</fnref> verified against 300-DPI scan of p. 19 (xi)."
+    },
+    {
+      "correction_id": "strip-fnref-p0125-b0003",
+      "page_number": 125,
+      "block_id": "p0125-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Marcus practised what he preached in the second trial of Herodes, mentioned above.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 125 (61)."
+    },
+    {
+      "correction_id": "strip-fnref-p0125-b0004",
+      "page_number": 125,
+      "block_id": "p0125-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "His maternal grandfather. It seems as if Herodes was not yet a teacher of Marcus.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>2</fnref> verified against 300-DPI scan of p. 125 (61)."
+    },
+    {
+      "correction_id": "strip-fnref-p0331-b0005",
+      "page_number": 331,
+      "block_id": "p0331-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "Martial heads his thirteenth book of epigrams <i>Xenia</i>, from the little complimentary gifts made to guests and friends.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 331 (267)."
+    },
+    {
+      "correction_id": "strip-fnref-p0345-b0003",
+      "page_number": 345,
+      "block_id": "p0345-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Fronto tells us elsewhere (<i>Ad Ver.</i> ii. 7, and <i>cp.</i> Marcus, <i>Thoughts</i>, i. 11) that φιλοστοργία was practically non-existent, at least among the patricians of Rome. The word means affection between the members of a family.",
+      "source": "machine",
+      "note": "Strip leading self-label echo <fnref>1</fnref> verified against 300-DPI scan of p. 345 (281)."
     }
   ]
 }

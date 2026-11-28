@@ -3294,6 +3294,16 @@
       "replacement_tagged_text": "531",
       "source": "machine",
       "note": "Folio OCR cleanup."
+    },
+    {
+      "correction_id": "hotspot-p0547-b0005-fnref",
+      "page_number": 547,
+      "block_id": "p0547-b0005",
+      "anchor_text": "<fnref>a</fnref> A favourite freedman of Nero.",
+      "op": "set_text",
+      "replacement_tagged_text": "A favourite freedman of Nero.",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>a</fnref> from footnote body (note_label='a' preserved); verified against 300 DPI scan."
     }
   ]
 }

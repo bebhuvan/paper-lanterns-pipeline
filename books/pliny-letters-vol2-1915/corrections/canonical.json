@@ -2162,6 +2162,26 @@
       "replacement_tagged_text": "<sc>Quintilianus</sc> (M. <sc>Fabius</sc>) (<sc>ii.</sc> 14 ; <sc>vi.</sc> 6, 32), was born at Calagurris, a small town of Hispania Tarraconensis, where he taught rhetoric after studying it at Rome under Domitius Afer, and became known to Galba, then proconsul of that province. On Galba being declared Emperor (68 <sc>a.d.</sc>), Quintilian accompanied him to Rome, and was made a public teacher of rhetoric, an appointment which he held for about twenty years of fame and prosperity. He died, apparently, either shortly before, or not long after, Domitian, who made him tutor to his two grand-nephews, and gave him consular ank. His great work, the <i>Institutio Oratoria</i>, appeared about 93 <sc>a.d.</sc> and “ at once became the final and standard treatise on the theory and practice of Latin oratory ” (Mackail).",
       "source": "machine",
       "note": "Restore verbatim 1927 plate ink 'consular ank.' on p0450-b0004 matching audit_checks.jsonl."
+    },
+    {
+      "correction_id": "hotspot-p0087-b0004-fnref",
+      "page_number": 87,
+      "block_id": "p0087-b0004",
+      "anchor_text": "<fnref>a</fnref> See i. 5.",
+      "op": "set_text",
+      "replacement_tagged_text": "See i. 5.",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>a</fnref> from footnote body (note_label='a' preserved); verified against 300 DPI scan."
+    },
+    {
+      "correction_id": "hotspot-p0295-b0009-fnref",
+      "page_number": 295,
+      "block_id": "p0295-b0009",
+      "anchor_text": "<fnref>d</fnref> Certain legal disqualifications attended the non-fulfilment of this condition.",
+      "op": "set_text",
+      "replacement_tagged_text": "Certain legal disqualifications attended the non-fulfilment of this condition.",
+      "source": "machine",
+      "note": "Strip redundant leading <fnref>d</fnref> from footnote body (note_label='d' preserved); verified against 300 DPI scan."
     }
   ]
 }

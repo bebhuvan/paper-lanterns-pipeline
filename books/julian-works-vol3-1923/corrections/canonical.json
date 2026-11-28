@@ -3557,14 +3557,6 @@
       "source": "machine"
     },
     {
-      "correction_id": "p4-0148",
-      "page_number": 393,
-      "block_id": "p0393-b0006",
-      "op": "set_type",
-      "replacement_type": "editorial",
-      "source": "machine"
-    },
-    {
       "correction_id": "p4-0149",
       "page_number": 393,
       "block_id": "p0393-b0007",
@@ -3969,6 +3961,118 @@
           "tagged_text": "<i>John</i> 1. 3."
         }
       ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0195",
+      "page_number": 36,
+      "block_id": "p0036-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "In <i>Revue de Philologie</i>, 1901.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0196",
+      "page_number": 36,
+      "block_id": "p0036-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "25. 4. 15.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0197",
+      "page_number": 115,
+      "block_id": "p0115-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Possibly an echo of the lost play of Euripides, <i>Amphion</i> <i>frag.</i> 192 Nauck; cf. Philostratus, <i>Life of Apollonius</i> 7. 34, for a similar passage.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0198",
+      "page_number": 115,
+      "block_id": "p0115-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "Apollo son of Zeus is said to have given the lyre to Amphion.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0199",
+      "page_number": 115,
+      "block_id": "p0115-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "An echo of Plato, <i>Sophist</i> 216<sc>c</sc> and <i>Laws</i> 642<sc>c</sc>; cf. Julian, Vol. 1, <i>Oration</i> 2. 82<sc>b</sc>, 92<sc>b</sc>.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0200",
+      "page_number": 127,
+      "block_id": "p0127-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "Dieterich, <i>Mithrasliturgie,</i> pp. 40, 221, discusses the practice in magic, and especially in the ritual of Mithras, of hissing and whistling.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0201",
+      "page_number": 131,
+      "block_id": "p0131-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "This Pythagorean phrase is the original of <i>Ipse dixit.</i>",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0202",
+      "page_number": 169,
+      "block_id": "p0169-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "Cf. Plato, <i>Republic</i> 489<sc>a</sc>.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0203",
+      "page_number": 177,
+      "block_id": "p0177-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Cf. Horace, <i>Epode</i> 6. 13.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0204",
+      "page_number": 205,
+      "block_id": "p0205-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "Literally “cable,” a proverb.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0205",
+      "page_number": 205,
+      "block_id": "p0205-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "Cf. “add fuel to fire.”",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0206",
+      "page_number": 299,
+      "block_id": "p0299-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Odyssey</i> 9. 19.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0207",
+      "page_number": 339,
+      "block_id": "p0339-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Odyssey</i> 4. 363 foll.; Vergil, <i>Georgics</i> 4. 388 foll.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-0208",
+      "page_number": 425,
+      "block_id": "p0425-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Odyssey</i> 11. 316.",
       "source": "machine"
     }
   ]
