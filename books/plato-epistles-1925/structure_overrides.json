@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "plato-epistles-1925",
+  "notes": "Populate canonical Epistle I-XIII labels, senders, recipients, and astronomical B.C. ISO dates from Table of Contents (scan leaf 9) and Chronological Table (scan leaf 23).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 28,
+        "block_id": "p0028-b0003",
+        "bbox_y0": 225.0,
+        "anchor_text_prefix": "Epistle XIII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XIII",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Dionysius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "366 B.C.",
+      "date_iso": "-0365"
+    },
+    {
+      "anchor": {
+        "page_number": 37,
+        "block_id": "p0037-b0004",
+        "bbox_y0": 435.0,
+        "anchor_text_prefix": "Epistle II",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle II",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Dionysius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "363 B.C.",
+      "date_iso": "-0362"
+    },
+    {
+      "anchor": {
+        "page_number": 47,
+        "block_id": "p0047-b0003",
+        "bbox_y0": 735.0,
+        "anchor_text_prefix": "Epistle XI",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XI",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Laodamas",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "360 B.C.",
+      "date_iso": "-0359"
+    },
+    {
+      "anchor": {
+        "page_number": 50,
+        "block_id": "p0050-b0003",
+        "bbox_y0": 470.0,
+        "anchor_text_prefix": "Epistle X",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle X",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Aristodorus",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "356 B.C.",
+      "date_iso": "-0355"
+    },
+    {
+      "anchor": {
+        "page_number": 51,
+        "block_id": "p0051-b0003",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "Epistle IV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle IV",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Dion of Syracuse",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "356 B.C.",
+      "date_iso": "-0355"
+    },
+    {
+      "anchor": {
+        "page_number": 56,
+        "block_id": "p0056-b0003",
+        "bbox_y0": 245.0,
+        "anchor_text_prefix": "Epistle III",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle III",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Dionysius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "356 B.C.",
+      "date_iso": "-0355"
+    },
+    {
+      "anchor": {
+        "page_number": 71,
+        "block_id": "p0071-b0005",
+        "bbox_y0": 670.0,
+        "anchor_text_prefix": "Epistle VII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle VII",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "the Friends and Companions of Dion",
+          "kind": "org"
+        }
+      ],
+      "place": null,
+      "date_raw": "353 B.C.",
+      "date_iso": "-0352"
+    },
+    {
+      "anchor": {
+        "page_number": 126,
+        "block_id": "p0126-b0004",
+        "bbox_y0": 485.0,
+        "anchor_text_prefix": "Epistle VIII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle VIII",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "the Friends and Companions of Dion",
+          "kind": "org"
+        }
+      ],
+      "place": null,
+      "date_raw": "352 B.C.",
+      "date_iso": "-0351"
+    },
+    {
+      "anchor": {
+        "page_number": 137,
+        "block_id": "p0137-b0004",
+        "bbox_y0": 757.0,
+        "anchor_text_prefix": "Epistle VI",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle VI",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Hermias",
+          "kind": "person"
+        },
+        {
+          "name": "Erastus",
+          "kind": "person"
+        },
+        {
+          "name": "Coriscus",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "350 B.C.",
+      "date_iso": "-0349"
+    },
+    {
+      "anchor": {
+        "page_number": 140,
+        "block_id": "p0140-b0003",
+        "bbox_y0": 685.0,
+        "anchor_text_prefix": "Epistle I",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle I",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Dionysius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 143,
+        "block_id": "p0143-b0004",
+        "bbox_y0": 715.0,
+        "anchor_text_prefix": "Epistle V",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle V",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Perdiccas",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 146,
+        "block_id": "p0146-b0003",
+        "bbox_y0": 568.0,
+        "anchor_text_prefix": "Epistle IX",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle IX",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Archytas of Tarentum",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 147,
+        "block_id": "p0147-b0004",
+        "bbox_y0": 470.0,
+        "anchor_text_prefix": "Epistle XII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XII",
+      "senders": [
+        {
+          "name": "Plato",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Archytas of Tarentum",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

@@ -1,0 +1,3912 @@
+{
+  "version": "correction-v2",
+  "book_id": "plato-epistles-1925",
+  "created_at": "2026-11-28T08:42:29.461858+00:00",
+  "corrections": [
+    {
+      "correction_id": "p2-toc-intro-page-num",
+      "page_number": 9,
+      "block_id": "p0009-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Introduction . . . . . . . 1",
+      "source": "machine",
+      "note": "Fix serif numeral 1 misread as Roman I on scan leaf 9."
+    },
+    {
+      "correction_id": "p2-p0025-epistles-heading",
+      "page_number": 25,
+      "block_id": "p0025-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Division title EPISTLES on p. 15 (scan leaf 25) is a body heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0047-intro-xi-heading",
+      "page_number": 47,
+      "block_id": "p0047-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistle XI on p. 37 (scan leaf 47) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0051-salutation",
+      "page_number": 51,
+      "block_id": "p0051-b0004",
+      "op": "set_type",
+      "replacement_type": "salutation",
+      "source": "machine",
+      "note": "Epistle IV opening greeting on p. 41 (scan leaf 51) is a salutation."
+    },
+    {
+      "correction_id": "p2-p0051-stephanus-320",
+      "page_number": 51,
+      "block_id": "p0051-b0005",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "source": "machine",
+      "note": "Stephanus reference 320 in outer margin on p. 41 (scan leaf 51) is a margin_note, not a folio."
+    },
+    {
+      "correction_id": "p2-p0054-intro-iii-heading",
+      "page_number": 54,
+      "block_id": "p0054-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistle III on p. 44 (scan leaf 54) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0066-intro-vii-heading",
+      "page_number": 66,
+      "block_id": "p0066-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistle VII on p. 56 (scan leaf 66) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0124-intro-viii-heading",
+      "page_number": 124,
+      "block_id": "p0124-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistle VIII on p. 114 (scan leaf 124) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0126-epistle-viii-header-type",
+      "page_number": 126,
+      "block_id": "p0126-b0004",
+      "op": "set_type",
+      "replacement_type": "letter_header",
+      "source": "machine",
+      "note": "Epistle VIII title on p. 116 (scan leaf 126) is the letter_header."
+    },
+    {
+      "correction_id": "p2-p0126-epistle-viii-header-trans",
+      "page_number": 126,
+      "block_id": "p0126-b0004",
+      "op": "set_transition",
+      "replacement_transition": "starts_new_letter",
+      "source": "machine",
+      "note": "Start Epistle VIII at its letter_header block on p. 116 (scan leaf 126)."
+    },
+    {
+      "correction_id": "p2-p0126-epistle-viii-sal-type",
+      "page_number": 126,
+      "block_id": "p0126-b0005",
+      "op": "set_type",
+      "replacement_type": "salutation",
+      "source": "machine",
+      "note": "Epistle VIII opening greeting on p. 116 (scan leaf 126) is a salutation."
+    },
+    {
+      "correction_id": "p2-p0126-epistle-viii-sal-trans",
+      "page_number": 126,
+      "block_id": "p0126-b0005",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "Clear duplicate starts_new_letter on salutation after moving transition to p0126-b0004."
+    },
+    {
+      "correction_id": "p2-p0137-intro-vi-heading",
+      "page_number": 137,
+      "block_id": "p0137-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistle VI on p. 127 (scan leaf 137) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0143-intro-v-heading",
+      "page_number": 143,
+      "block_id": "p0143-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistle V on p. 133 (scan leaf 143) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0145-stephanus-c",
+      "page_number": 145,
+      "block_id": "p0145-b0005",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "source": "machine",
+      "note": "Stephanus letter c in outer margin on p. 135 (scan leaf 145) is a margin_note, not a folio."
+    },
+    {
+      "correction_id": "p2-p0146-intro-ix-xii-heading",
+      "page_number": 146,
+      "block_id": "p0146-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine",
+      "note": "Section heading Introduction to Epistles IX and XII on p. 136 (scan leaf 146) is a heading, not a running_header."
+    },
+    {
+      "correction_id": "p2-p0176-library-slip-1",
+      "page_number": 176,
+      "block_id": "p0176-b0003",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "source": "machine",
+      "note": "Modern Rollins College DUE DATE slip on back endpaper (scan leaf 176) is scanner_residue."
+    },
+    {
+      "correction_id": "p2-p0176-library-slip-2",
+      "page_number": 176,
+      "block_id": "p0176-b0004",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "source": "machine",
+      "note": "Modern library slip imprint Printed in USA on back endpaper (scan leaf 176) is scanner_residue."
+    },
+    {
+      "correction_id": "p2-p0167-collate-pp158-159",
+      "page_number": 167,
+      "block_id": "p0167-b0006",
+      "anchor_text": "12. (356 b; p. 124) The three kings are all representatives of the party of monarchy. Thus the party of freedom is to be",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0167-b0006-s1",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "12. (356 b; p. 124) The three kings are all representatives of the party of monarchy. Thus the party of freedom is to be left unrepresented, but protected by constitutional restraints. Naturally such a proposal could not be acceptable to the Sicilian multitude. Plato still sees a faint chance of establishing an ideal commonwealth in Sicily. He puts his faith in the two kings who will together outvote Dionysius. Hipparinus seems already to have taken the path of justice, while Dion's infant son may well inherit the noble qualities of his father and so welcome the education that will make of him a philosopher king."
+        },
+        {
+          "block_id": "p0167-b0006-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "13. (357 a; p. 125) A parallel to these proposals is found in Plato's <i>Laws</i>. See 752 e, 767 c, d, and 855 c. In fact we need the fuller statement found in the <i>Laws</i> to explain what is obscure in the present passage."
+        },
+        {
+          "block_id": "p0167-b0006-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "14. (357 a; p. 125) A reference to Callippus and his brother, first friends, then murderers of Dion."
+        },
+        {
+          "block_id": "p0167-b0006-s4",
+          "type": "heading",
+          "alignment": "center",
+          "epistolary_transition": "none",
+          "tagged_text": "EPISTLE VI"
+        },
+        {
+          "block_id": "p0167-b0006-s5",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "1. (322 d; p. 128) For the thought compare Ep. VII, 332 c."
+        },
+        {
+          "block_id": "p0167-b0006-s6",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "2. (322 d; p. 128) The puzzling phrase, καίπερ γέρων ὤν, has no plain meaning. Isocrates, however, has a perfect mania for referring apologetically to his old age, though there are no riddles caused by brevity in his works. The monosyllabic echo in γέρων ὤν is so characteristic of Plato's later style, in this feature quite antagonistic to the popular taste, that it points to him rather than anyone else as the writer. It may be a conventional apology for writing at all in old age or for his interest in worldly matters when so near death. For Isocrates see especially <i>Antidosis</i>, 11 (καίπερ τηλικοῦτος ὤν)."
+        },
+        {
+          "block_id": "p0167-b0006-s7",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "3. (323 b; p. 129) Plato also refers to the fickleness of human nature in Ep. VII, 335 e."
+        },
+        {
+          "block_id": "p0167-b0006-s8",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "4. (323 c; p. 129) With this phrase compare Ep. VII, 336 c."
+        },
+        {
+          "block_id": "p0167-b0006-s9",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "5. (323 c; p. 129) Here I read δικαίῳ."
+        },
+        {
+          "block_id": "p0167-b0006-s10",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "6. (323 d; p. 129) For the union of jest and earnest compare <i>Laws</i> 803 c."
+        },
+        {
+          "block_id": "p0167-b0006-s11",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "7. (323 d; p. 129) Much the same language is used in <i>Laws</i> 896 of ψυχή in general (see also <i>Timaeus</i> 28 c). Since Plato is here writing an intimate letter he can allude specifically to his belief in one god (νοῦς), the reason that orders the world. By the ruling active principle I understand the soul of the universe and of man (ψυχή), of which reason is the noblest element."
+        },
+        {
+          "block_id": "p0167-b0006-s12",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "8. (323 d; p. 129) Plato is only repeating briefly the doctrine that philosophic training (which includes discipline of the body) purifies the soul and enables it to attain a view of the ideal world and of the idea of the good. (See <i>Republic</i> vi. 508.)"
+        },
+        {
+          "block_id": "p0167-b0006-s13",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "9. (323 d; p. 129) For Plato's peculiar use of the word εὐδαίμων to mean, not <i>wealthy</i> but <i>subject to reason</i>, see Ep. VIII, 354 c and 355 c."
+        }
+      ],
+      "source": "machine",
+      "note": "Collated skipped printed pp. 158-159 (double-turned camera leaves between scan leaves 167 and 168 in thirteenepistles0000plat) from IA second witness dli.ernet.247526 leaves n168-n169 (with pen-slashed 'ruling' on p. 158 cross-verified crisp on IA witness dli.ministry.06685 leaf n164)."
+    },
+    {
+      "correction_id": "p2-stephanus-split-p0043-b0004",
+      "page_number": 43,
+      "block_id": "p0043-b0004",
+      "anchor_text": "You told me in the garden under the laurels that you had thought of this yourself and that it was an",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0043-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0043-b0004-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0043-b0004-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "You told me in the garden under the laurels that you had thought of this yourself and that it was an original discovery of yours. I replied that if you really were clear about it, that fact would relieve me of a great deal of explanation. I said, however, that I had never met anyone else who had made this discovery; that in fact that very point gave me most of my trouble. Probably you had heard it explained by someone, though possibly you might by divine ordering have been impelled of yourself in that direction, and thought that you had a secure hold on the demonstration, and therefore did not fix securely the truth of which you had a glimpse. Instead of remaining fixed it darts to and fro, taking now one form, now another, never getting away from the appearances of things. The truth, though, has no such variability. You are not the only one who has been in such a case. I assure you that no one, the first time he heard me, was ever in any other state in the beginning. One has more difficulty, another less, before he finally gets clear. Hardly anyone has but little difficulty."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus reference(s) ['b', 'c'] misread as inline <fnref>/prose on scan leaf 43."
+    },
+    {
+      "correction_id": "p2-stephanus-split-p0059-b0003",
+      "page_number": 59,
+      "block_id": "p0059-b0003",
+      "anchor_text": "before giving advice about affairs as important as yours were at that time. You, on the other hand, ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0059-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0059-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "before giving advice about affairs as important as yours were at that time. You, on the other hand, were very young; you had never been tested on matters in regard to which a satisfactory test was an absolute necessity, and you were a complete stranger to me. After this, whether it was the work of man or of god or of chance, with your help Dion was exiled and you were left alone. Do you suppose that under those circumstances I could have any partnership with you in the government? For I had lost the intelligent partner; and the foolish one I saw abandoned to the company of a multitude of base men, not governing but supposing he governed, being in fact under the sway of men such as I have mentioned."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus reference(s) ['d'] misread as inline <fnref>/prose on scan leaf 59."
+    },
+    {
+      "correction_id": "p2-stephanus-split-p0059-b0005",
+      "page_number": 59,
+      "block_id": "p0059-b0005",
+      "anchor_text": "What was I to do in this situation? Was I not forced to do as I did, that is, as a precaution agains",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0059-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0059-b0005-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "317"
+        },
+        {
+          "block_id": "p0059-b0005-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "What was I to do in this situation? Was I not forced to do as I did, that is, as a precaution against envious calumnies, to give no further heed to political affairs; and to attempt by all means to bring about a renewal of the greatest possible friendship between you and Dion, in spite of your separation and disagreement? You are yourself a witness to the fact that I never relaxed my efforts to bring this about. And at last, though with difficulty, we did reach an agreement to the effect that I should take ship for home, since you were involved in a war; but that, when peace was made, Dion and I were to return to Syracuse; and you on your side were to invite us. Such is the history of my first journey to Syracuse and of my safe arrival home again.<fnref>6</fnref>"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus reference(s) ['e', '317'] misread as inline <fnref>/prose on scan leaf 59."
+    },
+    {
+      "correction_id": "p2-stephanus-split-p0141-b0003",
+      "page_number": 141,
+      "block_id": "p0141-b0003",
+      "anchor_text": "bear the heavy brunt of hostile criticism (I know that no one will suppose that I consented to any o",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0141-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0141-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "bear the heavy brunt of hostile criticism (I know that no one will suppose that I consented to any of your over-cruel acts, for all your fellow-citizens can bear witness on my behalf, many of whom I championed in time of need, and saved from no slight loss)— and after the many times when as supreme commander I kept your city safe, I have been dismissed with less respect than a beggar would deserve if he were dispatched by you and ordered to depart after being so long with you. In future I shall certainly consider my own interests in less benevolent fashion, while you, being the tyrant that you are, will live in solitude."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus reference(s) ['b'] misread as inline <fnref>/prose on scan leaf 141."
+    },
+    {
+      "correction_id": "p2-stephanus-split-p0141-b0004",
+      "page_number": 141,
+      "block_id": "p0141-b0004",
+      "anchor_text": "As for the gold, that splendid parting gift of yours, c Baccheius, the bearer of this letter, is ret",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0141-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0141-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "As for the gold, that splendid parting gift of yours, Baccheius, the bearer of this letter, is returning it to you; for it was neither enough for my travelling expenses nor serviceable for my support later. On the other hand such a gift would be most disgraceful for you the giver, and not much less so for me too, if I were to accept it; hence my refusal. Obviously it makes no difference to you whether you receive or give away that amount of money; so, now you have it back, show someone else the same attentions that you have shown to me. Really your attentions to me have quite satisfied me."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus reference(s) ['c'] misread as inline <fnref>/prose on scan leaf 141."
+    },
+    {
+      "correction_id": "p2-stephanus-split-p0141-b0005",
+      "page_number": 141,
+      "block_id": "p0141-b0005",
+      "anchor_text": "It is also appropriate for me to repeat the words of d Euripides, that when you are sometime involve",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0141-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0141-b0005-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "It is also appropriate for me to repeat the words of Euripides, that when you are sometime involved in other difficulties, ‘thou’lt pray for such another at thy side.’ I want to remind you also that most of the other tragedians, when they show on the stage a tyrant being slain by someone, represent him as crying out: ‘Of"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus reference(s) ['d'] misread as inline <fnref>/prose on scan leaf 141."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0033-b0003",
+      "page_number": 33,
+      "block_id": "p0033-b0003",
+      "anchor_text": "Next I will speak of Dion. About other matters I can’t tell you yet, not until the letters come from",
+      "op": "set_text",
+      "replacement_tagged_text": "Next I will speak of Dion. About other matters I can’t tell you yet, not until the letters come from you, as you promised. In regard, however, to the matter you forbade me to mention to him, though I neither mentioned nor discussed it, I did try to discover whether or not he would be greatly concerned if it happened, and my opinion is that he would be not a little moved if it were to occur.<fnref>12</fnref> In all other respects I think Dion not only claims to be but is reasonable in his attitude towards you.",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0033-b0004",
+      "page_number": 33,
+      "block_id": "p0033-b0004",
+      "anchor_text": "To Cratinus, who is a brother of Timotheus, but a companion of mine,13 let us give a breastplate for",
+      "op": "set_text",
+      "replacement_tagged_text": "To Cratinus, who is a brother of Timotheus, but a companion of mine,<fnref>13</fnref> let us give a breastplate for military service, one of the padded ones for the infantry; and to the daughters of Cebes three eleven-foot robes, not the expensive ones from Amorgus but linen ones from Sicily. You probably know Cebes by name, for he is represented in the Socratic dialogues in company with Simmias holding a conversation with Socrates in the dialogue on the soul.<fnref>14</fnref> He is intimate and in sympathy with all of us.",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0033-b0006",
+      "page_number": 33,
+      "block_id": "p0033-b0006",
+      "anchor_text": "Now about the token that distinguishes between the letters that are seriously intended and those tha",
+      "op": "set_text",
+      "replacement_tagged_text": "Now about the token that distinguishes between the letters that are seriously intended and those that are not, I suppose you remember my instruction, but nevertheless take notice and give me your close attention. There are many who ask me to write whom it is not easy to put off openly, so at the beginning of the letters that are seriously intended, I put <i>God</i>; in other cases, <i>the gods.</i><fnref>15</fnref>",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0075-b0003",
+      "page_number": 75,
+      "block_id": "p0075-b0003",
+      "anchor_text": "ness for a public career, as I gazed upon the whirlpool e of public life and saw the incessant movem",
+      "op": "set_text",
+      "replacement_tagged_text": "ness for a public career, as I gazed upon the whirlpool e of public life and saw the incessant movement of shifting currents, at last felt dizzy, and, while I did not cease to consider means of improving this particular situation and indeed of reforming the whole constitution, 326 yet, in regard to action, I kept waiting for favourable moments, and finally saw clearly in regard to all states now existing that without exception their system of government is bad. Their constitutions are almost beyond redemption except through some miraculous plan accompanied by good luck. Hence I was forced to say in praise of the correct philosophy that it affords a vantage-point from which we can discern in all cases what is just for communities and for individuals; and that accordingly the human race will not see better days until either the stock of those who rightly and genuinely b follow philosophy acquire political authority, or else the class who have political control be led by some dispensation of providence to become real philosophers.<fnref>10</fnref>",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0075-b0005",
+      "page_number": 75,
+      "block_id": "p0075-b0005",
+      "anchor_text": "This conviction I held when I reached Italy and Sicily on my first visit. Upon my arrival, moreover,",
+      "op": "set_text",
+      "replacement_tagged_text": "This conviction I held when I reached Italy and Sicily on my first visit. Upon my arrival, moreover, I found myself utterly at odds with the sort of life that is there termed a happy one, a life taken up with Italian and Syracusan banquets, an existence that consists in filling oneself up twice a day, never sleeping alone at c night, and indulging in all the practices attendant on that way of living.<fnref>11</fnref> In such an environment no man",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0076-b0004",
+      "page_number": 76,
+      "block_id": "p0076-b0004",
+      "anchor_text": "under heaven, brought up in self-indulgence, could ever grow to be wise. So marvellous a temperament",
+      "op": "set_text",
+      "replacement_tagged_text": "under heaven, brought up in self-indulgence, could ever grow to be wise. So marvellous a temperament as that is not in nature. That a man should grow up sober-minded would also be quite out of the question; and one might make the same statement about the other qualities that go to make up excellence of character. Neither can a city be free from unrest under any laws, be those laws what they may, while its citizens think fit to spend everything on excesses, meanwhile making it a rule, however, to avoid all industry except such as is devoted to banquets and drinking-bouts and pains-taking attention to the gratification of lust. It is inevitable that in such cities there should be an unending succession of governments—tyranny, oligarchy, democracy—one after another, while the very name of just and equal government is anathema to those in control.<fnref>12</fnref>",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0076-b0008",
+      "page_number": 76,
+      "block_id": "p0076-b0008",
+      "anchor_text": "Now holding this conviction in addition to the former, I travelled on to Syracuse. Perhaps it was ch",
+      "op": "set_text",
+      "replacement_tagged_text": "Now holding this conviction in addition to the former, I travelled on to Syracuse. Perhaps it was chance, but certainly it looks as if a higher power was at that time contriving to lay a foundation for the recent events in which Dion and the city of Syracuse were concerned, for more too, I fear, unless you now follow the advice I am giving you the second time.<fnref>13</fnref> But what can I mean when I say that my visit to Syracuse at that time was the beginning of everything? In my intercourse at that time with the young Dion, as I set before him in theory my ideals for mankind and advised",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0079-b0008",
+      "page_number": 79,
+      "block_id": "p0079-b0008",
+      "anchor_text": "Such were the considerations that inspired and emboldened me to leave home on this journey. I was no",
+      "op": "set_text",
+      "replacement_tagged_text": "Such were the considerations that inspired and emboldened me to leave home on this journey. I was not guided by the motives that some men attributed to me, but chiefly by a concern for my own self-respect. I feared to see myself at last altogether nothing but words, so to speak,—a man who would never willingly lay hand to any concrete task, for I should practically have been guilty of disloyalty—in the first place <fnref>17</fnref> to the ties of hospitality and friendship that bound me to Dion. He was really exposed to considerable danger. Suppose something were to happen to him, or suppose",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0089-b0005",
+      "page_number": 89,
+      "block_id": "p0089-b0005",
+      "anchor_text": "Now I must explain to those who urge me to take a hand in the present situation what it was that hap",
+      "op": "set_text",
+      "replacement_tagged_text": "Now I must explain to those who urge me to take a hand in the present situation what it was that happened.<fnref>28</fnref> I am myself an Athenian ; I was Dion’s friend and ally ; and I went to the tyrant to effect a reconciliation between them. In my struggle with the calumniators I was defeated. When Dionysius, however, tried to persuade me with honours and gifts of money to lend him the support of my testimony and my friendship to give colour to the expulsion of Dion, he failed completely.<fnref>29</fnref> Now, after this, Dion on his return to his native land enlisted in his company two men who were brothers and like me came from Athens.<fnref>30</fnref> His friendship with them, however, was not based on philosophy but on such social activities as are current among most of those who call themselves friends. Their comradeship is a product of mutual hospitality and of initiations into the different mysteries ; and so was that of these two friends who accompanied Dion on his return. Their friendship was founded on such relations as these and on their services to his expedition. Having arrived in Sicily, when they saw that Dion was the victim of the calumnies that were circulated among the Sicilians, who had been liberated by him, to the effect that he was plotting to make himself tyrant, they not only proved false to the comrade to whom they were bound",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0110-b0004",
+      "page_number": 110,
+      "block_id": "p0110-b0004",
+      "anchor_text": "One who has followed my account of the reality and of the deviations from it will be assured of the ",
+      "op": "set_text",
+      "replacement_tagged_text": "One who has followed my account of the reality and of the deviations from it will be assured of the fact that, whether Dionysius has written anything on the first and highest principles of nature, or anyone else great or small, that man in my opinion has neither received any sound instruction nor profited by it in the subjects of which he wrote. For if he had, he would have felt the same reverence for the subject that I do and would not boldly have cast it out unbecomingly and unfittingly. Neither did he put the doctrine in writing to aid his own memory, for there is no danger of anyone forgetting it, once his mind grasps it, since it is contained in the very briefest statements. If he wrote at all, his motive was an ignoble ambition either to be regarded as the author of the doctrine or as one not destitute of culture,—of which he was not worthy if he was enamoured of the reputation of having it. Well, if a single interview had the effect of conferring this culture on Dionysius, it may be so; but how it had that effect, God wot, as the Theban says,<fnref>52</fnref> for on that occasion I described my doctrines to him in the way I have mentioned and once only; after that never again.",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0112-b0005",
+      "page_number": 112,
+      "block_id": "p0112-b0005",
+      "anchor_text": "had cause for anger, whether I would or no. It was then already summer and ships were sailing. I dec",
+      "op": "set_text",
+      "replacement_tagged_text": "had cause for anger, whether I would or no. It was then already summer and ships were sailing. I decided, however, that I had no right to quarrel with Dionysius rather than with myself and with those who had forced me to go the third time to the strait of Scylla that ‘once more I might pass through baleful Charybdis ;’ <fnref>54</fnref> and that I would say to Dionysius that I could not remain now that Dion was so insultingly treated. He, however, tried to smooth it over and begged me to stay, for he considered it a bad thing for him that I should go in person at once to report what had happened. On my refusing to wait he said that he would himself provide conveyance for me, for I had been planning to embark and sail in one of the merchant vessels. I was enraged and ready to take the consequences if I were interfered with, since I was obviously not guilty but an innocent sufferer.",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p2-sup-to-fnref-p0120-b0007",
+      "page_number": 120,
+      "block_id": "p0120-b0007",
+      "anchor_text": "When I arrived at Olympia in the Peloponnesus, I found Dion in attendance at the festival 59 and rep",
+      "op": "set_text",
+      "replacement_tagged_text": "When I arrived at Olympia in the Peloponnesus, I found Dion in attendance at the festival <fnref>59</fnref> and reported what had happened. He, having called Zeus to witness, at once issued a summons to me and my friends and companions to make preparations for taking vengeance on Dionysius. From us vengeance was due for the crime of deluding a guest, so Dion said and believed ; from him for unjust expulsion and exile. In reply I bade him invite my friends, if they were willing, ‘but as for myself’, said I, ‘you and the others practically forced me to become a guest at the table and at the hearth of Dionysius and a partaker in sacred rites with him. He very likely thought because of the false reports that many were circulating that I was leagued with you in a plot against him and his government, and yet he scrupled to put me to death. For one thing, then, I am now scarcely of an age to help anyone in making war ; and for another you have in me a common friend, in case you ever feel a desire to be friends with each other and want to accomplish some good. As long as you are bent on evil, invite others.’ This I",
+      "source": "machine",
+      "note": "Normalize numeric endnote callout from <sup> to <fnref> per AGENTS.md §4."
+    },
+    {
+      "correction_id": "p4-p0011-b0002-numeral",
+      "page_number": 11,
+      "block_id": "p0011-b0002",
+      "anchor_text": "I. Genuineness of the Letters.",
+      "op": "set_text",
+      "replacement_tagged_text": "1. <sc>Genuineness of the Letters.</sc>",
+      "source": "machine",
+      "note": "Caslon old-style Arabic '1.' misread as Roman 'I.' before '2. Historical Exposition.' (page_0011.png)."
+    },
+    {
+      "correction_id": "p4-p0019-b0004-hyphen",
+      "page_number": 19,
+      "block_id": "p0019-b0004",
+      "anchor_text": "He arrived in Greece and met Dion at the Olympic festival of 360. Dion now made preparations for an ",
+      "op": "set_text",
+      "replacement_tagged_text": "He arrived in Greece and met Dion at the Olympic festival of 360. Dion now made preparations for an expedition against Dionysius. In 357 he set out and, aided by the exultant populace, gained possession of Syracuse, with the exception of its island castle, before Dionysius could move against him. Again his arbitrary attempt to impose reforms on the Syracusans lost him the popular approval. Heracleides, who had also been exiled, became the popular leader, and it was only through mercenaries that Dion could maintain his influence. He retired once to Leontini, but was recalled to save Syracuse from the troops of Dionysius, who had sallied from the castle. When the castle was at last surrendered Dion found himself more and more isolated in his attempt to carry out Plato's plans for political reform. He was induced to execute the popular leader, Heracleides, an act that was practically the first step towards tyranny. As a result he was utterly discredited and became weary of his struggles. One of his own inner circle, Callippus, seized the opportunity and by assassinating Dion won for himself a temporary sovereignty in Syracuse (<sc>b. c.</sc> 353–352). Dion's followers took refuge in Leontini. Since Dion's son died before his father, they were at a loss for a leader.",
+      "source": "machine",
+      "note": "Rejoin soft line-wrap hyphen 'in-fluence' -> 'influence' (page_0019.png ll. 14-15)."
+    },
+    {
+      "correction_id": "p4-p0023-b0002-cells",
+      "page_number": 23,
+      "block_id": "p0023-b0002",
+      "anchor_text": "B.C.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "B.C.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "note": "Match 2-column Chronological Table body width in header row (page_0023.png)."
+    },
+    {
+      "correction_id": "p4-p0024-b0002-braces",
+      "page_number": 24,
+      "block_id": "p0024-b0002",
+      "anchor_text": "1. Hipparinus I (d. ca. 400) had sons Dion (408–353), m. Arete. Megacles. Eurymenes. daughters Arist",
+      "op": "set_text",
+      "replacement_tagged_text": "1. Hipparinus I (<i>d. ca.</i> 400) } had {\n    sons { Dion (408–353), m. Arete.\n           Megacles.\n           Eurymenes.\n    daughters { Aristomache, m. Dionysius I.\n                —, m. Leptines.\n                —, m. Thearidas.",
+      "source": "machine",
+      "note": "Preserve multi-line genealogical curly-brace tree structure verbatim (page_0024.png).",
+      "replacement_line_breaks_preserved": true
+    },
+    {
+      "correction_id": "p4-p0024-b0004-braces",
+      "page_number": 24,
+      "block_id": "p0024-b0004",
+      "anchor_text": "3. Dionysius I (431–367) had by Doris: Dionysius II (392?–335?). Hermocritus. Dikaiosyne. Aristomach",
+      "op": "set_text",
+      "replacement_tagged_text": "3. Dionysius I (431–367) } had by {\n    Doris { Dionysius II (392?–335?).\n            Hermocritus.\n            Dikaiosyne.\n    Aristomache { Hipparinus II (376?–350).\n                  Nysaeus (374?–346?).\n                  Arete (390?–348?).\n                  Sophrosyne (388?–344).",
+      "source": "machine",
+      "note": "Preserve multi-line genealogical curly-brace tree structure and remove invented colons (page_0024.png).",
+      "replacement_line_breaks_preserved": true
+    },
+    {
+      "correction_id": "p4-p0024-b0005-braces",
+      "page_number": 24,
+      "block_id": "p0024-b0005",
+      "anchor_text": "4. Dion had by Arete two sons { Hipparinus Aretaeus (370?–354), (posthumous son, 353–348?).",
+      "op": "set_text",
+      "replacement_tagged_text": "4. Dion had by Arete two sons { Hipparinus Aretaeus (370?–354),\n                                (posthumous son, 353–348?).",
+      "source": "machine",
+      "note": "Preserve 2-line brace tree structure verbatim (page_0024.png).",
+      "replacement_line_breaks_preserved": true
+    },
+    {
+      "correction_id": "p4-p0036-b0005-speck",
+      "page_number": 36,
+      "block_id": "p0036-b0005",
+      "anchor_text": "It was good policy for Dionysius to cultivate the friendship of Plato, for Plato might restrain Dion",
+      "op": "set_text",
+      "replacement_tagged_text": "It was good policy for Dionysius to cultivate the friendship of Plato, for Plato might restrain Dion, if he were planning an expedition against his brother-in-law. There seems, however, to have been more than policy in Dionysius' attitude to Plato. His jealousy of Dion's place in Plato's affection shows a real attraction on his part to the philosopher. Hence it is not surprising that in a letter written soon after Polyxenus' arrival in Syracuse, Dionysius made the war his excuse for not keeping his promise to invite Plato and Dion to return to Syracuse within a year, and at the same time made some overtures of friendship. We have in Plato's second epistle his reply to this letter, which was brought by Archedemus, a Syracusan and a former pupil of Plato.",
+      "source": "machine",
+      "note": "Remove stray paper speck misread as apostrophe before Archedemus (page_0036.png l. 30)."
+    },
+    {
+      "correction_id": "p4-p0042-b0007-fnecho",
+      "page_number": 42,
+      "block_id": "p0042-b0007",
+      "anchor_text": "* Or, ‘the king and the things I mentioned have no such qualities.’",
+      "op": "set_text",
+      "replacement_tagged_text": "Or, ‘the king and the things I mentioned have no such qualities.’",
+      "source": "machine",
+      "note": "Strip leading '* ' echo inside footnote body (note_label='*' already carries marker; page_0042.png)."
+    },
+    {
+      "correction_id": "p4-p0066-b0002-speck",
+      "page_number": 66,
+      "block_id": "p0066-b0002",
+      "anchor_text": "The seventh epistle is much the longest and most valuable of the Platonic letters. Even critics who ",
+      "op": "set_text",
+      "replacement_tagged_text": "The seventh epistle is much the longest and most valuable of the Platonic letters. Even critics who reject most of the other letters accept the seventh as genuine. The greater part of it consists of Plato's defence of his political activity. He relates the story of his own life, so far as it throws light on his political ideals, and gives a detailed account of his dealings with Dionysius the Younger, explaining his motive in going to Sicily and the reasons for his failure to carry out his plans. This <i>Apologia pro Vita Sua</i> was probably composed first and later fitted into the framework in which we have it. This framework is a letter of advice to the friends and companions of Dion.",
+      "source": "machine",
+      "note": "Remove stray ink speck over 'e' in English 'reasons' (page_0066.png l. 9)."
+    },
+    {
+      "correction_id": "p4-p0076-b0004-hyphen",
+      "page_number": 76,
+      "block_id": "p0076-b0004",
+      "anchor_text": "under heaven, brought up in self-indulgence, could ever grow to be wise. So marvellous a temperament",
+      "op": "set_text",
+      "replacement_tagged_text": "under heaven, brought up in self-indulgence, could ever grow to be wise. So marvellous a temperament as that is not in nature. That a man should grow up sober-minded would also be quite out of the question; and one might make the same statement about the other qualities that go to make up excellence of character. Neither can a city be free from unrest under any laws, be those laws what they may, while its citizens think fit to spend everything on excesses, meanwhile making it a rule, however, to avoid all industry except such as is devoted to banquets and drinking-bouts and painstaking attention to the gratification of lust. It is inevitable that in such cities there should be an unending succession of governments—tyranny, oligarchy, democracy—one after another, while the very name of just and equal government is anathema to those in control.<fnref>12</fnref>",
+      "source": "machine",
+      "note": "Rejoin soft line-wrap hyphen 'pains-taking' -> 'painstaking' (page_0076.png ll. 13-14)."
+    },
+    {
+      "correction_id": "p4-p0091-b0002-folio",
+      "page_number": 91,
+      "block_id": "p0091-b0002",
+      "anchor_text": "8I",
+      "op": "set_text",
+      "replacement_tagged_text": "81",
+      "source": "machine",
+      "note": "Fix Caslon folio '81' misread as '8I' (page_0091.png)."
+    },
+    {
+      "correction_id": "p4-p0110-b0001-folio",
+      "page_number": 110,
+      "block_id": "p0110-b0001",
+      "anchor_text": "160",
+      "op": "set_text",
+      "replacement_tagged_text": "100",
+      "source": "machine",
+      "note": "Fix scarred folio '100' misread as '160' between pp. 99 and 101 (page_0110.png)."
+    },
+    {
+      "correction_id": "p4-p0125-b0004-slipped-i",
+      "page_number": 125,
+      "block_id": "p0125-b0004",
+      "anchor_text": "It is hard to say which aspect of Plato’s proposals in this letter is most chimerical. The three-hea",
+      "op": "set_text",
+      "replacement_tagged_text": "It is hard to say which aspect of Plato’s proposals in this letter is most chimerical. The three-headed state would have fallen into fragments at the first shock. Dionysius sharing a kingdom with the infant son of Dion is a picture to equal that of the lion reclining with the lamb. It must have been apparent to Plato himself that he was preaching an ideal too high for mankind, that the millennium he had hoped for and prophesied must still remain a heavenly vision not to be realized on earth. His words notwithstanding are brave words. He is still fighting the good fight. His purpose knows no recantation.",
+      "source": "machine",
+      "note": "3x zoom crop_p0125.png proves the 'i' stem in 'notwithstanding' slipped downward into the interline space before 'His', causing false 'notwithstand.ng' + hallucinated '<fnref>1</fnref>His'."
+    },
+    {
+      "correction_id": "p4-p0143-b0006-stephanus-case",
+      "page_number": 143,
+      "block_id": "p0143-b0006",
+      "anchor_text": "321 C",
+      "op": "set_text",
+      "replacement_tagged_text": "321 c",
+      "source": "machine",
+      "note": "Stephanus section letter is printed lowercase '321 c' (page_0143.png)."
+    },
+    {
+      "correction_id": "p4-p0146-b0002-archytas-greek",
+      "page_number": 146,
+      "block_id": "p0146-b0002",
+      "anchor_text": "The twelfth epistle is by general consent classed as a forgery. It was written to support the claim ",
+      "op": "set_text",
+      "replacement_tagged_text": "The twelfth epistle is by general consent classed as a forgery. It was written to support the claim to authenticity of some spurious Pythagorean treatises. The ninth letter is also liable to suspicion. The forger who wrote the twelfth letter might well write a second spurious letter to make the first more plausible. The decisive consideration in both cases is the fact that in neither letter is there anything characteristic of Plato, anything in fact that a mediocre forger could not have written. We have an illustration in the tenth letter of Plato’s ability to stamp even the briefest note with the vivid impress of his personality. Where that stamp is lacking we need not hesitate to pronounce judgement. Both the ninth and the twelfth letters are unplatonic forgeries. If proof is needed, it is sufficient to note that while Plato in Epistles VII and XIII uses the Attic form Ἀρχύτης, the forger of Epistles IX and XII has with characteristic pedantry employed in the salutation the Doric form of the name, Archytas.",
+      "source": "machine",
+      "note": "Normalize split apostrophe + Alpha (U+2019 U+0391) to polytonic NFC Ἀρχύτης (U+1F08; page_0146.png)."
+    },
+    {
+      "correction_id": "p4-p0139-b0005-sig",
+      "page_number": 139,
+      "block_id": "p0139-b0005",
+      "anchor_text": "2808",
+      "op": "set_text",
+      "replacement_tagged_text": "2803",
+      "source": "machine",
+      "note": "Press signature number is '2803' matching gathering marks across the volume (page_0139.png)."
+    },
+    {
+      "correction_id": "p4-p0161-b0005-greek",
+      "page_number": 161,
+      "block_id": "p0161-b0005",
+      "anchor_text": "33. (335 b; p. 82) Wilamowitz points out the construction of this sentence, which has been mistaken ",
+      "op": "set_text",
+      "replacement_tagged_text": "33. (335 b; p. 82) Wilamowitz points out the construction of this sentence, which has been mistaken by Apelt and others, ὁ ἀνὴρ ἁρπάζει πᾶν ὅτιπερ ἂν οἴηται ποριεῖν αὑτῷ φαγεῖν ἢ πιεῖν ἢ τοὐμπίμπλασθαι περὶ τὴν ἡδονὴν κτλ.",
+      "source": "machine",
+      "note": "Fix polytonic Greek circumflex ποριεῖν and crasis smooth breathing τοὐμπίμπλασθαι (U+1F50) verified on 3x crop of page_0161.png Note 33."
+    },
+    {
+      "correction_id": "p4-p0164-b0010-hyphen",
+      "page_number": 164,
+      "block_id": "p0164-b0010",
+      "anchor_text": "63. (351 e; p. 113) The repeated rhythm and the asso-nances of this passage produce a powerful effec",
+      "op": "set_text",
+      "replacement_tagged_text": "63. (351 e; p. 113) The repeated rhythm and the assonances of this passage produce a powerful effect, which I have attempted to imitate. It is such almost lyric outbursts that prove beyond the possibility of a doubt that we are here face to face with the soul of Plato. In the dialogues we find a literary Plato who sometimes masks the real Plato. In such passages of the letters as this there is no mask. The philosopher may fall from his eminence, but the man is worth knowing. There is more instruction for the man of feeling in the tragedy of Plato, which is unfolded in the letters, than in all the lofty flights of speculation that arouse admiration in the dialogues.",
+      "source": "machine",
+      "note": "Rejoin soft line-wrap hyphen 'asso-nances' -> 'assonances' in Note 63 (page_0164.png ll. 22-23)."
+    },
+    {
+      "correction_id": "p4-p0169-b0022-hyphen",
+      "page_number": 169,
+      "block_id": "p0169-b0022",
+      "anchor_text": "Archytas, celebrated mathematician, philosopher, and states-man of Tarentum, 8; XIII 360 b, p. 18; 2",
+      "op": "set_text",
+      "replacement_tagged_text": "Archytas, celebrated mathematician, philosopher, and statesman of Tarentum, 8; XIII 360 b, p. 18; 25 f; VII 338 c, p. 88; 339 a, d, p. 89 f; 350 a, p. 109; IX 357 d, p. 136; XII 359 c, p. 137; 139, 152.",
+      "source": "machine",
+      "note": "Rejoin soft line-wrap hyphen 'states-man' -> 'statesman' in Archytas index entry (page_0169.png ll. 25-26)."
+    },
+    {
+      "correction_id": "p4-p0072-b0006-editorial",
+      "page_number": 72,
+      "block_id": "p0072-b0006",
+      "anchor_text": "[II. Life of Plato. In my youthful enthusiasm\nI welcomed the government of the Thirty.]",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Bracketed translator analytical summary [...] is inline editorial apparatus (page_0072.png)."
+    },
+    {
+      "correction_id": "p4-p0105-b0003-editorial",
+      "page_number": 105,
+      "block_id": "p0105-b0003",
+      "anchor_text": "[B. Proof that the reality of things cannot be expressed in words.]",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Bracketed translator analytical summary [...] is inline editorial apparatus (page_0105.png)."
+    },
+    {
+      "correction_id": "p4-p0107-b0003-editorial",
+      "page_number": 107,
+      "block_id": "p0107-b0003",
+      "anchor_text": "[C. Further explanation of the nature of reality.]",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Bracketed translator analytical summary [...] is inline editorial apparatus (page_0107.png)."
+    },
+    {
+      "correction_id": "p4-p0110-b0003-editorial",
+      "page_number": 110,
+      "block_id": "p0110-b0003",
+      "anchor_text": "[D. Digression convicting Dionysius of ignorance of or indifference to Plato's philosophy.]",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Bracketed translator analytical summary [...] is inline editorial apparatus (page_0110.png)."
+    },
+    {
+      "correction_id": "p4-p0130-b0006-editorial",
+      "page_number": 130,
+      "block_id": "p0130-b0006",
+      "anchor_text": "[Tyranny is not really a blessing to the tyrant : too much freedom leads to great evils and fosters ",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Bracketed translator analytical summary [...] is inline editorial apparatus (page_0130.png)."
+    },
+    {
+      "correction_id": "p4-p0134-b0004-editorial",
+      "page_number": 134,
+      "block_id": "p0134-b0004",
+      "anchor_text": "[‘You must establish justice and limit the power of the kings by giving authority to a council inspi",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Bracketed translator analytical summary [...] is inline editorial apparatus (page_0134.png)."
+    },
+    {
+      "correction_id": "p4-p0146-b0001-center",
+      "page_number": 146,
+      "block_id": "p0146-b0001",
+      "anchor_text": "Introduction to Epistles IX and XII",
+      "op": "set_alignment",
+      "replacement_alignment": "center",
+      "source": "machine",
+      "note": "Heading 'Introduction to Epistles IX and XII' is centered over measure (page_0146.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0003-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0003",
+      "anchor_text": "46. (343 a; p. 97) That is, a straight line may be drawn tangent to a circle at any point of the cir",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0004-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0004",
+      "anchor_text": "47. (343 d; p. 98) Many of the Platonic dialogues illustrate excellently the difficulty, or impossib",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0005-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0005",
+      "anchor_text": "48. (344 a; p. 98) Lynceus had a very keen sight himself, but that fact gave him no power to help ot",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0006-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0006",
+      "anchor_text": "49. (344 b; p. 99) In modern language Plato's ethics had a metaphysical basis.",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0007-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0007",
+      "anchor_text": "50. (344 c; p. 99) The construction of this sentence is regular, once it is understood that Plato fo",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0008-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0008",
+      "anchor_text": "51. (344 d; p. 99) The quotation is from Homer, Iliad, xii. 234.",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0009-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0009",
+      "anchor_text": "52. (345 a; p. 100) Compare Phaedo 62 a.",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0010-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0010",
+      "anchor_text": "53. (345 c; p. 101) Plato refers of course to himself. The word κύριος, which I translate 'arbiter',",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0011-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0011",
+      "anchor_text": "54. (345 e; p. 102) The quotation is from Homer, Odyssey, xii. 428.",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0012-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0012",
+      "anchor_text": "55. (347 b; p. 104) Dion's status was that of a modern multi-millionaire. His property was sold by D",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0163-b0013-editorial",
+      "page_number": 163,
+      "block_id": "p0163-b0013",
+      "anchor_text": "56. (348 b; p. 106) The mercenaries occupied the island",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Backmatter Notes 46-56 on p. 153 are indented prose notes matching p0162/p0164 editorial blocks, not bulleted list_items (page_0163.png)."
+    },
+    {
+      "correction_id": "p4-p0127-b0006-margin",
+      "page_number": 127,
+      "block_id": "p0127-b0006",
+      "anchor_text": "d",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "source": "machine",
+      "note": "Right-margin Stephanus 'd' (352d) misclassified as noise (page_0127.png).",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        415,
+        860,
+        440
+      ]
+    },
+    {
+      "correction_id": "p4-p0127-b0007-margin",
+      "page_number": 127,
+      "block_id": "p0127-b0007",
+      "anchor_text": "e",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "source": "machine",
+      "note": "Right-margin Stephanus 'e' (352e) misclassified as noise (page_0127.png).",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        710,
+        860,
+        735
+      ]
+    },
+    {
+      "correction_id": "p4-p0131-b0005-margin",
+      "page_number": 131,
+      "block_id": "p0131-b0005",
+      "anchor_text": "355",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "source": "machine",
+      "note": "Right-margin Stephanus '355' misclassified as scanner_residue (page_0131.png).",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        765,
+        755,
+        825,
+        785
+      ]
+    },
+    {
+      "correction_id": "p4-p0057-b0007-right",
+      "page_number": 57,
+      "block_id": "p0057-b0007",
+      "anchor_text": "d",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "source": "machine",
+      "note": "Recto outer-margin Stephanus marker sits in right margin (page_0057.png).",
+      "replacement_bbox": [
+        800,
+        175,
+        880,
+        200
+      ]
+    },
+    {
+      "correction_id": "p4-p0057-b0008-right",
+      "page_number": 57,
+      "block_id": "p0057-b0008",
+      "anchor_text": "e",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "source": "machine",
+      "note": "Recto outer-margin Stephanus marker sits in right margin (page_0057.png).",
+      "replacement_bbox": [
+        800,
+        400,
+        880,
+        425
+      ]
+    },
+    {
+      "correction_id": "p4-p0057-b0009-right",
+      "page_number": 57,
+      "block_id": "p0057-b0009",
+      "anchor_text": "316",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "source": "machine",
+      "note": "Recto outer-margin Stephanus marker sits in right margin (page_0057.png).",
+      "replacement_bbox": [
+        800,
+        755,
+        880,
+        780
+      ]
+    },
+    {
+      "correction_id": "p4-p0135-b0004-right",
+      "page_number": 135,
+      "block_id": "p0135-b0004",
+      "anchor_text": "d",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "source": "machine",
+      "note": "Recto outer-margin Stephanus marker sits in right margin (page_0135.png).",
+      "replacement_bbox": [
+        800,
+        145,
+        880,
+        170
+      ]
+    },
+    {
+      "correction_id": "p4-p0135-b0005-right",
+      "page_number": 135,
+      "block_id": "p0135-b0005",
+      "anchor_text": "e",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "source": "machine",
+      "note": "Recto outer-margin Stephanus marker sits in right margin (page_0135.png).",
+      "replacement_bbox": [
+        800,
+        400,
+        880,
+        425
+      ]
+    },
+    {
+      "correction_id": "p4-p0135-b0006-right",
+      "page_number": 135,
+      "block_id": "p0135-b0006",
+      "anchor_text": "357",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "source": "machine",
+      "note": "Recto outer-margin Stephanus marker sits in right margin (page_0135.png).",
+      "replacement_bbox": [
+        800,
+        550,
+        880,
+        575
+      ]
+    },
+    {
+      "correction_id": "p4-p0043-b0004-s1-recto-bbox",
+      "page_number": 43,
+      "block_id": "p0043-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        250,
+        880,
+        275
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0043-b0004-s1 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0043-b0004-s2-recto-bbox",
+      "page_number": 43,
+      "block_id": "p0043-b0004-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        520,
+        880,
+        545
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0043-b0004-s2 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0059-b0003-s1-recto-bbox",
+      "page_number": 59,
+      "block_id": "p0059-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        250,
+        880,
+        275
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0059-b0003-s1 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0059-b0005-s1-recto-bbox",
+      "page_number": 59,
+      "block_id": "p0059-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        550,
+        880,
+        575
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0059-b0005-s1 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0059-b0005-s2-recto-bbox",
+      "page_number": 59,
+      "block_id": "p0059-b0005-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        750,
+        880,
+        775
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0059-b0005-s2 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0141-b0003-s1-recto-bbox",
+      "page_number": 141,
+      "block_id": "p0141-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        250,
+        880,
+        275
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0141-b0003-s1 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0141-b0004-s1-recto-bbox",
+      "page_number": 141,
+      "block_id": "p0141-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        500,
+        880,
+        525
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0141-b0004-s1 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0141-b0005-s1-recto-bbox",
+      "page_number": 141,
+      "block_id": "p0141-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        750,
+        880,
+        775
+      ],
+      "source": "machine",
+      "note": "Set right-margin bbox on split recto Stephanus note p0141-b0005-s1 so Web/EPUB floats right."
+    },
+    {
+      "correction_id": "p4-p0073-b0007-split",
+      "page_number": 73,
+      "block_id": "p0073-b0007",
+      "anchor_text": "e",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0073-b0007-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0073-b0007-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "325"
+        }
+      ],
+      "source": "machine",
+      "note": "Split two distinct right-margin Stephanus markers 'e' and '325' on page_0073.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0028-b0004",
+      "page_number": 28,
+      "block_id": "p0028-b0004",
+      "anchor_text": "360 Plato to Dionysius, Tyrant of Syracuse, Prosperity.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0028-b0004-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "360"
+        },
+        {
+          "block_id": "p0028-b0004-s2",
+          "type": "salutation",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Plato to Dionysius, Tyrant of Syracuse, Prosperity."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['360'] verified on page_0028.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0028-b0005",
+      "page_number": 28,
+      "block_id": "p0028-b0005",
+      "anchor_text": "Be this my introduction and at the same time a token for you that the letter is from me.1 Once when ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0028-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0028-b0005-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0028-b0005-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Be this my introduction and at the same time a token for you that the letter is from me.<fnref>1</fnref> Once when you were entertaining the young men of Locri, you occupied a couch a good way from mine. You then rose and came to me with words of greeting that were excellent. I thought so at least and my neighbour at table too, who thereupon—he was one of the cultured circle—put the question: ‘I suppose, Dionysius, Plato is a great help to you in your studies?’ You replied: ‘In much else too, for from the moment that I sent for him, the very fact that I had so sent was at once helpful to me.’ Here then is something that we must keep alive. We must see to it that we continue to be more and more helpful to each other. So I am doing my part now to effect this by sending you herewith some Pythagorean treatises and some classifications.<fnref>2</fnref> I am also sending you a man, as we agreed at the time, who will perhaps be useful to you and Archytas—that is, if Archytas has come to Syracuse.<fnref>3</fnref> His name is Helicon; he is a native of Cyzicus, a pupil of Eudoxus and well versed in all his teaching. He has also studied under a pupil of Isocrates and under Polyxenus, an associate of"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0028.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0056-b0004",
+      "page_number": 56,
+      "block_id": "p0056-b0004",
+      "anchor_text": "315 Plato to Dionysius, Joy.1",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0056-b0004-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "315"
+        },
+        {
+          "block_id": "p0056-b0004-s2",
+          "type": "salutation",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Plato to Dionysius, Joy.<fnref>1</fnref>"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['315'] verified on page_0056.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0056-b0006",
+      "page_number": 56,
+      "block_id": "p0056-b0006",
+      "anchor_text": "b Is it the best form of salutation to wish you 'joy' as I have, or would it be better, if I were to",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0056-b0006-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0056-b0006-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0056-b0006-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Is it the best form of salutation to wish you 'joy' as I have, or would it be better, if I were to follow my usual custom and bid you 'do well'? That is the salutation that I use when I write to my friends. You of course descended to flattery and addressed even the god at Delphi in these very terms—such is the report of those who were in attendance at the time—and wrote, they say: 'Joy to you; keep ever the pleasant life of a tyrant.'<fnref>2</fnref> I, though, would not even bid a human being, much less a god, to enjoy himself. Any such injunction to a god would run counter to nature, for the divine dwells afar from the sphere of pleasure and pain. I would avoid such a greeting to a human being, moreover, because in most cases pleasure and pain work harm and produce in the soul dullness and forgetfulness and folly and lawlessness. So much in regard to the salutation. When you read this, take it any way you like."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0056.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0071-b0006",
+      "page_number": 71,
+      "block_id": "p0071-b0006",
+      "anchor_text": "Plato to the Friends and Companions of Dion, Prosperity. 323 e",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0071-b0006-s1",
+          "type": "salutation",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Plato to the Friends and Companions of Dion, Prosperity."
+        },
+        {
+          "block_id": "p0071-b0006-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "323 e"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['323 e'] verified on page_0071.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0071-b0006-s2-bbox",
+      "page_number": 71,
+      "block_id": "p0071-b0006-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0071-b0006-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0075-b0003",
+      "page_number": 75,
+      "block_id": "p0075-b0003",
+      "anchor_text": "ness for a public career, as I gazed upon the whirlpool e of public life and saw the incessant movem",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0075-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0075-b0003-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "326"
+        },
+        {
+          "block_id": "p0075-b0003-s3",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0075-b0003-s4",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "ness for a public career, as I gazed upon the whirlpool of public life and saw the incessant movement of shifting currents, at last felt dizzy, and, while I did not cease to consider means of improving this particular situation and indeed of reforming the whole constitution, yet, in regard to action, I kept waiting for favourable moments, and finally saw clearly in regard to all states now existing that without exception their system of government is bad. Their constitutions are almost beyond redemption except through some miraculous plan accompanied by good luck. Hence I was forced to say in praise of the correct philosophy that it affords a vantage-point from which we can discern in all cases what is just for communities and for individuals; and that accordingly the human race will not see better days until either the stock of those who rightly and genuinely follow philosophy acquire political authority, or else the class who have political control be led by some dispensation of providence to become real philosophers.<fnref>10</fnref>"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e', '326', 'b'] verified on page_0075.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0075-b0003-s1-bbox",
+      "page_number": 75,
+      "block_id": "p0075-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0075-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0075-b0003-s2-bbox",
+      "page_number": 75,
+      "block_id": "p0075-b0003-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0075-b0003-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0075-b0003-s3-bbox",
+      "page_number": 75,
+      "block_id": "p0075-b0003-s3",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        500,
+        880,
+        525
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0075-b0003-s3."
+    },
+    {
+      "correction_id": "p4-stephanus-p0075-b0005",
+      "page_number": 75,
+      "block_id": "p0075-b0005",
+      "anchor_text": "This conviction I held when I reached Italy and Sicily on my first visit. Upon my arrival, moreover,",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0075-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0075-b0005-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "This conviction I held when I reached Italy and Sicily on my first visit. Upon my arrival, moreover, I found myself utterly at odds with the sort of life that is there termed a happy one, a life taken up with Italian and Syracusan banquets, an existence that consists in filling oneself up twice a day, never sleeping alone at night, and indulging in all the practices attendant on that way of living.<fnref>11</fnref> In such an environment no man"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0075.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0075-b0005-s1-bbox",
+      "page_number": 75,
+      "block_id": "p0075-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0075-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0087-b0005",
+      "page_number": 87,
+      "block_id": "p0087-b0005",
+      "anchor_text": "So Dion and I gave Dionysius this advice. Since he had been treated by his father as he had, and so ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0087-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0087-b0005-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0087-b0005-s3",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "333"
+        },
+        {
+          "block_id": "p0087-b0005-s4",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "So Dion and I gave Dionysius this advice. Since he had been treated by his father as he had, and so had had no experience of education or of suitable instruction, he must in the first place [regulate his daily life]; then when he had thus made a start, he must win to friendship with himself and to moral harmony others from among his kinsmen and companions; but especially must he become such a one himself, for in this quality he had shown himself remarkably deficient. We did not put it so plainly—that was not safe—but we veiled our meaning and constantly argued that anyone who takes this course will be prosperous himself and will cause the people whom he rules to prosper; and that on the other hand any other course will have just the opposite result. When he had progressed in the way we mapped out, and had developed in himself an intelligent and constant character, he might recolonize the deserted cities of Sicily and so unite them by laws and institutions that they would be a resource to him and to each other for meeting the attacks of the barbarians. Thus he would not merely double the size of the empire he had inherited, but would really multiply it many times. For if this plan were realized, he might"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d', 'e', '333'] verified on page_0087.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0087-b0005-s1-bbox",
+      "page_number": 87,
+      "block_id": "p0087-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0087-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0087-b0005-s2-bbox",
+      "page_number": 87,
+      "block_id": "p0087-b0005-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0087-b0005-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0087-b0005-s3-bbox",
+      "page_number": 87,
+      "block_id": "p0087-b0005-s3",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        500,
+        880,
+        525
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0087-b0005-s3."
+    },
+    {
+      "correction_id": "p4-stephanus-p0093-b0003",
+      "page_number": 93,
+      "block_id": "p0093-b0003",
+      "anchor_text": "and trained in righteous habits under the control of holy men. In preventing this Dionysius inflicte",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0093-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0093-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "and trained in righteous habits under the control of holy men. In preventing this Dionysius inflicted an injury in comparison with which I count the others slight indeed."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0093.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0093-b0003-s1-bbox",
+      "page_number": 93,
+      "block_id": "p0093-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0093-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0093-b0004",
+      "page_number": 93,
+      "block_id": "p0093-b0004",
+      "anchor_text": "The slayer of Dion does not know that his action has had the same result as that of Dionysius. I am ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0093-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "336"
+        },
+        {
+          "block_id": "p0093-b0004-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0093-b0004-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "The slayer of Dion does not know that his action has had the same result as that of Dionysius. I am certain, as far as a man can express himself confidently in the case of a man, that if Dion had come into power, he would never have adopted any other form of government than the following. In the first place, after he had brought cheer to Syracuse, his native city, by putting an end to her slavery, and had established the forms of freedom, thereupon he would by all means have brought the citizens under discipline by instituting an appropriate and ideal system of laws. After that he would have been eager to carry out the settlement of all Sicily and its liberation from the barbarians, driving out some of them and subduing the rest more easily than Hiero did. Moreover, if these results had been brought about by a man who was just, courageous, sober, and a student of philosophy, the public would have adopted the same opinion about virtue as, in case Dionysius had been won over, would among practically all mankind have brought deliverance by its spread."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['336', 'b'] verified on page_0093.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0093-b0004-s1-bbox",
+      "page_number": 93,
+      "block_id": "p0093-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0093-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0093-b0004-s2-bbox",
+      "page_number": 93,
+      "block_id": "p0093-b0004-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0093-b0004-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0107-b0004",
+      "page_number": 107,
+      "block_id": "p0107-b0004",
+      "anchor_text": "Again, however, the meaning of what has just been said must be explained. Every circle that is drawn",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0107-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0107-b0004-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0107-b0004-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Again, however, the meaning of what has just been said must be explained. Every circle that is drawn or turned on a lathe in actual operations, abounds in the opposite of the fifth entity, for it everywhere touches the straight,<fnref>46</fnref> while the real circle, I maintain, contains in itself neither much nor little of the opposite character. Names, I maintain, are in no case stable. Nothing prevents the things that are now called round from being called straight and the straight round; and those who have transposed the names and use them in the opposite way will find them no less stable than they are now. The same thing for that matter is true of a description, since it consists of nouns and of verbal expressions, so that in a description there is nowhere any sure ground that is sure enough. One might, however, speak for ever about the inaccurate character of each of the four! The important thing is that, as I said a little earlier, there are two things, the essential reality and the particular quality; and when the mind is in quest of knowledge not of the particular but of the essential, each of the four confronts the mind with the unsought (particular), whether in verbal or in bodily form. Each of the four makes the reality that is expressed in words or illustrated in objects liable to easy refutation by the evidence of the senses. The result of this is to make practically every man a prey to complete perplexity and uncertainty."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0107.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0107-b0004-s1-bbox",
+      "page_number": 107,
+      "block_id": "p0107-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0107-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0107-b0004-s2-bbox",
+      "page_number": 107,
+      "block_id": "p0107-b0004-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0107-b0004-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0109-b0003",
+      "page_number": 109,
+      "block_id": "p0109-b0003",
+      "anchor_text": "though in the study of other matters they may be both intelligent and retentive,—all those too who h",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0109-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0109-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "though in the study of other matters they may be both intelligent and retentive,—all those too who have affinity but are stupid and unretentive,—such will never any of them attain to an understanding of the most complete truth in regard to moral concepts. The study of virtue and vice <fnref>49</fnref> must be accompanied by an inquiry into what is false and true of existence in general and must be carried on by constant practice throughout a long period, as I said in the beginning. Hardly after practising detailed comparisons of names and definitions and visual and other sense-perceptions, after scrutinizing them in benevolent disputation by the use of question and answer without jealousy, at last in a flash understanding of each blazes up, and the mind, as it exerts all its powers to the limit of human capacity, is flooded with light."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b'] verified on page_0109.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0109-b0003-s1-bbox",
+      "page_number": 109,
+      "block_id": "p0109-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0109-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0109-b0004",
+      "page_number": 109,
+      "block_id": "p0109-b0004",
+      "anchor_text": "For this reason no serious man will ever think of c writing 50 about serious realities for the gener",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0109-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0109-b0004-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0109-b0004-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "For this reason no serious man will ever think of writing <fnref>50</fnref> about serious realities for the general public so as to make them a prey to envy and perplexity. In a word, it is an inevitable conclusion from this that when anyone sees anywhere the written work of anyone, whether that of a lawgiver in his laws or whatever it may be in some other form, the subject treated cannot have been his most serious concern,—that is, if he is himself a serious man. His most serious interests have their abode somewhere in the noblest region of the field of his activity. If, however, he really was seriously concerned with these matters and put them in writing, ‘then surely’ not the gods, but mortals ‘have utterly blasted his wits’.<fnref>51</fnref>"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c', 'd'] verified on page_0109.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0109-b0004-s1-bbox",
+      "page_number": 109,
+      "block_id": "p0109-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0109-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0109-b0004-s2-bbox",
+      "page_number": 109,
+      "block_id": "p0109-b0004-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0109-b0004-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0126-b0005",
+      "page_number": 126,
+      "block_id": "p0126-b0005",
+      "anchor_text": "352 b Plato to the Friends and Companions of Dion, Prosperity.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0126-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "352 b"
+        },
+        {
+          "block_id": "p0126-b0005-s2",
+          "type": "salutation",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Plato to the Friends and Companions of Dion, Prosperity."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['352 b'] verified on page_0126.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0126-b0007",
+      "page_number": 126,
+      "block_id": "p0126-b0007",
+      "anchor_text": "I will try to describe to you as well as I can the policy that you must adopt if genuine prosperity ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0126-b0007-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0126-b0007-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "I will try to describe to you as well as I can the policy that you must adopt if genuine prosperity is to be yours. It is my hope that the counsel I give will be advantageous not only to you, though of course to you especially, but also in the second place to all at Syracuse, and in the third place to your enemies and foes, with the exception of any who have perpetrated impious crimes. Such deeds are past redeeming; such stains"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0126.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0137-b0005",
+      "page_number": 137,
+      "block_id": "p0137-b0005",
+      "anchor_text": "Plato to Hermias and Erastus and Coriscus, Prosperity. 322 c",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0137-b0005-s1",
+          "type": "salutation",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Plato to Hermias and Erastus and Coriscus, Prosperity."
+        },
+        {
+          "block_id": "p0137-b0005-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "322 c"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['322 c'] verified on page_0137.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0137-b0005-s2-bbox",
+      "page_number": 137,
+      "block_id": "p0137-b0005-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0137-b0005-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0142-b0006",
+      "page_number": 142,
+      "block_id": "p0142-b0006",
+      "anchor_text": "b Farewell and know how great a loss you have suffered in me, in order that you may treat the others",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0142-b0006-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0142-b0006-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Farewell and know how great a loss you have suffered in me, in order that you may treat the others better."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b'] verified on page_0142.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0146-b0004",
+      "page_number": 146,
+      "block_id": "p0146-b0004",
+      "anchor_text": "357 d Plato to Archytas of Tarentum, Prosperity.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0146-b0004-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "357 d"
+        },
+        {
+          "block_id": "p0146-b0004-s2",
+          "type": "salutation",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Plato to Archytas of Tarentum, Prosperity."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['357 d'] verified on page_0146.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0146-b0005",
+      "page_number": 146,
+      "block_id": "p0146-b0005",
+      "anchor_text": "e Archippus and Philonides and the rest have arrived with the letter which you gave them and with ne",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0146-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0146-b0005-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Archippus and Philonides and the rest have arrived with the letter which you gave them and with news of you. They carried through the business with the city without difficulty. In fact it was not in the least troublesome. They also described your position to us, saying that you are rather vexed that you cannot get released from public business. The fact that attending to one’s own affairs is pleasantest in life, especially if"
+        },
+        {
+          "block_id": "p0146-b0005-s3",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "358"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e', '358'] verified on page_0146.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0029-b0003",
+      "page_number": 29,
+      "block_id": "p0029-b0003",
+      "anchor_text": "Bryson. With all this he has the quality rarely combined with this of possessing social grace and he",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0029-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0029-b0003-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0029-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Bryson. With all this he has the quality rarely combined with this of possessing social grace and he seems not to be ill-natured. In fact he would impress one rather as being full of fun and good-natured. I say this, however, with misgivings; because I am expressing an opinion about a man, and man, while no mean animal, is a changeable one, with a very few exceptions in a few matters.<fnref>4</fnref> For even in his case my caution and mistrust led me to make investigations, meeting him personally and inquiring of his fellow-citizens, and no one said anything against the man. But be cautious and test him yourself. By all means, however, if you have the least bit of time for it, take lessons of him, in addition to the rest of your philosophic training. If that is impossible, have someone else thoroughly instructed, so that, when you have time to study, you may do so and not only benefit yourself but add to your reputation; and so I shall go on being constantly helpful to you.<fnref>5</fnref> So much for these matters."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d', 'e'] verified on page_0029.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0029-b0003-s1-bbox",
+      "page_number": 29,
+      "block_id": "p0029-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0029-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0029-b0003-s2-bbox",
+      "page_number": 29,
+      "block_id": "p0029-b0003-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0029-b0003-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0029-b0004",
+      "page_number": 29,
+      "block_id": "p0029-b0004",
+      "anchor_text": "As for the things you wrote to me to send you, I have had the Apollo 6 done and Leptines is bringing",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0029-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "361"
+        },
+        {
+          "block_id": "p0029-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "As for the things you wrote to me to send you, I have had the Apollo <fnref>6</fnref> done and Leptines is bringing it. It is the work of an excellent young craftsman named Leochares. He had in his workshop another work that I thought very fine, so I bought it as a present for your wife <fnref>7</fnref> because her care of me in health and in illness was honourable both to you and to me. Give it to her, then, unless you decide otherwise. I am also sending twelve jars of sweet wine for the children and two of honey. We arrived too late to store up figs, and the myrtle-berries that were put in store spoiled."
+        },
+        {
+          "block_id": "p0029-b0004-s3",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['361', 'b'] verified on page_0029.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0029-b0004-s1-bbox",
+      "page_number": 29,
+      "block_id": "p0029-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0029-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0029-b0004-s3-bbox",
+      "page_number": 29,
+      "block_id": "p0029-b0004-s3",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0029-b0004-s3."
+    },
+    {
+      "correction_id": "p4-stephanus-p0030-b0003",
+      "page_number": 30,
+      "block_id": "p0030-b0003",
+      "anchor_text": "The money for these purposes—that is, to buy these articles and to pay some taxes due to the city—I ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0030-b0003-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0030-b0003-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "The money for these purposes—that is, to buy these articles and to pay some taxes due to the city—I took from Leptines, giving him an explanation that I thought as creditable to us as any and one that I could give without falsehood, namely that it was my money that I spent on the Leucadian ship, amounting to about sixteen minas.<fnref>9</fnref> This sum then I took and used for my own purposes and for these things that I have dispatched to you."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0030.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0030-b0005",
+      "page_number": 30,
+      "block_id": "p0030-b0005",
+      "anchor_text": "Well, my present circumstances are as follows. There are four daughters living of those nieces of mi",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0030-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0030-b0005-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Well, my present circumstances are as follows. There are four daughters living of those nieces of mine,<fnref>10</fnref> on the occasion of whose death I refused to wear a wreath, though you urged me to. One of them is now of an age to marry, one eight years old, one a little more than three years, and one not yet a year old. Dowries must be provided by me and my friends for any of these that I may live to see married. Those I don't live to see married may look to themselves; and those whose fathers get to be richer than I, I need not provide for. At present I am in easier circumstances than any of them, and it"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0030.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0044-b0002",
+      "page_number": 44,
+      "block_id": "p0044-b0002",
+      "anchor_text": "going to other teachers and by considering my views in comparison with theirs, as well as by themsel",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0044-b0002-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0044-b0002-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "going to other teachers and by considering my views in comparison with theirs, as well as by themselves, this time, if your examination is genuine, these principles will grow to be a part of you, and you will be their friend as well as mine."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0044.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0044-b0004",
+      "page_number": 44,
+      "block_id": "p0044-b0004",
+      "anchor_text": "Now how are these things, together with all that I have mentioned, to come to pass? On the present o",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0044-b0004-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0044-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Now how are these things, together with all that I have mentioned, to come to pass? On the present occasion you did right to send Archedemus; and in future, after he has returned and has reported my message, you will perhaps again be overtaken by other difficulties. You will accordingly send Archedemus to me again, if you are well advised, and he will come back to you with fresh wares. If you do this two or three times and test adequately what I send, I shall be surprised if the points about which you are now in difficulty do not assume a very different aspect. Take this course then with all confidence, for never will you order nor Archedemus carry finer wares or any more acceptable to the gods than these."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0044.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0045-b0003",
+      "page_number": 45,
+      "block_id": "p0045-b0003",
+      "anchor_text": "freed from all alloy. Let me tell you, however, the surprising thing about it. There are men, and a ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0045-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0045-b0003-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0045-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "freed from all alloy. Let me tell you, however, the surprising thing about it. There are men, and a good many of them too, who have intelligence and memory and the ability to judge a doctrine after examining it by every possible test, who are now old men and have been receiving instruction not less than thirty <fnref>13</fnref> years, who have just reached the point of saying that what formerly they thought most uncertain, now appears to them quite certain and evident; while what seemed most certain then, appears now uncertain. Consider these facts and take care lest you some time come to repent of having now unwisely disclosed the doctrine. It is a very great safeguard to learn by heart instead of writing. It is impossible for what is written not to be disclosed. That is the reason why I have never written anything about these things, and why there is not and will not be any written work of Plato's own.<fnref>14</fnref> What are now called his are the work of a Socrates grown beautiful and young. Farewell and believe. Read this letter now at once many times and burn it. So much for these matters."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0045.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0045-b0003-s1-bbox",
+      "page_number": 45,
+      "block_id": "p0045-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0045-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0045-b0003-s2-bbox",
+      "page_number": 45,
+      "block_id": "p0045-b0003-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0045-b0003-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0045-b0005",
+      "page_number": 45,
+      "block_id": "p0045-b0005",
+      "anchor_text": "You were surprised that I should send Polyxenus to you. For my part I have long been saying and say ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0045-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0045-b0005-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "You were surprised that I should send Polyxenus to you. For my part I have long been saying and say now the same thing about Lycophron and the others who are with you, that you altogether surpass them in talent for discussion and in logical method.<fnref>15</fnref> None of them submits to confutation voluntarily, as some suppose, but"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0045.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0045-b0005-s1-bbox",
+      "page_number": 45,
+      "block_id": "p0045-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0045-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0049-b0003",
+      "page_number": 49,
+      "block_id": "p0049-b0003",
+      "anchor_text": "at such moments there appeared some man well-born and well-bred who exercised great authority.7 Unti",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0049-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0049-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "at such moments there appeared some man well-born and well-bred who exercised great authority.<fnref>7</fnref> Until then you must and should take a great interest in the question, but must nevertheless accept my statement of the case and not be so foolish as to suppose that you can achieve <fnref>8</fnref> anything off-hand. Good fortune be yours."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0049.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0049-b0003-s1-bbox",
+      "page_number": 49,
+      "block_id": "p0049-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0049-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0051-b0007",
+      "page_number": 51,
+      "block_id": "p0051-b0007",
+      "anchor_text": "I suppose it has been plain all along that I am heartily interested in the achievements that have be",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0051-b0007-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0051-b0007-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "I suppose it has been plain all along that I am heartily interested in the achievements that have been brought to pass. It must also have been plain that I was very eager to see them brought to final completion, as much as anything because I am ambitious for the success of the noble cause. I think it right that those who are in reality good men, and who act accordingly, should obtain the renown that they deserve. At the moment certainly the situation, please God, is excellent; the great struggle, however, lies before us; for, though it might seem to belong to certain others as well as to you to"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b'] verified on page_0051.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0051-b0007-s1-bbox",
+      "page_number": 51,
+      "block_id": "p0051-b0007-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0051-b0007-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0058-b0005",
+      "page_number": 58,
+      "block_id": "p0058-b0005",
+      "anchor_text": "Be that as it may, I have no need, as I said just now, of any fresh calumnies aimed at making me unp",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0058-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0058-b0005-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0058-b0005-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Be that as it may, I have no need, as I said just now, of any fresh calumnies aimed at making me unpopular with the Syracusans and any others who believe your statements. Rather indeed I need a defence to meet both the earlier calumny and the present one that, coming after the other, is having a greater and more formidable effect. Since there are two charges, my defence must be twofold. I must prove in the first place that I rightly avoided taking any part with you in the administration of the city; and in the second place that I was not the one to give you any such advice or to interfere in any such manner as you say. It is not true that when you were going to plant settlers in Greek cities, I blocked your way. Let me then explain first the origin of the charge that I mentioned first."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0058.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0062-b0003",
+      "page_number": 62,
+      "block_id": "p0062-b0003",
+      "anchor_text": "There are many promises I might mention that you made and failed to keep in any way, but because the",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0062-b0003-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0062-b0003-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0062-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "There are many promises I might mention that you made and failed to keep in any way, but because they were so numerous, I must cut short my account. Accordingly, when you had sold all the property without Dion's consent, after promising not to do so unless he did consent, then, Sir Marvellous, you added the finishing touch to all your promises in the most wanton fashion. You hit upon a scheme neither noble nor brilliant nor honest nor advantageous, namely, to frighten me off, while I was supposedly ignorant of what was going on, in order that I might not even ask for the dispatch of the money. When you had driven Heracleides into exile—unjustly, it seemed to the Syracusans and to me—then, because I joined Theodotes and Eurybius in pleading with you to rescind the order, you, finding here a good enough excuse, said that it had long been clear that I cared nothing for you and thought only of Dion and Dion's friends and connexions, and that now, when Theodotes and Heracleides, who were friends of Dion, were under accusation, I was leaving no stone unturned to prevent their meeting with their deserts."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0062.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0062-b0005",
+      "page_number": 62,
+      "block_id": "p0062-b0005",
+      "anchor_text": "So much for our political partnership. If you have detected any other aversion to you on my part, yo",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0062-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0062-b0005-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "So much for our political partnership. If you have detected any other aversion to you on my part, you are right in thinking that it all came about in this way."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0062.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0065-b0003",
+      "page_number": 65,
+      "block_id": "p0065-b0003",
+      "anchor_text": "of these plans would have been the best thing for you, for the Syracusans, and for all the other Sic",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0065-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0065-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "of these plans would have been the best thing for you, for the Syracusans, and for all the other Sicilian Greeks. Well, sir, if you deny saying what you said, I have my requital. If you admit it, you will thereupon conclude that Stesichorus was wise, imitate his recantation,<fnref>10</fnref> and shift your position from the false to the true story."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0065.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0065-b0003-s1-bbox",
+      "page_number": 65,
+      "block_id": "p0065-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0065-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0074-b0003",
+      "page_number": 74,
+      "block_id": "p0074-b0003",
+      "anchor_text": "politics. To be sure, in those days too, full of disturbance as they were, there were many things oc",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0074-b0003-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0074-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "politics. To be sure, in those days too, full of disturbance as they were, there were many things occurring to cause offence, nor is it surprising that in time of revolution men in some cases took undue revenge on their enemies. Yet for all that the restored exiles displayed great moderation. As it chanced,<fnref>9</fnref> however, some of those in control brought against this associate of mine, Socrates, whom I have mentioned, a most sacrilegious charge, which he least of all men deserved. They put him on trial for impiety and the people condemned and put to death the man who had refused to take part in the wicked arrest of one of their friends, whose exile had coincided with their own exile and misfortunes."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0074.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0074-b0005",
+      "page_number": 74,
+      "block_id": "p0074-b0005",
+      "anchor_text": "Now as I considered these matters, as well as the sort of men who were active in politics, and the l",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0074-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0074-b0005-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Now as I considered these matters, as well as the sort of men who were active in politics, and the laws and the customs, the more I examined them and the more I advanced in years, the harder it appeared to me to administer the government correctly. For one thing nothing could be done without friends and loyal companions; and such men were not easy to find ready at hand, since our city was no longer administered according to the standards and practices of our fathers. Neither could such men be created afresh with any facility. Furthermore the written law and the customs were being corrupted at an astounding rate. The result was that I, who had at first been full of eager-"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0074.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0083-b0005",
+      "page_number": 83,
+      "block_id": "p0083-b0005",
+      "anchor_text": "Now the time I devoted to my first visit to Sicily and to my stay there was the result of all these ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0083-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0083-b0005-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Now the time I devoted to my first visit to Sicily and to my stay there was the result of all these causes. Afterwards I left home and visited Sicily once more at the urgent invitation of Dionysius. I must explain later why I went the second time and that all I did was reasonable and right, for the benefit of those who inquire what I hoped to gain by going. First, however, in order to avoid the mistake of dealing with secondary matters as if they were of primary importance, I must advise you as to your proper conduct in view of recent events. Here is my message.<fnref>20</fnref>"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0083.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0083-b0005-s1-bbox",
+      "page_number": 83,
+      "block_id": "p0083-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0083-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0083-b0007",
+      "page_number": 83,
+      "block_id": "p0083-b0007",
+      "anchor_text": "One who advises a sick man living in a way to injure his health, must first effect a reform in his w",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0083-b0007-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0083-b0007-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "One who advises a sick man living in a way to injure his health, must first effect a reform in his way of living, must he not?<fnref>21</fnref> And if the patient consents to such a reform, then he may admonish him on other points? If, however, the patient refuses, in my opinion it would be the act of a real man and a good physician to keep clear of advising such a man; the act of a poltroon and a quack on the other hand to advise him further on"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0083.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0083-b0007-s1-bbox",
+      "page_number": 83,
+      "block_id": "p0083-b0007-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0083-b0007-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0085-b0003",
+      "page_number": 85,
+      "block_id": "p0085-b0003",
+      "anchor_text": "advice I give him, to such a man I do not go self-invited with advice. Constraint I will not use, ev",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0085-b0003-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0085-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "advice I give him, to such a man I do not go self-invited with advice. Constraint I will not use, even though it be my own son. A slave I would advise and constrain too, if he refused to obey. Father or mother I think it sinful to constrain, unless they are suffering from mental derangement. As long as they are leading a consistent life that suits them, though it does not me, I would neither estrange them by useless admonitions, nor on the other hand would I play the subservient flatterer and provide them means to satisfy desires that I myself had rather die than be addicted to. The same policy should also be a rule of life for the wise man in dealing with his city. If he thinks that the constitution of his city is imperfect, he should say so, unless such action will either be useless or will lead to his own death; but he must not apply force to his fatherland by revolutionary methods. When it is impossible to make the constitution perfect except by sentencing men to exile and death, he must refrain from action and pray for the best for himself and for his city."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c', 'd'] verified on page_0085.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0085-b0003-s1-bbox",
+      "page_number": 85,
+      "block_id": "p0085-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0085-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0085-b0003-s2-bbox",
+      "page_number": 85,
+      "block_id": "p0085-b0003-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0085-b0003-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0085-b0005",
+      "page_number": 85,
+      "block_id": "p0085-b0005",
+      "anchor_text": "In this same fashion I will advise you, just as Dion and I used to advise Dionysius. We advised him,",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0085-b0005-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "In this same fashion I will advise you, just as Dion and I used to advise Dionysius. We advised him, in the first place, to lead the sort of life day by day that would be most conducive to self-control and would enable him to win loyal friends and companions. Thus he would avoid the plight of his father, who, when he had come into possession of many large cities of Sicily"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0085.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0085-b0005-s1-bbox",
+      "page_number": 85,
+      "block_id": "p0085-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0085-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0088-b0004",
+      "page_number": 88,
+      "block_id": "p0088-b0004",
+      "anchor_text": "To complete the story of the great events that happened in a brief space, Dion returned from the Pel",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0088-b0004-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0088-b0004-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0088-b0004-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "To complete the story of the great events that happened in a brief space, Dion returned from the Peloponnesus and from Athens and gave Dionysius a practical lesson,<fnref>27</fnref> When, however, he had twice freed their city and restored it to them, the Syracusans then reacted toward Dion in exactly the same way as Dionysius had. For when Dion undertook to educate him and train him, that he might become a king worthy of his office, and planned on such terms to be his ally throughout life, Dionysius hearkened to the calumniators who declared that everything that Dion did at that time was part of a plot against the government. His plan, they said, was that Dionysius, when his intelligence had yielded to the spell of education, should lose interest in the government and should put it in Dion’s hands. Dion would then usurp the throne, and expel him from his domain by fraud. Such reports carried the day then; and so they did again a second time, when circulated among the Syracusans; and most"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0088.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0091-b0004",
+      "page_number": 91,
+      "block_id": "p0091-b0004",
+      "anchor_text": "Be guided also by the example of Dionysius and Dion, for of those two the one who would not be convi",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0091-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0091-b0004-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Be guided also by the example of Dionysius and Dion, for of those two the one who would not be convinced is now leading an ignoble life,<fnref>32</fnref> while he that was convinced has met a noble death; for when a man makes the highest ideals his aim for himself and for his city and accepts the consequences, in his fate there is nothing amiss or ignoble. None of us are born immortal, nor would being so bring happiness, as most people think. Nothing good or evil worth considering befalls that which has no soul. Only to a soul either in the body or separated from it can good or evil occur. We must at all times give our unfeigned assent to the ancient and holy doctrines which warn us that our souls are immortal, that they are judged, and that they suffer the severest punishments after our separation from the body. Hence we must also hold it a lesser evil to be victims of great wrongs and crimes than to be doers of them. The man who crams his money-bags while his soul starves does not listen to these doctrines, or, if he does, he laughs them to scorn, as he supposes, and on every side ruthlessly snatches like a beast whatever he"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0091.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0091-b0004-s1-bbox",
+      "page_number": 91,
+      "block_id": "p0091-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0091-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0101-b0006",
+      "page_number": 101,
+      "block_id": "p0101-b0006",
+      "anchor_text": "When I had arrived, I thought I ought first to put it to the proof whether Dionysius was really all ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0101-b0006-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0101-b0006-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0101-b0006-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "When I had arrived, I thought I ought first to put it to the proof whether Dionysius was really all on fire with philosophy or whether the frequent reports that had come to Athens to that effect amounted to nothing. Now there is an experimental method for determining the truth in such cases that, far from being vulgar, is truly appropriate to despots, especially those stuffed with second-hand opinions; which I perceived, as soon as I arrived, was very much the case with Dionysius. One must point out to such men that the whole plan is possible and explain what preliminary steps and how much hard work it will require; for the hearer, if he is genuinely devoted to philosophy and is a man of God with a natural affinity and fitness for the work, sees in the course marked out a path of enchantment, which he must at once strain every nerve to follow, or die in the attempt. Thereupon he braces himself and his guide"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0101.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0101-b0006-s1-bbox",
+      "page_number": 101,
+      "block_id": "p0101-b0006-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0101-b0006-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0101-b0006-s2-bbox",
+      "page_number": 101,
+      "block_id": "p0101-b0006-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0101-b0006-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0103-b0005",
+      "page_number": 103,
+      "block_id": "p0103-b0005",
+      "anchor_text": "The instruction that I gave to Dionysius was accordingly given with this object in view. I certainly",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0103-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0103-b0005-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "The instruction that I gave to Dionysius was accordingly given with this object in view. I certainly did not set forth to him all my doctrines, nor did Dionysius ask me to, for he pretended to know many of the most important points already and to be adequately grounded in them by means of the second-hand interpretations he had got from the others."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b'] verified on page_0103.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0103-b0005-s1-bbox",
+      "page_number": 103,
+      "block_id": "p0103-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0103-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0103-b0007",
+      "page_number": 103,
+      "block_id": "p0103-b0007",
+      "anchor_text": "I hear too that he has since written on the subjects in which I instructed him at that time, as if h",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0103-b0007-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0103-b0007-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "I hear too that he has since written on the subjects in which I instructed him at that time, as if he were composing a handbook of his own which differed entirely from the instruction he received. Of this I know nothing. I do know, however, that some others have written on these same subjects, but who they are they know not themselves.<fnref>42</fnref> One statement at any rate I can make in regard to all who have written or who may write with a claim to knowledge of the subjects to which I devote myself,—no matter how they pretend to have acquired it, whether from my instruction or from others or by their own discovery. Such writers can in my opinion have no real acquaintance"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0103.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0103-b0007-s1-bbox",
+      "page_number": 103,
+      "block_id": "p0103-b0007-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0103-b0007-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0104-b0003",
+      "page_number": 104,
+      "block_id": "p0104-b0003",
+      "anchor_text": "with the subject. I certainly have composed no work in regard to it, nor shall I ever do so in futur",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0104-b0003-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0104-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "with the subject. I certainly have composed no work in regard to it, nor shall I ever do so in future; for there is no way of putting it in words like other studies. Acquaintance with it must come rather after a long period of attendance on instruction in the subject itself and of close companionship, when, suddenly, like a blaze kindled by a leaping spark, it is generated in the soul and at once becomes self-sustaining."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0104.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0104-b0005",
+      "page_number": 104,
+      "block_id": "p0104-b0005",
+      "anchor_text": "Besides, this at any rate I know, that if there were to be a treatise or a lecture on this subject, ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0104-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0104-b0005-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "Besides, this at any rate I know, that if there were to be a treatise or a lecture on this subject, I could do it best. I am also sure for that matter that I should be very sorry to see such a treatise poorly written. If I thought it possible to deal adequately with the subject in a treatise or a lecture for the general public, what finer achievement would there have been in my life than to write a work of great benefit to mankind and to bring the nature of things to light for all men? I do not, however, think the attempt to tell mankind of these matters a good thing, except in the case of some few who are capable of discovering the truth for themselves with a little guidance. In the case of the rest to do so would excite in some an unjustified contempt in a thoroughly offensive fashion; in others certain lofty and vain hopes, as if they had acquired some awesome lore."
+        },
+        {
+          "block_id": "p0104-b0005-s3",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "342"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e', '342'] verified on page_0104.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0105-b0005",
+      "page_number": 105,
+      "block_id": "p0105-b0005",
+      "anchor_text": "For everything that exists there are three classes of objects through which knowledge about it must ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0105-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0105-b0005-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0105-b0005-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "For everything that exists there are three classes of objects through which knowledge about it must come; the knowledge itself is a fourth; and we must put as a fifth entity the actual object of knowledge which is the true reality.<fnref>44</fnref> We have then; first, a name; second, a description; third, an image; and fourth, a knowledge of the object. Take<fnref>45</fnref> a particular case if you want to understand the meaning of what I have just said, then apply the theory to every object in the same way. There is something for instance called a circle, the name of which is the very word I just now uttered. In the second place there is a description of it which is composed of nouns and verbal expressions. For example the description of that which is named round and circumference and circle, would run as follows: the thing which has everywhere equal distances between its extremities and its centre. In the third place there is the class of object which is drawn and erased and turned on the lathe and destroyed—processes which do not affect the real circle to which"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0105.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0105-b0005-s1-bbox",
+      "page_number": 105,
+      "block_id": "p0105-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0105-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0105-b0005-s2-bbox",
+      "page_number": 105,
+      "block_id": "p0105-b0005-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0105-b0005-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0113-b0003",
+      "page_number": 113,
+      "block_id": "p0113-b0003",
+      "anchor_text": "guarantee. You must look to him for your security. Let whatever money he receives be deposited in th",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0113-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0113-b0003-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0113-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "guarantee. You must look to him for your security. Let whatever money he receives be deposited in the Peloponnesus and in Athens with anyone you please, Dion receiving the interest but having no authority to withdraw any of the principal without your consent. I have no great confidence that, if he had the use of this money, he would deal justly with me, for it will amount to a large sum; but I put more trust in you and your friends. See whether you find this offer satisfactory. If you do, stay on these terms another year and next season take this money and depart. I am sure that Dion too will be very grateful to you for your success in making this arrangement on his behalf.’"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c', 'd'] verified on page_0113.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0113-b0003-s1-bbox",
+      "page_number": 113,
+      "block_id": "p0113-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0113-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0113-b0003-s2-bbox",
+      "page_number": 113,
+      "block_id": "p0113-b0003-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0113-b0003-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0113-b0006",
+      "page_number": 113,
+      "block_id": "p0113-b0006",
+      "anchor_text": "Thereupon when I got by myself, I did take counsel in a state of great confusion. The argument, howe",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0113-b0006-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0113-b0006-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "Thereupon when I got by myself, I did take counsel in a state of great confusion. The argument, however, that was most important in guiding my counsel was this: ‘Well now, suppose Dionysius really has no intention of carrying out any of his offers, yet, after I am gone, he may write a plausible letter to Dion and may also instruct a great many of his friends to write similar letters, containing his present proposal to me and asserting that he made the offer, and that I refused to accept it and altogether scorned any dealings with him. In addition to this he may be no longer willing"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0113.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0113-b0006-s1-bbox",
+      "page_number": 113,
+      "block_id": "p0113-b0006-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0113-b0006-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0117-b0003",
+      "page_number": 117,
+      "block_id": "p0117-b0003",
+      "anchor_text": "now again. He may appear in answer to my former summons or in answer to the present one. In any case",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0117-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0117-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "now again. He may appear in answer to my former summons or in answer to the present one. In any case I beg and beseech Dionysius, if anyone finds Heracleides, whether in the country or here in the city, to let no harm befall him except to leave the country until Dionysius decides otherwise. Do you agree to this?’ said he, speaking to Dionysius. ‘I do’, said he, ‘and if he appears at your house he will suffer no harm beyond what you have just mentioned.’"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0117.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0117-b0003-s1-bbox",
+      "page_number": 117,
+      "block_id": "p0117-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0117-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0123-b0003",
+      "page_number": 123,
+      "block_id": "p0123-b0003",
+      "anchor_text": "assuredly he was aware that those who proved his undoing were bad men. The depth, however, of their ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0123-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0123-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "assuredly he was aware that those who proved his undoing were bad men. The depth, however, of their folly and their villainy and their bloodthirstiness he did overlook, and so undone, he lies among the fallen, visiting Sicily with woe untold.<fnref>63</fnref>"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0123.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0123-b0003-s1-bbox",
+      "page_number": 123,
+      "block_id": "p0123-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0123-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0123-b0005",
+      "page_number": 123,
+      "block_id": "p0123-b0005",
+      "anchor_text": "The advice I have to give after this narrative has mostly been given and so no more. I went back to ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0123-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "352"
+        },
+        {
+          "block_id": "p0123-b0005-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "The advice I have to give after this narrative has mostly been given and so no more. I went back to the subject of my second visit to Sicily because the necessity of dealing with it seemed forced upon me by the surprising and paradoxical nature of the events. If anyone after this account finds the events less paradoxical and and if anyone concludes that there was sufficient justification for what happened, then what I have said is fairly and adequately put."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['352'] verified on page_0123.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0123-b0005-s1-bbox",
+      "page_number": 123,
+      "block_id": "p0123-b0005-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0123-b0005-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0129-b0002",
+      "page_number": 129,
+      "block_id": "p0129-b0002",
+      "anchor_text": "just that all should be grateful to their saviours. If, however, the despotic power has since that t",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0129-b0002-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0129-b0002-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "just that all should be grateful to their saviours. If, however, the despotic power has since that time wrongly misused the city's gift, for this the penalty is partly paid, partly still to pay. Yes, but what just penalty is there that can be enforced in their present situation? If it were possible for you to escape from them easily with no great danger or hardship, or for them to seize the government again without difficulty, in that case it would also be impossible for me to give you the advice that I am going to give."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['c'] verified on page_0129.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0129-b0002-s1-bbox",
+      "page_number": 129,
+      "block_id": "p0129-b0002-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0129-b0002-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0129-b0004",
+      "page_number": 129,
+      "block_id": "p0129-b0004",
+      "anchor_text": "The actual state of affairs being what it is, you must bear in mind on both sides and keep recalling",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0129-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0129-b0004-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0129-b0004-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "The actual state of affairs being what it is, you must bear in mind on both sides and keep recalling how many times, first in one camp then in the other, you have had great expectations and have supposed again and again that now only some little thing stood between you and complete success. Above all be mindful that in each case that little thing turns out to be a source of woes unnumbered; no goal is ever reached, but to the supposed end of the old is linked again and again the budding of a fresh beginning—a vicious circle that threatens to involve both parties, that of the tyrant and that of the people, in total destruction. You are face to face with the probability—may God avert it—that the Greek tongue will be all but silenced throughout the whole of Sicily, for that island will have come under the domination and have passed into the hands of Phoenicians or Opici.<fnref>5</fnref> Hence it behooves every Greek to throw him-"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d', 'e'] verified on page_0129.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0129-b0004-s1-bbox",
+      "page_number": 129,
+      "block_id": "p0129-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0129-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0129-b0004-s2-bbox",
+      "page_number": 129,
+      "block_id": "p0129-b0004-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0129-b0004-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0131-b0003",
+      "page_number": 131,
+      "block_id": "p0131-b0003",
+      "anchor_text": "that which is accounted happiness by men who are insatiably greedy and bereft of sense. Let them end",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0131-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0131-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "that which is accounted happiness by men who are insatiably greedy and bereft of sense. Let them endeavour to put on the form of a king and to be subject to kingly laws, enjoying the highest honours by the consent of willing subjects and of the laws. Again I would counsel those who are seeking to establish free institutions and to avoid the yoke of servitude as being evil, to be on their guard lest by inordinately desiring an unseasonable liberty they fall victims to the plague that visited their ancestors because the citizens of those days went to extremes in their refusal to be governed. Their passion for liberty knew no bounds."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0131.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0131-b0003-s1-bbox",
+      "page_number": 131,
+      "block_id": "p0131-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0131-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0131-b0004",
+      "page_number": 131,
+      "block_id": "p0131-b0004",
+      "anchor_text": "The Sicilian Greeks, before Dionysius and Hipparinus came into power, were at that time, they suppos",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0131-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0131-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "The Sicilian Greeks, before Dionysius and Hipparinus came into power, were at that time, they supposed, leading a happy life, for they were living luxuriously and were at the same time ruling their rulers. They even stoned to death without any legal trial the ten generals <fnref>7</fnref> who preceded Dionysius. They would be subject to no one, neither to lawful ruler nor to the reign of law, but would be altogether and absolutely free. That is the way they got their tyrants, for either servitude or freedom, when it goes to extremes, is an utter bane; while either in due measure is altogether a boon. The due measure of servitude is to serve God. The extreme of servitude is to serve man. The god of sober men is law; the god of fools is pleasure."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['e'] verified on page_0131.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0131-b0004-s1-bbox",
+      "page_number": 131,
+      "block_id": "p0131-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0131-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0132-b0005",
+      "page_number": 132,
+      "block_id": "p0132-b0005",
+      "anchor_text": "‘First of all, men of Syracuse, accept such laws as you see clearly will not turn your thoughts and ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0132-b0005-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0132-b0005-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0132-b0005-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "‘First of all, men of Syracuse, accept such laws as you see clearly will not turn your thoughts and desires to money-getting and riches. There are three things,<fnref>8</fnref> soul and body and money. Put in the place of highest honour the excellence of the soul; put next, that of the body, subject, however, to that of the soul; and in the third and last place put the honour paid to money, making it a slave to the body and to the soul. If an ordinance produced this effect, it would rightly be a part of your constitution, for it would result in the genuine happiness of those who observed it. The usage that applies the term ‘happy’ to the rich is itself miserable, being a foolish usage of women and children, and it renders miserable those that put confidence in it.<fnref>9</fnref> That these words of exhortation from me are true you will know by experience if you put to the test what I have just said about laws. Experience seems to be the surest touchstone for everything."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0132.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0133-b0004",
+      "page_number": 133,
+      "block_id": "p0133-b0004",
+      "anchor_text": "‘Once you have accepted such laws, since Sicily is in great peril, since, moreover, you are neither ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0133-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0133-b0004-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0133-b0004-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "‘Once you have accepted such laws, since Sicily is in great peril, since, moreover, you are neither completely victorious nor yet decisively beaten, perhaps it would be fair and advantageous for all of you to take the path of compromise between the two parties—your party on the one hand who dread the severity of the central government, and on the other hand the party who passionately desire to regain their power. It was their ancestors who once contributed most to deliver the Greeks from barbarians and so made it possible to discuss the form of government now. If destruction had come then, there would be no discussion now and no hope remaining whatever. As the case stands, then, let the party who desire freedom obtain freedom under a king, and let those who desire to be kings, be kings responsible for their acts. Let law be supreme not only over the other citizens, but even over the kings themselves, in case they violate the constitution. Observing then all these provisions, with honest and upright intent, aided by the gods, set up three kings. Let the first be my son.<fnref>10</fnref> He has a double claim derived from me and from my father, for my father formerly rescued the city from barbarians, while I have lately freed her twice from tyrants, as you yourselves can testify. In the second place raise to the kingship him who has my father’s name, and is Dionysius’ son."
+        },
+        {
+          "block_id": "p0133-b0004-s4",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "356"
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d', 'e', '356'] verified on page_0133.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0133-b0004-s1-bbox",
+      "page_number": 133,
+      "block_id": "p0133-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0133-b0004-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0133-b0004-s2-bbox",
+      "page_number": 133,
+      "block_id": "p0133-b0004-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0133-b0004-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0133-b0004-s4-bbox",
+      "page_number": 133,
+      "block_id": "p0133-b0004-s4",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        500,
+        880,
+        525
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0133-b0004-s4."
+    },
+    {
+      "correction_id": "p4-stephanus-p0139-b0003",
+      "page_number": 139,
+      "block_id": "p0139-b0003",
+      "anchor_text": "to cling to Hermias and endeavour by thus clinging to one another to get knit together into a single",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0139-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0139-b0003-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0139-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "to cling to Hermias and endeavour by thus clinging to one another to get knit together into a single bond of friendship. If any of you seems in any way to be weakening this bond (for nothing human is altogether stable),<fnref>3</fnref> send hither to me and my associates a letter of complaint. I believe that letters sent by us here in justice and reverence would, unless some great breach had actually occurred, be better than any charm to heal the wound and to unite you again in the formerly existing friendship and partnership. If then all of us, both you and we, practise philosophy to the extent of our ability, considering each man's circumstances, the prophecy I have made will hold good. If we do otherwise, I do not say what will happen, for it must be words of good omen that I utter.<fnref>4</fnref> I say therefore that in all these things we shall be successful, if God wills."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0139.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0139-b0003-s1-bbox",
+      "page_number": 139,
+      "block_id": "p0139-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0139-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0139-b0003-s2-bbox",
+      "page_number": 139,
+      "block_id": "p0139-b0003-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0139-b0003-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0147-b0003",
+      "page_number": 147,
+      "block_id": "p0147-b0003",
+      "anchor_text": "one choose the sort of activity that you do, is clear to almost anyone. You must, however, consider ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0147-b0003-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0147-b0003-s2",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "one choose the sort of activity that you do, is clear to almost anyone. You must, however, consider this fact too, that each of us is born not for himself alone. We are born partly for our country, partly for our parents, partly for our friends. The various contingencies that overtake our lives also make many demands upon us. When our country herself calls us to public life, it would perhaps be strange not to respond, since one must otherwise at the same time give place to worthless men who do not enter public life for the best motive. Enough of this matter. I am taking care of Echecrates now, and I shall do so in future for your sake, for the sake of his father Phrynion, and also for the sake of the young man himself."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b'] verified on page_0147.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0147-b0003-s1-bbox",
+      "page_number": 147,
+      "block_id": "p0147-b0003-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0147-b0003-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0147-b0007",
+      "page_number": 147,
+      "block_id": "p0147-b0007",
+      "anchor_text": "We received with marvellous pleasure the commentaries that came from you and felt the greatest possi",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0147-b0007-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0147-b0007-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "e"
+        },
+        {
+          "block_id": "p0147-b0007-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "We received with marvellous pleasure the commentaries that came from you and felt the greatest possible admiration for their author and thought the man to be worthy of those ancient ancestors of his. It is said that these men were Myrians, who formed part of those Trojans that were driven from their country in the time of Laomedon, brave men as the traditional tale shows. My own commentaries, about which you inquired, are not yet in a satisfactory state, but I have sent them to you just as they are. In regard to preserving them we are both in agreement, so that no admonitions are needed."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d', 'e'] verified on page_0147.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0147-b0007-s1-bbox",
+      "page_number": 147,
+      "block_id": "p0147-b0007-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0147-b0007-s1."
+    },
+    {
+      "correction_id": "p4-stephanus-p0147-b0007-s2-bbox",
+      "page_number": 147,
+      "block_id": "p0147-b0007-s2",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        350,
+        880,
+        375
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0147-b0007-s2."
+    },
+    {
+      "correction_id": "p4-stephanus-p0091-b0005-b",
+      "page_number": 91,
+      "block_id": "p0091-b0005",
+      "anchor_text": "335",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0091-b0005-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "335"
+        },
+        {
+          "block_id": "p0091-b0005-s2",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Restore dropped right-margin Stephanus 'b' after '335' on page_0091.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0134-b0003",
+      "page_number": 134,
+      "block_id": "p0134-b0003",
+      "anchor_text": "In his case there are two reasons, his recent assistance to your cause and his unstained character. ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0134-b0003-s1",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "b"
+        },
+        {
+          "block_id": "p0134-b0003-s2",
+          "type": "margin_note",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "c"
+        },
+        {
+          "block_id": "p0134-b0003-s3",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "tagged_text": "In his case there are two reasons, his recent assistance to your cause and his unstained character. Though son of a tyrant, he is, by voluntarily conferring freedom upon the city, acquiring immortal honour for himself and for his race instead of an ephemeral and unjust tyranny. In the third place you must invite to become king of Syracuse by mutual consent him who is now in command of the hostile camp, Dionysius son of Dionysius—that is, if he will of his own free choice consent to assume the character of a king. He may be influenced to do so by dread of mischance and by compassion for his country’s plight and for the untended state of temples and tombs.<fnref>11</fnref> There is the danger too that by giving rein to his ambition he may involve all in utter ruin to the ultimate delight of the barbarian. These three,<fnref>12</fnref> whether you give them the same powers as the Laconian kings have, or whether you make some diminution by mutual agreement, you must constitute kings in some such way as the following. It has already been told you, yet hear it once more."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['b', 'c'] verified on page_0134.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0139-b0004",
+      "page_number": 139,
+      "block_id": "p0139-b0004",
+      "anchor_text": "This letter all three of you must read—all together, if possible; if not, two at a time—in common as",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0139-b0004-s1",
+          "type": "margin_note",
+          "alignment": "right",
+          "epistolary_transition": "none",
+          "tagged_text": "d"
+        },
+        {
+          "block_id": "p0139-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "tagged_text": "This letter all three of you must read—all together, if possible; if not, two at a time—in common as far as you are able, as often as you can. You must treat it as a contract and a binding law, that is, a just law,<fnref>5</fnref> combining in your oath-taking a not unenlightened seriousness with the jesting that is kin to earnest,<fnref>6</fnref> as you invoke the god who is ruler of all things present and to come,<fnref>7</fnref> and is rightful father of the ruling active principle, to certain knowledge of whom, if we genuinely practise philosophy,<fnref>8</fnref> we shall attain as far as it lies in the power of human beings who are truly well-endowed <fnref>9</fnref> to do so."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate outer-margin Stephanus marker(s) ['d'] verified on page_0139.png."
+    },
+    {
+      "correction_id": "p4-stephanus-p0139-b0004-s1-bbox",
+      "page_number": 139,
+      "block_id": "p0139-b0004-s1",
+      "op": "set_alignment",
+      "replacement_alignment": "right",
+      "replacement_bbox": [
+        820,
+        200,
+        880,
+        225
+      ],
+      "source": "machine",
+      "note": "Set recto right-margin bbox on p0139-b0004-s1."
+    }
+  ]
+}

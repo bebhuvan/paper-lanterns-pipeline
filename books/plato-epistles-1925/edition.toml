@@ -1,0 +1,151 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Clarendon Press"  # title leaf (scan leaf 5): "Oxford / At the Clarendon Press / 1925" ; imprint leaf (scan leaf 6): "Oxford University Press ... Humphrey Milford Publisher to the UNIVERSITY / Printed in England"
+translators = ["L. A. Post"]   # title leaf (scan leaf 5): "Introduction, Translation and Notes by L. A. Post, M.A. (Oxon.), Assistant-Professor of Greek, Haverford College, Haverford, Penna., U.S.A."
+
+[default_sender]
+name = "Plato"
+source = "title leaf (scan leaf 5): \"Thirteen Epistles of Plato\"; opening salutations of Epistles I–XIII (scan leaves 28, 37, 47, 50, 51, 56, 71, 126, 137, 140, 143, 146, 147): \"Plato to ...\" (with Epistles I, V, IX, and XII marked spurious in the Table of Contents, scan leaf 9)."
+
+[about]
+paragraphs = [
+  "Arranged in chronological order rather than traditional manuscript sequence (Table of Contents, scan leaf 9; Introduction, scan leaf 11, p. 1), the thirteen epistles transmitted under the name of Plato (427–347 B.C.; Chronological Table, scan leaf 23, p. 13) center on the dramatic entanglement of Athenian philosophy with Syracusan politics between 367 and 350 B.C. Beginning with the chatty court letter to Dionysius II after Plato's second Sicilian journey (Epistle XIII, 366 B.C., scan leaf 28, p. 18) and continuing through Epistles II, XI, X, IV, and III to the monumental autobiographical apology and philosophical digression addressed to the friends of the assassinated Dion (Epistle VII, 353 B.C., scan leaves 71–123, pp. 61–113), the constitutional counsel of Epistle VIII (352 B.C., scan leaf 126, p. 116), and the late letter of friendship to Hermias, Erastus, and Coriscus (Epistle VI, 350 B.C., scan leaf 137, p. 127), the volume concludes with the four letters classed by the translator as spurious—Epistles I, V, IX, and XII (scan leaves 140–147, pp. 130–137).",
+  "Classical scholar Levi Arnold Post (1889–1971), then Assistant-Professor of Greek at Haverford College, prepared this English translation with a general Introduction, Tables of References, Chronology, and Descent, separate historical introductions to the individual epistles, critical endnotes, and an Index of Proper Names (Oxford: At the Clarendon Press, 1925; scan leaves 5–9). This Paper Lanterns edition preserves Post's analytical bracketed summaries, Stephanus marginal references (309a–363e), polytonic Greek citations, and commentary verbatim (with printed pages 158–159 of the backmatter Notes—omitted by a camera double-leaf turn between scan leaves 167 and 168 in the primary Rollins College scan thirteenepistles0000plat—collated verbatim from Internet Archive second witness dli.ernet.247526, leaves n168–n169).",
+  "Source Text & Copyright Provenance: Translated with Introduction and Notes by Levi Arnold Post (Oxford: At the Clarendon Press, 1925; digitized at Internet Archive as thirteenepistles0000plat). Published in 1925, this work is in the public domain in the United States. Readers accessing this edition from jurisdictions governed by author life-plus-seventy-years copyright terms (Post, 1889–1971) should observe applicable local copyright laws."
+]
+
+[[life_periods]]
+label = "Second Sicilian Visit and Return (367–361 B.C.)"
+start = "-0366"
+end = "-0360"
+source = "Chronological Table (scan leaf 23, p. 13): death of Dionysius I and Plato's second visit to Syracuse 367 B.C.; return 366 B.C. (Epistle XIII); Epistle II (363 B.C.)"
+
+[[life_periods]]
+label = "Third Sicilian Visit and Dion's Expedition (361–354 B.C.)"
+start = "-0360"
+end = "-0353"
+source = "Chronological Table (scan leaf 23, p. 13): third visit to Syracuse 361 B.C.; return and Epistle XI (360 B.C.); Dion's capture of Syracuse 357 B.C.; Epistles X, IV, and III (356 B.C.)"
+
+[[life_periods]]
+label = "After Dion's Assassination and Final Years (353–347 B.C.)"
+start = "-0353"
+end = "-0346"
+source = "Chronological Table (scan leaf 23, p. 13): assassination of Dion and Epistle VII (353 B.C.); Hipparinus expels Callippus and Epistle VIII (352 B.C.); Epistle VI (350 B.C.?); death of Plato 347 B.C."
+
+[[correspondents]]
+name = "Plato"
+printed = ["Plato"]
+
+[[correspondents]]
+name = "Dionysius II of Syracuse"
+printed = ["Dionysius", "Dionysius, Tyrant of Syracuse", "Dionysius II"]
+
+[[correspondents]]
+name = "Dion of Syracuse"
+printed = ["Dion", "Dion of Syracuse"]
+
+[[correspondents]]
+name = "Friends and Companions of Dion"
+printed = ["the Friends and Companions of Dion", "Friends of Dion", "Dion's Friends", "Companions of Dion"]
+
+[[correspondents]]
+name = "Archytas of Tarentum"
+printed = ["Archytas", "Archytas of Tarentum"]
+
+[[correspondents]]
+name = "Laodamas of Thasos"
+printed = ["Laodamas"]
+
+[[correspondents]]
+name = "Aristodorus"
+printed = ["Aristodorus"]
+
+[[correspondents]]
+name = "Hermias of Atarneus"
+printed = ["Hermias"]
+
+[[correspondents]]
+name = "Erastus of Scepsis"
+printed = ["Erastus"]
+
+[[correspondents]]
+name = "Coriscus of Scepsis"
+printed = ["Coriscus"]
+
+[[correspondents]]
+name = "Perdiccas III of Macedon"
+printed = ["Perdiccas"]
+
+[[people]]
+name = "Plato"
+dates = "427–347 B.C."
+bio = "Athenian philosopher, pupil of Socrates, and founder of the Academy (Chronological Table, scan leaf 23, p. 13), whose three journeys to Syracuse in 388, 367, and 361 B.C. and alliance with Dion form the central subject of the thirteen Platonic epistles."
+wikipedia = "https://en.wikipedia.org/wiki/Plato"
+wikisource = "https://en.wikisource.org/wiki/Author:Plato"
+
+[[people]]
+name = "Levi Arnold Post"
+dates = "1889–1971"
+bio = "American classical scholar and longtime Professor of Greek at Haverford College (title leaf, scan leaf 5), translator of the Thirteen Epistles of Plato (1925) and later editor of the Loeb Classical Library Menander and scholar of Greek drama and Plato's Laws."
+wikipedia = "https://en.wikipedia.org/wiki/Levi_Arnold_Post"
+
+[[people]]
+name = "Dionysius II of Syracuse"
+dates = "392?–335? B.C."
+bio = "Son of Dionysius I and Doris (Tables of Descent, scan leaf 24, p. 14) who succeeded to the tyranny of Syracuse in 367 B.C.; recipient of Epistles XIII, II, III, and the spurious Epistle I (scan leaves 28, 37, 56, 140)."
+wikipedia = "https://en.wikipedia.org/wiki/Dionysius_II_of_Syracuse"
+
+[[people]]
+name = "Dion of Syracuse"
+dates = "408–353 B.C."
+bio = "Syracusan statesman, son of Hipparinus I, brother-in-law of Dionysius I, and devoted disciple of Plato (Tables of Descent, scan leaf 24, p. 14), who overthrew Dionysius II in 357 B.C., received Epistle IV (scan leaf 51, p. 41), and was assassinated by Callippus in 353 B.C., prompting Epistles VII and VIII."
+wikipedia = "https://en.wikipedia.org/wiki/Dion_of_Syracuse"
+
+[[people]]
+name = "Archytas of Tarentum"
+dates = "428–347 B.C."
+bio = "Pythagorean mathematician, philosopher, and statesman of Tarentum who intervened with Dionysius II to secure Plato's safe departure from Syracuse in 360 B.C. (Epistle VII, 350a; Index, scan leaf 169, p. 161) and is the addressee of the spurious Epistles IX and XII (scan leaves 146–147)."
+wikipedia = "https://en.wikipedia.org/wiki/Archytas"
+
+[[people]]
+name = "Hermias of Atarneus"
+dates = "d. 341 B.C."
+bio = "Ruler of Atarneus and Assos in Mysia, patron of the Academic philosophers Erastus and Coriscus of Scepsis (Introduction to Epistle VI, scan leaf 137, p. 127), and later father-in-law and host of Aristotle; co-recipient of Epistle VI."
+wikipedia = "https://en.wikipedia.org/wiki/Hermias_of_Atarneus"
+
+[[people]]
+name = "Erastus and Coriscus of Scepsis"
+dates = "fl. mid-4th century B.C."
+bio = "Pupils of Plato's Academy from Scepsis in the Troad whom Plato counselled in Epistle VI (scan leaf 137, p. 127) to form a philosophical bond of friendship with their neighbor Hermias of Atarneus."
+wikipedia = "https://en.wikipedia.org/wiki/Coriscus_of_Scepsis"
+
+[[people]]
+name = "Perdiccas III of Macedon"
+dates = "d. 359 B.C."
+bio = "King of Macedon (365–359 B.C.), elder brother of Philip II, and patron of Plato's pupil Euphraeus of Oreus; addressee of the spurious Epistle V (scan leaf 143, p. 133)."
+wikipedia = "https://en.wikipedia.org/wiki/Perdiccas_III_of_Macedon"
+
+[[people]]
+name = "Laodamas of Thasos"
+dates = "fl. 4th century B.C."
+bio = "Mathematician of Thasos associated with Plato's Academy who sought Plato's help in framing laws for a newly founded Thracian colony, receiving Epistle XI in 360 B.C. (scan leaf 47, p. 37)."
+wikipedia = "https://en.wikipedia.org/wiki/Laodamas_of_Thasos"
+
+[[people]]
+name = "Aristodorus"
+dates = "fl. mid-4th century B.C."
+bio = "Loyal philosophical companion of Dion during the Syracusan civil strife, commended by Plato for his steadfastness in Epistle X (356 B.C., scan leaf 50, p. 40)."
+
+[[links]]
+label = "Epistles (Plato) on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Epistles_(Plato)"
+
+[[links]]
+label = "Plato on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Plato"
+
+[[links]]
+label = "Thirteen Epistles of Plato (1925) at Internet Archive"
+url = "https://archive.org/details/thirteenepistles0000plat"

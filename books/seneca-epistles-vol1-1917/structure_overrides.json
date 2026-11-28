@@ -1,0 +1,1896 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "seneca-epistles-vol1-1917",
+  "notes": "Populate canonical Epistle I-LXV labels, titles, sender (Seneca), and recipient (Lucilius) from title leaf (scan leaf 9), Contents (scan leaves 11-13), and Epistle I salutation (scan leaf 27), suppress false letter split on p0027-b0001 running title heading, plus Campanian places attested in Epistles LI (Baiae), LV (Cumae), LVI (Baiae), and LVII (Naples).",
+  "forbid_unit_splits": [
+    {
+      "page_number": 27,
+      "block_id": "p0027-b0001",
+      "bbox_y0": 190.0,
+      "anchor_text_prefix": "THE EPISTLES OF SENECA",
+      "source": "model"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "Frontmatter",
+      "start_anchor": {
+        "page_number": 9,
+        "block_id": "p0009-b0003",
+        "bbox_y0": 110.0,
+        "anchor_text_prefix": "SENECA\nAD LUCILIUM\nEPISTULAE MORALES",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 23,
+        "block_id": "p0023-b0007",
+        "bbox_y0": 402.0,
+        "anchor_text_prefix": "S. Dill, Roman Society from Nero to Marcus Aurelius, London, 190",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "THE EPISTLES OF SENECA (I–LXV)",
+      "start_anchor": {
+        "page_number": 25,
+        "block_id": "p0025-b0001",
+        "bbox_y0": 448.0,
+        "anchor_text_prefix": "THE EPISTLES OF SENECA",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 471,
+        "block_id": "p0471-b0002",
+        "bbox_y0": 70.0,
+        "anchor_text_prefix": "universe corresponds to the soul's relation to man. World-matter",
+        "source": "model"
+      }
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 27,
+        "block_id": "p0027-b0002",
+        "bbox_y0": 250.0,
+        "anchor_text_prefix": "I. ON SAVING TIME",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle I",
+      "title": "Epistle I. On Saving Time",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 31,
+        "block_id": "p0031-b0002",
+        "bbox_y0": 115.0,
+        "anchor_text_prefix": "II. ON DISCURSIVENESS IN READING",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle II",
+      "title": "Epistle II. On Discursiveness in Reading",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 33,
+        "block_id": "p0033-b0004",
+        "bbox_y0": 715.0,
+        "anchor_text_prefix": "III. ON TRUE AND FALSE FRIENDSHIP",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle III",
+      "title": "Epistle III. On True and False Friendship",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 37,
+        "block_id": "p0037-b0003",
+        "bbox_y0": 760.0,
+        "anchor_text_prefix": "IV. ON THE TERRORS OF DEATH",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle IV",
+      "title": "Epistle IV. On the Terrors of Death",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 45,
+        "block_id": "p0045-b0002",
+        "bbox_y0": 105.0,
+        "anchor_text_prefix": "V. THE PHILOSOPHER'S MEAN",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle V",
+      "title": "Epistle V. The Philosopher's Mean",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 49,
+        "block_id": "p0049-b0003",
+        "bbox_y0": 508.0,
+        "anchor_text_prefix": "VI. ON SHARING KNOWLEDGE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle VI",
+      "title": "Epistle VI. On Sharing Knowledge",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 53,
+        "block_id": "p0053-b0004",
+        "bbox_y0": 615.0,
+        "anchor_text_prefix": "VII. ON CROWDS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle VII",
+      "title": "Epistle VII. On Crowds",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 61,
+        "block_id": "p0061-b0003",
+        "bbox_y0": 355.0,
+        "anchor_text_prefix": "VIII. ON THE PHILOSOPHER’S SECLUSION",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle VIII",
+      "title": "Epistle VIII. On the Philosopher’s Seclusion",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 67,
+        "block_id": "p0067-b0009",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "IX. ON PHILOSOPHY AND FRIENDSHIP",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle IX",
+      "title": "Epistle IX. On Philosophy and Friendship",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 81,
+        "block_id": "p0081-b0003",
+        "bbox_y0": 485.0,
+        "anchor_text_prefix": "X. ON LIVING TO ONESELF",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle X",
+      "title": "Epistle X. On Living to Oneself",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 85,
+        "block_id": "p0085-b0002",
+        "bbox_y0": 112.0,
+        "anchor_text_prefix": "XI. ON THE BLUSH OF MODESTY",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XI",
+      "title": "Epistle XI. On the Blush of Modesty",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 89,
+        "block_id": "p0089-b0003",
+        "bbox_y0": 685.0,
+        "anchor_text_prefix": "XII. ON OLD AGE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XII",
+      "title": "Epistle XII. On Old Age",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 97,
+        "block_id": "p0097-b0003",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "XIII. ON GROUNDLESS FEARS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XIII",
+      "title": "Epistle XIII. On Groundless Fears",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 109,
+        "block_id": "p0109-b0002",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "XIV. ON THE REASONS FOR\nWITHDRAWING FROM THE WORLD",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XIV",
+      "title": "Epistle XIV. On the Reasons for Withdrawing from the World",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 119,
+        "block_id": "p0119-b0004",
+        "bbox_y0": 752.0,
+        "anchor_text_prefix": "XV. ON BRAWN AND BRAINS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XV",
+      "title": "Epistle XV. On Brawn and Brains",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 127,
+        "block_id": "p0127-b0003",
+        "bbox_y0": 478.0,
+        "anchor_text_prefix": "XVI. ON PHILOSOPHY, THE GUIDE\nOF LIFE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XVI",
+      "title": "Epistle XVI. On Philosophy, the Guide of Life",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 133,
+        "block_id": "p0133-b0004",
+        "bbox_y0": 490.0,
+        "anchor_text_prefix": "XVII. ON PHILOSOPHY AND RICHES",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XVII",
+      "title": "Epistle XVII. On Philosophy and Riches",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 141,
+        "block_id": "p0141-b0003",
+        "bbox_y0": 182.0,
+        "anchor_text_prefix": "XVIII. ON FESTIVALS AND FASTING",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XVIII",
+      "title": "Epistle XVIII. On Festivals and Fasting",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 149,
+        "block_id": "p0149-b0003",
+        "bbox_y0": 408.0,
+        "anchor_text_prefix": "XIX. ON WORLDLINESS AND RETIREMENT",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XIX",
+      "title": "Epistle XIX. On Worldliness and Retirement",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 157,
+        "block_id": "p0157-b0004",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "XX. ON PRACTISING WHAT YOU PREACH",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XX",
+      "title": "Epistle XX. On Practising What You Preach",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 165,
+        "block_id": "p0165-b0003",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "XXI. ON THE RENOWN WHICH MY\nWRITINGS WILL BRING YOU",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXI",
+      "title": "Epistle XXI. On the Renown Which My Writings Will Bring You",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 173,
+        "block_id": "p0173-b0003",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "XXII. ON THE FUTILITY OF HALF-WAY MEASURES",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXII",
+      "title": "Epistle XXII. On the Futility of Half-Way Measures",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 183,
+        "block_id": "p0183-b0003",
+        "bbox_y0": 445.0,
+        "anchor_text_prefix": "XXIII. ON THE TRUE JOY WHICH\nCOMES FROM PHILOSOPHY",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXIII",
+      "title": "Epistle XXIII. On the True Joy Which Comes from Philosophy",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 189,
+        "block_id": "p0189-b0004",
+        "bbox_y0": 730.0,
+        "anchor_text_prefix": "XXIV. ON DESPISING DEATH b",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXIV",
+      "title": "Epistle XXIV. On Despising Death",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 207,
+        "block_id": "p0207-b0002",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "XXV. ON REFORMATION",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXV",
+      "title": "Epistle XXV. On Reformation",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 211,
+        "block_id": "p0211-b0003",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "XXVI. ON OLD AGE AND DEATH",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXVI",
+      "title": "Epistle XXVI. On Old Age and Death",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 217,
+        "block_id": "p0217-b0003",
+        "bbox_y0": 270.0,
+        "anchor_text_prefix": "XXVII. ON THE GOOD WHICH ABIDES",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXVII",
+      "title": "Epistle XXVII. On the Good Which Abides",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 223,
+        "block_id": "p0223-b0002",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "XXVIII. ON TRAVEL AS A CURE FOR\nDISCONTENT",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXVIII",
+      "title": "Epistle XXVIII. On Travel as a Cure for Discontent",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 227,
+        "block_id": "p0227-b0004",
+        "bbox_y0": 730.0,
+        "anchor_text_prefix": "XXIX. ON THE CRITICAL CONDITION OF\nMARCELLINUS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXIX",
+      "title": "Epistle XXIX. On the Critical Condition of Marcellinus",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 235,
+        "block_id": "p0235-b0003",
+        "bbox_y0": 565.0,
+        "anchor_text_prefix": "XXX. ON CONQUERING THE CONQUEROR",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXX",
+      "title": "Epistle XXX. On Conquering the Conqueror",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 247,
+        "block_id": "p0247-b0002",
+        "bbox_y0": 105.0,
+        "anchor_text_prefix": "XXXI. ON SIREN SONGS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXI",
+      "title": "Epistle XXXI. On Siren Songs",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 253,
+        "block_id": "p0253-b0006",
+        "bbox_y0": 675.0,
+        "anchor_text_prefix": "XXXII. ON PROGRESS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXII",
+      "title": "Epistle XXXII. On Progress",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 257,
+        "block_id": "p0257-b0003",
+        "bbox_y0": 540.0,
+        "anchor_text_prefix": "XXXIII. ON THE FUTILITY OF LEARNING\nMAXIMS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXIII",
+      "title": "Epistle XXXIII. On the Futility of Learning Maxims",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 265,
+        "block_id": "p0265-b0003",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "XXXIV. ON A PROMISING PUPIL",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXIV",
+      "title": "Epistle XXXIV. On a Promising Pupil",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 267,
+        "block_id": "p0267-b0003",
+        "bbox_y0": 765.0,
+        "anchor_text_prefix": "XXXV. ON THE FRIENDSHIP OF\nKINDRED MINDS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXV",
+      "title": "Epistle XXXV. On the Friendship of Kindred Minds",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 271,
+        "block_id": "p0271-b0002",
+        "bbox_y0": 105.0,
+        "anchor_text_prefix": "XXXVI. ON THE VALUE OF RETIREMENT",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXVI",
+      "title": "Epistle XXXVI. On the Value of Retirement",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 277,
+        "block_id": "p0277-b0004",
+        "bbox_y0": 722.0,
+        "anchor_text_prefix": "XXXVII. ON ALLEGIANCE TO VIRTUE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXVII",
+      "title": "Epistle XXXVII. On Allegiance to Virtue",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 281,
+        "block_id": "p0281-b0003",
+        "bbox_y0": 372.0,
+        "anchor_text_prefix": "XXXVIII. ON QUIET CONVERSATION",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXVIII",
+      "title": "Epistle XXXVIII. On Quiet Conversation",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 283,
+        "block_id": "p0283-b0003",
+        "bbox_y0": 372.0,
+        "anchor_text_prefix": "XXXIX. ON NOBLE ASPIRATIONS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XXXIX",
+      "title": "Epistle XXXIX. On Noble Aspirations",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 287,
+        "block_id": "p0287-b0003",
+        "bbox_y0": 625.0,
+        "anchor_text_prefix": "XL. ON THE PROPER STYLE FOR A\nPHILOSOPHER'S DISCOURSE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XL",
+      "title": "Epistle XL. On the Proper Style for a Philosopher's Discourse",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 297,
+        "block_id": "p0297-b0002",
+        "bbox_y0": 90.0,
+        "anchor_text_prefix": "XLI. ON THE GOD WITHIN US",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLI",
+      "title": "Epistle XLI. On the God Within Us",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 303,
+        "block_id": "p0303-b0003",
+        "bbox_y0": 255.0,
+        "anchor_text_prefix": "XLII. ON VALUES",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLII",
+      "title": "Epistle XLII. On Values",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 309,
+        "block_id": "p0309-b0003",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "XLIII. ON THE RELATIVITY OF FAME",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLIII",
+      "title": "Epistle XLIII. On the Relativity of Fame",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 311,
+        "block_id": "p0311-b0003",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "XLIV. ON PHILOSOPHY AND PEDIGREES",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLIV",
+      "title": "Epistle XLIV. On Philosophy and Pedigrees",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0003",
+        "bbox_y0": 565.0,
+        "anchor_text_prefix": "XLV. ON SOPHISTICAL ARGUMENTATION",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLV",
+      "title": "Epistle XLV. On Sophistical Argumentation",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 323,
+        "block_id": "p0323-b0004",
+        "bbox_y0": 575.0,
+        "anchor_text_prefix": "XLVI. ON A NEW BOOK BY LUCILIUS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLVI",
+      "title": "Epistle XLVI. On a New Book by Lucilius",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 325,
+        "block_id": "p0325-b0005",
+        "bbox_y0": 738.0,
+        "anchor_text_prefix": "XLVII. ON MASTER AND SLAVE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLVII",
+      "title": "Epistle XLVII. On Master and Slave",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0005",
+        "bbox_y0": 999.0,
+        "anchor_text_prefix": "XLVIII. ON QUIBBLING AS UNWORTHY\nOF THE PHILOSOPHER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLVIII",
+      "title": "Epistle XLVIII. On Quibbling as Unworthy of the Philosopher",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 347,
+        "block_id": "p0347-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "XLIX. ON THE SHORTNESS OF LIFE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle XLIX",
+      "title": "Epistle XLIX. On the Shortness of Life",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 355,
+        "block_id": "p0355-b0004",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "L. ON OUR BLINDNESS AND ITS CURE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle L",
+      "title": "Epistle L. On Our Blindness and Its Cure",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 361,
+        "block_id": "p0361-b0002",
+        "bbox_y0": 130.0,
+        "anchor_text_prefix": "LI. ON BAIAE AND MORALS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LI",
+      "title": "Epistle LI. On Baiae and Morals",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": "Baiae",
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 369,
+        "block_id": "p0369-b0002",
+        "bbox_y0": 104.0,
+        "anchor_text_prefix": "LII. ON CHOOSING OUR TEACHERS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LII",
+      "title": "Epistle LII. On Choosing Our Teachers",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 377,
+        "block_id": "p0377-b0003",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "LIII. ON THE FAULTS OF THE SPIRIT",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LIII",
+      "title": "Epistle LIII. On the Faults of the Spirit",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 385,
+        "block_id": "p0385-b0003",
+        "bbox_y0": 240.0,
+        "anchor_text_prefix": "LIV. ON ASTHMA AND DEATH",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LIV",
+      "title": "Epistle LIV. On Asthma and Death",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 389,
+        "block_id": "p0389-b0003",
+        "bbox_y0": 352.0,
+        "anchor_text_prefix": "LV. ON VATIA'S VILLA",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LV",
+      "title": "Epistle LV. On Vatia's Villa",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": "Cumae",
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 393,
+        "block_id": "p0393-b0003-s4",
+        "bbox_y0": 338.0,
+        "anchor_text_prefix": "LVI. ON QUIET AND STUDY",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LVI",
+      "title": "Epistle LVI. On Quiet and Study",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": "Baiae",
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 395,
+        "block_id": "p0395-b0002",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "LVII. ON THE TRIALS OF TRAVEL",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LVII",
+      "title": "Epistle LVII. On the Trials of Travel",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": "Naples",
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 399,
+        "block_id": "p0399-b0003",
+        "bbox_y0": 625.0,
+        "anchor_text_prefix": "LVIII. ON BEING",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LVIII",
+      "title": "Epistle LVIII. On Being",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 421,
+        "block_id": "p0421-b0005",
+        "bbox_y0": 740.0,
+        "anchor_text_prefix": "LIX. ON PLEASURE AND JOY",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LIX",
+      "title": "Epistle LIX. On Pleasure and Joy",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 435,
+        "block_id": "p0435-b0003",
+        "bbox_y0": 218.0,
+        "anchor_text_prefix": "LX. ON HARMFUL PRAYERS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LX",
+      "title": "Epistle LX. On Harmful Prayers",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 437,
+        "block_id": "p0437-b0003",
+        "bbox_y0": 475.0,
+        "anchor_text_prefix": "LXI. ON MEETING DEATH CHEERFULLY",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LXI",
+      "title": "Epistle LXI. On Meeting Death Cheerfully",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 439,
+        "block_id": "p0439-b0003",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "LXII. ON GOOD COMPANY",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LXII",
+      "title": "Epistle LXII. On Good Company",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 441,
+        "block_id": "p0441-b0003",
+        "bbox_y0": 562.0,
+        "anchor_text_prefix": "LXIII. ON GRIEF FOR LOST FRIENDS",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LXIII",
+      "title": "Epistle LXIII. On Grief for Lost Friends",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 451,
+        "block_id": "p0451-b0002",
+        "bbox_y0": 115.0,
+        "anchor_text_prefix": "LXIV. ON THE PHILOSOPHER'S TASK",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LXIV",
+      "title": "Epistle LXIV. On the Philosopher's Task",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 457,
+        "block_id": "p0457-b0002",
+        "bbox_y0": 95.0,
+        "anchor_text_prefix": "LXV. ON THE FIRST CAUSE",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Epistle LXV",
+      "title": "Epistle LXV. On the First Cause",
+      "senders": [
+        {
+          "name": "Seneca",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lucilius",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    }
+  ],
+  "enclosure_spans": [
+    {
+      "kind": "verse_insert",
+      "start_anchor": {
+        "page_number": 355,
+        "block_id": "p0355-b0002-s1",
+        "bbox_y0": 92.0,
+        "anchor_text_prefix": "The language of truth is simple.",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 355,
+        "block_id": "p0355-b0002-s1",
+        "bbox_y0": 92.0,
+        "anchor_text_prefix": "The language of truth is simple.",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "verse_insert",
+      "start_anchor": {
+        "page_number": 379,
+        "block_id": "p0379-b0003-s1",
+        "bbox_y0": 265.0,
+        "anchor_text_prefix": "Prow faced seawards",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 379,
+        "block_id": "p0379-b0003-s1",
+        "bbox_y0": 265.0,
+        "anchor_text_prefix": "Prow faced seawards",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "verse_insert",
+      "start_anchor": {
+        "page_number": 379,
+        "block_id": "p0379-b0003-s3",
+        "bbox_y0": 265.0,
+        "anchor_text_prefix": "Anchor plunged from bow",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 379,
+        "block_id": "p0379-b0003-s3",
+        "bbox_y0": 265.0,
+        "anchor_text_prefix": "Anchor plunged from bow",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "verse_insert",
+      "start_anchor": {
+        "page_number": 393,
+        "block_id": "p0393-b0003-s8",
+        "bbox_y0": 338.0,
+        "anchor_text_prefix": "’Twas night, and all the world was lulled to rest.",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 393,
+        "block_id": "p0393-b0003-s8",
+        "bbox_y0": 338.0,
+        "anchor_text_prefix": "’Twas night, and all the world was lulled to rest.",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "verse_insert",
+      "start_anchor": {
+        "page_number": 393,
+        "block_id": "p0393-b0003-s12",
+        "bbox_y0": 338.0,
+        "anchor_text_prefix": "I, whom of yore no dart could cause to flee,",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 393,
+        "block_id": "p0393-b0003-s12",
+        "bbox_y0": 338.0,
+        "anchor_text_prefix": "I, whom of yore no dart could cause to flee,",
+        "source": "model"
+      }
+    }
+  ]
+}

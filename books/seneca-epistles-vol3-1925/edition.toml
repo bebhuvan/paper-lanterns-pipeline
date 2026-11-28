@@ -1,0 +1,78 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition (IA: adluciliumepistu03seneuoft) so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann; G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXV" ; imprint leaf (scan leaf 10): "Printed in Great Britain."
+translators = ["Richard M. Gummere"]
+
+[default_sender]
+name = "Lucius Annaeus Seneca"
+source = "title leaf (scan leaf 9): \"SENECA / AD LUCILIUM / EPISTULAE MORALES\" ; running header (scan leaf 15, p. 3): \"THE EPISTLES OF SENECA\"."
+
+[about]
+paragraphs = [
+  "Written during Lucius Annaeus Seneca's final retirement from Nero's court in A.D. 64–65 and addressed to his friend Gaius Lucilius Iunior, Volume III concludes the extant corpus of the Epistulae Morales with Letters XCIII–CXXIV. Across these thirty-two letters Seneca reflects on the death of the Neapolitan philosopher Metronax and the fullness rather than length of human life (Epistle XCIII, scan leaf 15, p. 3), develops his monumental twin treatises on ethical precepts and foundational Stoic doctrines (Epistles XCIV and XCV, scan leaves 23 and 71, pp. 11 and 59), appraises the philosophical prose of Papirius Fabianus (Epistle C, scan leaf 161, p. 149), recounts his retreat to his country estate at Nomentum with his wife Paulina alongside the examples of Socrates and Cato the Younger (Epistle CIV, scan leaf 203, p. 191), recalls his youthful asceticism under his teachers Attalus and Sotion (Epistle CVIII, scan leaf 241, p. 229), diagnoses corrupt literary style as a mirror of moral character through the case of Gaius Maecenas (Epistle CXIV, scan leaves 313–315, pp. 301–303), and closes the collection with the demonstration that human Good is perfected solely through reason (Epistle CXXIV, scan leaves 447–461 odd, pp. 435–449).",
+  "Prepared from the 1925 printing containing the Title Leaf (scan leaf 9), Imprint Leaf (scan leaf 10), Table of Contents (scan leaves 11–12, pp. v–vi), and Richard Mott Gummere's English translation of Epistles XCIII–CXXIV across 224 recto pages (scan leaves 15–461 odd, pp. 3–449), this Paper Lanterns edition preserves Gummere's historical orthography, indented verse translations, and explanatory footnotes verbatim (with six abraded left-margin words on scan leaf 317, p. 305 collated from a second 1925 witness, IA senecaadlucilium0003rich, leaf n316).",
+  "Source Text: Translated by Richard Mott Gummere, originally published in three volumes (Ad Lucilium Epistulae Morales, London: William Heinemann; New York: G. P. Putnam’s Sons, 1917, 1920, 1925). This digital edition is prepared exclusively from the pre-1926 printings, which are in the public domain in the United States. Readers accessing this work from jurisdictions based on author life-plus-term copyright (Gummere d. 1969) are responsible for observing applicable local laws."
+]
+
+[[correspondents]]
+name = "Lucius Annaeus Seneca"
+printed = ["Seneca", "L. Annaeus Seneca"]
+
+[[correspondents]]
+name = "Gaius Lucilius Iunior"
+printed = ["Lucilius", "Lucilius Junior", "To Lucilius"]
+
+[[people]]
+name = "Lucius Annaeus Seneca"
+dates = "c. 4 B.C.–A.D. 65"
+bio = "Roman Stoic philosopher, statesman, and dramatist born at Corduba, tutor and adviser to the emperor Nero, who composed the 124 Epistulae Morales to Lucilius during his final years of retirement in A.D. 63–65 before his enforced death in April A.D. 65 (title leaf, scan leaf 9)."
+wikipedia = "https://en.wikipedia.org/wiki/Seneca_the_Younger"
+wikisource = "https://en.wikisource.org/wiki/Author:Seneca"
+
+[[people]]
+name = "Gaius Lucilius Iunior"
+dates = "1st century A.D."
+bio = "Friend and correspondent of Seneca and imperial procurator in Sicily at the time of these letters (Epistle CI, scan leaf 173 fn. b, p. 161), to whom Seneca addressed the Epistulae Morales as philosophical letters of ethical counsel and inquiry (title leaf, scan leaf 9; Epistle CXXII, scan leaf 435, p. 423)."
+wikipedia = "https://en.wikipedia.org/wiki/Lucilius_Junior"
+
+[[people]]
+name = "Richard Mott Gummere"
+dates = "1883–1969"
+bio = "American classical scholar and Head Master of the William Penn Charter School in Philadelphia (title leaf, scan leaf 9), who translated Seneca's Epistulae Morales into English in three volumes published in 1917, 1920, and 1925."
+wikipedia = "https://en.wikipedia.org/wiki/Richard_Mott_Gummere"
+
+[[people]]
+name = "Papirius Fabianus"
+dates = "1st century B.C.–1st century A.D."
+bio = "Roman rhetorician and philosopher of the Sextian school whose serene, unhurried philosophical prose style Seneca defends to Lucilius throughout Epistle C (scan leaf 161, p. 149)."
+wikipedia = "https://en.wikipedia.org/wiki/Papirius_Fabianus"
+
+[[people]]
+name = "Attalus"
+dates = "fl. early 1st century A.D."
+bio = "Stoic philosopher at Rome under Tiberius whose lectures on poverty, self-restraint, and moral independence profoundly shaped the young Seneca, as recalled in Epistle CVIII (scan leaf 241, p. 229)."
+wikipedia = "https://en.wikipedia.org/wiki/Attalus_(Stoic)"
+
+[[people]]
+name = "Gaius Maecenas"
+dates = "c. 70–8 B.C."
+bio = "Roman equestrian, political adviser to Augustus, and literary patron whose mannered, effeminate prose fragments Seneca analyzes in Epistle CXIV as proof that style mirrors character (scan leaf 315, p. 303)."
+wikipedia = "https://en.wikipedia.org/wiki/Gaius_Maecenas"
+
+[[links]]
+label = "Seneca the Younger on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Seneca_the_Younger"
+
+[[links]]
+label = "Epistulae Morales ad Lucilium on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Epistulae_Morales_ad_Lucilium"
+
+[[links]]
+label = "Ad Lucilium Epistulae Morales Vol. III (1925) at Internet Archive"
+url = "https://archive.org/details/adluciliumepistu03seneuoft"
+
+[[links]]
+label = "1925 Collation Witness (senecaadlucilium0003rich) at Internet Archive"
+url = "https://archive.org/details/senecaadlucilium0003rich"

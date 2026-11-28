@@ -1,0 +1,21 @@
+[book]
+book_id = "seneca-epistles-vol2-1920"
+title = "Ad Lucilium Epistulae Morales, Vol. II"
+author_or_editor = "Lucius Annaeus Seneca (tr. Richard M. Gummere)"
+authors = ["Lucius Annaeus Seneca", "Richard M. Gummere (tr.)"]
+publication_year = 1920
+subtitle = ""
+imprint = "London: William Heinemann; New York: G. P. Putnam's Sons, 1920"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "adlucilium02sene"
+source_pdf = "sources/adlucilium02sene/adlucilium02sene.originals.pdf"
+source_pdf_sha256 = "68c12c9e3f4bd22f219eb8ae2440973f8f8e2d7fdf72e671304669ce8188b2f1"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

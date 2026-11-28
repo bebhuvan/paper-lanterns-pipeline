@@ -1,0 +1,68 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition (IA: adlucilium02sene) so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann; G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON: WILLIAM HEINEMANN / NEW YORK: G. P. PUTNAM'S SONS / MCMXX"
+translators = ["Richard M. Gummere"]
+
+[default_sender]
+name = "Lucius Annaeus Seneca"
+source = "title leaf (scan leaf 9): \"SENECA / AD LUCILIUM / EPISTULAE MORALES\" ; running header (scan leaf 15, p. 3): \"THE EPISTLES OF SENECA\"."
+
+[about]
+paragraphs = [
+  "Composed during Lucius Annaeus Seneca's retirement from Nero's court in A.D. 63–65 and addressed to his friend Gaius Lucilius Iunior, imperial procurator in Sicily, Volume II of the Epistulae Morales gathers Letters LXVI–XCII—some of the longest and most searching philosophical essays in the collection. Across these twenty-seven letters Seneca examines the equality of moral goods as exemplified by his crippled school-mate Claranus (Epistle LXVI, scan leaf 15, p. 3), the ethics of voluntary death (Epistles LXX and LXXVII, scan leaves 69 and 181, pp. 57 and 169, opening with the arrival of the Alexandrian mail-boats at Puteoli), scientific inquiry into Mount Aetna during Lucilius's Sicilian circuit (Epistle LXXIX, scan leaf 213, p. 201), austere republican simplicity written from the villa of Scipio Africanus at Liternum (Epistle LXXXVI, scan leaf 323, p. 311), the boundaries of liberal studies and technological progress against Posidonius (Epistles LXXXVIII and XC, scan leaves 361 and 407, pp. 349 and 395), consolation to Liberalis after the great fire that levelled Lugdunum (Lyons) in A.D. 64 (Epistle XCI, scan leaf 443, p. 431), and the self-sufficiency of the happy life (Epistle XCII, scan leaves 459–483, pp. 447–471).",
+  "Prepared from the 1920 printing containing the Title Leaf (scan leaf 9), Table of Contents (scan leaves 11–12, pp. v–vi), and Richard Mott Gummere's English translation of Epistles LXVI–XCII across 235 recto pages (scan leaves 15–483 odd, pp. 3–471), this Paper Lanterns edition preserves Gummere's historical orthography, indented verse translations, and explanatory footnotes verbatim.",
+  "Source Text: Translated by Richard Mott Gummere, originally published in three volumes (Ad Lucilium Epistulae Morales, London: William Heinemann; New York: G. P. Putnam’s Sons, 1917, 1920, 1925). This digital edition is prepared exclusively from the pre-1926 printings, which are in the public domain in the United States. Readers accessing this work from jurisdictions based on author life-plus-term copyright (Gummere d. 1969) are responsible for observing applicable local laws."
+]
+
+[[correspondents]]
+name = "Lucius Annaeus Seneca"
+printed = ["Seneca", "L. Annaeus Seneca"]
+
+[[correspondents]]
+name = "Gaius Lucilius Iunior"
+printed = ["Lucilius", "Lucilius Junior", "To Lucilius"]
+
+[[people]]
+name = "Lucius Annaeus Seneca"
+dates = "c. 4 B.C.–A.D. 65"
+bio = "Roman Stoic philosopher, statesman, and dramatist born at Corduba, tutor and adviser to the emperor Nero, who composed the 124 Epistulae Morales to Lucilius during his final years of retirement in A.D. 63–65 (title leaf, scan leaf 9)."
+wikipedia = "https://en.wikipedia.org/wiki/Seneca_the_Younger"
+wikisource = "https://en.wikisource.org/wiki/Author:Seneca"
+
+[[people]]
+name = "Gaius Lucilius Iunior"
+dates = "1st century A.D."
+bio = "Roman equestrian, poet, and imperial procurator in Sicily, to whom Seneca addressed all 124 Epistulae Morales as philosophical letters of counsel and inquiry, including the request for observations on Mount Aetna in Epistle LXXIX (scan leaf 213, p. 201)."
+wikipedia = "https://en.wikipedia.org/wiki/Lucilius_Junior"
+
+[[people]]
+name = "Richard Mott Gummere"
+dates = "1883–1969"
+bio = "American classical scholar and Head Master of the William Penn Charter School in Philadelphia (title leaf, scan leaf 9), who translated Seneca's Epistulae Morales into English in three volumes published in 1917, 1920, and 1925."
+wikipedia = "https://en.wikipedia.org/wiki/Richard_Mott_Gummere"
+
+[[people]]
+name = "Posidonius"
+dates = "c. 135–c. 51 B.C."
+bio = "Greek Stoic philosopher, historian, and natural scientist of Apamea and Rhodes whose views on liberal studies and philosophical invention Seneca cites and critiques extensively in Epistles LXXXVIII, XC, and XCII (scan leaves 361, 407, 465)."
+wikipedia = "https://en.wikipedia.org/wiki/Posidonius"
+
+[[people]]
+name = "Publius Cornelius Scipio Africanus"
+dates = "236–183 B.C."
+bio = "Roman general and conqueror of Hannibal at Zama, from whose fortified country house and small dark bathhouse at Liternum Seneca writes Epistle LXXXVI on ancestral austerity and olive-tree husbandry (scan leaf 323, p. 311)."
+wikipedia = "https://en.wikipedia.org/wiki/Scipio_Africanus"
+
+[[links]]
+label = "Seneca the Younger on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Seneca_the_Younger"
+
+[[links]]
+label = "Epistulae Morales ad Lucilium on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Epistulae_Morales_ad_Lucilium"
+
+[[links]]
+label = "Ad Lucilium Epistulae Morales Vol. II (1920) at Internet Archive"
+url = "https://archive.org/details/adlucilium02sene"

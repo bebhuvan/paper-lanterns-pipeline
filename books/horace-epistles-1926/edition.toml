@@ -1,0 +1,186 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann Ltd."  # first printed 1926, revised and reprinted 1929 (imprint verso, scan leaf 10: "First printed 1926 / Revised and reprinted 1929 / Reprinted 1932, 1936, 1939, 1942 / Printed in Great Britain."); Preface (scan leaf 14, p. viii): dated "December 15, 1925" and "February 4, 1929"; colophon (scan leaf 545, p. 509): "Printed in Great Britain by R. & R. Clark, Limited, Edinburgh."
+translators = ["H. Rushton Fairclough"]
+
+[default_sender]
+name = "Quintus Horatius Flaccus"
+source = "title leaf (scan leaf 9): \"HORACE / SATIRES, EPISTLES AND ARS POETICA\" ; Epistles Book I opening (scan leaves 283–287, pp. 247–251) ; autobiographical epilogue Epist. I. xx (scan leaves 423–427, pp. 387–391)."
+
+[[life_periods]]
+label = "Sabine Retreat & Epistles Book I"
+start = "-0032"
+end = "-0018"
+source = "Introduction (scan leaves 17–18, pp. xi–xii): Maecenas's gift of the Sabine farm in 33 B.C. (-0032) and publication of Epistles Book I in 20 B.C. (-0019)."
+
+[[life_periods]]
+label = "Literary Epistles & Ars Poetica"
+start = "-0018"
+end = "-0011"
+source = "Introduction (scan leaves 18–19, pp. xii–xiii): composition of Epistle II. ii to Florus c. 19–18 B.C. (-0018) through Epistle II. i to Augustus and Ars Poetica c. 16–13 B.C. (-0012)."
+
+[about]
+paragraphs = [
+  "Published between 20 B.C. and c. 13 B.C. (Introduction, scan leaves 18–19, pp. xii–xiii), the twenty-three verse letters of Quintus Horatius Flaccus (Horace, 65–8 B.C.) transform the Roman poetic epistle into an intimate vehicle for ethical reflection, friendship, rural retirement, and literary criticism. Book I (twenty epistles, 20 B.C.; scan leaves 283–427, pp. 247–391) opens with Horace's farewell to lyric verse addressed to his patron Gaius Maecenas (Epist. I. i, scan leaves 284–295) and ranges across moral letters to young Maximus Lollius on reading Homer at Praeneste (I. ii, scan leaves 296–303), inquiries to Julius Florus on Tiberius's Eastern expedition (I. iii, scan leaves 305–309), console-and-counsel notes to the elegist Albius Tibullus (I. iv, scan leaves 311–313), a model letter of introduction to the future emperor Tiberius (I. ix, scan leaves 345–347), praise of Sabine country peace to Aristius Fuscus and to his own farm bailiff (I. x and I. xiv, scan leaves 349–355, 373–377), and the famous closing address to his own book (I. xx, scan leaves 423–427).",
+  "Book II (scan leaves 428–477, pp. 392–441) and the Ars Poetica or Epistle to the Pisos (scan leaves 478–525, pp. 442–489) present Horace's mature literary criticism: his defence of modern Roman poetry addressed to the Emperor Augustus (II. i, scan leaves 428–455), his reflections on poetic craft and philosophical old age to Julius Florus (II. ii, scan leaves 457–477), and his celebrated epistolary treatise on dramatic and poetic propriety addressed to Calpurnius Piso and his two sons (Ars Poetica, scan leaves 478–525). Translated into rhythmic English prose with analytical introductions to each epistle, explanatory footnotes, and an Index of Proper Names by Henry Rushton Fairclough (1862–1938), Professor of Classical Literature at Stanford University (first printed 1926, revised and reprinted 1929, London: William Heinemann Ltd.; prepared from the unmodified 1942 impression of the 1929 revised text, scan leaves 9–10, 13–14), this edition slice presents the complete English Epistles and Ars Poetica alongside Fairclough's Preface, General Introduction (scan leaves 13–36, pp. vii–xxx), and Index of Proper Names (scan leaves 527–545, pp. 491–509)."
+]
+
+[[correspondents]]
+name = "Quintus Horatius Flaccus"
+printed = ["Horace", "Q. Horatius Flaccus"]
+
+[[correspondents]]
+name = "Gaius Cilnius Maecenas"
+printed = ["Maecenas", "To Maecenas", "TO MAECENAS"]
+
+[[correspondents]]
+name = "Maximus Lollius"
+printed = ["Lollius Maximus", "To Lollius Maximus", "TO LOLLIUS MAXIMUS", "Lollius", "To Lollius", "TO LOLLIUS"]
+
+[[correspondents]]
+name = "Julius Florus"
+printed = ["Florus", "To Julius Florus", "TO JULIUS FLORUS", "To Florus", "TO FLORUS"]
+
+[[correspondents]]
+name = "Albius Tibullus"
+printed = ["Tibullus", "Albius", "To Albius Tibullus", "TO ALBIUS TIBULLUS"]
+
+[[correspondents]]
+name = "Torquatus"
+printed = ["To Torquatus", "TO TORQUATUS"]
+
+[[correspondents]]
+name = "Numicius"
+printed = ["To Numicius", "TO NUMICIUS"]
+
+[[correspondents]]
+name = "Celsus Albinovanus"
+printed = ["Celsus", "To Celsus Albinovanus", "TO CELSUS ALBINOVANUS"]
+
+[[correspondents]]
+name = "Tiberius Claudius Nero"
+printed = ["Tiberius", "Claudius", "To Tiberius", "TO TIBERIUS"]
+
+[[correspondents]]
+name = "Marcus Aristius Fuscus"
+printed = ["Aristius Fuscus", "Fuscus", "Aristius", "To Aristius Fuscus", "TO ARISTIUS FUSCUS"]
+
+[[correspondents]]
+name = "Bullatius"
+printed = ["To Bullatius", "TO BULLATIUS"]
+
+[[correspondents]]
+name = "Iccius"
+printed = ["To Iccius", "TO ICCIUS"]
+
+[[correspondents]]
+name = "Vinius Asina"
+printed = ["Vinius", "To Vinius Asina", "TO VINIUS ASINA"]
+
+[[correspondents]]
+name = "Bailiff of Horace's Sabine Farm"
+printed = ["Bailiff", "To the Bailiff of His Farm", "TO THE BAILIFF OF HIS FARM"]
+
+[[correspondents]]
+name = "Numonius Vala"
+printed = ["Vala", "To Vala", "TO VALA"]
+
+[[correspondents]]
+name = "Quinctius Hirpinus"
+printed = ["Quinctius", "To Quinctius", "TO QUINCTIUS"]
+
+[[correspondents]]
+name = "Scaeva"
+printed = ["To Scaeva", "TO SCAEVA"]
+
+[[correspondents]]
+name = "Horace's Book (Liber)"
+printed = ["Horace's Book", "His Book", "To His Book", "TO HIS BOOK"]
+
+[[correspondents]]
+name = "Gaius Julius Caesar Augustus"
+printed = ["Augustus", "Caesar", "To Augustus", "TO AUGUSTUS"]
+
+[[correspondents]]
+name = "The Pisos (Calpurnius Piso and Sons)"
+printed = ["The Pisos", "Pisones", "Pisos", "Epistle to the Pisos", "EPISTLE TO THE PISOS", "To the Pisos"]
+
+[[people]]
+name = "Quintus Horatius Flaccus"
+dates = "65–8 B.C."
+bio = "Roman lyric poet, satirist, and epistolary philosopher, freedman's son of Venusia who fought under Brutus at Philippi before winning the friendship of Maecenas and receiving the Sabine farm in 33 B.C. (scan leaves 17, 427; pp. xi, 391)."
+wikipedia = "https://en.wikipedia.org/wiki/Horace"
+wikisource = "https://en.wikisource.org/wiki/Author:Horace"
+
+[[people]]
+name = "H. Rushton Fairclough"
+dates = "1862–1938"
+bio = "Henry Rushton Fairclough, Canadian-born classical scholar and Professor of Classical Literature at Stanford University (title leaf, scan leaf 9), who prepared the English prose translation, analytical epistle introductions, notes, and Index of Proper Names (Preface dated December 15, 1925 and February 4, 1929, scan leaf 14)."
+wikipedia = "https://en.wikipedia.org/wiki/Henry_Rushton_Fairclough"
+wikisource = "https://en.wikisource.org/wiki/Author:Henry_Rushton_Fairclough"
+
+[[people]]
+name = "Gaius Cilnius Maecenas"
+dates = "c. 70–8 B.C."
+bio = "Etruscan-descended Roman knight, trusted diplomatic adviser of Augustus, and literary patron of Virgil and Horace, who presented Horace with his Sabine estate in 33 B.C. and is addressed in Epistles I. i, I. vii, and I. xix (scan leaves 17, 284, 329, 415, 536)."
+wikipedia = "https://en.wikipedia.org/wiki/Maecenas"
+
+[[people]]
+name = "Gaius Julius Caesar Augustus"
+dates = "63 B.C.–A.D. 14"
+bio = "First Roman Emperor (reigned 27 B.C.–A.D. 14), who gently reproached Horace for not addressing any of his conversational poems to him and thereby prompted Epistle II. i on the history and dignity of Roman literature (scan leaves 428, 433, 529)."
+wikipedia = "https://en.wikipedia.org/wiki/Augustus"
+
+[[people]]
+name = "Julius Florus"
+dates = "fl. c. 20 B.C."
+bio = "Young Roman orator, poet, and companion in the Eastern retinue of Tiberius Claudius Nero, to whom Horace addressed Epistle I. iii and the major literary letter Epistle II. ii (scan leaves 18, 305, 457, 533)."
+wikipedia = "https://en.wikipedia.org/wiki/Julius_Florus"
+
+[[people]]
+name = "Maximus Lollius"
+dates = "fl. c. 25–20 B.C."
+bio = "Young Roman student of rhetoric and veteran of Augustus's Cantabrian campaign (25–24 B.C.), probably eldest son of the consul Marcus Lollius (21 B.C.), addressed by Horace on Homer's moral wisdom in Epistle I. ii and on courtly independence in Epistle I. xviii (scan leaves 296, 402)."
+
+[[people]]
+name = "Albius Tibullus"
+dates = "c. 55–19 B.C."
+bio = "Roman elegiac poet and candid critic of Horace's Sermones, who died in 19 B.C. shortly after Virgil, addressed at his country retreat near Pedum in Epistle I. iv (scan leaves 311, 313, 527)."
+wikipedia = "https://en.wikipedia.org/wiki/Tibullus"
+
+[[people]]
+name = "Tiberius Claudius Nero"
+dates = "42 B.C.–A.D. 37"
+bio = "Stepson of Augustus and future Roman Emperor (A.D. 14–37), commander of the Eastern expedition of 20 B.C. mentioned in Epistles I. iii and I. xii, and recipient of Horace's deft letter of recommendation for Septimius in Epistle I. ix (scan leaves 18, 305, 345, 543)."
+wikipedia = "https://en.wikipedia.org/wiki/Tiberius"
+
+[[people]]
+name = "The Pisos (Calpurnius Piso and Sons)"
+dates = "1st century B.C."
+bio = "A Roman nobleman and his two sons of the Calpurnian gens—identified either with Lucius Calpurnius Piso (consul 15 B.C., urban prefect A.D. 14) or Gnaeus Calpurnius Piso (consul 23 B.C., fellow-officer of Horace under Brutus) and his sons Gnaeus and Lucius—to whom Horace addressed the Ars Poetica (scan leaves 19, 478, 539–540)."
+wikipedia = "https://en.wikipedia.org/wiki/Ars_Poetica_(Horace)"
+
+[[people]]
+name = "Marcus Aristius Fuscus"
+dates = "1st century B.C."
+bio = "Roman grammarian, writer of dramas, and intimate city-loving friend of Horace, to whom Horace praised the streams and woods of his Sabine farm in Epistle I. x (scan leaves 349, 351, 528)."
+wikipedia = "https://en.wikipedia.org/wiki/Aristius_Fuscus"
+
+[[people]]
+name = "Iccius"
+dates = "fl. c. 26–20 B.C."
+bio = "Philosophically minded friend of Horace and procurator of Marcus Vipsanius Agrippa's estates in Sicily, to whom Horace commended Pompeius Grosphus and recounted contemporary Roman news in Epistle I. xii (scan leaves 363, 365, 534)."
+
+[[links]]
+label = "Horace on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Horace"
+
+[[links]]
+label = "Epistles (Horace) on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Epistles_(Horace)"
+
+[[links]]
+label = "Horace's Satires, Epistles and Ars Poetica (1926/1929) at Internet Archive"
+url = "https://archive.org/details/satiresepistlesa00horauoft"

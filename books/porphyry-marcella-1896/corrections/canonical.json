@@ -1,0 +1,107 @@
+{
+  "version": "correction-v2",
+  "book_id": "porphyry-marcella-1896",
+  "created_at": "2026-11-28T08:42:10.263558+00:00",
+  "corrections": [
+    {
+      "correction_id": "porphyry-cover-0001",
+      "page_number": 1,
+      "block_id": "p0001-b0001",
+      "anchor_text": "PORPHYRY\nTO MARCELLA",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "source": "machine",
+      "note": "Outer red cloth binding board stamping on page_0001.png (book half-title starts on p0003-b0001)."
+    },
+    {
+      "correction_id": "porphyry-fn-0001",
+      "page_number": 16,
+      "block_id": "p0016-b0003",
+      "anchor_text": "* A striking illustration of the lowering of the standard of heroism and honour among the Irish, consequent upon the int",
+      "op": "set_text",
+      "replacement_tagged_text": "A striking illustration of the lowering of the standard of heroism and honour among the Irish, consequent upon the introduction of Christianity, may be found by a comparison of the story of Maeldun, in Joyce's “ Old Celtic Romances,” with the ancient heathen legends that precede it.",
+      "source": "machine",
+      "note": "Strip leading '* ' echo inside footnote body (note_label='*' already carries marker; verified on page_0016.png)."
+    },
+    {
+      "correction_id": "porphyry-fn-0002",
+      "page_number": 36,
+      "block_id": "p0036-b0004",
+      "anchor_text": "* Eunapius, translated by Smith.",
+      "op": "set_text",
+      "replacement_tagged_text": "Eunapius, translated by Smith.",
+      "source": "machine",
+      "note": "Strip leading '* ' echo inside footnote body (note_label='*' already carries marker; verified on page_0036.png)."
+    },
+    {
+      "correction_id": "porphyry-greek-0001",
+      "page_number": 44,
+      "block_id": "p0044-b0002",
+      "anchor_text": "lowest in the scale, who have weighted their πνεῦμα by the damp mists of earthly atmosphere, are drawn down below the ea",
+      "op": "set_text",
+      "replacement_tagged_text": "lowest in the scale, who have weighted their <i>πνεῦμα</i> by the damp mists of earthly atmosphere, are drawn down below the earth. The pure souls have a merely spiritual existence, free from desire, imagination, and remembrance of earthly things.",
+      "source": "machine",
+      "note": "Preserve printed italicization of inline Greek πνεῦμα (verified on page_0044.png)."
+    },
+    {
+      "correction_id": "porphyry-greek-0002",
+      "page_number": 52,
+      "block_id": "p0052-b0003",
+      "anchor_text": "Unfortunately but few of his many works have come down to us except in fragments. “Rhetoric, grammar, numbers, geometry,",
+      "op": "set_text",
+      "replacement_tagged_text": "Unfortunately but few of his many works have come down to us except in fragments. “Rhetoric, grammar, numbers, geometry, music, philosophy, natural and magical operations” are named with magnificent vagueness by Eunapius as the subjects with which he dealt. Those that have come down to us fairly complete are—(1) A Life of Pythagoras. (2) A Life of Plotinus. (3) A treatise on abstinence from animal food (<i>περὶ ἀποχῆς ἐμψύχων</i>). (4) The Cave of the Nymphs (<i>περὶ τοῦ ἐν Ὀδυσσείᾳ τῶν νυμφῶν ἄντρου</i>), an allegorical interpretation of a passage in the Odyssey. (5) Auxiliaries to the perception of intelligible natures (<i>ἀφορμαὶ πρὸς τὰ νοητά</i>), a sort of anthology, with comment, from Plotinus. (6) A letter to Marcella, of which the end is wanting.",
+      "source": "machine",
+      "note": "Fix split apostrophe + bare Omicron (U+2019 U+039F) to polytonic Greek smooth-breathing Omicron Ὀ (U+1F48) in Ὀδυσσείᾳ (verified on page_0052.png)."
+    },
+    {
+      "correction_id": "porphyry-secnum-0001",
+      "page_number": 57,
+      "block_id": "p0057-b0002",
+      "anchor_text": "I. I chose thee as my wife, Marcella, though thou wert the mother of five daughters and two sons, some of whom are still",
+      "op": "set_text",
+      "replacement_tagged_text": "1. I <sc>chose</sc> thee as my wife, Marcella, though thou wert the mother of five daughters and two sons, some of whom are still little children, and the others approaching a marriageable age ; and I was not deterred by the multitude of things which would be needful for their maintenance. And it was not for the sake of having children that I wedded thee, deeming that the lovers of true wisdom were my children, and that thy children too would be mine if ever these should embrace right philosophy, when educated by us. Nor yet was it because a superfluity of riches had fallen either to thy lot or mine. For such necessaries as are ours must suffice us who are poor. Neither did I expect that thou wouldst afford me any ease through thy ministrations as I advanced in years, for thy frame is delicate, and more in need of care from others than fitted to succour or watch",
+      "source": "machine",
+      "note": "Caslon old-style Arabic numeral '1.' misread as 'I.' at opening of Letter section 1 (verified on page_0057.png)."
+    },
+    {
+      "correction_id": "porphyry-secnum-0002",
+      "page_number": 66,
+      "block_id": "p0066-b0003",
+      "anchor_text": "II. Reason tells us that the divine is present everywhere and in all men, but that only the mind of the wise man is sanc",
+      "op": "set_text",
+      "replacement_tagged_text": "11. Reason tells us that the divine is present everywhere and in all men, but that only the mind of the wise man is sanctified as its temple, and God is best honoured by him who knows Him best. And this must naturally be the wise man alone, who in wisdom must honour the Divine, and in wisdom adorn for it a temple in his thought, honouring it with a living statue, the mind moulded in His image. . . . . Now God is not in need of any one, and the wise man is in need of God alone. For no one could become good and noble, unless he knew the goodness and beauty which proceed from the Deity. Nor is any man unhappy, unless he has fitted up his soul as a dwelling-place for evil spirits. To the wise man God gives the authority of a god. And a man is",
+      "source": "machine",
+      "note": "Caslon old-style Arabic numeral '11.' misread as 'II.' at opening of Letter section 11 between 10 and 12 (verified on page_0066.png)."
+    },
+    {
+      "correction_id": "p4-porphyry-folio-p0016-b0004",
+      "page_number": 16,
+      "block_id": "p0016-b0004",
+      "anchor_text": "I2",
+      "op": "set_text",
+      "replacement_tagged_text": "12",
+      "source": "machine",
+      "note": "Caslon old-style Arabic folio '12' misread as 'I2' on page_0016.png."
+    },
+    {
+      "correction_id": "p4-porphyry-greek-p0025-b0002",
+      "page_number": 25,
+      "block_id": "p0025-b0002",
+      "anchor_text": "of Pythagoras. Both the eclecticism and the asceticism are important features",
+      "op": "set_text",
+      "replacement_tagged_text": "of Pythagoras. Both the eclecticism and the asceticism are important features of Neo-Platonism. The link between Neo-Pythagoreanism and Neo-Platonism was supplied by Plutarch (50–120 <sc>a.d.</sc>), who aimed at a purer conception of God. This very purification necessitated the assumption of another power. Since unity and goodness are the properties of God, multiplicity and evil cannot be attributed to Him. Hence Plutarch finds himself obliged to admit dualism. What to the Jews was Satan, to the Christians the Slanderer, to the Persians Ahriman, to Empedokles Strife, to Aristotle Negation (<i>στέρησις</i>), to Plato “the other” (<i>θἄτερον</i>), was to Plutarch the first principle of evil. The unity of God causes another difficulty. How can He be brought into contact with humanity? This necessitates the assumption of intermediate beings, and these too became a dogma of Neo-Platonism. But the aim of the philosopher must always be to purify his soul that he may be directly united to God.",
+      "source": "machine",
+      "note": "Restore Attic crasis smooth breathing/coronis + acute ἄ (U+1F04) in (<i>θἄτερον</i>) verified on 3x zoom of page_0025.png."
+    },
+    {
+      "correction_id": "p4-porphyry-stutter-p0073-b0002",
+      "page_number": 73,
+      "block_id": "p0073-b0002",
+      "anchor_text": "soul is a dwelling-place, as thou hast learnt, either of gods or of evil spirits.",
+      "op": "set_text",
+      "replacement_tagged_text": "soul is a dwelling-place, as thou hast learnt, either of gods or of evil spirits. If the gods are present, it will do what is good both in word and in deed ; but if it has welcomed in the evil guest, it does all things in wickedness. Whensoever, then, thou beholdest a man doing or rejoicing in that which is evil, know that he has denied God in his heart and is the dwelling-place of an evil spirit. They who believe that God exists and governs all things have this reward of their knowledge and firm faith : they have learnt that God has forethought for all things, and that there exist angels, divine and good spirits, who behold all that is done, and from whose notice we cannot escape. Being persuaded that this is so, they are careful not to fall in their life, keeping before their eyes the constant presence of the gods whence they cannot escape. And they have attained to a wise mode of life, and know the gods and are known by them.",
+      "source": "machine",
+      "note": "Remove VLM word duplication 'all all' -> 'all' in Letter §21 verified on page_0073.png line 12."
+    }
+  ]
+}

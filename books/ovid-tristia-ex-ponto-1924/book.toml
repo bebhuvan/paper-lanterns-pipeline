@@ -1,0 +1,21 @@
+[book]
+book_id = "ovid-tristia-ex-ponto-1924"
+title = "Tristia; Ex Ponto"
+author_or_editor = "Ovid (tr. Arthur Leslie Wheeler)"
+authors = ["Ovid", "Arthur Leslie Wheeler (tr.)"]
+publication_year = 1924
+subtitle = ""
+imprint = "London: William Heinemann; New York: G. P. Putnam's Sons, 1924"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "ovid0000arth_j8i0"
+source_pdf = "sources/ovid0000arth_j8i0/ovid0000arth_j8i0.originals.pdf"
+source_pdf_sha256 = "967207409d40f8a574b7284cb21caf236603b11eada48f613197741b05f6c1c3"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

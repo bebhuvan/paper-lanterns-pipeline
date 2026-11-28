@@ -1,0 +1,72 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann; G. P. Putnam's Sons"
+translators = ["Richard M. Gummere"]
+
+[default_sender]
+name = "Lucius Annaeus Seneca"
+source = "title leaf (scan leaf 9): \"SENECA / AD LUCILIUM EPISTULAE MORALES\" ; Epistle I salutation (scan leaf 27, p. 3): \"Greetings from Seneca to his friend Lucilius.\""
+
+[about]
+paragraphs = [
+  "Composed after his retirement from Nero's court in A.D. 62 during the years A.D. 63–65 (Introduction, scan leaves 16–18, pp. viii–x), the Moral Epistles of Lucius Annaeus Seneca (4 B.C.–A.D. 65; scan leaves 15–17, pp. vii–ix) are addressed to his younger friend Lucilius, a Campanian eques and imperial procurator in Sicily (scan leaf 17, p. ix). Volume I presents Epistles I–LXV: philosophical letters moving from everyday Roman scenes—saving time (Epistle I, scan leaf 27), discursiveness in reading (Epistle II, scan leaf 31), crowds and gladiatorial shows (Epistle VII, scan leaf 53), the humane treatment of slaves (Epistle XLVII, scan leaf 325), Baiae, Vatia's villa, the din of the Roman baths, and the Naples tunnel (Epistles LI, LV–LVII, scan leaves 361, 389–397)—to Stoic reflections on friendship, old age, illness, and death, enriched with sayings of Epicurus and verses from Vergil and Publilius Syrus.",
+  "Volume I opens with Richard Mott Gummere's Introduction (signed Haverford College, May 1916; scan leaves 15–20, pp. vii–xii), note on the manuscripts following Otto Hense's second Teubner edition of 1914 (scan leaf 21, p. xiii), and Bibliography (scan leaves 22–23, pp. xiv–xv), followed by the English translations and explanatory footnotes of Epistles I–LXV (scan leaves 27–471 odd, pp. 3–459). Because the primary 500-PPI scan (adluciliumepistu01seneuoft, 1925 impression) physically lacks a twelve-page signature (pp. 371–382) between scan leaves 394 and 395, the concluding lines of Epistle LV and the entirety of Epistle LVI ('On Quiet and Study', pp. 371–381) together with their facing-verso explanatory footnotes are collated verbatim from the complete 1917 first-printing witness (bub_gb_pa1EAQAAIAAJ, leaves n387–n399).",
+  "Source Text: Translated by Richard Mott Gummere, originally published in three volumes (Ad Lucilium Epistulae Morales, London: William Heinemann; New York: G. P. Putnam’s Sons, 1917, 1920, 1925). This digital edition is prepared exclusively from the pre-1926 printings, which are in the public domain in the United States. Readers accessing this work from jurisdictions based on author life-plus-term copyright (Gummere d. 1969) are responsible for observing applicable local laws."
+]
+
+[[correspondents]]
+name = "Lucius Annaeus Seneca"
+printed = ["Seneca", "SENECA", "L. Annaeus Seneca"]
+
+[[correspondents]]
+name = "Gaius Lucilius Iunior"
+printed = ["Lucilius", "To Lucilius", "his friend Lucilius"]
+
+[[people]]
+name = "Lucius Annaeus Seneca"
+dates = "4 B.C.–A.D. 65"
+bio = "Roman Stoic philosopher, dramatist, and statesman born at Corduba in Spain (scan leaf 15, p. vii), exiled to Corsica in A.D. 41, recalled in A.D. 49 as tutor and chief adviser to Nero alongside Burrus until his retirement in A.D. 62 (scan leaf 16, p. viii), and author during A.D. 63–65 of the Naturales Quaestiones and the 124 Moral Epistles to Lucilius (scan leaves 17–18, pp. ix–x)."
+wikipedia = "https://en.wikipedia.org/wiki/Seneca_the_Younger"
+wikisource = "https://en.wikisource.org/wiki/Author:Seneca"
+
+[[people]]
+name = "Gaius Lucilius Iunior"
+dates = "1st century A.D."
+bio = "Roman knight (eques) native to Campania (Pompeii or Naples), writer on philosophy and geography, imperial procurator in Sicily at the time of the correspondence, and recipient of all 124 Moral Epistles as well as the Natural Questions and De Providentia (scan leaf 17, p. ix; scan leaf 361 fn. a [verso leaf 360, p. 336])."
+wikipedia = "https://en.wikipedia.org/wiki/Lucilius_Junior"
+
+[[people]]
+name = "Richard Mott Gummere"
+dates = "1883–1969"
+bio = "American classical scholar of Haverford College (title leaf, scan leaf 9; Introduction dated May 1916, scan leaf 20, p. xii), who translated Seneca's 124 Moral Epistles into English with introduction and explanatory notes."
+wikipedia = "https://en.wikipedia.org/wiki/Richard_Mott_Gummere"
+
+[[people]]
+name = "Epicurus"
+dates = "341–270 B.C."
+bio = "Athenian philosopher and founder of the Garden whose ethical sayings Seneca quotes throughout the early letters as 'daily doles' shared across rival schools (Epistles II–XXIX, scan leaves 31–233; Introduction, scan leaf 18, p. x)."
+wikipedia = "https://en.wikipedia.org/wiki/Epicurus"
+
+[[people]]
+name = "Publius Vergilius Maro"
+dates = "70–19 B.C."
+bio = "Roman epic poet quoted frequently by Seneca as 'our poet Vergil' on time, mortality, divine presence, and the inner tumult of fear (Epistles XII, XXI, XXVIII, XLI, XLIX, LIII, LVI, and LIX; scan leaves 93, 169, 223, 297, 349, 377, 393, and 429)."
+wikipedia = "https://en.wikipedia.org/wiki/Virgil"
+
+[[links]]
+label = "Seneca the Younger on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Seneca_the_Younger"
+
+[[links]]
+label = "Epistulae Morales ad Lucilium on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Epistulae_Morales_ad_Lucilium"
+
+[[links]]
+label = "Primary Scan Witness (adluciliumepistu01seneuoft) at Internet Archive"
+url = "https://archive.org/details/adluciliumepistu01seneuoft"
+
+[[links]]
+label = "1917 First-Printing Collation Witness (bub_gb_pa1EAQAAIAAJ) at Internet Archive"
+url = "https://archive.org/details/bub_gb_pa1EAQAAIAAJ"

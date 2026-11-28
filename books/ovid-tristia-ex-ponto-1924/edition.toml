@@ -1,0 +1,207 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann; G. P. Putnam's Sons"  # title leaf (scan leaf 7): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXIV" ; imprint verso (scan leaf 8): "Printed in Great Britain" ; colophon (scan leaf 559, p. 511): "Printed in Great Britain by R. & R. CLARK, LIMITED, Edinburgh."
+translators = ["Arthur Leslie Wheeler"]
+
+[default_sender]
+name = "Publius Ovidius Naso (Ovid)"
+source = "title leaf (scan leaf 7): \"OVID / WITH AN ENGLISH TRANSLATION / TRISTIA · EX PONTO\" ; Introduction (scan leaf 11, p. vii): \"His full name was Publius Ovidius Naso\" ; Ex Ponto I. i (scan leaf 313, p. 265): \"Naso, no recent dweller now in the land of Tomis, sends to you this work from the Getic shore.\""
+
+[about]
+paragraphs = [
+  "Banished from Rome in late A.D. 8 at the age of fifty by personal edict of the Emperor Augustus—relegated for 'two offences, a poem and a mistake' (the Ars Amatoria and an undisclosed indiscretion; Introduction, scan leaves 22–28, pp. xviii–xxiv; scan leaf 38, p. xxxiv)—Publius Ovidius Naso (43 B.C.–A.D. 17/18) spent his remaining years at Tomis (modern Constanța), a frontier Greek port on the western shore of the Black Sea among Getic and Sarmatian tribes (scan leaves 30–34, pp. xxvi–xxx). From that bleak exile he sent back two collections of elegiac verse-epistles totaling ninety-six poems: the five books of Tristia ('Sorrows', 50 elegies, A.D. 8–12; scan leaves 49–309 odd, pp. 1–261), withholding the names of living Roman friends lest correspondence endanger them while addressing Book II directly to Augustus as a 578-line literary defence (scan leaves 105–147 odd, pp. 57–99); and the four books of Epistulae ex Ponto ('Letters from the Black Sea', 46 epistles, A.D. 12–16; scan leaves 311–537 odd, pp. 263–489), openly naming his Roman correspondents—Brutus, Paullus Fabius Maximus, Marcus Aurelius Cotta Maximus, Marcus Valerius Messalinus, Publius Pomponius Graecinus, Curtius Atticus, Sextus Pompeius, Germanicus Caesar, Albinovanus Pedo, his wife, and fellow poets.",
+  "Prepared from the first impression published in 1924 (London: William Heinemann; New York: G. P. Putnam's Sons, MCMXXIV; title leaf, scan leaf 7; colophon, scan leaf 559, p. 511), this English prose translation and critical apparatus are the work of Arthur Leslie Wheeler (1871–1932), Alumnae Professor of Latin at Bryn Mawr College. The edition includes the Table of Contents (scan leaf 9, p. v), Wheeler's historical and manuscript Introduction with Selected Bibliography (scan leaves 11–48, pp. vii–xliv), all ninety-six poems of Tristia Books I–V and Ex Ponto Books I–IV with explanatory footnotes (scan leaves 49–537 odd, pp. 1–489), and the analytical Index of proper names and subjects (scan leaves 539–559, pp. 491–511)."
+]
+
+[[correspondents]]
+name = "Publius Ovidius Naso (Ovid)"
+printed = ["Ovid", "Naso", "Publius Ovidius Naso", "The Poet"]
+
+[[correspondents]]
+name = "Gaius Julius Caesar Octavianus (Augustus)"
+printed = ["Augustus", "Caesar Augustus", "Emperor Augustus"]
+
+[[correspondents]]
+name = "Ovid's Book (Liber)"
+printed = ["Ovid's Book", "his Book", "His Book", "To his Book"]
+
+[[correspondents]]
+name = "Ovid's Wife"
+printed = ["His Wife", "his Wife", "To His Wife", "To his Wife"]
+
+[[correspondents]]
+name = "Paullus Fabius Maximus"
+printed = ["Fabius Maximus"]
+
+[[correspondents]]
+name = "Marcus Valerius Messalinus"
+printed = ["Messalinus", "To Messalinus"]
+
+[[correspondents]]
+name = "Marcus Aurelius Cotta Maximus"
+printed = ["Cotta Maximus", "To Cotta Maximus", "Maximus Cotta", "To Maximus Cotta", "Cotta", "To Cotta"]
+
+[[correspondents]]
+name = "Brutus"
+printed = ["To Brutus"]
+
+[[correspondents]]
+name = "Publius Pomponius Graecinus"
+printed = ["Graecinus", "To Graecinus", "Pomponius Graecinus", "P. Pomponius Graecinus"]
+
+[[correspondents]]
+name = "Curtius Atticus"
+printed = ["Atticus", "To Atticus"]
+
+[[correspondents]]
+name = "Sextus Pompeius"
+printed = ["Sextus Pompey", "To Sextus Pompey", "To Sextus Pompeius"]
+
+[[correspondents]]
+name = "Germanicus Julius Caesar"
+printed = ["Germanicus Caesar", "To Germanicus Caesar", "Germanicus"]
+
+[[correspondents]]
+name = "Lucius Pomponius Flaccus"
+printed = ["Flaccus", "To Flaccus"]
+
+[[correspondents]]
+name = "Gaius Vibius Rufinus"
+printed = ["Rufinus", "To Rufinus"]
+
+[[correspondents]]
+name = "Cornelius Severus"
+printed = ["Severus", "To Severus"]
+
+[[correspondents]]
+name = "Cassius Salanus"
+printed = ["Salanus", "To Salanus"]
+
+[[correspondents]]
+name = "King Cotys of Thrace"
+printed = ["King Cotys", "To King Cotys"]
+
+[[correspondents]]
+name = "Pompeius Macer"
+printed = ["Macer", "To Macer"]
+
+[[correspondents]]
+name = "Rufus"
+printed = ["To Rufus"]
+
+[[correspondents]]
+name = "Vestalis"
+printed = ["To Vestalis"]
+
+[[correspondents]]
+name = "Publius Suillius Rufus"
+printed = ["Suillius", "To Suillius"]
+
+[[correspondents]]
+name = "Albinovanus Pedo"
+printed = ["Albinovanus", "To Albinovanus"]
+
+[[correspondents]]
+name = "Lucius Junius Gallio"
+printed = ["Gallio", "To Gallio"]
+
+[[correspondents]]
+name = "Tuticanus"
+printed = ["To Tuticanus"]
+
+[[correspondents]]
+name = "Carus"
+printed = ["To Carus"]
+
+[[correspondents]]
+name = "Perilla"
+printed = ["To Perilla"]
+
+[[people]]
+name = "Publius Ovidius Naso (Ovid)"
+dates = "43 B.C.–A.D. 17/18"
+bio = "Roman elegiac poet born at Sulmo (Sulmona) on March 20, 43 B.C., of equestrian rank (Introduction, scan leaf 11, p. vii; Tristia IV. x, scan leaves 245–255, pp. 197–207). Celebrated at Rome for the Amores, Heroides, Ars Amatoria, Metamorphoses, and Fasti, he was relegated by Augustus in A.D. 8 to Tomis on the Black Sea, where he composed the Tristia and Epistulae ex Ponto and died c. A.D. 17."
+wikipedia = "https://en.wikipedia.org/wiki/Ovid"
+wikisource = "https://en.wikisource.org/wiki/Author:Ovid"
+
+[[people]]
+name = "Gaius Julius Caesar Octavianus (Augustus)"
+dates = "63 B.C.–A.D. 14"
+bio = "First Roman emperor (r. 27 B.C.–A.D. 14), who relegated Ovid to Tomis by personal imperial edict in A.D. 8 without confiscating his property or civic rights (Introduction, scan leaves 21–28, pp. xvii–xxiv) and to whom Ovid addressed the single book-length plea of Tristia Book II (scan leaves 105–147 odd, pp. 57–99; Index, scan leaf 541, p. 493)."
+wikipedia = "https://en.wikipedia.org/wiki/Augustus"
+
+[[people]]
+name = "Paullus Fabius Maximus"
+dates = "c. 45 B.C.–A.D. 14"
+bio = "Roman patrician, orator, consul of 11 B.C., and trusted confidant of Augustus, in whose household Ovid's third wife had been brought up alongside Fabius's wife Marcia (Introduction, scan leaves 16–17, pp. xii–xiii). Ovid addressed Ex Ponto I. ii and III. iii (and possibly III. viii) to him and mourned his sudden death in Ex Ponto IV. vi (scan leaf 489, p. 441)."
+wikipedia = "https://en.wikipedia.org/wiki/Paullus_Fabius_Maximus"
+
+[[people]]
+name = "Marcus Valerius Messalinus"
+dates = "fl. 3 B.C.–A.D. 20"
+bio = "Elder son of the orator and literary patron Marcus Valerius Messalla Corvinus, Roman soldier, orator, and consul of 3 B.C., to whom Ovid addressed Ex Ponto I. vii and II. ii and probably Tristia IV. iv (Introduction, scan leaf 16, p. xii; Index, scan leaf 551, p. 503)."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Valerius_Messalla_Messallinus"
+
+[[people]]
+name = "Marcus Aurelius Cotta Maximus"
+dates = "b. after 24 B.C., cos. A.D. 20"
+bio = "Younger son of Messalla Corvinus (adopted into the Aurelii Cottae), poet, orator, and loyal friend in whose suite on Elba Ovid was staying when news of his banishment arrived (Introduction, scan leaves 16, 29, pp. xii, xxv). Ovid addressed six Pontic Epistles to him (Ex Ponto I. v, I. ix, II. iii, II. viii, III. ii, III. v; Index, scan leaf 544, p. 496)."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Aurelius_Cotta_Maximus_Messalinus"
+
+[[people]]
+name = "Brutus"
+dates = "fl. A.D. 8–16"
+bio = "Steadfast Roman friend and literary executor of Ovid (otherwise unknown outside Ovid's exile poetry), who edited the exiled poet's books at Rome and to whom Ovid dedicated the proem and epilogue of Ex Ponto Books I–III (I. i, scan leaf 313, p. 265; III. ix, scan leaf 467, p. 419) as well as Ex Ponto IV. vi and probably Tristia III. iv (Introduction, scan leaves 18–19, 39, pp. xiv–xv, xxxv; Index, scan leaf 542, p. 494)."
+
+[[people]]
+name = "Publius Pomponius Graecinus"
+dates = "cos. suff. A.D. 16, d. A.D. 38"
+bio = "Roman senator, soldier, patron of letters, and brother of Lucius Pomponius Flaccus; consul suffectus in May A.D. 16 and long-standing friend from the time of Ovid's Amores, to whom Ovid addressed Ex Ponto I. vi, II. vi, and the consular congratulation IV. ix (Introduction, scan leaf 17, p. xiii; scan leaf 503, p. 455; Index, scan leaf 547, p. 499)."
+wikipedia = "https://en.wikipedia.org/wiki/Gaius_Pomponius_Graecinus"
+
+[[people]]
+name = "Curtius Atticus"
+dates = "1st century A.D."
+bio = "Intimate Roman friend and literary critic of Ovid who remained loyal after the poet's disgrace; recipient of Ex Ponto II. iv and II. vii (scan leaves 387, 397, pp. 339, 349) and probably Tristia V. iv (Introduction, scan leaves 18–19, pp. xiv–xv; Index, scan leaf 541, p. 493)."
+
+[[people]]
+name = "Sextus Pompeius"
+dates = "cos. A.D. 14, d. c. A.D. 39"
+bio = "Wealthy Roman consular descended from an uncle of Pompey the Great and friend of Germanicus, who safeguarded Ovid's journey into exile and received four epistles in Ex Ponto Book IV (IV. i, IV. iv, IV. v, IV. xv; Introduction, scan leaf 17, p. xiii; Index, scan leaf 554, p. 506)."
+wikipedia = "https://en.wikipedia.org/wiki/Sextus_Pompeius_(consul_14)"
+
+[[people]]
+name = "Germanicus Julius Caesar"
+dates = "15 B.C.–A.D. 19"
+bio = "Son of the elder Drusus, nephew and adoptive son of Tiberius, and poet-general whose intercession Ovid sought in later exile, addressing Ex Ponto II. i to him on Tiberius's Pannonian triumph and re-dedicating the Fasti to him (Introduction, scan leaves 19–20, pp. xv–xvi; scan leaf 367, p. 319; Index, scan leaf 546, p. 498)."
+wikipedia = "https://en.wikipedia.org/wiki/Germanicus"
+
+[[people]]
+name = "Albinovanus Pedo"
+dates = "fl. A.D. 14–16"
+bio = "Augustan epic poet and epigrammatist who served as cavalry commander under Germanicus on the North Sea campaign and received Ex Ponto IV. x comparing Ovid's endurance at Tomis to Ulysses' wanderings (scan leaf 511, p. 463; Index, scan leaf 540, p. 492)."
+wikipedia = "https://en.wikipedia.org/wiki/Albinovanus_Pedo"
+
+[[people]]
+name = "Arthur Leslie Wheeler"
+dates = "1871–1932"
+bio = "American classical scholar, Alumnae Professor of Latin at Bryn Mawr College (and later Professor of Latin at Princeton University), who edited the Latin text and authored the English translation, historical Introduction, and critical notes for this 1924 edition of Ovid's Tristia and Ex Ponto (title leaf, scan leaf 7)."
+wikipedia = "https://en.wikipedia.org/wiki/Arthur_Leslie_Wheeler"
+
+[[links]]
+label = "Ovid on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Ovid"
+
+[[links]]
+label = "Tristia on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Tristia"
+
+[[links]]
+label = "Epistulae ex Ponto on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Epistulae_ex_Ponto"
+
+[[links]]
+label = "Source Scan (ovid0000arth_j8i0) at Internet Archive"
+url = "https://archive.org/details/ovid0000arth_j8i0"

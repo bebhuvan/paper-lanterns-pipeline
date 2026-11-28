@@ -1,0 +1,21 @@
+[book]
+book_id = "plato-epistles-1925"
+title = "Thirteen Epistles of Plato"
+author_or_editor = "Plato; L. A. Post (tr.)"
+authors = ["Plato", "L. A. Post (tr.)"]
+publication_year = 1925
+subtitle = "Introduction, Translation and Notes"
+imprint = "Oxford: At the Clarendon Press, 1925"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "thirteenepistles0000plat"
+source_pdf = "sources/thirteenepistles0000plat/thirteenepistles0000plat.originals.pdf"
+source_pdf_sha256 = "d31f077d9c88c06c131fa04ab04d2315487331a4e599814fa4e1a4be9448af35"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

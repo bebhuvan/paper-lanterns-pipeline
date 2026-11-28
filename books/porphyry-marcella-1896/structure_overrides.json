@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "porphyry-marcella-1896",
+  "notes": "Restore sec-01 Frontmatter (leaves 3-54, pp. [3]-50) and sec-02 Epistolary Part starting at divisional fly-title leaf 55 (p. [51]), and supply scan-cited c. A.D. 303 dating + canonical correspondents for letter-0001 (Introduction, scan leaves 39-41, pp. 35-37).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 3,
+        "block_id": "p0003-b0001",
+        "bbox_y0": 225.0,
+        "anchor_text_prefix": "THE LETTER OF PORPHYRY",
+        "source": "model"
+      },
+      "kind": "apparatus"
+    },
+    {
+      "anchor": {
+        "page_number": 55,
+        "block_id": "p0055-b0001",
+        "bbox_y0": 385.0,
+        "anchor_text_prefix": "PORPHYRY THE PHILOSOPHER",
+        "source": "model"
+      },
+      "kind": "apparatus"
+    },
+    {
+      "anchor": {
+        "page_number": 57,
+        "block_id": "p0057-b0001",
+        "bbox_y0": 265.0,
+        "anchor_text_prefix": "PORPHYRY THE PHILOSOPHER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "PORPHYRY THE PHILOSOPHER TO MARCELLA",
+      "senders": [
+        {
+          "name": "Porphyry of Tyre",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Marcella",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "c. A.D. 303",
+      "date_iso": null
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "Frontmatter",
+      "title_tagged": "Frontmatter",
+      "start_anchor": {
+        "page_number": 3,
+        "block_id": "p0003-b0001",
+        "bbox_y0": 225.0,
+        "anchor_text_prefix": "THE LETTER OF PORPHYRY",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 54,
+        "block_id": "p0054-b0003",
+        "bbox_y0": 162.0,
+        "anchor_text_prefix": "To all these I desire to offer my warmest thanks",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "PORPHYRY THE PHILOSOPHER TO MARCELLA",
+      "title_tagged": "PORPHYRY THE PHILOSOPHER TO MARCELLA",
+      "start_anchor": {
+        "page_number": 55,
+        "block_id": "p0055-b0001",
+        "bbox_y0": 385.0,
+        "anchor_text_prefix": "PORPHYRY THE PHILOSOPHER",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 83,
+        "block_id": "p0083-b0004",
+        "bbox_y0": 759.0,
+        "anchor_text_prefix": "Printed by Ballantyne",
+        "source": "model"
+      }
+    }
+  ]
+}

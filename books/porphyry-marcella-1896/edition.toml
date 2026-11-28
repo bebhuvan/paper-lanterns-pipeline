@@ -1,0 +1,74 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition (IA: letterofporphyry0000alic) so a reader can verify it.
+
+[edition]
+publisher = "George Redway"  # title leaf (scan leaf 7): "LONDON / GEORGE REDWAY / 1896" ; colophon (scan leaf 83, p. [79]): "Printed by BALLANTYNE, HANSON & CO. / London and Edinburgh."
+translators = ["Alice Zimmern"]
+
+[default_sender]
+name = "Porphyry of Tyre"
+source = "title leaf (scan leaf 7): \"PORPHYRY / THE PHILOSOPHER / TO / HIS WIFE / MARCELLA\" ; Introduction (scan leaves 36–37, pp. 32–33): \"Porphyry was a Tyrian of good descent. He was born in the year 233 A.D. ... His real name was Malchus ... and Longinus bestowed on him the title Porphyrius (πορφύριος)\" ; Letter header (scan leaf 57, p. 53): \"PORPHYRY THE PHILOSOPHER / TO MARCELLA\"."
+
+[about]
+paragraphs = [
+  "Written around A.D. 303 during a forced absence on \"the affairs of the Greeks\" roughly ten months after his late-life marriage in Rome in A.D. 302 (Introduction, scan leaves 39–41, pp. 35–37; Letter § 1–4, scan leaves 57–60, pp. 53–56), Porphyry of Tyre's philosophical letter to his wife Marcella—a Roman widow and mother of five daughters and two sons—unfolds a deeply personal Neo-Platonic consolation. Across thirty-five surviving sections (scan leaves 57–83, pp. 53–[79], breaking off abruptly where the Milan manuscript ends), Porphyry counsels Marcella not to grieve for his bodily absence, tracing the ascent of the rational soul toward the divine through the four cardinal virtues of faith, truth, love, and hope, and distinguishing inward purity of mind from outward sacrifice.",
+  "Lost for centuries until Cardinal Angelo Mai discovered a fifteenth-century manuscript codex in the Ambrosian Library at Milan in 1816 (frontispiece plate, scan leaf 6; Introduction, scan leaves 41, 53–54, pp. 37, 49–50), the letter received its first English translation in this 1896 London edition published by George Redway (title leaf, scan leaf 7). Classical scholar Alice Zimmern (1855–1939) prepared her rendering from Mai's text alongside August Nauck's Teubner edition, prefaced by an essay on late-antique Neo-Platonism by Richard Garnett, C.B., LL.D., Keeper of Printed Books at the British Museum (Preface, scan leaves 9–20, pp. 5–16, dated October 1895), and Zimmern's own historical Introduction on Alexandria, Plotinus, Porphyry, and his treatise (scan leaves 21–54, pp. 17–50)."
+]
+
+[[correspondents]]
+name = "Porphyry of Tyre"
+printed = ["Porphyry", "Porphyry the Philosopher", "Porphyrius", "Malchus"]
+
+[[correspondents]]
+name = "Marcella"
+printed = ["Marcella", "To Marcella"]
+
+[[people]]
+name = "Porphyry of Tyre"
+dates = "A.D. 233–c. 305"
+bio = "Tyrian Neo-Platonist philosopher (born Malchus, named Porphyrius by his Athenian teacher Cassius Longinus; scan leaves 36–37, pp. 32–33), devoted disciple, biographer, and editor of Plotinus in Rome, who married Marcella in A.D. 302 and addressed this surviving philosophical epistle to console and guide her during his journey."
+wikipedia = "https://en.wikipedia.org/wiki/Porphyry_(philosopher)"
+wikisource = "https://en.wikisource.org/wiki/Author:Porphyry"
+
+[[people]]
+name = "Marcella"
+dates = "fl. c. A.D. 302–303"
+bio = "Roman matron, widow of a friend of Porphyry and mother of five daughters and two sons, whom Porphyry wedded in Rome in A.D. 302 on account of her disposition suited to true philosophy (Introduction, scan leaves 39–40, pp. 35–36; Letter § 1–3, scan leaves 57–59, pp. 53–55)."
+
+[[people]]
+name = "Alice Zimmern"
+dates = "1855–1939"
+bio = "English classical scholar, suffragist, and alumna of Girton College, Cambridge (title leaf, scan leaf 7), who produced this first English translation of Porphyry's Letter to Marcella together with a thirty-four-page Introduction on Plotinus and Neo-Platonism (scan leaves 21–54, pp. 17–50)."
+wikipedia = "https://en.wikipedia.org/wiki/Alice_Zimmern"
+wikisource = "https://en.wikisource.org/wiki/Author:Alice_Zimmern"
+
+[[people]]
+name = "Richard Garnett"
+dates = "1835–1906"
+bio = "English scholar, author, and Keeper of Printed Books at the British Museum, who contributed the critical Preface comparing third- and fourth-century Neo-Platonic ethics with primitive Christianity (title leaf, scan leaf 7; Preface, scan leaves 9–20, pp. 5–16)."
+wikipedia = "https://en.wikipedia.org/wiki/Richard_Garnett"
+wikisource = "https://en.wikisource.org/wiki/Author:Richard_Garnett"
+
+[[people]]
+name = "Plotinus"
+dates = "A.D. 204–270"
+bio = "Founder of Neo-Platonism, born at Lykopolis in Egypt and pupil of Ammonius Saccas at Alexandria, under whom Porphyry studied in Rome for six years and whose Enneads Porphyry arranged and edited (Introduction, scan leaves 29–37, pp. 25–33)."
+wikipedia = "https://en.wikipedia.org/wiki/Plotinus"
+
+[[people]]
+name = "Angelo Mai"
+dates = "1782–1854"
+bio = "Italian cardinal and philologist who discovered the lost Greek manuscript of Porphyry's Letter to Marcella in the Ambrosian Library at Milan and published the editio princeps in 1816 (frontispiece, scan leaf 6; Introduction, scan leaves 41, 53, pp. 37, 49)."
+wikipedia = "https://en.wikipedia.org/wiki/Angelo_Mai"
+
+[[links]]
+label = "Porphyry (philosopher) on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Porphyry_(philosopher)"
+
+[[links]]
+label = "Alice Zimmern on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Alice_Zimmern"
+
+[[links]]
+label = "Porphyry the Philosopher to His Wife, Marcella (1896) at Internet Archive"
+url = "https://archive.org/details/letterofporphyry0000alic"

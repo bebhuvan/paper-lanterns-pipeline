@@ -1,0 +1,2483 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "ovid-tristia-ex-ponto-1924",
+  "notes": "Populate uniform Ovid/Naso senders, full printed labels, disambiguated recipients, and Wheeler's chronological table dates (pp. xxxiv-xxxv) across all 96 poems.",
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "INTRODUCTION",
+      "start_anchor": {
+        "page_number": 7,
+        "block_id": "p0007-b0001",
+        "bbox_y0": 95.0,
+        "anchor_text_prefix": "OVID",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 48,
+        "block_id": "p0048-b0018",
+        "bbox_y0": 762.0,
+        "anchor_text_prefix": "Full lists of editions may be found in Owen's edition of the Tri",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "TRISTIA — BOOK I",
+      "start_anchor": {
+        "page_number": 49,
+        "block_id": "p0049-b0001",
+        "bbox_y0": 355.0,
+        "anchor_text_prefix": "OVID'S TRISTIA",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 103,
+        "block_id": "p0103-b0003",
+        "bbox_y0": 500.0,
+        "anchor_text_prefix": "35 And so, kindly reader, you should grant me the more indulgenc",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "TRISTIA — BOOK II",
+      "start_anchor": {
+        "page_number": 105,
+        "block_id": "p0105-b0001",
+        "bbox_y0": 232.0,
+        "anchor_text_prefix": "BOOK II",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 147,
+        "block_id": "p0147-b0002",
+        "bbox_y0": 98.0,
+        "anchor_text_prefix": "May this, I pray, and other things have power to bend thy will, ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "TRISTIA — BOOK III",
+      "start_anchor": {
+        "page_number": 149,
+        "block_id": "p0149-b0001",
+        "bbox_y0": 232.0,
+        "anchor_text_prefix": "BOOK III",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 205,
+        "block_id": "p0205-b0002",
+        "bbox_y0": 80.0,
+        "anchor_text_prefix": "Scythian tongues chatter on almost every side, and I think I cou",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "TRISTIA — BOOK IV",
+      "start_anchor": {
+        "page_number": 207,
+        "block_id": "p0207-b0001",
+        "bbox_y0": 205.0,
+        "anchor_text_prefix": "BOOK IV",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 255,
+        "block_id": "p0255-b0002",
+        "bbox_y0": 105.0,
+        "anchor_text_prefix": "tooth any work of mine. For although this age of ours has brough",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "TRISTIA — BOOK V",
+      "start_anchor": {
+        "page_number": 257,
+        "block_id": "p0257-b0001",
+        "bbox_y0": 562.0,
+        "anchor_text_prefix": "BOOK V",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 309,
+        "block_id": "p0309-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "husband's testimony. That none may think it rashly given, stand ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "EX PONTO — BOOK I",
+      "start_anchor": {
+        "page_number": 311,
+        "block_id": "p0311-b0001",
+        "bbox_y0": 418.0,
+        "anchor_text_prefix": "EPISTULAE EX PONTO",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0003",
+        "bbox_y0": 408.0,
+        "anchor_text_prefix": "37 Unless you and, like you, your brother were mitigating these ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "EX PONTO — BOOK II",
+      "start_anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0001",
+        "bbox_y0": 222.0,
+        "anchor_text_prefix": "BOOK II",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 419,
+        "block_id": "p0419-b0002",
+        "bbox_y0": 82.0,
+        "anchor_text_prefix": "Sooner shall I forget my own name than allow your loyalty to be ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "EX PONTO — BOOK III",
+      "start_anchor": {
+        "page_number": 421,
+        "block_id": "p0421-b0001",
+        "bbox_y0": 478.0,
+        "anchor_text_prefix": "BOOK III",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 471,
+        "block_id": "p0471-b0002",
+        "bbox_y0": 103.0,
+        "anchor_text_prefix": "that befits it. Of what am I to write save the evils of a bitter",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "EX PONTO — BOOK IV",
+      "start_anchor": {
+        "page_number": 473,
+        "block_id": "p0473-b0001",
+        "bbox_y0": 212.0,
+        "anchor_text_prefix": "BOOK IV",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 537,
+        "block_id": "p0537-b0003",
+        "bbox_y0": 500.0,
+        "anchor_text_prefix": "47 So, Malice, cease to tear one banished from his country; scat",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "index",
+      "title_plain": "INDEX",
+      "start_anchor": {
+        "page_number": 539,
+        "block_id": "p0539-b0001",
+        "bbox_y0": 225.0,
+        "anchor_text_prefix": "INDEX",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 559,
+        "block_id": "p0559-b0011",
+        "bbox_y0": 585.0,
+        "anchor_text_prefix": "Zerinthia (litora), T. i. 10. 19 n.",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "backmatter",
+      "title_plain": "Colophon",
+      "start_anchor": {
+        "page_number": 559,
+        "block_id": "p0559-b0012",
+        "bbox_y0": 875.0,
+        "anchor_text_prefix": "Printed in Great Britain by R. & R. Clark, Limited, Edinburgh.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 559,
+        "block_id": "p0559-b0012",
+        "bbox_y0": 875.0,
+        "anchor_text_prefix": "Printed in Great Britain by R. & R. Clark, Limited, Edinburgh.",
+        "source": "human"
+      }
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 167,
+      "block_id": "p0167-b0003",
+      "bbox_y0": 243.0,
+      "anchor_text_prefix": "IVb",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 7,
+        "block_id": "p0007-b0001",
+        "bbox_y0": 95.0,
+        "anchor_text_prefix": "OVID",
+        "source": "human"
+      },
+      "kind": "apparatus",
+      "label": "Title Page",
+      "date_iso": null,
+      "date_raw": null
+    },
+    {
+      "anchor": {
+        "page_number": 105,
+        "block_id": "p0105-b0001",
+        "bbox_y0": 232.0,
+        "anchor_text_prefix": "BOOK II",
+        "source": "human"
+      },
+      "kind": "apparatus",
+      "label": "BOOK II",
+      "title": "Book II"
+    },
+    {
+      "anchor": {
+        "page_number": 149,
+        "block_id": "p0149-b0001",
+        "bbox_y0": 232.0,
+        "anchor_text_prefix": "BOOK III",
+        "source": "human"
+      },
+      "kind": "apparatus",
+      "label": "BOOK III",
+      "title": "Book III"
+    },
+    {
+      "anchor": {
+        "page_number": 51,
+        "block_id": "p0051-b0002",
+        "bbox_y0": 295.0,
+        "anchor_text_prefix": "I. The Poet to his Book1",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. The Poet to his Book",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Book",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 61,
+        "block_id": "p0061-b0003",
+        "bbox_y0": 178.0,
+        "anchor_text_prefix": "II. Storm and Prayer",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. Storm and Prayer",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 67,
+        "block_id": "p0067-b0005",
+        "bbox_y0": 810.0,
+        "anchor_text_prefix": "III. The Night of Exile",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. The Night of Exile",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 75,
+        "block_id": "p0075-b0003",
+        "bbox_y0": 478.0,
+        "anchor_text_prefix": "IV. On the Deep",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. On the Deep",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 77,
+        "block_id": "p0077-b0003",
+        "bbox_y0": 485.0,
+        "anchor_text_prefix": "V. To a Faithful Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To a Faithful Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Faithful Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 83,
+        "block_id": "p0083-b0003",
+        "bbox_y0": 380.0,
+        "anchor_text_prefix": "VI. To His Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. To His Wife",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 85,
+        "block_id": "p0085-b0003",
+        "bbox_y0": 598.0,
+        "anchor_text_prefix": "VII. The Metamorphoses",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. The Metamorphoses",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 89,
+        "block_id": "p0089-b0003",
+        "bbox_y0": 240.0,
+        "anchor_text_prefix": "VIII. To a Traitorous Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. To a Traitorous Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Traitorous Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 91,
+        "block_id": "p0091-b0004",
+        "bbox_y0": 820.0,
+        "anchor_text_prefix": "IX. To a Steadfast Friend1",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. To a Steadfast Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Steadfast Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 97,
+        "block_id": "p0097-b0003",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "X. The Exile's Journey",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. The Exile's Journey",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 101,
+        "block_id": "p0101-b0003",
+        "bbox_y0": 303.0,
+        "anchor_text_prefix": "XI. Epilogue",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XI. Epilogue",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 8–9",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 105,
+        "block_id": "p0105-b0002",
+        "bbox_y0": 288.0,
+        "anchor_text_prefix": "The Poet's Plea",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "Book II. The Poet's Plea",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "c. A.D. 9",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Augustus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 149,
+        "block_id": "p0149-b0002",
+        "bbox_y0": 288.0,
+        "anchor_text_prefix": "I. Proem",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. Proem",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 155,
+        "block_id": "p0155-b0003",
+        "bbox_y0": 470.0,
+        "anchor_text_prefix": "II. Better Death than Exile",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. Better Death than Exile",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 157,
+        "block_id": "p0157-b0003",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "III. To his Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. To his Wife",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 163,
+        "block_id": "p0163-b0005",
+        "bbox_y0": 565.0,
+        "anchor_text_prefix": "IV. To a Friend—in Warning",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. To a Friend—in Warning",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Friend—in Warning",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 169,
+        "block_id": "p0169-b0003",
+        "bbox_y0": 382.0,
+        "anchor_text_prefix": "V. To One who has been faithful",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To One who has been faithful",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "One who has been faithful",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 173,
+        "block_id": "p0173-b0003",
+        "bbox_y0": 325.0,
+        "anchor_text_prefix": "VI. To an old Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. To an old Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "an old Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 175,
+        "block_id": "p0175-b0003",
+        "bbox_y0": 535.0,
+        "anchor_text_prefix": "VII. To Perilla",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. To Perilla",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Perilla",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 179,
+        "block_id": "p0179-b0003",
+        "bbox_y0": 460.0,
+        "anchor_text_prefix": "VIII. The Exile's Prayer",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. The Exile's Prayer",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 181,
+        "block_id": "p0181-b0003",
+        "bbox_y0": 999.0,
+        "anchor_text_prefix": "IX. The Origin of Tomis",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. The Origin of Tomis",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 185,
+        "block_id": "p0185-b0004",
+        "bbox_y0": 255.0,
+        "anchor_text_prefix": "X. The Rigours of Tomis",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. The Rigours of Tomis",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 189,
+        "block_id": "p0189-b0003",
+        "bbox_y0": 708.0,
+        "anchor_text_prefix": "XI. To an Enemy",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XI. To an Enemy",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "an Enemy",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 195,
+        "block_id": "p0195-b0003",
+        "bbox_y0": 365.0,
+        "anchor_text_prefix": "XII. Springtime in Tomis",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XII. Springtime in Tomis",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 199,
+        "block_id": "p0199-b0003",
+        "bbox_y0": 335.0,
+        "anchor_text_prefix": "XIII. A Birthday at Tomis",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XIII. A Birthday at Tomis",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 201,
+        "block_id": "p0201-b0003",
+        "bbox_y0": 398.0,
+        "anchor_text_prefix": "XIV. Epilogue—to an unnamed Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XIV. Epilogue—to an unnamed Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 9–10",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "an unnamed Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 207,
+        "block_id": "p0207-b0002",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "I. A Plea for Indulgence",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. A Plea for Indulgence",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 215,
+        "block_id": "p0215-b0002",
+        "bbox_y0": 92.0,
+        "anchor_text_prefix": "II. A Triumph over Germany",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. A Triumph over Germany",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 219,
+        "block_id": "p0219-b0004",
+        "bbox_y0": 600.0,
+        "anchor_text_prefix": "III. To his Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. To his Wife",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 225,
+        "block_id": "p0225-b0004",
+        "bbox_y0": 455.0,
+        "anchor_text_prefix": "IV. To a Noble Friend 1",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. To a Noble Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Noble Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 231,
+        "block_id": "p0231-b0004",
+        "bbox_y0": 465.0,
+        "anchor_text_prefix": "V. To a Loyal Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To a Loyal Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Loyal Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 233,
+        "block_id": "p0233-b0003",
+        "bbox_y0": 625.0,
+        "anchor_text_prefix": "VI. Time brings no Anodyne",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. Time brings no Anodyne",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 237,
+        "block_id": "p0237-b0003",
+        "bbox_y0": 435.0,
+        "anchor_text_prefix": "VII. A Reproach",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. A Reproach",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 239,
+        "block_id": "p0239-b0003",
+        "bbox_y0": 418.0,
+        "anchor_text_prefix": "VIII. An Exile's Declining Years",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. An Exile's Declining Years",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 243,
+        "block_id": "p0243-b0003",
+        "bbox_y0": 383.0,
+        "anchor_text_prefix": "IX. A Threat",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. A Threat",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 245,
+        "block_id": "p0245-b0003",
+        "bbox_y0": 520.0,
+        "anchor_text_prefix": "X. The Poet's Autobiography 1",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. The Poet's Autobiography",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 10–11",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 257,
+        "block_id": "p0257-b0002",
+        "bbox_y0": 680.0,
+        "anchor_text_prefix": "I. A Proem and an Apology",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. A Proem and an Apology",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 263,
+        "block_id": "p0263-b0003",
+        "bbox_y0": 230.0,
+        "anchor_text_prefix": "II. To His Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. To His Wife",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 269,
+        "block_id": "p0269-b0002",
+        "bbox_y0": 120.0,
+        "anchor_text_prefix": "III. An Appeal to Bacchus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. An Appeal to Bacchus",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Bacchus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 273,
+        "block_id": "p0273-b0002",
+        "bbox_y0": 110.0,
+        "anchor_text_prefix": "IV. The Poet's Letter greets a True Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. The Poet's Letter greets a True Friend",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 275,
+        "block_id": "p0275-b0004",
+        "bbox_y0": 655.0,
+        "anchor_text_prefix": "V. My Lady’s Birthday",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. My Lady’s Birthday",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 281,
+        "block_id": "p0281-b0002",
+        "bbox_y0": 119.0,
+        "anchor_text_prefix": "VI. BE FAITHFUL",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. Be Faithful",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 283,
+        "block_id": "p0283-b0003",
+        "bbox_y0": 570.0,
+        "anchor_text_prefix": "VII. “ Among the Goths ”",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. “ Among the Goths ”",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 289,
+        "block_id": "p0289-b0002",
+        "bbox_y0": 112.0,
+        "anchor_text_prefix": "VIII. To a Detractor",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. To a Detractor",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Detractor",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 291,
+        "block_id": "p0291-b0004",
+        "bbox_y0": 462.0,
+        "anchor_text_prefix": "IX. In Gratitude",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. In Gratitude",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 293,
+        "block_id": "p0293-b0004",
+        "bbox_y0": 725.0,
+        "anchor_text_prefix": "X. The Evils of Tomis",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. The Evils of Tomis",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 297,
+        "block_id": "p0297-b0004",
+        "bbox_y0": 640.0,
+        "anchor_text_prefix": "XI. To his Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XI. To his Wife",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 299,
+        "block_id": "p0299-b0005",
+        "bbox_y0": 745.0,
+        "anchor_text_prefix": "XII. Once a Poet—",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XII. Once a Poet—",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 305,
+        "block_id": "p0305-b0003",
+        "bbox_y0": 245.0,
+        "anchor_text_prefix": "XIII. Sick and Reproachful",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XIII. Sick and Reproachful",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 307,
+        "block_id": "p0307-b0003",
+        "bbox_y0": 385.0,
+        "anchor_text_prefix": "XIV. To his Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XIV. To his Wife",
+      "senders": [
+        {
+          "name": "Ovid",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 11–12",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 313,
+        "block_id": "p0313-b0002",
+        "bbox_y0": 303.0,
+        "anchor_text_prefix": "I. To Brutus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. To Brutus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Brutus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 319,
+        "block_id": "p0319-b0003",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "II. To Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. To Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Paullus Fabius Maximus"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 329,
+        "block_id": "p0329-b0003",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "III. To Rufinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. To Rufinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Rufinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0003",
+        "bbox_y0": 386.0,
+        "anchor_text_prefix": "IV. To his Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. To his Wife",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0003",
+        "bbox_y0": 328.0,
+        "anchor_text_prefix": "V. To Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Marcus Aurelius Cotta Maximus"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 345,
+        "block_id": "p0345-b0003",
+        "bbox_y0": 305.0,
+        "anchor_text_prefix": "VI. To Graecinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. To Graecinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Graecinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 349,
+        "block_id": "p0349-b0003",
+        "bbox_y0": 185.0,
+        "anchor_text_prefix": "VII. To Messalinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. To Messalinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Messalinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 353,
+        "block_id": "p0353-b0003",
+        "bbox_y0": 490.0,
+        "anchor_text_prefix": "VIII. To Severus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. To Severus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Severus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 359,
+        "block_id": "p0359-b0003",
+        "bbox_y0": 310.0,
+        "anchor_text_prefix": "IX. To Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. To Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Marcus Aurelius Cotta Maximus"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 363,
+        "block_id": "p0363-b0003",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "X. To Flaccus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. To Flaccus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Flaccus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0002",
+        "bbox_y0": 268.0,
+        "anchor_text_prefix": "I. To Germanicus Caesar",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. To Germanicus Caesar",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Germanicus Caesar",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 371,
+        "block_id": "p0371-b0003",
+        "bbox_y0": 565.0,
+        "anchor_text_prefix": "II. To Messalinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. To Messalinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Messalinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 381,
+        "block_id": "p0381-b0002",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "III. To Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. To Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Marcus Aurelius Cotta Maximus"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 387,
+        "block_id": "p0387-b0003",
+        "bbox_y0": 396.0,
+        "anchor_text_prefix": "IV. To Atticus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. To Atticus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Atticus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 389,
+        "block_id": "p0389-b0003",
+        "bbox_y0": 510.0,
+        "anchor_text_prefix": "V. To Salanus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To Salanus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Salanus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 395,
+        "block_id": "p0395-b0003",
+        "bbox_y0": 318.0,
+        "anchor_text_prefix": "VI. To Graecinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. To Graecinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Graecinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 397,
+        "block_id": "p0397-b0003",
+        "bbox_y0": 558.0,
+        "anchor_text_prefix": "VII. To Atticus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. To Atticus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Atticus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 403,
+        "block_id": "p0403-b0003",
+        "bbox_y0": 505.0,
+        "anchor_text_prefix": "VIII. To Cotta Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. To Cotta Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Marcus Aurelius Cotta Maximus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 409,
+        "block_id": "p0409-b0004",
+        "bbox_y0": 365.0,
+        "anchor_text_prefix": "IX. To King Cotys",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. To King Cotys",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "King Cotys",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 415,
+        "block_id": "p0415-b0002",
+        "bbox_y0": 120.0,
+        "anchor_text_prefix": "X. To Macer",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. To Macer",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Macer",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 417,
+        "block_id": "p0417-b0003",
+        "bbox_y0": 805.0,
+        "anchor_text_prefix": "XI. To Rufus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XI. To Rufus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Rufus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 421,
+        "block_id": "p0421-b0002",
+        "bbox_y0": 583.0,
+        "anchor_text_prefix": "I. To his Wife",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. To his Wife",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Ovid's Wife"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 433,
+        "block_id": "p0433-b0002",
+        "bbox_y0": 115.0,
+        "anchor_text_prefix": "II. To Cotta",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. To Cotta",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Marcus Aurelius Cotta Maximus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 439,
+        "block_id": "p0439-b0005",
+        "bbox_y0": 600.0,
+        "anchor_text_prefix": "III. To Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. To Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Paullus Fabius Maximus"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 447,
+        "block_id": "p0447-b0003",
+        "bbox_y0": 375.0,
+        "anchor_text_prefix": "IV. To Rufinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. To Rufinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Rufinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 455,
+        "block_id": "p0455-b0004",
+        "bbox_y0": 380.0,
+        "anchor_text_prefix": "V. To Maximus Cotta",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To Maximus Cotta",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Marcus Aurelius Cotta Maximus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 459,
+        "block_id": "p0459-b0003",
+        "bbox_y0": 390.0,
+        "anchor_text_prefix": "VI. To a Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. To a Friend",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 463,
+        "block_id": "p0463-b0004",
+        "bbox_y0": 485.0,
+        "anchor_text_prefix": "VII. To Friends",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. To Friends",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Friends",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 465,
+        "block_id": "p0465-b0003",
+        "bbox_y0": 800.0,
+        "anchor_text_prefix": "VIII. To Maximus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. To Maximus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Paullus Fabius Maximus"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 467,
+        "block_id": "p0467-b0004",
+        "bbox_y0": 683.0,
+        "anchor_text_prefix": "IX. To Brutus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. To Brutus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 12–13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Brutus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 473,
+        "block_id": "p0473-b0002",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "I. To Sextus Pompey",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "I. To Sextus Pompey",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Sextus Pompey",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 475,
+        "block_id": "p0475-b0003",
+        "bbox_y0": 485.0,
+        "anchor_text_prefix": "II. To Severus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "II. To Severus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Severus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 479,
+        "block_id": "p0479-b0003",
+        "bbox_y0": 290.0,
+        "anchor_text_prefix": "III. To a Faithless Friend",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "III. To a Faithless Friend",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "a Faithless Friend",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 483,
+        "block_id": "p0483-b0003",
+        "bbox_y0": 400.0,
+        "anchor_text_prefix": "IV. To Sextus Pompeius",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IV. To Sextus Pompeius",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "c. A.D. 13",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Sextus Pompeius",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 487,
+        "block_id": "p0487-b0003",
+        "bbox_y0": 255.0,
+        "anchor_text_prefix": "V. To Sextus Pompeius",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "V. To Sextus Pompeius",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "c. A.D. 14",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Sextus Pompeius",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 489,
+        "block_id": "p0489-b0005",
+        "bbox_y0": 618.0,
+        "anchor_text_prefix": "VI. To Brutus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VI. To Brutus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Autumn, A.D. 14",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Brutus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 493,
+        "block_id": "p0493-b0003",
+        "bbox_y0": 475.0,
+        "anchor_text_prefix": "VII. To Vestalis",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VII. To Vestalis",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Vestalis",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 497,
+        "block_id": "p0497-b0003",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "VIII. To Suillius",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "VIII. To Suillius",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Suillius",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 503,
+        "block_id": "p0503-b0004",
+        "bbox_y0": 420.0,
+        "anchor_text_prefix": "IX. To Graecinus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "IX. To Graecinus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Spring, A.D. 16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Graecinus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 511,
+        "block_id": "p0511-b0003",
+        "bbox_y0": 790.0,
+        "anchor_text_prefix": "X. To Albinovanus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "X. To Albinovanus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Albinovanus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 517,
+        "block_id": "p0517-b0005",
+        "bbox_y0": 735.0,
+        "anchor_text_prefix": "XI. To Gallio",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XI. To Gallio",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Gallio",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 519,
+        "block_id": "p0519-b0003",
+        "bbox_y0": 600.0,
+        "anchor_text_prefix": "XII. To Tuticanus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XII. To Tuticanus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Tuticanus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 523,
+        "block_id": "p0523-b0003",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "XIII. To Carus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XIII. To Carus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Winter, A.D. 14–15",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Carus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 527,
+        "block_id": "p0527-b0003",
+        "bbox_y0": 265.0,
+        "anchor_text_prefix": "XIV. To Tuticanus",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XIV. To Tuticanus",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Tuticanus",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 531,
+        "block_id": "p0531-b0003",
+        "bbox_y0": 415.0,
+        "anchor_text_prefix": "XV. To Sextus Pompeius",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XV. To Sextus Pompeius",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "Sextus Pompeius",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 533,
+        "block_id": "p0533-b0004",
+        "bbox_y0": 775.0,
+        "anchor_text_prefix": "XVI. To an Enemy",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "XVI. To an Enemy",
+      "senders": [
+        {
+          "name": "Naso",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "A.D. 13–16",
+      "date_iso": null,
+      "recipients": [
+        {
+          "name": "an Enemy",
+          "kind": "person"
+        }
+      ]
+    }
+  ]
+}
