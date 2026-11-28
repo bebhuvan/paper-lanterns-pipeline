@@ -1,0 +1,21 @@
+[book]
+book_id = "pliny-letters-vol2-1915"
+title = "Letters, Vol. II (Books VII–X)"
+author_or_editor = "Pliny the Younger (tr. William Melmoth, rev. W. M. L. Hutchinson)"
+authors = ["Pliny the Younger", "William Melmoth (tr.)", "W. M. L. Hutchinson (ed.)"]
+publication_year = 1915
+subtitle = ""
+imprint = "London: William Heinemann; New York: G. P. Putnam's Sons, 1915 (reprinted 1927)"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "letterswithengli02plinuoft"
+source_pdf = "sources/letterswithengli02plinuoft/letterswithengli02plinuoft.originals.pdf"
+source_pdf_sha256 = "4bc2f59f94360e9cf195d65ae4b7d8ce2155eab82840cf8740e3d29000c25789"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

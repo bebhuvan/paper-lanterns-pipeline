@@ -1,0 +1,145 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "pliny-letters-vol2-1915",
+  "notes": "Phase 4 Plane-2 boundary overrides: anchor Book VII I and Book VIII I after section titles; unify Book X. lviii (pp. 363-367) as one LetterUnit with 4 nested imperial enclosures.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 15,
+        "block_id": "p0015-b0001",
+        "anchor_text_prefix": "THE LETTERS OF PLINY",
+        "source": "model"
+      },
+      "kind": "document",
+      "label": "Book VII Title"
+    },
+    {
+      "anchor": {
+        "page_number": 15,
+        "block_id": "p0015-b0003",
+        "anchor_text_prefix": "I",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "I"
+    },
+    {
+      "anchor": {
+        "page_number": 105,
+        "block_id": "p0105-b0001",
+        "anchor_text_prefix": "BOOK VIII",
+        "source": "model"
+      },
+      "kind": "document",
+      "label": "Book VIII Title"
+    },
+    {
+      "anchor": {
+        "page_number": 105,
+        "block_id": "p0105-b0002",
+        "anchor_text_prefix": "I",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "I"
+    },
+    {
+      "anchor": {
+        "page_number": 363,
+        "block_id": "p0363-b0002",
+        "anchor_text_prefix": "LVIII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LVIII",
+      "senders": [{"name": "Pliny", "kind": "person"}],
+      "recipients": [{"name": "Trajan", "kind": "person"}]
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 363,
+      "block_id": "p0363-b0003",
+      "anchor_text_prefix": "<sc>To the Emperor Trajan</sc>",
+      "source": "model"
+    },
+    {
+      "page_number": 365,
+      "block_id": "p0365-b0006",
+      "anchor_text_prefix": "<sc>The Edict of the Emperor Nerva</sc>",
+      "source": "model"
+    },
+    {
+      "page_number": 367,
+      "block_id": "p0367-b0003",
+      "anchor_text_prefix": "<sc>From the same, to Tullius Justus</sc>",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "title": "Domitian's Letter to Terentius Maximus",
+      "start_anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0002",
+        "anchor_text_prefix": "<sc>Domitian's Letter to Terentius Maximus</sc>",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0003",
+        "anchor_text_prefix": "<sc>Flavius Archippus</sc>",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "enclosure",
+      "title": "From the same, to L. Appius Maximus",
+      "start_anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0004",
+        "anchor_text_prefix": "<sc>From the same, to L. Appius Maximus</sc>",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0005",
+        "anchor_text_prefix": "I <sc>recommend</sc>",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "enclosure",
+      "title": "The Edict of the Emperor Nerva",
+      "start_anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0006",
+        "anchor_text_prefix": "<sc>The Edict of the Emperor Nerva</sc>",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0002",
+        "anchor_text_prefix": "any misgiving over public joy",
+        "source": "model"
+      }
+    },
+    {
+      "kind": "enclosure",
+      "title": "From the same, to Tullius Justus",
+      "start_anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0003",
+        "anchor_text_prefix": "<sc>From the same, to Tullius Justus</sc>",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0004",
+        "anchor_text_prefix": "As in all matters",
+        "source": "model"
+      }
+    }
+  ]
+}

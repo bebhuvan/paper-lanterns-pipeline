@@ -1,0 +1,18 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "fronto-correspondence-vol2-1929",
+  "notes": "Isolate ADDENDUM (p. 332) as a standalone document unit so it does not attach as following_editorial_block_ids on letter-0079 (Answer of Marcus to Faustina).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 332,
+        "block_id": "p0332-b0001",
+        "anchor_text_prefix": "ADDENDUM",
+        "source": "model"
+      },
+      "kind": "document",
+      "label": "Addendum",
+      "title": "Addendum"
+    }
+  ]
+}

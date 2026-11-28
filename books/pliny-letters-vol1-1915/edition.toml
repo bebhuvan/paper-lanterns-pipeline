@@ -1,0 +1,99 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann / The Macmillan Co."  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : THE MACMILLAN CO. / MCMXXXI" ; imprint leaf (scan leaf 10): "First Printed 1915. / Reprinted 1923. / Reprinted 1927. / Reprinted 1931. / Printed in Great Britain." ; colophon leaf (scan leaf 558): "PRINTED IN GREAT BRITAIN BY RICHARD CLAY & SONS, LIMITED, BUNGAY, SUFFOLK."
+translators = ["William Melmoth", "W. M. L. Hutchinson"]
+
+[default_sender]
+name = "Pliny the Younger"
+source = "title leaf (scan leaf 9): \"PLINY / LETTERS\" ; Introduction (scan leaf 17, p. xi): \"C. Plinius Caecilius Secundus\" ; letters addressed \"To Septicius\", \"To Arrianus\", etc. omit printed sender."
+
+[about]
+paragraphs = [
+  "Covering Books I–VI of the correspondence of Gaius Plinius Caecilius Secundus (Pliny the Younger, A.D. 61/62–c. 113; scan leaf 17, p. xi), Volume I of the Loeb Classical Library edition presents 150 letters spanning Rome under Nerva and Trajan: senatorial trials such as the prosecution of Marius Priscus (Book II. xi, scan leaves 145–157), literary circles, villas in Tuscany and Laurentum, domestic life, and the two celebrated eyewitness letters to Cornelius Tacitus on the eruption of Mount Vesuvius and the death of the elder Pliny (Book VI. xvi, scan leaves 497–505, and VI. xx, scan leaves 511–519).",
+  "William Melmoth's classic eighteenth-century English translation (first published 1746) was revised by classical scholar Winifred Margaret Lambart Hutchinson (1868–1937) for the Loeb Classical Library (title leaf, scan leaf 9; first printed 1915, this printing 1931 on scan leaves 9–10). Volume I includes the Preface (pp. v–vii, scan leaves 11–13), Table of Contents (p. ix, scan leaf 15), Hutchinson's Introduction on Pliny's life, letters, and manuscripts (pp. xi–xvi, scan leaves 17, 20), and the English translations of Books I–VI (scan leaves 23–557 odd). This Paper Lanterns edition preserves Melmoth and Hutchinson's historical orthography, small-caps openings, textual footnotes, and epistolary headers verbatim."
+]
+
+[[correspondents]]
+name = "Pliny the Younger"
+printed = ["Pliny", "Pliny the Younger", "C. Plinius Caecilius Secundus"]
+
+[[correspondents]]
+name = "Publius Cornelius Tacitus"
+printed = ["Cornelius Tacitus", "Tacitus", "To Cornelius Tacitus"]
+
+[[correspondents]]
+name = "Gaius Suetonius Tranquillus"
+printed = ["Suetonius Tranquillus", "Tranquillus", "To Suetonius Tranquillus"]
+
+[[correspondents]]
+name = "Gaius Voconius Romanus"
+printed = ["Voconius Romanus", "Romanus", "To Voconius Romanus"]
+
+[[correspondents]]
+name = "Lucius Calpurnius Fabatus"
+printed = ["Fabatus", "To Fabatus"]
+
+[[correspondents]]
+name = "Maturus Arrianus"
+printed = ["Arrianus", "To Arrianus"]
+
+[[correspondents]]
+name = "Caninius Rufus"
+printed = ["Caninius Rufus", "To Caninius Rufus"]
+
+[[correspondents]]
+name = "Arrius Antoninus"
+printed = ["Arrius Antoninus", "To Arrius Antoninus"]
+
+[[correspondents]]
+name = "Quintus Sosius Senecio"
+printed = ["Sosius Senecio", "To Sosius Senecio"]
+
+[[correspondents]]
+name = "Marcus Fabius Quintilianus"
+printed = ["Quintilian", "To Quintilian"]
+
+[[people]]
+name = "Pliny the Younger"
+dates = "A.D. 61/62–c. 113"
+bio = "Gaius Plinius Caecilius Secundus, Roman lawyer, senator, consul (A.D. 100), and nephew and adopted heir of Pliny the Elder (scan leaf 17, p. xi), whose nine books of literary letters chronicle Roman public and private life under Nerva and Trajan."
+wikipedia = "https://en.wikipedia.org/wiki/Pliny_the_Younger"
+wikisource = "https://en.wikisource.org/wiki/Author:Pliny_the_Younger"
+
+[[people]]
+name = "William Melmoth"
+dates = "1710–1799"
+bio = "English man of letters and translator whose 1746 translation of Pliny's Letters was praised as an English classic and served as the basis for the 1915 Loeb Classical Library edition (scan leaf 9)."
+wikipedia = "https://en.wikipedia.org/wiki/William_Melmoth_(1710%E2%80%931799)"
+
+[[people]]
+name = "W. M. L. Hutchinson"
+dates = "1868–1937"
+bio = "Winifred Margaret Lambart Hutchinson, British classical scholar who revised William Melmoth's translation and wrote the Introduction for the two-volume Loeb Classical Library edition of Pliny's Letters (scan leaves 9, 17–22)."
+
+[[people]]
+name = "Publius Cornelius Tacitus"
+dates = "c. A.D. 56–c. 120"
+bio = "Roman historian and senator, close friend and literary correspondent of Pliny, to whom Pliny addressed the accounts of the eruption of Mount Vesuvius in Book VI. xvi and xx (scan leaf 501) as well as the prosecution of Marius Priscus."
+wikipedia = "https://en.wikipedia.org/wiki/Tacitus"
+
+[[people]]
+name = "Gaius Suetonius Tranquillus"
+dates = "c. A.D. 69–after 122"
+bio = "Roman biographer and scholar ('Lives of the Caesars'), friend and protégé of Pliny, for whom Pliny sought to purchase a small farm near Rome in Book I. xxiv (scan leaf 109)."
+wikipedia = "https://en.wikipedia.org/wiki/Suetonius"
+
+[[people]]
+name = "Lucius Calpurnius Fabatus"
+dates = "1st–2nd century A.D."
+bio = "Roman knight of Comum and grandfather of Pliny's wife Calpurnia, to whom Pliny wrote Book IV. i on his visit to Tifernum-upon-the-Tiber (scan leaf 295)."
+
+[[links]]
+label = "Pliny the Younger on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Pliny_the_Younger"
+
+[[links]]
+label = "Pliny's Letters Vol. I at Internet Archive"
+url = "https://archive.org/details/letterswithengli01plinuoft"

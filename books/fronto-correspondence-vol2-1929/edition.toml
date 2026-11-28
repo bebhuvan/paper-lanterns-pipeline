@@ -1,0 +1,113 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Harvard University Press"  # title leaf (scan leaf 9): "HARVARD UNIVERSITY PRESS / CAMBRIDGE, MASSACHUSETTS / LONDON, ENGLAND" ; imprint leaf (scan leaf 10): "First published 1920 / Revised and reprinted 1929 / ISBN 978-0-674-99125-5"
+translators = ["C. R. Haines"]
+
+[default_sender]
+name = "Marcus Cornelius Fronto"
+source = "title leaf (scan leaf 9): \"FRONTO / CORRESPONDENCE / II\"; running header on English rectos (scan leaves 49, 51, 101, 151, 201, 251): \"M. CORNELIUS FRONTO\"."
+
+[about]
+paragraphs = [
+  "Volume II of C. R. Haines's Loeb Classical Library edition of the Correspondence of Marcus Cornelius Fronto (first published 1920; revised and reprinted 1929, scan leaf 10) continues the letters between Fronto and Marcus Aurelius from 162 A.D. through the Parthian War and Fronto's correspondence with Lucius Verus, Antoninus Pius, and friends such as Praecilius Pompeianus, Arrius Antoninus, Claudius Julianus, and Aufidius Victorinus.",
+  "Alongside the main correspondence (pp. 1–247, scan leaves 13–259), this volume preserves Other Miscellaneous Remains of Fronto (pp. 249–285, scan leaves 261–297), Miscellaneous Letters of Marcus Aurelius with Haines's critical Introduction and Addendum (pp. 287–320, scan leaves 299–332), and the complete volume Indexes (Index of Names, Latin and Greek Index, Table of Matters, and Conspectus of Pages, pp. 321–371, scan leaves 333–383). This Paper Lanterns edition preserves Haines's English translation, textual footnotes, classical quotations, and epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Marcus Cornelius Fronto"
+printed = ["Fronto", "FRONTO", "M. Cornelius Fronto", "To Fronto"]
+
+[[correspondents]]
+name = "Marcus Aurelius Antoninus"
+printed = [
+  "Marcus",
+  "MARCUS",
+  "Marcus Antoninus",
+  "MARCUS ANTONINUS",
+  "To Marcus",
+  "To Marcus Antoninus",
+  "Answer of Marcus",
+  "Marcus Aurelius",
+  "Antoninus Augustus",
+  "Emperor Antoninus",
+  "Marcus Antoninus the Emperor",
+  "Marcus Antoninus as Emperor",
+  "Marcus Aurelius Antoninus Germanicus Parthicus Sarmaticus"
+]
+
+[[correspondents]]
+name = "Lucius Verus"
+printed = ["Lucius Verus", "LUCIUS VERUS", "Verus", "To Lucius Verus"]
+
+[[correspondents]]
+name = "Antoninus Pius"
+printed = ["Antoninus Pius", "Pius", "To Antoninus Pius"]
+
+[[correspondents]]
+name = "Faustina the Younger"
+printed = ["Faustina", "FAUSTINA", "To Faustina"]
+
+[[correspondents]]
+name = "Aufidius Victorinus"
+printed = ["Aufidius Victorinus", "Victorinus", "To Aufidius Victorinus"]
+
+[[correspondents]]
+name = "Praecilius Pompeianus"
+printed = ["Praecilius Pompeianus", "To Praecilius Pompeianus"]
+
+[[correspondents]]
+name = "Arrius Antoninus"
+printed = ["Arrius Antoninus", "To Arrius Antoninus"]
+
+[[correspondents]]
+name = "Claudius Julianus"
+printed = ["Claudius Julianus", "To Claudius Julianus"]
+
+[[people]]
+name = "Marcus Cornelius Fronto"
+dates = "c. A.D. 100–170"
+bio = "Roman grammarian, rhetorician, and consul suffectus in 143 A.D. from Cirta in Numidia; rhetoric tutor and lifelong correspondent of Marcus Aurelius and Lucius Verus."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Cornelius_Fronto"
+
+[[people]]
+name = "Marcus Aurelius Antoninus"
+dates = "A.D. 121–180"
+bio = "Roman Emperor (161–180 A.D.) and Stoic philosopher, whose intimate letters to and from his tutor Fronto illuminate his youth, family life, and early reign."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Aurelius"
+
+[[people]]
+name = "Lucius Verus"
+dates = "A.D. 130–169"
+bio = "Co-emperor of Rome with Marcus Aurelius (161–169 A.D.) and commander during the Parthian War (162–166 A.D.), also a former pupil of Fronto."
+wikipedia = "https://en.wikipedia.org/wiki/Lucius_Verus"
+
+[[people]]
+name = "Faustina the Younger"
+dates = "c. A.D. 130–175"
+bio = "Daughter of Antoninus Pius and wife of Marcus Aurelius, featured in the Miscellaneous Letters of Marcus Aurelius during the revolt of Avidius Cassius (175 A.D., scan leaves 327–331)."
+wikipedia = "https://en.wikipedia.org/wiki/Faustina_the_Younger"
+
+[[people]]
+name = "Aufidius Victorinus"
+dates = "c. A.D. 122–185"
+bio = "Roman senator, consul, and praefectus urbi; fellow pupil of Fronto with Marcus Aurelius and husband of Fronto's daughter Gratia."
+wikipedia = "https://en.wikipedia.org/wiki/Gaius_Aufidius_Victorinus"
+
+[[people]]
+name = "Charles Reginald Haines"
+dates = "1856–1935"
+bio = "English classical scholar who edited and produced the first complete English translation of Fronto's correspondence for the Loeb Classical Library (2 vols., 1919–1920; revised 1929)."
+
+[[links]]
+label = "Marcus Cornelius Fronto on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Marcus_Cornelius_Fronto"
+
+[[links]]
+label = "Marcus Aurelius on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Marcus_Aurelius"
+
+[[links]]
+label = "Internet Archive Scan (frontocorrespond0002crha)"
+url = "https://archive.org/details/frontocorrespond0002crha"

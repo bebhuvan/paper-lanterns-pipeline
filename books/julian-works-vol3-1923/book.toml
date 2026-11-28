@@ -1,0 +1,21 @@
+[book]
+book_id = "julian-works-vol3-1923"
+title = "The Works of the Emperor Julian, Vol. III"
+author_or_editor = "Julian, Emperor of Rome (tr. Wilmer Cave Wright)"
+authors = ["Julian, Emperor of Rome", "Wilmer Cave Wright (tr.)"]
+publication_year = 1923
+subtitle = ""
+imprint = "London: William Heinemann; New York: G. P. Putnam's Sons, 1923"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "workswithenglish03juliuoft"
+source_pdf = "sources/workswithenglish03juliuoft/workswithenglish03juliuoft.originals.pdf"
+source_pdf_sha256 = "37794e24a8b9cebdb08610e835b2d8364ecc648ecb000d385a5fd06ac95f07d4"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

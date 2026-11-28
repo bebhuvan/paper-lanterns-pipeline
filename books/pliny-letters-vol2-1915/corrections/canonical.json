@@ -1,0 +1,2167 @@
+{
+  "version": "correction-v2",
+  "book_id": "pliny-letters-vol2-1915",
+  "created_at": "2026-11-28T04:16:04.955620+00:00",
+  "corrections": [
+    {
+      "correction_id": "loeb-verso-p0021",
+      "page_number": 21,
+      "block_id": "p0021-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The treatise of Asinius Gallus <fnref>b</fnref> was read to me one day at my Laurentine villa, wherein he draws a comparison between his father and Cicero; and there I met with an epigram of Tully's on his favourite Tiro.<fnref>c</fnref> Upon retiring to take my afternoon's nap (for it was summer time), and not being visited by sleep, I began to reflect that the greatest orators have been fond of this kind of composition, and",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See iv. 14, note."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Not Pliny’s correspondent (ii. 17, iv. 17, viii. 20), but the son of the famous orator Pollio, and possibly the child whose birth Virgil celebrated in his Fourth Eclogue."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Cicero’s well-known character makes it certain that this epigram is spurious. Tiro was his freedman and trusted friend."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0020 English footnote(s) onto recto p0021."
+    },
+    {
+      "correction_id": "loeb-verso-p0041",
+      "page_number": 41,
+      "block_id": "p0041-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>You</sc> are surprised, I find, that my recent legacy of five-twelfths of an estate, which I had directed to be sold to the best bidder, should have been disposed of, by my freedman Hermes, to Corellia (without putting it up to auction) at the rate of seven hundred thousand sesterces. And as you think it might have produced nine hundred thousand, you are so much the more desirous to know whether I am inclined to ratify what he has done. I am ; and will now",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See vii. 6."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0040 English footnote(s) onto recto p0041."
+    },
+    {
+      "correction_id": "loeb-verso-p0047",
+      "page_number": 47,
+      "block_id": "p0047-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Letter 11 of this book."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Augustus imposed a tax of a twentieth on all legacies and inheritances. It seems that Corellia, on acquiring this property, had to pay the legacy-duty ; the literal expression is, “you bought the twentieth part from the tax-farmers.”"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0046 English footnote(s) onto recto p0047."
+    },
+    {
+      "correction_id": "loeb-verso-p0049",
+      "page_number": 49,
+      "block_id": "p0049-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Calestrius Tiro</sc>, to whom I am bound alike by private and public ties, is one of my most cherished intimates. We served together in the army, and were both Quaestors at the same time to Caesar. He got the start of me, indeed, in the Tribunate, by the privilege which the law gives to those who",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The charge of the public treasury."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "See vii. 8."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0048 English footnote(s) onto recto p0049."
+    },
+    {
+      "correction_id": "loeb-verso-p0051",
+      "page_number": 51,
+      "block_id": "p0051-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "By a law at first proposed by Augustus, but which on passing with several alterations in 9 <sc>a.d.</sc> was known as the <i>Lex Julia et Papia Poppaea</i>, it was enacted, amongst other things, “that any person might stand sooner than ordinary for an office, if he had as many children as he wanted years to be capable of bearing such a dignity.” (Melm.) See ii. 13, x. 2."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Lit. “by the staff” (<i>vindicta</i>). The ceremony of touching a slave with a staff in presence of a magistrate was necessary to admit the freedman to full citizenship. Cf. vii 32. To pronounce a slave free in the presence of five friends was one of the informal methods of manumission which only admitted him to the “Latin” franchise. See x. 104, n.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0050 English footnote(s) onto recto p0051."
+    },
+    {
+      "correction_id": "loeb-verso-p0055",
+      "page_number": 55,
+      "block_id": "p0055-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Agreeably to this notion, Pomponius Secundus (the tragic poet), whenever some particular friend and he differed about retaining or rejecting anything in his plays, used to say, “I appeal <fnref>a</fnref> to the people” ; and followed either his own or his friend’s judgement in accordance with that expressed by their silence or applause in the theatre. So highly did he",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "There is a kind of witticism in this expression, which will be lost to the mere English reader, unless he be informed that the Romans had a privilege confirmed to them by several laws which passed in the earlier ages of the republic, of appealing from the decisions of the magistrates to the general assembly of the people: and they did so in the form of words which Pomponius here applies to a different purpose. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0054 English footnote(s) onto recto p0055."
+    },
+    {
+      "correction_id": "loeb-verso-p0061",
+      "page_number": 61,
+      "block_id": "p0061-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "How consummate is her virtue, her sanctity, her sobriety, her courage! She twice followed her husband into exile, and once was banished herself upon his account. For Senecio, when he was tried for writing the life of Helvidius, having said in his defence that he composed that work at the request of Fannia, Mettius Carus, with a stern and threatening air, asked her whether it was true? She acknowledged it was; and when he further questioned her whether she supplied him likewise with private memoirs for that purpose, and whether her mother was privy to this transaction? she admitted the former, but absolutely denied the latter. In short, she uttered not a single word calculated to lessen her peril. She even had the courage when her effects were confiscated, to preserve a copy of those",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The house adjoining her temple, where they resided."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0060 English footnote(s) onto recto p0061."
+    },
+    {
+      "correction_id": "loeb-verso-p0063",
+      "page_number": 63,
+      "block_id": "p0063-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It aggravates my affliction that by her death I seem to lose a second time her mother, that worthy mother (and what can I say higher in her praise?) of so amiable a person! who, as she is restored to us in her daughter, so she will now again be taken from us, and the loss of Fannia will thus pierce my heart at once with a fresh stab, and at the same time tear open a former wound. I loved and honoured them both, and know not which I loved and honoured most; nor did they wish this point decided. Alike in their prosperity and their adversity, my services were at their command; I was their comforter in exile, and their avenger on their return. But I have done less for them, than they for me; and am all the more solicitous for the preservation of this lady,",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Pliny’s hyperbolical way of saying “We shall not look upon her like again.” Cf. Tennyson on the death of the Duke of Wellington—“The last great Englishman is low.”"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0062 English footnote(s) onto recto p0063."
+    },
+    {
+      "correction_id": "loeb-verso-p0073",
+      "page_number": 73,
+      "block_id": "p0073-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I was a good deal surprised, as I am persuaded you will be, at what he told me the last time the Sacerdotal Games<fnref>b</fnref> were exhibited. As we were coming out of the theatre together, where we had been entertained with a contest of these pantomimes, “Do you know,” said he, “this is the first time I ever saw one of my grandmother's freedmen dance?” Such was the conduct of the grandson; while a set of men of a far different stamp, in order to do honour to Quadratilla (I am ashamed to employ that word to what, in truth, was but the lowest and grossest flattery) used to flock to the",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See vi. 11."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The <i>ludi</i> (a term which included horse-races, theatricals, and athletic games) exhibited at certain religious festivals were severally organised by the various priestly colleges. What especial <i>ludi</i> Pliny here refers to, is unknown."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0072 English footnote(s) onto recto p0073."
+    },
+    {
+      "correction_id": "loeb-verso-p0075",
+      "page_number": 75,
+      "block_id": "p0075-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "This great lawyer, descended from the Cassius who murdered Julius Caesar, lived under Nero and Vespasian. He was an ancestor of Quadratus."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0074 English footnote(s) onto recto p0075."
+    },
+    {
+      "correction_id": "loeb-verso-p0077",
+      "page_number": 77,
+      "block_id": "p0077-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "To be short with you, Terentius has augmented my solicitude and taught me to fear these retired and so to speak rustic gentry, no less than the most cultivated men I know. I advise you to do the same, for, believe me, upon a careful observation, you will often find in the literary as well as military world, most formidable abilities concealed under a very rustical appearance. Farewell.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "On joining the army, members of the Equestrian order entered, without passing through the rank of centurion, on what was called the <i>equestres militiae</i>, of which the successive grades were (1) <i>praefectura cohortis</i>, (2) <i>praefectura alae</i>, <i>tribunatus legionis</i>. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0076 English footnote(s) onto recto p0077."
+    },
+    {
+      "correction_id": "loeb-verso-p0081",
+      "page_number": 81,
+      "block_id": "p0081-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "To this story, let me add another as remarkable as the former, but attended with circumstances of greater horror ; which I will give you exactly as it was related to me.<fnref>b</fnref> There was at Athens a large",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "This story is likewise related by Tacitus <i>Ann.</i> xi. 21. (Melm.)"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Lucian (<i>Philopseud.</i> 29) ridicules a story pretty much resembling this, but lays the scene of it in Corinth. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0080 English footnote(s) onto recto p0081."
+    },
+    {
+      "correction_id": "loeb-verso-p0083",
+      "page_number": 83,
+      "block_id": "p0083-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It happened that Athenodorus the philosopher<fnref>a</fnref> came to Athens at this time, and reading the bill ascertained the price. The extraordinary cheapness raised his suspicion; nevertheless, when he heard the whole story, he was so far from being discouraged, that he was more strongly inclined to hire it, and, in short, actually did so. When it grew towards evening, he ordered a couch to be prepared",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "There were two Stoic philosophers of this name, both natives of Tarsus or its vicinity. One was long domiciled with Cato, the other taught Augustus. Which of the two is meant here remains unknown."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0082 English footnote(s) onto recto p0083."
+    },
+    {
+      "correction_id": "loeb-verso-p0091",
+      "page_number": 91,
+      "block_id": "p0091-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Freedman and favourite of the Emperor Claudius. The special insignia worn by triumphing generals, consuls, and praetors were freely bestowed <i>honoris causa</i> under the Empire."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0090 English footnote(s) onto recto p0091."
+    },
+    {
+      "correction_id": "loeb-verso-p0095",
+      "page_number": 95,
+      "block_id": "p0095-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "You may believe how faithfully he reveres the ties of friendship, from the dying testimony of many persons,<fnref>c</fnref> including that most respectable citizen, Annius Bassus. Pollio (who venerates letters as well as every other valuable art) keeps alive, and spreads, the memory of Bassus by the most grateful eulogy, insomuch that he has published a memoir of him. A fine action, and the more commendable from its very uncommonness, since men in general confine their recollection of the dead to what they can complain about.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Alae</i>, the cavalry divisions (lit. <i>wings</i>) of a Roman army; <i>cohortes</i>, the auxiliary troops, both horse and foot."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Nerva restored to the Romans all that Domitian had plundered them of, and gave a very large sum to be laid out in the purchase of lands for the support of decayed families. (Melm.)"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "<i>i.e.</i> from their leaving him legacies. Such complimentary bequests are several times cited by Cicero as a testimonial to the recipient’s character; <i>cf.</i> vii. 20."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0094 English footnote(s) onto recto p0095."
+    },
+    {
+      "correction_id": "loeb-verso-p0099",
+      "page_number": 99,
+      "block_id": "p0099-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The Senate had appointed Herennius Senecio and myself as counsel for the province of Baetica, in their prosecution of Baebius Massa. He was convicted; and the House ordered his effects to be placed under official custody.<fnref>a</fnref> Senecio, having learnt that the consuls were about to sit to hear complaints, came to me, and proposed that with the same unanimity with which we had conducted the prosecution enjoined us, we should lodge an application with the consuls, that they would not suffer Massa's effects to be dissipated by those whose duty it was to guard them. I answered, “As we were appointed counsel in this cause by the Senate, you had better consider whether we have not done our part, now the Senate's inquiry is over.” “You are at liberty,” said he, “to prescribe what bounds you please to yourself, who have no particular connections with the province, except what arise from your late services to them; but it is not so with me, who was born there, and enjoyed the post of Quaestor among them.” If such, I told him, was his determined resolution, I was ready to attend him, that whatever resentment",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Pending restitution to the provincials of the moneys extorted by Massa in his governorship."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0098 English footnote(s) onto recto p0099."
+    },
+    {
+      "correction_id": "loeb-verso-p0107",
+      "page_number": 107,
+      "block_id": "p0107-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Besides, considering that some had paid over either large or small instalments of the purchase-money, whilst others had paid nothing; I thought it would be not at all fair to favour with the same remission those who had discharged their debt in varying proportions. To those therefore who had made any payments, I further returned a tenth part",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "A doctrine maintained by the Stoics."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0106 English footnote(s) onto recto p0107."
+    },
+    {
+      "correction_id": "loeb-verso-p0111",
+      "page_number": 111,
+      "block_id": "p0111-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Trajan fought two campaigns in Dacia, which he annexed 105 <sc>a.d.</sc>"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Trajan diverted from its course the river Sargetia, on a report that the treasures of Decebalus, the Dacian king, were concealed under its bed; and he built a great bridge across the Danube."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Decebalus killed himself to escape falling into the hands of the conqueror.",
+          "note_label": "c"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0110 English footnote(s) onto recto p0111."
+    },
+    {
+      "correction_id": "loeb-verso-p0117",
+      "page_number": 117,
+      "block_id": "p0117-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I pass by their offering to a slave the Praetorian ornaments (they were slaves themselves who did so). I pass by their voting that Pallas should be not only entreated, but compelled, to wear the golden ring <fnref>a</fnref> (no doubt it was not consistent with the dignity of the Senate, that a person of Praetorian rank should wear an iron one). These are trifles not worth dwelling upon ; but here is a truly memorable clause : “ The Senate, on behalf of Pallas ” (and the senate-house was not purified after so vile a pollution). “ The Senate returns thanks to Caesar on behalf of Pallas, not only for the high honour he was pleased to bestow on him at their recommendation, but for",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The badge of equestrian rank, as an iron one was of servitude. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0116 English footnote(s) onto recto p0117."
+    },
+    {
+      "correction_id": "loeb-verso-p0121",
+      "page_number": 121,
+      "block_id": "p0121-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "And now, perhaps, you think you are got to the end? But wait a bit; here is something still grander for you: “<sc>and whereas it is expedient</sc>, that the gracious promptitude of the Emperor to commend",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> assuming the prerogative of a Tribune of the Plebs."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Because the fiction of the Senate’s supreme authority was still kept up."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0120 English footnote(s) onto recto p0121."
+    },
+    {
+      "correction_id": "loeb-verso-p0123",
+      "page_number": 123,
+      "block_id": "p0123-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The Senate was not ashamed to palliate this turpitude with the show of reason, and a vastly noble one it was, even \"that others might be stimulated by the rewards conferred upon Pallas, to try to emulate his example !\" Thus cheap were all honours rendered, even those which Pallas did not disdain ! And yet there were found men of good",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>loricata</i>, “wearing a cuirass,” seems to have been the regular designation of this statue, which stood in the Forum."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0122 English footnote(s) onto recto p0123."
+    },
+    {
+      "correction_id": "loeb-verso-p0125",
+      "page_number": 125,
+      "block_id": "p0125-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Hyperbaton</i>, (lit. “transgression”) was the grammarians’ term for “a considerable clause interpolated between two connected parts of a sentence.”"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0124 English footnote(s) onto recto p0125."
+    },
+    {
+      "correction_id": "loeb-verso-p0127",
+      "page_number": 127,
+      "block_id": "p0127-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The banks are thickly clad with ash and poplar trees, whose verdant reflections are as distinctly seen in the translucent stream, as if they were actually sunk in it. The water is cold as snow, and as white too. Near it is a primitive and holy temple, wherein stands the river-god Clitumnus clothed in a purple-",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "It was customary to throw coins as votive offerings into those fountains, lakes, etc., which were accounted sacred. Suetonius mentions this practice, in the annual vows which he says the Roman people made for the health of Augustus. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0126 English footnote(s) onto recto p0127."
+    },
+    {
+      "correction_id": "loeb-verso-p0133",
+      "page_number": 133,
+      "block_id": "p0133-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>imagines</i>, wax portrait masks of ancestors who had held curule office (carried in their own and their descendants’ funeral processions), were kept in the atrium of the family house, “arranged, and connected by coloured lines, in such a way as to exhibit the family pedigree” (Seyffert). Hence “to have <i>imagines</i>” meant “to be of noble ancestry,” in contrast to being <i>novus homo,</i> the first of your family to attain curule rank."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0132 English footnote(s) onto recto p0133."
+    },
+    {
+      "correction_id": "loeb-verso-p0135",
+      "page_number": 135,
+      "block_id": "p0135-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Besides, it were the more unseemly not to return a favour, when I have such honourable cause. Should not I, if my business lay in lawsuits, think myself obliged to a man who kept the recognizances I had entered into for his appearance ? And am I less indebted because my whole care and business is of the literary kind, for his assiduity on a point which,",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Fabatus."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0134 English footnote(s) onto recto p0135."
+    },
+    {
+      "correction_id": "loeb-verso-p0139",
+      "page_number": 139,
+      "block_id": "p0139-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But in the olden time it was an established rule that Romans should learn from their elders, not only by precept, but by example, the principles on which they themselves should one day act, and which they should in their turn transmit to the younger generation. Hence they were inured from boyhood to service in camp, that by being accustomed to obey, they might learn to command and by following others, be trained to play the leader. And hence, on becoming candidates for office, they used to stand",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "That of Domitian."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "On the accession of Nerva, 96 <sc>a.d.</sc>"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0138 English footnote(s) onto recto p0139."
+    },
+    {
+      "correction_id": "loeb-verso-p0141",
+      "page_number": 141,
+      "block_id": "p0141-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It is true, indeed, I myself served in the army as a young man; but it was at a time when courage was suspected, and cowardice at a premium; when the generals were without authority, and the soldiers without awe; when there was neither command nor obedience; when our whole military system was relaxed, disordered, and actually turned upside down—in short, when it was better to forget than to remember its lessons. I likewise went as a spectator to the Senate, but a Senate that was mute and fearful; since it was dangerous to speak one's real sentiments, and infamous to profess any others. What satisfaction in learning, or indeed what could be learnt, when the Senate was convened either for utter idleness or for business the most criminal; when they were kept sitting either for cruel or ridiculous purposes<fnref>b</fnref>; and when their resolutions were never serious, though often tragical. On becoming a senator, and a partaker of these miseries,",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "If any motion proposed in the Senate was thought too general, and to include several distinct articles, some of which might be approved, and others rejected, it was usual to require that it might be divided. (Melm.)"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The fourth satire of Juvenal will serve as a comment upon this passage, where he acquaints us that a turbot of a most enormous size being brought to Domitian, he immediately convened the Senate, in order to consult in what manner it should be dressed. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0140 English footnote(s) onto recto p0141."
+    },
+    {
+      "correction_id": "loeb-verso-p0145",
+      "page_number": 145,
+      "block_id": "p0145-b0002",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "that it was impossible to put them to the vote otherwise than separately. For what is there in common between a sentence of banishment, and a sentence of death? Nothing more, heaven knows, than there is between a sentence of banishment and an acquittal. (Albeit acquitting a person comes much nearer to banishing him, than does sentencing him to death; for both the former verdicts spare, whereas the latter takes away, his life.) In the meanwhile, those respectively in favour of death, and of banishment, sate together on the same side of the House: and by a temporary appearance of union, suspended their real disagreement. I demanded, that the three verdicts should be counted as three, and that two of them should not coalesce by a momentary truce; consequently, I insisted that members who were for capital punishment should move away<fnref>a</fnref> from the proposer of banishment; and that those who would shortly be at variance should not meanwhile group themselves in opposition to the party for acquittal, merely to disunite again; for it was not material that they all opposed the same motion, since they did not support the same. It also seemed to me very extraordinary that whereas he who proposed banishment for freedmen and death for the slaves was obliged to put two distinct motions to the House; the proposer of a death-sentence upon the freedmen should be reckoned along with him who proposed to banish them. For if one and the same senator's motion had to be divided, because it comprehended two distinct things, I could not see how the motions of two different persons, whose views were diametrically opposed, could be taken together.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Those in favour of a motion in the Senate signified the same by ranging themselves on that side of the House where the proposer was seated."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0144 English footnote(s) onto recto p0145."
+    },
+    {
+      "correction_id": "loeb-verso-p0153",
+      "page_number": 153,
+      "block_id": "p0153-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>The</sc> sickness which has lately run through my family, and carried off several of my domestics, some of them too in the prime of their years, has deeply afflicted me. I have two consolations, however, which though they are not equal to so considerable a grief, still they are consolations. One is, that I have always very readily manumitted my slaves (for their death does not seem altogether immature, if they lived long enough to receive their freedom) ; the other, that I have allowed them to make a kind of will, which I observe as religiously as if it were good in law.<fnref>a</fnref> I receive and obey their last requests, as so many authoritative commands, suffering them to dispose of their effects to whom they please ; with this single restriction, that they leave them to some in my household, for to persons in their station the household takes the place of city and commonwealth. But though I solace myself with such reflections,",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Slaves could not hold or bequeath property."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0152 English footnote(s) onto recto p0153."
+    },
+    {
+      "correction_id": "loeb-verso-p0161",
+      "page_number": 161,
+      "block_id": "p0161-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But it was highly just in Tullus, after having been appointed sole heir by his brother, in preference to the latter's own daughter, to make her amends by giving her this estate which came to him from Afer, as well as all the rest which he possessed in common with his brother. His will therefore is the more praise-worthy, since it follows the dictates of family affection, integrity and honour ; since, finally, he has therein acknowledged his obligations to all his relatives by marriage, according to their respective good offices. He has made a similar acknowledgement to his wife, having bequeathed to that excellent and much-enduring spouse his delightful villas, besides a",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See iv. 2 n."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0160 English footnote(s) onto recto p0161."
+    },
+    {
+      "correction_id": "loeb-verso-p0167",
+      "page_number": 167,
+      "block_id": "p0167-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "For myself at least, I confess, I have lately become acquainted with one of these curiosities, to which I was an entire stranger before. My wife's grandfather desired I would view his estate near Ameria. As I was walking over his grounds I was shewn a lake that lies below them, called Vadimon, and given at the same time an incredible account of it. So I went close up to this lake. It is formed exactly circular; there is not the least obliquity or winding, but all is regular and even as if it had been hollowed and cut out by the hand of art. The colour of its water is a whitish-blue, verging upon green, and somewhat cloudy; it has the odour of sulphur and a strong medicinal taste, and possesses the property of cementing fractures.<fnref>a</fnref> Though it is but of moderate extent, yet the winds have a great effect upon it, throwing it into violent commotions. No vessels are suffered to sail here, as its waters are held sacred; but several grassy islands swim about it, covered",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "“The water, as it evaporated, depositing a crust of sulphurous or calcareous character” (Merrill)."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0166 English footnote(s) onto recto p0167."
+    },
+    {
+      "correction_id": "loeb-verso-p0171",
+      "page_number": 171,
+      "block_id": "p0171-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But as I happened that morning to be suddenly called on to plead a cause, I took occasion to preface my recital with an apology. I begged my audience not to infer that I slighted the affair in hand, because when on the point of reading my works, though merely to a small circle of friends, I had not kept clear of other friends and of legal business. I",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Apparently that the guests might jot down comments during the reading."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0170 English footnote(s) onto recto p0171."
+    },
+    {
+      "correction_id": "loeb-verso-p0177",
+      "page_number": 177,
+      "block_id": "p0177-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "How implicitly he obeyed that strict disciplinarian, Servianus! During the latter's command as Legate, Avitus, who was tribune under him, so fully learnt his merit, and so endeared himself to him, that when Servianus was transferred from Germany to Pannoniod, he attended him, not as a fellow-officer, but as a friend and admirer. How diligent, how respectful, he must have been as Quaestor, to make himself no",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "ii. 9, note."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0176 English footnote(s) onto recto p0177."
+    },
+    {
+      "correction_id": "loeb-verso-p0179",
+      "page_number": 179,
+      "block_id": "p0179-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But what increases my tears upon this melancholy occasion is that, being absent and unconscious of the impending stroke, I never knew of his sickness, till I heard of his death, and had no time to prepare myself for this cruel blow, by previously apprehending it! Such is the distress of my mind as I communicate these tidings. You must not wonder then that they are the whole subject of my letter; for I am not able at present to think or talk of anything else. Farewell.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Lit. “had taken up from the ground”; the ceremony by which a father admitted a new-born child (which he had the right to rear or not, as he pleased) into the family."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0178 English footnote(s) onto recto p0179."
+    },
+    {
+      "correction_id": "loeb-verso-p0181",
+      "page_number": 181,
+      "block_id": "p0181-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "You will revere their Divine Founders, and the workings of divine powers among them; their ancient glory, and even their very age, which as it is venerable in men, in states it is sacred. Cherish sentiments of respect for their antiquity, their colossal achievements, and even for their legends. Let no man's dignity, liberty, or vanity, suffer the least diminution at your hands. Remember it was from this land we derived our legal code,<fnref>c</fnref> that she gave us laws not by right of conquest, but as a favour. Remember it is Athens you approach; it is Lacedaemon you govern; and to snatch from such a people the shadow that remains, the name that is left, of their freedom, would be a harsh, cruel, nay, barbarous, act. Physicians, you see, though in",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Achaia is so called in contrast to the province of Macedonia, not only as including most of Greece proper, but because it contained Athens and Sparta."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i> enjoying nominal independence, and more or less autonomy under Roman rule."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "<i>i.e.</i> the “Laws of the Twelve Tables” (451–50 <sc>b.c.</sc>) on which the whole of Roman jurisprudence was founded. Previous to framing this code, the Romans sent commissioners to study the laws of the chief Greek cities."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0180 English footnote(s) onto recto p0181."
+    },
+    {
+      "correction_id": "loeb-verso-p0183",
+      "page_number": 183,
+      "block_id": "p0183-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Moreover, you are your own rival. The reputation of having been an admirable Quaestor, which you brought home from Bithynia ; the approbation of the Emperor; your conduct as Tribune and Praetor ; in a word, this very mission, which may be looked upon as the reward of your services—all these are so many weighty responsibilities. So much the more must you endeavour to avoid the imputation, that you showed more honesty, sympathy, and",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> of local rights and institutions."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0182 English footnote(s) onto recto p0183."
+    },
+    {
+      "correction_id": "loeb-verso-p0189",
+      "page_number": 189,
+      "block_id": "p0189-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "For what you wrote and recited on the subject of a living personage, will be considered as published so",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Odyss.</i> 23. 412."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0188 English footnote(s) onto recto p0189."
+    },
+    {
+      "correction_id": "loeb-verso-p0193",
+      "page_number": 193,
+      "block_id": "p0193-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Mankind</sc> differ in their notions of supreme happiness ; but in my opinion it consists in the fore-taste of an honest and abiding fame, the assurance of being admired by posterity, the realization, while yet living, of future glory.<fnref>a</fnref> I confess if I had not the reward of an immortal reputation in view, I should choose to live in the lap of Leisure, as people say. There seem to be but two points worthy our attention ; either the endless duration of fame, or the short extent of life. Those who are governed by the former consideration, must pursue it with the full exertion of the most laborious efforts ; while such as are influenced by the latter should quietly resign themselves to repose, nor wear out a short life in perishable pursuits: as some, we may observe, do, and then sink at last into self-contempt, in the midst of a wretched and fruitless course of false industry. These are my daily reflections, which I communicate to you, in order to renounce them if you do not join with me in the same sentiments: as undoubtedly you will, who are for ever meditating some glorious and immortal enterprise. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Cf. Cowley:\n“What shall I do to be for ever known,\nAnd make the age to come my own?”"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0192 English footnote(s) onto recto p0193."
+    },
+    {
+      "correction_id": "loeb-verso-p0197",
+      "page_number": 197,
+      "block_id": "p0197-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The games in the Circus Maximus, chiefly consisting of chariot-races, for which the Roman people had the same passion as the English now have for football matches."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "The elder Pliny (<i>N.H.</i> xxxvi. 102) says that the Circus Maximus, as enlarged by Nero, held 250,000 spectators.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0196 English footnote(s) onto recto p0197."
+    },
+    {
+      "correction_id": "loeb-verso-p0199",
+      "page_number": 199,
+      "block_id": "p0199-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The charioteers and their teams were hired out by rival companies or “factions,” named from the colours of their livery. The “Greens” and “Blues,” introduced in early Imperial times, eclipsed the two older Red and White factions, and had frantic partisans among all classes. Caligula and Nero were devotees of the \"Greens.\" See Gibbon, c. xl. 2."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0198 English footnote(s) onto recto p0199."
+    },
+    {
+      "correction_id": "loeb-verso-p0209",
+      "page_number": 209,
+      "block_id": "p0209-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "When Domitian was killed,<sup>b</sup> I judged, on mature consideration, that a glorious opportunity now offered of pursuing the guilty, vindicating the injured, and advancing one's own career. Further, amidst the many crimes whereof many had been guilty, none appeared to me more atrocious, than that one who was at once an ex-praetor and a judge, a senator, should in the very senate itself have laid violent hands upon a senator and ex-consul, who then stood arraigned before him. Apart from this, I had maintained with Helvidius the closest friendship that was possible with one who, fearing the tyranny of the times, endeavoured to hide his glory and his no less glorious virtues, by a retired life. I had been intimate, too, with Arria and her daughter Fannia,<sup>c</sup> who was step-mother to Helvidius. But it was not so much private attachments as the rights of the public, indignation at the crime, and the importance of establishing a precedent, that incited me to action.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> his speech against Publicius Certus, revised, enlarged, and divided into “books.” See iv. 21, vii. 30."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Sept. 18, 96 <sc>a.d.</sc>"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "See iii. 16."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0208 English footnote(s) onto recto p0209."
+    },
+    {
+      "correction_id": "loeb-verso-p0211",
+      "page_number": 211,
+      "block_id": "p0211-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It happened very opportunely, that the Senate met the next day but one. I never acted without consulting Corellius, in whom I recognised the most far-seeing and the wisest man of our time. However, in the present case, I contented myself with following my own plan, which I feared he would veto, as he was of a very slow and cautious temper. But I could not prevail with myself to forbear acquainting him, on the day of the event, that I was about to take a step, on which I did not consult",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> of Nerva’s reign."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Tacitus also uses <i>constans</i> in this sense, <i>Hist.</i> iii. 1, (Church and Brodribb.)"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "See x. 2 n."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0210 English footnote(s) onto recto p0211."
+    },
+    {
+      "correction_id": "loeb-verso-p0213",
+      "page_number": 213,
+      "block_id": "p0213-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It would be too tedious to relate all that was thrown out by different sides upon this occasion. At length the Consul said, “You will be at liberty, Secundus, to speak on whatever you wish to propose, when you are called upon to give your opinion on the business of the day.”<fnref>d</fnref> “The permission you granted and now withdraw,” said I, “you never yet refused to any,” and so sat down; when immediately the House went upon other affairs. In the meanwhile, one of my consular friends took me aside, and with great earnestness telling me he thought I had carried on this affair with more boldness than prudence, used every method of reproof and persuasion, to prevail with me to desist. He even added that I should find myself a marked man under future Emperors.<fnref>e</fnref> “So be it,”",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Ordinarily, motions were put to the Senate by the presiding Consul, who then called upon the members, in formal order, to express their opinions. But any Senator might bring in a private motion by leave of the House."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Lit. “out of the regular order,” <i>i.e.</i> by the privilege explained above."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "<i>sc.</i> Domitian’s reign of terror."
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "“’Tis very remarkable, that when any senator was asked his opinion in the house, he had the privilege of speaking as long as he pleased upon any other affair.” (Melm.)"
+        },
+        {
+          "type": "footnote",
+          "note_label": "e",
+          "tagged_text": "Nerva had not yet adopted an heir. His choice of Trajan (97 <sc>a.d.</sc>) put an end to wide-spread anxiety."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0212 English footnote(s) onto recto p0213."
+    },
+    {
+      "correction_id": "loeb-verso-p0215",
+      "page_number": 215,
+      "block_id": "p0215-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Avidius Quietus and Cornutus Tertullius spoke in the opposite sense. The former observed, that it was extremely unjust not to hear the complaints of those in distress, and therefore that Arria and",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>sc.</i> of Saturn; see x. 3 <sc>a</sc>, note <i>b</i>."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0214 English footnote(s) onto recto p0215."
+    },
+    {
+      "correction_id": "loeb-verso-p0217",
+      "page_number": 217,
+      "block_id": "p0217-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "A reply to the plea above, <i>salvi simus, qui supersumus</i>, against any further prosecutions of <i>Senators</i>, so many of whom had perished in that way under Domitian."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Towards Domitian, at whose desire he brought a capital charge against Helvidius."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "During the Republic, the list of senators was revised once in five years by the Censors, who affixed a mark (<i>nota</i>) to the names of those whom they thought proper to degrade. Annual revision of the list, and expulsion of any senator at discretion had now become part of the emperor’s prerogative, and he might be induced to degrade Certus if the senate expressed condemnation of him. (Merrill.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0216 English footnote(s) onto recto p0217."
+    },
+    {
+      "correction_id": "loeb-verso-p0219",
+      "page_number": 219,
+      "block_id": "p0219-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "There was scarce a man in the House that did not embrace and kiss me, and vie in loading me with praises. They extolled me because, at the risk of exciting private animosities, I had revived the custom so long disused, of consulting the Senate in the interest of the public<fnref>b</fnref>; in fine, because I had wiped off that reproach which was thrown upon the Senate by the other orders of citizens, that while severe towards the rest of the community, it let its own members escape its justice by a sort of mutual connivance.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Theoretically, the Tribunes could still control the procedure of the Senate by interposing their veto. Veiento appealed to them to protect him in exercising his right of giving his opinion (<i>ius censendi</i>)."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i> introducing a bill, which had become virtually a prerogative of the Emperor. See next note."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0218 English footnote(s) onto recto p0219."
+    },
+    {
+      "correction_id": "loeb-verso-p0221",
+      "page_number": 221,
+      "block_id": "p0221-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "From Vespasian’s time, the <i>ius relationis</i>, <i>i.e.</i> the right to submit a motion to the Senate, belonged to the Emperor: <i>relationem remittere</i> was the technical term for his doing so at the request of the Senate itself (addressed to him through the Consuls). We gather that Pliny’s motion for leave to prosecute Certus was carried by a large majority, but that the Senate could not proceed further without a formal <i>relatio</i> from Nerva, whose policy was to let bygones be bygones, and who accordingly allowed the matter to drop."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0220 English footnote(s) onto recto p0221."
+    },
+    {
+      "correction_id": "loeb-verso-p0231",
+      "page_number": 231,
+      "block_id": "p0231-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But let us compare Frontinus with him in that very instance wherein you think the former is more modest and reserved. He forbid a monument to be erected to him, it is true; but in what words? “The expense of a monument,” says he, “is superfluous; my memory will endure if my actions deserve it.” Is there less vanity, do you think, thus to put on record for all the world to read that his memory would endure; than to mark upon a single tombstone, in two lines, the actions one has performed? It is not, however, my design to condemn your favourite; I only mean to defend Virginius; and what defence can be more prevailing with you, than one drawn from a comparison between him and the person you prefer? In my own opinion, indeed, neither of them is blameworthy, since they both pursued glory with equal passion, but by different roads; the former in desiring those monumental honours he had merited: the latter in rather choosing the appearance of despising them. Farewell.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Consul under Caligula; pro-consul of Spain under Nero. Tacitus, Plutarch, and Suetonius seem to have drawn upon his (lost) history of his own times for their accounts of Galba, Otho, and Vitellius."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0230 English footnote(s) onto recto p0231."
+    },
+    {
+      "correction_id": "loeb-verso-p0247",
+      "page_number": 247,
+      "block_id": "p0247-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But it will be said, perhaps, there is a wide difference between orators and poets. As if, forsooth, Tully were not as bold in his figures as any of the poets! But not to mention particular instances from him, since in his case, I imagine, there can be no dispute; does Demosthenes himself, that model and standard of true oratory, does Demosthenes check and repress the fire of his genius, in that well-known passage which begins thus: “Ye infamous",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Speaking of Mars. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0246 English footnote(s) onto recto p0247."
+    },
+    {
+      "correction_id": "loeb-verso-p0249",
+      "page_number": 249,
+      "block_id": "p0249-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "So in the same style with the foregoing is this :— \"<i>Railed off,</i> as it were, from all the privileges of society, by the concurrent judgements of three tribunals in the city.\" And in the same place : \"O Aristogiton ! you have betrayed that mercy which used to be shewn to offences of this nature, or rather indeed, you have wholly exhausted it. In vain then would you <i>fly</i> for refuge to a port, which you have <i>shut up, and choked with piles.</i>\"—He had said before : \"I am afraid you will appear in the judgement of some to be <i>setting up a public seminary</i> of faction.\" And later on—\"I see <i>no footing for him in any of these places</i> ; but all is <i>precipice, gulf,</i> and <i>profound abyss.</i>\" And again : \"Nor do I imagine that our",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>lit.</i> “throws off” as a horse does his rider when he rears and tosses up his neck."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0248 English footnote(s) onto recto p0249."
+    },
+    {
+      "correction_id": "loeb-verso-p0255",
+      "page_number": 255,
+      "block_id": "p0255-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Your second letter informs me, that you are employed in dictating and writing your impressions of myself. I am much obliged to you; and should be more so, if you would give me the pleasure of reading your performance. It were but just indeed, that as I communicate to you all my compositions, you should suffer me to partake of yours, even though they should turn upon another subject than myself. You promise me in the close of your letter, that as soon as you shall be informed with certainty, in what",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Empress, Trajan’s wife."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0254 English footnote(s) onto recto p0255."
+    },
+    {
+      "correction_id": "loeb-verso-p0265",
+      "page_number": 265,
+      "block_id": "p0265-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The next day the shore was lined with multitudes of spectators all attentively observing the ocean, and (what indeed is almost itself an ocean) the lake. In the meanwhile the boys swam as usual, and among the rest, the youth I am speaking of went into the lake, but with more caution than before. The dolphin punctually appeared again and came to the boy, who together with his companions swam away with the utmost precipitation. The dolphin, as it were, to invite and recall them, bounded and dived up and down, winding about in a thousand different circles. This he practised for several days together, till the people (accustomed from their infancy to the sea) began to be ashamed of their timidity. They ventured therefore to advance nearer, playing with him and calling him to them, while he, in return, suffered himself to be touched and stroked. Use rendered them more courageous: the boy, in particular, who first made the experiment, swam by the side of him, and leaping upon his back, was carried to and fro in that manner: he fancies the dolphin knows and is fond of him, and he returns its fondness. There seemed",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "This animal is celebrated by several of the ancients for its philanthropy, and Pliny the elder, in particular, relates this very story, among other instances, in confirmation of that notion. See Plin. <i>Hist. Nat.</i> l. 9, c. 8. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0264 English footnote(s) onto recto p0265."
+    },
+    {
+      "correction_id": "loeb-verso-p0267",
+      "page_number": 267,
+      "block_id": "p0267-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "And now, with what a flow of tenderness will you describe this sad catastrophe ! and how will your",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "It was a religious ceremony practised by the antients, to pour precious ointment upon the statues of their gods: Avitus, it is probable, imagined this dolphin was some sea-divinity, and therefore expressed his veneration of him by the solemnity of a sacred unction. (Melm.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0266 English footnote(s) onto recto p0267."
+    },
+    {
+      "correction_id": "loeb-verso-p0279",
+      "page_number": 279,
+      "block_id": "p0279-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I beg therefore you would purchase for me four marble pillars, of whatever kind you shall think proper ; as also a quantity of marble for laying the",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Soothsayers who practised the (originally Etruscan) method of divination by inspection of the sacrificial victim’s entrails."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0278 English footnote(s) onto recto p0279."
+    },
+    {
+      "correction_id": "loeb-verso-p0281",
+      "page_number": 281,
+      "block_id": "p0281-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "You are much pleased, I find, with the account I gave you in my former letter,<fnref>a</fnref> of the manner in which I spend my summer holidays in my Tuscan villa; and desire to know what alteration I make in my method, when I am at my Laurentine villa in the winter. None at all, except depriving myself of my sleep at noon, and considerably abridging my nocturnal repose, either after sunset or before sunrise: and if I have any forensic business impending (which in winter very frequently happens) instead of having interludes or music after supper",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "ix. 36."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0280 English footnote(s) onto recto p0281."
+    },
+    {
+      "correction_id": "loeb-verso-p0287",
+      "page_number": 287,
+      "block_id": "p0287-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Nerva, who had adopted Trajan three months previously, died on Jan. 28, 98 <sc>a.d.</sc> Trajan received the news of his accession at Cologne, and did not return to Rome for nearly two years."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0286 English footnote(s) onto recto p0287."
+    },
+    {
+      "correction_id": "loeb-verso-p0289",
+      "page_number": 289,
+      "block_id": "p0289-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Of Domitian. On Pliny’s marriages see Introduction."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The only public treasury until the time of Augustus, who created two others, with separate sources of revenue. The <i>aerarium Saturni</i> (so called from its office being in the temple of Saturn), after various changes of administration under the emperors, was placed by Nerva under the charge of two “prefects of the treasury,” who were appointed by the emperor and held office for three years."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0288 English footnote(s) onto recto p0289."
+    },
+    {
+      "correction_id": "loeb-verso-p0291",
+      "page_number": 291,
+      "block_id": "p0291-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "When provincials sought to prosecute a governor, an advocate for them was ordinarily chosen by lot, out of several nominated by the Senate. This form was observed when, as in this case, the provincials asked for some particular advocate."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0290 English footnote(s) onto recto p0291."
+    },
+    {
+      "correction_id": "loeb-verso-p0295",
+      "page_number": 295,
+      "block_id": "p0295-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "An <i>iatraliptes</i>, or “doctor-trainer,” practised a treatment consisting of dieting, exercises, and massage."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Freedmen of citizens, if manumitted with the full legal formalities (<i>iusta manumissio</i>) became <i>ipso facto</i> citizens; those of aliens kept, of course, the status of their patrons."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "A woman, though herself a citizen, could not give <i>iusta manumissio</i>, but must use one of the informal methods, by which the freedman gained only the “Latin franchise” (vii. 16, note, x. 104, note). Persons who already had this <i>ius Latinorum</i> became full citizens by the addition of the <i>ius Quiritium</i> ; hence Pliny asks the latter for Antonia's freedwomen, but <i>civitas</i> for the alien Harpocras."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0294 English footnote(s) onto recto p0295."
+    },
+    {
+      "correction_id": "loeb-verso-p0297",
+      "page_number": 297,
+      "block_id": "p0297-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The citizens of Alexandria and other Greek cities in Egypt formed a distinct class from the Egyptians belonging to the forty-seven nomes (provinces). Neither the Ptolemies, nor their successors the Roman emperors, ever granted the Alexandrian citizenship to these Egyptians, except in very special circumstances. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0296 English footnote(s) onto recto p0297."
+    },
+    {
+      "correction_id": "loeb-verso-p0305",
+      "page_number": 305,
+      "block_id": "p0305-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Though</sc> I am well assured, Sir, that you, who never forget any opportunity of exerting your generosity, are not unmindful of the request I lately made you; yet since you have frequently, among many other instances of your indulgence, permitted me to repeat my solicitations to you, I do so now on behalf of Accius Sura; and I earnestly beseech you to honour him with the Praetorship, which is at present vacant. Though his ambition is extremely moderate, yet the quality of his birth, the inflexible integrity which he has shewn in a fortune below mediocrity, and, above all, the happiness of your reign, which emboldens citizens of conscious virtue to claim the indulgence of your favour, prompts him to hope he may experience it in this instance.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "An exceptional privilege to the sons, for on Chrysippus gaining the <i>patria potestas</i> over them they would normally lose their independent rights, including those over their freedmen. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0304 English footnote(s) onto recto p0305."
+    },
+    {
+      "correction_id": "loeb-verso-p0307",
+      "page_number": 307,
+      "block_id": "p0307-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Augurs and the Septemviri formed two of the four great priestly colleges. Pliny received the Augurship (vacant by the death of Julius Frontinus), probably in 103 <sc>a.d.</sc> <i>cf.</i> iv. 8."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "The Augurship was usually conferred on consulars; Pliny had been Consul 100 <sc>a.d.</sc>",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0306 English footnote(s) onto recto p0307."
+    },
+    {
+      "correction_id": "loeb-verso-p0313",
+      "page_number": 313,
+      "block_id": "p0313-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "For the playful use of <i>corpusculum</i> <i>cf.</i> vi. 4."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Slaves owned by a state or city wore a sort of livery, had an annual stipend, and were employed as mail-carriers, executioners, attendants at the public baths, libraries, etc."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0312 English footnote(s) onto recto p0313."
+    },
+    {
+      "correction_id": "loeb-verso-p0315",
+      "page_number": 315,
+      "block_id": "p0315-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "An expression avoided as undignified by Augustus and his immediate successors, but affected by later Emperors, whose power largely depended on the goodwill of the army."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>cf.</i> x. 22."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Prefects in the provinces were more or less permanent officials, appointed by the Emperor. Some held civil, others military appointments; among the latter were the Prefects of the Rhine frontier, the Euphrates frontier, and the littoral of the Black Sea.",
+          "note_label": "c"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0314 English footnote(s) onto recto p0315."
+    },
+    {
+      "correction_id": "loeb-verso-p0323",
+      "page_number": 323,
+      "block_id": "p0323-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See x. 21, note."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<sup>b</sup> The Roman policy excluded slaves from entering into military service, and it was death if they did so. (Melm.) But in great crises, as after the battle of Cannae, and during the civil wars, slaves were occasionally enlisted.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0322 English footnote(s) onto recto p0323."
+    },
+    {
+      "correction_id": "loeb-verso-p0327",
+      "page_number": 327,
+      "block_id": "p0327-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "You will be desirous, perhaps, to be informed, how it happened that these persons escaped the punishments to which they were condemned. This inquiry I have also made myself, but cannot return you any satisfactory answer. The records of their",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "x. 19, note."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0326 English footnote(s) onto recto p0327."
+    },
+    {
+      "correction_id": "loeb-verso-p0333",
+      "page_number": 333,
+      "block_id": "p0333-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Nicomedia and, probably, Nicaea, her rival."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "This had happened in the case of many of the trade-guilds at Rome. Our own Trades Unions supply parallels."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<i>suscipere vota</i> = to undertake vows (for the coming year) ; <i>vota solvere</i> = to pay vows (for the past year). The ceremony referred to was performed on the Capitol, in the various camps, and in the provinces, on the 3rd January. (Hardy.)",
+          "note_label": "c"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0332 English footnote(s) onto recto p0333."
+    },
+    {
+      "correction_id": "loeb-verso-p0335",
+      "page_number": 335,
+      "block_id": "p0335-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "About £27,000."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The <i>Pont de Gard</i> near Nîmes (<i>Nemausus</i>) is a magnificent specimen of these overground aqueducts."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<i>opus testaceum</i>, \"brickwork,\" was only used as facing to a concrete core, as was also the <i>lapis quadratus</i> just mentioned. (Hardy.)",
+          "note_label": "c"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0334 English footnote(s) onto recto p0335."
+    },
+    {
+      "correction_id": "loeb-verso-p0339",
+      "page_number": 339,
+      "block_id": "p0339-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "“The word <i>Cavea</i> in the original comprehends more than what we call the <i>Pit</i> in our theatres, as it means the whole space in which the spectators sat.” (Melm.) “The <i>cavea</i> was the interior of the semi-circular part of the theatre, the rows of seats (<i>cunei</i>) rising out behind one another from the orchestra at the bottom to the external wall of the theatre at the top. . . At the top there was often a double row of columns extending all round the <i>cavea</i> and forming a kind of ambulatory. . . This is the <i>porticus</i> alluded to.\" (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0338 English footnote(s) onto recto p0339."
+    },
+    {
+      "correction_id": "loeb-verso-p0345",
+      "page_number": 345,
+      "block_id": "p0345-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Legate of Lower Moesia, 112 <sc>a.d.</sc> <i>cf.</i> letters 61, 67 of this Book. Letter 18 of Bk V. is addressed to him."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<i>i.e.</i> that Pliny should enforce economy on the provincials ; <i>cf.</i> x. 18, 38.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0344 English footnote(s) onto recto p0345."
+    },
+    {
+      "correction_id": "loeb-verso-p0347",
+      "page_number": 347,
+      "block_id": "p0347-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Calpurnius Macer. See x. 42 note."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Orders, signed by the Emperor, to use the imperial posting system, by which official correspondence and travelling officials were conveyed between Rome and the provinces.\n\n“These diplomata at a later time were granted only by the Emperors, but at this period apparently the provincial governors were provided with blank forms which they could fill in and assign.” (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0346 English footnote(s) onto recto p0347."
+    },
+    {
+      "correction_id": "loeb-verso-p0351",
+      "page_number": 351,
+      "block_id": "p0351-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>The</sc> Nicomedians, Sir, before my arrival, had begun to build a new Forum contiguous to their former, in a corner of which stands an ancient temple dedicated to the Great Mother.<fnref>a</fnref> This fabric must either be rebuilt or removed; and for this reason chiefly, because it stands on a much lower level than the lofty building now being erected. Upon inquiry whether this temple had been dedicated under charter,<fnref>b</fnref> I was informed that their manner of dedication differs from ours. You will be pleased therefore, Sir, to consider whether a temple which has no charter of dedication, may be removed, consistently with the claims of religion; for if there is no objection from that quarter, there is none on the side of inconvenience.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Phrygian Goddess Cybele."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The pontifices on consecrating a temple drew up a <i>lex dedicationis</i> or <i>lex templi</i>, defining its precincts, its rights, its ritual, and the administration of its revenues. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0350 English footnote(s) onto recto p0351."
+    },
+    {
+      "correction_id": "loeb-verso-p0357",
+      "page_number": 357,
+      "block_id": "p0357-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The reason why they did not choose to borrow of the public at the same rate of interest which they paid to private persons, was because in the former instance they were obliged to give security (Melm.); and the state was a more formidable creditor than individuals."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0356 English footnote(s) onto recto p0357."
+    },
+    {
+      "correction_id": "loeb-verso-p0359",
+      "page_number": 359,
+      "block_id": "p0359-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I am obliged then, to beg you would inform me, Sir, what method I should observe, as well with regard to these, as to others, who, having been condemned to perpetual banishment and never restored, are found in the province ; for cases of that nature have likewise fallen under my cognizance. A person was brought before me who had been sentenced to perpetual exile by the Proconsul Julius Bassus<fnref>b</fnref> ; but knowing that the decrees of Bassus had been rescinded, and that the Senate had granted a new trial to all those who had come under his",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Proconsul of Bithynia 108–110 <sc>a.d.</sc>"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Proconsul 98 <sc>a.d.</sc> See iv. 9, vi. 29."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0358 English footnote(s) onto recto p0359."
+    },
+    {
+      "correction_id": "loeb-verso-p0361",
+      "page_number": 361,
+      "block_id": "p0361-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the Proconsul of 99 or 100."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Not to be tried by them, but to remain in their custody pending the emperor’s decision on the case. Thus St. Paul was kept at Rome by the Praetorian Guard; <i>Philippians</i>, i. 13. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0360 English footnote(s) onto recto p0361."
+    },
+    {
+      "correction_id": "loeb-verso-p0363",
+      "page_number": 363,
+      "block_id": "p0363-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>When</sc> I cited the jurors, Sir, to attend me at a sessions which I was going to hold, Flavius Archippus claimed the privilege of being excused, as exercising the profession of a philosopher. It was alleged by some who were present, that he ought not so much to be excused from that office as struck out of the roll of jurors, and remanded back to the punishment from which he had escaped by breaking his chains. At the same time a sentence of the Proconsul Velius Paullus was read, by which it appeared that Archippus had been condemned to the mines for forgery. He had nothing to produce in proof that this sentence had ever been reversed. He adduced, however, as implying his restitution, a petition which he presented to Domitian, together with honorific letters from that Prince, and a decree of the Prusensians.<fnref>a</fnref> To these he subjoined a letter which he had received from you ; as also an edict and a letter of your august father confirming the grants which had been made to him by Domitian. For these reasons, notwithstanding other crimes were laid to his charge, I did not think proper to determine any thing concerning him, without first consulting with you in the affair, which seems to merit your personal decision. I have transmitted to you, with this letter, the documents put in by both parties.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "They probably decreed him a statue, <i>cf.</i> Letter LX. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0362 English footnote(s) onto recto p0363."
+    },
+    {
+      "correction_id": "loeb-verso-p0365",
+      "page_number": 365,
+      "block_id": "p0365-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Apparently manager of the Imperial domain in Bithynia."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Proconsul of Bithynia under Domitian."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "The edicts of each Emperor became <i>ipso facto</i> invalid at his death ; and after Titus, a new Emperor usually confirmed by edict the benefactions of his predecessor. See Hardy's note.",
+          "note_label": "c"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0364 English footnote(s) onto recto p0365."
+    },
+    {
+      "correction_id": "loeb-verso-p0369",
+      "page_number": 369,
+      "block_id": "p0369-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>sc.</i> the Prusensians. See note on Letter LVIII."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "See x. 41, 42.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0368 English footnote(s) onto recto p0369."
+    },
+    {
+      "correction_id": "loeb-verso-p0371",
+      "page_number": 371,
+      "block_id": "p0371-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Pliny means, of course, that the outflow of the lake through his canal will be compensated for by blocking up this river; but he oddly speaks as if the new outflow would be the river itself, diverted into a new channel."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0370 English footnote(s) onto recto p0371."
+    },
+    {
+      "correction_id": "loeb-verso-p0373",
+      "page_number": 373,
+      "block_id": "p0373-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See x. 42."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>sc.</i> Nicaea; <i>cf.</i> x. 67."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Hardy has shown that <i>Sauromatae</i> does not refer to a problematical king of the Sauromatae (Sarmatians), but to the Bosporan King Sauromates, who reigned from 92 or 93 <sc>a.d.</sc> till 124 <sc>a.d.</sc>"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0372 English footnote(s) onto recto p0373."
+    },
+    {
+      "correction_id": "loeb-verso-p0375",
+      "page_number": 375,
+      "block_id": "p0375-b0010",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> whether they were legally slaves, and, if not, whether those who had reared them could claim to recover the cost of their upbringing."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<i>i.e.</i> the Roman province so called.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0374 English footnote(s) onto recto p0375."
+    },
+    {
+      "correction_id": "loeb-verso-p0379",
+      "page_number": 379,
+      "block_id": "p0379-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Having</sc> been petitioned by some persons to grant them the liberty (agreeably to the practice of Proconsuls) of removing the relics of their deceased relations, upon the suggestion, that either their monuments were decayed by age, or ruined by the inundations of the river, or for other reasons of the same kind ; I thought proper, Sir, knowing that it is usual at Rome to consult the pontifical college <fnref>a</fnref> on such matters, to ask you, as the sovereign of that sacred order, what course you would have me follow.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The <i>pontifices</i> were the highest of the four great sacerdotal colleges. From the time of Augustus, their president (<i>Pontifex Maximus</i>) was the reigning Emperor."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0378 English footnote(s) onto recto p0379."
+    },
+    {
+      "correction_id": "loeb-verso-p0381",
+      "page_number": 381,
+      "block_id": "p0381-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>have</sc> inquired, Sir, at Prusa, for a proper site on which to erect the bath you were pleased to allow that city to build ;<fnref>a</fnref> and I have found one to my satisfaction. It was formerly occupied by a dwelling-house—beautiful, I am told, which is now a hideous ruin. By fixing upon that spot, we shall gain the advantage of ornamenting the city in a part which at present is exceedingly deformed, and actually make it more spacious without pulling down any buildings, but merely by advantageously opening out the ruins time has made. There are some circumstances attending this structure, of which it is proper I should inform you. One Claudius Polyaenus bequeathed it to the Emperor Claudius Caesar with direction that a temple should be erected to that Prince in the piazza, and that the remainder of the house should be let. The",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "x. 24."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0380 English footnote(s) onto recto p0381."
+    },
+    {
+      "correction_id": "loeb-verso-p0385",
+      "page_number": 385,
+      "block_id": "p0385-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> by the husband of their mother, if she was suspected of unfaithfulness."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i> granting the rights of a freeborn citizen to those of servile birth. “The phrase was based on the theory that the original condition of men was one of freedom.” Hardy."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<i>i.e.</i> the senatorial provinces, the governor of which enjoyed the title of pro-consul. Though Bithynia was still a senatorial province, Pliny had been sent to govern it as the Emperor's Legate (see Introduction), and hence scrupled to assume Pro-consular rights.",
+          "note_label": "c"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0384 English footnote(s) onto recto p0385."
+    },
+    {
+      "correction_id": "loeb-verso-p0387",
+      "page_number": 387,
+      "block_id": "p0387-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Statues of the emperors, even during their lifetime, had the same rights of sanctuary attached to them as had certain altars and statues of the gods."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "One of Trajan's generals in the Dacian war.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0386 English footnote(s) onto recto p0387."
+    },
+    {
+      "correction_id": "loeb-verso-p0393",
+      "page_number": 393,
+      "block_id": "p0393-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "After subjugating Mithridates of Pontus (65 <sc>a.d.</sc>), when Bithynia was made a Roman province. A kind of constitution (<i>lex provinciae</i>) for each province thus acquired by conquest was framed by the victorious general in conjunction with ten commissioners of senatorial rank sent from Rome for the purpose, and was known by his name."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0392 English footnote(s) onto recto p0393."
+    },
+    {
+      "correction_id": "loeb-verso-p0397",
+      "page_number": 397,
+      "block_id": "p0397-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Dio, surnamed Chrysostom, rhetorician and philosopher, was a native of Prusa. Sojourning at Rome, he became an intimate friend of the Emperor Nerva."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0396 English footnote(s) onto recto p0397."
+    },
+    {
+      "correction_id": "loeb-verso-p0399",
+      "page_number": 399,
+      "block_id": "p0399-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "As you well know, my dear Pliny, it is the fixed maxim of my government not to create an awe of my person by severe and rigorous measures and by construing every slight offence into an act of treason,",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> of the emperor’s statue being in the same building with dead bodies."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0398 English footnote(s) onto recto p0399."
+    },
+    {
+      "correction_id": "loeb-verso-p0405",
+      "page_number": 405,
+      "block_id": "p0405-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> (probably) of the camp, not of a cohort, like his son (see below). “Since the time of Domitian each legion had a separate camp, and accordingly a separate <i>praefectus</i> <i>castrorum</i> . . . usually appointed from the <i>primipilares</i>.\" (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0404 English footnote(s) onto recto p0405."
+    },
+    {
+      "correction_id": "loeb-verso-p0411",
+      "page_number": 411,
+      "block_id": "p0411-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "ii. 13, note."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "By the <i>Lex Papia Poppaea</i> (vii. 16, note) childless persons forfeited one half of every legacy they received.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0410 English footnote(s) onto recto p0411."
+    },
+    {
+      "correction_id": "loeb-verso-p0415",
+      "page_number": 415,
+      "block_id": "p0415-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Except by special delegation of the Emperor’s own jurisdiction, no provincial governor had power to inflict the death penalty on a Roman citizen, but must allow him to take his trial at Rome. <i>cf.</i> St. Paul's “appeal to Caesar,” Acts xxv. 11."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0414 English footnote(s) onto recto p0415."
+    },
+    {
+      "correction_id": "loeb-verso-p0425",
+      "page_number": 425,
+      "block_id": "p0425-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Lit. “his Latini.” By a law passed 19 <sc>a.d.</sc>, freedmen over thirty years old who were formally manumitted by Roman citizens, became full citizens themselves; failing any one of these three conditions they gained only the partial citizenship known as the “Latin” franchise, and were called <i>Latini Juniani</i> from the title of the law in question (<i>lex Junia Norbana</i>)."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0424 English footnote(s) onto recto p0425."
+    },
+    {
+      "correction_id": "loeb-verso-p0435",
+      "page_number": 435,
+      "block_id": "p0435-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "lxxix. note."
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "The rule that a man could not be citizen of more than one city was often contravened in practice, and difficulties and confusion necessarily resulted.",
+          "note_label": "b"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0434 English footnote(s) onto recto p0435."
+    },
+    {
+      "correction_id": "loeb-verso-p0439",
+      "page_number": 439,
+      "block_id": "p0439-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>dianome</i> (Gr. διανομή, “distribution”) here means “distribution of bribes,” such as was made by candidates through their agents."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Iselastic (Gr. εἰσελαστικός, “of entry”) games were those which entitled the victors to make a triumphal entry into their native city, in a chariot of state, which was driven through a breach in the walls made for the occasion. These honours were originally confined to victors at the four great Hellenic games (the Olympia, Pythia, Isthmia, Nemea) ; but in Imperial times it appears that any games could become, or cease to be, iselastic at the Emperor's pleasure. Iselastic victors had always received a pension, or free maintenance, for life from their cities ; Trajan had increased these (probably daily) allowances. (Hardy.)"
+        }
+      ],
+      "source": "machine",
+      "note": "Recover Loeb verso p0438 English footnote(s) onto recto p0439."
+    },
+    {
+      "correction_id": "p4-p0135-will",
+      "page_number": 135,
+      "block_id": "p0135-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "deferred than denied, since her life is preserved from whom it is to be expected. I beg also you will excuse this accident to your father,<fnref>a</fnref> whose indulgence is always more readily forthcoming when solicited by one of your sex. Farewell.",
+      "source": "machine",
+      "note": "Resolve uninked wil<unclear>l</unclear> -> will via second IA witness letters0002plin leaf 135."
+    },
+    {
+      "correction_id": "p4-p0185-fn-a",
+      "page_number": 185,
+      "block_id": "p0185-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Pray believe, what I began by saying, that I have written as your monitor, not your preceptor, though I have played the preceptor also. For, to be sure, I am not afraid of carrying affection beyond its just limits: since there cannot be any danger of excess where we ought to advance as far as possible. Farewell.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>sc.</i> of the Emperor, by whose appointment Maximus was sent to Greece."
+        }
+      ],
+      "source": "machine",
+      "note": "Recover mid-page verso p0184 footnote a onto recto p0185."
+    },
+    {
+      "correction_id": "p4-p0443-fn-split",
+      "page_number": 443,
+      "block_id": "p0443-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "x. 45."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Fabatus."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Hispulla."
+        }
+      ],
+      "source": "machine",
+      "note": "Split 3-column footnote line on p0443 into footnotes a, b, c."
+    },
+    {
+      "correction_id": "p4-p0452-sigla-left",
+      "page_number": 452,
+      "block_id": "p0452-b0005",
+      "op": "set_type",
+      "replacement_type": "index_entry",
+      "source": "machine",
+      "note": "Reclassify Index Siglorum left column from list_item to index_entry."
+    },
+    {
+      "correction_id": "p4-p0452-sigla-right",
+      "page_number": 452,
+      "block_id": "p0452-b0006",
+      "op": "set_type",
+      "replacement_type": "index_entry",
+      "source": "machine",
+      "note": "Reclassify Index Siglorum right column from list_item to index_entry."
+    },
+    {
+      "correction_id": "p4-p0189-folio",
+      "page_number": 189,
+      "block_id": "p0189-b0007",
+      "op": "set_text",
+      "replacement_tagged_text": "177",
+      "source": "machine",
+      "note": "Clean up serif 1 -> <sup>I</sup>77 in folio."
+    },
+    {
+      "correction_id": "p4-p0363-folio",
+      "page_number": 363,
+      "block_id": "p0363-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "351",
+      "source": "machine",
+      "note": "Clean up broken glyph 351<sup>I</sup> in folio."
+    },
+    {
+      "correction_id": "p4-p0450-consular-ank",
+      "page_number": 450,
+      "block_id": "p0450-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Quintilianus</sc> (M. <sc>Fabius</sc>) (<sc>ii.</sc> 14 ; <sc>vi.</sc> 6, 32), was born at Calagurris, a small town of Hispania Tarraconensis, where he taught rhetoric after studying it at Rome under Domitius Afer, and became known to Galba, then proconsul of that province. On Galba being declared Emperor (68 <sc>a.d.</sc>), Quintilian accompanied him to Rome, and was made a public teacher of rhetoric, an appointment which he held for about twenty years of fame and prosperity. He died, apparently, either shortly before, or not long after, Domitian, who made him tutor to his two grand-nephews, and gave him consular ank. His great work, the <i>Institutio Oratoria</i>, appeared about 93 <sc>a.d.</sc> and “ at once became the final and standard treatise on the theory and practice of Latin oratory ” (Mackail).",
+      "source": "machine",
+      "note": "Restore verbatim 1927 plate ink 'consular ank.' on p0450-b0004 matching audit_checks.jsonl."
+    }
+  ]
+}

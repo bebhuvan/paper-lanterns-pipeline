@@ -1,0 +1,72 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "pliny-letters-vol1-1915",
+  "notes": "Phase 4 adjudicated structure overrides: mark Books I-VI as epistolary_part, anchor Book II.i and Book IV.i starts, and resolve Book II.xii To the Same -> Arrianus.",
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK I",
+      "start_anchor": {"page_number": 23, "block_id": "p0023-b0001", "bbox_y0": 360.0, "anchor_text_prefix": "THE LETTERS OF PLINY", "source": "human"},
+      "end_anchor": {"page_number": 109, "block_id": "p0109-b0004", "bbox_y0": 188.0, "anchor_text_prefix": "My friend Tranquillus has an inclination to purchase a small far", "source": "human"}
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK II",
+      "start_anchor": {"page_number": 111, "block_id": "p0111-b0001", "bbox_y0": 402.0, "anchor_text_prefix": "BOOK II", "source": "human"},
+      "end_anchor": {"page_number": 199, "block_id": "p0199-b0002", "bbox_y0": 100.0, "anchor_text_prefix": "where impudence and iniquity have long received the same, do I s", "source": "human"}
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK III",
+      "start_anchor": {"page_number": 201, "block_id": "p0201-b0001", "bbox_y0": 420.0, "anchor_text_prefix": "BOOK III", "source": "human"},
+      "end_anchor": {"page_number": 291, "block_id": "p0291-b0004", "bbox_y0": 655.0, "anchor_text_prefix": "Do you not think that the poet who wrote in such terms of me, de", "source": "human"}
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK IV",
+      "start_anchor": {"page_number": 293, "block_id": "p0293-b0001", "bbox_y0": 425.0, "anchor_text_prefix": "BOOK IV", "source": "human"},
+      "end_anchor": {"page_number": 379, "block_id": "p0379-b0003", "bbox_y0": 175.0, "anchor_text_prefix": "You, who are so well qualified for the inquiry, will examine the", "source": "human"}
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK V",
+      "start_anchor": {"page_number": 381, "block_id": "p0381-b0001", "bbox_y0": 700.0, "anchor_text_prefix": "BOOK V", "source": "human"},
+      "end_anchor": {"page_number": 461, "block_id": "p0461-b0002", "bbox_y0": 98.0, "anchor_text_prefix": "him, and for ever lost to posterity. Yet why indulge my sorrow? ", "source": "human"}
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "BOOK VI",
+      "start_anchor": {"page_number": 463, "block_id": "p0463-b0001", "bbox_y0": 424.0, "anchor_text_prefix": "BOOK VI", "source": "human"},
+      "end_anchor": {"page_number": 557, "block_id": "p0557-b0004", "bbox_y0": 195.0, "anchor_text_prefix": "You did extremely right to promise a combat of gladiators to our", "source": "human"}
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {"page_number": 113, "block_id": "p0113-b0001", "anchor_text_prefix": "BOOK II", "source": "human"},
+      "kind": "document",
+      "title": "Book II"
+    },
+    {
+      "anchor": {"page_number": 113, "block_id": "p0113-b0002", "anchor_text_prefix": "I", "source": "human"},
+      "kind": "letter",
+      "label": "I"
+    },
+    {
+      "anchor": {"page_number": 157, "block_id": "p0157-b0004", "anchor_text_prefix": "XII", "source": "human"},
+      "kind": "letter",
+      "label": "XII",
+      "senders": [{"name": "Pliny"}],
+      "recipients": [{"name": "Arrianus"}]
+    },
+    {
+      "anchor": {"page_number": 295, "block_id": "p0295-b0001", "anchor_text_prefix": "BOOK IV", "source": "human"},
+      "kind": "document",
+      "title": "Book IV"
+    },
+    {
+      "anchor": {"page_number": 295, "block_id": "p0295-b0002", "anchor_text_prefix": "I", "source": "human"},
+      "kind": "letter",
+      "label": "I"
+    }
+  ]
+}

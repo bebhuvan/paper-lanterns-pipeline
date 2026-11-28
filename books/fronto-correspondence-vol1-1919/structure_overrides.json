@@ -1,0 +1,379 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "fronto-correspondence-vol1-1919",
+  "notes": "Zero-pad 3-digit A.D. years (e.g. '143' -> '0143') to valid ISO 8601 4-digit years for Hugo rendering.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 145,
+        "block_id": "p0145-b0003",
+        "bbox_y0": 243.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 145,
+        "block_id": "p0145-b0006",
+        "bbox_y0": 443.0,
+        "anchor_text_prefix": "Baiae, 143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 147,
+        "block_id": "p0147-b0004",
+        "bbox_y0": 724.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 155,
+        "block_id": "p0155-b0004",
+        "bbox_y0": 525.0,
+        "anchor_text_prefix": "Baiae, 143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 161,
+        "block_id": "p0161-b0005",
+        "bbox_y0": 330.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 165,
+        "block_id": "p0165-b0002",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "M. Aurelius as Caesar to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 165,
+        "block_id": "p0165-b0006",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "Fronto to M. Aurelius as Caesar",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 169,
+        "block_id": "p0169-b0002",
+        "bbox_y0": 95.0,
+        "anchor_text_prefix": "Fronto to Marcus Aurelius as Caesar",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 171,
+        "block_id": "p0171-b0005",
+        "bbox_y0": 728.0,
+        "anchor_text_prefix": "M. Aurelius to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 173,
+        "block_id": "p0173-b0003",
+        "bbox_y0": 703.0,
+        "anchor_text_prefix": "Fronto to Marcus Aurelius as Caesar",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143-07"
+    },
+    {
+      "anchor": {
+        "page_number": 177,
+        "block_id": "p0177-b0004",
+        "bbox_y0": 385.0,
+        "anchor_text_prefix": "Marcus Aurelius to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 181,
+        "block_id": "p0181-b0002",
+        "bbox_y0": 112.0,
+        "anchor_text_prefix": "Marcus Aurelius to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 181,
+        "block_id": "p0181-b0006",
+        "bbox_y0": 345.0,
+        "anchor_text_prefix": "August, 143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143-08"
+    },
+    {
+      "anchor": {
+        "page_number": 191,
+        "block_id": "p0191-b0002",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 191,
+        "block_id": "p0191-b0006",
+        "bbox_y0": 315.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 193,
+        "block_id": "p0193-b0003",
+        "bbox_y0": 245.0,
+        "anchor_text_prefix": "143 A.D.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 195,
+        "block_id": "p0195-b0005",
+        "bbox_y0": 535.0,
+        "anchor_text_prefix": "Fronto to Domitia Lucilla",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 201,
+        "block_id": "p0201-b0003",
+        "bbox_y0": 505.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 205,
+        "block_id": "p0205-b0003",
+        "bbox_y0": 275.0,
+        "anchor_text_prefix": "143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 205,
+        "block_id": "p0205-b0007",
+        "bbox_y0": 575.0,
+        "anchor_text_prefix": "Naples, 143 a.d.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "page_number": 359,
+        "block_id": "p0359-b0003",
+        "bbox_y0": 572.0,
+        "anchor_text_prefix": "Lucius Verus to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 361,
+        "block_id": "p0361-b0003",
+        "bbox_y0": 538.0,
+        "anchor_text_prefix": "Fronto to Lucius Verus as Emperor",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 365,
+        "block_id": "p0365-b0003",
+        "bbox_y0": 315.0,
+        "anchor_text_prefix": "Marcus Antoninus as Emperor to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0003",
+        "bbox_y0": 205.0,
+        "anchor_text_prefix": "Fronto to Marcus Antoninus",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 369,
+        "block_id": "p0369-b0004",
+        "bbox_y0": 568.0,
+        "anchor_text_prefix": "Lucius Verus to Fronto",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 371,
+        "block_id": "p0371-b0006",
+        "bbox_y0": 618.0,
+        "anchor_text_prefix": "Fronto to Volumnius Quadratus.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 373,
+        "block_id": "p0373-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "Fronto to Volumnius Quadratus.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "page_number": 373,
+        "block_id": "p0373-b0005",
+        "bbox_y0": 462.0,
+        "anchor_text_prefix": "Fronto to Volumnius Quadratus.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "date_iso": "0161"
+    },
+    {
+      "anchor": {
+        "block_id": "p0067-b0002",
+        "page_number": 67
+      },
+      "kind": "letter",
+      "date_iso": "0139"
+    },
+    {
+      "anchor": {
+        "block_id": "p0183-b0003",
+        "page_number": 183
+      },
+      "kind": "letter",
+      "date_iso": "0143"
+    },
+    {
+      "anchor": {
+        "block_id": "p0255-b0005",
+        "page_number": 255
+      },
+      "kind": "document"
+    },
+    {
+      "anchor": {
+        "block_id": "p0295-b0003",
+        "page_number": 295
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Marcus Aurelius"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Fronto"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "block_id": "p0371-b0003",
+        "page_number": 371
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Fronto"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "my Lord"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "block_id": "p0067-b0001",
+        "page_number": 67
+      },
+      "kind": "apparatus"
+    }
+  ]
+}

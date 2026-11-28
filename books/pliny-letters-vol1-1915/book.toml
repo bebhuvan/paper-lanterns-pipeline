@@ -1,0 +1,21 @@
+[book]
+book_id = "pliny-letters-vol1-1915"
+title = "Letters, Vol. I (Books I–VI)"
+author_or_editor = "Pliny the Younger (tr. William Melmoth, rev. W. M. L. Hutchinson)"
+authors = ["Pliny the Younger", "William Melmoth (tr.)", "W. M. L. Hutchinson (ed.)"]
+publication_year = 1915
+subtitle = ""
+imprint = "London: William Heinemann; New York: The Macmillan Co., 1915 (reprinted 1931)"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "letterswithengli01plinuoft"
+source_pdf = "sources/letterswithengli01plinuoft/letterswithengli01plinuoft.originals.pdf"
+source_pdf_sha256 = "a0f1a35061303c51e89bcf1dd5caf96696a79a2fe2e6c9951dc7c9f13a434c0d"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

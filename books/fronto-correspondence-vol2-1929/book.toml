@@ -1,0 +1,21 @@
+[book]
+book_id = "fronto-correspondence-vol2-1929"
+title = "The Correspondence of Marcus Cornelius Fronto, Vol. II"
+author_or_editor = "Marcus Cornelius Fronto & Marcus Aurelius (tr. C. R. Haines)"
+authors = ["Marcus Cornelius Fronto", "Marcus Aurelius", "C. R. Haines (ed. & tr.)"]
+publication_year = 1929
+subtitle = ""
+imprint = "Cambridge, MA: Harvard University Press; London: William Heinemann, 1920 (revised 1929)"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "frontocorrespond0002crha"
+source_pdf = "sources/frontocorrespond0002crha/frontocorrespond0002crha.originals.pdf"
+source_pdf_sha256 = "96b747afdc6a712e8d17a126e58f659d2cd3af9362da81ddd92b0e91e566df9c"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

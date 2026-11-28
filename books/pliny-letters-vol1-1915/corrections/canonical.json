@@ -1,0 +1,3299 @@
+{
+  "version": "correction-v2",
+  "book_id": "pliny-letters-vol1-1915",
+  "created_at": "2026-11-28T03:52:20.317203+00:00",
+  "corrections": [
+    {
+      "correction_id": "loeb-verso-fn-0001",
+      "page_number": 27,
+      "block_id": "p0027-b0002",
+      "anchor_text": "earnestly, as I was never, I think, animated with the same warmth of zeal in any of my former compositions; for I have e",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "earnestly, as I was never, I think, animated with the same warmth of zeal in any of my former compositions; for I have endeavoured to imitate your old favourite Demosthenes, and Calvus who is lately become mine. When I say so, I mean only with respect to their <i>manner</i>; for to catch their sublime <i>spirit,</i> is given alone to “the choice selected few, whom fav'ring Jove befriends.”<fnref>a</fnref> My subject indeed seemed naturally to lead me to this (may I venture to call it?) emulation, since it was, in general, of such a nature as demanded controversial eloquence, even to a degree sufficient to have awakened (if in truth it is possible to awake) that indolence in which I have long reposed. I have not however neglected the softer graces<fnref>b</fnref> of my favourite Tully, wherever I could with propriety step out of my direct road to enjoy a more flowery path: for it was vigour, not austerity, at which I aimed. I would not have you imagine that I am bespeaking your indulgence, by filing this counter-plea: on the contrary, to induce you to exercise the utmost severity of your criticism, I will confess, that neither my familiars nor myself are averse to the publication of this piece if <i>you</i> should give your vote in favour of what may be pure error on my part. The truth is, as I must publish something, I wish (do you catch the true sluggard's petition?) it might be this performance rather than any other, merely because it is already finished. At all events, however, something I must publish, and for many reasons; chiefly, because the speeches which I have already sent into the world, though they have long since lost all their recommendation from novelty, are still, I am told, in request; if, after all, the Booksellers do not flatter me. And let 'em, since by that deception I am encouraged to pursue my studies. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": true,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Aen.</i> vi. 129.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "λήκυθοι, lit. “toilet-bottles,” in which ladies kept their cosmetics. The derived meaning, “tropes,” “flowers of rhetoric,” occurs in a letter of Cicero’s (<i>Att.</i> i. 14. 3), from which Pliny may have quoted the word.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0026."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0002",
+      "page_number": 29,
+      "block_id": "p0029-b0004",
+      "anchor_text": "How stands Comum,<fnref>a</fnref> that favourite scene of yours and mine? What becomes of the pleasant Villa, the ever v",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "How stands Comum,<fnref>a</fnref> that favourite scene of yours and mine? What becomes of the pleasant Villa, the ever vernal Portico, the shady Planetree-grove, the crystal Canal so agreeably winding along its flowery banks, together with the charming Lake below, that serves at once the purposes of use and beauty? What have you to tell me of the firm yet springy Allée, the Bath exposed on all sides to full sunshine, the public Saloon, the private Dining room, and all the elegant apartments for repose both at noon and night? Do these enjoy my friend, and divide his time with pleasing vicissitude? Or does the attentive management of your property, as usual, call you frequently out from this agreeable retreat? if the scene of your enjoyments lies wholly there, you are thrice happy: if not, you are levelled with the common order of mankind. But leave, my friend (for it is high time), the low and sordid pursuits of life to others, and in this safe and snug retreat, emancipate yourself for your studies. Let these employ your idle as well as busy hours; let them be at once your toil and your amusement, the subjects of your waking and even sleeping thoughts: shape and fashion something that shall be really and for ever your own. All your other possessions will pass on from one master to another: <i>this</i> alone, when once it is yours, will for ever be so. As well I know the temper and genius of him whom I am exhorting, I bid you strive to do justice to your talents; no more is needed, for the world to do the same. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Pliny’s native town, the modern Como, on the shore of the Lacus Larius (now Lago di Como).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0028."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0003",
+      "page_number": 31,
+      "block_id": "p0031-b0007",
+      "anchor_text": "<sc>Did</sc> you ever see a more abject and mean-spirited creature than Regulus has appeared since the death of Domitian",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Did</sc> you ever see a more abject and mean-spirited creature than Regulus has appeared since the death of Domitian, during whose reign his conduct was no",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Mother of Pliny’s wife.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0030."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0004",
+      "page_number": 33,
+      "block_id": "p0033-b0002",
+      "anchor_text": "less infamous, though more concealed than under Nero's? He has lately entertained some apprehensions of my resentment: t",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "less infamous, though more concealed than under Nero's? He has lately entertained some apprehensions of my resentment: they were justly founded; resentment was what I felt. He not only promoted the prosecution against Rusticus Arulenus, but exulted in his death; insomuch that he actually recited and published a libel upon his memory, wherein he styles him, “the Stoics' ape”: and further, “one branded with the scar<fnref>a</fnref> that stamped him a Vitellian.” There you recognize his style of oratory. He falls so furiously in this piece, upon the character of Herennius Senecio, that Mettius Carus said to him one day: “Pray what business have you with my dead men? Did I ever interfere in the affair of Crassus, or Camerinus?” These, you know, were victims to Regulus in Nero's time. For these reasons he imagines I am highly exasperated, and therefore even when he recited the piece, did not give me an invitation. Besides he has not forgot, it seems, the dangerous assault he once made upon me, when he and I were pleading before the Centumviri.<fnref>b</fnref> Rusticus had desired me to be counsel for Arionilla, Timon's wife: Regulus was engaged against her. In the course of my defence I strongly insisted upon a ruling which had been formerly given by the worthy Modestus, at that time banished by Domitian. Now you shall see Regulus in his true colours: “Pray,” says he, “what are your sentiments of Modestus?” You will easily judge how extremely hazardous it would have been to have answered in his favour, and how infamous if I had done otherwise. But some guardian power, I cannot but affirm, assisted me in this emergency. “I would tell you my sentiments,” said I, “if that",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": true,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> of the wound inflicted by one of Vespasian’s soldiers, who, it is implied, treated Rusticus as a partisan of Vitellius. See Biogr. Index.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The Centumviral court, originally composed of three citizens from each of the thirty-five tribes, dealt with civil cases relating to ownership, kinship, and inheritance. By Pliny’s time it had been enlarged to 180 members, divided into four panels which sat separately for common cases, but as a single court for specially important ones (i. 18, vi. 33). It sat in the Basilica Julia (ii. 14).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0032."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0005",
+      "page_number": 35,
+      "block_id": "p0035-b0002",
+      "anchor_text": "were a matter for the consideration of the Centumviri.\" Still he repeated his Question. I replied, \"It had been customar",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "were a matter for the consideration of the Centumviri.\" Still he repeated his Question. I replied, \"It had been customary to examine witnesses to the character of <i>accused</i> but not of <i>condemned</i> persons.\" He pressed me a third time : \"I do not inquire,\" said he, \"what you think of Modestus in general, I only ask your opinion of his Loyalty.\" Since you will have my sentiments then, I returned, \"I think it illegal even to ask a question concerning a person who stands convicted.\" This silenced him ; and I was universally applauded and congratulated, that, without wounding my character by an expedient, perhaps, though disingenuous answer, I had avoided to entangle myself in so insidious a snare.<fnref>a</fnref> So now, alarmed by the consciousness of this offence, Regulus seizes first upon Caecilius Celer, then on Fabius Justus, and begs they would use their interest to bring about a reconciliation between us. And lest this should not be sufficient, he has applied also to Spurinna for the same purpose ; to whom he came in the humblest manner (for he is the most abject creature living, where he has any thing to fear) and says he—\"I beg you will call upon Pliny to-morrow morning, and endeavour by any means to soften his resentment, but be sure to go <i>early</i> in the morning, for I can no longer support myself under this anxiety of mind.\" I had just awakened the following day when there came a message from Spurinna, informing me that he would wait upon me. I sent word back, I would call upon him ; however, both of us setting out to pay this visit, we met under Livia's Portico. He acquainted me with the commission he had received from Regulus, and interceded for him, as became so worthy a man in behalf of one of a very",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": true,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "To say that Modestus was loyal, might have been construed as treason to Domitian, who had condemned him. Pliny turns the tables upon Regulus by suggesting that even to put a question on a <i>chose jugée</i> was disloyal to the Emperor. (Merrill.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0034."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0006",
+      "page_number": 37,
+      "block_id": "p0037-b0002",
+      "anchor_text": "different character, without greatly pressing the thing. I ought not, I told him, to conceal the true state of the case ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "different character, without greatly pressing the thing. I ought not, I told him, to conceal the true state of the case from him, and after I had informed him of that, I would leave it to himself to consider what answer was proper for me to return. “I cannot positively,” said I, “determine any thing till Mauricus<fnref>a</fnref> (who was then in exile) shall return, by whose sentiments I think myself obliged to be entirely guided in this affair.” A few days after Regulus met me at the installation of the Praetor; following me at heel, he asks for a private conference, and says he was afraid I deeply resented an expression he had once made use of in his reply to me and Satrius Rufus, before the Centumviri, to this purpose: “Satrius Rufus, who does not affect to rival Tully, and contents himself with the eloquence of our age.” I answered, that now indeed I perceived he spoke it with a sneer, since he owned he meant it so; otherwise it might have passed for a compliment. “I am free to own,” I said, “that I do endeavour to emulate Cicero, and am by no means contented with taking my example from modern eloquence; for I look upon it as a very absurd thing not to copy the best models of every kind. But how happens it,” continued I, “that you who remember so well what passed at this trial, should have forgot that other, when you pushed me so strongly concerning the loyalty of Modestus?” Pale as he always is, he turned still more remarkably so, and after a good deal of hesitation, he said, “It was not you whom I designed the question to injure, it was only Modestus.” Observe now, I beseech you, the implacable spirit of this fellow, who makes no concealment of having designed to injure an exile. But the reason he subjoined is",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": true,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Brother to Arulenus Rusticus.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0036."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0007",
+      "page_number": 53,
+      "block_id": "p0053-b0005",
+      "anchor_text": "<sc>One</sc> cannot but be surprised, that take any single day in Rome, the reckoning comes out right, or at least seems",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>One</sc> cannot but be surprised, that take any single day in Rome, the reckoning comes out right, or at least seems to do so; and yet, if you take them in the lump, the reckoning comes out wrong. Ask anyone how he has been employed to-day? he will tell you, perhaps, “I have been at the ceremony of assuming the <i>manly robe</i>;<fnref>a</fnref> this friend invited me to a betrothal, this to a wedding; that desired me to attend the hearing of his cause; one begged me to be witness to his will; another called me to sit as co-assessor.” These are offices which, on the day one is engaged in them, appear necessary; yet they seem <i>bagatelles</i> when reckoned as your daily occupation—and far more so, when you have quitted Rome for the country. <i>Then</i> one is apt to reflect, How many days have I spent on trifles! At least it is a reflection which frequently comes across me at Laurentum, after I have been employing myself in my studies, or even in the necessary care of the animal machine (for the body must be repaired and supported, if we would preserve the mind in all its vigour). In that peaceful retreat, I neither hear nor speak anything of which I have occasion to repent. I suffer none to repeat to me the whispers of malice; nor do I censure",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "At the age of fifteen, Roman boys discarded the <i>toga praetexta</i> (white, with a purple border) for the plain white <i>toga virilis</i>, the dress of adult citizens. The “coming-of-age” ceremonies included a sacrifice to the household Lares, a family procession to the Forum, and a sacrifice offered in the Capitol.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0052."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0008",
+      "page_number": 55,
+      "block_id": "p0055-b0005",
+      "anchor_text": "<sc>If</sc> ever polite literature flourished at Rome, it certainly does now, of which I could give you many eminent ins",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>If</sc> ever polite literature flourished at Rome, it certainly does now, of which I could give you many eminent instances: I will content myself however with naming only Euphrates the philosopher.<fnref>a</fnref> I made intimate acquaintance with this person in my youth, when I served in the army in Syria and took some pains to gain his affection; though that indeed was nothing difficult, for he is exceeding open to access, and full of that humanity which he professes. I should think myself extremely happy if I had as much answered the expectations he at that time conceived of me, as he has increased his own excellencies. But perhaps I admire these more now, than I did then, because I understand them better; though I",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "A Stoic, who taught in Tyre until he followed Vespasian to Rome. When aged and infirm, he committed suicide, agreeably to Stoic principles (118 <sc>a.d.</sc>).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0054."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0009",
+      "page_number": 57,
+      "block_id": "p0057-b0003",
+      "anchor_text": "His family consists of three children (two of which are sons) whom he educates with the utmost care. His father-in-law, ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "His family consists of three children (two of which are sons) whom he educates with the utmost care. His father-in-law, Pompeius Julianus,<fnref>a</fnref> as he greatly distinguished himself in every other part of his life,",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Otherwise unknown.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0056."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0010",
+      "page_number": 65,
+      "block_id": "p0065-b0004",
+      "anchor_text": "I am every moment reflecting what a valuable friend, what an excellent man I am deprived of. That he was arrived to his ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I am every moment reflecting what a valuable friend, what an excellent man I am deprived of. That he was arrived to his sixty-seventh year, which is an age even the strongest seldom exceed, I well know; that he is delivered from a life of",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Domitian.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0064."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0011",
+      "page_number": 73,
+      "block_id": "p0073-b0003",
+      "anchor_text": "I am doubtful whether I should add that his father is very rich. When I consider the character of those who require a hu",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I am doubtful whether I should add that his father is very rich. When I consider the character of those who require a husband of my choosing, I feel it is unnecessary to mention wealth; but when I reflect upon the prevailing manners of the age, and even the laws of Rome, which rank a man according to his possessions, it certainly claims some notice: and indeed in choosing a match, where a perhaps numerous progeny are to be considered, it is an article that well deserves to be taken into the account. You will be inclined",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Emperor, in his capacity of Censor, could not only admit extra members into the Senate, but confer honorary official rank on his nominees.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0072."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0012",
+      "page_number": 79,
+      "block_id": "p0079-b0004",
+      "anchor_text": "His works are never out of my hands; and whether I sit down to write any thing myself, or to revise what I have already ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "His works are never out of my hands; and whether I sit down to write any thing myself, or to revise what I have already written, or am in a disposition to amuse myself, I constantly take up this same author; and, as often as I do so, he is still new. Let me strongly recommend him to the same degree of intimacy with you; nor be it any prejudice to his merit that he is a contemporary writer. Had he flourished in some distant age, not only his works, but the very pictures and statues of him would have been passionately inquired after;",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the speeches he put into the mouths of his characters.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0078."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0013",
+      "page_number": 83,
+      "block_id": "p0083-b0007",
+      "anchor_text": "In the mean while it is very material for you to recollect whether your dreams generally represent things as they afterw",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "In the mean while it is very material for you to recollect whether your dreams generally represent things as they afterwards fall out, or quite the reverse. But if I may judge of this dream that alarms you by one that happened to myself, it portends you will acquit yourself with great success. I had promised to be counsel for Junius Pastor; when I fancied in my sleep that my mother-in-law came to me, and throwing herself at my feet, earnestly entreated me not to be concerned in the cause. I was at that time a very young man; the case was to be argued in the fourfold Court<fnref>a</fnref>; my adversaries were some of the most considerable men in Rome, and favourites of Caesar; any of which circumstances were sufficient, after",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the Centumviri, sitting as one court. See i. 5. <i>n.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0082."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0014",
+      "page_number": 87,
+      "block_id": "p0087-b0007",
+      "anchor_text": "the senators and the common people, but without other distinction than the privilege of wearing a gold ring, the badge o",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Equestrian order was constituted on a property valuation, and included all citizens whose fortunes amounted to 400,000 sesterces. The knights ranked midway between the senators and the common people, but without other distinction than the privilege of wearing a gold ring, the badge of their order.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0086."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0015",
+      "page_number": 89,
+      "block_id": "p0089-b0003",
+      "anchor_text": "My antagonist, who is extremely dexterous at evading an argument, eludes all this, and much more which I usually urge to",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "My antagonist, who is extremely dexterous at evading an argument, eludes all this, and much more which I usually urge to the same purpose, by insisting that those very persons, upon whose works I found my opinion, made considerable additions to their orations when they published them. This I deny : and appeal to the harangues of numberless orators; particularly to those of Cicero for Murena and Varenus, where he has given us merely the titles of certain cut-and-dried counts in the indictment. Whence it appears, that many things which he",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Praeevaricatio</i> was the technical term for letting a prosecution fail by collusion with the defence. It was later used also of collusion with the prosecution by defendant’s counsel.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>Pro Cluentio.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0088."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0016",
+      "page_number": 91,
+      "block_id": "p0091-b0003",
+      "anchor_text": "But, it is objected, there is a wide difference between a good <i>spoken</i> and a good <i>written</i> oration. This opi",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But, it is objected, there is a wide difference between a good <i>spoken</i> and a good <i>written</i> oration. This opinion I acknowledge, has had some favourers; nevertheless I am persuaded (though I may perhaps be mistaken) that it is possible a speech may be well received by the audience, which has not merit enough to recommend it to the reader; but an oration which is good on paper cannot be bad when delivered; for the oration on paper is, in truth, the original and model of the speech that is to be pronounced. It is for this reason we find in many of the best orations extant numberless extempore figures of rhetoric; and this even where we are sure they were never spoken at all: as for instance in the following passage from the oration against Verres,—“ A certain craftsman—what's his name? Oh, I'm obliged to you for helping me to it: yes, 'twas Polyclitus.” It follows then, that the nearer approach a pleader makes to a real oration, the more perfect will be his plea; always supposing, however, that he has the necessary indulgence in point of time; for if he be abridged of that, no imputation can justly be fixed",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Prosecuted for treason 65 <sc>b.c.</sc> Cicero’s two speeches for him are lost, except a few fragments.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0090."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0017",
+      "page_number": 107,
+      "block_id": "p0107-b0003",
+      "anchor_text": "Alluding to the time-limit imposed on advocates' speeches. Cf. ii. 11. <i>n.</i> (p. 128).",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>In ordinem cogi</i>, lit. “to reduce to the ranks.”",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Alluding to the time-limit imposed on advocates' speeches. Cf. ii. 11. <i>n.</i> (p. 128).",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0106."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0018",
+      "page_number": 113,
+      "block_id": "p0113-b0004",
+      "anchor_text": "<sc>Rome</sc> has not for many years beheld so striking and memorable a spectacle as was lately exhibited in the public ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Rome</sc> has not for many years beheld so striking and memorable a spectacle as was lately exhibited in the public funeral of Virginius Rufus, one of her greatest citizens, and no less fortunate than illustrious. For he lived thirty years after achieving fame, he read his actions in the pages of poets and historians, and thus made one among his survivors. He was thrice raised to the dignity of Consul, that he who refused to be the first of princes, might at least be the highest of subjects. He escaped the resentment of those emperors to whom his virtues had rendered him suspect, and even odious, and left the best, the most amicable of princes <fnref>a</fnref> firmly seated on the throne, as if providence had purposely preserved him to receive the honour of this public funeral. He arrived, in full tranquillity and universally revered, to the eighty-fourth year of his age, still enjoying robust health, excepting only a paralytic disorder in his hands, which however was attended with no pain. His passage to death, alone, was severe and tedious; but even this was matter for praise. As he was rehearsing his speech of thanks to the Emperor, who had raised him to the consulship, a",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> Nerva.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0112."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0019",
+      "page_number": 115,
+      "block_id": "p0115-b0003",
+      "anchor_text": "The funeral obsequies paid to the memory of this great man have done honour to the Emperor, to the present age, and also",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The funeral obsequies paid to the memory of this great man have done honour to the Emperor, to the present age, and also to Eloquence herself. The consul Cornelius Tacitus pronounced his funeral oration: for the series of his felicities was crowned by the applause of the most eloquent of orators. He died full of years and of glory, as illustrious by the honours he refused, as by those he accepted. Still, however, he will be missed and lamented by us, as the bright model of a bygone age; especially by myself, who not only admired him as a patriot, but loved him as a friend. We were not only natives of the same province, and of neighbouring towns, but our estates were contiguous. Besides, he was also left guardian to me, and treated me with the affection of a parent. Whenever I offered myself a candidate for any employment, he constantly honoured me with his support; though he had long since renounced friendly services of this nature, he would always hasten from his rural retirement to attend my formal entry upon an office. At the time when it is customary for the priests<fnref>a</fnref> to nominate such as they judge worthy to be received into their sacred office, he constantly proposed me. Even in his last sickness, being apprehensive he might",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> “members of one of the four great priestly colleges, <i>pontifices, augures, quindecimviri sacris faciundis, septemviri epulonum</i>.” (Merrill.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0114."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0020",
+      "page_number": 119,
+      "block_id": "p0119-b0005",
+      "anchor_text": "<sc>We</sc> had received very advantageous accounts of Isaeus,<fnref>a</fnref> before his arrival here; but he is superi",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>We</sc> had received very advantageous accounts of Isaeus,<fnref>a</fnref> before his arrival here; but he is superior to all that was reported of him. He possesses the utmost facility and copiousness of expression, and though always extempore his discourses have all the propriety and elegance of the most studied and elaborate composition. He employs the Greek language, or rather the genuine Attic. His prefatory remarks are terse, easy, and harmonious; and, when occasion requires, serious and majestic. He proposes several questions for discussion, gives his audience liberty to call for any they please, and sometimes even to name what side of it he shall take; when immediately he rises up, assumes his gown, and begins. He handles every point with almost equal readiness; profound ideas occur to him",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Juvenal mentions this rhetorician as a powerful speaker (iii. 74).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0118."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0021",
+      "page_number": 133,
+      "block_id": "p0133-b0004",
+      "anchor_text": "What is my drift in all this, do you ask ? Why to hinder a young man of your excellent dis-",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "What is my drift in all this, do you ask ? Why to hinder a young man of your excellent dis-",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> not to be “marked” as socially inferior. Allusion to the mark (<i>nota</i>) which the Censors affixed to names of expelled members in the list of the Senate.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Lit. “reduce to the ranks.”",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0132."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0022",
+      "page_number": 135,
+      "block_id": "p0135-b0005",
+      "anchor_text": "<sc>The</sc> Senate decreed yesterday, at the recommendation of the emperor, a triumphal statue to Vestricius Spurinna: ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>The</sc> Senate decreed yesterday, at the recommendation of the emperor, a triumphal statue to Vestricius Spurinna: not as to many others who never saw a field of battle, nor a camp, nor as much as heard the sound of a trumpet, unless at a show; but as to those whose fatigues, wounds, and exploits, have procured that honour. Spurinna by the power of his arms restored the king of the Bructeri to his throne; and this by a victory of all others the most noble; for he struck such a terror into that warlike people, that they submitted at the very first view of his troops. But at the same time that the Senate thus rewarded his valour, as a consolation to him for the loss of his son Cottius,<fnref>a</fnref> who died during his absence upon that expedition, they voted likewise a statue to that youth. A very unusual honour for one of his early years; but the services of the father",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See iii. 10.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0134."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0023",
+      "page_number": 141,
+      "block_id": "p0141-b0004",
+      "anchor_text": "pivot of Imperial authority. But Tribunes to the number of ten were still annually appointed, by election of the Senate.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the broad purple stripe on the toga, a mark of distinction worn by senators; under the Emperors it was granted also to sons of senators and equites who were entering on their official career.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The office of Tribune of the Plebs, carrying with it the highest powers of the State, was assumed by Julius Caesar, and after him by Augustus, and became thenceforward the pivot of Imperial authority. But Tribunes to the number of ten were still annually appointed, by election of the Senate.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0140."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0024",
+      "page_number": 145,
+      "block_id": "p0145-b0007",
+      "anchor_text": "<i>eratores</i>) who would merely assess the amount of money he must refund.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> by an action for restitution of moneys extorted by a provincial governor. Fearing disclosures at the trial, Priscus virtually pleaded guilty to “extortion” by asking to have the case referred at once to a board of commissioners (<i>reciperatores</i>) who would merely assess the amount of money he must refund.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0144."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0025",
+      "page_number": 149,
+      "block_id": "p0149-b0004",
+      "anchor_text": "The affair was adjourned to the next meeting of the Senate, which presented a most solemn spectacle. The Emperor <fnref>",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The affair was adjourned to the next meeting of the Senate, which presented a most solemn spectacle. The Emperor <fnref>a</fnref> himself (for he was Consul) presided. It happened likewise to be the month of January <fnref>b</fnref> when town is very full upon many accounts, and particularly owing to the great numbers of senators which that season always brings together ; moreover the importance of the cause, the bruit and expectation that had been made by the several adjournments,",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Trajan; see x. 3<sc>a</sc>. The trial took place 100 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "In this month the several magistrates entered upon their several offices.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0148."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0026",
+      "page_number": 151,
+      "block_id": "p0151-b0004",
+      "anchor_text": "but <i>spatiosissimae</i> here implies that they could be adjusted so as to run more slowly. A general time-limit for th",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Established 196 <sc>b.c.</sc> to take charge of the public banquets (<i>epulae</i>) given at certain religious festivals. The original three members of this college were increased to seven, hence the title <i>septemviri</i>, which was retained after Julius Caesar had extended the number to ten.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Forfeited by his being already convicted of “extortion.”",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "The <i>clepsydra</i> was a contrivance resembling an hour-glass, but containing water instead of sand. Those used in the law-courts measured a quarter of an hour each, normally; but <i>spatiosissimae</i> here implies that they could be adjusted so as to run more slowly. A general time-limit for the speeches of counsel was already established in Cicero's day; in Pliny's time it seems to have been fixed by special arrangement in each particular case.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0150."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0027",
+      "page_number": 153,
+      "block_id": "p0153-b0004",
+      "anchor_text": "It was something very noble, and in the manner of ancient Rome, to see the Senate, adjourned only by the night, thus ass",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It was something very noble, and in the manner of ancient Rome, to see the Senate, adjourned only by the night, thus assemble for three days together. The excellent Cornutus Tertullus, Consul-elect, ever firm in the cause of truth, moved that Marius should pay into the treasury the 700,000 sesterces he had received, and be banished Italy in perpetuity. He was for giving Marcianus the severer sentence of banishment from Africa also. He concluded with moving that Tacitus and I having faithfully and diligently discharged the parts assigned to us, the Senate resolved we had executed our trust to their satisfaction. The consuls-elect, and those who had already enjoyed that office, agreed with the motion of Cornutus, till Pompeius Collega's turn",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Probationes</i> was the technical term for the third division of an advocate’s speech, in which he submitted “proofs” to the jury.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0152."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0028",
+      "page_number": 155,
+      "block_id": "p0155-b0003",
+      "anchor_text": "Thus ended this important trial ; but there remains a considerable <i>appendix</i> to the business still behind. It is c",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Thus ended this important trial ; but there remains a considerable <i>appendix</i> to the business still behind. It is concerning Hostilius Firminus, lieutenant to Marius Priscus, who is strongly charged with being an accomplice with him : for it appeared by the accounts of Marcianus, and by a speech which he made in the municipal council at Leptis, that he was accessory to the wicked administration of Priscus ; that he had bargained for fifty thousand denarii from Marcianus ; and that he received an additional ten thousand sesterces himself, and that, moreover, under a most disgraceful item in the account, for they were",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "“On ordering the final division, the presiding consul stated one of the proposals . . . and bade those who favoured it to seat themselves on a specified side of the house, and those who favoured any different proposition on the other side.” (Merrill.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0154."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0029",
+      "page_number": 157,
+      "block_id": "p0157-b0007",
+      "anchor_text": "Apparently a metaphor borrowed from the “finishing” of a statue by chiselling and filing.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Unguentarium (sc. argentum)</i>, lit. “ointment-money,” was a euphemistic term for a gratuity. (Merrill.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Apparently a metaphor borrowed from the “finishing” of a statue by chiselling and filing.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0156."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0030",
+      "page_number": 161,
+      "block_id": "p0161-b0005",
+      "anchor_text": "His father was of great distinction among the Roman knights; and his step-father, or as I might more properly call him, ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "His father was of great distinction among the Roman knights; and his step-father, or as I might more properly call him, his second father (for his affectionate treatment of Voconius entitles him to that appellation) was still more conspicuous. His mother belonged to one of the most considerable families. He himself was lately Flamen <fnref>b</fnref> of Hither Spain: you know what character the people of that province bear, and how remarkable they are for the strictness of their manners. Our friendship began with our studies, and we were early united in the closest intimacy. We lived together in town and country; he shared with me my most serious",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "It is possible that the Priscus here addressed was L. Neratius Priscus, praetorian legate of Pannonia 98 or 99 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i>, priest of the Temple of “Rome and Augustus” at Tarraco. This <i>flamen</i> was elected annually by the cities of the province.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0160."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0031",
+      "page_number": 163,
+      "block_id": "p0163-b0003",
+      "anchor_text": "Thus I have given you a faithful account of Romanus, and informed you how thoroughly I have experienced his worth, and h",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Thus I have given you a faithful account of Romanus, and informed you how thoroughly I have experienced his worth, and how much I love him. Let me entreat you to honour him with your patronage in a way suitable to the generosity of your heart, and the eminence of your station. But, above all, admit him into a share of your affection; for though you were to confer upon him the utmost you have in your power to bestow, you can give him nothing more valuable than your friendship. That you may see he is worthy of it, even to the highest",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Augustus, with a view to counteracting the tendency to race suicide, had granted certain exemptions and privileges to fathers of three legitimate children. But the <i>ius trium liberorum</i> became later an artificial privilege which the Emperor could confer at his pleasure on childless citizens; thus Pliny himself received it from Trajan (x. 2) and requested it for Suetonius (x. 94).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0162."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0032",
+      "page_number": 167,
+      "block_id": "p0167-b0004",
+      "anchor_text": "Romans of quality kept one or more slaves, called <i>nomenclatores,</i> whose business it was to know every one by sight",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> of money, which replaced the dole of food anciently given by a patron to his clients. Here the fee paid in advance to these professional <i>claqueurs</i> by the agents (<i>manceps</i>) who employ them.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Lit. “from the words ‘Bravo!’ and ‘to call.’” The second pun (on Laodiceans, from <i>laus</i>, “praise” and <i>cena</i>, “supper,”) is the less execrable of the two.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Romans of quality kept one or more slaves, called <i>nomenclatores,</i> whose business it was to know every one by sight, and prompt their master with the names of those who called on him, or saluted him abroad.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0166."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0033",
+      "page_number": 171,
+      "block_id": "p0171-b0009",
+      "anchor_text": "no legacy given by a codicil was valid, unless confirmed by the will, which was esteemed its basis. (Melm.)",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "A codicil, by the ancient civil law, was a less solemn kind of will, in which it was not necessary to observe so strictly the ceremonies prescribed by the law for a will. But no legacy given by a codicil was valid, unless confirmed by the will, which was esteemed its basis. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0170."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0034",
+      "page_number": 173,
+      "block_id": "p0173-b0005",
+      "anchor_text": "You are surprised, it seems, that I am so fond of my Laurentinum, or (if you like the appellation better) my Laurens: bu",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "You are surprised, it seems, that I am so fond of my Laurentinum, or (if you like the appellation better) my Laurens: but you will cease to wonder, when I acquaint you with the charm of the villa, the advantages of its situation, and the extensive prospect of the sea-coast. It is but seventeen miles distant from Rome; so that having finished your affairs in town, you can spend the night here after completing a full working-day. There are two different roads to it; if you go by that of Laurentum, you must turn off at the fourteenth mile-",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> pass to the State treasury, under the laws relating to intestacy and void bequests.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0172."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0035",
+      "page_number": 179,
+      "block_id": "p0179-b0003",
+      "anchor_text": "The <i>allée</i> is encompassed with a box-tree hedge, and where that is decayed, with rosemary; for the box in those pa",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The <i>allée</i> is encompassed with a box-tree hedge, and where that is decayed, with rosemary; for the box in those parts which are sheltered by the buildings, preserves its verdure perfectly well: but where by an open situation it lies exposed to the winds and to the dashing sea-water, though at a great",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> there is no need for extra large cold baths, when you can get your plunge in the sea.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0178."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0036",
+      "page_number": 181,
+      "block_id": "p0181-b0003",
+      "anchor_text": "From hence a gallery<fnref>a</fnref> extends itself, which by its size you might take for a public one. It has a range o",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "From hence a gallery<fnref>a</fnref> extends itself, which by its size you might take for a public one. It has a range of windows on each side, but on that which looks towards the sea they are double the number of those next the garden.<fnref>b</fnref> When the weather is fair and serene, these are all thrown open; but if it blows, those on the side the wind sits are shut, while the others remained unclosed without any inconvenience. Before this gallery lies a terrace perfumed with violets, and warmed by the reflection of the sun from the gallery, which as it retains the rays, so it keeps off the north-east wind; and it is as warm on this side, as it is cool on the opposite: in the same manner it is a defence against the south-west, and thus in short, by means of its several sides, breaks the force of the winds from what point soever they blow. These are some of the winter advantages of this building, which however has still more considerable in the summer; for at that season it throws a shade upon the terrace during all the forenoon, as it defends the nearest part of the <i>allée</i> and garden from the afternoon sun, and casts a",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Cryptoporticus</i>, a portico walled on both sides, forming a corridor.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Lit. a number on the seaward side, on the side towards the garden they are placed singly and are fewer by every other window (than those opposite).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0180."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0037",
+      "page_number": 183,
+      "block_id": "p0183-b0003",
+      "anchor_text": "Crowning the terrace, portico, and garden, stands a detached building, which I call my <i>favourite</i>: and in truth I ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Crowning the terrace, portico, and garden, stands a detached building, which I call my <i>favourite</i>: and in truth I am extremely fond of it, as I erected it myself. It contains a very warm winter-room,<fnref>a</fnref> one side of which looks upon the terrace, the other has a view of the sea, and both lie exposed to the sun ; and a chamber looking by folding-doors upon the enclosed portico and by a window on the sea. Against the middle wall stands a little elegant retired closet, which by means of glass doors and a curtain, is either laid into the adjoining room, or separated from it. It holds a couch and two chairs. As you lie upon this couch, from the feet you have a prospect of the sea; if you look behind, you see the neighbouring villas ; and from the head you have a view of the woods : these three views may be seen either distinctly from so many different windows in the room, or blended together in one confused prospect. Adjoining to this, is a bed-chamber, which neither the voice of the servants, the murmur of the sea, nor even the roaring of a tempest can reach ; not lightning nor the day itself can penetrate it, unless you open the windows. This profound tranquillity is occasioned by a passage, which divides the wall of this chamber from that of the garden, and thus, by means of that void intervening",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Heliocaminus</i>, “sun-parlour.”",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0182."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0038",
+      "page_number": 191,
+      "block_id": "p0191-b0004",
+      "anchor_text": "these orators \"<i>Quot milia passuum declamasset?</i>\" \"How many <i>miles</i> he had declaimed.\" (Melm.)",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Cicero and Quintilian have laid down rules how far, and in what instances, this liberty was allowable. The latter mentions a witticism of Flavius Virginius, who asked one of these orators \"<i>Quot milia passuum declamasset?</i>\" \"How many <i>miles</i> he had declaimed.\" (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0190."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0039",
+      "page_number": 193,
+      "block_id": "p0193-b0006",
+      "anchor_text": "tellers who gained their livelihood by gathering an audience around them in public places, and amusing the gaping multit",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Some think this speech was that which Pliny delivered in the Senate against M. Priscus. See Letter xi. of this book. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "This seems to have been the cry of the wandering story-tellers who gained their livelihood by gathering an audience around them in public places, and amusing the gaping multitude by popular traditionary tales, or wonderful stories of their own invention. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0192."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0040",
+      "page_number": 197,
+      "block_id": "p0197-b0005",
+      "anchor_text": "But why should I fret myself at this in a city",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But why should I fret myself at this in a city",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The rhetoricians of the period set the fashion of using triplets in composition.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "This was an act of great ceremony, and the gala dress of Roman ladies being exceedingly costly, the legacy Regulus had the impudence to ask must have been considerable. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0196."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0041",
+      "page_number": 209,
+      "block_id": "p0209-b0005",
+      "anchor_text": "It behoves me, however, to take care he be advanced and ennobled; and I would fain without his knowledge or expectation,",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It behoves me, however, to take care he be advanced and ennobled; and I would fain without his knowledge or expectation, nay, even perhaps contrary to his inclination, add to his dignity. But the post I would obtain for him should be something very honourable, and attended with no trouble. I beg when anything of that nature offers, you would confer it on him; it will be an obligation, which both he and I shall ever remember with the greatest gratitude. For though he has no aspiring wishes to satisfy, he will be as sensible of the favour, as if he had received it in consequence of his own desires. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Altinum was a town on the Adriatic coast, near Venice.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0208."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0042",
+      "page_number": 211,
+      "block_id": "p0211-b0005",
+      "anchor_text": "Hitherto, as is the rule with children, he has lived in your society, and had teachers at home, where he is exposed to f",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Hitherto, as is the rule with children, he has lived in your society, and had teachers at home, where he is exposed to few, I should rather say to no temptations. But he is now of an age for outdoor schooling, and it is time to look about for some professor of Rhetoric whose discipline and method, but above all whose morals, are well known. Amongst the many advantages for which our dear lad is indebted to nature and fortune, he has that of a most beautiful person ; it is necessary, therefore, at this dangerous period of life, to find out one who will not only be his tutor, but his guardian and his guide.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Corellius Rufus. See i. 12.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0210."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0043",
+      "page_number": 215,
+      "block_id": "p0215-b0004",
+      "anchor_text": "I was determined in this resolution, not only because I found it agreeable to the inclinations of the Senate (which inde",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I was determined in this resolution, not only because I found it agreeable to the inclinations of the Senate (which indeed had great weight with me), but for many other, though less important, considerations. I reflected that our ancestors thought",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See x. 8.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Now Andalusia.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "See iv. 33.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0214."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0044",
+      "page_number": 217,
+      "block_id": "p0217-b0004",
+      "anchor_text": "<unclear>Compare ... Which ... Brother of Classicus ... from the effects ...</unclear>",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "He had already prosecuted two provincial governors; Baebius Massa in 93 or 94 <sc>a.d.</sc>, and Marius Priscus (see ii. II) in 100 <sc>a.d.</sc> The next year, the Baetici sought his assistance to impeach Claudius, on whose trial see iii. 9.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "scanner_residue",
+          "note_label": null,
+          "tagged_text": "<unclear>Compare ... Which ... Brother of Classicus ... from the effects ...</unclear>",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0216."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0045",
+      "page_number": 219,
+      "block_id": "p0219-b0005",
+      "anchor_text": "The first book he published was a treatise concerning the <i>Art of using a javelin on horseback</i> : this he wrote whe",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The first book he published was a treatise concerning the <i>Art of using a javelin on horseback</i> : this he wrote when he commanded a troop of horse, and it is drawn up with equal accuracy and judgement. <i>The life of Pomponius Secundus,</i><fnref>a</fnref> in two volumes : Pomponius had a very great affection for him, and he thought he owed this tribute to his memory. <i>The history of the wars in Germany,</i> in twenty books, in which he gave an account of all the campaigns we were engaged in against that nation. A dream which he had when he served in the army in Germany, first suggested to him the design of this work. The phantom of Drusus Nero<fnref>b</fnref> (who extended his conquests very far into that country, and there lost his life) appeared to him in his sleep, and conjured him not to suffer his memory to be buried in oblivion. He has left us likewise <i>The Students,</i> in three books, divided into six volumes, owing to their length. In this work he takes the orator from his cradle, and leads him on till he has carried him up to the highest point of perfection in this art. In the last years of Nero's reign, when",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Consul 44 <sc>a.d.</sc> Wrote tragedies praised by Quintilian.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Brother of Tiberius. Died, aged 30, from the effects of a fall from his horse.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0218."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0046",
+      "page_number": 221,
+      "block_id": "p0221-b0004",
+      "anchor_text": "Before day-break he used to wait upon Vespasian; who likewise chose that season to transact business. When he had finish",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Before day-break he used to wait upon Vespasian; who likewise chose that season to transact business. When he had finished the affairs which that emperor committed to his charge, he returned home again to his studies. After a short and light repast at noon (agreeably to the good old custom of our ancestors) he would frequently in the summer, if he was",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Died probably <i>circa</i> 60 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "This encyclopaedic work is extant.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "See iv. 24, <i>n.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0220."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0047",
+      "page_number": 227,
+      "block_id": "p0227-b0006",
+      "anchor_text": "I <sc>have</sc> lately purchased with a legacy that was left me, a statue of Corinthian bronze. It is small, but pleasin",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>have</sc> lately purchased with a legacy that was left me, a statue of Corinthian bronze. It is small, but pleasing, and finely executed, at least, if I have any taste ; which most certainly in matters of this sort, as perhaps in all others, is extremely defective. However, I think even I have enough to discover the beauties of this figure ; as it is naked, the faults, if there be any, as well as the perfections, are more observable. It represents an old man in a standing posture. The bones, the muscles, the veins, and wrinkles are so strongly expressed, that you would imagine the figure to be animated. The hair is thin and failing, the forehead broad, the face shrivelled, the throat lank, the arms languid, the breast fallen, and the belly sunk ; and the back view gives the same impression of old age. It appears to be a genuine antique, alike from its tarnish and from what remains of the original colour of the bronze.<fnref>a</fnref> In short, it is a performance so highly finished as to fix",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The making of the “Corinthian bronze,” so much prized by Roman connoisseurs, had apparently long been a lost art. The story went that the alloy was produced by the fusing of gold, silver and bronze, when Mummius burnt Corinth, 146 <sc>b.c.</sc> It seems this bronze had a peculiar colour, and took a peculiar patina (<i>aerugo</i>).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0226."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0048",
+      "page_number": 229,
+      "block_id": "p0229-b0006",
+      "anchor_text": "I <sc>am</sc> just now informed that Silius Italicus <sup>a</sup> has starved himself to death, at his villa near Naples",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>am</sc> just now informed that Silius Italicus <sup>a</sup> has starved himself to death, at his villa near Naples. Having been afflicted with an imposthume, which was deemed incurable, he grew weary of life under such uneasy circumstances, and therefore put an end to it with the most determined courage. He had",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Author of the longest extant Latin poem, an Epic in 17 books on the Second Punic War. Died 101 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0228."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0049",
+      "page_number": 231,
+      "block_id": "p0231-b0004",
+      "anchor_text": "He carried his taste for objects of <i>virtú</i> so far as to incur reprehension for greedy buying. He had",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "He carried his taste for objects of <i>virtú</i> so far as to incur reprehension for greedy buying. He had",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Trajan (98 <sc>a.d.</sc>). Not to offer him congratulations in person might have been construed as a mark of disaffection.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0230."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0050",
+      "page_number": 233,
+      "block_id": "p0233-b0004",
+      "anchor_text": "Such multitudes, however strong their vitality, are swept away in so short a space! I am therefore so far from thinking ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Such multitudes, however strong their vitality, are swept away in so short a space! I am therefore so far from thinking those historic tears of Xerxes need",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "68 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The number of senators, as fixed by Augustus, was 600. L. Piso was consul 27 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0232."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0051",
+      "page_number": 235,
+      "block_id": "p0235-b0006",
+      "anchor_text": "There were six of these officers to each legion. The sons of Roman knights and senators commonly served with the army as",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> in that of the Emperor, with whom rested all public appointments.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "There were six of these officers to each legion. The sons of Roman knights and senators commonly served with the army as tribunes before commencing their civil career.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0234."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0052",
+      "page_number": 237,
+      "block_id": "p0237-b0007",
+      "anchor_text": "Caecilius Classicus was governor of Baetica, the year that Marius Priscus enjoyed the same honour in Africa Caecilius wa",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Caecilius Classicus was governor of Baetica, the year that Marius Priscus enjoyed the same honour in Africa Caecilius was a man of a base, abandoned",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See ii. 4.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0236."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0053",
+      "page_number": 241,
+      "block_id": "p0241-b0004",
+      "anchor_text": "a young lusty soldier, and a worn-out veteran, he directed the former to pull off the horse's tail at once, and the othe",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The story, as related by Valerius Maximus, is to this purpose: Sertorius being proscribed by Sylla, put himself at the head of the Lusitani. These people upon a certain occasion, were for attacking at once the whole Roman army, greatly superior to them in numbers. Sertorius endeavoured to dissuade them, by all the arguments in his power, from so rash a purpose; but finding his oratory prevailed nothing, he ordered two horses to be brought before him, and calling a young lusty soldier, and a worn-out veteran, he directed the former to pull off the horse's tail at once, and the other by degrees. The consequence was, the young man exerted all his strength in vain, while the old fellow performed his task. (<b>Melm.</b>)",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0240."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0054",
+      "page_number": 249,
+      "block_id": "p0249-b0005",
+      "anchor_text": "<sup>c</sup> <i>i.e.</i> wilfully defeated his own case, by collusion with the defendant. See i. 20, n.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "cf. Cic. <i>ad. Att.</i> i. 16: <i>respondebo tibi ὕστερον πρότερον, Ὁμηρικῶς</i>. The allusion is to Homer’s plunging <i>in medias res</i> (Horace, <i>Ars Poet.</i> 147) by beginning the <i>Iliad</i> with an episode in the 10th year of the siege, while previous events are told incidentally in later books. The rhetorical term for this device was <i>ὕστερον πρότερον</i>.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>Inquisitores</i> were persons officially appointed to get together the evidence in a case.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "<sup>c</sup> <i>i.e.</i> wilfully defeated his own case, by collusion with the defendant. See i. 20, n.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0248."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0055",
+      "page_number": 255,
+      "block_id": "p0255-b0005",
+      "anchor_text": "<sc>It</sc> is the generous disposition of Artemidorus<fnref>a</fnref> to heighten the good offices of his friends; henc",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>It</sc> is the generous disposition of Artemidorus<fnref>a</fnref> to heighten the good offices of his friends; hence, though I have really obliged him, he gives people an exaggerated account of his obligation. It is true, indeed, when the philosophers were expelled Rome,<fnref>b</fnref> I went to see him at his house near the city, and I ran the greater hazard in paying him that visit, as I was at that time Praetor. I likewise presented him with a considerable sum to discharge some debts he had contracted upon very glorious occasions, though I was obliged to borrow the money myself; while certain other friends, who both in power and fortune",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Nothing is known of him except from this letter.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "By Domitian, in 93 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0254."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0056",
+      "page_number": 257,
+      "block_id": "p0257-b0004",
+      "anchor_text": "The Stoics held that their ideal of the Wise, or Perfect, Man had never been realised, even by Socrates.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "An eminent teacher of Stoicism, fragments of whose works are extant. He suffered banishment to an island under Nero (65 <sc>a.d.</sc>), but spent his later years in Rome, and was specially excepted when Vespasian banished all philosophers from the city (71 <sc>a.d.</sc>).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The Stoics held that their ideal of the Wise, or Perfect, Man had never been realised, even by Socrates.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0256."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0057",
+      "page_number": 259,
+      "block_id": "p0259-b0006",
+      "anchor_text": "<sup>b</sup> Soon after Cato’s suicide at Utica, Cicero published a panegyric on him, to which Caesar, though in the mid",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Part of a client’s duty towards his patron was to attend his <i>levée</i>, which was commonly held at daybreak. The story seems to have been that Cato, going home drunk, was stopped and recognised by persons bound on this errand.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<sup>b</sup> Soon after Cato’s suicide at Utica, Cicero published a panegyric on him, to which Caesar, though in the middle of a campaign, found time to write a rejoinder—the “Anti-Cato,” in two books, depreciating Cato, while complimenting Cicero.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0258."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0058",
+      "page_number": 261,
+      "block_id": "p0261-b0005",
+      "anchor_text": "I <sc>have</sc> sent you, as you desired, my late speech of thanks to our most excellent Emperor <fnref>a</fnref> on my ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>have</sc> sent you, as you desired, my late speech of thanks to our most excellent Emperor <fnref>a</fnref> on my appointment to the consulship ; and I intended to have done so, though you had not requested it. I could wish when you peruse it, you would consider the difficulty, as well as the dignity, of the subject. In other compositions, where the reader is not acquainted with the subject, the mere novelty of it engages his attention ; but in a topic so trite and hackneyed as this, he has nothing to divert him from considering the style and manner of his author, which he is at full leisure to contemplate : and the writer has a hard task to please his readers, when the whole force of their criticism is directed to that single point. But I should be glad they <i>would</i> have in view the disposition, the figures, and connections I have observed in this discourse. A strong imagination, and grandiose expression will sometimes break out in the most unpolished writer ; but regularity in the plan of a work, and propriety in the figures, are the distinguishing mark and particular privilege of an improved genius. And yet the lofty and the elevated are not always to be affected. For as shades in a picture best bring out the high lights, so the plain and simple style in writing is as effective as the sublime.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See Introduction.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0260."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0059",
+      "page_number": 271,
+      "block_id": "p0271-b0004",
+      "anchor_text": "mentions, probably occurred when Paetus had been already found guilty, and was awaiting execution.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Paetus had taken part in the military revolt raised by Scribonianus, the governor of Dalmatia (<sc>a.d.</sc> 42). It failed in four days, the troops refusing to march to Italy; S. fled, and was killed by one of his soldiers. Paetus was brought to Rome, tried and found guilty, and ordered to commit suicide in prison. When the last moment came, his wife took the dagger, plunged it into her own breast, and drawing it forth, gave it to him with the immortal words. Her attempted suicide in Thrasea’s house, which Pliny presently mentions, probably occurred when Paetus had been already found guilty, and was awaiting execution.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0270."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0060",
+      "page_number": 273,
+      "block_id": "p0273-b0004",
+      "anchor_text": "<i>cf.</i> Martial’s famous epigram (i. 14).",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Twenty-four years later, Thrasea was condemned for treason, under Nero, and ordered to choose the manner of his death (66 <sc>a.d.</sc>). His wife, the younger Arria, sought to die with him, but he persuaded her to live for the sake of their daughter, Fannia (vii. 19).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>cf.</i> Martial’s famous epigram (i. 14).",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0272."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0061",
+      "page_number": 275,
+      "block_id": "p0275-b0007",
+      "anchor_text": "I <sc>was</sc> obliged, on attaining the consulship,<fnref>a</fnref> to return thanks to the emperor in the name of the ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>was</sc> obliged, on attaining the consulship,<fnref>a</fnref> to return thanks to the emperor in the name of the Republic; but after I had performed that ceremony in the Senate in the usual manner, and as fully as the time and place would allow, I thought it the patriotic course to enlarge those, and amplify my remarks into a complete discourse. My principal view in doing so was, to confirm our emperor in his virtues, by paying that tribute of applause to them which they so justly deserve; and next to direct future princes, not in the formal way of lecture, and yet by the method of example, to those",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See Letter xiii. of this book.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0274."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0062",
+      "page_number": 279,
+      "block_id": "p0279-b0004",
+      "anchor_text": "Thus I have given you an account how I have been employed these last three days, that your absence might not deprive you",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Thus I have given you an account how I have been employed these last three days, that your absence might not deprive you of a pleasure, which, from your friendship to me, and the part you take in",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> even where it can justifiably be used.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0278."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0063",
+      "page_number": 285,
+      "block_id": "p0285-b0006",
+      "anchor_text": "institution, was really the annihilation of the last vestige of the Roman people's power. The ballot had long been intro",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The author of this law was one Gabinius, a tribune of the people, <sc>a.u.c.</sc> 614 (Melm.).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "One of the first acts of Tiberius was to transfer the election of magistrates from the <i>comitia centuriata</i> (the assembly of the whole people, arranged in “centuries,” which met in the Campus Martius) to the Senate. <i>Tum primum e campo comitia ad patres translata sunt . . . neque populus ademptum ius questus est nisi inani rumore, et senatus largitionibus ac precibus sordidis exsolutus libens tenuit.</i>—Tac. <i>Ann.</i> i. 15. What Pliny seems to regret as a good old institution, was really the annihilation of the last vestige of the Roman people's power. The ballot had long been introduced into the Comitia, but the Senate had hitherto retained the practice of open voting.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0284."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0064",
+      "page_number": 287,
+      "block_id": "p0287-b0004",
+      "anchor_text": "I have given you this incident not only as a piece",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I have given you this incident not only as a piece",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "On <i>reciperatores</i>, see ii. 11 <i>n.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0286."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0065",
+      "page_number": 289,
+      "block_id": "p0289-b0006",
+      "anchor_text": "Spain, whence he issued his last Book of Epigrams (xii) in 101 <sc>a.d.</sc>",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<sc>a.d.</sc> 101–104; the exact date is unknown. Martial had retired, probably 98 <sc>a.d.</sc>, to his native town Bilbilis in Spain, whence he issued his last Book of Epigrams (xii) in 101 <sc>a.d.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0288."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0066",
+      "page_number": 291,
+      "block_id": "p0291-b0004",
+      "anchor_text": "Do you not think that the poet who wrote in such terms of me, deserved some friendly marks of my bounty <i>then,</i> and",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Do you not think that the poet who wrote in such terms of me, deserved some friendly marks of my bounty <i>then,</i> and that he merits my sorrow <i>now</i>? For he gave me the most he could, and it was want of power only, if his present was not more valuable. But to say truth, what higher can be conferred on man than fame, and applause, and immortality? And though it should be granted, that his poems will not be immortal, still, no doubt, he composed them upon the contrary supposition. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "These words summarise the first eleven lines of the epigram (x. 19), the remainder of which Pliny quotes.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0290."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0067",
+      "page_number": 295,
+      "block_id": "p0295-b0005",
+      "anchor_text": "There is a town near my estate called Tifernum-upon-the-Tiber, which, making up in goodwill what it lacked in judgement,",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "There is a town near my estate called Tifernum-upon-the-Tiber, which, making up in goodwill what it lacked in judgement, put itself under my patronage when I was yet almost a boy. These people celebrate my arrival among them, express the greatest concern when I leave them, and rejoice over every preferment I attain. That I may return their good offices (for nothing is baser than to be outdone in affection) I have built a temple in this place, at my",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Calpurnia, Pliny’s wife.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0294."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0068",
+      "page_number": 297,
+      "block_id": "p0297-b0007",
+      "anchor_text": "<i>Captare</i> (<i>aliquem</i>) was the stock phrase for currying favour with a person in order to get a legacy.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Calpurnia Hispulla. See iv. 19.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "A Roman citizen held the <i>patria potestas</i> over his legitimate children for life, unless he chose to emancipate them by a special legal process; and while under <i>patria potestas</i> they were legally incapable of owning property.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "<i>Captare</i> (<i>aliquem</i>) was the stock phrase for currying favour with a person in order to get a legacy.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0296."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0069",
+      "page_number": 301,
+      "block_id": "p0301-b0004",
+      "anchor_text": "<i>Fl.</i> 260 <sc>b.c.</sc>, prince of the Alexandrian school of poetry. Besides mythological poems, we have 74 of his ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Experienced Nestor, in persuasion skill’d;\nWords sweet as honey from his lips distill’d.\n<i>Il.</i> i. 247. (<sc>Pope.</sc>)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Lit. “mimic poems in iambics.” The only extant specimens are the Mimes of Herodas (discovered 1891), “little scenes of real life dramatised in dialogue” (Jebb). Herodas, whom Pliny mentions below, lived probably <i>c.</i> 300–250 <sc>b.c.</sc>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "<i>Fl.</i> 260 <sc>b.c.</sc>, prince of the Alexandrian school of poetry. Besides mythological poems, we have 74 of his epigrams, to which Pliny refers here. One is familiar to English readers in Cory's lovely translation—\"They told me, Heraclitus...\"",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0300."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0070",
+      "page_number": 303,
+      "block_id": "p0303-b0008",
+      "anchor_text": "<sc>It</sc> is said that when Aeschines, at the request of the Rhodians, read to them one of his orations, together with",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>It</sc> is said that when Aeschines, at the request of the Rhodians, read to them one of his orations, together with that which Demosthenes had composed upon the same occasion, they were both received with the loudest applause. I am not surprised that the compositions of such eminent men should be thus warmly admired, when I con-",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See iii. 8, <i>n.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0302."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0071",
+      "page_number": 309,
+      "block_id": "p0309-b0007",
+      "anchor_text": "Conferred on him by Trajan, probably 103 <sc>a.d.</sc> See x. 13, and Introduction.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Thuc.</i> ii. 403.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>Vir bonus dicendi peritus.</i> Cited by Quintilian, xii. 1.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Dem. <i>de Corona</i>, 291.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "Conferred on him by Trajan, probably 103 <sc>a.d.</sc> See x. 13, and Introduction.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0308."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0072",
+      "page_number": 311,
+      "block_id": "p0311-b0004",
+      "anchor_text": "was elected by the <i>Senate</i> to fill the next vacancy, and then formally co-opted by the College. Virginius Rufus ha",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Emperor’s right to “recommend” a candidate virtually gave him the power of appointing his nominee.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Vacancies in the College of Augurs were originally filled by co-option of its members, but under the Empire the College annually nominated a list of candidates, one of whom was elected by the <i>Senate</i> to fill the next vacancy, and then formally co-opted by the College. Virginius Rufus had also regularly nominated Pliny (i. 8).",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0310."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0073",
+      "page_number": 313,
+      "block_id": "p0313-b0004",
+      "anchor_text": "Pomponius Rufus,<fnref>a</fnref> a speaker of great resource and vivacity, was counsel against him, seconded by Theophan",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Pomponius Rufus,<fnref>a</fnref> a speaker of great resource and vivacity, was counsel against him, seconded by Theophanes, one of the delegates from the province, and the chief promoter and inflamer of this prosecution. I followed on the other side; for Bassus insisted that the foundation of his defence should be laid by me. I was to represent the distinction which his illustrious birth and his very perils attached to him ; to expose the informers against him as living on the profits of such conspiracies<fnref>b</fnref> and to display the true reasons which rendered him odious to the seditious generally, and particularly to",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See v. 20.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Informers had a fourth part of the effects of the persons convicted. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0312."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0074",
+      "page_number": 315,
+      "block_id": "p0315-b0004",
+      "anchor_text": "But the approach of night broke off my speech, even as it is wont to break off battles. I had spoke",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But the approach of night broke off my speech, even as it is wont to break off battles. I had spoke",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>Furtum</i> as a legal term covered every species of fraud and dishonesty. The allegation was, that Bassus had given and received presents with corrupt intent.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i> by its general tenor, not by specific enactment.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0314."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0075",
+      "page_number": 319,
+      "block_id": "p0319-b0002",
+      "anchor_text": "with great spirit and solidity: and after him Theophanes spoke again: in this, as in every thing else, discovering his u",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "with great spirit and solidity: and after him Theophanes spoke again: in this, as in every thing else, discovering his uncommon assurance, by presuming to take up the time of the Senate, and that somewhat freely, after two such eloquent persons, and of consular dignity, had spoken before him. He continued haranguing till evening, and even beyond it; for they brought in lights. The next day Titius Homulus and Fronto spoke admirably in behalf of Bassus. The fourth day was employed in exhibiting the proofs. Baebius Macer, the consul-elect, pronounced Bassus guilty, under the law relating to extortion; Caepio Hispo moved that, without prejudice to his status, the case should be referred to a commission<fnref>a</fnref>: both pronounced rightly. “How can that be,” you ask, “since their views were so extremely different?” Because, you will observe, Macer, looking to the strict letter of the law, might very reasonably condemn one who had taken presents contrary to the express prohibition of that law. On the other hand, Caepio, supposing that the Senate had a power (as undoubtedly it has) to moderate or extend the rigour of the laws, might upon very good grounds grant indulgence to a course of action which, though illegal, was not uncommon. The motion of Caepio prevailed; nay, when he rose up to put it to the house, the same acclamations greeted him as usually follow when a speaker resumes his seat. You will easily judge, therefore, how warmly his speech was approved, when he was so favourably received on rising to make it. But I find the sentiments of the public, as well as of the Senate, are divided into two parties: they who approve of Caepio’s vote, condemn Macer’s as severe and hard:",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": true,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See ii. 11 <i>n.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0318."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0076",
+      "page_number": 321,
+      "block_id": "p0321-b0005",
+      "anchor_text": "with the provincials which laid him open to a charge he had specially urged against Bassus, <i>furtum</i> (see note p. 2",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Not, of course, the <i>lex repetundae</i> itself. Pliny seems to mean that in getting up the case, T. had had money dealings with the provincials which laid him open to a charge he had specially urged against Bassus, <i>furtum</i> (see note p. 292).",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0320."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0077",
+      "page_number": 325,
+      "block_id": "p0325-b0004",
+      "anchor_text": "<i>i.e.</i> by an amour with a Vestal Virgin. See next note.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Lit. “those interdicted from the use of fire and water.” The old formula of banishment was a sort of excommunication.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i> by an amour with a Vestal Virgin. See next note.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0324."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0078",
+      "page_number": 327,
+      "block_id": "p0327-b0005",
+      "anchor_text": "Celer likewise, a Roman knight, who was accused of being her gallant, during the whole time his sentence of death by sco",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Celer likewise, a Roman knight, who was accused of being her gallant, during the whole time his sentence of death by scourging was executing upon him, in the square near the Senate-house, persisted in saying, “ What have I done ? I have done nothing.”",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Unchastity in a Vestal Virgin was regarded as incest by Roman Law, since the Vestals were in theory daughters of the State, and sisters to all citizens.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Meaning her guilt would have brought disaster to his arms.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Domitian twice celebrated a triumph after victories over barbarians, which were popularly but unjustly regarded as imaginary. See Merrill, p. 306.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "Eurip. <i>Hec.</i> 569.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0326."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0079",
+      "page_number": 329,
+      "block_id": "p0329-b0004",
+      "anchor_text": "Apparently Milan.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Antilochus thus announces his death to Achilles, <i>Il.</i> xviii. 20.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Apparently Milan.",
+          "alignment": "center",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0328."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0080",
+      "page_number": 343,
+      "block_id": "p0343-b0005",
+      "anchor_text": "My design in all this detail, is, to let you see, what a numerous family you may oblige by conferring a single favour: a",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "My design in all this detail, is, to let you see, what a numerous family you may oblige by conferring a single favour: a favour which I am induced to solicit both by the wish of my heart, and a certain good omen for its fulfilment. For I wish, and augur too, that you shall be Consul the approaching year: and in this presage I am confirmed both by your own",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Lit. “the rewards attaching to childlessness.”",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0342."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0081",
+      "page_number": 347,
+      "block_id": "p0347-b0007",
+      "anchor_text": "seven) at which a Roman became legally eligible for the office of Quaestor—the first step in the <i>cursus honorum.</i>",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i>, in this case, the following year; when Minicius would be Consul, and Bassus would attain the age (twenty-seven) at which a Roman became legally eligible for the office of Quaestor—the first step in the <i>cursus honorum.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0346."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0082",
+      "page_number": 355,
+      "block_id": "p0355-b0005",
+      "anchor_text": "From these circumstances I draw my most assured hopes, that the harmony between us will increase with our days, and be a",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "From these circumstances I draw my most assured hopes, that the harmony between us will increase with our days, and be as lasting as our lives. For it is not my youth or my person, which time gradually impairs ; it is my glory of which she is enamoured. But what else could be expected from one who was",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Calpurnia, Pliny’s wife.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Fabatus.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0354."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0083",
+      "page_number": 359,
+      "block_id": "p0359-b0007",
+      "anchor_text": "In Gallia Narbonensis, now Vienne.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See ix. 13.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The famous Helvidius Priscus, put to death in exile under Vespasian.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "In Gallia Narbonensis, now Vienne.",
+          "alignment": "center",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0358."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0084",
+      "page_number": 361,
+      "block_id": "p0361-b0003",
+      "anchor_text": "This, you will say, was an instance of great firmness and courage, but it is nothing new in Mauricus. He gave as strong ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "This, you will say, was an instance of great firmness and courage, but it is nothing new in Mauricus. He gave as strong a proof of his courage before the Emperor Nerva. Being at supper one evening with that prince and a few select friends, Veiento<fnref>b</fnref> was placed next to the Emperor, and actually reclined upon his bosom. To name the man is to say all! The discourse happened to turn upon Catullus Messalinus,<fnref>c</fnref> who had a soul as dark as his body; for he was not only cursed with want of sight, but want of humanity. As he was uninfluenced either by fear, shame, or compassion, Domitian all the more frequently used him to fling against every man of worth, precisely as a dart, that flies sightless and senseless to its mark. The company were talking of the sanguinary counsels and infamous practices of this creature. “And what,” said the Emperor, “would have been his fate had he lived till now?” “He would be supping with us,” replied Mauricus.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The Duumviri were two magistrates who exercised in their respective corporations the same functions as the Consuls at Rome; they were chosen out of the body of Decuriones, or local senators.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "An infamous sycophant and informer under Domitian.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "Another notorious informer, whom Juvenal couples with Veiento.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0360."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0085",
+      "page_number": 363,
+      "block_id": "p0363-b0005",
+      "anchor_text": "I <sc>have</sc> heard with great pleasure from our common friends, that you support and dispose of your leisure in retir",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>have</sc> heard with great pleasure from our common friends, that you support and dispose of your leisure in retirement, as becomes a man of your distinguished wisdom; that you inhabit a most delightful spot, take exercise by land and sea, and mix learned conferences with much reading; and are daily increasing that immense fund of knowledge you already possess. To grow old in this way behoves one who has discharged the highest civil offices, commanded an army, and who gave himself wholly up to the service of the Commonwealth, as long as it became him to do so. Our youth and manhood we owe to our country, but our declining age is due to ourselves; as the laws themselves seem to suggest, which consign us to retirement, when we are arrived beyond our sixtieth year.<fnref>a</fnref> How do I long for the time when I shall enjoy that happy privilege! When my years will justify my following the example of your honourable repose! When my retirement shall not be termed indolence, but calm! Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "A senator was <i>not</i> obliged to attend the business of the house, after that age. (Melmoth.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0362."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0086",
+      "page_number": 365,
+      "block_id": "p0365-b0005",
+      "anchor_text": "What turns of fortune have I experienced in my own person! It was my profession that first raised me; it was my professi",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "What turns of fortune have I experienced in my own person! It was my profession that first raised me; it was my profession that endangered me; and it was my profession that advanced me again. Once the friendships of good men did me much service; they proved afterward extremely prejudicial to my interest,<fnref>c</fnref> and now they benefit me again. If you compute the years in which all this has happened, it is but a little while; if you number the vicissitudes, it seems an age. This should teach us to check both our despair and presumption, when we observe such a variety of events roll round in so swift and narrow a circle. It is my custom to communicate to you all my thoughts, and to set before",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See i. 18 <i>n.</i>",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "The term <i>amicitia Caesaris</i> or <i>principis</i>, denoted a semi-official relation, involving personal attendance on the Emperor. Cf. iii 5.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "By rendering Pliny suspect to Domitian (iii. 11, vii. 27).",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0364."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0087",
+      "page_number": 367,
+      "block_id": "p0367-b0006",
+      "anchor_text": "What must one suppose of such a man's private conduct, who upon so important an affair, and at so solemn a time, could i",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "What must one suppose of such a man's private conduct, who upon so important an affair, and at so solemn a time, could indulge in ribald drollery; who, finally durst play the prater, witling, and exquisite, in the very Senate? “Nobody will know,” is the argument that emboldens depraved minds to commit these indecencies. This person called for the tablets, took up the pen, and bent his head to write, undeterred by fear of others or by self-respect. Hence arise these buffooneries, fit only for the boards of a theatre. Whither is one to turn, what remedies may one search out? Our disorders everywhere prove irremediable; but “all this will be the care of",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "iii. 20.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0366."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0088",
+      "page_number": 371,
+      "block_id": "p0371-b0004",
+      "anchor_text": "You see with what sprightliness of imagination, what propriety of sentiment, what clearness of expression the whole is w",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "You see with what sprightliness of imagination, what propriety of sentiment, what clearness of expression the whole is wrought up; and in this taste I will venture to assure you, you will find his performance in general, which I will send you as soon as it shall be published. In the meanwhile, admit this excellent youth into a share of your affection, and congratulate our age on the production of such a genius, whose virtues render him still more illustrious. He spends his time partly with Spurinna, and partly",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>lemma</i> (Gr. λῆμμα) “theme”; but in the next sentence used of the epigram itself.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0370."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0089",
+      "page_number": 375,
+      "block_id": "p0375-b0007",
+      "anchor_text": "I <sc>have</sc> brought you as a fairing from my home-country, a problem worthy of your profound erudition. There is a s",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>have</sc> brought you as a fairing from my home-country, a problem worthy of your profound erudition. There is a spring which rises in the mountain, and running among the rocks is received into a little banqueting-room, from whence, after being detained a short time, it falls into the Larian lake. The nature of this spring is extremely surprising; it ebbs",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>in dextram aurem dormire</i>, “to sleep soundly,” proverbial for lazy unconcern.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0374."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0090",
+      "page_number": 383,
+      "block_id": "p0383-b0005",
+      "anchor_text": "“Let me beg you,” said he, “to investigate my case yourself.” After a short pause, “I will do so,”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "“Let me beg you,” said he, “to investigate my case yourself.” After a short pause, “I will do so,”",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> it would have the appearance of bribing him to make a will in Pliny’s favour.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0382."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0091",
+      "page_number": 385,
+      "block_id": "p0385-b0004",
+      "anchor_text": "Sometime afterward, Curianus commenced a suit in the Centumviral court against all the coheirs except myself. The day of",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Sometime afterward, Curianus commenced a suit in the Centumviral court against all the coheirs except myself. The day of trial approaching, the rest of the coheirs were desirous of compromising the affair; not out of any diffidence of their cause, but from a distrust of the times. They were apprehensive, what had been the case of many others might happen to them, and that from a civil suit it should end in a capital one. And there were some amongst them whose friendship with both Gratilla<sup>a</sup> and Rusticus might be brought up to their prejudice at the trial. They therefore desired me to go and talk with Curianus. We met in the Temple of Concord; “Suppose,” said I, “your mother had left you the fourth part of her estate, or even suppose she had made you sole heir, but had exhausted so much of the estate in minor bequests that there would not be more than a fourth part remaining to",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Gratilla was the wife of Rusticus: Rusticus was put to death by Domitian, and Gratilla banished.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0384."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0092",
+      "page_number": 387,
+      "block_id": "p0387-b0006",
+      "anchor_text": "I <sc>have</sc> received your very fine thrushes<fnref>a</fnref> ; but I cannot match your gift with any dainty from tow",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "I <sc>have</sc> received your very fine thrushes<fnref>a</fnref> ; but I cannot match your gift with any dainty from town, as I am at my Laurentinum, nor from the sea, in the stormy weather now prevailing. I can only therefore",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "These birds were in high reputation among the Romans, and generally had a place upon elegant tables.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0386."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0093",
+      "page_number": 389,
+      "block_id": "p0389-b0006",
+      "anchor_text": "He gave his own of gold divinely wrought ;\nAn hundred beeves the shining purchase bought.\n<sc>Pope</sc>, <i>Il.</i> vi. ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Alluding to the story in Homer, where Glaucus and Diomed having an interview between the two armies, they come to the knowledge of the friendship and hospitality which had formerly subsisted between their families, and Diomed proposes an exchange of their arms, as a token of reciprocal friendship :\n“Brave Glaucus then each narrow thought resign’d\n(Jove warm’d his bosom and enlarg’d his mind);\nFor Diomed’s brass arms of mean device,\nFor which nine oxen paid (a vulgar price)\nHe gave his own of gold divinely wrought ;\nAn hundred beeves the shining purchase bought.\n<sc>Pope</sc>, <i>Il.</i> vi. 325 (Melmoth).",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0388."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0094",
+      "page_number": 413,
+      "block_id": "p0413-b0004",
+      "anchor_text": "Fronting the bench (and which reflects as great an ornament to it, as it borrows from it) stands a chamber of lustrous m",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Fronting the bench (and which reflects as great an ornament to it, as it borrows from it) stands a chamber of lustrous marble, whose doors project and",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>gustatorium</i>, a tray or dish of <i>hors d’œuvres</i>.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0412."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0095",
+      "page_number": 423,
+      "block_id": "p0423-b0004",
+      "anchor_text": "It is true, indeed, history and oratory have many",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "It is true, indeed, history and oratory have many",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The unexpressed wish is for the victory just renounced. The words are those of Mnestheus, who seeing himself distanced in a race, exclaims that he now strives not to <i>win</i> (“Yet O !—”), but only to escape the disgrace of coming in last.—<i>Aen.</i> v. 195.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "See iii. 5.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0422."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0096",
+      "page_number": 427,
+      "block_id": "p0427-b0006",
+      "anchor_text": "<sc>I went</sc> into the Julian Basilica<fnref>a</fnref> to attend a cause in which at the next sitting I was to reply. ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>I went</sc> into the Julian Basilica<fnref>a</fnref> to attend a cause in which at the next sitting I was to reply. The jurors had taken their seats, the presiding magistrates were arrived, the opposing counsel had taken their places ; after a long pause, came at last a messenger from the Praetor.<fnref>b</fnref> The Court broke up at once, and the case was adjourned—much to my delight, who am never so well prepared, but that I am glad of delay. The occasion of this postponement was an edict of Nepos,<fnref>c</fnref> the Praetor for criminal causes, wherein he bade all plaintiffs and defendants in any cause before him take notice, that he should strictly enforce the decree of the Senate annexed to his edict. Which decree ran as follows—“ All persons who have any law-suit depending are hereby ordered to take an oath before proceeding with their suit that they have not given, promised, or become caution for, any fee to any advocate in consideration",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Where the Centumviral Court held its sessions.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "<i>i.e.</i> that Praetor, who was President of the Centumviral Court.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "See iv. 29.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0426."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0097",
+      "page_number": 435,
+      "block_id": "p0435-b0006",
+      "anchor_text": "The sum of his defence was: “That not his integrity, but his courage, had failed him as counsel for the Vicentines; that",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The sum of his defence was: “That not his integrity, but his courage, had failed him as counsel for the Vicentines; that he came down intending to plead, and actually appeared in the Senate-house, but withdrew in alarm at his friends’ remarks. For they warned him not to persist in opposing (especially in the Senate) the inclinations of a Senator, who did not contend so much against the fair itself, as for his own credit and character; if he did not desist, they said, he would undergo much greater odium than he had just before excited.” (And it is true that on the former occasion he was hooted, though only by a few, as he went out.) He proceeded to implore clemency, with many tears; nay, in fact, throughout his whole speech (as he is a man extremely well versed in the arts of oratory) he was careful to give the impression of excusing, rather than justifying himself, thereby taking the more acceptable and safer course.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See Letter 4 of this book.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0434."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0098",
+      "page_number": 439,
+      "block_id": "p0439-b0007",
+      "anchor_text": "Aemilian Way led to Milan, through Bologna, Modena, Parma and Piacenza.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The maintenance of each of the great roads leading out of Rome was under the charge of an ex-consul. The Aemilian Way led to Milan, through Bologna, Modena, Parma and Piacenza.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0438."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0099",
+      "page_number": 441,
+      "block_id": "p0441-b0004",
+      "anchor_text": "But if I give rein to my joyous ſentiments, I shall never have finished my letter. Let me turn to what I was about when ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But if I give rein to my joyous ſentiments, I shall never have finished my letter. Let me turn to what I was about when the messenger arrived with this news. I was in company with my wife's grandfather and aunt, and with friends whose presence I had long missed ; I was going the round of my little property, hearing a deal of complaints from the rustics ; inspecting accounts—reluctantly and rapidly,",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Pliny was “<i>curator alvei Tiberis et riparum et cloacarum urbis</i>,” <i>circ.</i> 105–107 <sc>a.d.</sc> This post, combining conservancy of the Tiber and charge of the sewage system, was also held by an ex-consul.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0440."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0100",
+      "page_number": 447,
+      "block_id": "p0447-b0006",
+      "anchor_text": "<sc>Knowing</sc>, as I do, how much you favour the polite arts, and how greatly you rejoice whenever young men of qualit",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "<sc>Knowing</sc>, as I do, how much you favour the polite arts, and how greatly you rejoice whenever young men of quality perform some action worthy of their ancestors, I the more speedily inform you that I was to-day one of the audience to whom Calpurnius Piso read a poem he has composed upon a very bright and learned subject, namely, the mythology of the constellations.<fnref>a</fnref> His numbers, which were elegiac, were soft, flowing, and easy, nor wanted even sublimity when the topic demanded it. His style now rose, now fell, in apt accord with the varying theme; he passed from the",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the metamorphosis into stars (καταστερισμός) of Orion, Perseus, Andromeda, etc.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0446."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0101",
+      "page_number": 467,
+      "block_id": "p0467-b0003",
+      "anchor_text": "But for all that, Regulus did well to die, though he would have done still better had he died sooner; since he might now",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "But for all that, Regulus did well to die, though he would have done still better had he died sooner; since he might now be alive without any danger to the public in the reign of a prince under whom he could do no mischief. I need not scruple therefore to say I sometimes miss him: for since his death, the custom has grown widely prevalent of not allowing, nor indeed asking, more than an hour or two to plead in, and sometimes not half that time. The truth is, our advocates are better pleased to have got through a cause, than to be engaged in it; and our judges are more bent on concluding, than on deciding it. Such is their negligence, their sloth, nay, disrespect for both the profession and the grave issues of the Law. But are we wiser than our ancestors? are we more equitable than the laws themselves, which grant so many hours and days,",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "This silly piece of superstition seems to have been peculiar to Regulus. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0466."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0102",
+      "page_number": 473,
+      "block_id": "p0473-b0006",
+      "anchor_text": "Some heard this speech with displeasure, regarding it as too late, ill-timed and out of place; Nepos they said, had let ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Some heard this speech with displeasure, regarding it as too late, ill-timed and out of place; Nepos they said, had let slip the proper occasion of opposing",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "v. 20.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0472."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0103",
+      "page_number": 487,
+      "block_id": "p0487-b0008",
+      "anchor_text": "had raised a great revolt in Gallia Lugdunensis, Verginius was urged by his soldiers to proclaim himself Emperor, but re",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the heir of Verginius, who neglected the injunctions as to this monument in the latter’s will.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "After the battle in which he defeated Julius Vindex, who had raised a great revolt in Gallia Lugdunensis, Verginius was urged by his soldiers to proclaim himself Emperor, but refused (69 <sc>a.d.</sc>).",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0486."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0104",
+      "page_number": 495,
+      "block_id": "p0495-b0007",
+      "anchor_text": "Meanwhile Paulus has to thank the craziness of another for a somewhat cool reception. So you see, intending reciters can",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Meanwhile Paulus has to thank the craziness of another for a somewhat cool reception. So you see, intending reciters cannot look too carefully, not only to their own sanity, but to that of the audience they invite. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The force of <i>excepit</i> might be colloquially rendered by “button-holed.” Pliny means that every one he met told him the new anecdote.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "As Priscus was a jurist of great eminence, his alleged “craziness” was probably nothing more than absent-mindedness. Thus, roused from a reverie by hearing his own name, he makes a ludicrous reply. (Church and Brodribb.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0494."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0105",
+      "page_number": 501,
+      "block_id": "p0501-b0004",
+      "anchor_text": "In the meanwhile Mount Vesuvius was blazing in several places with spreading and towering flames, whose refulgent bright",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "In the meanwhile Mount Vesuvius was blazing in several places with spreading and towering flames, whose refulgent brightness the darkness of the night set in high relief. But my uncle, in order to soothe apprehensions, kept saying that some fires had been left alight by the terrified country people, and what they saw were only deserted villas on fire in the",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "Now called <i>Castel è Mar di Stabia</i> in the gulf of Naples.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0500."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0106",
+      "page_number": 521,
+      "block_id": "p0521-b0007",
+      "anchor_text": "satire ; Menander of the latter, which satirised types, not individuals, and created the stock-characters we meet in the",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> the Aristophanic; see note below. Vergilius Romanus is otherwise unknown.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "On <i>mimiambi</i> see IV. 3, note.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "The Alexandrian critics divided Attic Comedy into the “Old” and the “New.” Aristophanes is the greatest master of the former, which deals with personal and political satire ; Menander of the latter, which satirised types, not individuals, and created the stock-characters we meet in the Latin adaptations of Plautus and Terence.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0520."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0107",
+      "page_number": 545,
+      "block_id": "p0545-b0003",
+      "anchor_text": "The next day, Gallitta was tried on the charge of adultery. Her husband, a military tribune, was upon the point of stand",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The next day, Gallitta was tried on the charge of adultery. Her husband, a military tribune, was upon the point of standing for office, when she disgraced both him and herself by an intrigue with a centurion. The husband had written of this to the consul's legate, and he to the Emperor. Caesar, having well sifted the evidence, not only broke but banished the centurion. Still, justice was but half satisfied, for the crime is one in which two parties must necessarily be involved. But the husband drew back out of fondness for his wife, and was a good deal censured for complaisance; for even after her crime was detected he had kept her under his roof, content, it should seem, with having removed his rival. He was admonished to proceed in the suit, which he did with great reluctance: it was necessary, however, she should be condemned, even against the prosecutor's will. Condemned she was, and given up to the punishment directed by the Julian law.<fnref>a</fnref> The Emperor thought proper to specify, in his judgement, the name of the centurion, and to dwell upon the",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>i.e.</i> (1) forfeiture of half her dower and one-third of her property, (2) banishment to an island.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0544."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0108",
+      "page_number": 549,
+      "block_id": "p0549-b0004",
+      "anchor_text": "Here is a villa, surrounded by the most verdant meadows, and overhanging a bay of the coast where they are at this momen",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Here is a villa, surrounded by the most verdant meadows, and overhanging a bay of the coast where they are at this moment constructing a harbour. The left-hand mole of this port is protected by immensely solid masonry ; the right is now being completed. An island is rising in the mouth of the harbour, which will break the force of the waves when the wind blows shorewards, and afford passage to ships on either side. Its construction is highly worth seeing ; huge stones are transported hither in a broad-bottomed vessel, and being sunk one upon the other, are fixed by their own weight, gradually accumulating in the manner, as it were, of a rampart. It already lifts its rocky back above the ocean, while the waves which beat upon it, being tossed to an immense height, roar prodigiously, and whiten all the sea round. To these stones are added wooden piles, which in time will give it the appearance of a",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "<i>calumnia</i> was the legal term for bringing a false or malicious charge against a person.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0548."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0109",
+      "page_number": 551,
+      "block_id": "p0551-b0007",
+      "anchor_text": "Whether you are engaged in reading or writing, cry “Hence” and “Away” to your book or papers, and take up my oration, wh",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "Whether you are engaged in reading or writing, cry “Hence” and “Away” to your book or papers, and take up my oration, which, like those arms in the poem, is divine. Nothing, I think, could outdo",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": true
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "The speech of Vulcan to the Cyclopes, when he directs them to prepare arms for Aeneas. <i>Aeneid</i>, viii. 439.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0550."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0110",
+      "page_number": 553,
+      "block_id": "p0553-b0003",
+      "anchor_text": "’Tis my plea on behalf of Accia Variola, noteworthy from the high rank of the person concerned, the rarity of such a cas",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "’Tis my plea on behalf of Accia Variola, noteworthy from the high rank of the person concerned, the rarity of such a case in litigation, and the amplitude of the tribunal. For here was a high-born lady, wife to a man of Praetorian rank, suing for her patrimony in the Centumviral Court<fnref>a</fnref> ; having been disinherited by a father aged eighty, within eleven days after the enamoured ancient had brought home a step-mother to his daughter. The Court was composed of one hundred and eighty jurors (for that is the number of which its four panels consist) ; a host of advocates appeared on both sides ; the benches were infinitely thronged, and the spacious court was encompassed by a circle of people standing several rows deep. In addition, the tribunal was crowded, and the very galleries lined with men and women, hanging over in their eagerness to hear (which was difficult) and see (which was easy). Fathers, daughters, and step-mothers too, anxiously awaited the verdicts. These were divergent, two of the panels being for us, and two against us. It is something remarkable and strange, that the same cause debated before the same jury, and pleaded by the same advocates, and at the same time, should meet with such contrary judgements—by an accident, which seemed not accidental. The step-mother, who took under the will a sixth part of the inheritance, lost her cause. So did Suberinus,<fnref>b</fnref> who though he was disinherited by his father without daring to sue for his own patrimony, had yet the singular effrontery to claim that of another.",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "See p. 10, note.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "Presumably the son, by a former marriage, of Accia’s step-mother.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0552."
+    },
+    {
+      "correction_id": "loeb-verso-fn-0111",
+      "page_number": 555,
+      "block_id": "p0555-b0003",
+      "anchor_text": "In a word, some of our circle look upon this speech (and I will venture to repeat it again) as the <i>Ctesiphon</i> <fnr",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "In a word, some of our circle look upon this speech (and I will venture to repeat it again) as the <i>Ctesiphon</i> <fnref>a</fnref> of my orations ; whether with reason or not, you will easily judge, who have them all so perfectly in your memory, as to be able while you are reading this to compare it with the rest, without referring to them. Farewell.",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "line_breaks_preserved": false,
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "An oration of Demosthenes in defence of Ctesiphon, esteemed the best of that noble orator’s speeches. . . . Sidonius Apollinaris says that Pliny acquired more honour by this speech than even by his incomparable panegyric upon Trajan. (Melm.)",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Recovered English footnote(s) from skipped Loeb Latin verso p0554."
+    },
+    {
+      "correction_id": "phase4-p0223-unclear",
+      "page_number": 223,
+      "block_id": "p0223-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "disengaged from business, repose himself in the sun; during which time some author was read to him, from whence he made extracts and observations, as indeed this was his constant method whatever book he read: for it was a maxim of his, that “no book was so bad but some profit might be gleaned from it.” When this basking was over, he generally went into the cold bath, and as soon as he came out of it, just took a slight refreshment, and then reposed himself for a little while. Then, as if it had been a new day, he immediately resumed his studies till dinner-time, when a book was again read to him, upon which he would make some running notes. I remember once, his reader having pronounced a word wrong, somebody at the table made him repeat it again; upon which my uncle asked his friend if he understood it? Who acknowledging that he did; “why then,” said he, “would you make him go back again? We have lost by this interruption of yours above ten lines:” so chary was this great man of time! In summer he always rose from supper by day-light; and in winter as soon as it was dark: and this was a sort of binding law with him.",
+      "source": "machine",
+      "note": "Collated from 2nd IA witness bwb_W9-CQC-392_1 leaf 221: 'new day,'."
+    },
+    {
+      "correction_id": "phase4-p0505-editorial",
+      "page_number": 505,
+      "block_id": "p0505-b0007",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine",
+      "note": "Overflow Latin textual apparatus from p.504."
+    },
+    {
+      "correction_id": "phase4-p0541-fn-split",
+      "page_number": 541,
+      "block_id": "p0541-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "vii. 33.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "iii. 4, 9.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "ii. 11.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "iv. 9.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        },
+        {
+          "type": "footnote",
+          "note_label": "e",
+          "tagged_text": "v. 20.",
+          "alignment": "left",
+          "epistolary_transition": "none"
+        }
+      ],
+      "source": "machine",
+      "note": "Split 5-in-1 footnote block into separate a-e footnotes."
+    },
+    {
+      "correction_id": "phase4-p0033-folio",
+      "page_number": 33,
+      "block_id": "p0033-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "11",
+      "source": "machine",
+      "note": "Folio OCR cleanup."
+    },
+    {
+      "correction_id": "phase4-p0327-folio",
+      "page_number": 327,
+      "block_id": "p0327-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "305",
+      "source": "machine",
+      "note": "Folio OCR cleanup."
+    },
+    {
+      "correction_id": "phase4-p0505-folio",
+      "page_number": 505,
+      "block_id": "p0505-b0009",
+      "op": "set_text",
+      "replacement_tagged_text": "I I 2",
+      "source": "machine",
+      "note": "Signature folio OCR cleanup."
+    },
+    {
+      "correction_id": "phase4-p0553-folio",
+      "page_number": 553,
+      "block_id": "p0553-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "531",
+      "source": "machine",
+      "note": "Folio OCR cleanup."
+    }
+  ]
+}

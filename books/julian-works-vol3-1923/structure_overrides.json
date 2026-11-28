@@ -1,0 +1,119 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "julian-works-vol3-1923",
+  "notes": "Phase 4 adjudicated overrides: pad 3-digit date_iso (0362/0363), promote Letters 24/28/31/36, fix Uncle Julian recipient on Letters 9 & 29, and isolate Apocryphal Letters (74-83), Shorter Fragments, Epigrams, and Table of Numbers (pp. 509-512).",
+  "force_unit_starts": [
+    {
+      "anchor": { "page_number": 101, "block_id": "p0101-b0003", "bbox_y0": 340.0, "anchor_text_prefix": "9", "source": "model" },
+      "kind": "letter",
+      "recipients": [{ "name": "His Uncle Julian", "kind": "person" }]
+    },
+    {
+      "anchor": { "page_number": 149, "block_id": "p0149-b0003", "bbox_y0": 575.0, "anchor_text_prefix": "24", "source": "model" },
+      "kind": "letter"
+    },
+    {
+      "anchor": { "page_number": 159, "block_id": "p0159-b0003", "bbox_y0": 548.0, "anchor_text_prefix": "28", "source": "model" },
+      "kind": "letter"
+    },
+    {
+      "anchor": { "page_number": 171, "block_id": "p0171-b0004", "bbox_y0": 445.0, "anchor_text_prefix": "29", "source": "model" },
+      "kind": "letter",
+      "recipients": [{ "name": "His Uncle Julian", "kind": "person" }]
+    },
+    {
+      "anchor": { "page_number": 181, "block_id": "p0181-b0004", "bbox_y0": 630.0, "anchor_text_prefix": "31", "source": "model" },
+      "kind": "letter"
+    },
+    {
+      "anchor": { "page_number": 191, "block_id": "p0191-b0003", "bbox_y0": 245.0, "anchor_text_prefix": "36", "source": "model" },
+      "kind": "letter"
+    },
+    {
+      "anchor": { "page_number": 255, "block_id": "p0255-b0003", "bbox_y0": 425.0, "anchor_text_prefix": "52", "source": "model" },
+      "kind": "letter",
+      "date_iso": "0362"
+    },
+    {
+      "anchor": { "page_number": 257, "block_id": "p0257-b0003", "bbox_y0": 300.0, "anchor_text_prefix": "53", "source": "model" },
+      "kind": "letter",
+      "date_iso": "0362"
+    },
+    {
+      "anchor": { "page_number": 259, "block_id": "p0259-b0004", "bbox_y0": 570.0, "anchor_text_prefix": "54", "source": "model" },
+      "kind": "letter",
+      "date_iso": "0362"
+    },
+    {
+      "anchor": { "page_number": 265, "block_id": "p0265-b0003", "bbox_y0": 375.0, "anchor_text_prefix": "56", "source": "model" },
+      "kind": "letter",
+      "date_iso": "0363-02-12"
+    },
+    {
+      "anchor": { "page_number": 271, "block_id": "p0271-b0004", "bbox_y0": 455.0, "anchor_text_prefix": "57", "source": "model" },
+      "kind": "letter",
+      "date_iso": "0363"
+    },
+    {
+      "anchor": { "page_number": 275, "block_id": "p0275-b0003", "bbox_y0": 200.0, "anchor_text_prefix": "58", "source": "model" },
+      "kind": "letter",
+      "date_iso": "0363-03-10"
+    },
+    {
+      "anchor": { "page_number": 371, "block_id": "p0371-b0003", "bbox_y0": 215.0, "anchor_text_prefix": "3", "source": "model" },
+      "kind": "document"
+    },
+    {
+      "anchor": { "page_number": 375, "block_id": "p0375-b0004", "bbox_y0": 250.0, "anchor_text_prefix": "10", "source": "model" },
+      "kind": "document"
+    },
+    {
+      "anchor": { "page_number": 377, "block_id": "p0377-b0003", "bbox_y0": 218.0, "anchor_text_prefix": "13", "source": "model" },
+      "kind": "document"
+    },
+    {
+      "anchor": { "page_number": 377, "block_id": "p0377-b0006", "bbox_y0": 455.0, "anchor_text_prefix": "14", "source": "model" },
+      "kind": "document"
+    },
+    {
+      "anchor": { "page_number": 381, "block_id": "p0381-b0003", "bbox_y0": 317.0, "anchor_text_prefix": "3", "source": "model" },
+      "kind": "document"
+    },
+    {
+      "anchor": { "page_number": 381, "block_id": "p0381-b0006", "bbox_y0": 574.0, "anchor_text_prefix": "4", "source": "model" },
+      "kind": "document"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "The Letters of Julian (1–73)",
+      "start_anchor": { "page_number": 77, "block_id": "p0077-b0001", "source": "human" },
+      "end_anchor": { "page_number": 309, "block_id": "p0309-b0009", "source": "human" }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "The Apocryphal Letters (74–83)",
+      "start_anchor": { "page_number": 311, "block_id": "p0311-b0001", "source": "human" },
+      "end_anchor": { "page_number": 367, "block_id": "p0367-b0003", "source": "human" }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "The Shorter Fragments",
+      "start_anchor": { "page_number": 369, "block_id": "p0369-b0001", "source": "human" },
+      "end_anchor": { "page_number": 377, "block_id": "p0377-b0011", "source": "human" }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "Epigrams",
+      "start_anchor": { "page_number": 379, "block_id": "p0379-b0001", "source": "human" },
+      "end_anchor": { "page_number": 383, "block_id": "p0383-b0009", "source": "human" }
+    },
+    {
+      "kind": "appendix",
+      "title_plain": "Table of Numbers",
+      "start_anchor": { "page_number": 509, "block_id": "p0509-b0001", "source": "human" },
+      "end_anchor": { "page_number": 512, "block_id": "p0512-b0025", "source": "human" }
+    }
+  ]
+}

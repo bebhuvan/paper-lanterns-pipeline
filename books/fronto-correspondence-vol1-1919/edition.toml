@@ -1,0 +1,141 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann; G. P. Putnam's Sons"  # title leaf (scan leaf 11): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXIX" ; colophon leaf (scan leaf 374): "PRINTED IN GREAT BRITAIN BY / Richard Clay and Sons, Limited, / BRUNSWICK STREET, STAMFORD STREET, S.E. 1, / AND BUNGAY, SUFFOLK."
+translators = ["C. R. Haines"]
+
+[default_sender]
+name = "Marcus Cornelius Fronto"
+source = "title leaf (scan leaf 11): \"THE CORRESPONDENCE OF MARCUS CORNELIUS FRONTO\""
+
+[about]
+paragraphs = [
+  "Rediscovered in 1815 by Cardinal Angelo Mai on a palimpsest divided between the Ambrosian Library at Milan and the Vatican Library at Rome (Preface, scan leaf 13; Introduction, scan leaves 19–24), the correspondence of Marcus Cornelius Fronto (c. A.D. 100–c. 166/170) offers an intimate portrait of Roman literary and court life under the Antonines. Volume I spans A.D. 139–161 (scan leaves 67–373), preserving Fronto's letters to and from his imperial pupil Marcus Aurelius (as Caesar and as Emperor), alongside letters involving Antoninus Pius, Lucius Verus, Domitia Lucilla, Appian, Herodes Atticus, and Roman friends.",
+  "Charles Reginald Haines (1856–1935) edited the Latin and Greek text anew and produced this first English translation for the Loeb Classical Library in 1919 (title leaf, scan leaf 11; Preface, scan leaf 13). Volume I includes Haines's Preface (scan leaves 13–14), Introduction and essay 'Fronto, the Orator and the Man' (scan leaves 17–50), Bibliography (scan leaves 51–59), Chronological Table (scan leaves 60–62), Sigla (scan leaf 63), and 152 translated letters and speeches across 154 English facing-page leaves (scan leaves 67–373). This Paper Lanterns edition preserves Haines's historical apparatus, polytonic Greek quotations, textual footnotes, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Marcus Cornelius Fronto"
+printed = ["Fronto", "M. Fronto", "Marcus Fronto", "M. CORNELIUS FRONTO"]
+
+[[correspondents]]
+name = "Marcus Aurelius Antoninus"
+printed = ["Marcus Aurelius", "Marcus Aurelius as Caesar", "M. Aurelius", "M. Aurelius Caesar", "M. Caesar", "Marcus", "Marcus Caesar", "Marcus Caesar Imperator", "Marcus Antoninus", "Marcus Antoninus as Emperor", "Marcus as Caesar", "Aurelius Caesar", "Antoninus Caesar", "Caesar"]
+
+[[correspondents]]
+name = "Antoninus Pius"
+printed = ["Antoninus Pius", "Antoninus Pius Augustus"]
+
+[[correspondents]]
+name = "Lucius Verus"
+printed = ["Lucius Verus", "Lucius Verus as Emperor"]
+
+[[correspondents]]
+name = "Domitia Lucilla"
+printed = ["Domitia Lucilla"]
+
+[[correspondents]]
+name = "Appian of Alexandria"
+printed = ["Appianus", "Appian"]
+
+[[correspondents]]
+name = "Herodes Atticus"
+printed = ["Herodes"]
+
+[[correspondents]]
+name = "Volumnius Quadratus"
+printed = ["Volumnius Quadratus"]
+
+[[correspondents]]
+name = "Claudius Julianus"
+printed = ["Claudius Julianus"]
+
+[[correspondents]]
+name = "Claudius Severus"
+printed = ["Claudius Severus"]
+
+[[correspondents]]
+name = "Gavius Maximus"
+printed = ["Gavius Maximus"]
+
+[[correspondents]]
+name = "Lollianus Avitus"
+printed = ["Lollianus Avitus"]
+
+[[correspondents]]
+name = "Cornelius Repentinus"
+printed = ["Cornelius Repentinus"]
+
+[[correspondents]]
+name = "Aegrilius Plarianus"
+printed = ["Aegrilius Plarianus"]
+
+[[correspondents]]
+name = "Appius Apollonides"
+printed = ["Appius Apollonides"]
+
+[[correspondents]]
+name = "Triumvirs and Senators of Cirta"
+printed = ["Triumvirs and Senators of Cirta"]
+
+[[people]]
+name = "Marcus Cornelius Fronto"
+dates = "c. A.D. 100–c. 166/170"
+bio = "Roman grammarian, rhetorician, and consul suffectus of A.D. 143 (Chronological Table, scan leaf 61), born at Cirta in Numidia, who served as tutor in Latin rhetoric to Marcus Aurelius and Lucius Verus."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Cornelius_Fronto"
+wikisource = "https://en.wikisource.org/wiki/Author:Marcus_Cornelius_Fronto"
+
+[[people]]
+name = "Marcus Aurelius Antoninus"
+dates = "A.D. 121–180"
+bio = "Roman emperor (r. A.D. 161–180) and Stoic philosopher, adopted by Antoninus Pius and made Caesar in A.D. 139, whose youthful correspondence with his rhetoric master Fronto fills the bulk of Volume I."
+wikipedia = "https://en.wikipedia.org/wiki/Marcus_Aurelius"
+wikisource = "https://en.wikisource.org/wiki/Author:Marcus_Aurelius"
+
+[[people]]
+name = "Antoninus Pius"
+dates = "A.D. 86–161"
+bio = "Roman emperor (r. A.D. 138–161), adoptive father of Marcus Aurelius and Lucius Verus, to whom Fronto addressed letters on his Asian proconsulship (scan leaf 301, p. 237)."
+wikipedia = "https://en.wikipedia.org/wiki/Antoninus_Pius"
+
+[[people]]
+name = "Lucius Verus"
+dates = "A.D. 130–169"
+bio = "Co-emperor with Marcus Aurelius (r. A.D. 161–169) and pupil of Fronto, who corresponded warmly with his former teacher."
+wikipedia = "https://en.wikipedia.org/wiki/Lucius_Verus"
+
+[[people]]
+name = "Domitia Lucilla"
+dates = "d. c. A.D. 155–161"
+bio = "Mother of Marcus Aurelius and correspondent of Fronto, who exchanged Greek and Latin letters with her (scan leaf 79 fn. 1)."
+wikipedia = "https://en.wikipedia.org/wiki/Domitia_Calvilla"
+
+[[people]]
+name = "Appian of Alexandria"
+dates = "c. A.D. 95–c. 165"
+bio = "Greek historian of Rome and friend of Fronto, who exchanged Greek letters with him on gifts and friendship."
+wikipedia = "https://en.wikipedia.org/wiki/Appian"
+
+[[people]]
+name = "Herodes Atticus"
+dates = "A.D. 101–177"
+bio = "Athenian sophist, Roman consul of A.D. 143, and rhetoric tutor to Marcus Aurelius, reconciled with Fronto through Marcus's mediation."
+wikipedia = "https://en.wikipedia.org/wiki/Herodes_Atticus"
+
+[[people]]
+name = "Charles Reginald Haines"
+dates = "1856–1935"
+bio = "English classical scholar who edited and produced the first English translation of Fronto's correspondence for the Loeb Classical Library (1919–1920)."
+
+[[links]]
+label = "Marcus Cornelius Fronto on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Marcus_Cornelius_Fronto"
+
+[[links]]
+label = "The Correspondence of Marcus Cornelius Fronto Vol. I at Internet Archive"
+url = "https://archive.org/details/correspondenceof01fronuoft"
+
+[[links]]
+label = "Second IA Witness (correspondenceof0001fron)"
+url = "https://archive.org/details/correspondenceof0001fron"

@@ -1,0 +1,109 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann / G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXIII" ; imprint leaf (scan leaf 10): "Printed in Great Britain" ; colophon leaf (scan leaf 522): "MADE AND PRINTED IN GREAT BRITAIN. RICHARD CLAY & SONS, LTD., PRINTERS, BUNGAY, SUFFOLK."
+translators = ["Wilmer Cave Wright"]
+
+[default_sender]
+name = "Emperor Julian"
+source = "title leaf (scan leaf 9): \"THE WORKS OF THE EMPEROR JULIAN\"; epistolary_part letters addressed \"To Priscus\" etc. omit printed sender."
+
+[about]
+paragraphs = [
+  "Spanning A.D. 354 to 363 from Julian's student days and his campaigns in Gaul as Caesar to his sole reign as Augustus and final Persian expedition, Volume III of Wilmer Cave Wright's Loeb Classical Library edition gathers Julian's extant correspondence alongside his polemical treatise Against the Galilaeans. The letters illuminate his philosophical circle (Priscus, Maximus of Ephesus, Iamblichus, Libanius, Oribasius), his religious reforms as Pontifex Maximus, his edicts on Christian teachers and Alexandrian civic affairs, and his private correspondence with family and officials.",
+  "Wilmer Cave Wright, Ph.D. (1868–1951), late of Girton College, Cambridge, and Professor of Greek in Bryn Mawr College, Pennsylvania (title leaf, scan leaf 9), published Volume III in 1923 (MCMXXIII). As detailed in the Contents (scan leaf 11), the volume comprises an Introduction to the Letters and Bibliography (pp. vii–lxvii), Letters 1–58 with Dates (pp. 3–209), Letters 59–73 Undated (pp. 209–237), Apocryphal Letters 74–83 (pp. 237–293), The Shorter Fragments 1–14 (pp. 295–303), Epigrams (pp. 305–309), Introduction to Against the Galilaeans (pp. 313–317), Against the Galilaeans Book I and Fragments (pp. 319–433), a Hertlein/Wright/Bidez-Cumont Table of Numbers (pp. 435–438), and an Index (pp. 439–448). This Paper Lanterns edition preserves Wright's English translation, outer-margin chronological notes, polytonic Greek citations, textual footnotes, and concordance tables verbatim."
+]
+
+[[correspondents]]
+name = "Emperor Julian"
+printed = ["Julian", "The Emperor Julian", "Emperor Julian", "JULIAN"]
+
+[[correspondents]]
+name = "Priscus of Epirus"
+printed = ["Priscus", "To Priscus"]
+
+[[correspondents]]
+name = "Libanius"
+printed = ["Libanius", "To Libanius", "To Libanius, Sophist and Quaestor"]
+
+[[correspondents]]
+name = "Maximus of Ephesus"
+printed = ["Maximus", "To Maximus", "Maximus the Philosopher"]
+
+[[correspondents]]
+name = "Oribasius"
+printed = ["Oribasius", "To Oribasius", "To the Physician Oribasius"]
+
+[[correspondents]]
+name = "His Uncle Julian"
+printed = ["His Uncle Julian", "To His Uncle Julian", "Count Julian"]
+
+[[correspondents]]
+name = "Ecdicius"
+printed = ["Ecdicius", "To Ecdicius", "To Ecdicius, Prefect of Egypt"]
+
+[[correspondents]]
+name = "Basil of Caesarea"
+printed = ["Basil", "To Basil"]
+
+[[correspondents]]
+name = "Theodora"
+printed = ["Theodora", "To Theodora", "To the Priestess Theodora"]
+
+[[correspondents]]
+name = "Iamblichus"
+printed = ["Iamblichus", "To Iamblichus"]
+
+[[correspondents]]
+name = "Citizens of Alexandria"
+printed = ["Alexandrians", "To the Alexandrians"]
+
+[[people]]
+name = "Emperor Julian"
+dates = "331–363"
+bio = "Flavius Claudius Julianus, Roman Emperor (361–363), Neoplatonist philosopher, and author, whose extant letters and polemical treatise Against the Galilaeans survive in this third and final Loeb volume."
+wikipedia = "https://en.wikipedia.org/wiki/Julian_(emperor)"
+wikisource = "https://en.wikisource.org/wiki/Author:Julian"
+
+[[people]]
+name = "Wilmer Cave Wright"
+dates = "1868–1951"
+bio = "English-born classical scholar, alumna of Girton College, Cambridge, and Professor of Greek at Bryn Mawr College, who translated the three-volume Loeb Classical Library edition of the Works of the Emperor Julian (1913–1923)."
+wikipedia = "https://en.wikipedia.org/wiki/Wilmer_Cave_Wright"
+
+[[people]]
+name = "Libanius"
+dates = "c. 314–393"
+bio = "Greek rhetorician and sophist of Antioch, close friend and correspondent of Emperor Julian."
+wikipedia = "https://en.wikipedia.org/wiki/Libanius"
+
+[[people]]
+name = "Maximus of Ephesus"
+dates = "d. 372"
+bio = "Neoplatonist philosopher and theurgist, pupil of Aedesius, and Julian's spiritual mentor."
+wikipedia = "https://en.wikipedia.org/wiki/Maximus_of_Ephesus"
+
+[[people]]
+name = "Oribasius"
+dates = "c. 320–403"
+bio = "Greek medical writer and personal physician to Emperor Julian, whom he accompanied to Gaul and on the Persian campaign."
+wikipedia = "https://en.wikipedia.org/wiki/Oribasius"
+
+[[people]]
+name = "Priscus of Epirus"
+dates = "c. 305–c. 395"
+bio = "Neoplatonist philosopher and friend of Julian, summoned to Gaul and later present at Julian's deathbed in Persia."
+wikipedia = "https://en.wikipedia.org/wiki/Priscus_of_Epirus"
+
+[[links]]
+label = "Emperor Julian on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Julian_(emperor)"
+
+[[links]]
+label = "Wilmer Cave Wright on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Wilmer_Cave_Wright"
+
+[[links]]
+label = "Works of the Emperor Julian Vol. III at Internet Archive"
+url = "https://archive.org/details/workswithenglish03juliuoft"

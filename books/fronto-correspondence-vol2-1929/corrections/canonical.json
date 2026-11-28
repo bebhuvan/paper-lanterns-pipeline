@@ -1,0 +1,3475 @@
+{
+  "version": "correction-v2",
+  "book_id": "fronto-correspondence-vol2-1929",
+  "created_at": "2026-11-28T03:56:09.388435+00:00",
+  "corrections": [
+    {
+      "correction_id": "fix-p0366-cyrillic-homoglyph",
+      "page_number": 366,
+      "block_id": "p0366-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "tabellarius, \" postman,\" I. 90, etc.\ntalarius ludus, F. II. 110\ntam for tamen (Cod.) II. 130\n<i>tardiuscule</i>, M. I. 196\ntaxo, Brakman for Cod. axo, II. 238\nτέχνωσις, F. I. 134\ntecum quaeso (Plaut.), F. I. 260\nted, for te ad, Müller, F. I. 222\ntegora, Cod. Ambr. 396, for tergora. II. 58\ntempla infera (Lucr.), II. 16\nτηνάλλως, I. 26\nteneo, to grasp in the mind, F. II. 20\nteneo = tendo, F. I. 102\ntenuior, I. 171\ntinnulus, F. II. 102\n<i>tolutaris</i>, F. II. 102\ntolutim, F. I. 122\ntorculus, M. I. 179\ntornare or etornare, to turn out, M. I. 18\n<i>trigemino</i>, F. II. 52\ntrigeminus, of Geryon, F. I. 11\ntristiculus, Cicero only, M. I. 108\ntriticum, no plural, II. 253 f.\ntristis, with dat.=angry, I. 220; II. 36, <i>cp.</i> I. 216\ntriumviri, I. 253<i>n</i>\ntrunca vox, F. II. 72\ntutor, passive, F. I. 46\ntyrannus=usurper, late use in spurious letter, II. 310",
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0015",
+      "page_number": 15,
+      "block_id": "p0015-b0011",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "On the Etrurian coast, twenty-four miles from Rome.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Half-way to Alsium from Rome.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0041",
+      "page_number": 41,
+      "block_id": "p0041-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "He quotes Marcus's own phrase (see above, <i>Ad Anton.</i> ii. 1) in the letter from Minturnae (probably), where Marcus was trying to get a little respite from the anxieties caused by the Parthian invasion of Roman provinces and the disaster at Elegeia.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Cicero quotes this work (<i>Brutus,</i> 72) as meaning <i>De ratione Latine loquendi.</i> Caesar wrote it while crossing the Alps on his way from his winter quarters at Luca, in north Italy, to the seat of war in Gaul.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0047",
+      "page_number": 47,
+      "block_id": "p0047-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "So Melito in his <i>Apology</i> (Eus. <i>H.E.</i> iv. 26, § 7) calls him εὐκταῖος.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "About the year 146 Marcus devoted himself more exclusively to philosophy and neglected rhetoric (see <i>Ad Mar.</i> iv. 13, i. p. 216). Later he eschewed it entirely; see <i>Thoughts</i>, i. 7; i. 17, § 4. But there was rhetoric in his writings, and Dio, lxxi. 35, § 1, says he was “practised in rhetoric.”",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0049",
+      "page_number": 49,
+      "block_id": "p0049-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Hom. <i>Od.</i> vi. 106 = Verg. <i>Aen.</i> i. 502.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "About this time Consul II. and <i>praef. urbi</i>. For Marcus's relations with him see <i>Thoughts</i>, i. 17, §§ 4, 6. Soon after this letter was written he condemned Justin Martyr and his companions to death as Christians.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0051",
+      "page_number": 51,
+      "block_id": "p0051-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Perhaps when he entered the Senate as <i>quaestor</i>, but very possibly his Caesar-speech. See i. p. 19.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "The letter printed first in this edition: <i>cp.</i> the reference to <i>audacia</i>.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0053",
+      "page_number": 53,
+      "block_id": "p0053-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "These are the technical figures of rhetoric, whether of language, such as alliteration, antithesis, etc., or of thought, such as παράλειψις (= a passing by) here.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "The earthquake at Cyzicus is apparently alluded to again in the <i>De Eloquentia</i> 1 <i>ad fin.</i> It has a bearing on the date of the disputed <i>Letter to the Commune of Asia</i> relative to the Christians (Euseb. <i>H.E.</i> iv. 13: Justin, <i>Apol.</i> i. <i>ad fin.</i>).",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0055",
+      "page_number": 55,
+      "block_id": "p0055-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Adjoining the Forum. It was where the Romans voted by Curiae.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "He is referring to Cornificia's birthday.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<i>i.e.</i> Antoninus Geminus, see last letter.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "See Aul. Gell. xii. 1.",
+          "alignment": "left",
+          "note_label": "4"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0063",
+      "page_number": 63,
+      "block_id": "p0063-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Hom. <i>Il.</i> ii. 408.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "A Stoic philosopher friend of Pliny the younger. He committed suicide under Hadrian.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Of Prusa, called \"Golden-mouthed,\" orator and philosopher. He died about 117.",
+          "alignment": "left",
+          "note_label": "3"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0067",
+      "page_number": 67,
+      "block_id": "p0067-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "The <i>palladium</i> was a supposed image of Pallas that fell from the sky at Troy and was carried off by the Greeks.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "In this mutilated passage Fronto is speaking of <i>sapientia</i> and <i>eloquentia</i> in connexion with a classification of human functions. The <i>officia</i> or essential functions of man are, he says, of two <i>genera</i>, and can be classified under three heads (<i>rationes</i> or <i>species</i>). The distinction of the two <i>genera</i> is not given in what we have. The three classes are (1) that of existence. that a man must exist and perform certain <i>munera</i>, <i>e.g.</i> eat, in order to live; (2) of quality, he must be such and such and have such and such habits and idiosyncrasies; (3) of objective or result, the two previous <i>officia</i> enabling him to discharge the third. This third class is concerned wholly with <i>negotia</i>, work done, and is self-contained. Under this comes <i>sapientia</i>. Since a man must live before he can be wise, a <i>munus</i>, like eating, is an <i>officium</i> of the wise man, though it has no direct connexion with his <i>negotium</i>, which is wisdom. Eating belongs to <i>species prima</i>, which is common to all men, but wisdom to <i>species tertia</i>. The pursuit of eloquence comes under <i>species secunda</i>, which varies with every man.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0079",
+      "page_number": 79,
+      "block_id": "p0079-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "See i. p. 94, and <i>cp.</i> Hor. <i>Ep.</i> <sc>ii.</sc> i. 52, <i>somnia Pythagorea</i>.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "It is by no means clear that Marcus despised words, but he did despise dialectics; see <i>Thoughts</i>, i. 7; vii. 67; viii. 1.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "“Have you lost your horns?” If “yes,” then you had horns; if “no,” then you still have them.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "“How many grains make a heap?” Do two, or three, or what exact number? As <i>heap</i> is an indefinite term, the answer cannot be given in any definite number of grains. See Hor. <i>Ep.</i> II. i. 47, <i>Elusus ratione ruentis acervi.</i>",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0097",
+      "page_number": 97,
+      "block_id": "p0097-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "He was called λεπτός (see Athen. xi. 7), and also ἀσκάλαφος, from a line in Homer (<i>Il.</i> ii. 512) which he often quoted.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Capit. (<i>Vit. Veri,</i> 6) tells us that Verus, while on his way to Asia for the Parthian war, was taken ill at Canusium. It appears that he narrowly escaped having a stroke, such as caused his death in January, 169, at the age of thirty-nine.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0099",
+      "page_number": 99,
+      "block_id": "p0099-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "If Capit. (<i>Vit. Ver.</i> 6, § 7) is to be trusted, there was much need of this exhortation.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Marcus hurried to Canusium to see him ; see Capit. <i>ibid.</i>",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0107",
+      "page_number": 107,
+      "block_id": "p0107-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "From the fragmentary nature of the evidence, it is not easy to understand the legal points in the case alluded to in these three letters. Matidia, the great-aunt of Marcus and Faustina, had made them her heirs, but whether they were her natural heirs is not known. The <i>codicilli</i> were informal documents added to the will, in which directions were given to the heir as to certain gifts to be distributed by him. These were cancelled by Matidia, but certain interested parties tried to pass them off as valid. Fronto is afraid that Marcus will, for fear of benefiting himself, let them stand, in which case they might absorb more than the three-fourths of the whole property contrary to the Falcidian law, which stipulated that the heir must receive at least one-fourth of the whole inheritance. Marcus could either refuse to act as heir, or decide against the codicils, and so bring the gifts mentioned in them into his own share as residuary legatee, or let the codicils stand in spite of the seals being broken (<i>cp</i> his own decision in <i>Dig.</i> xxviii. 4, 3, and Gaius, ii. 120 and 151). It is most likely that he took the second course, though he may also have carried out the cancelled provisions.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0111",
+      "page_number": 111,
+      "block_id": "p0111-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "He chaffingly calls the letter a speech.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "This assaying of the gold (presumably the gold ornaments) was done by means of fire in a small flat vessel called a cupel.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "About £20,000.",
+          "alignment": "left",
+          "note_label": "3"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0113",
+      "page_number": 113,
+      "block_id": "p0113-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Owing to the confusion in the leaves of the Codex and their partial illegibility, it is impossible to be quite sure of the position of the various parts of this tractate, and consequently of the thread of the argument. It is obviously connected with the similar letters <i>De Eloquentia</i> above, being like them an appeal to Marcus not to neglect eloquence for philosophy. Little seems lost at the beginning, and Fronto enters at once on an indictment of the false eloquence of Seneca and his school, whom he accuses of trickeries and tautology, taking Lucan especially as an instance of the latter fault. He compares their mannerisms to a harpist in a cantata repeating a note again and again. He also charges such writers with meanness and slovenliness of diction, with effeminate fluency and preciosity. Turning to a speech lately delivered by Marcus, he praises him for his invention, and repeats (§ 8) what he had said in the <i>De Eloquentia</i> about clear and imperfect utterance. In connexion with this he refers to a treatise of Theodorus, which he had evidently used in his lessons. In § 9 an unfortunate gap obscures the trend of the argument, but we find him still discussing the Senecan style. From this he turns to the grandiloquence of a Gallic rhetor and his inappropriate use of Ennius. But the abrupt transition from Alexander to the Tiber is puzzling. In conclusion, he criticises severely an edict of Marcus and adds a warning against the debased style.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0127",
+      "page_number": 127,
+      "block_id": "p0127-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "This mention of Commodus is difficult. He was named Caesar in 166, but did not become emperor till 177. Though the father of Lucius Verus was Commodus, the latter could not have been called Commodus. Bourchier (<i>Class. Rev.</i> Nov. 1922) thinks Eolus of Ennius Verus may be meant. Perperna was consul 130 <sc>b.c.</sc> There is a coin of the <i>Gens Trebania</i> extant; see Eckhel, v. 326, possibly a coin of C. before 172 is meant.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0129",
+      "page_number": 129,
+      "block_id": "p0129-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Verus is writing from Syria not long after his arrival at the seat of war, while the Parthians had not yet been definitely beaten.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Nazarius (<i>Paneg.</i> xxiv. § 6) says that Varus in a panic offered the Parthian king terms which were scornfully rejected, but he means Lucius Verus: see p. 212.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0135",
+      "page_number": 135,
+      "block_id": "p0135-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Fronto seems to mean that as his reply, or payment of his debt, was not made at once but followed later, as the entry in the ledger follows the transaction.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Does Fronto mean that as the wind finds freer entrance to our bodies when the sun has caused us to lay aside our wraps, so toil makes itself more felt when joy has relaxed our energies?",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0137",
+      "page_number": 137,
+      "block_id": "p0137-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Cato (see Aul. Gell. vii. 3, 37) mentions this old law, under which the fine for certain offences was limited to half a man's property less 1,000 (asses). Fronto says that, all his wishes and prayers for Marcus having been abundantly fulfilled, he is bound now to perform his part of the bargain and pay the fine due. To meet this liability he tenders his doubled love for Marcus, and does not, as was the old custom, pay with less than half his assets.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0141",
+      "page_number": 141,
+      "block_id": "p0141-b0013",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Lucius Verus, his colleague.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "This long letter to Lucius in Syria was written on the victorious conclusion of the Armenian portion of the great Parthian war, when Lucius received the title <i>Armeniacus</i>. Besides flattering Lucius on the military successes, he praises the eloquence of his despatch to the senate. The rest of the letter is a glorification of eloquence, in which he includes all good literature, shewing its essential importance to the ruler and the general in the field. Unfortunately the letter is much mutilated, and many interesting passages are only partially intelligible. The last part is taken up with a comparison between Lucius's despatch and other historical documents of a similar character. The picture of the demoralised army is given again in the <i>Principia Historiae</i>, but the restoration of discipline was the work of Avidius Cassius and Martius Verus and the other generals.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0145",
+      "page_number": 145,
+      "block_id": "p0145-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "See ii. 213.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Dausara was near Edessa and Nicephorium on the Upper Euphrates in Mesopotamia. Artaxata was the capital of Armenia.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0157",
+      "page_number": 157,
+      "block_id": "p0157-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "For Pollio's style see Seneca, <i>Ep.</i> 100, 7. Marcus took a dislike to this author; see i. p. 140.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "A coin of Lucius, <sc>a.d.</sc> 164, with legend <i>Rex Armeniis datus</i> (Cohen, iii. 189, Plate 1), shews us Lucius giving Sohaemus the crown. He had been driven from his kingdom by the Parthians, and became senator and consul at Rome; for which see Photius, 94.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0161",
+      "page_number": 161,
+      "block_id": "p0161-b0004",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<i>cp.</i> below, <i>Princ. Hist. ad med.</i> and <i>Ad Am.</i> i. 6.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<i>cp.</i> Lucian, <i>De Salt.</i>: οἱ Ἀντιοχεῖς . . . πόλις ὄρχησιν μάλιστα πρεσβεύουσα.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "We know his <i>cursus honorum</i> from <i>Corp. Inscr. Lat.</i> vi. 1549.",
+          "alignment": "left",
+          "note_label": "3"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0185",
+      "page_number": 185,
+      "block_id": "p0185-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "The same person, viz. Gratia, who was possibly with child. The son here mentioned must be the consul of 199 <sc>a.d.</sc>, who set up an inscription to his son of the same name : M · AUFIDIO · FRONTONI · PRONEPOTI · M · CORNELII · FRONTONIS · ORATORIS · CONSULIS · MAGISTRI · IMPERATORUM · LUCI · ET · ANTONINI · NEPOTI · AUFIDI · VICTORINI · PRAEFECTI · URBI · BIS · CONSULIS · FRONTO · CONSUL · FILIO · DULCISSIMO · (<i>Corp. Insc. Lat.</i> xi. 6334).",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0189",
+      "page_number": 189,
+      "block_id": "p0189-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "This letter is important for our knowledge of the status of a decurio, or municipal senator. It shews that these were elected by the whole body. The exact merits of the case at issue are obscured by the mutilation of the letter. We know from a law still preserved in the <i>Digest</i> that a decurio temporarily exiled for an offence not involving <i>infamia</i> might on his return take up his old position, but, if not a senator previously, he could only become one with the emperor's express permission. By excluding Volumnius even for a time from the senate, Antoninus might seem to affix upon him the stigma of infamy. Fronto argues that there can be no doubt he was a senator before his exile. We learn from this letter also that the decurions had to pay for their privileges. The case came under the cognizance of Antoninus as <i>juridicus per Italiam regionis Transpadanae</i> (see inscription quoted under the previous letter).",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0193",
+      "page_number": 193,
+      "block_id": "p0193-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "He was <i>praef. urb.</i> in 152 and following years, when this case would have come before him. We know that he condemned certain Christians, named Ptolemaeus and Lucius, to death (Justin, <i>Apol.</i> ii. §§ 1 and 2). He was also governor of Britain, defeated the Brigantes, a Yorkshire tribe, and completed the Wall of Antoninus between the Forth and the Clyde. See <i>Corp. Inscr. Lat.</i> x. 419 (<i>Add.</i>).",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0203",
+      "page_number": 203,
+      "block_id": "p0203-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "There was another letter to Arrius in the Codex, but we have only its title in the Index (Naber, p. 189; Ambr. 277 or 292) and the first two words, <i>Valerianus Clitianus</i>.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Possibly consul in 149, and, if so, proconsul about 164, for at this time about fifteen years separated the two offices",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0209",
+      "page_number": 209,
+      "block_id": "p0209-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "From the defeat of Xerxes to the Peloponnesian war. Thuc. i. 89 ff.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<i>cp.</i> Cic. <i>Ad Fam</i> v. 12, a letter which Lucius seems to imitate. See also Pliny to Tacitus (vii. 33).",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0211",
+      "page_number": 211,
+      "block_id": "p0211-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "A preface to the history of the Parthian war which Fronto was to write from materials supplied to him by Lucius. This we may presume would have had considerable historical value. This preamble covered twenty-eight pages of the Codex. Fronto praises Lucius extravagantly, setting him even above the great Trajan. But much of the eulogy is mere rhetoric, and he seems to have had his eye on a rhetorical commonplace, Livy's sketch of Hannibal. The piece is too mutilated for us to be able to judge Fronto's performance fairly, but his account of the virtues and exploits of Lucius does not tally with what we learn of him elsewhere. Lucian may be referring to Fronto in his <i>Quom. Hist. Scrib.</i> § 19, where he ridicules the contemporary historians of the Parthian war, when he speaks of ἄλλος τις ἀοίδιμος ἐπὶ λόγων δυνάμει.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0233",
+      "page_number": 233,
+      "block_id": "p0233-b0010",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Demostratus appears twice as an accuser of Herodes in the year 142 (for the trial see i. 60 ff.), and again in 170, as we learn from Philostratus, who also tells us that he wrote speeches against Herodes. The speech of Fronto here mentioned may also be the one against Herodes spoken of above (i. 65), but the allusion reads as if it were a recent one.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0251",
+      "page_number": 251,
+      "block_id": "p0251-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "The loss of the opening words makes it difficult to divine the meaning of the first two sentences. There had apparently been some jealousy excited among the entourage of Verus at the favour shewn to Fronto. The latter seems to have suggested some plan for obviating this, which Verus had not fallen in with, but followed another course.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0263",
+      "page_number": 263,
+      "block_id": "p0263-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "The point in this story, such as it is, seems to be that the court was still sitting in the early morning hours when Fronto came in from his banquet. It was a new day to the court, but the end of Fronto's day. Hence his use of the evening salutation. For the difference between χαῖρε, “Good cheer” (our “Good morning,” or “How do you do?”), and ὑγίαινε, “Vale” (our “Good night,” or “Good-bye”), see Lucian, <i>Pro Lapsu in Salutando</i>, i., where a mistake in the use of these expressions is illustrated at length.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0271",
+      "page_number": 271,
+      "block_id": "p0271-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Fronto himself used <i>arena</i> some few years later in 143 <sc>a.d.</sc>; see i. p. 160. It is often used by Ovid, and also by Vergil, Horace, Seneca, etc.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "So <i>funerals</i> in Old English. We use <i>obsequies</i>, though Shakespeare has <i>obsequy</i>.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0279",
+      "page_number": 279,
+      "block_id": "p0279-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "See Verg. <i>Aen.</i> xi. 751; iv. 261; vii. 688; vii. 279; xii. 741; iv. 159 (<i>cp.</i> Lucr. v. 902); but he also says <i>flavum aurum</i> (i. 592). Servius on the passage vii. 688 mentions Fronto as speaking of <i>galerum</i>.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Verg. <i>Aen.</i> iv. 590; <i>cp.</i> Hor. <i>Od.</i> <sc>i.</sc> v. 4.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "From the <i>Niptra</i>.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Vergil calls the Tiber <i>flavus</i> (<i>Aen.</i> vii. 31) and Horace.",
+          "alignment": "left",
+          "note_label": "4"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0295",
+      "page_number": 295,
+      "block_id": "p0295-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Nothing more is known of this speech or the attitude of Fronto towards the Christians. Some of these were put to death under Lollius Urbicus, the <i>praef. urbi</i> at Rome in 152, and again under Rusticus in 163. Had Fronto gone to Asia as proconsul in 154 (see i. p. 237), he would have had to deal with the incident of Polycarp’s martyrdom. The accusation of Θυέστια δεῖπνα against the Christians was common: see Tert. <i>Apol.</i> vii.; Justin, <i>Apol.</i> i. 26, etc.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0307",
+      "page_number": 307,
+      "block_id": "p0307-b0012",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "This inscription is on a stone, found at Smyrna, recording the minutes of a guild-meeting of the <i>mystae</i> (initiated), who met in the temple of Dionysus Briseus at Smyrna.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Titus Aelius Antoninus, to whom there is an inscription in the <i>Exedra</i> of Herodes at Olympia; see Dessau, ii. 8803.\n\nThere is a difficulty about the birth of this son, as Capit. <i>Vit. Marci</i>, vi. 6, says that Marcus received the <i>Trib. Pot.</i> on the birth of a <i>daughter</i>, and yet we know he received it in 147 The daughter was born in 146.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0309",
+      "page_number": 309,
+      "block_id": "p0309-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "See Aul. Gellius. i. 2; xviii. 10.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "See reference in note 3, p. 295.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0311",
+      "page_number": 311,
+      "block_id": "p0311-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "With Cassius, or more likely perhaps the Marcomannic war. He may be referring to the so-called “miraculous victory” in 174.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "The great earthquake, when Marcus practically rebuilt the city, was probably in 178 <sc>a.d.</sc> See Aristides, Μονῳδία ἐπὶ Σμύρνῃ and Παλινῳδία ἐπὶ Σ.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "The <i>Acta</i> of Abercius (Migne's <i>Patrol. Graec.</i> cxv. p. 1211) state that the bishop reached Rome while Marcus was away fighting the barbarians. He was taken to the <i>Praefectus</i> Cornelianus and to Faustina, and cured Lucilla, who was then sixteen (which would be in 162/3 <sc>a.d.</sc>), by casting out a devil from her. As a reward he asked for a bath to be made for the hot-springs at Hieropolis, and that 3,000 bushels of corn should be given yearly to that his native city. The epitaph of the bishop has been recovered, and states that he visited Rome and saw βασιλῆα[ν] καὶ βασίλισσαν. He is said to have cured Publio's mother of blindness.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0313",
+      "page_number": 313,
+      "block_id": "p0313-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Marcus in his <i>Thoughts</i> professes disbelief in exorcism (i. 6). This is only one proof out of many that this letter is a Christian forgery. Christian tradition was strongly in favour of Marcus. Baronius early in the seventeenth century had in his possession a letter purporting to be from Abercius to M. Aurelius, which he intended to publish, but lost.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Found at the end of Justin's second <i>Apology</i>.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "This title does not seem to have been assumed till 175. The “miraculous victory” took place, as generally held, in 174.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Though this letter is certainly spurious, yet there must have been a report to the senate by Marcus on the remarkable victory gained over the Quadi, of which both Christian and heathen writers make mention. The latter attributed the victory to the prayers or merits of the emperor, the Christians to the intercessions of the soldiers of their religion in the <i>Legio fulminata</i>, called from their success <i>fulminatrix</i>. It is curious, however, that this legion (twelfth) is not mentioned here. The commander was probably Pertinax (see <i>Chronicon Paschale</i>), not Pompeianus, the son-in-law of Marcus. The word δράκοντες (serpents, <i>i.e.</i> standards of cohorts) is also used by Lucian, <i>Quom. Hist.</i> 29. It here stands for the name of the barbarian regiments or divisions (Drungi). For the victory see Claudian <i>De tert. Consulatu</i> 93.",
+          "alignment": "left",
+          "note_label": "4"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0319",
+      "page_number": 319,
+      "block_id": "p0319-b0010",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Furius Victorinus must be meant. He was <i>praef. praet.</i> 159–167.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "A suburb of Antioch, the resort of the idle and dissolute.",
+          "alignment": "left",
+          "note_label": "2"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0323",
+      "page_number": 323,
+      "block_id": "p0323-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Suet. <i>Dom.</i> 20.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Marcus had two <i>praef. praet.</i> at once only between 169 and 172, viz. M. Bassaeus Rufus and Macrinius Vindex.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "After the death of Commodus in 193, Albinus, then governor of Britain, became a competitor for the empire, but was defeated by Severus and slain.",
+          "alignment": "left",
+          "note_label": "3"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0329",
+      "page_number": 329,
+      "block_id": "p0329-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "He married Lucilla, the daughter of Marcus and widow of Lucius Verus. He was Consul <sc>ii.</sc> in 173.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Born about 150. She married Claud. Severus.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "We know of no imperial villa here.",
+          "alignment": "left",
+          "note_label": "3"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0331",
+      "page_number": 331,
+      "block_id": "p0331-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "See <i>Vit. Avid. Cass.</i> 12.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "The name <i>Pius</i> was given him either because of his benevolent and gracious disposition (as here and Capit. <i>Vit. Hadr.</i> ii. 7) or because of his dutiful loyalty to Hadrian. <i>Pietas</i> meant a conscientious sense of duty or loyalty to the Gods or country or relations or mankind in general.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "verso-fn-p0231",
+      "page_number": 231,
+      "block_id": "p0231-b0011",
+      "op": "set_text",
+      "replacement_tagged_text": "After this letter follow two letters, <i>Domino meo</i> and <i>Magistro meo salutem</i>, illegible except for a word here and there. They are contained on Ambr. 71 (Naber, p 112). Moreover the words, given by Naber, p. 107, at the beginning of <i>Ad Anton.</i> ii. 6 (Ambr. 143, col. 2), do not appear to belong to that letter, and I give them here as read by Brakman <i>Vel a <te> visum quanta sollicitudinem <mihi adferant></i> . . . . <i>ita deo . . . . id ago . . . . explora diligentius.</i> They are from a letter of Fronto's and refer, perhaps, to his grief.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0011-b0002-tab",
+      "page_number": 11,
+      "block_id": "p0011-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "THE CORRESPONDENCE 1",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0011-b0003-tab",
+      "page_number": 11,
+      "block_id": "p0011-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "OTHER MISCELLANEOUS REMAINS OF FRONTO 249",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0011-b0004-tab",
+      "page_number": 11,
+      "block_id": "p0011-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "MISCELLANEOUS LETTERS OF MARCUS AURELIUS 287",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0011-b0005-tab",
+      "page_number": 11,
+      "block_id": "p0011-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "INDEXES 321",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0017-b0002-type",
+      "page_number": 17,
+      "block_id": "p0017-b0002",
+      "op": "set_type",
+      "replacement_type": "body",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0033-b0011-split",
+      "page_number": 33,
+      "block_id": "p0033-b0011",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "321 <sc>b.c.</sc>",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Aug. 2, 216 <sc>b.c.</sc>",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "138 <sc>b.c.</sc>",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0045-b0007-verso",
+      "page_number": 45,
+      "block_id": "p0045-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Hor. <i>Od.</i> <sc>iv.</sc> xi. 17.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Victorinus, who married Gratia about 160.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Antoninus (Geminus) and Lucius Aurelius Commodus, afterwards emperor, were born on Aug. 31, 161. The former died four years later.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0063-b0003-residue",
+      "page_number": 63,
+      "block_id": "p0063-b0003",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0217-b0006-split",
+      "page_number": 217,
+      "block_id": "p0217-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Marius.",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Vespasian.",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0267-b0005-verso",
+      "page_number": 267,
+      "block_id": "p0267-b0005",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<i>De Bello Parthico</i>, <i>ad fin.</i>",
+          "alignment": "left"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Verg. <i>Ecl.</i> v. 36, <i>Georg.</i> i. 317, uses <i>hordeum</i> (barley) in the plural, and is taken to task by Bavius, a rival poet, who says he might as well say <i>tritica</i> (wheats).",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0021-b0008-editorial",
+      "page_number": 21,
+      "block_id": "p0021-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0021-b0009-editorial",
+      "page_number": 21,
+      "block_id": "p0021-b0009",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0027-b0004-editorial",
+      "page_number": 27,
+      "block_id": "p0027-b0004",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0027-b0005-editorial",
+      "page_number": 27,
+      "block_id": "p0027-b0005",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0043-b0010-editorial",
+      "page_number": 43,
+      "block_id": "p0043-b0010",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0065-b0012-editorial",
+      "page_number": 65,
+      "block_id": "p0065-b0012",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0065-b0013-editorial",
+      "page_number": 65,
+      "block_id": "p0065-b0013",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0153-b0009-editorial",
+      "page_number": 153,
+      "block_id": "p0153-b0009",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0191-b0009-editorial",
+      "page_number": 191,
+      "block_id": "p0191-b0009",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0191-b0010-editorial",
+      "page_number": 191,
+      "block_id": "p0191-b0010",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0191-b0011-editorial",
+      "page_number": 191,
+      "block_id": "p0191-b0011",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0205-b0007-editorial",
+      "page_number": 205,
+      "block_id": "p0205-b0007",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0205-b0008-editorial",
+      "page_number": 205,
+      "block_id": "p0205-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0207-b0007-editorial",
+      "page_number": 207,
+      "block_id": "p0207-b0007",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0207-b0008-editorial",
+      "page_number": 207,
+      "block_id": "p0207-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0213-b0010-editorial",
+      "page_number": 213,
+      "block_id": "p0213-b0010",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0217-b0008-editorial",
+      "page_number": 217,
+      "block_id": "p0217-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0217-b0009-editorial",
+      "page_number": 217,
+      "block_id": "p0217-b0009",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0219-b0007-editorial",
+      "page_number": 219,
+      "block_id": "p0219-b0007",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0219-b0008-editorial",
+      "page_number": 219,
+      "block_id": "p0219-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0225-b0007-editorial",
+      "page_number": 225,
+      "block_id": "p0225-b0007",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0225-b0008-editorial",
+      "page_number": 225,
+      "block_id": "p0225-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0255-b0008-editorial",
+      "page_number": 255,
+      "block_id": "p0255-b0008",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0255-b0009-editorial",
+      "page_number": 255,
+      "block_id": "p0255-b0009",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0255-b0010-editorial",
+      "page_number": 255,
+      "block_id": "p0255-b0010",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0213-b0009-split",
+      "page_number": 213,
+      "block_id": "p0213-b0009",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "note_label": "5",
+          "tagged_text": "A marginal note on p. 269 of Cod. says a eulogy of Trajan was to be found on that page of the Codex. It is not clear whether Hauler found the words <i>a Traiano imperatore</i> in the text.",
+          "alignment": "left"
+        },
+        {
+          "type": "editorial",
+          "note_label": "6",
+          "tagged_text": "For Cod. <i>est.</i>",
+          "alignment": "left"
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0307-b0001-heading",
+      "page_number": 307,
+      "block_id": "p0307-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0335-b0001-heading",
+      "page_number": 335,
+      "block_id": "p0335-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0368-b0001-heading",
+      "page_number": 368,
+      "block_id": "p0368-b0001",
+      "op": "set_type",
+      "replacement_type": "heading",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0025-b0005-greek",
+      "page_number": 25,
+      "block_id": "p0025-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "Dio, lxxi. 6, § 1 (of Marcus), νυκτὸς ἔστιν ὅτε δικάζων.",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0121-b0003-greek",
+      "page_number": 121,
+      "block_id": "p0121-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "8. . . . . You spoke of <i>harmonizing eyes.</i><fnref>1</fnref> What applause, redoubled! for either word had been obviously sought after and found: and when you had found the word, you knew admirably how to use it with caution. Those who stammer<fnref>2</fnref> are said to have an impediment in their speech, and the contrary is the case with a speech free and unimpeded: much better clearly was your <i>tongue-untied.</i> And I think you have gone to that same passage for an expression “ drawn from the contrary,” that, since the utterance of stammerers is imperfect, it was possible to speak of a <i>perfect</i> utterance. That you should have been unaware of this . . . . when you said <i>harmonizing eyes</i> . . . . this passage is found fault with . . . . (because the word is of a varied) meaning: Theodorus calls it the “method from synonyms.”<fnref>3</fnref> For the Greeks express to <i>agree,</i> to <i>fit,</i> to <i>suit,</i> to <i>harmonize</i> by the term ἡρμόσθαι (to be adapted).",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0291-b0007-greek",
+      "page_number": 291,
+      "block_id": "p0291-b0007",
+      "op": "set_text",
+      "replacement_tagged_text": "3. “This word,” said Apollinaris in reply, “is in fact commonly used by the uneducated vulgar, but it is not barbarous, and is classified as Greek by origin ; for the Greeks styled νάνοι men of short and low stature, such as stood but little above the ground ; and they used it in this way from some reference to its etymology, which tallies with the meaning of the word. And if my memory,” he added, “is not at fault, it is found in the comedy of Aristophanes which is called Ἀκλαής. But this word would at once have been granted the franchise or been naturalized as a Latin colonist, if you had deigned to use it, and would be ever so much more worthy of approval than",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0361-b0002-greek",
+      "page_number": 361,
+      "block_id": "p0361-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>epidicticus</i>, F. I. 104\n<i>ἐπιφώνημα</i>, I. 208\nepulones, II. 10<i>n</i>.\nequitatio (Pliny only), M. I. 180\n<i>erastes</i>, M. I. 30\n<i>ἐρυθρός</i>, II. 263\nesor, F. II. 8\nesse ad, M. I. 74\netiam atque etiam, F. I. 12\netiam . . . etiam with plural verb, F. II. 146\nEtrusca, Cod., m², F. II. 48<i>n</i>.\nEuphrati, gen. F., II. 214\nevectio (Cato), II. 44\neventilare, F. I. 12\neversus oculus, F. II. 226\nexadvorsum, F. II. 120\nexcaldare, excaldatio, late words in spurious letter, II. 306\nexempla Metelli, F. II. 148\n<i>exemplar</i> (?) masc. (exemplares), F. II. 138 (Tacitus)\n<i>ἐξορχεῖσθαι</i>, F. I. 26\nexpergitus (from expergo), M. I. 92; F. II. 210\n<i>ἐξπλωράτωρες</i>, II. 302\nexradicitus (Plaut.), F. II. 102\nex summis opibus, F. I. 64; II. 12, 38\nexsequiae, never sing., F. II. 239\nextremus (worst), F. I. 168 (emendation), F. II. 130 (conjecture)",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0365-b0002-greek",
+      "page_number": 365,
+      "block_id": "p0365-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>πολιτεια</i> (<i>πολιτία</i>), F. I. 102 ; M. II. 156\n<i>πολλαχῶς λέγεσθαι</i>, II. 108\npolluere ieiunium, F. I. 144\npompa, of style, I. 106<i>n</i>.\npompaticus (Apul.), F. I. 106\nportendier (Cod. Ambr. 222), II. 26\nportisculus, F. II. 4\nportunium, F. I. 64\npossiet (Cod. Ambr. 166), I. 56\npotest for potest fieri, F. I. 14\npraecipito, intr. F. I. 2\npraeditus with dat., M. I. 50; F. II. 64\npraegnas, F. I. 182\npraeoleo, F. I. 96\npraequam (Cod. Ambr. 22), II. 26\npraeter-propter, II. 273 f.\npraevaricor, M. I. 90, 96\n<i>πρᾶγμα μέγα</i>, \"a great gun,\" M. I. 130\nprecibus precari, F. II. 34\nprofanare=dedicare, II. 10\nprimoribus labris, or labiis, F. I. 2; II. 102; digitis prim. II. 148; the nom. primor is not known\n<i>prodormiot</i> ? error for perdormio, I. 98, 180, 210\n<i>promarinus</i>, so Cod. M. I. 50\n<i>promulgator</i>, F. II. 10\npromiscus (Gellius), II. 270\npropelli (marg. differs), II. 184\n<i>propriust</i>, adv. (emend. to potius), II. 98, l. 9\nprothymia (Plautus), M. I. 112 (marg. delectatio)\nprotelari, F. I. 62\n<i>prunulum</i>, F. II. 102\npseudomenus, F. II. 66\npublicum Africae, F. I. 232\npugno, of style, F. II. 102\npullulus, F. II. 120\npulvis not always sing. II. 259\npumilio, F. I. 279\n<i>πυρπόλησις</i> (Artemidorus), II. 252\n<i>πυρρός</i>, II. 263\npyrrhicha, a dance, F. I. 98",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0340-b0015-collation",
+      "page_number": 340,
+      "block_id": "p0340-b0015",
+      "op": "set_text",
+      "replacement_tagged_text": "Cicero, M. Tullius (sometimes called Tullius and his epistolary style <i>Tullianus</i>); speech for P. (Cod. <i>L.</i>) Sulla, II. 100; speech praising Pompey (? <i>Pro Lege Manilia</i>) sent to M., II. 31; letter to Brutus about B.'s book <i>de Virtute</i> (?) I. 101; list of orators in the <i>Brutus</i>, II. 147; books <i>ad Brutum</i> and <i>Ad Axium</i> to be copied by M.'s copyist, II. 159; extract from his <i>Pro Caelio</i>, II. 160; treatises of, read to M. II. 5; speeches of, from Rostrum, II. 65; M. asks for some eloquent speech of, I. 301; certain words (passage mutilated) occasionally used by, II. 114; Ciceronian turn of sentence, II. 43; the <i>modus Ciceronis</i>, I. 68; writes <i>copiose</i>, at the bar <i>triumphat</i>, II. 48; his definition of supreme eloquence, II. 145; Fr.'s extracts from, on eloquence, philosophy or politics, II. 157; I. 80<i>n.</i> M. reads a speech of his, I. 301; he asks for some selected letters of C., II. 157; nothing more perfect than his letters, to be read even more than his speeches, II. 154; style of them, I. 123 (<i>see also</i> Intr. p. xlin.); <i>summum supremumque os Romanae linguae</i>, II. 142; I. 7; his trumpet note, II. 75; rhythmical, II. 143; master of beautiful language but not a searcher out of unexpected words, I. 7; but cp. II. 157 f.; copious and opulent, I. 7; quoted, II. 144; contrasted with Sallust in use of figures, II. 159; mentioned, I. 167; far superior to Fr., II. 101; Tiro, copyist of his works, I. 167; for criticism of his style by Titianus, <i>see</i> Intr. p. xlin.; the Tullian or easy epistolary style of C.'s letters, I. 123 (<i>bis</i>); <i>tulliana conclusio</i>, I. 111; II. 42; Imitations of Cic.: fomentum solacium, etc., I. 176 (Cic. <i>Tusc.</i> II. 24); and <i>see</i> Priebe, <i>de Frontone imitationem prisci sermonis adfectante</i>, p. 9, and Schwierczina, <i>Frontoniana</i>, p. 30",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0347-b0002-index-nl",
+      "page_number": 347,
+      "block_id": "p0347-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "Julianus (? the famous jurist Salvius J. ?), visited by Fr., when ill, I. 75\nJulianus, Sextius Calpurnius, given two procuratorships by Pius, I. 263\nJulianus Naucellius, Claudius, letter of F. to, in favour of Faustinianus, I. 291 ; letters to, II. 91, 93\nJupiter, tricked by Juno (Hom. <i>Il.</i> xiv. 350), I. 45 ; listens to the Muses, I. 167 ; <i>Feretrius</i>, II. 11 ; creator of men, II. 13 ; on question of sleep, II. 15 ; begets <i>Somnus</i>, II. 16 ; Polycrates washed by Jove's hands, II. 26 ; the thunderer, II. 71 ; Jupiter Ammon, II. 134\nJuno (or Hera), I. 45 ; goddess of births (Lucina), II. 15\nJuvenal, imitated (?), II. 216",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0347-b0006-index-nl",
+      "page_number": 347,
+      "block_id": "p0347-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "Laberius, Decimus, writer of mimes, first century B.C., uses chosen words, I. 5 ; on love, quoted by M., I. 142 ; his <i>dictobolaria</i> or rather <i>dicta</i>, II. 102 ; introduced mean and vulgar expressions into Latin (Apollinaris in Gellius), II. 281 ; delenimenta (Cod. deliberamenta) delira-menta—beneficia veneficia, I. 166\nLaelianus, Pontius, a Roman general in Syria, a strict disciplinarian, II. 149 ; rescript to, as consul in 163 A.D., II. 291 Laertius=Ulysses, <i>q.v.</i> Laevius, a little known poet probably of first century B.C., quoted (<i>decipula insidiosa</i>), I. 98\nLais, the celebrated courtezan of Corinth, I. 33 ; II. 85\nLampadio, a copyist of Cicero's works, I. 167\nLanuvium, chilly at night, I. 143\nLaurentum, warm at night, I. 143",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0347-b0007-index-nl",
+      "page_number": 347,
+      "block_id": "p0347-b0007",
+      "op": "set_text",
+      "replacement_tagged_text": "Leander, story of Hero and L., a favourite with actors, I. 223\nLeda on the stage (as swan), II. 104\nLesbos, birthplace of Arion, I. 55\nLeto (Latona), from Homer, II. 36\nLiber, <i>see</i> Bacchus Libya, oasis of Jupiter-Ammon, II. 133 ; Fronto a Libyan, I. 137\nLivia, wife of Augustus, II. 11\nLivy, XXI. 4, perhaps imitated by Fr. II. 208 ; <i>see also</i> Schwiereczina, <i>Frontoniana</i>, p. 36 f., who attributes to Livy auctibus augere, II. 8 ; litterae laureatae, II. 90 ; bella bellare, II. 202 ; desuetudo bellandi, II. 208. Lollianus Avitus, proc. of Africa, letter of Fr. to, recommending Montanus, I. 279\nLollius Urbicus, <i>praef. urbi</i>, tried the case of Volumnius, II. 181\nLonginus, a consular taken prisoner in Dacian war under Trajan, II. 21 f.\nLorium, in Etruria, 12\nmiles from Rome, where Pius had a villa, hilly road to, II. 121 ; M. visits, I. 173 ; letters of M. from, I. 195 ; II. 295 ; return to, from Alsium, II. 2, 7 ; Fronto goes to, II. 33\nLove, <i>see</i> Cupid Lucan, his <i>Pharsalia</i> criticised, II. 105\n<i>f.</i> Lucilius, the first great satirist of Rome, born 148 B.C., noted for technical terms, I. 5 ; called <i>gracilis</i>, II. 49\nLucilius, M., a tribune \" marked \" by Censor for high-handed conduct, I. 215\nLucilla, Domitia, mother of M., constantly alluded to as <i>domina</i>, I. 15, 29, 155, 173, 189, 193, 219, 247, etc. ; Greek letters of Fr. to, I. 125, 131, 146 ; mentioned in speech on Pius, I. 135 ; birthday at Naples, I. 145 ; her character, I. 149 ; chat with M., I. 183 ; to bring Gratia to Caieta, I. 193 ; hurts herself, I. 197 ; illness of, I. 247\nLucilla, Annia, daughter of M., I. 225 ; lodging with Matidia, I. 301 ; marriage to Lucius in",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0355-b0002-index-nl",
+      "page_number": 355,
+      "block_id": "p0355-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "Tasurcus, an inferior actor, contrasted with Roscius, II. 67\nTaurus range, <i>see</i> Balcia, II. 214<i>n</i>. Telamon, father of Ajax, words to his sons going out to the Trojan war (Ennius), II. 21\nTerence, extracts from (? Fronto's), I. 80<i>n</i>.; copied, I. 298; <i>see also</i> Ehrenthal, <i>Quaestiones Frontonianae</i>, pp. 36 f.; Klussmann, <i>Emendationes Frontonianae</i>, p. 78; Schwierczina, <i>Frontoniana</i>, p. 22 f.; and Hertz, <i>Renaissance und Rococo</i>, note 77; rem omnem dilapidare, I. 158; conviciis protelare, I. 62; ubique phaleris utendum, I. 106; summus=intimus, II. 220, 234; fac periculum, I. 286, 290\nTereus, a Thracian king, type of criminality, II. 65\nTeucer, arrow deflected by Apollo, I. 133\nThemistocles, F. asked by M. to befriend him in Asia, I. 235\nTheodorus, a rhetorician of Gadara, his ἐπιχειρήματα, I. 39; II. 101<i>n</i>.; II. 109<i>n</i>. Theophrastus (MS. Thucydides), Aristotle's successor, quotation as to lovers being blind, I. 109\nTheopompus, rhetorician and historian (<i>circa</i> 333 B.C.), reputed the most eloquent of the Greeks, I. 143\nThersites, II. 59\nThrasymachus, a sophist, entrapped by Socrates (Plato's <i>Republic</i> and <i>Phaedrus</i>), I. 103\nThucydides, the memorable letter of Nicias, II. 143; his fifty years war (I. 89 ff.), II. 197; <i>see also</i> under Theophrastus Thurselius, reading of m<sup>1</sup> Cod. Ambr. 62, I. 168\nTiber, canalised by an Etruscan (?), II. 111\nTiberius, his library at Rome in the Palatium, I. 179; the notorious, II. 139\nTibur (Tivoli), temperature at nightfall moderate, I. 143\nTigris, crossed by Trajan, II. 201; ferry dues on, fixed by Trajan, II. 215",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0355-b0003-index-nl",
+      "page_number": 355,
+      "block_id": "p0355-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Timocrates, mentioned as a philosopher, II. 50\nTiro, reviser of Ciceronian MSS., I. 167\nTitius, a poet, probably the Septimius Titius of Hor. <i>Ep.</i> I. 3, 9–14 (cp. <i>Od.</i> II. 6), I. 167\nTitianus, on the Frontonians, Intr. xli\nTrajan, delighted in actors, II. 9; war in Dacia, II. 121; hard drinker, II. 9; his general defeated by Parthians, II. 203; campaigns against Parthia, II. 205; knew his soldiers by name, <i>ibid.</i>; grudged his generals honours, II. 207; murder of Parthian King Parthamasiris at Rome, II. 213; provinces annexed by him surrendered by Hadrian, II. 207; ambitious of glory, II. 213; popularity in peace, II. 217; equally illustrious in peace and war, II. 215; mentioned in apocryphal letter, II. 315; fond of actors, II. 215\nTranquillus, not Suetonius, I. 307\nTrebanius, coin of Gens Trebania (<i>see</i> Eckhel, v. 326), II. 113\nTrinacria (Sicily), I. 92\nTullius, <i>see</i> Cicero Turbo, Marcius, <i>praef. praet.</i> under Hadrian, friend of Censorius, I. 257\nTusculum, Cato's birthplace, I. 43; sunny mornings at, I. 143\nTuscus (?), II. 110",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0355-b0005-index-nl",
+      "page_number": 355,
+      "block_id": "p0355-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "Ulpius Eurycles, curator of Ephesus, letter of M. to, II. 290\nUlpius, mentioned in a letter to Junius Maximus as friend of F., possibly Ulpius Marcellus, the jurist, II. 245\nUlysses, the “ labyrinth ” of, I. 93; eloquence of (Homer, <i>Il.</i> III. 112); II. 59; in Pacuvius (Gellius), II. 267\nUmbria, home of Victorinus, I. 215",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0358-b0004-index-nl",
+      "page_number": 358,
+      "block_id": "p0358-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "a cubito infirmus, F. I. 218 abludo† for MS. abluo, II. 100\nabs te (absque), F. I. 232; II. 130; II. 264 (Gellius); absque te, I. 232\naccusative of respect, quae conscius sim, F. II. 228 accipio=treat well, M. I. 216\nacclamatio (ἐπιφωνήματα M.), I. 208<i>n</i>. acentetus (Greek), II. 6\nacta cognitionum, II. 92\nactus, a holding of land, F. II. 112 ad=apud (Cod.), I. 180\nadaeque (Plaut.) F. II. 217 ad aliquem modum (iuvare), M. I. 140 adcensus† (MS.), F. I. 8\naddubito with dat., F. I. 56, with acc., F. I. 64\nadflixint (sacerdotal), I. 64\n<i>admurmuror</i>, dep., F. I. 118\nadorea, F. II. 20\nadparatus verborum, F. I. 288\n<i>adpiciscor</i>, F. I. 226\nadpropinquatio (Cicero), M. I. 246\nadquiesco, M. II. 18; M. 128, F. 228; <i>see also Exempla Elocutionum</i>, Mai, p. 336 ἁδρός, F. of style, I. 104\nadseveratio, F. I. 40\nadsiduus, F., a man of substance, II. 260; adsidue diei, I. 90, cp. I. 122\naerumna, F. II. 20, 40; of Hercules' labours, F. II. 100, 200\nagere satis pro, M. I. 202",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0358-b0005-index-nl",
+      "page_number": 358,
+      "block_id": "p0358-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "alcedonia, F. II. 6\nalienus mihi, F. I. 122\n<i>alipta</i>, M. I. 151\n<i>aliquo=aliquanto</i>, M. II. 32\naltercator (Quintilian only), F. II. 132\naltipendulus (? Novius), I. 182 amici=consilium, M. II. 96\n<i>amplificus</i>, F. I. 74\n<i>animans opicus</i>, M. I. 142\nanimadverto with acc., F. II. 210 annona=corn-supply, F. II. 216 <i>ἀντίδοσις</i>, of property, F. I. 276\nantiqui veteres, F. II. 92\nantiquius (<i>cp.</i> πρεσβύτερον), F. II. 114\nantiquitas (Sallust), II. 114\n<i>anucella†</i>, F. II. 90 anxius=laboured, F. I. 100\n<i>apopsis</i>, F. II. 6 <i>ἀποτίμησις</i>, F. I. 276\narcana amicitiae, I. 258\narena (harena)=amphitheatre, F. II. 216; arena or arenae, II. 253; <i>cp.</i> I. 160\narma, plural only, 255, 257, 261 ἁρμόζειν, F. II. 108 ἀρθριτικός, II. 252 ἀρτηρία, M. I. 184\nasa, Umbrian for ara, in law of Numa, <i>see</i> Gellius, iv. 3. 3, F. I. 44; Assa nutrix—dry nurse, 124\naspergor paululum pluviae (Cod), M. I. 174\nastus, I. 46; II. 143\n<i>Atellaniola</i>, F. I. 138\natque as used by Cato, M. I. 152; M. I. 76; F. I. 6\nattat (Cato), II. 44",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0362-b0002-index-nl",
+      "page_number": 362,
+      "block_id": "p0362-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "plural in <i>um</i> not <i>ium</i>, mensum (MS.), I. 158; Atheniensum (Cod. Vat. 137), I. 216; pare tum in speech Pro Ptolemaecensibus, <i>see</i> Charisius <i>Ars Gram.</i> I. 138\nGreek, Achilli, Alcibiadi, Euphrati, Herculi, Polycrati, Alixi, Socrati, but Achillis, II. 109\n<i>cp.</i> Parthamasiri, II. 215\ngerundive use: res laetundae, F. I. 130, usus communicandi artium, F. II. 244; fovendi infantum faucibus (?), F. II. 42\n<i>genum</i>, neut. F. I. 246\n<i>gibberosos</i>, only here figuratively, F. II. 70\nglaucus in Vergil, II. 264, 266 γλαυκῶπις, II. 267\nglisco, M. I. 142 γλωσσόκομον, (rejected by Phrynichus), M. II. 291\n<i>gnome</i> (or <i>gnoma</i>), I. 12, 14 γνώμη, I. 16, 54\nGraecia terra, M. I. 142\nGraeciensis (Gellius), II. 272\ngratia sententiae fiat, I. 304\n<i>gravatius</i>, F. I. 208\ngravedo, a cold, F. I. 194\ngravius magno pondere amo (<i>cp.</i> Cic. <i>De Officiis</i>, iii. 8), F. I. 172\ngustum, neut., F. II. 198",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0362-b0004-index-nl",
+      "page_number": 362,
+      "block_id": "p0362-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "hamatalis (Plautus), I. 6\nhastatus miles, added to extract from Sallust, II. 164<i>n.</i> hastula, II. 107\nhora decimam tangit (decimum in text is a misprint), F. I. 90\nhorae quid for qua hora, II. 96\nhordeum, no plur., II. 254<i>n.</i> <i>horribiliter</i>, \"awfully,\" M. I. 130\nHorti Maecenatiani, F. I. 122\nhumanitas (Ennius and Cicero), II. 189<i>n.</i>; I. 298; II. 188; humanissime, I. 296\nhumanitus, F. II. 152\nhyaenae (m² for leones Cod. Ambr. 349), II. 110; I. 133",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0362-b0007-index-nl",
+      "page_number": 362,
+      "block_id": "p0362-b0007",
+      "op": "set_text",
+      "replacement_tagged_text": "illatenus (Apuleius), M. II. 18\nimperandum, ad, for ordering, <i>i.e.</i>, being ordered, II. 54\nignominia, II. 181, 187\nimplicisco (noted in marg.), F. I. 222\nimpoene (Cato), II. 46\nimposivi (Cato), II. 44\nimpotentia, also plur., II. 255\nimpraesentiarum (colloquial), M. I. 184\n<i>impressio</i>, only here in this sense, F. I. 230\nincido with acc. (late), II. 310\nincitator (first used), F. II. 67\nincubare, \"to sit tight upon,\" I. 158; with acc., F. II. 210\nincuria, also in plur., II. 255\n<i>inconstantius</i>, M. I. 60\n<i>indecorius</i>, F. II. 38\ninduciae, sometimes sing., II. 259\n<i>industriosius</i>, F. I. 4\ninfamia, F. II. 180 f.\ninfercire verba (Cicero), I. 40\ninferiae, never sing., II. 259\ninfinitive with adj., obscurus involvere, etc., F. II. 48; dignus laudari, I. 108; historic, F. I. 56\ninfrequens a, F. I. 44; infrequens amicus, F. II. 230\ninguem, marg. Cod. Vat. 65, for inguen (perh. from Lucilius, <i>see</i> Klussmann, p. 78), I. 246\ninlibatus, M. I. 82, 196; II. 112\n<i>inluculasco</i>, F. II. 126\n<i>inornatius</i>, F. II. 144\n<i>inridentius</i>, false reading (Mai), Nab. p. 142\n<i>see</i> II. 58, §6\n<i>insupra</i> (?), Nepos? II. 174\ninsuper habere (Fronto first), F. I. 10; II. 210\nintenditus, error for intenditur, F. II. 8\n<i>intensius</i>, F. II. 10\ninterim, II. 184\n<i>internatium</i>, F. II. 174 (emendation) intro, legal expression, M. I. 154\nintroferre pedem (Marcus only), I. 130\n<i>invio</i>, adv., F. II. 54\n<i>invocatus</i>, subst. F. II. 50\nipsus, Cod. according to Brakman, F. I. 214 irascor† used passively with subj. in nom., M. I. 210",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0368-b0003-index-nl",
+      "page_number": 368,
+      "block_id": "p0368-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "accession, anniversary of P's. I. 227\nActa Senatus, I. 110\nactors, II. 8, 17, 67, 69, 105, 108, 216; mantles used by, I. 105; Hero and Leander, I. 222; mask of, II. 69; gestures of, II. 139; at Antioch, II. 149; sent for to Syria by Trajan and Lucius, II. 215. <i>See also</i> under stage affection, want of family, in Rome, II. 154; <i>cp.</i> II. 18\nadjournment in law cases, I, 159\nage of exemption from duties 55, II. 185\nalder, I. 89\nalimentary institutions, II. 99\nalliteration (<i>see also</i> Ehrenthal, <i>Frontonianae Quaest.</i> pp. 35ff and Brock, <i>Studies in Fronto</i>, 144–146); barbarism and bleating, F. I. 136; bleating and fleeting, M. I. 151; acidos acinos, passas puberes, M. I. 177; aerumnae adoreae, terrores triumphi, F. II. 20; cadendo caedendo, F. II. 26; cycnum coges cantione cornicum, F. II. 46; amburens in aheno, F. II. 90; amor iugis et iucundus, F. I. 86; peragrare pervenire, F. II. 188; verbi vitium, F. II. 255; impenso et propenso, F. I. 110; neque pensum neque mensum, F. II. 224; intentum et infestum et instructum, II. 204; profectus provectus, I. 151; allit. of <i>s</i>, II. 120, ll. 9, 10; of <i>p</i>, I. 50, line 5; of l, I. 118; of <i>v</i>, II. 236; fortia facinora fecimus, M. I. 178; puri perpetui, grati gratuiti, F. I. 86; lacerati lacessiti, F. I. 102; funduntur fugantur, M. I. 94 F. II. 136; opimus optimus, F. II.",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0368-b0004-index-nl",
+      "page_number": 368,
+      "block_id": "p0368-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "8; vis verbi ac venustas, F. I. 6; dedicavi despondi delegavi, M. I. 153; odoris roboris, F. I. 89; παρίοντες παραρρέοντες, F. I. 22; πολλὰ πολλάκις παρὰ πλείστων πεμπόμενα οὐ προσήκατο, F. I. 272; also from Laberius, I. 166; Plautus, II. 6, 24, Caecilius, I. 142, Pacuvius, II. 266, Ennius, I. 76; aspirationibus rationibus, F. II. 28; tubae tibiarum, F. I. 52; impudens impudica, F. <i>ibid.</i>; pensis parem propositis, II. 204; te tutum intus in tranquillo sinu tutatur, F. I. 36\nalumni Variani, II. 98\namanuensis, II. 73\namber, rubbing of, II. 105\nambition, the last infirmity of noble mind, II. 62\nanagnostes, I. 223; II. 5<i>n.</i> anger, I. 259\nanalogy, Caesar's books on, II. 29, 256\nannihilation at death, II. 229\nannuity, II. 99\nantithesis, Sallust, II. 158. For Fronto's antitheses <i>see</i> Schwierczina, <i>Frontoniana</i>, p. 16<i>n.</i> ants, I. 49\napoplexy, II. 83\nappeal, right of (poet. in Gellius), II. 257\narchaism, II. 77, 79; Hadrian's spurious, II. 139\nArgonauts, II. 106\narguing pro and con, Marcus objects to, I. 217f.\nargumentum ad hominem, I. 173\narmour of inferior make, II. 149\narrows of Parthians, II. 205\narts, superficial knowledge of, I. 3; noble, II. 183, 191, 224, 243, 244, 245; works of art by various artists, II. 49; I. 135",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0371-b0002-index-nl",
+      "page_number": 371,
+      "block_id": "p0371-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "the most honoured place in F.'s eyes, I. 281; cannot, like a kingdom, be passed on, II. 141; the most eloquent speech of all, II. 31; tragedies useful in, I. 107; difference of style in forensic and other speeches, I. 41; various styles of, I. 103; oratory a help to verse writing, I. 107; oratorical insincerities, I. 101; use of maxims in, I. 101; <i>moderatio</i> of oratory compared to <i>facilitas</i>(?) of history, II. 158; kissing connected with oratory, II. 239; a letter called an \"oratio,\" II. 98; eloquence and philosophy, I. 288, II. 55 f., 75, 79 (dialectics), 83, philosophy supplies the thoughts and eloquence clothes them, II. 39, 71, 79; the <i>nova elocutio</i>, II. 81\nFigures of speech (σχήματα), II. 40, 77, 86, 159; required to qualify and soften down thoughts, II. 79; epanaphora, II. 40, 86; paraleipsis, II. 41, 77; paronomasia, II. 158\nemancipation of slaves in the arena, II. 119\nEmperors, attendance on, I. 87; decisions of, I. 157; penalty of position, I. 297; purple cloak of, II. 65; attend to wishes and comfort of the people, II. 65, 216\nempires before Rome, II. 201<i>n.</i>; her empire won by disaster as well as success, II. 26\nentrails, inspection of, II. 241\nenvy, among M.'s entourage, I. 73, II. 229; of the living, II. 205; Trajan's envy of his generals, II. 207\nepanaphora (Cicero), II. 159\nepigram, I. 41, II. 90\nerotics, I. 5, 27\nexercise, II. 41\nextracts from writers, I. 14, 16, 81, 139; Ennius, I. 303; Gracchus (?) I. 81; Lucretius, I. 303; Caelius, I. 19; Cicero, I. 80<i>n.</i>, II. 157; Cicero annotated, I. 309: Sallust, I. 80<i>n.</i>; Vergil, <i>ibid.</i>; Terence, I. 80<i>n.</i>; Novius, M. I. 139; Scipio's speeches, M. I. 139\neyes, harmonizing, II. 109",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0371-b0004-index-nl",
+      "page_number": 371,
+      "block_id": "p0371-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "fable of day and night, II. 3; of vine and holm-oak, II. 85\nFalcidian law, II. 94<i>n.</i> Falernian wine, II. 7, 51\nfallacies, II. 67\nfame, love of, II. 62\nfarces, I. 107\nfasting as a cure, I. 235, II. 85\nfatalism, II. 309\nFates, I. 137, II. 223; as spinners, II. 225\nfighting with beasts in arena, I. 119, 211\nfigures (σχήματα, schemata, <i>q.v.</i>), II. 87\nfines, law as to, II. 125\nfir tree, I. 49, 89\nfish, strength of, in their tails, II. 23\nfishing, II. 9\nflattery, I. 137\nflower market, I. 64\nflower that turns to sun, I. 29\nflute players, II. 9, 17\nfly, pertinacity of, I. 25\nforehead, touching, as sign of amity, II. 239\nforgiveness, <i>see</i> pardon Fortune, I. 169; temples to, I. 89; of Antium, Praeneste and of all sorts and kinds, II. 105; fortune, I. 69; things in power of, not to be valued, II. 61; pinguis fortuna, II. 26\nforum, II. 42, 125, 153; of Trajan, II. 305\nfox, II. 6\nfriends, promoting unity among, I. 73; true friendship, I. 257, 259, II. 76; a sharing of joys and sorrows, II. 93\nfrogs in Alsian marshes, II. 5; as swimmers, II. 67\nfullness does not admit of comparison, II. 182\nfuneral, a public, for Matidia, II. 97\nfury's scourge, II. 105",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0372-b0002-index-nl",
+      "page_number": 372,
+      "block_id": "p0372-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "gargling, I. 180\nGardens of Maecenas, I. 125; Fronto's, I. 299\ngenerosity, I. 297\ngeometers, I. 135\ngifts, exchange of, I. 279\nglory, love of, II. 62\nGods everywhere, I. 53, we must have faith in, I. 247; of dreams, mysteries and oracles, I. 51; of the roads and seas, I. 51\ngolden age, the, I. 47\ngong (<i>discus</i>), for dinner, I. 183\ngoodness, II. 183\ngnome (γνώμη), <i>see</i> maxim Graecianized soldiers, II. 307\ngrammarian, friend of F. II. 281; unnamed, II. 275\ngrapes, Marsian or Massic, of Gauran mount, of Signia, I. 177; eaten by babies, II. 173\nGreek, Marcus' writing in, I. 19; Fronto, I. 128; Greek letters, I. 20, 130, 146, 160, 264, 268, 286\ngreeting (<i>salutem</i>), II. 239, and of course <i>passim</i> grove on Capitol, I. 51; sacred groves, II. 87\nguild of Bacchus at Smyrna, II. 295\ngutter, children of, II. 94\ngymnasium, I. 23, 76",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0372-b0004-index-nl",
+      "page_number": 372,
+      "block_id": "p0372-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "halcyon, II. 7\nhair plucked from their bodies by soldiers, II. 149\nhand-shaking, II. 239\nharpers on one note, II. 107\nhealing, gods of, I. 51\nheap-fallacy, II. 67\nheat, suspended, I. 13\nhendecasyllable by Marcus, I. 118\nhexameters by M. I. 125, 129\nHernican word, I. 175\nHero and Leander, I. 223\nherring-roe, I. 182\nhistory, Marcus writing, I. 1; historians' lies last, II. 201; how to be written, II. 142\nholidays at Alsium, II. 3\nholm-oak, II. 81\nhonour (<i>fides</i>) the first consideration, I. 71",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0372-b0006-index-nl",
+      "page_number": 372,
+      "block_id": "p0372-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "horn-dilemma, II. 67\nhorses, neighing of, decided Persian empire, II. 141\nhorti Maecenatiani, I. 122; F.'s horti and villas, I. 177, 213, 299, II. 87, 193\nhot springs and grottoes of Baiae, I. 87\nhyenas, I. 133: m² Cod. for lions, II. 111\nhunting in vivarium, I. 173; boars, I. 179",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0372-b0008-index-nl",
+      "page_number": 372,
+      "block_id": "p0372-b0008",
+      "op": "set_text",
+      "replacement_tagged_text": "Ionian Sea, I. 34\nimmortality, no consolation, II. 227; doubtful, II. 229\nmperator, when Marcus first given the title, I. 81\nincest attributed to Christians, II. 283\ninfamy and ignominy, II. 181, 187\ninformer's brand, II. 7, 181\ninjuries to be passed over, I. 69, II. 215\ninsincerity, Homer's testimony against, I. 149; Marcus dislikes conventional insincerities, I. 101\nirony of Socrates, I. 103\nItalian origins, Cato's, II. 201",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0372-b0014-index-nl",
+      "page_number": 372,
+      "block_id": "p0372-b0014",
+      "op": "set_text",
+      "replacement_tagged_text": "labyrinth of Ulysses, I. 93\nlast infirmity of noble mind, II. 63\nlaughter, I. 151; hiding the lips in <i>ibid.</i> Lares and Penates, II. 228",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0377-b0003-index-nl",
+      "page_number": 377,
+      "block_id": "p0377-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "synonyms, II. 76, 82; <i>see also</i> Schwierczina, <i>Frontoniana,</i> p. 151 ff.; and Brock, <i>Studies in F.</i> p. 110 f.; method from, II. 109; collecting, II. 77; several for meaning \" ask,\" I. 208; ἑπόμενα καὶ παρακολουθοῦντα, I. 38; Fronto has 125, Marcus 19; <i>cp.</i> in English, traps and snares, wrath and indignation, leaps and bounds, shape and form, many a time and oft, tied and bound, aches and pains, null and void, lamentation and mourning and woe",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0377-b0005-index-nl",
+      "page_number": 377,
+      "block_id": "p0377-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "tautology, paratis . . . parabat, I. 56; tutum tutatur, I. 36\ntax farming in Africa, I. 233\ntears of dissemblers, II. 17\ntechnical language of the arts, I. 5\nTenedos, axe of, I. 18\ntestimonials to friends, I. 285, and <i>see</i> Fr.'s various commendatory letters under Fronto theatre, dislike of, by M. I. 139, 141; M. reads in, I. 207; seats in, I. 275; saffron water in, II. 65\nthemes (materia, <i>q.v.</i>), I. 19; 209, 210\nthunderbolt, II. 69, 135; Jove the thunderer, II. 68, 71\nThyestean banquets of Christians, II. 284<i>n.</i> thyme of Hymettus, I. 305\nTiber canalised, II. 111\ntown-hall banquets, I. 271\ntrees, that can be lopped, I. 49; consecrated, II. 87; catachanna, I. 140; II. 103; their growth (oak, fir, alder, cedar, pine, box, myrtle, etc.), I. 89 ff.; \" happy \" trees, II. 181; tree twisters, I. 71\ntribune, action of, I. 215; tribunitia potestas, I. 221<i>n.</i> trireme, I. 11\ntropes, II. 87\ntruth, M. taught to tell the, I. 17\ntyrant, Fronto on, II. 285\nTyrrhenian Sea, I. 34",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0377-b0009-index-nl",
+      "page_number": 377,
+      "block_id": "p0377-b0009",
+      "op": "set_text",
+      "replacement_tagged_text": "verse, of use in oratory (especially tragic verse, I. 107\nverses in Fronto, <i>see</i> Ehrenthal, <i>Quaest. Frontonianae</i> facti causa latet factum spectatur ᴗ – ᴗ, II. 215\nsponte dei iuvisse volunt et dignum ope – – II. 32\nmodulatae | Vocis amatores primas audisse feruntur | aves, II. 72\ncuius spes opesque omnes in vobis solis sunt sitae, I. 298 ut quisque amore quempiam deperit, eius etiam naevolos saviatur, II. 42\nager neglectus fructus uberes ferret, I. 46\ntrepidant et pavent, fugam frustra meditantur, II. 74\ntantum profundi patiar, ne luna occidat ventus lucernam ne interimat, ne quid <i>tibi</i> e frigore impliciscat, ne fluctus (ne) vadus, ne piscis aliqua noxsit – ᴗ – ᴗ – I. 222\nneve motus venti cuncta funditus percellerent, II. 15\nsalvu' sator <i>sit</i>, salva si(e)nt sata, salva seges sit, II. 120\nAtticis propinque thymum serpyllumque Hymettium, I. 304\nverses by Fronto, II. 106, a line added to Lucan, and perhaps 2\nGreek elegiacs? I. 94 on verse in prose <i>see</i> Brock, <i>Studies in Fronto,</i> 124\nVerus, pun on name, I. 62\nVestal virgins, disqualification for, II. 73",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0380-b0053-cells",
+      "page_number": 380,
+      "block_id": "p0380-b0053",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 31 (46), M.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "85",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\" 230",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(120)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0003-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0003",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 32 (47), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "85",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "I. 230",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(126)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0004-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0004",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes v. 33 (48), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "85",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 232",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(122)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0005-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0005",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 34 (49), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 232",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(123)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0006-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0006",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 35 (50) M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 234",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(124)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0009-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0009",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 38 (53), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 240",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(128)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0010-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0010",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad. M. Caes v. 39 (54) M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 240",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(129)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0011-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0011",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 40 (55), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 240",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(130)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0012-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0012",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad. M. Caes. v. 41 (56), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 242",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(131)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0013-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0013",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad. M. Caes. v. 42 (57), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 244",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(132)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0014-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0014",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad. M. Caes. v. 43 (58), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "89",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 244",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(133)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0015-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0015",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 44 (59), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "89",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 246",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(134)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0016-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0016",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 45 (60), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 246",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(135)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0017-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0017",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 46 (61), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 248",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(136)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0018-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0018",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 47 (62), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 248",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(137)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0019-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0019",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 48 (63), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 248",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(138)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0020-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0020",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 49 (64), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 248",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(139)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0021-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0021",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 50 (65), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 224",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(113)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0022-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0022",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 51 (66), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 226",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(114)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0023-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0023",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 52 (67), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 250",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(140)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0024-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0024",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 53 (68), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 250",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(141)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0025-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0025",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 54 (69), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 252",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(142)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0026-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0026",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 55 (70), M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 252",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(143)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0027-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0027",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad M. Caes. v. 56 (71), F. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "92",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 252",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(144)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0028-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0028",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad. M. Caes. v. 57 (72) M. ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "92",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 252",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(145)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0031-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0031",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. i. 1, M. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "II. 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(173)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0032-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0032",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. i. 2, F. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(174)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0033-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0033",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. i. 3, F. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "101",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 118",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(191)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0034-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0034",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. i. 4, M. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "101",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 120",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(192)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0035-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0035",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": " Ad Antoninum Imp. i. 5, F. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 122",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(193)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0041-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0041",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. ii. 1, M. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "I. 300",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(161)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0042-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0042",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. ii. 2, F. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "105",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 302",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(162)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0044-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0044",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. ii. 4, M. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "106",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 156",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(202)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0045-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0045",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. ii. 5, F. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "107",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 156",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(203)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0047-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0047",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. ii. 7, M. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "111",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "II. 218",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(217)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0381-b0049-cells",
+      "page_number": 381,
+      "block_id": "p0381-b0049",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ad Antoninum Imp. ii. 9, F. ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "112",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",, 218",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(218)",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-p0383-b0003-split",
+      "page_number": 383,
+      "block_id": "p0383-b0003",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos ii. 3, F. ... ... ... | 191 | I. 308 | (167)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos ii. 3, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "191",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "I. 308",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(167)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos ii. 4, F. ... ... ... | 191 | „ 282 | (153)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos ii. 4, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "191",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 282",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(153)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos ii. 5, F.=ad Pium 7 ... | 168 | „ 258 | (147)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos ii. 5, F.=ad Pium 7 ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "168",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 258",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(147)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos, ii. 6, F. ... ...... | 191 | II. 174 | (208)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos, ii. 6, F. ... ......",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "191",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "II. 174",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(208)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos, ii. 7, F. ... ... ... | 192 | „ 176 | (209)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos, ii. 7, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "192",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 176",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(209)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos, ii. 8, F. ... ... ... | 199 | „ 188 | (210)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos, ii. 8, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "199",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 188",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(210)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos, ii. 9, F. (Index only) | 189 | II. 190<i>n</i> | (210†)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos, ii. 9, F. (Index only)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "189",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "II. 190<i>n</i>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(210†)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos, ii. 10, F. (Index only) | 189 | I. 292<i>n</i> | (158†)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos, ii. 10, F. (Index only)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "189",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "I. 292<i>n</i>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(158†)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Ad Amicos, ii. 11, F. ... ... ... | 200 | I. 292 | (158)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Ad Amicos, ii. 11, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "200",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "I. 292",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(158)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Principia Historiae (letter ad Marcum) F. | 202 | II. 196 | (215)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Principia Historiae (letter ad Marcum) F.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "202",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "II. 196",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(215)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Principia Historiae (letter ad Marcum) F. | 202 | „ (198) | (216)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Principia Historiae (letter ad Marcum) F.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "202",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ (198)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(216)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Laudes Fumi et Pulve s, F. ... | 211 | I. 38 | (9)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Laudes Fumi et Pulve s, F. ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "211",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "I. 38",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(9)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Laudes Neglegentiae, F ... ... | 214 | „ 44 | (10)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Laudes Neglegentiae, F ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "214",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 44",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(10)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Bello Parthico, F. ... ... ... | 217 | „ 20 | (172)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Bello Parthico, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "217",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 20",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(172)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Feriis Alsiensibus, 1, M.... ... | 223 | II. 2 | (168)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Feriis Alsiensibus, 1, M.... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "223",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "II. 2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(168)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Feriis Alsiensibus, 2, F. ... ... | 223 | „ 2 | (169)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Feriis Alsiensibus, 2, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "223",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(169)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Feriis Alsiensibus, 3, F. ... ... | 224 | „ 4 | (170)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Feriis Alsiensibus, 3, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "224",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(170)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Feriis Alsiensibus, 4, M.... ... | 230 | „ 18 | (171)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Feriis Alsiensibus, 4, M.... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "230",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(171)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Nepote Amiss, 1, M. ... ... | 231 | „ 220 | (220)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Nepote Amiss, 1, M. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "231",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 220",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(220)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "De Nepote Amiss, 2, F. ... ... | 232 | „ 222 | (221)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "De Nepote Amiss, 2, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "232",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 222",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(221)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Arion, F. ... ... ... ... | 237 | I. 54 | (15)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Arion, F. ... ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "237",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "I. 54",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(15)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epistulae Graecae, 1, F. ... ... | 239 | „ 130 | (41)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epistulae Graecae, 1, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "239",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 130",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(41)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epistulae Graecae, 2, F. ... ... | 242 | „ 146 | (47)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epistulae Graecae, 2, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "242",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 146",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(47)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epistulae Graecae, 3, F. ... ... | 243 | „ 168 | (55)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epistulae Graecae, 3, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "243",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 168",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(55)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epistulae Graecae, 4, Appian ... | 244 | „ 264 | (150)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epistulae Graecae, 4, Appian ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "244",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 264",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(150)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epistulae Graecae, 5, F. ... ... | 246 | „ 268 | (151)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epistulae Graecae, 5, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "246",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 268",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(151)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epist. Graecae (Latin), 6, M. ... | 252 | „ 18 | (4)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epist. Graecae (Latin), 6, M. ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "252",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(4)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epist. Graecae (Latin), 7, M. ... | 253 | „ 30 | (6)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epist. Graecae (Latin), 7, M. ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "253",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 30",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(6)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Epist. Graecae, 8, F. ... ... ... | 255 | „ 20 | (5)",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Epist. Graecae, 8, F. ... ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "255",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "„ 20",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "(5)",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "tagged_text": "Pro Carthaginiensibus, F. ... ... | 260 | II. 280 | —",
+          "alignment": "left",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Pro Carthaginiensibus, F. ... ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "260",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "II. 280",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "—",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    }
+  ]
+}

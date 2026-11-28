@@ -1,0 +1,21 @@
+[book]
+book_id = "fronto-correspondence-vol1-1919"
+title = "The Correspondence of Marcus Cornelius Fronto, Vol. 1"
+author_or_editor = "Marcus Cornelius Fronto; C. R. Haines (ed. & tr.)"
+authors = ["Marcus Cornelius Fronto", "C. R. Haines (ed. & tr.)"]
+publication_year = 1919
+subtitle = ""
+imprint = "London: William Heinemann; New York: G. P. Putnam's Sons, 1919"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "correspondenceof01fronuoft"
+source_pdf = "sources/correspondenceof01fronuoft/correspondenceof01fronuoft.originals.pdf"
+source_pdf_sha256 = "6b29d5624f7af7ebdbb6af8fb945190de71ac9e3e9da05f85e0e65ed51d060b4"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

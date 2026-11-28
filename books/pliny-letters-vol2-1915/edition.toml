@@ -1,0 +1,106 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "William Heinemann / G. P. Putnam's Sons"  # title leaf (scan leaf 9): "LONDON : WILLIAM HEINEMANN / NEW YORK : G. P. PUTNAM'S SONS / MCMXXVII" ; imprint leaf (scan leaf 10): "First printed 1915. / Reprinted 1924, 1927. / Printed in Great Britain." ; colophon (scan leaf 452): "PRINTED IN GREAT BRITAIN BY RICHARD CLAY & SONS, LIMITED, BUNGAY, SUFFOLK."
+translators = ["William Melmoth", "W. M. L. Hutchinson"]
+
+[default_sender]
+name = "Pliny the Younger"
+source = "title leaf (scan leaf 9): \"PLINY / LETTERS\"; Books VII–IX letters addressed \"To <Recipient>\" omit printed sender, while Book X alternates between Pliny (\"To the Emperor Trajan\") and Trajan (\"Trajan to Pliny\" / \"The Emperor Trajan to Pliny\")."
+
+[about]
+paragraphs = [
+  "Volume II of the Loeb Classical Library edition of Pliny the Younger's Letters (Books VII–X), translated by William Melmoth (1746) and revised by Winifred Margaret Lambart Hutchinson (1915), spans Pliny's late senatorial correspondence in Rome and his celebrated official dispatches as imperial governor of Bithynia and Pontus to the Emperor Trajan (Book X, c. A.D. 109–113), including Trajan's replies on municipal finance, building projects, civic privileges, and the treatment of Christians.",
+  "This volume (first printed 1915; 1927 impression on scan leaves 9–10) contains Book VII (scan leaf 13), Book VIII (scan leaf 103), Book IX (scan leaf 187), Book X (scan leaf 285), a Biographical Index of notable persons addressed or mentioned by Pliny (scan leaves 447–452), and an Index Siglorum of manuscript witnesses and early printed editions (scan leaf 452). This Paper Lanterns edition preserves Melmoth and Hutchinson's English translation, historical footnotes, small-caps headings, and epistolary layouts verbatim from the 400 PPI continuous-tone scans."
+]
+
+[[correspondents]]
+name = "Pliny the Younger"
+printed = ["Pliny", "PLINY", "C. Plinius", "To Pliny"]
+
+[[correspondents]]
+name = "Trajan"
+printed = ["Trajan", "TRAJAN", "Emperor Trajan", "The Emperor Trajan", "To the Emperor Trajan", "Trajan to Pliny", "The Emperor Trajan to Pliny"]
+
+[[correspondents]]
+name = "Publius Cornelius Tacitus"
+printed = ["Tacitus", "TACITUS", "To Tacitus", "Cornelius Tacitus"]
+
+[[correspondents]]
+name = "Calpurnius Fabatus"
+printed = ["Fabatus", "FABATUS", "To Fabatus", "Calpurnius Fabatus"]
+
+[[correspondents]]
+name = "Calpurnia"
+printed = ["Calpurnia", "CALPURNIA", "To Calpurnia"]
+
+[[correspondents]]
+name = "Calpurnia Hispulla"
+printed = ["Hispulla", "HISPULLA", "To Hispulla", "Calpurnia Hispulla"]
+
+[[correspondents]]
+name = "Gaius Suetonius Tranquillus"
+printed = ["Suetonius", "SUETONIUS", "To Suetonius", "Suetonius Tranquillus"]
+
+[[correspondents]]
+name = "Gaius Septicius Clarus"
+printed = ["Septicius", "SEPTICIUS", "To Septicius", "Septicius Clarus"]
+
+[[correspondents]]
+name = "Voconius Romanus"
+printed = ["Romanus", "ROMANUS", "To Romanus", "Voconius Romanus"]
+
+[[correspondents]]
+name = "Gaius Julius Cornutus Tertullus"
+printed = ["Cornutus", "CORNUTUS", "To Cornutus", "Cornutus Tertullus"]
+
+[[people]]
+name = "Pliny the Younger"
+dates = "A.D. 61/62–c. 113"
+bio = "Gaius Plinius Caecilius Secundus, Roman lawyer, author, consul (A.D. 100), and imperial legate of Bithynia and Pontus under Trajan, whose ten books of Letters are a primary monument of Silver Age Latin prose and Roman provincial administration."
+wikipedia = "https://en.wikipedia.org/wiki/Pliny_the_Younger"
+wikisource = "https://en.wikisource.org/wiki/Author:Pliny_the_Younger"
+
+[[people]]
+name = "Trajan"
+dates = "A.D. 53–117"
+bio = "Marcus Ulpius Traianus, Roman Emperor (r. A.D. 98–117) and Pliny's direct correspondent throughout Book X, whose concise rescripts reply to Pliny's administrative, legal, and civic inquiries from Bithynia and Pontus."
+wikipedia = "https://en.wikipedia.org/wiki/Trajan"
+
+[[people]]
+name = "William Melmoth"
+dates = "1710–1799"
+bio = "English man of letters and translator whose graceful 1746 English rendering of Pliny's Letters remained the standard classic revised by W. M. L. Hutchinson for the Loeb Classical Library."
+wikipedia = "https://en.wikipedia.org/wiki/William_Melmoth_(1710%E2%80%931799)"
+
+[[people]]
+name = "Winifred Margaret Lambart Hutchinson"
+dates = "1868–1937"
+bio = "British classical scholar and author (Newnham College, Cambridge) who revised Melmoth's translation and supplied the historical notes, Biographical Index, and Index Siglorum for the 1915 Loeb Classical Library edition."
+
+[[people]]
+name = "Publius Cornelius Tacitus"
+dates = "c. A.D. 56–c. 120"
+bio = "Roman historian and senator, close friend and literary correspondent of Pliny (addressed in Book VII. 20, 33; Book VIII. 7; Book IX. 10, 14)."
+wikipedia = "https://en.wikipedia.org/wiki/Tacitus"
+
+[[people]]
+name = "Calpurnia"
+dates = "fl. c. A.D. 100–113"
+bio = "Pliny's third wife, granddaughter of Calpurnius Fabatus of Comum, to whom Pliny wrote affectionate letters in Books VI–VII and who accompanied him to Bithynia (Book X. 120–121)."
+wikipedia = "https://en.wikipedia.org/wiki/Calpurnia_(wife_of_Pliny)"
+
+[[people]]
+name = "Gaius Suetonius Tranquillus"
+dates = "c. A.D. 69–c. 122"
+bio = "Roman biographer and antiquarian (author of De Vita Caesarum), protégé and correspondent of Pliny (Book IX. 34; recommended to Trajan in Book X. 94)."
+wikipedia = "https://en.wikipedia.org/wiki/Suetonius"
+
+[[links]]
+label = "Pliny the Younger on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Pliny_the_Younger"
+
+[[links]]
+label = "Pliny's Letters Vol. II at Internet Archive"
+url = "https://archive.org/details/letterswithengli02plinuoft"
