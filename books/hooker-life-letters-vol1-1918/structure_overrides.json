@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "hooker-life-letters-vol1-1918",
+  "notes": "Phase-4 Plane-2 overrides: keep p.19 Errata slip in Frontmatter and open Ch. I cleanly at p.21; demote 2 false-promoted inline blockquotes; pin correspondents for letter-0057 (Hooker->Henslow), letter-0086 (Frances Harriet Hooker->Harvey), letter-0087 (Lord Lindley->Hyacinth Symonds Hooker), and letter-0124 (Henslow->Joseph Dalton Hooker).",
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "Frontmatter",
+      "title_tagged": "Frontmatter",
+      "start_anchor": {
+        "page_number": 1,
+        "block_id": "p0001-b0001",
+        "bbox_y0": 457.0,
+        "anchor_text_prefix": "EN·LA·ROSE·JE FLEURIS",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 19,
+        "block_id": "p0019-b0008",
+        "bbox_y0": 662.0,
+        "anchor_text_prefix": "Life of Sir J. Hooker. Vol. I.",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER I EARLY DAYS",
+      "title_tagged": "CHAPTER I EARLY DAYS",
+      "start_anchor": {
+        "page_number": 21,
+        "block_id": "p0021-b0001",
+        "bbox_y0": 210.0,
+        "anchor_text_prefix": "LIFE OF\nSIR JOSEPH DALTON HOOKER",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 56,
+        "block_id": "p0056-b0004",
+        "bbox_y0": 245.0,
+        "anchor_text_prefix": "The most interesting process was the converting the globe of gla",
+        "source": "human"
+      }
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 46,
+      "block_id": "p0046-b0005",
+      "bbox_y0": 490.0,
+      "anchor_text_prefix": "Your account of the country fills me with an ardent desire to go",
+      "source": "human"
+    },
+    {
+      "page_number": 48,
+      "block_id": "p0048-b0005",
+      "bbox_y0": 940.0,
+      "anchor_text_prefix": "You remind me of the times when we used to sit in the study (whe",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 419,
+        "block_id": "p0419-b0004",
+        "bbox_y0": 193.0,
+        "anchor_text_prefix": "Many thanks for the perusal of the enclosed, which I like very m",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Joseph Dalton Hooker",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Stevens Henslow",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 458,
+        "block_id": "p0458-b0008",
+        "bbox_y0": 928.0,
+        "anchor_text_prefix": "Now do, Mr. Brown, join your faithful friends the Joneses on thi",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Frances Harriet Hooker",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Harvey",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1858"
+    },
+    {
+      "anchor": {
+        "page_number": 460,
+        "block_id": "p0460-b0008",
+        "bbox_y0": 845.0,
+        "anchor_text_prefix": "The Lodge, East Carleton, near Norwich : June 19, 1912.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Lord Lindley",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Hyacinth Symonds Hooker",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1912-06-19"
+    },
+    {
+      "anchor": {
+        "page_number": 538,
+        "block_id": "p0538-b0007",
+        "bbox_y0": 730.0,
+        "anchor_text_prefix": "7 Downing Terrace, Cambridge: May 10, 1860.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Stevens Henslow",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Joseph Dalton Hooker",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1860-05-10"
+    }
+  ]
+}

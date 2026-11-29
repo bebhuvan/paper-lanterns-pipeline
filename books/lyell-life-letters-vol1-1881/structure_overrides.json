@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "lyell-life-letters-vol1-1881",
+  "notes": "Phase-4 Plane-2 boundary, sender, and To His Sister / To His Mother disambiguation overrides verified against scans.",
+  "forbid_unit_splits": [
+    {
+      "page_number": 373,
+      "block_id": "p0373-b0004",
+      "bbox_y0": 877.0,
+      "anchor_text_prefix": "2 Raymond Buildings, Gray's Inn: November 5, 1831.—After a good",
+      "source": "human"
+    },
+    {
+      "page_number": 381,
+      "block_id": "p0381-b0004",
+      "bbox_y0": 804.0,
+      "anchor_text_prefix": "Jermyns: 8 December 24, 1831.—I found them here all quite well y",
+      "source": "human"
+    },
+    {
+      "page_number": 393,
+      "block_id": "p0393-b0004",
+      "bbox_y0": 833.0,
+      "anchor_text_prefix": "February 10, 1832.—I am just returned from the Murchisons. My fa",
+      "source": "human"
+    },
+    {
+      "page_number": 413,
+      "block_id": "p0413-b0005",
+      "bbox_y0": 140.0,
+      "anchor_text_prefix": "Bonn: July 3, 1832.",
+      "source": "human"
+    },
+    {
+      "page_number": 439,
+      "block_id": "p0439-b0003",
+      "bbox_y0": 295.0,
+      "anchor_text_prefix": "Lund: June 5.—My dearest Mary, the best way I can comfort myself",
+      "source": "human"
+    },
+    {
+      "page_number": 445,
+      "block_id": "p0445-b0003",
+      "bbox_y0": 480.0,
+      "anchor_text_prefix": "Karlshamn: June 10, 1834—I mentioned the Trollesten in my last.",
+      "source": "human"
+    },
+    {
+      "page_number": 453,
+      "block_id": "p0453-b0003",
+      "bbox_y0": 304.0,
+      "anchor_text_prefix": "Stockholm: June 22, 1834.—Stron, the Keeper of Woods and Forests",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 213,
+        "block_id": "p0213-b0002",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "To His Mother.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Frances Lyell (His Mother)",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1828-06-11"
+    },
+    {
+      "anchor": {
+        "page_number": 286,
+        "block_id": "p0286-b0006",
+        "bbox_y0": 775.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Eleanor Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 291,
+        "block_id": "p0291-b0006",
+        "bbox_y0": 408.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Eleanor Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 299,
+        "block_id": "p0299-b0006",
+        "bbox_y0": 578.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Marianne Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 302,
+        "block_id": "p0302-b0002",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Caroline Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 304,
+        "block_id": "p0304-b0007",
+        "bbox_y0": 345.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Fanny Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 341,
+        "block_id": "p0341-b0006",
+        "bbox_y0": 825.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Marianne Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 343,
+        "block_id": "p0343-b0008",
+        "bbox_y0": 733.0,
+        "anchor_text_prefix": "Rotterdam: August 4, 1831.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Miss Horner",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 354,
+        "block_id": "p0354-b0007",
+        "bbox_y0": 352.0,
+        "anchor_text_prefix": "To Miss Horner.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Miss Horner",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 363,
+        "block_id": "p0363-b0004",
+        "bbox_y0": 632.0,
+        "anchor_text_prefix": "JOURNAL.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Miss Horner",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 392,
+        "block_id": "p0392-b0007",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "JOURNAL.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Miss Horner",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 413,
+        "block_id": "p0413-b0004",
+        "bbox_y0": 95.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Maria Lyell",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1832-07-03"
+    },
+    {
+      "anchor": {
+        "page_number": 413,
+        "block_id": "p0413-b0010",
+        "bbox_y0": 718.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Eleanor Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 416,
+        "block_id": "p0416-b0005",
+        "bbox_y0": 310.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Fanny Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 421,
+        "block_id": "p0421-b0005",
+        "bbox_y0": 840.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Marianne Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 431,
+        "block_id": "p0431-b0006",
+        "bbox_y0": 528.0,
+        "anchor_text_prefix": "To His Wife.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "His Wife",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 449,
+        "block_id": "p0449-b0006",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "JOURNAL.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "His Wife",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 494,
+        "block_id": "p0494-b0010",
+        "bbox_y0": 667.0,
+        "anchor_text_prefix": "To G. Mantell, Esq.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "G. Mantell, Esq.",
+          "kind": "person"
+        }
+      ]
+    }
+  ]
+}

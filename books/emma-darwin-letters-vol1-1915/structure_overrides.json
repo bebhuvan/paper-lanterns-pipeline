@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "emma-darwin-letters-vol1-1915",
+  "notes": "Phase-4 Plane-2 shared-sheet date_iso overrides verified against scans.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 222,
+        "block_id": "p0222-b0006",
+        "bbox_y0": 890.0,
+        "anchor_text_prefix": "Addition by Charlotte Wedgwood on the same sheet.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charlotte Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Elizabeth",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1824-03-07"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0014",
+        "bbox_y0": 828.0,
+        "anchor_text_prefix": "My dear Elizabeth,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Caroline Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Elizabeth Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1836-10-05"
+    }
+  ]
+}

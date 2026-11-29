@@ -1,0 +1,1178 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "emma-darwin-letters-vol2-1915",
+  "notes": "Phase-4 Plane-2 overrides: dedupe 7 slashed dual-authorship aliases, resolve letter-0004 (Emma W. -> Dr Darwin, 1838-11-15), split p0300-b0006 (June 8th, 1882), and attribute 56 headerless later-years Emma Darwin letter extracts.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 36,
+        "block_id": "p0036-b0005",
+        "bbox_y0": 362.0,
+        "anchor_text_prefix": "Dr Darwin to Josiah Wedgwood.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Dr Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Josiah Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-13"
+    },
+    {
+      "anchor": {
+        "page_number": 37,
+        "block_id": "p0037-b0007",
+        "bbox_y0": 615.0,
+        "anchor_text_prefix": "My dear Uncle,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma W.",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Dr Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-15"
+    },
+    {
+      "anchor": {
+        "page_number": 37,
+        "block_id": "p0037-b0010",
+        "bbox_y0": 960.0,
+        "anchor_text_prefix": "Charles Darwin to Emma Wedgwood.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Emma Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-14"
+    },
+    {
+      "anchor": {
+        "page_number": 39,
+        "block_id": "p0039-b0005",
+        "bbox_y0": 428.0,
+        "anchor_text_prefix": "Emma Wedgwood to Madame Sismondi.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Madame Sismondi",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-15"
+    },
+    {
+      "anchor": {
+        "page_number": 42,
+        "block_id": "p0042-b0003",
+        "bbox_y0": 128.0,
+        "anchor_text_prefix": "Monsieur Sismondi to Emma Wedgwood.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Monsieur Sismondi",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Emma Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-23"
+    },
+    {
+      "anchor": {
+        "page_number": 43,
+        "block_id": "p0043-b0005",
+        "bbox_y0": 220.0,
+        "anchor_text_prefix": "Madame Sismondi to her niece Emma Wedgwood.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Madame Sismondi",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Emma Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-23"
+    },
+    {
+      "anchor": {
+        "page_number": 45,
+        "block_id": "p0045-b0007",
+        "bbox_y0": 750.0,
+        "anchor_text_prefix": "Georgina Tollet to Emma Wedgwood.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Georgina Tollet",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Emma Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11"
+    },
+    {
+      "anchor": {
+        "page_number": 49,
+        "block_id": "p0049-b0004",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "Charles Darwin to Emma Wedgwood.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Emma Wedgwood",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1838-11-30"
+    },
+    {
+      "anchor": {
+        "page_number": 300,
+        "block_id": "p0300-b0006",
+        "bbox_y0": 585.0,
+        "anchor_text_prefix": "June 8th, 1882.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Henrietta Litchfield",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1882-06-08"
+    },
+    {
+      "anchor": {
+        "page_number": 305,
+        "block_id": "p0305-b0005",
+        "bbox_y0": 320.0,
+        "anchor_text_prefix": "Jan. 18, 1883, Cambridge.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1883-01-18"
+    },
+    {
+      "anchor": {
+        "page_number": 305,
+        "block_id": "p0305-b0008",
+        "bbox_y0": 725.0,
+        "anchor_text_prefix": "Springfield, Cambridge, Friday [Feb. 1883].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1883-02"
+    },
+    {
+      "anchor": {
+        "page_number": 307,
+        "block_id": "p0307-b0002",
+        "bbox_y0": 75.0,
+        "anchor_text_prefix": "Down, Sept. 10th, 1883.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1883-09-10"
+    },
+    {
+      "anchor": {
+        "page_number": 308,
+        "block_id": "p0308-b0012",
+        "bbox_y0": 999.0,
+        "anchor_text_prefix": "Wednesday [1883].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1883"
+    },
+    {
+      "anchor": {
+        "page_number": 309,
+        "block_id": "p0309-b0003",
+        "bbox_y0": 70.0,
+        "anchor_text_prefix": "Thursday [1883].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1883"
+    },
+    {
+      "anchor": {
+        "page_number": 309,
+        "block_id": "p0309-b0005",
+        "bbox_y0": 244.0,
+        "anchor_text_prefix": "Saturday [March, 1884].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1884-03"
+    },
+    {
+      "anchor": {
+        "page_number": 309,
+        "block_id": "p0309-b0008",
+        "bbox_y0": 548.0,
+        "anchor_text_prefix": "April [1884].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1884-04"
+    },
+    {
+      "anchor": {
+        "page_number": 310,
+        "block_id": "p0310-b0013",
+        "bbox_y0": 710.0,
+        "anchor_text_prefix": "The Grove, Monday [1884].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1884"
+    },
+    {
+      "anchor": {
+        "page_number": 311,
+        "block_id": "p0311-b0011",
+        "bbox_y0": 815.0,
+        "anchor_text_prefix": "Down, Monday [Aug., 1884].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1884-08"
+    },
+    {
+      "anchor": {
+        "page_number": 312,
+        "block_id": "p0312-b0006",
+        "bbox_y0": 330.0,
+        "anchor_text_prefix": "Down, Sept. 8 [1884].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1884-09-08"
+    },
+    {
+      "anchor": {
+        "page_number": 312,
+        "block_id": "p0312-b0010",
+        "bbox_y0": 822.0,
+        "anchor_text_prefix": "The Grove, Wednesday [Dec., 1884].",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1884-12"
+    },
+    {
+      "anchor": {
+        "page_number": 325,
+        "block_id": "p0325-b0006",
+        "bbox_y0": 448.0,
+        "anchor_text_prefix": "Jan. 8th, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-01-08"
+    },
+    {
+      "anchor": {
+        "page_number": 325,
+        "block_id": "p0325-b0008",
+        "bbox_y0": 651.0,
+        "anchor_text_prefix": "March 11th, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-03-11"
+    },
+    {
+      "anchor": {
+        "page_number": 325,
+        "block_id": "p0325-b0010",
+        "bbox_y0": 810.0,
+        "anchor_text_prefix": "The Grove, May 29, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-05-29"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0004",
+        "bbox_y0": 250.0,
+        "anchor_text_prefix": "Friday, July, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-07"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0006",
+        "bbox_y0": 355.0,
+        "anchor_text_prefix": "Down, July, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-07"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0009",
+        "bbox_y0": 615.0,
+        "anchor_text_prefix": "Down, July, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-07"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0011",
+        "bbox_y0": 835.0,
+        "anchor_text_prefix": "Aug., 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-08"
+    },
+    {
+      "anchor": {
+        "page_number": 327,
+        "block_id": "p0327-b0004",
+        "bbox_y0": 283.0,
+        "anchor_text_prefix": "October 4, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-10-04"
+    },
+    {
+      "anchor": {
+        "page_number": 327,
+        "block_id": "p0327-b0006",
+        "bbox_y0": 378.0,
+        "anchor_text_prefix": "Nov. 6th, 1888.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1888-11-06"
+    },
+    {
+      "anchor": {
+        "page_number": 327,
+        "block_id": "p0327-b0009",
+        "bbox_y0": 708.0,
+        "anchor_text_prefix": "The Grove, Feb. 1, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-02-01"
+    },
+    {
+      "anchor": {
+        "page_number": 328,
+        "block_id": "p0328-b0003",
+        "bbox_y0": 252.0,
+        "anchor_text_prefix": "Feb. 28, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-02-28"
+    },
+    {
+      "anchor": {
+        "page_number": 328,
+        "block_id": "p0328-b0006",
+        "bbox_y0": 468.0,
+        "anchor_text_prefix": "May 4th, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-05-04"
+    },
+    {
+      "anchor": {
+        "page_number": 328,
+        "block_id": "p0328-b0008",
+        "bbox_y0": 678.0,
+        "anchor_text_prefix": "May, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-05"
+    },
+    {
+      "anchor": {
+        "page_number": 329,
+        "block_id": "p0329-b0002",
+        "bbox_y0": 72.0,
+        "anchor_text_prefix": "May 7th, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-05-07"
+    },
+    {
+      "anchor": {
+        "page_number": 329,
+        "block_id": "p0329-b0004",
+        "bbox_y0": 258.0,
+        "anchor_text_prefix": "The Grove, June 1st, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-06-01"
+    },
+    {
+      "anchor": {
+        "page_number": 329,
+        "block_id": "p0329-b0006",
+        "bbox_y0": 456.0,
+        "anchor_text_prefix": "1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889"
+    },
+    {
+      "anchor": {
+        "page_number": 329,
+        "block_id": "p0329-b0009",
+        "bbox_y0": 702.0,
+        "anchor_text_prefix": "July 19th, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-07-19"
+    },
+    {
+      "anchor": {
+        "page_number": 330,
+        "block_id": "p0330-b0003",
+        "bbox_y0": 78.0,
+        "anchor_text_prefix": "Down, Aug. 10, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-08-10"
+    },
+    {
+      "anchor": {
+        "page_number": 330,
+        "block_id": "p0330-b0006",
+        "bbox_y0": 396.0,
+        "anchor_text_prefix": "Aug. 30, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-08-30"
+    },
+    {
+      "anchor": {
+        "page_number": 330,
+        "block_id": "p0330-b0008",
+        "bbox_y0": 536.0,
+        "anchor_text_prefix": "Sept. 18, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-09-18"
+    },
+    {
+      "anchor": {
+        "page_number": 330,
+        "block_id": "p0330-b0010",
+        "bbox_y0": 754.0,
+        "anchor_text_prefix": "Dec. 9, 1889.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1889-12-09"
+    },
+    {
+      "anchor": {
+        "page_number": 331,
+        "block_id": "p0331-b0005",
+        "bbox_y0": 432.0,
+        "anchor_text_prefix": "Feb. 15, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-02-15"
+    },
+    {
+      "anchor": {
+        "page_number": 331,
+        "block_id": "p0331-b0008",
+        "bbox_y0": 688.0,
+        "anchor_text_prefix": "May 13, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-05-13"
+    },
+    {
+      "anchor": {
+        "page_number": 332,
+        "block_id": "p0332-b0003",
+        "bbox_y0": 200.0,
+        "anchor_text_prefix": "Down, June 16, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-06-16"
+    },
+    {
+      "anchor": {
+        "page_number": 332,
+        "block_id": "p0332-b0005",
+        "bbox_y0": 406.0,
+        "anchor_text_prefix": "June 20th, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-06-20"
+    },
+    {
+      "anchor": {
+        "page_number": 332,
+        "block_id": "p0332-b0007",
+        "bbox_y0": 656.0,
+        "anchor_text_prefix": "Down, July 6th, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-07-06"
+    },
+    {
+      "anchor": {
+        "page_number": 333,
+        "block_id": "p0333-b0004",
+        "bbox_y0": 388.0,
+        "anchor_text_prefix": "Cambridge, Sunday, October 26th, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-10-26"
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0003",
+        "bbox_y0": 157.0,
+        "anchor_text_prefix": "Nov., 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-11"
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0005",
+        "bbox_y0": 390.0,
+        "anchor_text_prefix": "The Grove, Dec. 3, 1890.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1890-12-03"
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0008",
+        "bbox_y0": 710.0,
+        "anchor_text_prefix": "Jan. 13, 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-01-13"
+    },
+    {
+      "anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0004",
+        "bbox_y0": 145.0,
+        "anchor_text_prefix": "Jan. 18, 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-01-18"
+    },
+    {
+      "anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0006",
+        "bbox_y0": 314.0,
+        "anchor_text_prefix": "Jan., 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-01"
+    },
+    {
+      "anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0009",
+        "bbox_y0": 667.0,
+        "anchor_text_prefix": "Feb. 3, 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-02-03"
+    },
+    {
+      "anchor": {
+        "page_number": 336,
+        "block_id": "p0336-b0003",
+        "bbox_y0": 150.0,
+        "anchor_text_prefix": "Ap., 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-04"
+    },
+    {
+      "anchor": {
+        "page_number": 336,
+        "block_id": "p0336-b0007",
+        "bbox_y0": 494.0,
+        "anchor_text_prefix": "Ap. 19, 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-04-19"
+    },
+    {
+      "anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0008",
+        "bbox_y0": 403.0,
+        "anchor_text_prefix": "Sept. 9th, 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-09-09"
+    },
+    {
+      "anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0011",
+        "bbox_y0": 640.0,
+        "anchor_text_prefix": "Down, 19th Sept., 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Henrietta Litchfield",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-09-19"
+    },
+    {
+      "anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0014",
+        "bbox_y0": 843.0,
+        "anchor_text_prefix": "Down, Sept. 29th, 1891.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Henrietta Litchfield",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1891-09-29"
+    },
+    {
+      "anchor": {
+        "page_number": 338,
+        "block_id": "p0338-b0012",
+        "bbox_y0": 780.0,
+        "anchor_text_prefix": "Jan. 30th, 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-01-30"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0003",
+        "bbox_y0": 88.0,
+        "anchor_text_prefix": "April 22nd, 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-04-22"
+    },
+    {
+      "anchor": {
+        "page_number": 340,
+        "block_id": "p0340-b0004",
+        "bbox_y0": 318.0,
+        "anchor_text_prefix": "Down, June, 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-06"
+    },
+    {
+      "anchor": {
+        "page_number": 340,
+        "block_id": "p0340-b0006",
+        "bbox_y0": 432.0,
+        "anchor_text_prefix": "July 19th, 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-07-19"
+    },
+    {
+      "anchor": {
+        "page_number": 342,
+        "block_id": "p0342-b0010",
+        "bbox_y0": 999.0,
+        "anchor_text_prefix": "Down, Sept. 12, 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-09-12"
+    },
+    {
+      "anchor": {
+        "page_number": 342,
+        "block_id": "p0342-b0012",
+        "bbox_y0": 999.0,
+        "anchor_text_prefix": "The Grove, Oct., 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-10"
+    },
+    {
+      "anchor": {
+        "page_number": 343,
+        "block_id": "p0343-b0005",
+        "bbox_y0": 354.0,
+        "anchor_text_prefix": "Nov. 1, 1892.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Emma Darwin",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1892-11-01"
+    }
+  ]
+}

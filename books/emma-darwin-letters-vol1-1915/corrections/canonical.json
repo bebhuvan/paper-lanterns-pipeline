@@ -1,0 +1,111 @@
+{
+  "version": "correction-v2",
+  "book_id": "emma-darwin-letters-vol1-1915",
+  "created_at": "2026-11-29T13:02:17.389588+00:00",
+  "corrections": [
+    {
+      "correction_id": "p0046-b0003-erasmus-figdesc-unclear",
+      "page_number": 46,
+      "block_id": "p0046-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "Robert Waring <sc>Darwin</sc> • m. 1796 • Susannah dau. of Josiah <sc>Wedgwood</sc>\nson of Erasmus <sc>Darwin</sc> (1766—1848) (1765—1817)\nMarianne (1798—1858) • m. 1824 • Henry <sc>Parker</sc> (1788—1856)\nCaroline Sarah (1800—1888) • m. 1837 • Josiah <sc>Wedgwood</sc> (1795—1880)\nSusan Elizabeth (1803—1866)\nErasmus Alvey (1804—1881)\n1. Robert <sc>Parker</sc> b. 1825\n(<i>see</i> <sc>Wedgwood</sc> pedigree)\n2. Henry <sc>Parker</sc> (1827—1892)\n3. Francis <sc>Parker</sc> (1829—1871) • m. 1860 • Cecile <sc>Longueville</sc> issue three sons\n4. Charles <sc>Parker</sc> b. 1831\n5. Mary Susan <sc>Parker</sc> (1836—1893) • m. 1866 • Edward <sc>Mostyn-Owen</sc> issue five children",
+      "source": "machine"
+    },
+    {
+      "correction_id": "p4-e1-001",
+      "page_number": 38,
+      "block_id": "p0038-b0003",
+      "anchor_text": "John Bartlett <sc>Allen</sc> (1733—1803) m. a second time and had three dau. who",
+      "op": "set_text",
+      "replacement_tagged_text": "John Bartlett <sc>Allen</sc> (1733—1803) m. a second time and had three dau. who d. young m. 1763 Elizabeth <sc>Hensleigh</sc> of Panteague (1738—1790)\nElizabeth (1764—1846) m. 1792 Josiah <sc>Wedgwood</sc> (<i>see</i> <sc>Wedgwood</sc> pedigree)\nCatherine (1765—1830) m. 1798 Sir Jas. <sc>Mackintosh</sc> (1765—1832) as 2nd wife\n1. Elizabeth (Bessy) <sc>Mackintosh</sc> (1799—1823)\n2. Frances <sc>Mackintosh</sc> (1800—1889) m. 1832 Hensleigh <sc>Wedgwood</sc> (<i>see</i> <sc>Wedgwood</sc> pedigree)\n3. <sc>Robert Mackintosh</sc> (1806—1864) m. Mary <sc>Appleton</sc> and had issue 2 sons and a dau.\nSir Jas. <sc>Mackintosh</sc> had issue by his first wife (d. 1797) Catherine <sc>Stuart</sc>\n(<i>a</i>) Maitland <sc>Mackintosh</sc> m. William <sc>Erskine</sc> and had issue of whom was Frances, first wife of Lord <sc>Farrer</sc> (<i>see</i> <sc>Darwin</sc> and <sc>Wedgwood</sc> pedigrees)\n(<i>b</i>) Mary <sc>Mackintosh</sc> m. Claudius <sc>Rich</sc>\n(<i>c</i>) Catherine <sc>Mackintosh</sc> m. 1st Sir William <sc>Wiseman</sc> m. 2nd —— <sc>Turnbull</sc>\nCaroline (1768—1835) m. 1793 Edward <sc>Drewe</sc> (1756—1810)\n1. Harriet Maria <sc>Drewe</sc> (179 —1857) m. 1816 Robert, Lord <sc>Gifford</sc> (1779—1826) and had issue\n2. Marianne <sc>Drewe</sc> (179 —1822) m. 1820 Algernon <sc>Langton</sc> (b. 1781) and had issue a son Bennet <sc>Langton</sc>\n3. Georgiana <sc>Drewe</sc> m. 1823 Sir Edward Hall <sc>Alderson</sc> (1787—1857) and had issue amongst whom was Georgiana (afterwards) Lady <sc>Salisbury</sc>\n4. Edward Simcoe <sc>Drewe</sc> (1805—1877) m. 1828 Adèle <sc>Prévost</sc> (d. 1881) leaving issue\n5. Charlotte <sc>Drewe</sc> d. young, circ. 1817\n6. Frank <sc>Drewe</sc> d. young, circ. 1817\n7. Louisa <sc>Drewe</sc> d. young, circ. 1817\nJohn Hensleigh (1769—1843) m. 1812 Gertrude <sc>Seymour</sc> (d. 1825)\n1. Seymour Phillips (1814—1861) m. 1843 Catherine Fellowes (dau. of Newton Fellowes afterwards Earl of <sc>Portsmouth</sc> (d. 1900) and had issue\n2. Henry George (Harry) (1815—1908)\n3. John Hensleigh (1818—1868) m. Margaretta <sc>Snelgar</sc>\n4. Isabella Georgina (1818—1914) m. 1840 George Lort <sc>Phillips</sc> (d. 1866)\n5. Gertrude Elizabeth (d. 1824)",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Restore gutter-clipped '(' in Elizabeth (1764—1846) m. 1792 on Allen pedigree (illustration block; no <unclear> in <figDesc>).",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-002",
+      "page_number": 39,
+      "block_id": "p0039-b0002",
+      "anchor_text": "'EDIGREE.",
+      "op": "set_text",
+      "replacement_tagged_text": "<unclear>P</unclear>EDIGREE.",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Scan p.39 shows right loop of gutter-clipped 'P' in PEDIGREE., not apostrophe.",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-003",
+      "page_number": 39,
+      "block_id": "p0039-b0003",
+      "anchor_text": "Louisa Jane\n(1771—1836)\nn. 1794 John\n<sc>Wedgwood</sc>\n(1766—1844)\n(<i>see</i>\n<",
+      "op": "set_text",
+      "replacement_tagged_text": "Louisa Jane\n(1771—1836)\nm. 1794 John\n<sc>Wedgwood</sc>\n(1766—1844)\n(<i>see</i>\n<sc>Wedgwood</sc>\npedigree)\nCaroline\n<sc>Romilly</sc>\n(d. 1830)\nm.\n1st\n1820\nLancelot\nBaugh\n(1774—\n1845)\nm.\n2nd\n1841\nGeorgina\nSarah\n<sc>Bayly</sc>\n(d. 1859)\nHarriet\n(1776—\n1847)\nm. 1799\nMatthew\n<sc>Surtees</sc>\n(d. 1827)\nJessie\n(1777—\n1853)\nm. 1819\nJ. C. de\n<sc>Sismondi</sc>\n(1773—\n1842)\nOctavia\n(1779—\n1800)\nEmma\n(1780—\n1866)\nFrances\n(1781—\n1875)\n1.\nGeorge Baugh\n(1821—1898)\nm. 1846\nDorothea\nHannah <sc>Eaton</sc>\nd. (1868) and\nhad issue\n2.\nEdmund Edward\n(1824—1898)\nm. 1848 Bertha\n<sc>Eaton</sc> and\nhad issue\n3.\nClement Frederick\nRomilly b. 1844\nm. 1877 Edith\nLouisa dau. of\nRobert <sc>Wedgwood</sc>\nand has issue\n4.\nElizabeth\nJessie Jane\n5.\nCharles\nb. 1842\nd. young",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Scan p.39 gutter-clipped 'm. 1794 John' misread as 'n.' (illustration block; no <unclear> in <figDesc>).",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-004",
+      "page_number": 42,
+      "block_id": "p0042-b0002",
+      "anchor_text": "WEDGWOOI",
+      "op": "set_text",
+      "replacement_tagged_text": "WEDGWOO<unclear>D</unclear>",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Scan p.42 shows left stem of gutter-clipped 'D' in WEDGWOOD, not 'I'.",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-005",
+      "page_number": 47,
+      "block_id": "p0047-b0003",
+      "anchor_text": "s Robert • m. 1839 • Emma <sc>Wedgwood</sc> (1808—1896)    Emily Catherine • m. ",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Darwin pedigree chart body on p.47 typed as illustration matching p.46 and Vol 2 p.33.",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-006",
+      "page_number": 277,
+      "block_id": "p0277-b0009",
+      "anchor_text": "It is not like my dear gentle John [Allen] to speak as he does of the Prévost fa",
+      "op": "set_continuation",
+      "replacement_continues_to_next": false,
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Zoom on p.278 confirms 'One word more...' is indented identically to 'Kitty [Mackintosh]' (true new paragraph).",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-007",
+      "page_number": 279,
+      "block_id": "p0279-b0008",
+      "anchor_text": "<i>Friday.</i> On Tuesday Charlotte, Fanny, and I went to Newcastle to arrange o",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Friday.</i> On Tuesday Charlotte, Fanny, and I went to Newcastle to arrange our table. . . . It looked very nice with some pink calico on the wall behind us, pinned all over with skreens and bags. On Wednesday morning aunt Sarah took two of us in her carriage, very smart in those white hats you are acquainted with, which were of great use. All the world was there, smart people and common people, and the room was so crowded one could hardly stir about. It was very amusing selling, and we sold nearly all our things the first day. Charlotte’s drawings came to great honour. . . . The proceeds of the first day was £700. Our table got £59, of which £34 was our own making. And now we don’t mean to mention the name of a bazaar for the next three years. . . . I am very glad Edward [Drewe] is going to be married in May, I am sure it is much the best thing for him. If I was his mother I should be very glad to have him off my hands. I am going to finish your stool for Edward to take over. The top is the same as the one you have got but the sides are different, which I hope you won’t",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Scan p.279 prints 'the first day' (broken arm on 'r' misread as Turkish dotless-i U+0131).",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    },
+    {
+      "correction_id": "p4-e1-008",
+      "page_number": 357,
+      "block_id": "p0357-b0005",
+      "anchor_text": "I met with a great misfortunė to-day in my nice new Parisian merino gown, which ",
+      "op": "set_text",
+      "replacement_tagged_text": "I met with a great misfortune to-day in my nice new Parisian merino gown, which I was wearing almost for the first time. I was carrying a great can of treacle-posset to an old woman and turned it over upon my flounce. I came home rather sticky and dejected, but I find it will wash out and be none the worse. I tell you this interesting event because I know you hate slopping your gowns so much. Our pretty neighbour Miss Mainwaring is going to be married to a Mr Coyney. It is pleasant the Mainwarings being so unsociable. They never ask us to dinner but once a year and hardly ever call, which is very comfortable. Our last neighbours there used to invite us much too often. . . .",
+      "reviewer": "darwin-wave-phase4",
+      "source": "machine",
+      "note": "Scan p.357 prints plain 'misfortune' (paper speck above 'e', not U+0117).",
+      "created_at": "2026-11-29T13:00:38.034349+00:00"
+    }
+  ]
+}

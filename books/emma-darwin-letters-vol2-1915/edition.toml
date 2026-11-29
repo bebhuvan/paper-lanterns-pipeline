@@ -1,0 +1,207 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "D. Appleton and Company"  # title leaf (scan leaf 9): "NEW YORK / D. APPLETON AND COMPANY / MCMXV"; verso (scan leaf 12): "Printed in England"
+editors = ["Henrietta Litchfield"]
+
+[about]
+paragraphs = [
+  "Opening with the engagement of Charles Darwin and Emma Wedgwood in November 1838 and closing with Emma's death at Down House in October 1896, Volume II of Emma Darwin: A Century of Family Letters chronicles nearly sixty years of married life, family correspondence, and scientific work. Edited by her daughter Henrietta Emma Darwin Litchfield (1843–1927), the letters follow Charles and Emma from Gower Street in London to Down House in Kent, documenting the birth and childhood of their ten children, the deaths of Anne Elizabeth (1851) and Charles Waring (1858), the publication of On the Origin of Species (1859), Charles Darwin's death in 1882, and Emma's later years surrounded by her children and grandchildren.",
+  "Issued in New York by D. Appleton and Company in 1915 from sheets printed in England (title leaf, scan leaf 9; verso, scan leaf 12), Volume II contains 391 letters across Chapters I–XXI (scan leaves 13–16, folios v–viii), prefaced by the Dramatis Personae (folios xi–xiii) and Allen, Wedgwood, and Darwin family pedigrees (folios xv–xxv, scan leaves 23–33) and followed by a comprehensive Index. This Paper Lanterns edition preserves Litchfield's editorial bridges, footnotes, genealogical tables, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Emma Darwin (née Wedgwood)"
+printed = ["Emma Darwin", "Emma Wedgwood", "Emma W.", "Em. W.", "B. C."]
+
+[[correspondents]]
+name = "Charles Robert Darwin"
+printed = ["Charles Darwin", "Chas. Darwin", "C. D."]
+
+[[correspondents]]
+name = "Henrietta Emma Litchfield (née Darwin)"
+printed = ["Henrietta Litchfield", "Henrietta Darwin", "Henrietta"]
+
+[[correspondents]]
+name = "Sarah Elizabeth (Elizabeth) Wedgwood"
+printed = ["Elizabeth Wedgwood", "E. Wedgwood"]
+
+[[correspondents]]
+name = "Frances (Fanny) Allen"
+printed = ["Fanny Allen"]
+
+[[correspondents]]
+name = "Jessie Sismondi (née Allen)"
+printed = ["Madame Sismondi", "J. S.", "aunt Jessie"]
+
+[[correspondents]]
+name = "Leonard Darwin"
+printed = ["Leonard Darwin", "Leonard"]
+
+[[correspondents]]
+name = "William Erasmus Darwin"
+printed = ["William Darwin", "W. E. Darwin", "William"]
+
+[[correspondents]]
+name = "George Howard Darwin"
+printed = ["George Darwin", "George"]
+
+[[correspondents]]
+name = "Francis Darwin"
+printed = ["Francis Darwin"]
+
+[[correspondents]]
+name = "Horace Darwin"
+printed = ["Horace Darwin", "Horace"]
+
+[[correspondents]]
+name = "Erasmus Alvey Darwin"
+printed = ["Erasmus Darwin"]
+
+[[correspondents]]
+name = "Elizabeth (Bessy) Wedgwood"
+printed = ["Mrs Josiah Wedgwood", "her mother"]
+
+[[correspondents]]
+name = "Josiah Wedgwood II"
+printed = ["Josiah Wedgwood"]
+
+[[correspondents]]
+name = "Robert Waring Darwin"
+printed = ["Dr Darwin", "R. W. Darwin"]
+
+[[correspondents]]
+name = "Frances (Fanny) Wedgwood (née Mackintosh)"
+printed = ["Mrs Hensleigh Wedgwood"]
+
+[[correspondents]]
+name = "Jean Charles Léonard de Sismondi"
+printed = ["Monsieur Sismondi", "J. C. L. de Sismondi"]
+
+[[correspondents]]
+name = "Charlotte Langton (née Wedgwood)"
+printed = ["Charlotte Langton"]
+
+[[correspondents]]
+name = "Georgina Tollet"
+printed = ["Georgina Tollet", "G. Tollet"]
+
+[[correspondents]]
+name = "Ellen Tollet"
+printed = ["Ellen Tollet"]
+
+[[correspondents]]
+name = "Sara Darwin (née Sedgwick)"
+printed = ["Sara Sedgwick", "Sara Darwin", "Sara"]
+
+[[correspondents]]
+name = "Margaret Shaen"
+printed = ["Margaret Shaen"]
+
+[[correspondents]]
+name = "Anthony Rich"
+printed = ["Anthony Rich"]
+
+[[correspondents]]
+name = "Mrs Marsh"
+printed = ["Mrs Marsh"]
+
+[[correspondents]]
+name = "Sir Charles Lyell"
+printed = ["Charles Lyell"]
+
+[[correspondents]]
+name = "Mary Elizabeth Horner (Lady Lyell)"
+printed = ["Lady Lyell"]
+
+[[correspondents]]
+name = "Susan Darwin"
+printed = ["Susan Darwin"]
+
+[[correspondents]]
+name = "Sarah Wedgwood"
+printed = ["Sarah Wedgwood"]
+
+[[correspondents]]
+name = "Rev. John Stevens Henslow"
+printed = ["Rev. J. S. Henslow"]
+
+[[correspondents]]
+name = "Mrs Thorley"
+printed = ["Mrs Thorley"]
+
+[[correspondents]]
+name = "Emma Allen"
+printed = ["Emma Allen"]
+
+[[correspondents]]
+name = "Richard Buckley Litchfield"
+printed = ["R. B. Litchfield"]
+
+[[correspondents]]
+name = "Ida Darwin (née Farrer)"
+printed = ["Ida Darwin"]
+
+[[correspondents]]
+name = "Maud Darwin (née Dupuy)"
+printed = ["Maud Dupuy"]
+
+[[people]]
+name = "Emma Darwin (née Wedgwood)"
+dates = "1808–1896"
+bio = "Wife of Charles Darwin and central correspondent of Volume II, writing from Gower Street, Maer, Shrewsbury, and Down House from 1838 until her death in 1896 (Dramatis Personae, scan leaf 20, folio xii)."
+wikipedia = "https://en.wikipedia.org/wiki/Emma_Darwin"
+
+[[people]]
+name = "Charles Robert Darwin"
+dates = "1809–1882"
+bio = "Naturalist and author of On the Origin of Species; Volume II documents his marriage to Emma Wedgwood, his life and research at Down House, and his death in April 1882 (Dramatis Personae, scan leaf 21, folio xiii)."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Darwin"
+wikisource = "https://en.wikisource.org/wiki/Author:Charles_Darwin"
+
+[[people]]
+name = "Henrietta Emma Litchfield (née Darwin)"
+dates = "1843–1927"
+bio = "Eldest surviving daughter of Charles and Emma Darwin, editor of this collection and recipient of over 50 attributed letters (plus numerous later-years extracts from her mother) in Volume II (Dramatis Personae, scan leaf 21, folio xiii)."
+wikipedia = "https://en.wikipedia.org/wiki/Henrietta_Litchfield"
+
+[[people]]
+name = "Sarah Elizabeth (Elizabeth) Wedgwood"
+dates = "1793–1880"
+bio = "Eldest sister of Emma Darwin, whose preserved letters formed the core of the family archive (Dramatis Personae, scan leaf 20, folio xii)."
+
+[[people]]
+name = "William Erasmus Darwin"
+dates = "1839–1914"
+bio = "Eldest child of Charles and Emma Darwin, banker at Southampton and co-executor of Emma Darwin's papers (Dramatis Personae, scan leaf 21, folio xiii)."
+wikipedia = "https://en.wikipedia.org/wiki/William_Erasmus_Darwin"
+
+[[people]]
+name = "Leonard Darwin"
+dates = "1850–1943"
+bio = "Fourth surviving son of Charles and Emma Darwin; soldier, politician, and President of the Royal Geographical Society (Dramatis Personae, scan leaf 21, folio xiii)."
+wikipedia = "https://en.wikipedia.org/wiki/Leonard_Darwin"
+
+[[people]]
+name = "Francis Darwin"
+dates = "1848–1925"
+bio = "Third surviving son of Charles and Emma Darwin; botanist and editor of Charles Darwin's Life and Letters (Dramatis Personae, scan leaf 21, folio xiii)."
+wikipedia = "https://en.wikipedia.org/wiki/Francis_Darwin"
+
+[[people]]
+name = "Frances (Fanny) Allen"
+dates = "1781–1875"
+bio = "Youngest aunt of Emma Darwin and frequent correspondent with Emma, Elizabeth, and Jessie Sismondi (Dramatis Personae, scan leaf 19, folio xi)."
+
+[[links]]
+label = "Emma Darwin on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Emma_Darwin"
+
+[[links]]
+label = "Charles Darwin on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Charles_Darwin"
+
+[[links]]
+label = "Emma Darwin, a Century of Family Letters Vol. II at Internet Archive"
+url = "https://archive.org/details/emmadarwincentur02litc"

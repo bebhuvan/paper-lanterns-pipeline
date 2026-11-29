@@ -1,0 +1,21 @@
+[book]
+book_id = "hooker-life-letters-vol2-1918"
+title = "Life and Letters of Sir Joseph Dalton Hooker, Vol. II"
+author_or_editor = "Leonard Huxley"
+authors = ["Leonard Huxley"]
+publication_year = 1918
+subtitle = ""
+imprint = ""
+collection = "scientific-and-philosophical-letters"
+language = "en"
+declared_scripts = []
+profile = "claude_opus_scholarly"
+active_run_id = "canonical-opus55-batch-v1"
+
+[source]
+archive_id = "lifelettersofsir02hookrich"
+source_pdf = "sources/lifelettersofsir02hookrich/lifelettersofsir02hookrich.originals.pdf"
+source_pdf_sha256 = "171a7045f3c1b9b0b9696a2aec19047253128e1e05f12986afb903a189a37372"
+
+[extraction]
+profile = "claude_opus_scholarly"

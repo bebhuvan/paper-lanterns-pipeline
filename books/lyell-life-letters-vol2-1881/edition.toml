@@ -1,0 +1,246 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "John Murray"  # title leaf (scan leaf 11): "LONDON / JOHN MURRAY, ALBEMARLE STREET / 1881" ; imprint leaf (scan leaf 8): "LONDON : PRINTED BY / SPOTTISWOODE AND CO., NEW-STREET SQUARE / AND PARLIAMENT STREET"
+editors = ["Katharine Murray Lyell"]  # title leaf (scan leaf 11): "EDITED BY HIS SISTER-IN-LAW, MRS. LYELL"
+
+[default_sender]
+name = "Charles Lyell"
+source = "title leaf (scan leaf 11): \"LIFE LETTERS AND JOURNALS OF SIR CHARLES LYELL, BART\"; letters signed \"Charles Lyell\" or \"C. Lyell\"."
+
+[about]
+paragraphs = [
+  "Volume II of Life, Letters and Journals of Sir Charles Lyell, Bart. (London: John Murray, 1881; edited by his sister-in-law, Katharine Murray Lyell) spans Chapters XXI–XL (plus Appendices A–E and Index) from March 1837 to Lyell's final years in 1874–1875.",
+  "Across 246 letters and journals, Lyell documents his North American geological tours, the publication of Elements of Geology and The Geological Evidences of the Antiquity of Man (1863), his debates with Charles Darwin, Joseph Dalton Hooker, Oswald Heer, Leonard Horner, George Ticknor, Charles Bunbury, J. W. Dawson, and the Duke of Argyll on uniformitarianism, glaciation, and the origin of species, as well as his knighthood and baronetcy. This Paper Lanterns edition preserves the 1881 John Murray text, diplomatic orthography, scientific nomenclature, and footnotes verbatim."
+]
+
+[[correspondents]]
+name = "Charles Lyell"
+printed = ["Charles Lyell", "C. Lyell", "Sir Charles Lyell"]
+
+[[correspondents]]
+name = "Mary Elizabeth Horner (Lady Lyell)"
+printed = ["Mary Lyell", "His Wife", "Lady Lyell"]
+
+[[correspondents]]
+name = "Susan Horner"
+printed = ["Susan Horner", "Miss Horner"]
+
+[[correspondents]]
+name = "Leonard Horner"
+printed = ["Leonard Horner", "Leonard Horner, Esq."]
+
+[[correspondents]]
+name = "George Ticknor"
+printed = ["George Ticknor", "George Ticknor, Esq."]
+
+[[correspondents]]
+name = "Sir Charles James Fox Bunbury"
+printed = ["Charles Bunbury", "Charles Bunbury, Esq.", "Sir Charles Bunbury", "C. J. F. Bunbury", "C. J. F. Bunbury, Esq.", "Charles J. F. Bunbury", "Sir Charles J. T. Bunbury"]
+
+[[correspondents]]
+name = "Frances Joanna Bunbury (Lady Bunbury)"
+printed = ["Mrs. Bunbury", "Lady Bunbury", "Frances Bunbury"]
+
+[[correspondents]]
+name = "Charles Robert Darwin"
+printed = ["Charles Darwin", "Charles Darwin, Esq."]
+
+[[correspondents]]
+name = "Oswald Heer"
+printed = ["Professor Heer", "Prof. Heer", "Oswald Heer"]
+
+[[correspondents]]
+name = "Charles Lyell, senior"
+printed = ["Father", "His Father", "Charles Lyell senior", "Charles Lyell, senior"]
+
+[[correspondents]]
+name = "Marianne Lyell"
+printed = ["Marianne", "Marianne Lyell"]
+
+[[correspondents]]
+name = "Caroline Lyell"
+printed = ["Caroline Lyell", "Caroline", "Carry"]
+
+[[correspondents]]
+name = "Eleanor Lyell"
+printed = ["Eleanor", "Eleanor Lyell"]
+
+[[correspondents]]
+name = "Sophy Lyell"
+printed = ["Sophy", "Sophy Lyell"]
+
+[[correspondents]]
+name = "Leonard Lyell"
+printed = ["Leonard Lyell"]
+
+[[correspondents]]
+name = "George Hartung"
+printed = ["George Hartung", "George Hartung, Esq."]
+
+[[correspondents]]
+name = "Sir Joseph Dalton Hooker"
+printed = ["Joseph Hooker", "Dr. Hooker", "Dr. J. D. Hooker", "Dr. Joseph Hooker"]
+
+[[correspondents]]
+name = "Sir Philip de Malpas Grey Egerton"
+printed = ["Sir Philip Egerton"]
+
+[[correspondents]]
+name = "George Douglas Campbell, 8th Duke of Argyll"
+printed = ["Duke of Argyll"]
+
+[[correspondents]]
+name = "Rev. William Samuel Symonds"
+printed = ["Rev. W. S. Symonds", "W. S. Symonds", "Rev. W. Symonds"]
+
+[[correspondents]]
+name = "Sir John William Dawson"
+printed = ["Principal Dawson", "Principal Dawson, Montreal", "J. W. Dawson", "J. W. Dawson, Esq."]
+
+[[correspondents]]
+name = "Sir John Frederick William Herschel"
+printed = ["Sir John Herschel", "Sir John F. W. Herschel"]
+
+[[correspondents]]
+name = "Charles Babbage"
+printed = ["Charles Babbage", "Charles Babbage, Esq."]
+
+[[correspondents]]
+name = "Gideon Algernon Mantell"
+printed = ["Gideon Mantell", "Dr. Mantell"]
+
+[[correspondents]]
+name = "John Fleming"
+printed = ["Dr. Fleming", "Rev. Dr. Fleming"]
+
+[[correspondents]]
+name = "Adam Sedgwick"
+printed = ["Professor Sedgwick"]
+
+[[correspondents]]
+name = "William Whewell"
+printed = ["Rev. W. Whewell"]
+
+[[correspondents]]
+name = "William Robert Grove"
+printed = ["William Grove, Esq."]
+
+[[correspondents]]
+name = "Thomas Story Spedding"
+printed = ["Thomas S. Spedding"]
+
+[[correspondents]]
+name = "William Pengelly"
+printed = ["W. Pengelly", "Mr. Pengelly"]
+
+[[correspondents]]
+name = "Alfred Russel Wallace"
+printed = ["A. Wallace, Esq."]
+
+[[correspondents]]
+name = "Captain Basil Hall, R.N."
+printed = ["Captain Basil Hall, R.N."]
+
+[[correspondents]]
+name = "Edward Forbes"
+printed = ["Edward Forbes"]
+
+[[correspondents]]
+name = "Rev. Charles Kingsley"
+printed = ["Rev. Charles Kingsley"]
+
+[[correspondents]]
+name = "Frances Power Cobbe"
+printed = ["Miss F. P. Cobbe"]
+
+[[correspondents]]
+name = "Ernst Haeckel"
+printed = ["Professor Haeckel"]
+
+[[people]]
+name = "Sir Charles Lyell"
+dates = "1797–1875"
+bio = "Scottish-born British geologist and author of Principles of Geology, Elements of Geology, and The Geological Evidences of the Antiquity of Man (1863); mentor and lifelong correspondent of Charles Darwin."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Lyell"
+wikisource = "https://en.wikisource.org/wiki/Author:Charles_Lyell"
+
+[[people]]
+name = "Katharine Murray Lyell"
+dates = "1817–1915"
+bio = "Botanist, daughter of Leonard Horner, and sister-in-law of Sir Charles Lyell, who edited Life, Letters and Journals of Sir Charles Lyell, Bart. (1881)."
+wikipedia = "https://en.wikipedia.org/wiki/Katharine_Murray_Lyell"
+
+[[people]]
+name = "Mary Elizabeth Horner (Lady Lyell)"
+dates = "1808–1873"
+bio = "Conchologist, geologist, and wife of Sir Charles Lyell who accompanied him on his North American and European tours and corresponded with him throughout his field campaigns."
+wikipedia = "https://en.wikipedia.org/wiki/Mary_Horner_Lyell"
+
+[[people]]
+name = "Charles Robert Darwin"
+dates = "1809–1882"
+bio = "English naturalist and author of On the Origin of Species (1859), who credited Lyell's Principles of Geology with shaping his uniformitarian view of Earth and life."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Darwin"
+wikisource = "https://en.wikisource.org/wiki/Author:Charles_Darwin"
+
+[[people]]
+name = "Leonard Horner"
+dates = "1785–1864"
+bio = "Scottish geologist, educationalist, and father-in-law of Charles Lyell, to whom Lyell addressed extensive letters on European and American geology and politics."
+wikipedia = "https://en.wikipedia.org/wiki/Leonard_Horner"
+
+[[people]]
+name = "George Ticknor"
+dates = "1791–1871"
+bio = "American historian of Spanish literature and Harvard professor who hosted Lyell in Boston and corresponded with him for decades on American society, slavery, and science."
+wikipedia = "https://en.wikipedia.org/wiki/George_Ticknor"
+
+[[people]]
+name = "Sir Charles James Fox Bunbury"
+dates = "1809–1886"
+bio = "English naturalist, palaeobotanist, and Lyell's brother-in-law (married to Frances Joanna Horner)."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_James_Fox_Bunbury"
+
+[[people]]
+name = "Sir Joseph Dalton Hooker"
+dates = "1817–1911"
+bio = "British botanist, explorer, and Director of Kew Gardens, close confidant of Darwin and Lyell on biogeography and evolution."
+wikipedia = "https://en.wikipedia.org/wiki/Joseph_Dalton_Hooker"
+
+[[people]]
+name = "Oswald Heer"
+dates = "1809–1883"
+bio = "Swiss geologist and palaeobotanist who collaborated with Lyell on Tertiary fossil floras and Atlantic biogeography."
+wikipedia = "https://en.wikipedia.org/wiki/Oswald_Heer"
+
+[[people]]
+name = "Sir John William Dawson"
+dates = "1820–1899"
+bio = "Canadian geologist and Principal of McGill University who collaborated with Lyell on Carboniferous fossils in Nova Scotia."
+wikipedia = "https://en.wikipedia.org/wiki/John_William_Dawson"
+
+[[people]]
+name = "Sir John Frederick William Herschel"
+dates = "1792–1871"
+bio = "English polymath, astronomer, and philosopher of science who corresponded with Lyell on geology, climate, and glacial theory."
+wikipedia = "https://en.wikipedia.org/wiki/John_Herschel"
+
+[[people]]
+name = "Gideon Algernon Mantell"
+dates = "1790–1852"
+bio = "English obstetrician, geologist, and palaeontologist who corresponded with Lyell on Cretaceous fossils and vertebrate palaeontology."
+wikipedia = "https://en.wikipedia.org/wiki/Gideon_Mantell"
+
+[[people]]
+name = "Adam Sedgwick"
+dates = "1785–1873"
+bio = "Woodwardian Professor of Geology at Cambridge and lifelong scientific interlocutor of Lyell."
+wikipedia = "https://en.wikipedia.org/wiki/Adam_Sedgwick"
+
+[[people]]
+name = "Alfred Russel Wallace"
+dates = "1823–1913"
+bio = "British naturalist and co-discoverer of evolution by natural selection, whose 1869 review of Lyell's Principles prompted correspondence on human evolution."
+wikipedia = "https://en.wikipedia.org/wiki/Alfred_Russel_Wallace"

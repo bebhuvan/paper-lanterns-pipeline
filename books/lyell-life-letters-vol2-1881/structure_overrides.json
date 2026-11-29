@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "lyell-life-letters-vol2-1881",
+  "notes": "Phase-4 Plane-2 boundary, memorial narrative demotion, To His Sister / Miss Horner disambiguation, and Appendix A punctuation overrides verified against scans.",
+  "forbid_unit_splits": [
+    {
+      "page_number": 163,
+      "block_id": "p0163-b0005",
+      "bbox_y0": 140.0,
+      "anchor_text_prefix": "May, 1848.",
+      "source": "human"
+    },
+    {
+      "page_number": 193,
+      "block_id": "p0193-b0005",
+      "bbox_y0": 145.0,
+      "anchor_text_prefix": "Ipswich : July 4, 1851.",
+      "source": "human"
+    },
+    {
+      "page_number": 423,
+      "block_id": "p0423-b0005",
+      "bbox_y0": 125.0,
+      "anchor_text_prefix": "53 Harley Street: March 16, 1865.",
+      "source": "human"
+    },
+    {
+      "page_number": 331,
+      "block_id": "p0331-b0003",
+      "bbox_y0": 108.0,
+      "anchor_text_prefix": "Casa Inglese, Etna: October 1, 1858.—Here I am once more in thes",
+      "source": "human"
+    },
+    {
+      "page_number": 333,
+      "block_id": "p0333-b0007",
+      "bbox_y0": 999.0,
+      "anchor_text_prefix": "Randazzo: October 6, 1858.—After leaving Giarre, I wanted to see",
+      "source": "human"
+    },
+    {
+      "page_number": 481,
+      "block_id": "p0481-b0010",
+      "bbox_y0": 948.0,
+      "anchor_text_prefix": "‘ I have just heard the distressing news, and can hardly yet say",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 68,
+        "block_id": "p0068-b0006",
+        "bbox_y0": 375.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sophy Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 163,
+        "block_id": "p0163-b0004",
+        "bbox_y0": 98.0,
+        "anchor_text_prefix": "To Charles Bunbury, Esq.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Charles Bunbury, Esq.",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1848-05"
+    },
+    {
+      "anchor": {
+        "page_number": 193,
+        "block_id": "p0193-b0004",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "To His Sister-in-Law, Miss Horner.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Susan Horner",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1851-07-04"
+    },
+    {
+      "anchor": {
+        "page_number": 348,
+        "block_id": "p0348-b0012",
+        "bbox_y0": 818.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Caroline Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 361,
+        "block_id": "p0361-b0008",
+        "bbox_y0": 605.0,
+        "anchor_text_prefix": "To His Sister.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Marianne Lyell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 423,
+        "block_id": "p0423-b0004",
+        "bbox_y0": 85.0,
+        "anchor_text_prefix": "To Professor Heer.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Professor Heer",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1865-03-16"
+    },
+    {
+      "anchor": {
+        "page_number": 471,
+        "block_id": "p0471-b0004",
+        "bbox_y0": 102.0,
+        "anchor_text_prefix": "To Sir Charles Bunbury.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Lyell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Charles Bunbury",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1871-08-18"
+    },
+    {
+      "anchor": {
+        "page_number": 487,
+        "block_id": "p0487-b0005",
+        "bbox_y0": 368.0,
+        "anchor_text_prefix": "From Captain Basil Hall, R.N., to Leonard Horner, Esq.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Captain Basil Hall, R.N.",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Leonard Horner, Esq.",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1833-09-07"
+    }
+  ]
+}

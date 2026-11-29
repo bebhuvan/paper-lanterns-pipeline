@@ -1,0 +1,175 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "John Murray"  # title leaf (scan leaf 13): "LONDON / JOHN MURRAY, ALBEMARLE STREET / 1881" ; imprint leaf (scan leaf 8): "LONDON : PRINTED BY / SPOTTISWOODE AND CO., NEW-STREET SQUARE / AND PARLIAMENT STREET"
+editors = ["Katharine Murray Lyell"]  # title leaf (scan leaf 13): "EDITED BY HIS SISTER-IN-LAW, MRS. LYELL"
+
+[default_sender]
+name = "Charles Lyell"
+source = "title leaf (scan leaf 13): \"LIFE LETTERS AND JOURNALS OF SIR CHARLES LYELL, BART.\"; letters signed \"Charles Lyell\" or \"C. Lyell\"."
+
+[about]
+paragraphs = [
+  "Volume I of Life, Letters and Journals of Sir Charles Lyell, Bart. (London: John Murray, 1881; edited by his sister-in-law, Katharine Murray Lyell) opens with Lyell's autobiographical sketch of his childhood at Kinnordy and Bartley Lodge (1797–1814) and follows his correspondence and journals from his Oxford undergraduate years in 1816 through 1836.",
+  "Across 168 letters and journals in Chapters I–XX, Lyell chronicles his Continental tours to France, Switzerland, and Italy, his early botanical and entomological studies, his transition from law to geology, the writing and reception of Principles of Geology (1830–1833), his Presidency of the Geological Society, and his correspondence with Gideon Mantell, Dr. John Fleming, Roderick Murchison, George Poulett Scrope, Leonard Horner, Charles Babbage, Sir John Herschel, Adam Sedgwick, Charles Darwin, and his family. This Paper Lanterns edition preserves the 1881 John Murray text, diplomatic orthography, scientific nomenclature, and footnotes verbatim."
+]
+
+[[correspondents]]
+name = "Charles Lyell"
+printed = ["Charles Lyell", "C. Lyell", "Sir Charles Lyell"]
+
+[[correspondents]]
+name = "Charles Lyell, senior"
+printed = ["Father", "His Father", "Charles Lyell, senior", "Charles Lyell senior", "Charles Lyell, Esq.", "Charles Lyell Esq."]
+
+[[correspondents]]
+name = "Frances Lyell (His Mother)"
+printed = ["His Mother", "Mother", "Frances Lyell (His Mother)"]
+
+[[correspondents]]
+name = "Mary Elizabeth Horner (Lady Lyell)"
+printed = ["Miss Horner", "Mary Horner", "His Wife", "Mary"]
+
+[[correspondents]]
+name = "Gideon Algernon Mantell"
+printed = ["Gideon Mantell", "Gideon Mantell, Esq.", "G. Mantell, Esq.", "Dr. Mantell"]
+
+[[correspondents]]
+name = "John Fleming"
+printed = ["Dr. Fleming", "Rev. Dr. Fleming"]
+
+[[correspondents]]
+name = "Marianne Lyell"
+printed = ["Marianne Lyell", "His Sister Marianne"]
+
+[[correspondents]]
+name = "Caroline Lyell"
+printed = ["Caroline Lyell", "His Sister Caroline"]
+
+[[correspondents]]
+name = "Eleanor Lyell"
+printed = ["Eleanor Lyell", "Eleanor"]
+
+[[correspondents]]
+name = "Fanny Lyell"
+printed = ["Fanny Lyell"]
+
+[[correspondents]]
+name = "Maria Lyell"
+printed = ["Maria Lyell"]
+
+[[correspondents]]
+name = "Leonard Horner"
+printed = ["Leonard Horner, Esq.", "Leonard Horner"]
+
+[[correspondents]]
+name = "Roderick Impey Murchison"
+printed = ["Roderick Impey Murchison", "Roderick Murchison", "Roderick Murchison, Esq.", "Roderick J. Murchison, Esq.", "Mr. Murchison"]
+
+[[correspondents]]
+name = "George Poulett Scrope"
+printed = ["Poulett Scrope", "Poulett Scrope, Esq.", "G. Poulett Scrope"]
+
+[[correspondents]]
+name = "Charles Babbage"
+printed = ["Charles Babbage, Esq.", "C. Babbage, Esq.", "Charles Babbage"]
+
+[[correspondents]]
+name = "Sir John Frederick William Herschel"
+printed = ["Sir John Herschel", "John Herschel", "Sir J. W. Herschel"]
+
+[[correspondents]]
+name = "Adam Sedgwick"
+printed = ["Professor Sedgwick", "Rev. Adam Sedgwick"]
+
+[[correspondents]]
+name = "Sir Philip de Malpas Grey Egerton"
+printed = ["Sir Philip de Malpas Grey Egerton"]
+
+[[correspondents]]
+name = "William Willoughby Cole, Viscount Cole"
+printed = ["Viscount Cole"]
+
+[[correspondents]]
+name = "Charles Robert Darwin"
+printed = ["Charles Darwin, Esq.", "Charles Darwin"]
+
+[[people]]
+name = "Sir Charles Lyell"
+dates = "1797–1875"
+bio = "Scottish-born British geologist and author of Principles of Geology (1830–1833), whose uniformitarian synthesis of Earth history profoundly shaped nineteenth-century geology and Charles Darwin's evolutionary thought."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Lyell"
+wikisource = "https://en.wikisource.org/wiki/Author:Charles_Lyell"
+
+[[people]]
+name = "Katharine Murray Lyell"
+dates = "1817–1915"
+bio = "Botanist, daughter of Leonard Horner, and sister-in-law of Sir Charles Lyell (married to his brother Henry Lyell), who edited Life, Letters and Journals of Sir Charles Lyell, Bart. (1881)."
+wikipedia = "https://en.wikipedia.org/wiki/Katharine_Murray_Lyell"
+
+[[people]]
+name = "Mary Elizabeth Horner (Lady Lyell)"
+dates = "1808–1873"
+bio = "Conchologist, geologist, eldest daughter of Leonard Horner, and wife of Sir Charles Lyell (married July 1832), to whom his engagement and Continental journals are addressed."
+wikipedia = "https://en.wikipedia.org/wiki/Mary_Horner_Lyell"
+
+[[people]]
+name = "Frances Smith Lyell"
+dates = "1770–1850"
+bio = "Mother of Sir Charles Lyell (wife of botanist Charles Lyell of Kinnordy) and recipient of his family letters from Oxford and the Continent."
+
+[[people]]
+name = "Gideon Algernon Mantell"
+dates = "1790–1852"
+bio = "English obstetrician, geologist, and palaeontologist who discovered Iguanodon and corresponded extensively with Lyell on the Wealden strata and Cretaceous fossils."
+wikipedia = "https://en.wikipedia.org/wiki/Gideon_Mantell"
+
+[[people]]
+name = "John Fleming"
+dates = "1785–1857"
+bio = "Scottish naturalist, minister, and author of The Philosophy of Zoology (1822) and A History of British Animals (1828)."
+wikipedia = "https://en.wikipedia.org/wiki/John_Fleming_(zoologist)"
+
+[[people]]
+name = "Sir Roderick Impey Murchison"
+dates = "1792–1871"
+bio = "Scottish geologist who accompanied Lyell on his 1828 geological tour of Auvergne and northern Italy and later defined the Silurian and Devonian systems."
+wikipedia = "https://en.wikipedia.org/wiki/Roderick_Murchison"
+
+[[people]]
+name = "Leonard Horner"
+dates = "1785–1864"
+bio = "Scottish geologist, educationalist, and father-in-law of Charles Lyell (as well as father of editor Katharine Murray Lyell)."
+wikipedia = "https://en.wikipedia.org/wiki/Leonard_Horner"
+
+[[people]]
+name = "George Poulett Scrope"
+dates = "1797–1876"
+bio = "English geologist and political economist whose work on the extinct volcanoes of Auvergne influenced Lyell's uniformitarianism and who reviewed Principles of Geology in the Quarterly Review."
+wikipedia = "https://en.wikipedia.org/wiki/George_Poulett_Scrope"
+
+[[people]]
+name = "Charles Babbage"
+dates = "1791–1871"
+bio = "English mathematician, philosopher, and mechanical engineer who corresponded with Lyell on geological dynamics, climate, and scientific societies."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Babbage"
+
+[[people]]
+name = "Sir John Frederick William Herschel"
+dates = "1792–1871"
+bio = "English polymath, astronomer, and chemist who corresponded with Lyell from the Cape of Good Hope on crustal elevation, climate, and the 'mystery of mysteries'."
+wikipedia = "https://en.wikipedia.org/wiki/John_Herschel"
+
+[[people]]
+name = "Adam Sedgwick"
+dates = "1785–1873"
+bio = "Woodwardian Professor of Geology at Cambridge and President of the Geological Society who defined the Cambrian system and debated Lyell's uniformitarianism."
+wikipedia = "https://en.wikipedia.org/wiki/Adam_Sedgwick"
+
+[[people]]
+name = "Charles Robert Darwin"
+dates = "1809–1882"
+bio = "English naturalist and author of On the Origin of Species (1859), whose earliest correspondence with Lyell opens at the close of Volume I upon his return from the Beagle voyage."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Darwin"
+wikisource = "https://en.wikisource.org/wiki/Author:Charles_Darwin"

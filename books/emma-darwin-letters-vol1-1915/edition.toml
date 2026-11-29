@@ -1,0 +1,174 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "John Murray"  # title leaf (scan leaf 13, folio iii): "LONDON / JOHN MURRAY, ALBEMARLE STREET, W. / 1915"; verso (scan leaf 14): "[All rights reserved]"
+editors = ["Henrietta Litchfield"]
+
+[about]
+paragraphs = [
+  "Opening in 1792 with the marriage of Josiah Wedgwood II and Elizabeth (Bessy) Allen and running through 1838, Volume I of Emma Darwin: A Century of Family Letters chronicles the Allen, Wedgwood, and Darwin households across Cresselly, Etruria, Maer Hall, Shrewsbury, and Geneva. Edited by her daughter Henrietta Emma Darwin Litchfield (1843–1927), who arranged, dated, and annotated the family archive alongside her husband Richard Buckley Litchfield (Preface, scan leaves 17–18, folios vii–viii), this volume traces Emma Wedgwood's childhood at Maer, the Allen sisters' correspondence with Madame de Staël and J. C. L. de Sismondi, Waterloo-era letters from France and Belgium, and Charles Darwin's voyage on the Beagle up to his engagement to Emma in November 1838.",
+  "Published by John Murray in London in 1915 (title leaf, scan leaf 13, folio iii), Volume I opens with a memorial Postscript on Erasmus Darwin (1881–1915), killed in action on 24 April 1915, written by Bernard Darwin (dated May 19, 1915; scan leaves 21–26, folios i–vi), followed by the Dramatis Personae (folios xvii–xix) and Allen, Wedgwood, and Darwin family pedigrees (folios xxi–xxxi, scan leaves 37–47). This Paper Lanterns edition preserves Litchfield's editorial narrative, genealogical tables, footnotes, French and Italian passages, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Elizabeth (Bessy) Wedgwood"
+printed = ["Mrs Josiah Wedgwood", "Bessy Wedgwood", "her mother", "mother", "his wife", "wife", "her sister Mrs Josiah Wedgwood", "his mother"]
+
+[[correspondents]]
+name = "Emma Darwin (née Wedgwood)"
+printed = ["Emma Wedgwood", "Emma Darwin", "Emma", "her niece Emma Wedgwood"]
+
+[[correspondents]]
+name = "Frances (Fanny) Allen"
+printed = ["Fanny Allen", "Fanny", "her sister Fanny"]
+
+[[correspondents]]
+name = "Jessie Sismondi (née Allen)"
+printed = ["Madame Sismondi", "Jessie Allen", "Jessie", "her aunt Madame Sismondi"]
+
+[[correspondents]]
+name = "Emma Allen"
+printed = ["Emma Allen", "her sister Emma Allen", "her sister Emma"]
+
+[[correspondents]]
+name = "Sarah Elizabeth (Elizabeth) Wedgwood"
+printed = ["Elizabeth Wedgwood", "Elizabeth", "her sister Elizabeth"]
+
+[[correspondents]]
+name = "Josiah Wedgwood II"
+printed = ["Josiah Wedgwood", "his father", "her husband"]
+
+[[correspondents]]
+name = "Josiah Wedgwood III"
+printed = ["Josiah Wedgwood the younger"]
+
+[[correspondents]]
+name = "Frances (Fanny) Wedgwood (née Mackintosh)"
+printed = ["Mrs Hensleigh Wedgwood", "Fanny Wedgwood", "Fanny Mackintosh", "her niece Fanny Wedgwood"]
+
+[[correspondents]]
+name = "Charles Robert Darwin"
+printed = ["Charles Darwin", "Chas. Darwin"]
+
+[[correspondents]]
+name = "Charlotte Langton (née Wedgwood)"
+printed = ["Charlotte Wedgwood", "Charlotte Langton"]
+
+[[correspondents]]
+name = "Thomas Wedgwood"
+printed = ["Tom Wedgwood", "Tom"]
+
+[[correspondents]]
+name = "William Clifford"
+printed = ["William Clifford"]
+
+[[correspondents]]
+name = "Sarah Wedgwood"
+printed = ["Sarah Wedgwood"]
+
+[[correspondents]]
+name = "Henry Allen (Harry) Wedgwood"
+printed = ["Harry Wedgwood", "Henry Allen Wedgwood"]
+
+[[correspondents]]
+name = "Francis (Frank) Wedgwood"
+printed = ["Frank Wedgwood"]
+
+[[correspondents]]
+name = "Caroline Darwin"
+printed = ["Caroline Darwin"]
+
+[[correspondents]]
+name = "Emily Catherine (Catherine) Darwin"
+printed = ["Catherine Darwin"]
+
+[[correspondents]]
+name = "Jane Wedgwood (Mrs John Wedgwood)"
+printed = ["Mrs John Wedgwood"]
+
+[[correspondents]]
+name = "John Wedgwood"
+printed = ["John Wedgwood"]
+
+[[correspondents]]
+name = "Sir James Mackintosh"
+printed = ["Sir James Mackintosh"]
+
+[[correspondents]]
+name = "Julia Wedgwood"
+printed = ["Julia Wedgwood"]
+
+[[correspondents]]
+name = "Marianne Thornton"
+printed = ["Marianne Thornton"]
+
+[[correspondents]]
+name = "Hannah More"
+printed = ["Hannah More"]
+
+[[correspondents]]
+name = "John Allen"
+printed = ["John Allen"]
+
+[[correspondents]]
+name = "M. Jones"
+printed = ["M. Jones"]
+
+[[people]]
+name = "Emma Darwin (née Wedgwood)"
+dates = "1808–1896"
+bio = "Youngest daughter of Josiah Wedgwood II of Maer and Elizabeth Allen; married her cousin Charles Robert Darwin in 1839. Volume I traces her childhood and youth at Maer and in London and Geneva through 1838 (Dramatis Personae, scan leaf 34, folio xviii)."
+wikipedia = "https://en.wikipedia.org/wiki/Emma_Darwin"
+
+[[people]]
+name = "Henrietta Emma Litchfield (née Darwin)"
+dates = "1843–1927"
+bio = "Eldest surviving daughter of Charles and Emma Darwin, who edited and annotated this two-volume family correspondence from her aunt Elizabeth Wedgwood's papers with her husband Richard Buckley Litchfield (Preface, scan leaves 17–18)."
+wikipedia = "https://en.wikipedia.org/wiki/Henrietta_Litchfield"
+
+[[people]]
+name = "Elizabeth (Bessy) Wedgwood (née Allen)"
+dates = "1764–1846"
+bio = "Eldest daughter of John Bartlett Allen of Cresselly; married Josiah Wedgwood II in 1792. Mother of Emma Darwin and the most prolific correspondent in Volume I (Dramatis Personae, scan leaf 33, folio xvii)."
+
+[[people]]
+name = "Josiah Wedgwood II"
+dates = "1769–1843"
+bio = "Son of the master potter Josiah Wedgwood of Etruria, proprietor of Maer Hall in Staffordshire, and father of Emma Darwin (Dramatis Personae, scan leaf 34, folio xviii)."
+wikipedia = "https://en.wikipedia.org/wiki/Josiah_Wedgwood_II"
+
+[[people]]
+name = "Jessie Sismondi (née Allen)"
+dates = "1777–1853"
+bio = "Eighth daughter of John Bartlett Allen; married the Swiss-Italian historian and economist Jean Charles Léonard de Sismondi in 1819 and corresponded intimately with her sisters and niece Emma from Geneva and Chêne (Dramatis Personae, scan leaf 33, folio xvii)."
+
+[[people]]
+name = "Frances (Fanny) Allen"
+dates = "1781–1875"
+bio = "Youngest daughter of John Bartlett Allen of Cresselly; lifelong correspondent of her sisters Bessy and Jessie and aunt to Emma Darwin (Dramatis Personae, scan leaf 33, folio xvii)."
+
+[[people]]
+name = "Charles Robert Darwin"
+dates = "1809–1882"
+bio = "Naturalist; son of Dr Robert Waring Darwin and Susannah Wedgwood. Volume I covers his Shrewsbury boyhood, the Beagle voyage (1831–1836), and his engagement to his cousin Emma Wedgwood in 1838 (Dramatis Personae, scan leaf 35, folio xix)."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Darwin"
+wikisource = "https://en.wikisource.org/wiki/Author:Charles_Darwin"
+
+[[people]]
+name = "Bernard Darwin"
+dates = "1876–1961"
+bio = "Grandson of Charles and Emma Darwin and son of Francis Darwin; author of the May 19, 1915 memorial Postscript on his cousin Erasmus Darwin (1881–1915) at the opening of Volume I (scan leaf 26, folio vi)."
+wikipedia = "https://en.wikipedia.org/wiki/Bernard_Darwin"
+
+[[links]]
+label = "Emma Darwin on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Emma_Darwin"
+
+[[links]]
+label = "Henrietta Litchfield on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Henrietta_Litchfield"
+
+[[links]]
+label = "Emma Darwin, a Century of Family Letters Vol. I at Internet Archive"
+url = "https://archive.org/details/emmadarwincentur01litcuoft"

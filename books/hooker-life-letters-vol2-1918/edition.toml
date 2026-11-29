@@ -1,0 +1,246 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "John Murray"  # title leaf (scan leaf 9): "LONDON / JOHN MURRAY, ALBEMARLE STREET, W. / 1918" ; colophon leaf (scan leaf 591, folio 569): "AT THE BALLANTYNE PRESS / PRINTED BY SPOTTISWOODE, BALLANTYNE AND CO. LTD. / COLCHESTER, LONDON AND ETON, ENGLAND"
+editors = ["Leonard Huxley", "Hyacinth Symonds Hooker"]
+
+[default_sender]
+name = "Joseph Dalton Hooker"
+source = "title leaf (scan leaf 9): \"LIFE AND LETTERS OF SIR JOSEPH DALTON HOOKER O.M., G.C.S.I. / BASED ON MATERIALS COLLECTED AND ARRANGED BY LADY HOOKER / BY LEONARD HUXLEY\"; editorial chapters quote Hooker's correspondence."
+
+[about]
+paragraphs = [
+  "Opening with Economic Botany and Kew's colonial floras in the 1860s and closing with Sir Joseph Dalton Hooker's final years up to 1911, Volume II of Leonard Huxley's biography (based on materials collected and arranged by Lady Hooker, Hyacinth Symonds) chronicles Hooker's Directorship of the Royal Botanic Gardens, Kew (1865–1885), his Presidency of the Royal Society (1873–1878), the Ayrton controversy, his 1877 North American botanical journey with Asa Gray, his lifelong scientific intimacy with Charles Darwin through Darwin's death in 1882, and his retirement botanical work on the Flora of British India and Index Kewensis.",
+  "Published by John Murray in London in 1918 (printed at the Ballantyne Press by Spottiswoode, Ballantyne & Co. Ltd.; scan leaf 9 title page, scan leaves 11–12 Contents, scan leaf 591 colophon), Volume II spans Chapters XXVIII–L (plus Appendices and the two-volume Index, 569 printed pages). This Paper Lanterns edition preserves Huxley's biographical narrative, Hooker's correspondence, footnotes, botanical nomenclature, and authentic epistolary layouts verbatim."
+]
+
+[[correspondents]]
+name = "Joseph Dalton Hooker"
+printed = ["Hooker", "J. D. Hooker", "Joseph Dalton Hooker", "Jos. D. Hooker", "J.D.H.", "J. H.", "Sir Joseph Hooker"]
+
+[[correspondents]]
+name = "Hyacinth Symonds Hooker"
+printed = ["Hyacinth Symonds Hooker", "Lady Hooker"]
+
+[[correspondents]]
+name = "Maria Hooker"
+printed = ["his mother"]
+
+[[correspondents]]
+name = "Charles Darwin"
+printed = ["Charles Darwin", "Darwin", "C. Darwin", "To Charles Darwin"]
+
+[[correspondents]]
+name = "Emma Darwin"
+printed = ["Mrs. Darwin"]
+
+[[correspondents]]
+name = "Thomas Henry Huxley"
+printed = ["T. H. Huxley", "Huxley", "Thomas Henry Huxley", "To T. H. Huxley", "To Huxley"]
+
+[[correspondents]]
+name = "Asa Gray"
+printed = ["Asa Gray", "To Asa Gray"]
+
+[[correspondents]]
+name = "James Digues La Touche"
+printed = ["J. D. La Touche", "La Touche", "Rev. J. D. La Touche", "T. D. La Touche"]
+
+[[correspondents]]
+name = "Francis Darwin"
+printed = ["F. Darwin", "[Sir] F. Darwin", "Sir Francis Darwin", "Francis Darwin"]
+
+[[correspondents]]
+name = "William Erasmus Darwin"
+printed = ["W. E. Darwin", "William Erasmus Darwin"]
+
+[[correspondents]]
+name = "John Firminger Duthie"
+printed = ["John Firminger Duthie", "Mr. Duthie", "J. F. Duthie"]
+
+[[correspondents]]
+name = "Brian Houghton Hodgson"
+printed = ["Brian Hodgson", "B. H. Hodgson", "B: H: Hodgson"]
+
+[[correspondents]]
+name = "Susan Hodgson (Mrs. Hodgson)"
+printed = ["Mrs. Hodgson"]
+
+[[correspondents]]
+name = "Elizabeth Paisley"
+printed = ["Mrs. Paisley"]
+
+[[correspondents]]
+name = "Katharine Murray Lyell"
+printed = ["Mrs. Lyell"]
+
+[[correspondents]]
+name = "Daniel Oliver"
+printed = ["Professor Oliver", "Prof. Oliver"]
+
+[[correspondents]]
+name = "John Lubbock"
+printed = ["Lubbock", "Sir John Lubbock", "John Lubbock"]
+
+[[correspondents]]
+name = "Harry Bolus"
+printed = ["Mr. Bolus", "Harry Bolus"]
+
+[[correspondents]]
+name = "James Sykes Gamble"
+printed = ["J. S. Gamble"]
+
+[[correspondents]]
+name = "George Maw"
+printed = ["George Maw"]
+
+[[correspondents]]
+name = "Ayerst Hooker"
+printed = ["Ayerst Hooker"]
+
+[[correspondents]]
+name = "Algernon Bertram Freeman-Mitford, 1st Baron Redesdale"
+printed = ["Lord Redesdale", "Bertram Mitford"]
+
+[[correspondents]]
+name = "Sir Robert Harry Inglis Palgrave"
+printed = ["Inglis Palgrave"]
+
+[[correspondents]]
+name = "Francis Turner Palgrave"
+printed = ["Francis Palgrave"]
+
+[[correspondents]]
+name = "Sir Daniel Morris"
+printed = ["Sir D. Morris"]
+
+[[correspondents]]
+name = "William Speirs Bruce"
+printed = ["Dr. Bruce"]
+
+[[correspondents]]
+name = "Douglas William Freshfield"
+printed = ["D. Freshfield", "Douglas Freshfield"]
+
+[[correspondents]]
+name = "Sir Edward Fry"
+printed = ["Sir E. Fry"]
+
+[[correspondents]]
+name = "John Wesley Judd"
+printed = ["Professor Judd"]
+
+[[correspondents]]
+name = "Henry Harold Welch Pearson"
+printed = ["Professor Pearson"]
+
+[[correspondents]]
+name = "Sir Henry Barkly"
+printed = ["Sir H. Barkly"]
+
+[[correspondents]]
+name = "Edward Alexander Newell Arber"
+printed = ["Dr. E. Newell Arber", "Prof. E. A. Newell Arber"]
+
+[[correspondents]]
+name = "Colonel William Munro"
+printed = ["Col. Munro"]
+
+[[correspondents]]
+name = "William Hancock"
+printed = ["W. Hancock"]
+
+[[correspondents]]
+name = "Canon Henry Nicholson Ellacombe"
+printed = ["Henry Nicholson Ellacombe"]
+
+[[correspondents]]
+name = "Miss Lyell"
+printed = ["Miss Lyell"]
+
+[[correspondents]]
+name = "John Gunn"
+printed = ["John Gunn"]
+
+[[correspondents]]
+name = "William Fawcett"
+printed = ["Dr. Fawcett"]
+
+[[correspondents]]
+name = "Captain Robert Falcon Scott"
+printed = ["Captain Scott"]
+
+[[correspondents]]
+name = "Alfred Russel Wallace"
+printed = ["A. R. Wallace"]
+
+[[correspondents]]
+name = "Colonel David Douglas Cunningham"
+printed = ["Col. Cunningham"]
+
+[[people]]
+name = "Joseph Dalton Hooker"
+dates = "1817–1911"
+bio = "British botanist, explorer, Director of the Royal Botanic Gardens, Kew (1865–1885), President of the Royal Society (1873–1878), and Charles Darwin's closest scientific confidant."
+wikipedia = "https://en.wikipedia.org/wiki/Joseph_Dalton_Hooker"
+
+[[people]]
+name = "Leonard Huxley"
+dates = "1860–1933"
+bio = "English schoolmaster, biographer, and editor (son of Thomas Henry Huxley), who compiled and edited Life and Letters of Sir Joseph Dalton Hooker (1918) from materials arranged by Lady Hooker."
+wikipedia = "https://en.wikipedia.org/wiki/Leonard_Huxley_(writer)"
+
+[[people]]
+name = "Hyacinth Symonds Hooker (Lady Hooker)"
+dates = "1842–1921"
+bio = "Second wife of Sir Joseph Dalton Hooker (married 1876), who collected and arranged the correspondence materials for Leonard Huxley's 1918 biography."
+
+[[people]]
+name = "Katharine Murray Lyell"
+dates = "1817–1915"
+bio = "Botanist, daughter of Leonard Horner, sister-in-law of Sir Charles Lyell, editor of Life, Letters and Journals of Sir Charles Lyell (1881), and close late-life correspondent of Sir Joseph Hooker."
+wikipedia = "https://en.wikipedia.org/wiki/Katharine_Murray_Lyell"
+
+[[people]]
+name = "Charles Darwin"
+dates = "1809–1882"
+bio = "English naturalist and author of On the Origin of Species (1859), whose decades-long correspondence with Hooker continued until Darwin's death in April 1882."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Darwin"
+
+[[people]]
+name = "Thomas Henry Huxley"
+dates = "1825–1895"
+bio = "English biologist and comparative anatomist, member of the X Club, President of the Royal Society (1883–1885), lifelong friend of Hooker, and father of biographer Leonard Huxley."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Henry_Huxley"
+
+[[people]]
+name = "Asa Gray"
+dates = "1810–1888"
+bio = "American botanist at Harvard University who travelled across western North America with Hooker in 1877 and corresponded with him for over forty years."
+wikipedia = "https://en.wikipedia.org/wiki/Asa_Gray"
+
+[[people]]
+name = "Francis Darwin"
+dates = "1848–1925"
+bio = "English botanist and son of Charles Darwin; collaborated with his father on plant physiology and edited The Life and Letters of Charles Darwin (1887)."
+wikipedia = "https://en.wikipedia.org/wiki/Francis_Darwin"
+
+[[people]]
+name = "Brian Houghton Hodgson"
+dates = "1800–1894"
+bio = "British ethnologist, naturalist, and Resident in Nepal who hosted Hooker at Darjeeling in 1848 and remained a close correspondent in retirement."
+wikipedia = "https://en.wikipedia.org/wiki/Brian_Houghton_Hodgson"
+
+[[people]]
+name = "James Digues La Touche"
+dates = "1824–1899"
+bio = "Vicar of Stokesay, Shropshire, amateur geologist and botanist, and frequent correspondent of Hooker on natural history and philosophy."
+
+[[links]]
+label = "Joseph Dalton Hooker on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Joseph_Dalton_Hooker"
+
+[[links]]
+label = "Life and Letters of Sir Joseph Dalton Hooker, Vol. II at Internet Archive"
+url = "https://archive.org/details/lifelettersofsir02hookrich"

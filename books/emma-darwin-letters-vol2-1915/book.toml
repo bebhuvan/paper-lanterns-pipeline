@@ -1,0 +1,21 @@
+[book]
+book_id = "emma-darwin-letters-vol2-1915"
+title = "Emma Darwin, a Century of Family Letters, 1792–1896, Vol. II"
+author_or_editor = "Henrietta Litchfield (ed.)"
+authors = ["Henrietta Litchfield (ed.)"]
+publication_year = 1915
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_opus_scholarly"
+active_run_id = "canonical-opus55-batch-v1"
+
+[source]
+archive_id = "emmadarwincentur02litc"
+source_pdf = "sources/emmadarwincentur02litc/emmadarwincentur02litc.originals.pdf"
+source_pdf_sha256 = "097fa5fcc9e52fd7e8ce528e43e86b8e65e44365d210433e083fa76c394ad727"
+
+[extraction]
+profile = "claude_opus_scholarly"

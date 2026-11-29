@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "hooker-life-letters-vol2-1918",
+  "notes": "Phase-2/Phase-4 Plane-2 overrides: preserve authentic Feb 29 1861 ISO year-month override (p0070-b0006); demote 3 false-promoted inline blockquotes (p0286-b0007, p0321-b0011, p0322-b0004); disambiguate letter-0286 Lady Hooker -> Hyacinth Symonds Hooker.",
+  "forbid_unit_splits": [
+    {
+      "page_number": 286,
+      "block_id": "p0286-b0007",
+      "bbox_y0": 999.0,
+      "anchor_text_prefix": "I have just had a very handsome acknowledgement of service in a",
+      "source": "human"
+    },
+    {
+      "page_number": 321,
+      "block_id": "p0321-b0011",
+      "bbox_y0": 808.0,
+      "anchor_text_prefix": "Here is my screed. I do not like it altogether, but can do no be",
+      "source": "human"
+    },
+    {
+      "page_number": 322,
+      "block_id": "p0322-b0004",
+      "bbox_y0": 175.0,
+      "anchor_text_prefix": "I find, however, on enquiry of others, that they did not underst",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 70,
+        "block_id": "p0070-b0006",
+        "bbox_y0": 600.0,
+        "anchor_text_prefix": "Royal Gardens, Kew: February 29, 1861.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Joseph Dalton Hooker",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Lubbock",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1861-02"
+    },
+    {
+      "anchor": {
+        "page_number": 494,
+        "block_id": "p0494-b0006",
+        "bbox_y0": 515.0,
+        "anchor_text_prefix": "Col. Cunningham to Lady Hooker",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Col. Cunningham",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Hyacinth Symonds Hooker",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1911-01-26"
+    }
+  ]
+}
