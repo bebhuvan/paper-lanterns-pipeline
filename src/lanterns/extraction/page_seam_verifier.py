@@ -244,7 +244,7 @@ def _invoke_seam_model(
         schema_dict=_SEAM_SCHEMA,
         settings={"service_tier": "standard", "thinking_level": "low", "max_output_tokens": 512, "timeout_ms": 60_000},
     )
-    res = provider.extract_page(req)
+    res = provider.generate(req)
     if isinstance(res, ProviderSuccess):
         if ledger is not None and not is_mock:
             in_tok = int(res.provenance.get("input_tokens") or 0)

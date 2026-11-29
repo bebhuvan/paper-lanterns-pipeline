@@ -12,7 +12,7 @@ from lanterns.core.cost import CostLedger
 from lanterns.core.models import BlockIR, PageIR
 from lanterns.epistolary.compiler import compile_collection_ast
 from lanterns.epistolary.corrections import apply_corrections_and_proof_overlay
-from lanterns.providers.base import ProviderRequest, ProviderSuccess
+from lanterns.providers.base import MockProvider, ProviderRequest, ProviderSuccess
 
 
 def _blk(
@@ -292,7 +292,7 @@ def test_layer_b_two_stage_seam_verifier_and_end_to_end_compile(tmp_path: Path) 
         def __init__(self, spec: str) -> None:
             self.spec = spec
 
-        def extract_page(self, req: ProviderRequest) -> ProviderSuccess:
+        def generate(self, req: ProviderRequest) -> ProviderSuccess:
             calls.append(self.spec)
             is_first_seam = "p0001-b0002" in (req.dynamic_suffix or "")
             if is_first_seam:
@@ -364,3 +364,66 @@ def test_layer_a_pass1_prompt_and_wire_schema_encode_top_block_indent_rule() -> 
     block_props = schema["properties"]["blocks"]["items"]["properties"]
     assert "line 1" in block_props["continues_from_prev"]["description"]
     assert len(prompt.split()) <= 2000
+
+
+def test_seam_verifier_calls_provider_generate_on_mock_provider(tmp_path: Path) -> None:
+    """Regression test: `_invoke_seam_model` must call `provider.generate(req)`, not `extract_page(req)`."""
+    from lanterns.extraction.page_seam_verifier import verify_cross_page_paragraph_seams
+
+    run_dir = tmp_path / "runs" / "seam-mock" / "run-v1"
+    (run_dir / "pages").mkdir(parents=True)
+    pdf_path = _make_two_page_pdf(tmp_path / "seam.pdf", page_count=2)
+
+    p1 = _page(
+        1,
+        [
+            _blk("p0001-b0001", 1, "letter_header", "I", epistolary_transition="starts_new_letter"),
+            _blk(
+                "p0001-b0002",
+                1,
+                "body",
+                "First page ends with a full stop.",
+                alignment="indented",
+                continues_to_next=False,
+            ),
+        ],
+    )
+    p2 = _page(
+        2,
+        [
+            _blk(
+                "p0002-b0001",
+                2,
+                "body",
+                "Second page starts a new paragraph.",
+                alignment="left",
+                continues_from_prev=True,
+                continues_to_next=False,
+            )
+        ],
+    )
+    for pg in (p1, p2):
+        (run_dir / "pages" / f"page_{pg.page_number:04d}.json").write_text(pg.model_dump_json(indent=2), encoding="utf-8")
+
+    calls: list[str] = []
+
+    def _make_mock(spec: str) -> MockProvider:
+        def _responder(_req: ProviderRequest) -> dict[str, Any]:
+            calls.append(spec)
+            return {
+                "prev_line_short": True,
+                "first_line_indented": True,
+                "verdict": "new_paragraph",
+            }
+
+        return MockProvider(model=spec, responder=_responder)
+
+    report = verify_cross_page_paragraph_seams(
+        run_dir=run_dir,
+        source_pdf=pdf_path,
+        ledger=None,
+        provider_factory=_make_mock,
+    )
+    assert report["candidates_checked"] == 1
+    assert report["breaks_confirmed"] == 1
+    assert calls == ["gemini/gemini-3.8-flash", "gemini/gemini-4-hydrogen"]
