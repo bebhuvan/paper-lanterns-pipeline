@@ -95,7 +95,7 @@
               "two_column_right"
             ],
             "default": "left",
-            "description": "Printed spatial layout of the block (use 'cascading' for stepped multi-line valedictions/signatures, 'right' for right-aligned datelines/signatures)."
+            "description": "Printed spatial layout of the block (use 'indented' whenever line 1 is indented inward relative to line 2—especially on the first prose block of a page below the running header; 'cascading' for stepped multi-line valedictions/signatures; 'right' for right-aligned datelines/signatures)."
           },
           "epistolary_transition": {
             "type": "string",
@@ -126,12 +126,12 @@
           "continues_from_prev": {
             "type": "boolean",
             "default": false,
-            "description": "True when this paragraph, footnote, or table continues directly from the previous page or column."
+            "description": "True ONLY when line 1 starts flush at the left text margin aligned with line 2 to continue an unfinished paragraph, footnote, or table from the previous page or column (never true when line 1 is first-line indented)."
           },
           "continues_to_next": {
             "type": "boolean",
             "default": false,
-            "description": "True when this paragraph, footnote, or table breaks mid-sentence or mid-unit at the bottom of the page."
+            "description": "True ONLY when this paragraph, footnote, or table continues onto the next page (never true when its final printed line ends noticeably short of the right text margin after terminal punctuation)."
           },
           "table_role": {
             "type": ["string", "null"],

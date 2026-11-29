@@ -110,4 +110,24 @@ Five-loop in-memory `compile_collection_ast()` + `run_ast_validators()` + `score
 | **L3–L4:** Promote `letter_excerpt` with opener + closer; `$0` split of `letter_excerpt` on internal `editorial` | `51` books (`98` excerpts) | **FALSIFIED TWO TRAPS -> TIGHTENED:** (1) Allowing `postscript` (`P.S.`) without `signature`/`valediction` falsely promoted `2` mid-letter partial excerpts (`rammohun-roy-1914` pp. `294, 304`); restricting closers to `{signature, valediction}` promoted `3/3` genuine complete signed letters (`rammohun-roy-1914` pp. `301–302`, `toru-dutt` p. `348`, `nietzsche-wagner` p. `82`) with `0` false promotions. (2) Non-visual `$0` splitting of `letter_excerpt` on `editorial` tore a mislabelled cross-page quoted continuation in `nietzsche-wagner` `unit-0150` (`pp. 231–232`, `+1` warning); moved mid-unit exit splitting to Pass 2C visual adjudication + `runaway_letter_excerpt_span` validator (`2/2` true positives on `anandabai-joshee` `15p` `unit-0052` and `nietzsche-wagner` `CHAPTER II` spill `unit-0008`, `0` false alarms across `51` books). |
 | **L5 + Canary:** End-to-end recompile (`12` changed, `39` byte-identical) + `lifelettersofraj00coll` 4-page JP2 canary (`pp. 501, 507, 532, 539`) | `51` books + `4` canary pages (`$0.122655`) | **ADOPTED (`0` new warnings, `0` blockers, `12/12` `EPUBCheck 5.1.0` + `tei_all.rng` green):** `gemini-4-hydrogen` on unblotted `300`-DPI JP2 assembly preserved dense Bengali conjuncts (`p. 507`), `untill (sic,)` (`p. 539`), and Bentham/Amherst correspondence (`99.5/100` preview rubric). |
 
+---
+
+## 9. 74-Book Cross-Page Paragraph Seam Census & Two-Stage Remediation Benchmark (`2026-11-29`, `$0.9943`, `D31`)
+
+Reproducible scripts, seam strips, and `cost_ledger*.jsonl` preserved in gitignored `workspace/experiments/para_seam_benchmark/`:
+
+- **100% Pixel-Verified Shelf Census (`1,172` terminal-punctuation cross-page prose joins across all `74` editions; `25/25` blind agreement):**
+  - Single-page Batch extraction lacks cross-page sightlines: on the top prose block of page `N`, VLMs frequently mis-tag first-line-indented openings as `alignment="left", continues_from_prev=True` (`51.4%` false-merge rate on `claude-sonnet-5-5`, `29.3%` on `gemini-4-hydrogen`), bypassing `_is_completed_paragraph_break`.
+  - Confirmed **`566 / 1,172` (`48.3%`) false paragraph merges** (`545` `INDENTED_NEW_PARA` + `21` `OTHER_BREAK` vs. `606` valid `FLUSH_CONTINUATION`) across **`65 / 74` books (`87.8%`)** spanning all 3 collections (`curr_only` `485/742 = 65.4%`, `prev_only` `10/24 = 41.7%`, `both_true` `71/406 = 17.5%`). Across all `485` pairs where `p_curr`'s final line ended short of the right margin, **`485 / 485` (`100.0%`) were false merges** (`0` genuine continuations); all `566` shelf defects were remediated in Plane-2 (`3a62029b2`).
+- **3-Collection Benchmark (`seed=20261129`, `60` stratified pairs across `30` books in 3 collections + `12` full Pass-1 canary pages):**
+
+| Candidate / Arm | Scope | Accuracy / Precision / Recall / F1 | Verdict & Binding Design Constraint |
+| :--- | :--- | :--- | :--- |
+| **Grayscale pixel-indent threshold** | `25` ground-truth pairs (`$0.00`) | `56.0%` acc / `100%` P / `31.2%` R (`5/16`) | **KILLED:** Gutter shadows, verso bleed-through, and reader pencil marks corrupt raw row-left pixel coordinates. |
+| **`B1a–c`: `gemini-decision-1` (+ `<0.85` esc)** | `60` pairs (`3` collections) | `56.7%` (`73.3–76.7%` esc) / `25` FPs | **KILLED FOR TYPOGRAPHIC INDENTS:** `83.3%` false-positive rate on flush continuations with uncalibrated confidence (`0.854–0.986`). |
+| **`B2-raw`: `gemini-3.8-flash` unaligned strips** | `60` pairs (`3` collections) | `85.0%` acc / `78.4%` P / `96.7%` R (`8` FPs) | **FALSIFIED UNALIGNED CROPS:** Recto-to-verso left-margin shifts and uncropped `running_header` lines triggered false indent calls. |
+| **`B2-tight` → `B4-tight`: Rail-aligned `3.8-flash` → `4-hydrogen`** | `60` pairs (`3` collections) | **`96.7%` acc / `96.7%` P / `96.7%` R / `96.7%` F1** (`58/60`: `indian` `20/20`, `scientific` `20/20`, `world` `18/20`) | **ADOPTED (`extraction/page_seam_verifier.py`):** Width-normalized (`960px`), header-free/footnote-free strips hit **`100.0%` Stage-1 Flash recall (`30/30`)**, and Stage-2 Hydrogen confirmation on `new_paragraph` hits cut Flash FPs `5 -> 1` at half the Hydrogen call count (with footnote-ceiling + `min(ly0-80, eff_y1-240)` fixing both remaining tight-crop bbox drifts). |
+| **Layer A: Tightened `extract_epistolary_v1` prompt** | `12` Pass-1 pages (`3` collections) | **`5/6` (`83.3%`) defects fixed upstream; `6/6` (`100%`) controls kept** | **ADOPTED (`$0` runtime cost):** Explicit top-block line-1 vs. line-2 left-edge comparison fixed `4/4` `claude-sonnet-5-5` and `1/2` `gemini-4-hydrogen` pages upstream with `0` false splits. |
+
+
 

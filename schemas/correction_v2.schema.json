@@ -57,6 +57,7 @@
               "set_type",
               "set_alignment",
               "set_transition",
+              "set_continuation",
               "set_note_label",
               "set_cells",
               "split_block",
@@ -92,6 +93,12 @@
             "type": ["string", "null"]
           },
           "replacement_line_breaks_preserved": {
+            "type": ["boolean", "null"]
+          },
+          "replacement_continues_from_prev": {
+            "type": ["boolean", "null"]
+          },
+          "replacement_continues_to_next": {
             "type": ["boolean", "null"]
           },
           "replacement_bbox": {

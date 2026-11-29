@@ -1073,7 +1073,7 @@ def _crop_boundary_strip(
         return None
     out_p = crop_dir / f"strip_{blk.block_id}.png"
     y1 = min(1000, int(blk.bbox[3]) + 140)
-    if prev_blk is not None and prev_blk.page_number == blk.page_number - 1 and len(prev_blk.bbox) == 4:
+    if prev_blk is not None and 0 < blk.page_number - prev_blk.page_number <= 4 and len(prev_blk.bbox) == 4:
         prev_src = _resolve_page_render_or_pdf(prev_blk.page_number, run_dir, source_pdf)
         if prev_src is not None:
             top_tmp = crop_dir / f"strip_{blk.block_id}_prev.png"
@@ -2028,6 +2028,48 @@ def _run_pass2c_verification(
     return verified, escalated
 
 
+def _maybe_verify_run_paragraph_seams(
+    *,
+    pages: list[PageIR] | None,
+    skip_decisions: bool,
+    book_id: str,
+    active_run_id: str,
+    run_dir: str | Path | None,
+    source_pdf: str | Path | None,
+    pass2a_model: str,
+    max_concurrency: int,
+    cost_ceiling_usd: float,
+    out_path: str | Path | None,
+    ledger: CostLedger | None,
+    provider_factory: Callable[[str], Any],
+    repo: RepoPaths,
+) -> CostLedger | None:
+    if pages is not None or skip_decisions or parse_model_route(pass2a_model)[0] == "mock":
+        return ledger
+    cand_rdir = Path(run_dir) if run_dir is not None else repo.find_run_dir(book_id, active_run_id)
+    if cand_rdir is None or not cand_rdir.is_dir():
+        return ledger
+    if (cand_rdir / "ir" / "seam_breaks_auto.json").is_file():
+        return ledger
+    from lanterns.extraction.page_seam_verifier import verify_cross_page_paragraph_seams
+    from lanterns.extraction.proof_overlay import is_human_protected_page, load_proof_ledger
+
+    target_out = Path(out_path) if out_path is not None else (cand_rdir / "ir" / "structure_auto.json")
+    eff_ledger = ledger or CostLedger(target_out.parent / "structure_cost_ledger.jsonl", ceiling_usd=cost_ceiling_usd)
+    proof_pages = (load_proof_ledger(book_id, repo_root=repo.root).get("pages") or {}) if book_id else {}
+    prot = {int(k) for k, v in proof_pages.items() if str(k).isdigit() and is_human_protected_page(v)}
+    verify_cross_page_paragraph_seams(
+        run_dir=cand_rdir,
+        source_pdf=_resolve_pdf_hint(book_id, source_pdf, repo),
+        protected_pages=prot,
+        max_concurrency=max_concurrency,
+        ledger=eff_ledger,
+        provider_factory=provider_factory,
+        repo_root=repo.root,
+    )
+    return eff_ledger
+
+
 def run_structure_pass(
     *,
     pages: list[PageIR] | None = None,
@@ -2049,13 +2091,29 @@ def run_structure_pass(
     ledger: CostLedger | None = None,
     provider_factory: Callable[[str], Any] | None = None,
 ) -> dict[str, Any]:
-    """Execute Pass 2A -> Pass 2B -> Pass 2C and write schema-validated `structure_auto.json`."""
+    """Execute Seam Verify -> Pass 2A -> Pass 2B -> Pass 2C and write schema-validated `structure_auto.json`."""
     eff_factory = provider_factory or build_provider
     repo = RepoPaths.from_root(repo_root)
     routes = [r for r in (pass2a_model, pass2b_model, decision_model, escalation_model, fallback_model) if r]
     non_mock_routes = [r for r in routes if parse_model_route(r)[0] != "mock"]
     if non_mock_routes:
         ensure_priced_routes(non_mock_routes, root=str(repo.root))
+
+    ledger = _maybe_verify_run_paragraph_seams(
+        pages=pages,
+        skip_decisions=skip_decisions,
+        book_id=book_id,
+        active_run_id=active_run_id,
+        run_dir=run_dir,
+        source_pdf=source_pdf,
+        pass2a_model=pass2a_model,
+        max_concurrency=max_concurrency,
+        cost_ceiling_usd=cost_ceiling_usd,
+        out_path=out_path,
+        ledger=ledger,
+        provider_factory=eff_factory,
+        repo=repo,
+    )
 
     content_blocks, resolved_run_dir, fn_glosses = prepare_structure_blocks_with_glosses(
         pages,

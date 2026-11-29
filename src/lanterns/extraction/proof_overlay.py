@@ -45,6 +45,8 @@ _FIELD_REPLACEMENT_MAP: tuple[tuple[str, str], ...] = (
     ("replacement_transition", "epistolary_transition"),
     ("replacement_note_label", "note_label"),
     ("replacement_line_breaks_preserved", "line_breaks_preserved"),
+    ("replacement_continues_from_prev", "continues_from_prev"),
+    ("replacement_continues_to_next", "continues_to_next"),
 )
 
 
@@ -297,6 +299,10 @@ def _apply_split_or_merge(blocks: list[BlockIR], idx: int, corr: dict[str, Any])
                 updates["note_label"] = spec.get("note_label")
             if "line_breaks_preserved" in spec:
                 updates["line_breaks_preserved"] = bool(spec["line_breaks_preserved"])
+            if "continues_from_prev" in spec and spec["continues_from_prev"] is not None:
+                updates["continues_from_prev"] = bool(spec["continues_from_prev"])
+            if "continues_to_next" in spec and spec["continues_to_next"] is not None:
+                updates["continues_to_next"] = bool(spec["continues_to_next"])
             parts.append(target.model_copy(update=updates))
         return [*blocks[:idx], *parts, *blocks[idx + 1 :]] if parts else list(blocks)
 

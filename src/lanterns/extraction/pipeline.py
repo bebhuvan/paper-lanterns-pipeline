@@ -22,7 +22,7 @@ import pymupdf as fitz
 from lanterns.core.atomic import atomic_write_json
 from lanterns.core.config import BookConfig, load_prompt, validate_data
 from lanterns.core.cost import CostLedger
-from lanterns.core.models import PageIR
+from lanterns.core.models import BlockIR, PageIR
 from lanterns.core.paths import RepoPaths
 from lanterns.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, parse_model_route
 from lanterns.extraction.batch_runner import execute_batch_candidate_pages
@@ -130,6 +130,49 @@ def load_pages_from_run_dir(run_dir: str | Path) -> list[PageIR]:
     raise FileNotFoundError(f"No extracted PageIR artifacts found in {rdir}")
 
 
+SEAM_BREAKS_FILENAME = "seam_breaks_auto.json"
+
+
+def apply_seam_breaks_auto(pages: list[PageIR], run_dir: str | Path | None) -> list[PageIR]:
+    """Apply `<run_dir>/ir/seam_breaks_auto.json` onto `pages` prior to Plane-2 corrections and human overlays."""
+    if run_dir is None:
+        return pages
+    seam_file = Path(run_dir) / "ir" / SEAM_BREAKS_FILENAME
+    if not seam_file.is_file():
+        return pages
+    doc = json.loads(seam_file.read_text(encoding="utf-8"))
+    breaks = doc.get("breaks") or []
+    if not breaks:
+        return pages
+
+    clear_next = {(int(br["left_page"]), str(br["left_block_id"])) for br in breaks}
+    right_updates = {
+        (int(br["right_page"]), str(br["right_block_id"])): bool(br.get("first_line_indented"))
+        for br in breaks
+    }
+    out: list[PageIR] = []
+    for page in pages:
+        changed = False
+        new_blocks: list[BlockIR] = []
+        for blk in page.blocks:
+            key = (page.page_number, blk.block_id)
+            updates: dict[str, Any] = {}
+            if key in clear_next and blk.continues_to_next:
+                updates["continues_to_next"] = False
+            if key in right_updates:
+                if blk.continues_from_prev:
+                    updates["continues_from_prev"] = False
+                if right_updates[key] and blk.alignment == "left":
+                    updates["alignment"] = "indented"
+            if updates:
+                changed = True
+                new_blocks.append(blk.model_copy(update=updates))
+            else:
+                new_blocks.append(blk)
+        out.append(page.model_copy(update={"blocks": new_blocks}) if changed else page)
+    return out
+
+
 def resolve_compile_pages(
     pages: list[PageIR] | None,
     run_dir: str | Path | None,
@@ -137,14 +180,16 @@ def resolve_compile_pages(
     active_run_id: str,
     repo_root: str | Path | None,
 ) -> tuple[list[PageIR], Path | None]:
-    """Resolve explicit `pages` or load extracted `PageIR`s from `run_dir`."""
+    """Resolve explicit `pages` or load extracted `PageIR`s (with optional `seam_breaks_auto.json`) from `run_dir`."""
     resolved_run_dir = (
         Path(run_dir)
         if run_dir is not None
         else (None if pages is not None else RepoPaths.from_root(repo_root).find_run_dir(book_id, active_run_id))
     )
-    raw_pages = list(pages) if pages is not None else load_pages_from_run_dir(resolved_run_dir or "")
-    return raw_pages, resolved_run_dir
+    if pages is not None:
+        return list(pages), resolved_run_dir
+    raw_pages = load_pages_from_run_dir(resolved_run_dir or "")
+    return apply_seam_breaks_auto(raw_pages, resolved_run_dir), resolved_run_dir
 
 
 def read_ledger_spend(run_dir: Path | None, pages: list[PageIR]) -> float:
