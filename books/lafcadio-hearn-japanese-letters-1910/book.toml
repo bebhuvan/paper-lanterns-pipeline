@@ -1,0 +1,20 @@
+[book]
+book_id = "lafcadio-hearn-japanese-letters-1910"
+title = "The Japanese Letters of Lafcadio Hearn"
+author_or_editor = "Lafcadio Hearn, Elizabeth Bisland (ed.)"
+authors = ["Lafcadio Hearn, Elizabeth Bisland (ed.)"]
+publication_year = 1910
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+
+[source]
+archive_id = "japaneseletterso00hearuoft"
+source_pdf = "sources/japaneseletterso00hearuoft/japaneseletterso00hearuoft.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

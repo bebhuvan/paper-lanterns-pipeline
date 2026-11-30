@@ -1,0 +1,20 @@
+[book]
+book_id = "bismarck-love-letters-1901"
+title = "The Love Letters of Bismarck: Being Letters to His Fiancée and Wife, 1846–1889"
+author_or_editor = "Otto von Bismarck, Charlton T. Lewis (tr.)"
+authors = ["Otto von Bismarck, Charlton T. Lewis (tr.)"]
+publication_year = 1901
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+
+[source]
+archive_id = "lovelettersofbis00bismuoft"
+source_pdf = "sources/lovelettersofbis00bismuoft/lovelettersofbis00bismuoft.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

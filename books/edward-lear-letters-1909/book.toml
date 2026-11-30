@@ -1,0 +1,20 @@
+[book]
+book_id = "edward-lear-letters-1909"
+title = "Letters of Edward Lear to Chichester Fortescue (Lord Carlingford) and Frances Countess Waldegrave"
+author_or_editor = "Edward Lear, Lady Strachey (ed.)"
+authors = ["Edward Lear, Lady Strachey (ed.)"]
+publication_year = 1909
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+
+[source]
+archive_id = "lettersofedwardl00learuoft"
+source_pdf = "sources/lettersofedwardl00learuoft/lettersofedwardl00learuoft.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"
