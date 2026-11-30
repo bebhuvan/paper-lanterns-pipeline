@@ -623,6 +623,7 @@ def _join_cross_page_pair(
     can_harmonize = (
         left_blk.type != right_blk.type
         and compat_type
+        and not (left_blk.type == "editorial" and right_blk.type in {"body", "blockquote"})
         and ((left_blk.continues_to_next and right_blk.continues_from_prev) or starts_lowercase(right_blk.plain_text))
     )
     target_type = left_blk.type if can_harmonize else right_blk.type

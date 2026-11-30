@@ -31,6 +31,7 @@ from lanterns.core.tags import (
     normalize_note_label,
     parse_tagged_text,
     resolve_endnote_row_target,
+    split_note_label_markers,
     split_side_by_side_footnote_tagged,
     strip_redundant_leading_label,
 )
@@ -283,16 +284,16 @@ def _link_block_callouts(
     findings: list[ValidationFinding],
     has_page_footnotes: bool = False,
 ) -> None:
-    own_lbl = normalize_note_label(blk.note_label) if blk.type == "footnote" else ""
-    if blk.type == "footnote" and own_lbl in SYMBOL_NOTE_LABELS:
-        legend_by_sym.pop(own_lbl, None)
+    own_labels = set(split_note_label_markers(blk.note_label)) if blk.type == "footnote" else set()
+    for lbl in own_labels & SYMBOL_NOTE_LABELS:
+        legend_by_sym.pop(lbl, None)
     for raw_marker in _block_callout_markers(blk, allow_legacy_sup=allow_legacy_sup):
         m_norm = normalize_note_label(raw_marker)
         if not m_norm:
             continue
         is_fn_self = blk.type == "footnote" and (
-            m_norm == own_lbl
-            or (m_norm not in SYMBOL_NOTE_LABELS and f"<fnref>{raw_marker}" not in blk.tagged_text and not own_lbl)
+            m_norm in own_labels
+            or (m_norm not in SYMBOL_NOTE_LABELS and f"<fnref>{raw_marker}" not in blk.tagged_text and not own_labels)
         )
         if is_fn_self:
             continue
@@ -402,9 +403,9 @@ def resolve_block_callout_targets(
     for raw_marker in _block_callout_markers(block, allow_legacy_sup=eff_sup):
         m_norm = normalize_note_label(raw_marker)
         chosen = next(
-            (fn for fn in candidates if fn.footnote_id not in used_ids and normalize_note_label(fn.label) == m_norm),
+            (fn for fn in candidates if fn.footnote_id not in used_ids and m_norm in split_note_label_markers(fn.label)),
             None,
-        ) or next((fn for fn in candidates if normalize_note_label(fn.label) == m_norm), None)
+        ) or next((fn for fn in candidates if m_norm in split_note_label_markers(fn.label)), None)
         if chosen is not None:
             used_ids.add(chosen.footnote_id)
             resolved.append((raw_marker, chosen.footnote_id))

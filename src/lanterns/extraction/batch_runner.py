@@ -34,6 +34,7 @@ from lanterns.providers.base import (
     ProviderRequest,
     ProviderResult,
     ProviderSuccess,
+    detect_page_wire_corruption,
 )
 from lanterns.providers.gemini_cli_harness import load_native_scan_check
 from lanterns.providers.router import (
@@ -302,8 +303,18 @@ def _persist_batch_success(
         status="ok",
     )
     final_succ, extra_cost, up_rescued = _maybe_upright_batch_success(pnum, succ, req, router, ledger)
-    final_prov = dict(final_succ.provenance or {})
     total_cost = round(cost + extra_cost, 8)
+    attempts_payload: list[dict[str, Any]] = [{"stage": stage, "status": "ok"}]
+    if req.schema_name == "page_extract_wire" and (anom := detect_page_wire_corruption(final_succ.data)):
+        anom_out = router.rescue_anomalous_success(
+            req, final_succ, anom, page_number=pnum, ledger=ledger, base_cost=total_cost
+        )
+        if anom_out.success is not None:
+            final_succ = anom_out.success
+        total_cost = anom_out.total_cost_usd
+        rescued = rescued or anom_out.rescued
+        attempts_payload = [a.__dict__ for a in anom_out.attempts]
+    final_prov = dict(final_succ.provenance or {})
     extra_warns = ["jbig2_lossy_mask_risk"] if pf.uses_jbig2 else []
     atomic_write_json(
         raw_wire_dir / f"page_{pnum:04d}.json",
@@ -311,7 +322,7 @@ def _persist_batch_success(
             "page_number": pnum,
             "wire": final_succ.data,
             "provenance": final_prov,
-            "attempts": [{"stage": stage, "status": "ok"}],
+            "attempts": attempts_payload,
         },
     )
     page_ir = normalize_wire_to_page_ir(

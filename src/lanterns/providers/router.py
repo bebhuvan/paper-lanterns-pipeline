@@ -30,6 +30,7 @@ from lanterns.providers.base import (
     ProviderRequest,
     ProviderResult,
     ProviderSuccess,
+    detect_page_wire_corruption,
 )
 from lanterns.providers.gemini import GeminiProvider
 from lanterns.providers.gemini_cli_harness import GeminiCLIHarnessProvider, load_native_scan_check
@@ -346,6 +347,20 @@ class FallbackRouter:
             t1_res, t1_cost = self._call_tracked(self.primary_provider, t1_req, page_number, ledger, "tier1_primary", 1, attempts)
             total_cost += t1_cost
             if isinstance(t1_res, ProviderSuccess):
+                anom = detect_page_wire_corruption(t1_res.data) if request.schema_name == "page_extract_wire" else None
+                if anom is not None:
+                    attempts[-1].status = "anomaly"
+                    attempts[-1].error_kind = "script_anomaly"
+                    attempts[-1].message = anom
+                    return self.rescue_anomalous_success(
+                        request,
+                        t1_res,
+                        anom,
+                        page_number=page_number,
+                        ledger=ledger,
+                        attempts=attempts,
+                        base_cost=total_cost,
+                    )
                 return RouterOutcome(
                     success=t1_res,
                     failed_closed=False,
@@ -587,6 +602,103 @@ class FallbackRouter:
             if ledger is not None and ledger.cancelled_event.is_set():
                 break
         return None, spent
+
+    def _probe_anomaly_retry(
+        self,
+        provider: Any,
+        req: ProviderRequest,
+        page_number: int,
+        ledger: CostLedger | None,
+        stage_label: str,
+        tier: int,
+        attempts: list[RouterAttempt],
+    ) -> tuple[ProviderSuccess | None, float, bool]:
+        res, c = self._call_tracked(provider, req, page_number, ledger, stage_label, tier, attempts)
+        if isinstance(res, ProviderError):
+            return None, c, res.kind == ProviderErrorKind.AUTH
+        if isinstance(res, ProviderSuccess):
+            cand_anom = detect_page_wire_corruption(res.data)
+            if cand_anom is None:
+                return res, c, False
+            attempts[-1].status = "anomaly"
+            attempts[-1].error_kind = "script_anomaly"
+            attempts[-1].message = cand_anom
+        return None, c, False
+
+    def rescue_anomalous_success(
+        self,
+        request: ProviderRequest,
+        t1_succ: ProviderSuccess,
+        anom_reason: str,
+        *,
+        page_number: int,
+        ledger: CostLedger | None = None,
+        attempts: list[RouterAttempt] | None = None,
+        base_cost: float = 0.0,
+    ) -> RouterOutcome:
+        """Retry an anomalous Tier-1 extraction across `[L01]` scanline, Tier-2 same-family, and Tier-3 cross-family."""
+        eff_attempts = list(attempts) if attempts is not None else [
+            RouterAttempt(
+                tier=1,
+                strategy="tier1_batch",
+                provider=str(getattr(self.primary_provider, "name", "unknown")),
+                model=str(getattr(self.primary_provider, "model", "unknown")),
+                status="anomaly",
+                error_kind="script_anomaly",
+                message=anom_reason,
+                cost_usd=float((t1_succ.provenance or {}).get("cost_estimate_usd") or 0.0),
+            )
+        ]
+        spent = float(base_cost)
+        primary_family = str(getattr(self.primary_provider, "name", "gemini"))
+
+        candidates: list[tuple[Any, ProviderRequest, str, int]] = []
+        if not self.use_scanline_prefix:
+            sl_req = _with_scanline_prefix(self._prepare_same_family_req(request, primary_family))
+            candidates.append((self.primary_provider, sl_req, "tier2_anomaly_scanline_retry", 2))
+        for alt in self._resolved_fallbacks():
+            fam = str(getattr(alt, "name", ""))
+            if fam == primary_family:
+                candidates.append((alt, self._prepare_same_family_req(request, primary_family), "tier2_anomaly_same_family", 2))
+        for backup in self._resolved_fallbacks():
+            fam = str(getattr(backup, "name", ""))
+            if fam != primary_family:
+                candidates.append((backup, _for_non_gemini_family(request, self.prompt_fallback_text), "tier3_anomaly_cross_family", 3))
+
+        auth_failed_families: set[str] = set()
+        for cand_prov, cand_req, stage_lbl, tier_num in candidates:
+            if ledger is not None and ledger.cancelled_event.is_set():
+                break
+            fam = str(getattr(cand_prov, "name", ""))
+            if fam in auth_failed_families:
+                continue
+            ok_res, c, is_auth = self._probe_anomaly_retry(cand_prov, cand_req, page_number, ledger, stage_lbl, tier_num, eff_attempts)
+            spent += c
+            if is_auth:
+                auth_failed_families.add(fam)
+            if ok_res is not None:
+                return RouterOutcome(
+                    success=ok_res,
+                    failed_closed=False,
+                    rescued=True,
+                    tier_reached=tier_num,
+                    total_cost_usd=round(spent, 8),
+                    attempts=eff_attempts,
+                )
+
+        flagged_data = copy.deepcopy(t1_succ.data)
+        warns = list(flagged_data.get("warning_codes") or [])
+        if "script_anomaly_unrescued" not in warns:
+            warns.append("script_anomaly_unrescued")
+        flagged_data["warning_codes"] = warns
+        return RouterOutcome(
+            success=ProviderSuccess(data=flagged_data, raw_response=t1_succ.raw_response, provenance=t1_succ.provenance),
+            failed_closed=False,
+            rescued=False,
+            tier_reached=1,
+            total_cost_usd=round(spent, 8),
+            attempts=eff_attempts,
+        )
 
     def _call_tracked(
         self,

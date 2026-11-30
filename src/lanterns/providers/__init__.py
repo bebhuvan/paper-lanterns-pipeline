@@ -12,6 +12,7 @@ from lanterns.providers.base import (
     ProviderResult,
     ProviderSuccess,
     clamp_wire_bboxes,
+    detect_page_wire_corruption,
 )
 from lanterns.providers.gemini import (
     GeminiProvider,
@@ -66,6 +67,7 @@ __all__ = [
     "clamp_wire_bboxes",
     "claude_clean_schema",
     "claude_fit_size",
+    "detect_page_wire_corruption",
     "gemini_resolve_thinking_level",
     "gemini_supports_explicit_cache",
     "gemini_uses_default_sampling",

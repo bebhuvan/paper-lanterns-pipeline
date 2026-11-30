@@ -37,6 +37,7 @@ from lanterns.providers.base import (
     ProviderRequest,
     ProviderResult,
     ProviderSuccess,
+    clamp_wire_bboxes,
     validate_wire_if_requested,
 )
 
@@ -131,8 +132,7 @@ def _allows_null(prop_schema: Any) -> bool:
     return any(isinstance(opt, dict) and opt.get("type") == "null" for opt in (prop_schema.get("anyOf") or []))
 
 
-def reconcile_claude_wire_output(data: Any, schema: dict[str, Any] | None) -> Any:
-    """Drop `null` emitted for optional non-nullable fields and clamp edge `bbox` ints (`0..1000`)."""
+def _reconcile_claude_node(data: Any, schema: dict[str, Any] | None, *, clamp_bbox: bool) -> Any:
     if schema is None or not isinstance(data, dict):
         return data
     props = schema.get("properties") if isinstance(schema.get("properties"), dict) else {}
@@ -142,15 +142,34 @@ def reconcile_claude_wire_output(data: Any, schema: dict[str, Any] | None) -> An
         pschema = props.get(key)
         if val is None and key not in req and not _allows_null(pschema):
             continue
-        if key == "bbox" and isinstance(val, list) and len(val) == 4 and all(isinstance(x, int) for x in val):
+        if clamp_bbox and key == "bbox" and isinstance(val, list) and len(val) == 4 and all(isinstance(x, int) for x in val):
             out[key] = [max(0, min(1000, x)) for x in val]
         elif isinstance(val, list) and isinstance(pschema, dict) and isinstance(pschema.get("items"), dict):
             item_schema = pschema["items"]
-            out[key] = [reconcile_claude_wire_output(it, item_schema) if isinstance(it, dict) else it for it in val]
+            out[key] = [
+                _reconcile_claude_node(it, item_schema, clamp_bbox=clamp_bbox) if isinstance(it, dict) else it
+                for it in val
+            ]
         elif isinstance(val, dict) and isinstance(pschema, dict):
-            out[key] = reconcile_claude_wire_output(val, pschema)
+            out[key] = _reconcile_claude_node(val, pschema, clamp_bbox=clamp_bbox)
         else:
             out[key] = val
+    return out
+
+
+def reconcile_claude_wire_output(
+    data: Any,
+    schema: dict[str, Any] | None,
+    *,
+    clamp_bboxes: bool = True,
+) -> Any:
+    """Drop `null` emitted for optional non-nullable fields and optionally rescale/clamp `bbox` ints (`0..1000`)."""
+    if schema is None or not isinstance(data, dict):
+        return data
+    has_blocks = isinstance(data.get("blocks"), list)
+    out = _reconcile_claude_node(data, schema, clamp_bbox=clamp_bboxes and not has_blocks)
+    if clamp_bboxes and has_blocks and isinstance(out, dict):
+        clamp_wire_bboxes(out)
     return out
 
 
@@ -577,7 +596,7 @@ class AnthropicProvider:
                 provenance=prov,
             )
         schema_obj = request.schema_dict or (load_schema(request.schema_name) if request.schema_name else None)
-        data = reconcile_claude_wire_output(data, schema_obj)
+        data = reconcile_claude_wire_output(data, schema_obj, clamp_bboxes=request.schema_name != "page_extract_wire")
         err = validate_wire_if_requested(request, data, raw_response=raw, provenance=prov)
         if err is not None:
             return err

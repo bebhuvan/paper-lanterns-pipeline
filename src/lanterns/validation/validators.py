@@ -18,7 +18,7 @@ from lanterns.core.models import (
     CollectionAST,
     ValidationFinding,
 )
-from lanterns.core.tags import SYMBOL_NOTE_LABELS, build_page_legacy_sup_map
+from lanterns.core.tags import SYMBOL_NOTE_LABELS, build_page_legacy_sup_map, split_note_label_markers
 from lanterns.core.unicode_norm import is_valid_printed_folio
 from lanterns.epistolary.compiler import _block_callout_markers, normalize_note_label
 from lanterns.epistolary.corrections import is_human_protected_page
@@ -455,7 +455,7 @@ def footnote_parity(
     for fn in ast.footnotes.values():
         notes_by_page[fn.origin_page].append(fn)
         for bid in fn.referenced_in_block_ids:
-            notes_by_block[bid].append(normalize_note_label(fn.label))
+            notes_by_block[bid].extend(split_note_label_markers(fn.label))
     page_sup_map = build_page_legacy_sup_map(ast.pages, notes_by_page)
 
     letter_by_block = {bid: lu.letter_id for lu in ast.letters for bid in lu.block_ids}
@@ -922,9 +922,9 @@ def _detect_diacritic_drift(
 
     findings: list[ValidationFinding] = []
     for stem, counts in by_stem.items():
-        accented = {form: cnt for form, cnt in counts.items() if not form.isascii()}
-        bare = {form: cnt for form, cnt in counts.items() if form.isascii()}
-        if len({form.casefold() for form in accented}) >= 2:
+        accented = {form: cnt for form, cnt in counts.items() if not form.replace("\u017f", "s").isascii()}
+        bare = {form: cnt for form, cnt in counts.items() if form.replace("\u017f", "s").isascii()}
+        if len({form.replace("\u017f", "s").casefold() for form in accented}) >= 2:
             forms_summary = ", ".join(f"{k} ({v}x)" for k, v in counts.most_common(4))
             first_form = next(iter(accented))
             pnum, bid = locs[(stem, first_form)][0]

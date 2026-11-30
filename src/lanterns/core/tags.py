@@ -443,9 +443,10 @@ def build_page_legacy_sup_map(
             continue
         blocks = getattr(p, "blocks", ())
         fn_labels = {
-            normalize_note_label(getattr(b, "note_label", None))
+            lbl
             for b in blocks
             if getattr(b, "type", None) == "footnote" and getattr(b, "note_label", None)
+            for lbl in split_note_label_markers(getattr(b, "note_label", None))
         } - fnref_by_p.get(pnum, set())
         if notes_by_page:
             for off in (-1, 0, 1):
@@ -453,7 +454,8 @@ def build_page_legacy_sup_map(
                 fn_labels.update(
                     lbl
                     for fn in notes_by_page.get(q, ())
-                    if (lbl := normalize_note_label(getattr(fn, "label", None))) and lbl not in fnref_by_p.get(q, set())
+                    for lbl in split_note_label_markers(getattr(fn, "label", None))
+                    if lbl and lbl not in fnref_by_p.get(q, set())
                 )
         fn_labels.discard("")
         out[pnum] = bool(fn_labels & _page_legacy_sup_only_labels(p))
@@ -612,6 +614,10 @@ def resolve_endnote_row_target(
     return target_page, target_folio, norm_lbl, tagged_text
 
 
+_EXPANDABLE_TYPO_SYMBOLS = SYMBOL_NOTE_LABELS | frozenset({"††"})
+_NOTE_LABEL_RANGE_RE = re.compile(r"^(\d{1,3})\s*[-–—]\s*(\d{1,3})$")
+
+
 def normalize_note_label(raw_label: str | None) -> str:
     """Normalize printed footnote marker for deterministic callout-to-note pairing."""
     if raw_label is None:
@@ -620,6 +626,29 @@ def normalize_note_label(raw_label: str | None) -> str:
     if cleaned.endswith(".") and len(cleaned) > 1 and cleaned[:-1].isalnum():
         cleaned = cleaned[:-1]
     return cleaned.strip()
+
+
+def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
+    """Expand single, comma-consolidated, or bounded range `note_label` into bare markers."""
+    if note_label is None:
+        return ()
+    raw = normalize_diplomatic_text(str(note_label)).strip()
+    if not raw:
+        return ()
+    if "," in raw:
+        parts = [normalize_note_label(p) for p in raw.split(",") if normalize_note_label(p)]
+        if len(parts) >= 2 and all(
+            p in _EXPANDABLE_TYPO_SYMBOLS or (p.isascii() and p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha())
+            for p in parts
+        ):
+            return tuple(dict.fromkeys(parts))
+    cleaned = raw.strip("()[]").rstrip(".")
+    if m := _NOTE_LABEL_RANGE_RE.match(cleaned):
+        lo, hi = int(m.group(1)), int(m.group(2))
+        if 1 <= lo < hi <= 999 and (hi - lo) <= 5:
+            return tuple(str(n) for n in range(lo, hi + 1))
+    norm = normalize_note_label(cleaned)
+    return (norm,) if norm else ()
 
 
 def strip_redundant_leading_label(tagged_text: str, norm_label: str) -> str:

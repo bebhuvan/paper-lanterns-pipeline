@@ -40,7 +40,9 @@ from lanterns.core.tags import (
     page_fnref_labels,
     parse_tagged_text,
     promote_bare_symbol_in_tagged,
+    split_note_label_markers,
     split_tagged_cells_balanced,
+    strip_constrained_tags,
 )
 from lanterns.core.unicode_norm import (
     CONTROL_CHARS_WARNING,
@@ -53,6 +55,7 @@ from lanterns.core.unicode_norm import (
     unescape_literal_newlines,
 )
 from lanterns.extraction.line_wraps import starts_lowercase
+from lanterns.providers.base import clamp_wire_bboxes
 
 _TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶", "★", "✱", "✳", "﹡", "＊", "☆", "⁎", "∗"})
 _LEADING_PLAIN_SYMBOL_RE = re.compile(r"^\s*([*†‡§‖¶★✱✳﹡＊☆⁎∗]{1,2})\s+\S")
@@ -70,22 +73,30 @@ _LINE_BREAK_EPISTOLARY_TYPES = frozenset(
 )
 
 
-def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
-    """Expand single or comma-consolidated `note_label` into bare marker strings."""
-    if note_label is None:
-        return ()
-    raw = normalize_diplomatic_text(str(note_label)).strip()
-    if not raw:
-        return ()
-    if "," in raw:
-        parts = [p.strip().strip("()[]").rstrip(".") for p in raw.split(",") if p.strip()]
-        if len(parts) >= 2 and all(
-            p in _TYPO_FN_SYMBOLS or (p.isascii() and p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha())
-            for p in parts
-        ):
-            return tuple(dict.fromkeys(parts))
-    cleaned = raw.strip("()[]").rstrip(".")
-    return (cleaned,) if cleaned else ()
+_LEADING_FNREF_ECHO_RE = re.compile(
+    r"^\s*(?:\(\s*<fnref>\s*([^<]+?)\s*</fnref>\s*\)|\[\s*<fnref>\s*([^<]+?)\s*</fnref>\s*\]|<fnref>\s*([^<]+?)\s*</fnref>\.?)\s*"
+)
+
+
+def _strip_leading_fnref_echo(
+    tagged_text: str,
+    note_label: str | None,
+    *,
+    continues_from_prev: bool = False,
+) -> tuple[str, str | None]:
+    """Strip a redundant leading `<fnref>...</fnref>` label echo into `note_label` while preserving nested inline `<fnref>`s."""
+    if continues_from_prev or "<fnref>" not in tagged_text:
+        return tagged_text, note_label
+    m = _LEADING_FNREF_ECHO_RE.match(tagged_text)
+    if not m:
+        return tagged_text, note_label
+    echo_norm = normalize_note_label(next((g for g in m.groups() if g), ""))
+    rest = tagged_text[m.end() :].lstrip()
+    if not echo_norm or not rest or not strip_constrained_tags(rest).strip():
+        return tagged_text, note_label
+    if note_label and echo_norm not in split_note_label_markers(note_label):
+        return tagged_text, note_label
+    return rest, (note_label or echo_norm)
 
 
 def canonicalize_footnote_label(
@@ -546,6 +557,12 @@ def _build_single_block_ir(
         if btype in {"footnote", "margin_note"}
         else None
     )
+    if btype == "footnote":
+        stripped_tag, note_label = _strip_leading_fnref_echo(
+            canonical_tagged, note_label, continues_from_prev=cont_prev
+        )
+        if stripped_tag != canonical_tagged:
+            canonical_tagged, plain_text, spans = parse_tagged_text(stripped_tag)
     preserve_lb = bool(raw.get("line_breaks_preserved", False)) or (
         btype in _LINE_BREAK_EPISTOLARY_TYPES and ("\n" in canonical_tagged or btype in {"verse", "epigraph"})
     )
@@ -623,6 +640,7 @@ def normalize_wire_to_page_ir(
 ) -> PageIR:
     """Convert raw `PageExtractWire` dict into a normalized `PageIR` with typed `BlockIR` records."""
     cleaned_wire, had_ctrl = strip_control_chars(wire_data)
+    clamp_wire_bboxes(cleaned_wire)
     raw_folio = cleaned_wire.get("printed_folio")
     printed_folio = (
         normalize_printed_folio(normalize_diplomatic_text(str(raw_folio)), page_number)
@@ -1052,9 +1070,18 @@ def _repair_page_footnote_labels(
                 sym_norm = normalize_note_label(m_sym.group(1))
                 if sym_norm in page_callouts:
                     new_lbl = sym_norm
+        new_tagged, new_lbl = _strip_leading_fnref_echo(
+            blk.tagged_text, new_lbl, continues_from_prev=blk.continues_from_prev
+        )
+        upd: dict[str, Any] = {}
         if new_lbl != blk.note_label:
+            upd["note_label"] = new_lbl
+        if new_tagged != blk.tagged_text:
+            ct, cp, csp = parse_tagged_text(new_tagged)
+            upd.update({"tagged_text": ct, "plain_text": cp, "spans": csp})
+        if upd:
             changed = True
-            new_blocks.append(blk.model_copy(update={"note_label": new_lbl}))
+            new_blocks.append(blk.model_copy(update=upd))
         else:
             new_blocks.append(blk)
     return page.model_copy(update={"blocks": new_blocks}) if changed else page
@@ -1315,7 +1342,7 @@ def repair_pages_for_compile(
 
 
 def _page_has_note_label(notes: list[Any], marker_norm: str) -> bool:
-    return any(normalize_note_label(getattr(fn, "label", None)) == marker_norm for fn in notes)
+    return any(marker_norm in split_note_label_markers(getattr(fn, "label", None)) for fn in notes)
 
 
 def _match_adjacent_numeric_footnote(
@@ -1330,7 +1357,7 @@ def _match_adjacent_numeric_footnote(
         adj_notes = notes_by_page.get(adj, [])
         if both_reset and _page_has_note_label(adj_notes, "1"):
             continue
-        hit = next((fn for fn in adj_notes if normalize_note_label(fn.label) == marker_norm), None)
+        hit = next((fn for fn in adj_notes if marker_norm in split_note_label_markers(fn.label)), None)
         if hit is not None and not (_page_has_note_label(adj_notes, "1") and getattr(hit, "referenced_in_block_ids", None)):
             return hit
     return None
@@ -1346,7 +1373,7 @@ def collect_pages_with_footnotes(pages: Iterable[Any]) -> set[int]:
 
 
 def _unclaimed_with_label(notes: list[Any], marker_norm: str) -> list[Any]:
-    return [fn for fn in notes if not fn.referenced_in_block_ids and normalize_note_label(fn.label) == marker_norm]
+    return [fn for fn in notes if not fn.referenced_in_block_ids and marker_norm in split_note_label_markers(fn.label)]
 
 
 def match_shared_or_same_page_footnote(
@@ -1360,28 +1387,38 @@ def match_shared_or_same_page_footnote(
 ) -> Any:
     """Match an already-claimed same-page note or unambiguous adjacent shared note without masking drops."""
     curr_notes = notes_by_page.get(page_num, [])
-    same_hit = next((fn for fn in curr_notes if normalize_note_label(fn.label) == marker_norm), None)
+    same_hit = next((fn for fn in curr_notes if marker_norm in split_note_label_markers(fn.label)), None)
     if same_hit is not None:
         return same_hit
     if not allow_cross_page:
         return None
 
-    curr_note_labels = {normalize_note_label(fn.label) for fn in curr_notes if getattr(fn, "label", None)}
+    curr_note_labels = {
+        lbl
+        for fn in curr_notes
+        if getattr(fn, "label", None)
+        for lbl in split_note_label_markers(fn.label)
+    }
     curr_callouts = set(page_callout_labels.get(page_num, ()))
     if (num_hit := _match_adjacent_numeric_footnote(marker_norm, page_num, notes_by_page, "1" in curr_note_labels)) is not None:
         return num_hit
 
     for adj in (page_num - 1, page_num + 1):
         adj_notes = notes_by_page.get(adj, [])
-        adj_labels = {normalize_note_label(fn.label) for fn in adj_notes if getattr(fn, "label", None)}
+        adj_labels = {
+            lbl
+            for fn in adj_notes
+            if getattr(fn, "label", None)
+            for lbl in split_note_label_markers(fn.label)
+        }
         if len((curr_callouts - curr_note_labels) & adj_labels) >= 2:
-            hit = next((fn for fn in adj_notes if normalize_note_label(fn.label) == marker_norm), None)
+            hit = next((fn for fn in adj_notes if marker_norm in split_note_label_markers(fn.label)), None)
             if hit is not None:
                 return hit
 
     if marker_norm in SYMBOL_NOTE_LABELS and not curr_notes and not has_page_footnotes:
         for adj in (page_num + 1, page_num - 1):
-            hit = next((fn for fn in notes_by_page.get(adj, []) if normalize_note_label(fn.label) == marker_norm), None)
+            hit = next((fn for fn in notes_by_page.get(adj, []) if marker_norm in split_note_label_markers(fn.label)), None)
             if hit is not None:
                 return hit
     return None
@@ -1398,7 +1435,8 @@ def match_callout_with_guard(
     allow_cross_page: bool = True,
 ) -> Any:
     """Match a callout in exact priority order while guarding TOC and missing-label pages."""
-    same_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num, []), marker_norm)
+    curr_notes = notes_by_page.get(page_num, [])
+    same_unclaimed = _unclaimed_with_label(curr_notes, marker_norm)
     if not allow_cross_page:
         if same_unclaimed:
             return same_unclaimed[0]
@@ -1410,7 +1448,7 @@ def match_callout_with_guard(
             allow_cross_page=False,
         )
     prev_unclaimed = _unclaimed_with_label(notes_by_page.get(page_num - 1, []), marker_norm)
-    if prev_unclaimed and (not same_unclaimed or continues_from_prev):
+    if prev_unclaimed and (continues_from_prev or not _page_has_note_label(curr_notes, marker_norm)):
         return prev_unclaimed[0]
     if same_unclaimed:
         return same_unclaimed[0]
@@ -1456,7 +1494,7 @@ def promote_attested_legacy_sup_callouts(
     is_mixed = book_uses_numeric_fnref(pages)
     fns_by_page: dict[int, set[str]] = {}
     for fn in footnotes.values():
-        if lbl := normalize_note_label(fn.label):
+        for lbl in split_note_label_markers(fn.label):
             fns_by_page.setdefault(fn.origin_page, set()).add(lbl)
     present_by_page = {
         p.page_number: page_fnref_labels(p)

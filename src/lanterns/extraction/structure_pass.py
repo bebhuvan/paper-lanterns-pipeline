@@ -547,6 +547,29 @@ def _lookup_block_idx(raw_id: Any, id_to_idx: dict[str, int], norm_to_idx: dict[
     return norm_to_idx.get(norm)
 
 
+def _shift_start_onto_page_top_headpiece(
+    blocks: list[BlockIR],
+    s_i: int,
+    prev_start: int,
+    sec_item: dict[str, Any],
+) -> int:
+    if str(sec_item.get("kind") or "chapter") == "backmatter" or s_i <= prev_start:
+        return s_i
+    head = blocks[s_i]
+    if head.type not in {"heading", "letter_header"}:
+        return s_i
+    walk = s_i
+    while (
+        walk > prev_start
+        and blocks[walk - 1].page_number == head.page_number
+        and blocks[walk - 1].type in {"illustration", "ornamental_break"}
+    ):
+        walk -= 1
+    if walk < s_i and walk > prev_start and blocks[walk - 1].page_number < head.page_number:
+        return walk
+    return s_i
+
+
 def _snap_contiguous_spans(
     raw_spans: list[dict[str, Any]],
     blocks: list[BlockIR],
@@ -584,6 +607,7 @@ def _snap_contiguous_spans(
         if stitched and s_i <= stitched[-1]["start_idx"]:
             continue
         if stitched:
+            s_i = _shift_start_onto_page_top_headpiece(blocks, s_i, stitched[-1]["start_idx"], item)
             stitched[-1]["end_idx"] = s_i - 1
         stitched.append({**item, "start_idx": s_i, "end_idx": len(blocks) - 1})
     return stitched
@@ -661,6 +685,18 @@ def _is_subbatch_split_candidate(
     )
 
 
+def _enter_subbatch_block(in_enclosure: bool, enc_start_page: int, blk: BlockIR) -> tuple[bool, int]:
+    """Reset unclosed Pass-1 enclosure state at top-level letter headers or >12-page runaway spans."""
+    if in_enclosure:
+        if blk.type == "letter_header" and blk.epistolary_transition == "starts_new_letter":
+            in_enclosure = False
+        elif blk.page_number - enc_start_page > 12:
+            in_enclosure = False
+    if blk.epistolary_transition == "starts_enclosure":
+        return True, blk.page_number
+    return in_enclosure, enc_start_page
+
+
 def _split_section_subbatches(
     sec_blocks: list[BlockIR],
     max_openers: int = 160,
@@ -685,9 +721,9 @@ def _split_section_subbatches(
     start_i = 0
     cur_openers = 0
     in_enclosure = False
+    enc_start_page = 0
     for idx, blk in enumerate(sec_blocks):
-        if blk.epistolary_transition == "starts_enclosure":
-            in_enclosure = True
+        in_enclosure, enc_start_page = _enter_subbatch_block(in_enclosure, enc_start_page, blk)
         if blk.epistolary_transition != "none" or blk.type in {"letter_header", "salutation", "dateline"}:
             cur_openers += 1
         span_len = idx - start_i
@@ -1657,6 +1693,91 @@ def rebalance_plan_unit_margin_notes(
             curr_u["start_idx"] = c_start - 1
 
 
+_HEADPIECE_BLOCK_TYPES = frozenset({"illustration", "ornamental_break"})
+
+
+def _pop_trailing_page_top_headpiece(
+    curr_units: list[dict[str, Any]],
+    target_pg: int,
+    by_id: dict[str, BlockIR],
+) -> list[BlockIR] | None:
+    tail_u = curr_units[-1]
+    tail_blks = [by_id[bid] for bid in (tail_u.get("block_ids") or ()) if bid in by_id]
+    cut = len(tail_blks)
+    while cut > 0 and tail_blks[cut - 1].page_number == target_pg and tail_blks[cut - 1].type in _HEADPIECE_BLOCK_TYPES:
+        cut -= 1
+    if cut == len(tail_blks):
+        return None
+    if cut > 0:
+        if tail_blks[cut - 1].page_number >= target_pg:
+            return None
+        kept = tail_blks[:cut]
+        curr_units[-1] = {
+            **tail_u,
+            "block_ids": [b.block_id for b in kept],
+            "end_block_id": kept[-1].block_id,
+            "end_anchor": make_boundary_anchor(kept[-1]).model_dump(mode="json"),
+        }
+        return tail_blks[cut:]
+    if len(curr_units) < 2:
+        return None
+    prev_end = by_id.get(str(curr_units[-2].get("end_block_id") or ""))
+    if prev_end is None or prev_end.page_number >= target_pg:
+        return None
+    curr_units.pop()
+    return tail_blks
+
+
+def _reunite_cross_section_headpieces(
+    sections: list[dict[str, Any]],
+    by_id: dict[str, BlockIR],
+) -> None:
+    """Move page-top `illustration`/`ornamental_break` headpieces stranded at end of `sections[si]` into `sections[si+1]`."""
+    for si in range(len(sections) - 1):
+        curr_units = sections[si].get("units") or []
+        next_units = sections[si + 1].get("units") or []
+        if not curr_units or not next_units or sections[si + 1].get("kind") == "backmatter":
+            continue
+        tail_u, head_u = curr_units[-1], next_units[0]
+        if tail_u.get("boundary_confidence") == "human_mapped" or head_u.get("boundary_confidence") == "human_mapped":
+            continue
+        head_blks = [by_id[bid] for bid in (head_u.get("block_ids") or ()) if bid in by_id]
+        if not head_blks or head_blks[0].type not in {"heading", "letter_header"}:
+            continue
+        moved_blks = _pop_trailing_page_top_headpiece(curr_units, head_blks[0].page_number, by_id)
+        if not moved_blks:
+            continue
+        new_curr_end = by_id.get(str(curr_units[-1].get("end_block_id") or ""))
+        sections[si]["end_block_id"] = curr_units[-1]["end_block_id"]
+        if new_curr_end is not None:
+            sections[si]["end_anchor"] = make_boundary_anchor(new_curr_end).model_dump(mode="json")
+
+        moved_bids = [b.block_id for b in moved_blks]
+        start_anchor = make_boundary_anchor(moved_blks[0]).model_dump(mode="json")
+        if head_u.get("kind") in {"letter", "letter_excerpt"}:
+            next_units.insert(
+                0,
+                {
+                    "unit_id": f"headpiece-{moved_bids[0]}",
+                    "kind": "apparatus",
+                    "start_block_id": moved_bids[0],
+                    "end_block_id": moved_bids[-1],
+                    "start_anchor": start_anchor,
+                    "end_anchor": make_boundary_anchor(moved_blks[-1]).model_dump(mode="json"),
+                    "block_ids": moved_bids,
+                },
+            )
+        else:
+            next_units[0] = {
+                **head_u,
+                "start_block_id": moved_bids[0],
+                "start_anchor": start_anchor,
+                "block_ids": [*moved_bids, *(head_u.get("block_ids") or ())],
+            }
+        sections[si + 1]["start_block_id"] = moved_bids[0]
+        sections[si + 1]["start_anchor"] = start_anchor
+
+
 def _reunite_cross_section_trailing_openers(
     sections: list[dict[str, Any]],
     by_id: dict[str, BlockIR],
@@ -1855,6 +1976,7 @@ def coalesce_phantom_plan_units(plan: dict[str, Any], content_blocks: list[Block
     """Deterministically normalize mistagged framing/editorial units without mutating human_mapped spans."""
     by_id = {b.block_id: b for b in content_blocks}
     raw_sections = [dict(s, units=list(s.get("units") or ())) for s in (plan.get("sections") or ())]
+    _reunite_cross_section_headpieces(raw_sections, by_id)
     _reunite_cross_section_trailing_openers(raw_sections, by_id)
     _hoist_frontmatter_trailing_arabic_letters(raw_sections, by_id)
     new_sections: list[dict[str, Any]] = []
