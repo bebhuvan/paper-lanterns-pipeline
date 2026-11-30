@@ -1,0 +1,24 @@
+[book]
+book_id = "joseph-conrad-life-letters-vol1-1927"
+title = "Joseph Conrad: Life and Letters, Vol. I"
+author_or_editor = "Joseph Conrad, G. Jean-Aubry (ed.)"
+authors = ["Joseph Conrad", "G. Jean-Aubry (ed.)"]
+publication_year = 1927
+subtitle = "By G. Jean-Aubry"
+imprint = "Garden City, New York: Doubleday, Page & Co., 1927"
+collection = "world-correspondence"
+language = "en"
+series_id = "joseph-conrad-life-letters-1927"
+volume_number = 1
+declared_scripts = ["Latin", "European diacritics"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "josephconradlife0001gjea"
+source_pdf = "sources/josephconradlife0001gjea/josephconradlife0001gjea.originals.pdf"
+source_pdf_sha256 = "a5bcc61329984b7f86af8d9f940c89fa978886f23f6be093772cba1ebe027ce3"
+page_count = 380
+
+[extraction]
+profile = "claude_sonnet_epistolary"

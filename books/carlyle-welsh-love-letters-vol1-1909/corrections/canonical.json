@@ -1,0 +1,29 @@
+{
+  "version": "correction-v2",
+  "book_id": "carlyle-welsh-love-letters-vol1-1909",
+  "created_at": "2026-11-30T17:28:33.413816+00:00",
+  "corrections": [
+    {
+      "correction_id": "cwl1-c001",
+      "page_number": 177,
+      "block_id": "p0177-b0002",
+      "anchor_text": "i>espiè",
+      "op": "set_text",
+      "replacement_tagged_text": "the hollow and contemptible progeny of Adam as far as possible—to immure himself in rustic solitude with a family of simple unaffected but polished and religious people who (by some means) were bound in gratitude to cherish him affectionately, and who like him had bid farewell to the world. Here the <i>hypochondriac</i> was to wander about for a time over the hill-country, to muse and meditate upon the aspects of Nature and his own soul, to meet with persons and incidents which should call upon him to deliver his views upon many points of science, literature and morals. At length he must grow tired of science, and Nature and simplicity just as he had of towns, sickening by degrees till his heart was full of bitterness and ennui, he speaks forth his sufferings—not in the puling Lake-style—but with a tongue of fire—sharp, sarcastic, apparently unfeeling, yet all the while betokening to the quick-sighted a man of lofty thoughts and generous affections smarting under the torment of its own overnobleness, and ready to break in pieces by the force of its own energies. Already all seems over with him, he has hinted about suicide and rejected it scornfully—but it is evident he cannot long exist in this to him most blasted, waste and lonely world,—when <i>you</i>—that is the heroine—come stepping in before him, with your <i>espiègleries</i> [tricksy ways] and fervency, your “becks and wreathèd smiles,”<fnref>1</fnref> and all your native loveliness. Why should I talk? The man immediately turns crazy about you. The sole being he had ever truly loved, the sole being he can ever love; the epitome to him of all celestial things, the shining jewel in which he sees reflected all the pleasures of the uni-",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Hebrew gimel (U+05D2) emitted for Latin g in italic \"espiègleries\"; scan p.123 verified."
+    },
+    {
+      "correction_id": "cwl1-c002",
+      "page_number": 198,
+      "block_id": "p0198-b0002",
+      "anchor_text": "g at your maps and your Lempri",
+      "op": "set_text",
+      "replacement_tagged_text": "retain a greater portion of Rollin's narrative than one out of a hundred ordinary readers would have done, at a first perusal, in a subject so new to them. Be content, therefore; you will get your recollections refreshed as you proceed. Did you go on taking notes, as you began? I imagine this to be a good practice if used in moderation. You should also keep looking at your maps and your Lemprière; remember the <i>two windows</i>, chronology and geography: just in proportion to the vividness and distinctness of your original conception of anything, will be the length of time you recollect it.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Cyrillic ѐ (U+0450) emitted for Latin è in \"Lemprière\"; scan p.144 verified."
+    }
+  ]
+}

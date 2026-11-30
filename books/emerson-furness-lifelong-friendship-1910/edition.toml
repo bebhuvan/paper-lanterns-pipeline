@@ -1,0 +1,77 @@
+# Curated scholarly overlay for Records of a Lifelong Friendship (1910).
+
+[edition]
+publisher = "Boston and New York: Houghton Mifflin Company"
+editors = ["Horace Howard Furness"]
+
+[about]
+paragraphs = [
+  "Published in 1910 at The Riverside Press in Cambridge, Massachusetts (in a numbered edition stated as 750 copies; copyright by Horace Howard Furness), Records of a Lifelong Friendship, 1807–1882 preserves ninety numbered letters exchanged between Ralph Waldo Emerson and the Philadelphia Unitarian minister and abolitionist William Henry Furness from 1837 to 1875, together with two Emerson letters to their lifelong Boston schoolmate Samuel Bradford contributed by Annie Bradford.",
+  "Edited with an anecdotal Introduction by William Henry Furness's son, the Shakespeare scholar Horace Howard Furness ('H. H. F.', dated September 1910), the volume closes with an Appendix reproducing in type and facsimile plate Emerson's boyhood illustrated verse romance Fortus (drawn by W. H. Furness) and a bibliographic checklist of Emerson's contributions to Carey & Hart's annuals The Gift and The Diadem.",
+  "This Paper Lanterns digital edition is prepared directly from the Boston Public Library copy on Internet Archive (recordsoflifelon00emer_0, 500 PPI continuous-tone JP2 scans across 248 PDF leaves) with strict diplomatic fidelity to original nineteenth-century typography, ampersands, abbreviations, and editorial square brackets."
+]
+
+[[correspondents]]
+name = "Ralph Waldo Emerson"
+printed = [
+  "R. Waldo Emerson",
+  "R. Waldo Emerson.",
+  "R. W. Emerson",
+  "R. W. Emerson.",
+  "Waldo Emerson",
+  "Waldo E.",
+  "R. W. E.",
+  "R. W. E.'s.",
+  "R. Waldo E.",
+  "Ralph Waldo E.",
+  "Emerson",
+  "Waldo",
+  "Ralph",
+  "R. W.",
+]
+
+[[correspondents]]
+name = "William Henry Furness"
+printed = [
+  "W. H. Furness",
+  "W. H. Furness.",
+  "William H. F.",
+  "William Furness",
+  "Furness",
+  "William",
+]
+
+[[correspondents]]
+name = "Samuel Bradford"
+printed = [
+  "Samuel Bradford",
+  "Samuel Bradford, Esq.",
+  "Sam",
+]
+
+[[people]]
+name = "Ralph Waldo Emerson"
+dates = "1803–1882"
+bio = "American essayist, lecturer, philosopher, and poet of the Transcendentalist movement; lifelong friend of William Henry Furness from childhood at Mrs. Whitwell's school and the Boston Latin School."
+wikipedia = "https://en.wikipedia.org/wiki/Ralph_Waldo_Emerson"
+
+[[people]]
+name = "William Henry Furness"
+dates = "1802–1896"
+bio = "American Unitarian clergyman, Biblical scholar, and abolitionist who served for fifty years as pastor of the First Congregational Unitarian Church of Philadelphia; boyhood schoolmate and lifelong correspondent of Ralph Waldo Emerson."
+wikipedia = "https://en.wikipedia.org/wiki/William_Henry_Furness"
+
+[[people]]
+name = "Horace Howard Furness"
+dates = "1833–1912"
+bio = "American Shakespearean scholar (editor of the New Variorum Shakespeare) and son of William Henry Furness; compiled and edited Records of a Lifelong Friendship in 1910 ('H. H. F.')."
+wikipedia = "https://en.wikipedia.org/wiki/Horace_Howard_Furness"
+
+[[people]]
+name = "Samuel Bradford"
+dates = "c. 1803–1885"
+bio = "Boyhood friend and Boston schoolmate of Ralph Waldo Emerson and William Henry Furness (referred to in the correspondence as 'Sam Bradford'), to whom Letters LXXIV and LXXXII are addressed."
+
+[[links]]
+label = "Internet Archive — Boston Public Library copy (recordsoflifelon00emer_0)"
+url = "https://archive.org/details/recordsoflifelon00emer_0"

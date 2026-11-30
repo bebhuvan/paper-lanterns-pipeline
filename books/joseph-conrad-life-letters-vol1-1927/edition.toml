@@ -1,0 +1,212 @@
+# Curated scholarly overlay for Joseph Conrad: Life and Letters, Vol. I (1927).
+
+[edition]
+publisher = "Garden City, New York: Doubleday, Page & Co."
+editors = ["G. Jean-Aubry"]
+
+[default_sender]
+name = "Joseph Conrad"
+source = "Section heading p. 205 (PDF leaf 205): LETTERS OF JOSEPH CONRAD"
+
+[about]
+paragraphs = [
+  "Published in 1927 by Doubleday, Page & Co. in Garden City, New York (copyright 1926, 1927 by Doubleday, Page & Company), G. Jean-Aubry's Joseph Conrad: Life and Letters, Volume I combines a nine-chapter biographical narrative (1857–1904) incorporating early family letters from Apollo Korzeniowski and Thaddeus Bobrowski with the opening sequence of Conrad's literary correspondence (1895–1904), dedicated to Edward Garnett and Robert Cunninghame Graham.",
+  "Preserved directly from the Internet Archive continuous-tone 360 PPI JP2 scans (josephconradlife0001gjea, 380 PDF leaves), this edition retains original editorial apparatus, footnotes, French passages and salutations, Polish family spellings, and epistolary datelines without modernization."
+]
+
+[[correspondents]]
+name = "Joseph Conrad"
+printed = [
+  "Joseph Conrad",
+  "J. Conrad Korzeniowski",
+  "K. N. Korzeniowski",
+  "K. Korzeniowski",
+  "K. Korzienowski",
+  "Conrad N. Korzeniowski",
+  "Conrad Korzeniowski",
+  "C. Korzeniowski",
+  "Konrad Korzeniowski",
+  "Konrad",
+]
+
+[[correspondents]]
+name = "R. B. Cunninghame Graham"
+printed = [
+  "R. B. Cunninghame Graham",
+  "Robert Cunninghame Graham",
+]
+
+[[correspondents]]
+name = "Edward Garnett"
+printed = ["Edward Garnett"]
+
+[[correspondents]]
+name = "John Galsworthy"
+printed = ["John Galsworthy"]
+
+[[correspondents]]
+name = "Mrs. John Galsworthy"
+printed = ["Mrs. John Galsworthy"]
+
+[[correspondents]]
+name = "E. L. Sanderson"
+printed = ["E. L. Sanderson"]
+
+[[correspondents]]
+name = "Mrs. E. L. Sanderson"
+printed = ["Mrs. E. L. Sanderson", "Mrs. Sanderson"]
+
+[[correspondents]]
+name = "H. G. Wells"
+printed = ["H. G. Wells"]
+
+[[correspondents]]
+name = "Spiridion Kliszczewski"
+printed = ["Spiridion Kliszczewski", "Mr. Spiridion Kliszczewski"]
+
+[[correspondents]]
+name = "Angèle Zagórska"
+printed = ["Angèle Zagórska", "Mme Angèle Zagórska", "Mme. Angèle Zagórska"]
+
+[[correspondents]]
+name = "Charles Zagórski"
+printed = ["Charles Zagórski", "Charles Zagórska"]
+
+[[correspondents]]
+name = "Hon. Mrs. Bontine"
+printed = ["Hon. Mrs. Bontine", "the Hon. Mrs. Bontine"]
+
+[[correspondents]]
+name = "Sir Hugh Clifford"
+printed = ["(Sir) Hugh Clifford", "Hugh Clifford"]
+
+[[correspondents]]
+name = "Arnold Bennett"
+printed = ["Arnold Bennett"]
+
+[[correspondents]]
+name = "Edward Noble"
+printed = ["Edward Noble"]
+
+[[correspondents]]
+name = "Helen Watson"
+printed = ["Miss Watson", "Miss Helen Watson"]
+
+[[correspondents]]
+name = "Sir Algernon Methuen"
+printed = ["(Sir) Algernon Methuen", "Algernon Methuen"]
+
+[[correspondents]]
+name = "J. B. Pinker"
+printed = ["J. B. Pinker"]
+
+[[correspondents]]
+name = "Ford Madox Ford"
+printed = ["Ford Madox Hueffer", "Ford Madox Ford"]
+
+[[correspondents]]
+name = "William Rothenstein"
+printed = ["William Rothenstein"]
+
+[[correspondents]]
+name = "Sir Edmund Gosse"
+printed = ["(Sir) Edmund Gosse", "Sir Edmund Gosse", "Edmund Gosse"]
+
+[[correspondents]]
+name = "Major E. Dawson"
+printed = ["(Major) E. Dawson", "Major E. Dawson", "E. Dawson"]
+
+[[correspondents]]
+name = "Marie Tyszka"
+printed = ["Marie Tyszka", "Mme Marie Tyszka"]
+
+[[correspondents]]
+name = "Tadeusz Bobrowski"
+printed = ["Thaddeus Bobrowski", "Tadeusz Bobrowski"]
+
+[[correspondents]]
+name = "Apollo Korzeniowski"
+printed = ["Apollo Korzeniowski"]
+
+[[correspondents]]
+name = "Marguerite Poradowska"
+printed = ["Marguerite Poradowska"]
+
+[[correspondents]]
+name = "G. Jean-Aubry"
+printed = ["G. Jean-Aubry"]
+
+[[people]]
+name = "Joseph Conrad"
+dates = "1857–1924"
+bio = "Polish-British novelist (born Józef Teodor Konrad Korzeniowski); author of Almayer's Folly, Lord Jim, Heart of Darkness, and Nostromo."
+wikipedia = "https://en.wikipedia.org/wiki/Joseph_Conrad"
+
+[[people]]
+name = "G. Jean-Aubry"
+bio = "French writer, critic, translator, and Conrad's friend and authorised biographer/editor of Life and Letters."
+wikipedia = "https://en.wikipedia.org/wiki/Georges_Jean-Aubry"
+
+[[people]]
+name = "Edward Garnett"
+bio = "English publisher's reader, critic, and early literary mentor to Conrad; co-dedicatee of Life and Letters."
+wikipedia = "https://en.wikipedia.org/wiki/Edward_Garnett"
+
+[[people]]
+name = "R. B. Cunninghame Graham"
+bio = "Scottish writer, traveler, and socialist politician ('Don Roberto'); frequent correspondent of Conrad and co-dedicatee of Life and Letters."
+wikipedia = "https://en.wikipedia.org/wiki/Cunninghame_Graham"
+
+[[people]]
+name = "John Galsworthy"
+bio = "English novelist and playwright (The Forsyte Saga), whom Conrad met aboard the Torrens in 1893 and corresponded with closely throughout his career."
+wikipedia = "https://en.wikipedia.org/wiki/John_Galsworthy"
+
+[[people]]
+name = "H. G. Wells"
+bio = "English novelist and social thinker with whom Conrad exchanged candid letters on literature from Pent Farm and Sandgate."
+wikipedia = "https://en.wikipedia.org/wiki/H._G._Wells"
+
+[[people]]
+name = "Ford Madox Ford"
+bio = "English novelist and editor (born Ford Madox Hueffer) who collaborated closely with Conrad on The Inheritors and Romance."
+wikipedia = "https://en.wikipedia.org/wiki/Ford_Madox_Ford"
+
+[[people]]
+name = "Arnold Bennett"
+bio = "English novelist and critic who corresponded with Conrad on craft and realism."
+wikipedia = "https://en.wikipedia.org/wiki/Arnold_Bennett"
+
+[[people]]
+name = "William Rothenstein"
+bio = "English painter and portraitist who sat with and corresponded with Conrad from 1903 onward."
+wikipedia = "https://en.wikipedia.org/wiki/William_Rothenstein"
+
+[[people]]
+name = "Sir Edmund Gosse"
+bio = "English poet, critic, and man of letters."
+wikipedia = "https://en.wikipedia.org/wiki/Edmund_Gosse"
+
+[[people]]
+name = "Sir Hugh Clifford"
+bio = "British colonial administrator in Malaya and writer who corresponded with Conrad on Southeast Asian fiction."
+wikipedia = "https://en.wikipedia.org/wiki/Hugh_Clifford_(colonial_administrator)"
+
+[[people]]
+name = "J. B. Pinker"
+bio = "London literary agent who represented Joseph Conrad during his major creative years."
+wikipedia = "https://en.wikipedia.org/wiki/James_B._Pinker"
+
+[[people]]
+name = "Apollo Korzeniowski"
+bio = "Polish poet, playwright, and patriot; Joseph Conrad's father."
+wikipedia = "https://en.wikipedia.org/wiki/Apollo_Korzeniowski"
+
+[[people]]
+name = "Tadeusz Bobrowski"
+bio = "Conrad's maternal uncle and guardian (rendered 'Thaddeus Bobrowski' in Jean-Aubry's text), whose letters preserve key family history."
+wikipedia = "https://en.wikipedia.org/wiki/Tadeusz_Bobrowski"
+
+[[links]]
+label = "Internet Archive — 1927 Doubleday, Page & Co. Vol. I (josephconradlife0001gjea)"
+url = "https://archive.org/details/josephconradlife0001gjea"

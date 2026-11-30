@@ -1,0 +1,21 @@
+[book]
+book_id = "ruskin-norton-letters-vol2-1904"
+title = "Letters of John Ruskin to Charles Eliot Norton, Vol. II"
+author_or_editor = "John Ruskin, Charles Eliot Norton (ed.)"
+authors = ["John Ruskin, Charles Eliot Norton (ed.)"]
+publication_year = 1904
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofjohnrus02rusk"
+source_pdf = "sources/lettersofjohnrus02rusk/lettersofjohnrus02rusk.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

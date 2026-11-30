@@ -1,0 +1,22 @@
+[book]
+book_id = "lespinasse-letters-1909"
+title = "Letters of Mlle. de Lespinasse"
+author_or_editor = "Julie de Lespinasse, Comte de Guibert, Katharine Prescott Wormeley (tr.)"
+authors = ["Julie de Lespinasse", "Comte de Guibert", "Katharine Prescott Wormeley (tr.)"]
+publication_year = 1909
+subtitle = "With Notes on Her Life and Character by D'Alembert, Marmontel, De Guibert, etc., and an Introduction by C.-A. Sainte-Beuve; Translated by Katharine Prescott Wormeley"
+imprint = "Boston: J. B. Millet Company, 1909"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latin", "European diacritics"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofmlledel01lesp"
+source_pdf = "sources/lettersofmlledel01lesp/lettersofmlledel01lesp.originals.pdf"
+source_pdf_sha256 = "9e7fb742271eb1b3cfad6df707a3da5efeee7ff49433b52cb94b7f868228607d"
+page_count = 374
+
+[extraction]
+profile = "claude_sonnet_epistolary"
