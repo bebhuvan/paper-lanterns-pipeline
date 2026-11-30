@@ -491,9 +491,9 @@ def test_h9_archive_org_raw_leaf_resolution_slice_and_book_toml(tmp_path: Path) 
 
     nap = BookConfig.load("napoleon-joseph-vol1", paths=RepoPaths.from_root(REPO_ROOT))
     goe = BookConfig.load("goethe-zelter", paths=RepoPaths.from_root(REPO_ROOT))
-    assert nap.archive_id == "confidentialcorre01napouoft"
+    assert nap.archive_id == "confidentialcorr01naporich"
     assert len(nap.source_pdf_sha256) == 64
-    assert goe.archive_id == "goetheslettersto00goetrich"
+    assert goe.archive_id == "goetheslettersto00goet"
     assert len(goe.source_pdf_sha256) == 64
 
 

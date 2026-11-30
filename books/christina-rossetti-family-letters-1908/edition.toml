@@ -1,0 +1,133 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Brown, Langham & Co., Ltd."  # title leaf (PDF p. 9): "LONDON / BROWN, LANGHAM & Co., LTD. / 78 NEW BOND STREET / MCMVIII" ; colophon leaf (PDF p. 10 & p. 293): "Richard Clay & Sons, Limited, / bread street hill, e.c., and / bungay, suffolk."
+editors = ["William Michael Rossetti"]
+
+[default_sender]
+name = "Christina Georgina Rossetti"
+source = "title leaf (PDF p. 9): \"The Family Letters of Christina Georgina Rossetti\"; primary sequence letters headed \"To Gabriele Rossetti\", \"To William Rossetti\", \"To Dante Rossetti\" omit printed sender, whereas supplementary letters to Christina explicitly print \"From Dante Rossetti\", \"From Charles Cayley\", etc."
+
+[about]
+paragraphs = [
+  "Published in London by Brown, Langham & Co. in 1908 and edited by her surviving brother William Michael Rossetti (Preface signed London, April 1907), this volume gathers Christina Georgina Rossetti's surviving family correspondence from her earliest extant letter—written in Italian to her father Gabriele Rossetti on 26 June 1843 at age twelve and a half (p. 1)—through her final illness in 1894 (pp. 1–206). Addressed chiefly to William Michael Rossetti, Dante Gabriel Rossetti, her mother Frances Rossetti, and her sister-in-law Lucy Madox Rossetti, alongside supplementary letters from Dante Gabriel Rossetti, Charles Bagot Cayley, Algernon Charles Swinburne, and Frederic Shields, the letters illuminate Pre-Raphaelite family life, the composition and publication of Goblin Market, Sing-Song, and Time Flies, and her quiet fortitude through decades of Graves' disease.",
+  "William Michael Rossetti (1829–1919), co-founder of the Pre-Raphaelite Brotherhood and family chronicler, prefaced individual letters with bracketed explanatory headnotes and appended two documentary sequences: extracts from his own diaries for 1871–1895 (Appendix I, pp. 207–221) and extracts from a diary kept by Christina Rossetti on behalf of her aged mother in 1881–1886 (Appendix II, pp. 222–234), followed by an Index of Names (pp. 235–242) and ten portrait, house, and manuscript plates. Digitized from the unpunched, wide-margined 400 PPI Wellesley College Library copy (familylettersofc00), this Paper Lanterns edition preserves all bracketed editorial headnotes, inline verse, facsimiles, diary appendices, and footnotes verbatim."
+]
+
+[[correspondents]]
+name = "Christina Georgina Rossetti"
+printed = ["Christina Georgina Rossetti", "Christina Rossetti", "C. G. Rossetti"]
+
+[[correspondents]]
+name = "William Michael Rossetti"
+printed = [
+  "William Rossetti",
+  "William Michael Rossetti",
+  "Wm. M. Rossetti",
+  "To William Rossetti.",
+  "From William Rossetti."
+]
+
+[[correspondents]]
+name = "Dante Gabriel Rossetti"
+printed = [
+  "Dante Rossetti",
+  "Dante Gabriel Rossetti",
+  "Gabriel Rossetti",
+  "To Dante Rossetti.",
+  "From Dante Rossetti."
+]
+
+[[correspondents]]
+name = "Frances Mary Lavinia Rossetti"
+printed = ["Frances Rossetti", "To Frances Rossetti"]
+
+[[correspondents]]
+name = "Gabriele Rossetti"
+printed = ["Gabriele Rossetti", "To Gabriele Rossetti"]
+
+[[correspondents]]
+name = "Lucy Madox Rossetti"
+printed = ["Lucy Rossetti", "To Lucy Rossetti.", "From Lucy Rossetti"]
+
+[[correspondents]]
+name = "Olivia Rossetti Agresti"
+printed = ["Olivia Rossetti", "Olivia Rossetti (Agresti)"]
+
+[[correspondents]]
+name = "Helen Maria Rossetti Angeli"
+printed = ["Helen Rossetti"]
+
+[[correspondents]]
+name = "Charles Bagot Cayley"
+printed = ["Charles Cayley", "From Charles Cayley.", "Charles Bagot Cayley"]
+
+[[correspondents]]
+name = "Frederic James Shields"
+printed = ["Frederic J. Shields", "To Frederic J. Shields."]
+
+[[correspondents]]
+name = "Algernon Charles Swinburne"
+printed = ["Algernon Swinburne", "From Algernon Swinburne."]
+
+[[correspondents]]
+name = "Georgiana Cowper-Temple, Lady Mount-Temple"
+printed = ["Lady Mount-Temple", "From Lady Mount-Temple."]
+
+[[people]]
+name = "Christina Georgina Rossetti"
+dates = "1830–1894"
+bio = "English lyric, devotional, and children's poet, author of Goblin Market and Other Poems (1862), The Prince's Progress (1866), Sing-Song (1872), and A Pageant and Other Poems (1881), sister of Dante Gabriel, William Michael, and Maria Francesca Rossetti."
+wikipedia = "https://en.wikipedia.org/wiki/Christina_Rossetti"
+wikisource = "https://en.wikisource.org/wiki/Author:Christina_Georgina_Rossetti"
+
+[[people]]
+name = "William Michael Rossetti"
+dates = "1829–1919"
+bio = "English critic, civil servant, editor of The Germ (1850), co-founder of the Pre-Raphaelite Brotherhood, and principal archivist and editor of the memoirs and correspondence of Dante Gabriel and Christina Rossetti."
+wikipedia = "https://en.wikipedia.org/wiki/William_Michael_Rossetti"
+wikisource = "https://en.wikisource.org/wiki/Author:William_Michael_Rossetti"
+
+[[people]]
+name = "Dante Gabriel Rossetti"
+dates = "1828–1882"
+bio = "English poet, illustrator, painter, and translator, co-founder of the Pre-Raphaelite Brotherhood, who designed frontispieces for Christina Rossetti's early volumes and exchanged lifelong literary counsel with her."
+wikipedia = "https://en.wikipedia.org/wiki/Dante_Gabriel_Rossetti"
+wikisource = "https://en.wikisource.org/wiki/Author:Dante_Gabriel_Rossetti"
+
+[[people]]
+name = "Gabriele Rossetti"
+dates = "1783–1854"
+bio = "Italian poet, Dante scholar, and political exile from Naples who settled in London in 1824, became Professor of Italian at King's College London, and fathered Maria, Dante Gabriel, William Michael, and Christina Rossetti."
+wikipedia = "https://en.wikipedia.org/wiki/Gabriele_Rossetti"
+
+[[people]]
+name = "Lucy Madox Rossetti"
+dates = "1843–1894"
+bio = "English Pre-Raphaelite painter and biographer of Mary Shelley, daughter of Ford Madox Brown and wife of William Michael Rossetti (married 1874), recipient of warm family letters from Christina during her years of invalidism at San Remo."
+wikipedia = "https://en.wikipedia.org/wiki/Lucy_Madox_Brown"
+
+[[people]]
+name = "Charles Bagot Cayley"
+dates = "1823–1883"
+bio = "English scholar and verse translator of Dante, Homer, Petrarch, and Aeschylus, former pupil of Gabriele Rossetti and suitor deeply loved by Christina Rossetti, who served as his literary executor."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Bagot_Cayley"
+
+[[people]]
+name = "Algernon Charles Swinburne"
+dates = "1837–1909"
+bio = "English poet, playwright, and critic, close friend of the Rossetti circle and ardent admirer of Christina Rossetti's poetry, dedicating A Century of Roundels (1883) to her."
+wikipedia = "https://en.wikipedia.org/wiki/Algernon_Charles_Swinburne"
+
+[[links]]
+label = "Christina Rossetti on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Christina_Rossetti"
+
+[[links]]
+label = "William Michael Rossetti on Wikipedia"
+url = "https://en.wikipedia.org/wiki/William_Michael_Rossetti"
+
+[[links]]
+label = "The Family Letters of Christina Georgina Rossetti (1908) at Internet Archive"
+url = "https://archive.org/details/familylettersofc00"

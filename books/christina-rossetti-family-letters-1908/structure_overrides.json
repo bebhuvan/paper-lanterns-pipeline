@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "christina-rossetti-family-letters-1908",
+  "notes": "Forbid false split at p0055-b0004 ('London. 4 August 1852.') inside Dante Gabriel Rossetti's letter opened at p0052-b0006 across interleaved sketch plate (pp. 53-54).",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 55,
+      "block_id": "p0055-b0004",
+      "bbox_y0": 372.0,
+      "anchor_text_prefix": "London. 4 August 1852.",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

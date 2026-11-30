@@ -1,0 +1,21 @@
+[book]
+book_id = "christina-rossetti-family-letters-1908"
+title = "The Family Letters of Christina Georgina Rossetti"
+author_or_editor = "Christina Georgina Rossetti, William Michael Rossetti (ed.)"
+authors = ["Christina Georgina Rossetti", "William Michael Rossetti (ed.)"]
+publication_year = 1908
+subtitle = "With Some Supplementary Letters and Appendices"
+imprint = "London: Brown, Langham & Co., Ltd."
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "familylettersofc00"
+source_pdf = "sources/familylettersofc00/familylettersofc00.originals.pdf"
+source_pdf_sha256 = "c299ea116d5a9aa48625bee4ce9d394c1c9b121399e94ea717808c935406c1ee"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

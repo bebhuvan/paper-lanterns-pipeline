@@ -1,0 +1,506 @@
+{
+  "version": "correction-v2",
+  "book_id": "ralegh-letters-vol2-1868",
+  "created_at": "2026-11-30T09:43:22.184102+00:00",
+  "corrections": [
+    {
+      "correction_id": "ral-c001",
+      "page_number": 1,
+      "block_id": "p0001-b0001",
+      "anchor_text": "PUBLIC LIBRARIES [embossed] LONDON embossed library stamp",
+      "op": "set_text",
+      "replacement_tagged_text": "PUBLIC LIBRARIES LONDON",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Clear <unclear> tags on modern embossed library stamp (scanner_residue)."
+    },
+    {
+      "correction_id": "ral-c002",
+      "page_number": 12,
+      "block_id": "p0012-b0002",
+      "anchor_text": "faint pencil marks",
+      "op": "drop_residue",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Drop faint library pencil noise block on title verso."
+    },
+    {
+      "correction_id": "ral-c003",
+      "page_number": 10,
+      "block_id": "p0010-b0001",
+      "anchor_text": "175",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Tanner MS 79 manuscript leaf number 175 on unpaginated foldout facsimile plate."
+    },
+    {
+      "correction_id": "ral-c004",
+      "page_number": 124,
+      "block_id": "p0124-b0008",
+      "anchor_text": "Accordinge to Your Lordships' pleasures dyrected unto us from the honorable lord",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Accordinge</sc> to Your Lordships' pleasures dyrected unto us from the honorable lords and others of Hir Majesties most honorable Pryvie Councell, upon a complainte exhibited by this bearer, <sc>Morgan Powell</sc>, we called before us the parties to whome the cause doth apperteyne ; and upon twyce hearinge therof and what was produced by the learned councell of both sides, and also themselves, we conceyve the matter to stande even as it is sett down in a paper hereinclosed. And we fynde the hardenes of the case to consist in this :—That the iiij<sup>xx</sup>v.<i>l</i> [85<i>l.</i>] sent by this complainant unto <sc>John Owen</sc>, accordinge to the direction of the Lord Maior, to be paid to <sc>William Symcots</sc>, for the captyves' ransom, was, by the procurement of the said Lord Maior, attached in the name of <sc>Johnes</sc> in the hands of the saide <sc>Owen</sc>, as the goods of one <sc>John Symcotts</sc> deceased, for that the saide <sc>Johnes</sc>, as it appearith, was then indebted to the Lord Maior ; by which devise the said iiij<sup>xx</sup>v<i>l.</i>, so sent by this complainant for the captyves' ransom, is comm to the hands of the said Lord Maior for the answeringe of the said <sc>Johnes</sc> his debt, wherby, as we take it, this complainant is much wronged. In trothe it hath directlie been approved before us that the captyve was redeemed by <sc>William Symcotts'</sc> goods, and that the byls of exchange thereupon made by the captyve in Barbary were to the use of the said <sc>William Symcotts</sc>. And therfore it seemith strange unto us and ageinst all equitie that this complainant's money shold to any other purpose be deteyned.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Confirmed byls of exchange against p.124 scan."
+    },
+    {
+      "correction_id": "ral-c005",
+      "page_number": 135,
+      "block_id": "p0135-b0009",
+      "anchor_text": "graphical interest:—“But understanding further, by this bearer, that, in the abs",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "p0135-b0009 is the 8pt continuation of footnote from p.134 below separator rule."
+    },
+    {
+      "correction_id": "ral-c006",
+      "page_number": 135,
+      "block_id": "p0135-b0009",
+      "anchor_text": "graphical interest:—“But understanding further, by this bearer, that, in the abs",
+      "op": "set_continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_continues_to_next": false,
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Mark footnote continuation from p.134."
+    },
+    {
+      "correction_id": "ral-c007",
+      "page_number": 146,
+      "block_id": "p0146-b0013",
+      "anchor_text": "I have sent to Sir John Hawkings to have his oppinion touchinge the Great Susan,",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>I have</sc> sent to Sir <sc>John Hawkings</sc> to have his oppinion touchinge the <i>Great Susan</i>, and both hee and my sealf do verely think that in removing the vitles att",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Confirmed removing on bottom line of p.146 scan."
+    },
+    {
+      "correction_id": "ral-c008",
+      "page_number": 171,
+      "block_id": "p0171-b0006",
+      "anchor_text": "The Erle of Cumberland is allowed also 36,000li. ; and his accompt came but to 1",
+      "op": "set_text",
+      "replacement_tagged_text": "The Erle of <sc>Cumberland</sc> is allowed also 36,000<sup>li.</sup> ; and his accompt came but to 19,000<sup>li</sup> : so as he hath 17,000<sup>li.</sup> profytt, who aduentured for himselfe ; and we that serued the Queen, and assisted her service, haue not our own again. Besides, I gaue my ship's sayles and cables to furnish the Caraque, and bring her home, or els she had perished : my ship first bourded her, and onely staid with her ; and brought her into harborough, or els she had also perished vppon Silley. I was not present, and therefore had no extraordinary profytt : I was the cause that all this came to the Queen, and that the King of Spaine spent 300,000<sup>li.</sup> the last yere : and I lost in the last yere in the voiage of my Lo. <sc>Tho. Howard</sc> 1600<sup>li.</sup> ; besides the interest of 11,000<sup>li.</sup>, which I haue paid euer since this voiage began. And farther, my ship and Sir Jo. <sc>Hawkins</sc>' that were takers with <i>The Foresight</i> of the Queens haue no other allowance then those that were absent : and whereas the City onely disoursed 6,000<sup>li.</sup>, and haue 12,000<sup>li.</sup> againe, the same being",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "360-DPI crop confirms brown paper foxing spot before I gaue, not a printed asterisk."
+    },
+    {
+      "correction_id": "ral-c009",
+      "page_number": 192,
+      "block_id": "p0192-b0006",
+      "anchor_text": "On the other syde, I hope, by this advantage of the Byshope and Chapter, that I ",
+      "op": "set_text",
+      "replacement_tagged_text": "On the other syde, I hope, by this advantage of the Byshope and Chapter, that I may be freed for this increas of rent during myne own life, [or] att least during the Byshop's, who, I hope, will easely be perswaded to spare mee for his tyme. But I desire that this graunt may be inroled to the Queen, before any speach b  made att all, and then, when it is in Her, perchance Master Aturney will finde a waye to frustrat that condiscion, as sure as they think they have made it. Sir, if you think we may cum bake in tyme, after it is inrold to the Queen I could wish it rested ther; unless my wife be satisfied by <sc>Fits-James</sc> to her likinge.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Confirmed plain Latin a in perswaded across line-break on p.192 scan."
+    },
+    {
+      "correction_id": "ral-c010",
+      "page_number": 244,
+      "block_id": "p0244-b0003",
+      "anchor_text": "Letter\nLXIX.\n——\n1596.1",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Letter</sc>\nLXIX.\n——\n1596.<sup>1</sup>",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Standing margin-note slug repeats superscript 1 from opening page of Letter LXIX without repeating footnote."
+    },
+    {
+      "correction_id": "ral-c011",
+      "page_number": 280,
+      "block_id": "p0280-b0012",
+      "anchor_text": "So in MS. Perhaps 'could' omitted.   2 two.   3 off.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "So in MS. Perhaps '<i>could</i>' omitted."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<i>two.</i>"
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<i>off.</i>"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split 3-column apparatus line into footnotes 1, 2, 3 (verified p.280 scan)."
+    },
+    {
+      "correction_id": "ral-c012",
+      "page_number": 280,
+      "block_id": "p0280-b0013",
+      "anchor_text": "I.e. in boarding her.   5 So in MS., the sentence being left unfinished.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<i>I. e.</i> in boarding her."
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "So in MS., the sentence being left unfinished."
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split 2-column apparatus line into footnotes 4 and 5 (verified p.280 scan)."
+    },
+    {
+      "correction_id": "ral-c013",
+      "page_number": 343,
+      "block_id": "p0343-b0004",
+      "anchor_text": "Letter cix.\n——\n1602.\nAug. 12.",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "replacement_bbox": [
+        826,
+        252,
+        940,
+        325
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Fix outer-margin shoulder note type and swapped x/y bbox on p.343."
+    },
+    {
+      "correction_id": "ral-c014",
+      "page_number": 373,
+      "block_id": "p0373-b0004",
+      "anchor_text": "Your Lordship is now a counceler to a mercifull and just Kinge, if ever we had a",
+      "op": "set_text",
+      "replacement_tagged_text": "Your Lordship is now a counceler to a mercifull and just Kinge, if ever we had any. Yow have ever dealt, in matter of justice, as knowing no man's face; yet vouchsauf now so to use the powre which God and the King hath geven yow, as to defend me from undeserved crewelty. ‘<i>Potentia non est, nisi ad bonum.</i>’ The law ought not to overrule piety, but piety the law. The law doth warrant all actions before men; but God hath sayde, ‘<i>Innocentem non interficies.</i>’ Your Lordship hath known in your tyme one in this place condemned,—and in this place he perished,—who at the houre of his death receved the Sacrament that he was innocent. How therfore I shalbe judged, I know not. How I have deserved to be judged, I know; and I desire nothinge but ‘<i>secundum meritum meum.</i>’",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Replace Cyrillic homoglyph U+0435 with Latin e in receved (verified p.373 scan)."
+    },
+    {
+      "correction_id": "ral-c015",
+      "page_number": 392,
+      "block_id": "p0392-b0012",
+      "anchor_text": "A 'finding by office,' or inquisition of a jury.                    4 Bath.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "A 'finding by office,' or inquisition of a jury."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "Bath."
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split 2-column apparatus line into footnotes 3 and 4 (verified p.392 scan)."
+    },
+    {
+      "correction_id": "ral-c016",
+      "page_number": 404,
+      "block_id": "p0404-b0012",
+      "anchor_text": "Sum total of all together is | 629 | 8 | 4 | or nire therabout.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Sum total of all together is",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "629",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 or nire therabout.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Align 4-column (£/s/d) accounting row with trailing marginal phrase in col 4 (verified p.404 scan)."
+    },
+    {
+      "correction_id": "ral-c017",
+      "page_number": 404,
+      "block_id": "p0404-b0018",
+      "anchor_text": "334 | 13 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "334",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Add leading empty label column on braced deduction subtotal 334 | 13 | 0 (verified p.404 scan)."
+    },
+    {
+      "correction_id": "ral-c018",
+      "page_number": 405,
+      "block_id": "p0405-b0010",
+      "anchor_text": "That life, which cann be of no use to others, and is now also weery of mee, at p",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>That</sc> life, which cann be of no use to others, and is now also weery of mee, at parting putts mee in mind of thos whom Nature and Charetie commands me not to neglect,—a wife and a childe, and a wife with childe, whom, God knowes, have nothing elce to inherite then my shame and ther own misery. How to healp it, or to whom to cumplayn, I know not, whose fortune is over darck for the reason of the world to peirce. And I who can never pay old debts, nor deserve new trust, cannot be so partiall to my sealf but to know that to press your Lordshipp (who have alreddy cast back unto mee all I have) were ether foolishness or impudency.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Confirmed my shame and my sealf on p.405 scan (broken m / l ink)."
+    },
+    {
+      "correction_id": "ral-c019",
+      "page_number": 408,
+      "block_id": "p0408-b0008",
+      "anchor_text": "For the tymes past, whatsoever your Lordship hath conceived, I cannot thinck my ",
+      "op": "set_text",
+      "replacement_tagged_text": "For the tymes past, whatsoever your Lordship hath conceived, I cannot thinck my sealf to have bynn ether an enemy, or such a viper, but that this great downfall of myne; this shame, loss, and sorrow; may seem to your Lordship's hart and sowle a sufficient punishment and revendg. And, if ther bee nothinge of so many years love and familiarety to lay in the other scale, O my God! how have my thoughts betrayd mee in<fnref>1</fnref> your Lordship's nature, compassion, and piety. For to dy in perpetuall prison I did not thinck that your Lord-ship could have wished to your strongest and most mallicious enemyes.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Confirmed conceived and and revendg on p.408 scan."
+    },
+    {
+      "correction_id": "ral-c020",
+      "page_number": 441,
+      "block_id": "p0441-b0008",
+      "anchor_text": "To his copy of this letter Mr. Gardner adds the following note:— “The date, with",
+      "op": "set_type",
+      "replacement_type": "editorial",
+      "replacement_note_label": null,
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Standalone three-asterisk editorial note below Letter CLII (no inline callout on p.441 scan)."
+    },
+    {
+      "correction_id": "ral-c021",
+      "page_number": 446,
+      "block_id": "p0446-b0010",
+      "anchor_text": "Ib. “valiant gentlemen.”     6 Ib. “Mr. Hammon, the elder brother.”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Ib. “<i>valiant</i> gentlemen.”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "Ib. “<i>Mr. Hammon, the elder brother.</i>”"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split 2-column apparatus line into footnotes 5 and 6 (verified p.446 scan)."
+    },
+    {
+      "correction_id": "ral-c022",
+      "page_number": 456,
+      "block_id": "p0456-b0006",
+      "anchor_text": "MS. Harl. omits from “but” to “any other.”     2 Ib. reads “the.”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "MS. Harl. omits from “<i>but</i>” to “<i>any other.</i>”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ib. reads “<i>the.</i>”"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split footnotes 1 and 2 (verified p.456 scan)."
+    },
+    {
+      "correction_id": "ral-c023",
+      "page_number": 456,
+      "block_id": "p0456-b0007",
+      "anchor_text": "Silvanus Scory.     4 These five words are omitted in MS. Harl.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Silvanus Scory."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "These five words are omitted in MS. Harl."
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split footnotes 3 and 4 (verified p.456 scan)."
+    },
+    {
+      "correction_id": "ral-c024",
+      "page_number": 456,
+      "block_id": "p0456-b0010",
+      "anchor_text": "MS. Harl. omits “two.”     8 Ib. reads “and.”     9 Ib. reads “army.”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "MS. Harl. omits “<i>two.</i>”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "8",
+          "tagged_text": "Ib. reads “<i>and.</i>”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "9",
+          "tagged_text": "Ib. reads “<i>army.</i>”"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split footnotes 7, 8, 9 (verified p.456 scan)."
+    },
+    {
+      "correction_id": "ral-c025",
+      "page_number": 456,
+      "block_id": "p0456-b0011",
+      "anchor_text": "MS. Sloane omits this clause.     11 MS. Harl. inserts “all.”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "10",
+          "tagged_text": "MS. Sloane omits this clause."
+        },
+        {
+          "type": "footnote",
+          "note_label": "11",
+          "tagged_text": "MS. Harl. inserts “<i>all.</i>”"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Split footnotes 10 and 11 (verified p.456 scan)."
+    },
+    {
+      "correction_id": "ral-c026",
+      "page_number": 526,
+      "block_id": "p0526-b0006",
+      "anchor_text": "It would have binne an eternall honour to Hir Majesty that she, whom neither the",
+      "op": "set_text",
+      "replacement_tagged_text": "It would have binne an eternall honour to Hir Majesty that she, whom neither the Privy Signet nor the Great Seale of England had availed in great matters and ordinary courses, durst trust the 2 first lines of hir Souveraine's hand, after such a retrograde course as hathe binne held against me these many yeares, with that infinitely deare adventure. If Hir Majesty have regarded my contentment, or most bitter teares of discontent, heartofore; I may hope Hir Highnesse may do so hearafter. And so Hir Highnesse hath, when a noble unintreated mediatour, who now holdeth his peace, hath delivered his opinion of my traictement. But I am growne a woman, and thearfore, by Hir Majesties own saying, am not allowed the liberty of graunting lawfull favors to princely sutors. How, then, dare subjects justify theyr most justifiable affection?",
+      "source": "machine",
+      "reviewer": "pixel-audit-v1",
+      "note": "Confirmed princely sutors (faint r) and most justifiable (faint left leg of m) on p.526 scan."
+    },
+    {
+      "correction_id": "ral-c027",
+      "page_number": 381,
+      "block_id": "p0381-b0010",
+      "anchor_text": "MS. Sloane, “shapes.”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "MS. Sloane, “<i>shapes.</i>”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Ib. “<i>itt is alsoe high tyme.</i>”"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v2",
+      "note": "Split footnotes 1 and 2 on p.381 (verified scan)."
+    },
+    {
+      "correction_id": "ral-c028",
+      "page_number": 381,
+      "block_id": "p0381-b0012",
+      "anchor_text": "MS. Sloane, “say.”",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "MS. Sloane, “<i>say.</i>”"
+        },
+        {
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "Ib. “<i>omnipotent.</i>”"
+        }
+      ],
+      "source": "machine",
+      "reviewer": "pixel-audit-v2",
+      "note": "Split footnotes 4 and 5 on p.381 (verified scan)."
+    },
+    {
+      "correction_id": "ral-c029",
+      "page_number": 491,
+      "block_id": "p0491-b0002",
+      "anchor_text": "I594.",
+      "op": "set_text",
+      "replacement_tagged_text": "1594.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v2",
+      "note": "Old-style figure 1 in year heading 1594. (verified p.491 scan)."
+    },
+    {
+      "correction_id": "ral-c030",
+      "page_number": 497,
+      "block_id": "p0497-b0003",
+      "anchor_text": "I597.",
+      "op": "set_text",
+      "replacement_tagged_text": "1597.",
+      "source": "machine",
+      "reviewer": "pixel-audit-v2",
+      "note": "Old-style figure 1 in year heading 1597. (verified p.497 scan)."
+    }
+  ]
+}

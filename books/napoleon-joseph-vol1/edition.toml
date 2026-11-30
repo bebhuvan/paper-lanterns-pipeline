@@ -1,0 +1,92 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "D. Appleton and Company"  # title leaf (PDF p. 11): "NEW YORK: / D. APPLETON AND COMPANY, / 346 & 348 BROADWAY. / M.DCCC.LVI."
+
+[about]
+paragraphs = [
+  "Selected and translated from the ten-volume French Mémoires et correspondance politique et militaire du roi Joseph (ed. Albert Du Casse, 1853–1854), Volume I of this 1856 edition traces Napoleon Bonaparte's letters, orders, and confidential dispatches to his elder brother Joseph from 1795 through the summer of 1808 (Chapters I–XI, pp. 11–388). Moving from family finances in revolutionary Paris and the Italian and Egyptian campaigns through the Consulate, the treaties of Lunéville and Amiens, the proclamation of the Empire, Austerlitz, Joseph's installation as King of Naples (1806–1808), and his reluctant transfer to the Spanish throne at Madrid, the letters reveal Napoleon's unvarnished administrative detail, military calculations, and fraternal candour.",
+  "As the anonymous English translator explains in the Preface (PDF pp. 13–14 / pp. 3–4), every letter and order of Napoleon printed in King Joseph's Memoirs is given uncurtailed alongside brief historical Chapter introductions, selected replies from Joseph and marshals, explanatory footnotes, and untranslated French military and administrative terms where English lacked exact equivalents. Digitized from the continuous-tone 500 PPI New York D. Appleton and Company impression of 1856 (confidentialcorr01naporich), this Paper Lanterns edition preserves all numbered dispatches, tabular troop estimates, editorial notes, and D. Appleton's backmatter book catalogue verbatim."
+]
+
+[[correspondents]]
+name = "Napoleon Bonaparte"
+printed = ["Napoleon", "NAPOLEON", "Napoleon Bonaparte", "Bonaparte"]
+
+[[correspondents]]
+name = "Joseph Bonaparte"
+printed = ["Joseph", "JOSEPH", "King Joseph", "Jopeph"]
+
+[[correspondents]]
+name = "Julie Clary"
+printed = ["Princess Joseph", "PRINCESS JOSEPH"]
+
+[[correspondents]]
+name = "Charles-Maurice de Talleyrand-Périgord"
+printed = ["Talleyrand", "M. de Talleyrand"]
+
+[[correspondents]]
+name = "Joachim Murat"
+printed = ["Grand Duke of Berg", "the Grand Duke of Berg", "Murat"]
+
+[[correspondents]]
+name = "Jean-de-Dieu Soult"
+printed = ["Marshal Soult", "Soult"]
+
+[[correspondents]]
+name = "Jean Louis Ébenezer Reynier"
+printed = ["General Reynier", "Reynier"]
+
+[[correspondents]]
+name = "Alexandre-François de La Rochefoucauld"
+printed = ["M. De la Rochefoucauld", "M. de La Rochefoucauld"]
+
+[[people]]
+name = "Napoleon Bonaparte"
+dates = "1769–1821"
+bio = "Corsican-born French general, First Consul (1799–1804), and Emperor of the French (1804–1814, 1815), whose daily confidential letters to his elder brother Joseph span military strategy, imperial finance, diplomacy, and dynastic governance."
+wikipedia = "https://en.wikipedia.org/wiki/Napoleon"
+wikisource = "https://en.wikisource.org/wiki/Author:Napoleon_Bonaparte"
+
+[[people]]
+name = "Joseph Bonaparte"
+dates = "1768–1844"
+bio = "Elder brother of Napoleon, diplomat at Rome, Lunéville, and Amiens, King of Naples and Sicily (1806–1808), and King of Spain (1808–1813), whose preserved archive formed the basis of the Mémoires du Roi Joseph."
+wikipedia = "https://en.wikipedia.org/wiki/Joseph_Bonaparte"
+
+[[people]]
+name = "Julie Clary"
+dates = "1771–1845"
+bio = "Wife of Joseph Bonaparte (married 1794), styled Princess Joseph under the Empire and successively Queen Consort of Naples and of Spain."
+wikipedia = "https://en.wikipedia.org/wiki/Julie_Clary"
+
+[[people]]
+name = "Charles-Maurice de Talleyrand-Périgord"
+dates = "1754–1838"
+bio = "French diplomat and Minister of Foreign Affairs under the Directory, Consulate, and Empire, closely involved with Joseph Bonaparte in the negotiations at Lunéville and Amiens."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Maurice_de_Talleyrand-P%C3%A9rigord"
+
+[[people]]
+name = "Joachim Murat"
+dates = "1767–1815"
+bio = "Marshal of the Empire, Grand Duke of Berg, brother-in-law of Napoleon (married to Caroline Bonaparte), commander in Spain in 1808, and successor to Joseph as King of Naples."
+wikipedia = "https://en.wikipedia.org/wiki/Joachim_Murat"
+
+[[people]]
+name = "Jean-de-Dieu Soult"
+dates = "1769–1851"
+bio = "Marshal of the Empire and Duke of Dalmatia, corps commander at Austerlitz and later senior French commander in the Peninsular War."
+wikipedia = "https://en.wikipedia.org/wiki/Jean-de-Dieu_Soult"
+
+[[links]]
+label = "Napoleon Bonaparte on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Napoleon"
+
+[[links]]
+label = "Joseph Bonaparte on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Joseph_Bonaparte"
+
+[[links]]
+label = "Confidential Correspondence of Napoleon with His Brother Joseph, Vol. I (1856) at Internet Archive"
+url = "https://archive.org/details/confidentialcorr01naporich"

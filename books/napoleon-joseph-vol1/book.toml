@@ -4,17 +4,18 @@ title = "The Confidential Correspondence of Napoleon Bonaparte with His Brother 
 author_or_editor = "Napoleon Bonaparte"
 authors = ["Napoleon Bonaparte"]
 publication_year = 1856
-subtitle = ""
-imprint = ""
+subtitle = "Selected and Translated, with Explanatory Notes, from the 'Mémoires du Roi Joseph'"
+imprint = "New York: D. Appleton and Company"
 collection = "world-correspondence"
 language = "en"
 declared_scripts = []
-profile = "recitation_shielded"
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
 
 [source]
-archive_id = "confidentialcorre01napouoft"
-source_pdf = "sources/napoleon-joseph-correspondence-vol1.pdf"
-source_pdf_sha256 = "f743feb4b8b236450a3047cd0b6a85eaa3d8e266e9b190acb0978d40fa348ac9"
+archive_id = "confidentialcorr01naporich"
+source_pdf = "sources/confidentialcorr01naporich/confidentialcorr01naporich.originals.pdf"
+source_pdf_sha256 = "f3ceaae53feae613129787bf09c30c52875c993c6b0903e2e0a701a9cccdf548"
 
 [extraction]
-profile = "recitation_shielded"
+profile = "claude_sonnet_epistolary"

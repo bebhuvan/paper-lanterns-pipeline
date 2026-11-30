@@ -1,0 +1,114 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "George Bell and Sons"  # title leaf (PDF p. 7): "LONDON: GEORGE BELL AND SONS, / YORK STREET, COVENT GARDEN. / 1887." ; colophon leaf (PDF p. 8): "CHISWICK PRESS :—C. WHITTINGHAM AND CO., TOOKS COURT, / CHANCERY LANE."
+translators = ["Arthur Duke Coleridge"]
+
+[about]
+paragraphs = [
+  "Spanning more than thirty-five years—from Goethe's letter of 13 June 1796 to Madame Unger praising Zelter's song settings (Letter 1, p. 1) through Goethe's final letter to Zelter on 17 March 1832, five days before his death, and Zelter's closing letter to Chancellor Friedrich von Müller at Weimar (Letters 381–382, pp. 488–490)—this correspondence chronicles one of the most intimate artistic friendships of German Romanticism and Weimar Classicism. Across 382 numbered selections and enclosures, the poet at Weimar and the Berlin master-mason turned director of the Singakademie debate Johann Sebastian Bach, Beethoven, Handel, Haydn, Mozart, Schiller, theatre, acoustics, natural science, and the musical education of Zelter's young pupil Felix Mendelssohn.",
+  "Arthur Duke Coleridge (1830–1913), barrister, amateur musician, founder of the Bach Choir in London, and late Fellow of King's College, Cambridge, selected, translated, and annotated this 1887 edition for George Bell and Sons (inscribed on PDF p. 9 to the memory of Cambridge librarian Henry Bradshaw, and dated October 1886 on Preface p. x / PDF p. 14). As Coleridge notes in his Preface (p. x), translations of the poems other than those by E. A. Bowring and Longfellow's Dante were contributed by his daughter Mary E. Coleridge. This Paper Lanterns edition is digitized from the unpunched 400 PPI 1887 Chiswick Press impression (goetheslettersto00goet), preserving Coleridge's Preface, Errata slip, historical footnotes, inline verse, enclosures, Index (pp. 495–504), and Bohn's Libraries backmatter catalogue verbatim."
+]
+
+[[correspondents]]
+name = "Johann Wolfgang von Goethe"
+printed = ["Goethe", "GOETHE", "J. W. von Goethe"]
+
+[[correspondents]]
+name = "Carl Friedrich Zelter"
+printed = ["Zelter", "ZELTER", "Herr Zelter", "To Zelter"]
+
+[[correspondents]]
+name = "August von Goethe"
+printed = ["August von Goethe"]
+
+[[correspondents]]
+name = "Friederike Helene Unger"
+printed = ["Madame Unger", "To Madame Unger"]
+
+[[correspondents]]
+name = "Friedrich Schiller"
+printed = ["Schiller"]
+
+[[correspondents]]
+name = "David Friedländer"
+printed = ["Herr David Friedländer", "David Friedländer"]
+
+[[correspondents]]
+name = "Catharina Elisabeth Goethe"
+printed = ["Goethe's Mother", "From Goethe's Mother"]
+
+[[correspondents]]
+name = "Gertrud Elisabeth Mara"
+printed = ["Madame Mara", "To Madame Mara", "Mademoiselle Schmeling", "To Mademoiselle Schmeling"]
+
+[[correspondents]]
+name = "Friedrich von Müller"
+printed = ["Herr Geheimrath und Kanzler von Müller", "Kanzler von Müller", "von Müller"]
+
+[[correspondents]]
+name = "Arthur Duke Coleridge"
+printed = ["A. D. Coleridge", "A. D. C."]
+
+[[people]]
+name = "Johann Wolfgang von Goethe"
+dates = "1749–1832"
+bio = "German poet, playwright, novelist, natural philosopher, and Weimar statesman whose thirty-three-year epistolary exchange with Carl Friedrich Zelter became his principal confidant forum after Schiller's death in 1805."
+wikipedia = "https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
+wikisource = "https://en.wikisource.org/wiki/Author:Johann_Wolfgang_von_Goethe"
+
+[[people]]
+name = "Carl Friedrich Zelter"
+dates = "1758–1832"
+bio = "Berlin master stonemason, composer, conductor of the Berlin Singakademie, founder of the Liedertafel, and teacher of Felix Mendelssohn, celebrated in Coleridge's Preface as 'the restorer of Bach to the Germans'; he died in May 1832, less than two months after Goethe."
+wikipedia = "https://en.wikipedia.org/wiki/Carl_Friedrich_Zelter"
+
+[[people]]
+name = "Arthur Duke Coleridge"
+dates = "1830–1913"
+bio = "English barrister, translator, late Fellow of King's College, Cambridge, and co-founder of the London Bach Choir (1875), who selected, translated, and annotated this 1887 English edition of the Goethe–Zelter correspondence."
+wikipedia = "https://en.wikipedia.org/wiki/Arthur_Duke_Coleridge"
+wikisource = "https://en.wikisource.org/wiki/Author:Arthur_Duke_Coleridge"
+
+[[people]]
+name = "Mary Elizabeth Coleridge"
+dates = "1861–1907"
+bio = "English poet, novelist, and essayist, daughter of Arthur Duke Coleridge, who translated the German verse passages for this volume other than those taken from E. A. Bowring and H. W. Longfellow (Preface, p. x)."
+wikipedia = "https://en.wikipedia.org/wiki/Mary_Elizabeth_Coleridge"
+
+[[people]]
+name = "Friedrich Schiller"
+dates = "1759–1805"
+bio = "German poet, dramatist, and philosopher, Goethe's closest literary collaborator at Weimar and editor of the Musenalmanach in which Zelter's early Goethe settings appeared."
+wikipedia = "https://en.wikipedia.org/wiki/Friedrich_Schiller"
+
+[[people]]
+name = "Felix Mendelssohn"
+dates = "1809–1847"
+bio = "German composer, pianist, and conductor who studied composition under Zelter from childhood, visited the aged Goethe repeatedly at Weimar on Zelter's introduction, and revived Bach's St Matthew Passion at the Berlin Singakademie on 11 March 1829."
+wikipedia = "https://en.wikipedia.org/wiki/Felix_Mendelssohn"
+
+[[people]]
+name = "Friederike Helene Unger"
+dates = "1751–1813"
+bio = "Berlin novelist, translator, and wife of publisher Johann Friedrich Unger, whose June 1796 transmission of Zelter's song settings opened the acquaintance between Goethe and Zelter (Letter 1, p. 1)."
+wikipedia = "https://en.wikipedia.org/wiki/Friederike_Helene_Unger"
+
+[[people]]
+name = "Friedrich von Müller"
+dates = "1779–1849"
+bio = "Chancellor of Saxe-Weimar-Eisenach (Kanzler von Müller), Goethe's legal adviser, executor, and diarist, to whom Zelter addressed the closing letter of the volume (Letter 382, p. 490)."
+wikipedia = "https://en.wikipedia.org/wiki/Friedrich_von_M%C3%BCller"
+
+[[links]]
+label = "Johann Wolfgang von Goethe on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
+
+[[links]]
+label = "Carl Friedrich Zelter on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Carl_Friedrich_Zelter"
+
+[[links]]
+label = "Goethe's Letters to Zelter (1887) at Internet Archive"
+url = "https://archive.org/details/goetheslettersto00goet"

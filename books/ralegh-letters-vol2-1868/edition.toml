@@ -1,0 +1,152 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Macmillan and Co."  # title leaf (PDF p. 11): "MACMILLAN AND CO. / 1868."
+editors = ["Edward Edwards"]
+
+[default_sender]
+name = "Sir Walter Ralegh"
+source = "title leaf (PDF p. 11): \"THE LIFE OF SIR WALTER RALEGH ... TOGETHER WITH HIS LETTERS; NOW FIRST COLLECTED. BY EDWARD EDWARDS. VOL. II.—LETTERS.\"; primary sequence letters addressed \"TO SIR ROBERT CECIL.\" etc. omit printed sender, whereas Appendix letters print explicit sender-recipient headings."
+
+[about]
+paragraphs = [
+  "Published by Macmillan and Co. in 1868 as Volume II of Edward Edwards's documentary life, this landmark archival collection gathered Sir Walter Ralegh's surviving letters into chronological sequence from contemporary manuscripts in the Rolls House, the Privy Council Office, Hatfield House, Lambeth Palace, the Bodleian Library, and the British Museum. Opening from Ralegh's Irish campaign of February 1580–81 (Letter I, p. 1) through Munster plantation affairs, the Cádiz and Islands voyages, Guiana explorations, parliamentary business, the 1603 Winchester treason trial and farewell letter to Lady Ralegh, his twelve-year imprisonment in the Tower, and the fatal 1617–18 Orinoco voyage (Letters I–CLXVI, pp. 1–394), the volume closes with an extensive Appendix of Letters of Lady Ralegh, Cobham–Cecil–Arenbergh trial correspondence, Guiana charts, and the General Index to both volumes (pp. 395–530).",
+  "Edward Edwards (1812–1886), archivist, bibliographer, and pioneer of the British public library movement, prefaced the letters with an analytical 'Introduction to the Letters of Ralegh' (pp. xxxix–clxv) and editorial Prefatory Notes, manuscript repository shelfmarks, collation apparatus recording variant readings across Cecil, Sloane, Harleian, and State Paper manuscripts, outer-margin shoulder summaries, and two unfolded lithographic manuscript facsimiles (Tanner MS. 79 of 1587 on PDF p. 10 and the Wharton MS. on PDF p. 574). Digitized from the continuous-tone 360 PPI copy (lifeofsirwalterr0002unse_x9s2), this Paper Lanterns edition preserves Elizabethan orthography, accounting superscripts (iiijᶜli., iiijˣˣvli.), collation pipe bars, outer-margin notes, and multi-manuscript footnotes verbatim."
+]
+
+[[correspondents]]
+name = "Sir Walter Ralegh"
+printed = ["Sir Walter Ralegh", "Sir W. Ralegh", "W. Ralegh", "W. RALEGH", "Walter Ralegh", "Sir Walter Rawleigh"]
+
+[[correspondents]]
+name = "Robert Cecil, 1st Earl of Salisbury"
+printed = [
+  "Sir Robert Cecil",
+  "SIR ROBERT CECIL",
+  "TO SIR ROBERT CECIL.",
+  "Secretary Sir Robert Cecil",
+  "SECRETARY SIR ROBERT CECIL",
+  "TO SECRETARY SIR ROBERT CECIL.",
+  "Secretary Sir R. Cecil",
+  "Sir R. Cecil",
+  "Lord Cecil of Essingdon",
+  "Secretary Lord Cecil of Essingdon",
+  "TO SECRETARY LORD CECIL OF ESSINGDON.",
+  "Lord Viscount Cranborne",
+  "Secretary Lord Viscount Cranborne",
+  "TO SECRETARY LORD VISCOUNT CRANBORNE.",
+  "Lord Treasurer Salisbury",
+  "TO THE LORD TREASURER SALISBURY.",
+  "Earl of Salisbury"
+]
+
+[[correspondents]]
+name = "William Cecil, 1st Baron Burghley"
+printed = ["Lord Treasurer Burghley", "THE LORD TREASURER BURGHLEY", "TO THE LORD TREASURER BURGHLEY.", "Burghley", "Lord Burghley"]
+
+[[correspondents]]
+name = "Elizabeth, Lady Ralegh"
+printed = ["Lady Ralegh", "LADY RALEGH", "TO LADY RALEGH.", "E. Ralegh"]
+
+[[correspondents]]
+name = "Henry Brooke, 11th Baron Cobham"
+printed = ["Henry Brooke, Lord Cobham", "HENRY BROOKE, LORD COBHAM", "TO HENRY BROOKE, LORD COBHAM.", "Lord Cobham", "HENRY BROOKE, LORD COBHAM, K.G."]
+
+[[correspondents]]
+name = "James VI and I"
+printed = ["The King", "THE KING", "TO THE KING.", "To the King.", "King James"]
+
+[[correspondents]]
+name = "Elizabeth I"
+printed = ["The Queen", "THE QUEEN", "TO THE QUEEN.", "Queen Elizabeth"]
+
+[[correspondents]]
+name = "Anne of Denmark"
+printed = ["Queen Anne of Denmark", "TO QUEEN ANNE OF DENMARK, Consort of King James the First."]
+
+[[correspondents]]
+name = "Charles Howard, 1st Earl of Nottingham"
+printed = ["Lord High Admiral Howard", "Lord High Admiral, Howard of Effingham", "TO THE LORD HIGH ADMIRAL, HOWARD OF EFFINGHAM.", "Lord T. Howard", "Earl of Nottingham"]
+
+[[correspondents]]
+name = "Robert Dudley, 1st Earl of Leicester"
+printed = ["Robert Dudley, Earl of Leicester", "TO ROBERT DUDLEY, EARL OF LEICESTER.", "Earl of Leicester"]
+
+[[correspondents]]
+name = "Sir Francis Walsingham"
+printed = ["Secretary Sir Francis Walsingham", "TO SECRETARY SIR FRANCIS WALSINGHAM.", "Sir Francis Walsingham"]
+
+[[correspondents]]
+name = "George Carew, 1st Earl of Totnes"
+printed = ["Sir George Carew", "TO SIR GEORGE CAREW", "Lord Carew"]
+
+[[correspondents]]
+name = "Sir Humphrey Gilbert"
+printed = ["Sir Humphrey Gilbert", "TO SIR HUMPHREY GILBERT."]
+
+[[correspondents]]
+name = "Sir John Gilbert"
+printed = ["Sir John Gilbert", "TO SIR JOHN GILBERT.", "Sir John Gilbert, the Younger"]
+
+[[correspondents]]
+name = "Sir Ralph Winwood"
+printed = ["Secretary Sir Ralph Winwood", "TO SECRETARY SIR RALPH WINWOOD.", "Sir Ralph Winwood"]
+
+[[correspondents]]
+name = "Privy Council of England"
+printed = ["The Lords of the Council", "TO THE LORDS OF THE COUNCIL.", "TO THE LORDS OF THE COUNCIL?", "Lords of the Council"]
+
+[[correspondents]]
+name = "Edward Edwards"
+printed = ["Edward Edwards"]
+
+[[people]]
+name = "Sir Walter Ralegh"
+dates = "c. 1552–1618"
+bio = "English statesman, naval commander, explorer, poet, and historian, favourite of Queen Elizabeth I, Captain of the Guard, Governor of Jersey, and leader of two Guiana expeditions, imprisoned in the Tower of London (1603–1616) and executed at Westminster in October 1618."
+wikipedia = "https://en.wikipedia.org/wiki/Walter_Raleigh"
+wikisource = "https://en.wikisource.org/wiki/Author:Walter_Raleigh"
+
+[[people]]
+name = "Edward Edwards"
+dates = "1812–1886"
+bio = "English librarian, archivist, and historian whose work with William Ewart shaped the Public Libraries Act 1850; editor of this first comprehensive manuscript-collated collection of Sir Walter Ralegh's letters (1868)."
+wikipedia = "https://en.wikipedia.org/wiki/Edward_Edwards_(librarian)"
+wikisource = "https://en.wikisource.org/wiki/Author:Edward_Edwards"
+
+[[people]]
+name = "Elizabeth, Lady Ralegh"
+dates = "1565–1647"
+bio = "Born Elizabeth Throckmorton, gentlewoman of the Privy Chamber to Queen Elizabeth I and wife of Sir Walter Ralegh, whose own letters defending her husband and children are preserved in Appendix I (pp. 397–417)."
+wikipedia = "https://en.wikipedia.org/wiki/Elizabeth_Raleigh"
+
+[[people]]
+name = "Robert Cecil, 1st Earl of Salisbury"
+dates = "1563–1612"
+bio = "Principal Secretary of State and later Lord Treasurer under Elizabeth I and James I, recipient of the largest group of Ralegh's surviving letters across both Ralegh's years of naval partnership and his 1603 downfall."
+wikipedia = "https://en.wikipedia.org/wiki/Robert_Cecil,_1st_Earl_of_Salisbury"
+
+[[people]]
+name = "William Cecil, 1st Baron Burghley"
+dates = "1520–1598"
+bio = "Chief minister and Lord High Treasurer to Queen Elizabeth I and father of Robert Cecil, to whom Ralegh reported on Munster campaigns, prize partitions, and maritime defence from 1581 onward."
+wikipedia = "https://en.wikipedia.org/wiki/William_Cecil,_1st_Baron_Burghley"
+
+[[people]]
+name = "Henry Brooke, 11th Baron Cobham"
+dates = "1564–1619"
+bio = "Lord Warden of the Cinque Ports and close associate of Ralegh whose shifting accusations and recantations during the 1603 Main Plot investigation led to Ralegh's conviction at Winchester."
+wikipedia = "https://en.wikipedia.org/wiki/Henry_Brooke,_11th_Baron_Cobham"
+
+[[links]]
+label = "Sir Walter Ralegh on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Walter_Raleigh"
+
+[[links]]
+label = "Edward Edwards on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Edward_Edwards_(librarian)"
+
+[[links]]
+label = "The Life of Sir Walter Ralegh, Vol. II: Letters (1868) at Internet Archive"
+url = "https://archive.org/details/lifeofsirwalterr0002unse_x9s2"

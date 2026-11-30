@@ -1,0 +1,21 @@
+[book]
+book_id = "ralegh-letters-vol2-1868"
+title = "The Life of Sir Walter Ralegh, Vol. II: Letters"
+author_or_editor = "Sir Walter Ralegh, Edward Edwards (ed.)"
+authors = ["Sir Walter Ralegh", "Edward Edwards (ed.)"]
+publication_year = 1868
+subtitle = "Based on Contemporary Documents ... Together with His Letters; Now First Collected"
+imprint = "London: Macmillan and Co."
+collection = "world-correspondence"
+language = "en"
+declared_scripts = ["Latin", "Greek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lifeofsirwalterr0002unse_x9s2"
+source_pdf = "sources/lifeofsirwalterr0002unse_x9s2/lifeofsirwalterr0002unse_x9s2.originals.pdf"
+source_pdf_sha256 = "825db2472cc64a79118de0327b6dc73c1d5a22b928c297630932edbd68380105"
+
+[extraction]
+profile = "claude_sonnet_epistolary"
