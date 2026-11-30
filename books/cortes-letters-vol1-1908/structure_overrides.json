@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "cortes-letters-vol1-1908",
+  "notes": "Pin genuine book-length Cartas de Relación openings verified on scan (First/Vera Cruz Relation pp. 143-191 [49p]; Second Relation pp. 205-347 [143p]).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 143,
+        "block_id": "p0143-b0001",
+        "bbox_y0": 219.0,
+        "anchor_text_prefix": "FIRST LETTER",
+        "source": "model"
+      },
+      "kind": "letter"
+    },
+    {
+      "anchor": {
+        "page_number": 205,
+        "block_id": "p0205-b0001",
+        "bbox_y0": 206.0,
+        "anchor_text_prefix": "SECOND LETTER",
+        "source": "model"
+      },
+      "kind": "letter"
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

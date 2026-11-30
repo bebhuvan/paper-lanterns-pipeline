@@ -1,8 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "tipu-sultan-select-letters-1811",
-  "reviewer": "visual-audit",
-  "created_at": "2026-11-17T21:33:24.415346+00:00",
+  "created_at": "2026-11-30T14:24:11.440213+00:00",
   "corrections": [
     {
       "correction_id": "tipu-p0042-b0004-001",
@@ -320,6 +319,2982 @@
       "source": "human",
       "note": "Assign note_label '11' to footnote p0541-b0006.",
       "created_at": "2026-11-17T21:33:24.415346+00:00"
+    },
+    {
+      "correction_id": "para-break-pair_0166-p0065-b0003",
+      "page_number": 65,
+      "block_id": "p0065-b0003",
+      "anchor_text": "“ 2. If, in the affairs of the Sircar, I should commit theft, or be guilty of “ ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0166, OTHER_BREAK): Numbered article 2 of Agreement ('“ 2. If...'), indented relative to running-quote margin and distinct from article 1 on p.64."
+    },
+    {
+      "correction_id": "para-break-pair_0864-p0100-b0003",
+      "page_number": 100,
+      "block_id": "p0100-b0003",
+      "anchor_text": "You must give orders to the predatory cavalry to harass the front and rear of th",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0864, INDENTED_NEW_PARA): p.99 'your army on the banks of the Punáhileh, is understood.' ends short (~80% width); p.100 line 1 'You must give orders...' is visibly first-line indented relative to line 2 'rear of the enemy', matching 'Nursia...' below."
+    },
+    {
+      "correction_id": "para-break-pair_0167-p0124-b0003",
+      "page_number": 124,
+      "block_id": "p0124-b0003",
+      "anchor_text": "The workmen(5) who arrive from the different Taalúks for the service of the tren",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0167, INDENTED_NEW_PARA): Line 1 'The' is clearly indented relative to line 2 'of the'; p.123 ends with short line 'sence.' above footnotes."
+    },
+    {
+      "correction_id": "para-break-pair_0168-p0158-b0003",
+      "page_number": 158,
+      "block_id": "p0158-b0003",
+      "anchor_text": "Here Hyder, though ostensibly standing for the Caliph Ali (one of whose names or",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0168, INDENTED_NEW_PARA): Line 1 ('Here Hyder,...') is clearly indented relative to line 2 ('or titles it was)')."
+    },
+    {
+      "correction_id": "para-break-pair_0170-p0183-b0003",
+      "page_number": 183,
+      "block_id": "p0183-b0003",
+      "anchor_text": "We are here likewise prepared to move at the head of our forces,(2) and shall sh",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0170, INDENTED_NEW_PARA): Line 1 'We are here likewise' is visibly first-line indented; p.182 ends with short line 'open assault.'"
+    },
+    {
+      "correction_id": "para-break-pair_0171-p0201-b0003",
+      "page_number": 201,
+      "block_id": "p0201-b0003",
+      "anchor_text": "There can be little or no doubt, that a renewal of the war with the English is a",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0171, INDENTED_NEW_PARA): Line 1 'There can be...' is visibly indented; p.200 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0172-p0227-b0003",
+      "page_number": 227,
+      "block_id": "p0227-b0003",
+      "anchor_text": "We therefore order, that, uniting your force with that of Meer Zynûl Aabideen, t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0172, INDENTED_NEW_PARA): p.226 ends short ('this revolt.(1)'); line 1 on p.227 ('We therefore order...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0174-p0241-b0003",
+      "page_number": 241,
+      "block_id": "p0241-b0003",
+      "anchor_text": "I am ignorant of the situation of Kittoor, if I rightly read the name, which, ho",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0174, INDENTED_NEW_PARA): Line 1 ('I am ignorant...') is clearly indented relative to line 2 ('however, is extremely doubtful')."
+    },
+    {
+      "correction_id": "para-break-pair_0865-p0354-b0003",
+      "page_number": 354,
+      "block_id": "p0354-b0003",
+      "anchor_text": "“ [Wherefore] we, trusting to the divine power and aid, and supported by our hol",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0865, INDENTED_NEW_PARA): Line 1 '\" [Wherefore] we...' has its opening quote visibly indented relative to line 2's left-margin running quote ('\" our holy religion...') after short final line on p.353 (despite catchword '[Wherefore]')."
+    },
+    {
+      "correction_id": "para-break-pair_0177-p0367-b0003",
+      "page_number": 367,
+      "block_id": "p0367-b0003",
+      "anchor_text": "When we shall have summoned you to our Presence, and heard [from you verbally] t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0177, INDENTED_NEW_PARA): Line 1 'When we shall...' is visibly indented; p.366 ends short (~84% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0178-p0371-b0003",
+      "page_number": 371,
+      "block_id": "p0371-b0003",
+      "anchor_text": "The following morning [after the vomit] a dose of the other medicine is to be ta",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0178, INDENTED_NEW_PARA): p.370 ends short (~43% width); line 1 on p.371 ('The following morning...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0179-p0389-b0003",
+      "page_number": 389,
+      "block_id": "p0389-b0003",
+      "anchor_text": "“ I moreover interrogated the Sirdars [or chief officers] of the army, respectin",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0179, INDENTED_NEW_PARA): Line 1 '\" I moreover' is clearly indented relative to running-quote left margin of line 2 '\" ing' (matching '\" After this,' below); p.388 line ends short (~83%)."
+    },
+    {
+      "correction_id": "para-break-pair_0181-p0453-b0003",
+      "page_number": 453,
+      "block_id": "p0453-b0003",
+      "anchor_text": "“ The Nazarenes, on contemplating from the sea shore the sagacity of our king, “",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0181, INDENTED_NEW_PARA): Line 1 '“ The Nazarenes...' is visibly first-line indented relative to line 2 '“ forget...', starting a new couplet paragraph."
+    },
+    {
+      "correction_id": "para-break-pair_0866-p0486-b0003",
+      "page_number": 486,
+      "block_id": "p0486-b0003",
+      "anchor_text": "“ By this movement, the death-devoted Mahrattahs, who, favored by the Shánoor-ma",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0866, INDENTED_NEW_PARA): Line 1 '“ By this movement...' is visibly first-line indented relative to line 2 '“ noor-man...' (matching indent of '“ It being...' below); p.485 ends short at 'Shánoor.' above catchword '“ By'."
+    },
+    {
+      "correction_id": "para-break-pair_0182-p0517-b0003",
+      "page_number": 517,
+      "block_id": "p0517-b0003",
+      "anchor_text": "Our victorious army is still in close pursuit of the enemy, and, with the blessi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0182, INDENTED_NEW_PARA): Line 1 'Our victorious army' is visibly first-line indented; p.516 final line ends short (~85% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0183-p0560-b0003",
+      "page_number": 560,
+      "block_id": "p0560-b0003",
+      "anchor_text": "“ After this, I pushed on my approaches before the gate of the fort, and on “ ev",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0183, INDENTED_NEW_PARA): Line 1 '\" After this...' is visibly indented relative to running-quote margin on line 2; p.559 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0184-p0584-b0003",
+      "page_number": 584,
+      "block_id": "p0584-b0003",
+      "anchor_text": "Things remained in this situation in the principality of Shánoor, till Tippoo, h",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0184, INDENTED_NEW_PARA): Line 1 on p.584 ('Things remained...') has clear first-line indent relative to line 2; p.583 ends near right margin (~90% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0185-p0605-b0003",
+      "page_number": 605,
+      "block_id": "p0605-b0003",
+      "anchor_text": "After one month, the aforesaid will report to you again the orders regarding int",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0185, INDENTED_NEW_PARA): Line 1 'After' is clearly indented relative to line 2 'intelligence,' (matching 'Written' below); p.604 ends with short line (~48%) above footnotes."
+    },
+    {
+      "correction_id": "para-break-pair_0186-p0613-b0003",
+      "page_number": 613,
+      "block_id": "p0613-b0003",
+      "anchor_text": "Alif Khân continued in disgrace with his superior, till the period when Asof Jah",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0186, INDENTED_NEW_PARA): Line 1 ('Alif Khân continued...') is clearly indented relative to line 2 ('Jah, turning'); p.612 last line reaches ~94% width."
+    },
+    {
+      "correction_id": "tip-s001",
+      "page_number": 553,
+      "block_id": "p0553-b0001",
+      "anchor_text": "ل",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Engraved Shikasta facsimile plate header."
+    },
+    {
+      "correction_id": "tip-s002",
+      "page_number": 553,
+      "block_id": "p0553-b0002",
+      "anchor_text": "عرض غلامان اینست اگر از نصال بکس همراه ست ده زلف ج",
+      "op": "set_type",
+      "replacement_type": "facsimile_plate",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Engraved Shikasta manuscript facsimile plate."
+    },
+    {
+      "correction_id": "tip-s003",
+      "page_number": 553,
+      "block_id": "p0553-b0002",
+      "anchor_text": "عرض غلامان اینست اگر از نصال بکس همراه ست ده زلف ج",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Clear garbled OCR on copperplate Shikasta facsimile."
+    },
+    {
+      "correction_id": "tip-s004",
+      "page_number": 554,
+      "block_id": "p0554-b0001",
+      "anchor_text": "A",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Plate A caption on Swaine copperplate facsimile."
+    },
+    {
+      "correction_id": "tip-s005",
+      "page_number": 554,
+      "block_id": "p0554-b0002",
+      "anchor_text": "[Perso-Arabic manuscript facsimile]",
+      "op": "set_type",
+      "replacement_type": "facsimile_plate",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Swaine Sc. copperplate Shikasta manuscript facsimile."
+    },
+    {
+      "correction_id": "tip-s006",
+      "page_number": 554,
+      "block_id": "p0554-b0002",
+      "anchor_text": "[Perso-Arabic manuscript facsimile]",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Clear placeholder text on facsimile_plate."
+    },
+    {
+      "correction_id": "tip-s007",
+      "page_number": 565,
+      "block_id": "p0565-b0001",
+      "anchor_text": "هر گاه از ملک سر دلسو و فح معین بکند سوال و جواب ا",
+      "op": "set_type",
+      "replacement_type": "facsimile_plate",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "J. Swaine Sc. copperplate Shikasta manuscript facsimile."
+    },
+    {
+      "correction_id": "tip-s008",
+      "page_number": 565,
+      "block_id": "p0565-b0001",
+      "anchor_text": "هر گاه از ملک سر دلسو و فح معین بکند سوال و جواب ا",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Clear garbled OCR on copperplate Shikasta facsimile."
+    },
+    {
+      "correction_id": "tip-s009",
+      "page_number": 565,
+      "block_id": "p0565-b0002",
+      "anchor_text": "الامر نوشت و خواند و خرید و فروخت و ادبیا به و خط ",
+      "op": "drop_residue",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Second band of single copperplate Shikasta facsimile (conserved in p0565-b0001)."
+    },
+    {
+      "correction_id": "tip-s010",
+      "page_number": 565,
+      "block_id": "p0565-b0003",
+      "anchor_text": "امیر خست و قلم اور رضامندی بو د شد الی ایام امر مه",
+      "op": "drop_residue",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Third band of single copperplate Shikasta facsimile (conserved in p0565-b0001)."
+    },
+    {
+      "correction_id": "tip-s011",
+      "page_number": 565,
+      "block_id": "p0565-b0004",
+      "anchor_text": "...",
+      "op": "drop_residue",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Vertical seal/endorsement stroke on copperplate Shikasta facsimile (conserved in p0565-b0001)."
+    },
+    {
+      "correction_id": "tipu-t001",
+      "page_number": 605,
+      "block_id": "p0605-b0011",
+      "anchor_text": "APPENDIX F.*",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Inline printed asterisk on APPENDIX F.* heading (no footnote on p. 605).",
+      "replacement_tagged_text": "APPENDIX F.*"
+    },
+    {
+      "correction_id": "tipu-t002",
+      "page_number": 41,
+      "block_id": "p0041-b0004",
+      "anchor_text": "2d....... | بهاري | Beháry",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "2d.......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "بهاري",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Beháry</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t003",
+      "page_number": 41,
+      "block_id": "p0041-b0005",
+      "anchor_text": "3d....... | تقي | Tuky.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "3d.......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "تقي",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Tuky.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t004",
+      "page_number": 41,
+      "block_id": "p0041-b0006",
+      "anchor_text": "4th...... | ثمري | Sumry.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "4th......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ثمري",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Sumry.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t005",
+      "page_number": 41,
+      "block_id": "p0041-b0007",
+      "anchor_text": "5th...... | جعفري | Jaafury, being the third month",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "5th......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "جعفري",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Jaafury,</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "being the third month of the former scheme.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t006",
+      "page_number": 41,
+      "block_id": "p0041-b0008",
+      "anchor_text": "6th...... | حيدري | Hydery, being the eighth do. o",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "6th......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "حيدري",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Hydery,</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "being the eighth do. of......do.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t007",
+      "page_number": 41,
+      "block_id": "p0041-b0009",
+      "anchor_text": "7th...... | خسروي | Khúsrowy.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "7th......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "خسروي",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Khúsrowy.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t008",
+      "page_number": 41,
+      "block_id": "p0041-b0010",
+      "anchor_text": "8th...... | ديني | Deeny.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "8th......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ديني",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Deeny.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t009",
+      "page_number": 41,
+      "block_id": "p0041-b0011",
+      "anchor_text": "9th...... | ذاكري | Zákiry.(6)",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "9th......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ذاكري",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Zákiry.</i><sup>(6)</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t010",
+      "page_number": 41,
+      "block_id": "p0041-b0012",
+      "anchor_text": "10th..... | رحماني | Rehmány.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "10th.....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "رحماني",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Rehmány.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t011",
+      "page_number": 41,
+      "block_id": "p0041-b0013",
+      "anchor_text": "11th..... | رازي | Rázy.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "11th.....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "رازي",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Rázy.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t012",
+      "page_number": 41,
+      "block_id": "p0041-b0014",
+      "anchor_text": "12th..... | رباني | Rubbány.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-column month table on p. 41.",
+      "replacement_cells": [
+        {
+          "text": "12th.....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "رباني",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Rubbány.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t013",
+      "page_number": 309,
+      "block_id": "p0309-b0003",
+      "anchor_text": "Men.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col header on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Men.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t014",
+      "page_number": 309,
+      "block_id": "p0309-b0004",
+      "anchor_text": "[Brought forward 421",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "[<i>Brought forward</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "421",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t015",
+      "page_number": 309,
+      "block_id": "p0309-b0006",
+      "anchor_text": "Kumâl Chailah 1",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "Kumâl Chailah",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t016",
+      "page_number": 309,
+      "block_id": "p0309-b0007",
+      "anchor_text": "Sweepers. 2",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "Sweepers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t017",
+      "page_number": 309,
+      "block_id": "p0309-b0008",
+      "anchor_text": "Hurkárehs. 10",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Hurkárehs</i>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t018",
+      "page_number": 309,
+      "block_id": "p0309-b0009",
+      "anchor_text": "Mushaalchies [or torch-bearers]. 6",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Mushaalchies</i> [or torch-bearers].",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t019",
+      "page_number": 309,
+      "block_id": "p0309-b0010",
+      "anchor_text": "Bullahs, or Yullahs,(4). 4",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Bullahs</i>, or <i>Yullahs</i>,<sup>(4)</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t020",
+      "page_number": 309,
+      "block_id": "p0309-b0011",
+      "anchor_text": "Múnshy. 1",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Múnshy</i>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t021",
+      "page_number": 309,
+      "block_id": "p0309-b0012",
+      "anchor_text": "24",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t022",
+      "page_number": 309,
+      "block_id": "p0309-b0013",
+      "anchor_text": "Dobáshies 2",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Dobáshies</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t023",
+      "page_number": 309,
+      "block_id": "p0309-b0014",
+      "anchor_text": "Mútusuddy 1",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Mútusuddy</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t024",
+      "page_number": 309,
+      "block_id": "p0309-b0015",
+      "anchor_text": "3",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t025",
+      "page_number": 309,
+      "block_id": "p0309-b0016",
+      "anchor_text": "Under the command of Behrâm. 21",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "Under the command of Behrâm.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t026",
+      "page_number": 309,
+      "block_id": "p0309-b0017",
+      "anchor_text": "Golundázes (5). 31",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "<i>Golundázes</i> <sup>(5)</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t027",
+      "page_number": 309,
+      "block_id": "p0309-b0018",
+      "anchor_text": "Mahommed Ali, French and English interpreter (6). ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "Mahommed Ali, French and English interpreter <sup>(6)</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t028",
+      "page_number": 309,
+      "block_id": "p0309-b0019",
+      "anchor_text": "Total 501",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 2-col table row on p. 309.",
+      "replacement_cells": [
+        {
+          "text": "Total",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "501",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t029",
+      "page_number": 643,
+      "block_id": "p0643-b0003",
+      "anchor_text": "Pagodas. Fanams.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col header on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Pagodas.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Fanams.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t030",
+      "page_number": 643,
+      "block_id": "p0643-b0004",
+      "anchor_text": "Brought forward 592 5½",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "<i>Brought forward</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "592",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t031",
+      "page_number": 643,
+      "block_id": "p0643-b0006",
+      "anchor_text": "2 Smiths\n2 Carpenters } . . . . . . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "2 Smiths\n2 Carpenters } . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t032",
+      "page_number": 643,
+      "block_id": "p0643-b0008",
+      "anchor_text": "First Officer, pay 80 Imaumies, or rupees, (includ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "First Officer, pay 80 <i>Imaumies</i>, or <i>rupees</i>, (including horse). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t033",
+      "page_number": 643,
+      "block_id": "p0643-b0009",
+      "anchor_text": "Second dº . . 60 rupees (without horse) . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Second dº . . 60 <i>rupees</i> (without horse) . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t034",
+      "page_number": 643,
+      "block_id": "p0643-b0010",
+      "anchor_text": "Third dº . . 50 . . dº . . . . . . (dº) . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Third dº . . 50 . . dº . . . . . . (dº) . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t035",
+      "page_number": 643,
+      "block_id": "p0643-b0011",
+      "anchor_text": "Fourth dº . . 50 . . dº . . . . . . (dº) . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Fourth dº . . 50 . . dº . . . . . . (dº) . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t036",
+      "page_number": 643,
+      "block_id": "p0643-b0012",
+      "anchor_text": "72 0",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t037",
+      "page_number": 643,
+      "block_id": "p0643-b0014",
+      "anchor_text": "2 Pilots, at from 100 to 150 rupees, or 45 pagodas",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "2 Pilots, at from 100 to 150 <i>rupees</i>, or 45 <i>pagodas</i> each",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t038",
+      "page_number": 643,
+      "block_id": "p0643-b0015",
+      "anchor_text": "2 Dároghas, at 7½ pagodas each . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "2 <i>Dároghas</i>, at 7½ <i>pagodas</i> each . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t039",
+      "page_number": 643,
+      "block_id": "p0643-b0016",
+      "anchor_text": "1 Physician and Surgeon (in one) . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "1 Physician and Surgeon (in one) . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t040",
+      "page_number": 643,
+      "block_id": "p0643-b0017",
+      "anchor_text": "1 Mirzáey Duftur . . . . . . . . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "1 <i>Mirzáey Duftur</i> . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t041",
+      "page_number": 643,
+      "block_id": "p0643-b0018",
+      "anchor_text": "125 0",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "125",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t042",
+      "page_number": 643,
+      "block_id": "p0643-b0019",
+      "anchor_text": "Total monthly expence of a frigate while in port .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Pagodas/Fanams row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Total monthly expence of a frigate while in port . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "808",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t043",
+      "page_number": 643,
+      "block_id": "p0643-b0020",
+      "anchor_text": "Expence of twenty frigates . . . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align spanning summary row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Expence of twenty frigates . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16,171 <i>pagodas</i>",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t044",
+      "page_number": 643,
+      "block_id": "p0643-b0021",
+      "anchor_text": "Add twenty line of battle Ships . . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align spanning summary row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Add twenty line of battle Ships . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29,431",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t045",
+      "page_number": 643,
+      "block_id": "p0643-b0022",
+      "anchor_text": "Total monthly expence of forty ships in port, excl",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align spanning summary row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Total monthly expence of forty ships in port, exclusive of wear and tear, ammunition, stores, &c. . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45,602 <i>Cantarai pagodas</i>",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t046",
+      "page_number": 643,
+      "block_id": "p0643-b0023",
+      "anchor_text": "Or nearly . . . . . . . . . . . . . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align spanning summary row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Or nearly . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38,000 <i>Star pagodas</i>",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t047",
+      "page_number": 643,
+      "block_id": "p0643-b0024",
+      "anchor_text": "Being, at eight shillings the Star pagoda, . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align spanning summary row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Being, at eight shillings the <i>Star pagoda</i>, . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£15,200 <i>sterling</i>",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t048",
+      "page_number": 643,
+      "block_id": "p0643-b0025",
+      "anchor_text": "Or, per annum . . . . . . . . . . . . . . . . £182",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align spanning summary row on p. 643.",
+      "replacement_cells": [
+        {
+          "text": "Or, per annum . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£182,400<sup>(25)</sup>",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t049",
+      "page_number": 647,
+      "block_id": "p0647-b0006",
+      "anchor_text": "Men. | Monthly Pay and Subsistence.\nCantarai Pagod",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col header on p. 647.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Men.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Monthly Pay and Subsistence.\nCantarai Pagodas.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t050",
+      "page_number": 647,
+      "block_id": "p0647-b0011",
+      "anchor_text": "Being per annum ......... Cantarai pagodas | 14,76",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col annual total row on p. 647.",
+      "replacement_cells": [
+        {
+          "text": "Being per annum ......... <i>Cantarai pagodas</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14,760",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t051",
+      "page_number": 647,
+      "block_id": "p0647-b0012",
+      "anchor_text": "Or Star pagodas | 12,300",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col annual total row on p. 647.",
+      "replacement_cells": [
+        {
+          "text": "Or <i>Star pagodas</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,300",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t052",
+      "page_number": 653,
+      "block_id": "p0653-b0028",
+      "anchor_text": "1 Jowkdár, pay 3 pagodas 6 fanams : subsistence 10",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col row on p. 653.",
+      "replacement_cells": [
+        {
+          "text": "1 <i>Jowkdár</i>, pay 3 <i>pagodas</i> 6 <i>fanams</i> : subsistence 10 <i>pagodas</i>, calculated at 2 <i>fanams</i> on 50 men . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "———",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t053",
+      "page_number": 653,
+      "block_id": "p0653-b0029",
+      "anchor_text": "Carried forward . . . . . . . . . . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Carried forward row on p. 653.",
+      "replacement_cells": [
+        {
+          "text": "Carried forward . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "71",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t054",
+      "page_number": 654,
+      "block_id": "p0654-b0003",
+      "anchor_text": "Pay per man.\nPagodas. Fanams. | Total number\nof me",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col header on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Pay per man.</i>\n<i>Pagodas. Fanams.</i>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Total number\nof men.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t055",
+      "page_number": 654,
+      "block_id": "p0654-b0004",
+      "anchor_text": "Brought forward . . . . . . . . . . . . | 71",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "Brought forward . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "71",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t056",
+      "page_number": 654,
+      "block_id": "p0654-b0005",
+      "anchor_text": "5 Jumaadárs, pay 3 pagodas 6 fanams : subsistence ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "5 <i>Jumaadárs</i>, pay 3 <i>pagodas</i> 6 <i>fanams</i> : subsistence 9 <i>fanams</i>, calculated at 1 <i>fanam</i> on 9 men. . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t057",
+      "page_number": 654,
+      "block_id": "p0654-b0006",
+      "anchor_text": "45 Privates. . . . at each . . . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "45 Privates. . . . at each . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t058",
+      "page_number": 654,
+      "block_id": "p0654-b0007",
+      "anchor_text": "5 Nujm-wálehs",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "5 <i>Nujm-wálehs</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t059",
+      "page_number": 654,
+      "block_id": "p0654-b0008",
+      "anchor_text": "——— The two Jowks . . . . . . . . . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "——— The two <i>Jowks</i> . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "112",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t060",
+      "page_number": 654,
+      "block_id": "p0654-b0009",
+      "anchor_text": "Two Jowks of Khulásies,(16) each Jowk consisting a",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "Two <i>Jowks</i> of <i>Khulásies</i>,<sup>(16)</sup> each <i>Jowk</i> consisting as follows :",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t061",
+      "page_number": 654,
+      "block_id": "p0654-b0010",
+      "anchor_text": "1 Jowkdár, pay 2 pagodas : subsistence 12 pagodas,",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "1 <i>Jowkdár</i>, pay 2 <i>pagodas</i> : subsistence 12 <i>pagodas</i>, calculated on 60 men at 2 <i>pagodas</i> each. . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t062",
+      "page_number": 654,
+      "block_id": "p0654-b0011",
+      "anchor_text": "6 Dufaadárs, pay 2 pagodas 7 fanams : subsistence ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "6 <i>Dufaadárs</i>, pay 2 <i>pagodas</i> 7 <i>fanams</i> : subsistence 9 <i>fanams</i>, calculated on 9 men at 1 <i>fanam</i> each . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t063",
+      "page_number": 654,
+      "block_id": "p0654-b0012",
+      "anchor_text": "54 Privates. . . . at each . . . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "54 Privates. . . . at each . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t064",
+      "page_number": 654,
+      "block_id": "p0654-b0013",
+      "anchor_text": "——— The two Jowks . . . . . . . . . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "——— The two <i>Jowks</i> . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "122",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t065",
+      "page_number": 654,
+      "block_id": "p0654-b0014",
+      "anchor_text": "The guns were drawn each by twelve bullocks having",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "The guns were drawn each by twelve bullocks having three men (drivers) attached to them . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t066",
+      "page_number": 654,
+      "block_id": "p0654-b0015",
+      "anchor_text": "The two tumbrils were drawn by forty bullocks, hav",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "The two tumbrils were drawn by forty bullocks, having ten drivers attached",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t067",
+      "page_number": 654,
+      "block_id": "p0654-b0016",
+      "anchor_text": "There was, besides, an ammunition cart to each Kus",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "There was, besides, an ammunition cart to each <i>Kushoon</i>, drawn by twenty bullocks, having five drivers attached to them. . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t068",
+      "page_number": 654,
+      "block_id": "p0654-b0017",
+      "anchor_text": "To twelve spare bullocks, drivers . . . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "To twelve spare bullocks, drivers . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t069",
+      "page_number": 654,
+      "block_id": "p0654-b0018",
+      "anchor_text": "Spare cart drawn by eight bullocks, with drivers .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "Spare cart drawn by eight bullocks, with drivers . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t070",
+      "page_number": 654,
+      "block_id": "p0654-b0019",
+      "anchor_text": "Two Chowdries(17) of bullocks, with their assistan",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "Two <i>Chowdries</i><sup>(17)</sup> of bullocks, with their assistants<sup>(18)</sup> . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t071",
+      "page_number": 654,
+      "block_id": "p0654-b0020",
+      "anchor_text": "To the whole of the bullock-drivers belonging to t",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "To the whole of the bullock-drivers belonging to the guns were attached four <i>Dufaadárs</i> . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t072",
+      "page_number": 654,
+      "block_id": "p0654-b0021",
+      "anchor_text": "A Dárogha over the whole . . . . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "A <i>Dárogha</i> over the whole . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t073",
+      "page_number": 654,
+      "block_id": "p0654-b0022",
+      "anchor_text": "One camel-driver to two camels, carrying 108 rocke",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "One camel-driver to two camels, carrying 108 rockets . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t074",
+      "page_number": 654,
+      "block_id": "p0654-b0023",
+      "anchor_text": "One Moallum, or teacher of the Koran. . . . . . . ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "One <i>Moallum</i>, or teacher of the <i>Koran</i>. . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t075",
+      "page_number": 654,
+      "block_id": "p0654-b0024",
+      "anchor_text": "360",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "360",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t076",
+      "page_number": 654,
+      "block_id": "p0654-b0025",
+      "anchor_text": "Add . . . . . . . . . . . . . . . | 1,392",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "Add . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,392",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t077",
+      "page_number": 654,
+      "block_id": "p0654-b0026",
+      "anchor_text": "Total strength of the Kushoon (including all descr",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon row on p. 654.",
+      "replacement_cells": [
+        {
+          "text": "Total strength of the <i>Kushoon</i> (including all descriptions of men) . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,752",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t078",
+      "page_number": 655,
+      "block_id": "p0655-b0003",
+      "anchor_text": "Those carrying firelocks amounted to..............",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon total row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "Those carrying firelocks amounted to.........................",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,146",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t079",
+      "page_number": 655,
+      "block_id": "p0655-b0004",
+      "anchor_text": "Total of twenty-seven Kushoons....................",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon total row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "Total of twenty-seven <i>Kushoons</i>............................",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47,304",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t080",
+      "page_number": 655,
+      "block_id": "p0655-b0005",
+      "anchor_text": "and of firelocks .............................. 30",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 4-col Kushoon total row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "and of firelocks ..............................",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30,942",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t081",
+      "page_number": 655,
+      "block_id": "p0655-b0009",
+      "anchor_text": "Men. | Firelocks.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col header on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Men.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Firelocks.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t082",
+      "page_number": 655,
+      "block_id": "p0655-b0014",
+      "anchor_text": "Staff of the five Kuchurries | 205",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "Staff of the five <i>Kuchurries</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "205",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t083",
+      "page_number": 655,
+      "block_id": "p0655-b0015",
+      "anchor_text": "Drivers, and others, to 1,935 bullocks attached to",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "Drivers, and others, to 1,935 bullocks attached to the heavy park, <i>viz.</i> 1,664 draft and 271 carriage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "719",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t084",
+      "page_number": 655,
+      "block_id": "p0655-b0016",
+      "anchor_text": "Bildars, or pioneers | 735",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "<i>Bildars</i>, or pioneers",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "735",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t085",
+      "page_number": 655,
+      "block_id": "p0655-b0017",
+      "anchor_text": "Elephant-drivers to seven elephants attached to th",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 655.",
+      "replacement_cells": [
+        {
+          "text": "Elephant-drivers to seven elephants attached to the heavy guns",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t086",
+      "page_number": 656,
+      "block_id": "p0656-b0003",
+      "anchor_text": "Men. Firelocks.",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col header on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Men.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Firelocks.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t087",
+      "page_number": 656,
+      "block_id": "p0656-b0004",
+      "anchor_text": "Brought forward .... 51,014 32,606",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "Brought forward ....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51,014",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32,606",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t088",
+      "page_number": 656,
+      "block_id": "p0656-b0005",
+      "anchor_text": "Khulásies (or gun lascars) to the heavy park, four",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "<i>Khulásies</i> (or gun lascars) to the heavy park, fourteen <i>Jowks</i> including <i>Jowkdárs</i>....................",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "714",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t089",
+      "page_number": 656,
+      "block_id": "p0656-b0006",
+      "anchor_text": "Add also the following establishment of artillery ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "Add also the following establishment of artillery men:\nTo the four long brass guns (<i>viz.</i> two long eighteen-pounders and two long eight-pounders).\n4 <i>Surkheels</i> and } (Pay the same as those of the\n56 Gunners } <i>Kushoons</i>.) ............",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "60",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t090",
+      "page_number": 656,
+      "block_id": "p0656-b0007",
+      "anchor_text": "To the 10 iron battering guns (viz. six twenty-fou",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "To the 10 iron battering guns (<i>viz.</i> six twenty-four pounders and four ten-pounders) :\n10 <i>Surkheels</i>, pay 9 <i>pagodas</i> each } ..............\n140 Gunner, 3 <i>pagodas</i> 9 <i>fanams</i> }",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "150",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "140",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t091",
+      "page_number": 656,
+      "block_id": "p0656-b0008",
+      "anchor_text": "To the six howitzers :\n6 Surkheels, pay 6 pagodas ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "To the six howitzers :\n6 <i>Surkheels</i>, pay 6 <i>pagodas</i> each }\n36 Gunners .................. }",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t092",
+      "page_number": 656,
+      "block_id": "p0656-b0009",
+      "anchor_text": "Drivers to one hundred carts, drawn by three hundr",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "Drivers to one hundred carts, drawn by three hundred bullocks, and appropriated to the carriage of the <i>Sultan’s</i> baggage . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t093",
+      "page_number": 656,
+      "block_id": "p0656-b0010",
+      "anchor_text": "For bringing in forage to the above, forty-eight b",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "For bringing in forage to the above, forty-eight bullocks and fifty-two bullock-men, including <i>Dárogha</i> and three <i>Chowdries</i> . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t094",
+      "page_number": 656,
+      "block_id": "p0656-b0011",
+      "anchor_text": "Chowdries and Dufaadárs to 636 hired carts attache",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "<i>Chowdries</i> and <i>Dufaadárs</i> to 636 hired carts attached to the heavy park. . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t095",
+      "page_number": 656,
+      "block_id": "p0656-b0012",
+      "anchor_text": "Artificer’s yard . . . . . . . . . . . . . . . . .",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "Artificer’s yard . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "625",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t096",
+      "page_number": 656,
+      "block_id": "p0656-b0013",
+      "anchor_text": "One General in Chief of Infantry (at the monthly p",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "One General in Chief of Infantry (at the monthly pay of 240 pagodas) 1 <i>Yusákchy</i> or aid-de-camp to ditto, and 1 <i>Mútusuddy</i> to ditto. . . . . . . . . . . . . . . . . . . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "tipu-t097",
+      "page_number": 656,
+      "block_id": "p0656-b0014",
+      "anchor_text": "In all . . 52,760 (21) 32,838",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v2",
+      "note": "Align 3-col Men/Firelocks row on p. 656.",
+      "replacement_cells": [
+        {
+          "text": "In all . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52,760 <sup>(21)</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32,838",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
     }
   ]
 }

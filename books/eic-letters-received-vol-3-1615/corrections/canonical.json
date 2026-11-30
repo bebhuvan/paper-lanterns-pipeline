@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "eic-letters-received-vol-3-1615",
-  "created_at": "2026-11-18T06:11:30.959458+00:00",
+  "created_at": "2026-11-30T13:58:15.784423+00:00",
   "corrections": [
     {
       "correction_id": "v3-p0257-b0008-clear-r",
@@ -863,6 +863,694 @@
       "source": "human",
       "reviewer": "visual-audit",
       "note": "Fix VLM 4->1 endnote label misread matching p.167 condemned men4."
+    },
+    {
+      "correction_id": "para-break-pair_0058-p0062-b0003",
+      "page_number": 62,
+      "block_id": "p0062-b0003",
+      "anchor_text": "Thus, with my prayers to God for your healths and prosperities, I commit you to ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0058, INDENTED_NEW_PARA): p.61 ends short (~35% width); line 1 on p.62 ('Thus, with my prayers...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0059-p0079-b0003",
+      "page_number": 79,
+      "block_id": "p0079-b0003",
+      "anchor_text": "As you have seen the Nabob by the hand of one man to buy all the trifles amongst",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0059, INDENTED_NEW_PARA): Line 1 'As' is clearly indented relative to line 2 'buy'; p.78 ends with short line (~38%)."
+    },
+    {
+      "correction_id": "para-break-pair_0061-p0133-b0003",
+      "page_number": 133,
+      "block_id": "p0133-b0003",
+      "anchor_text": "Now may you please to understand that the 2nd of February we arrived at the cour",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0061, INDENTED_NEW_PARA): Line 1 'Now may you...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0062-p0136-b0002",
+      "page_number": 136,
+      "block_id": "p0136-b0002",
+      "anchor_text": "Six pair of fine silk stockings, whereof three pair after the manner of stirrup ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0062, OTHER_BREAK): Distinct itemized inventory entry ('Six pair of fine silk stockings...') under 'Presents.', visibly first-line indented relative to line 2; must not merge with prior item."
+    },
+    {
+      "correction_id": "para-break-pair_0063-p0154-b0003",
+      "page_number": 154,
+      "block_id": "p0154-b0003",
+      "anchor_text": "Thus most humbly I take my leave, committing you in all your affairs to the prot",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0063, INDENTED_NEW_PARA): Line 1 'Thus most humbly...' is visibly indented; p.153 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0064-p0173-b0003",
+      "page_number": 173,
+      "block_id": "p0173-b0003",
+      "anchor_text": "To the King.",
+      "op": "set_alignment",
+      "replacement_alignment": "center",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0064, OTHER_BREAK): rb_id ('To the King.') is a centered subheading introducing an itemized gift schedule, not a continuation of lb_id."
+    },
+    {
+      "correction_id": "para-break-pair_0067-p0232-b0003",
+      "page_number": 232,
+      "block_id": "p0232-b0003",
+      "anchor_text": "Lastly, for such moneys as serve for the Ambassador's expense in his journey and",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0067, INDENTED_NEW_PARA): Line 1 'Lastly,...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0068-p0238-b0003",
+      "page_number": 238,
+      "block_id": "p0238-b0003",
+      "anchor_text": "Their King is very cruel, keeping his people in great slavedom. He was setting f",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0068, INDENTED_NEW_PARA): Line 1 'Their King is very cruel' is visibly first-line indented; p.237 final line ends short of right margin (~88% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0069-p0244-b0003",
+      "page_number": 244,
+      "block_id": "p0244-b0003",
+      "anchor_text": "I am glad to hear so good a report of our factors there resident, and sorry for ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0069, INDENTED_NEW_PARA): Line 1 'I am glad...' is visibly indented; p.243 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0070-p0248-b0003",
+      "page_number": 248,
+      "block_id": "p0248-b0003",
+      "anchor_text": "We departed from the ship with our pinnace the 29th ditto and entered the river'",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0070, INDENTED_NEW_PARA): p.247 ends short ('until the end.'); line 1 on p.248 ('We departed...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0071-p0270-b0003",
+      "page_number": 270,
+      "block_id": "p0270-b0003",
+      "anchor_text": "But it being noised abroad that the great ship was going for Bantam, the Polima ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0071, INDENTED_NEW_PARA): Line 1 'But' is clearly indented relative to line 2 'Bantam,'; p.269 ends with short line 'not have it.'."
+    },
+    {
+      "correction_id": "para-break-pair_0072-p0300-b0003",
+      "page_number": 300,
+      "block_id": "p0300-b0003",
+      "anchor_text": "You write in your letter to will me to assist Captain Coppendall to provide cert",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0072, INDENTED_NEW_PARA): Line 1 ('You write in your letter...') is clearly indented relative to line 2 ('to provide'); p.299 last line reaches ~93% width."
+    },
+    {
+      "correction_id": "para-break-pair_0073-p0305-b0003",
+      "page_number": 305,
+      "block_id": "p0305-b0003",
+      "anchor_text": "I know not what else to write; but give you many thanks for the present you sent",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0073, INDENTED_NEW_PARA): Line 1 'I know not...' is visibly first-line indented relative to lines 2-3."
+    },
+    {
+      "correction_id": "v3-s001",
+      "page_number": 368,
+      "block_id": "p0368-b0022",
+      "anchor_text": "Murderers.—Pieces of ordnance so called.",
+      "op": "set_note_label",
+      "replacement_note_label": "5",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Backmatter Page 140 note 'Murderers' glosses inline callout 5 on p.188 (folio 140); Foster omitted note 4 ('pretended')."
+    },
+    {
+      "correction_id": "v3-s010",
+      "page_number": 145,
+      "block_id": "p0145-b0004",
+      "anchor_text": "Presented to the Bishop of Achin1 by Mr. Oxwicke a",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Presented to the Bishop of Achin<sup>1</sup> by Mr. Oxwicke as followeth:",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s011",
+      "page_number": 145,
+      "block_id": "p0145-b0005",
+      "anchor_text": "One fine bafta white, No. 24, cost mamodes . . . 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "One fine bafta white, No. 24, cost mamodes . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "028 00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s012",
+      "page_number": 145,
+      "block_id": "p0145-b0006",
+      "anchor_text": "One comb-case, cost 4s. 8½d., is mamodes . . . . .",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "One comb-case, cost 4<i>s.</i> 8½<i>d.</i>, is mamodes . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "004 23",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s013",
+      "page_number": 145,
+      "block_id": "p0145-b0007",
+      "anchor_text": "00032 23",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00032 23",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s014",
+      "page_number": 146,
+      "block_id": "p0146-b0005",
+      "anchor_text": "0033 00",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0033",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s015",
+      "page_number": 146,
+      "block_id": "p0146-b0011",
+      "anchor_text": "0037 08",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0037",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "08",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s016",
+      "page_number": 146,
+      "block_id": "p0146-b0016",
+      "anchor_text": "0040 06",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0040",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "06",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s017",
+      "page_number": 147,
+      "block_id": "p0147-b0003",
+      "anchor_text": "Mamodes. Pice.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mamodes.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pice.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s018",
+      "page_number": 147,
+      "block_id": "p0147-b0004",
+      "anchor_text": "The 16th ditto.\nPresented to the King of Achin by ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The 16th ditto. Presented to the King of Achin by Mr. Spaight, as followeth: Two fine baftas white, No. 28 and No. 43, cost 083 24; Four swords, which cost 15<i>s.</i> 8<i>d.</i> 016 00; All amounting to 99 mamodes 24 pice, ut supra . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0099",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s019",
+      "page_number": 147,
+      "block_id": "p0147-b0005",
+      "anchor_text": "The 20th ditto.\nPresented to the King of Achin by ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The 20th ditto. Presented to the King of Achin by Mr. Spaight, as followeth: One fine bafta white, No. 27, cost 031 18; Two sword-blades, cost 7<i>s.</i> 10<i>d.</i> 008 00; All amounting to 39 mamodes 18 pice, ut supra . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0039",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s020",
+      "page_number": 147,
+      "block_id": "p0147-b0006",
+      "anchor_text": "Presented to the Wrankiaw Hetam by Mr. Aspinall an",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Presented to the Wrankiaw Hetam by Mr. Aspinall and John Sandcroft, as followeth: One fine bafta white, No. 13, cost 013 09; One comb-case, cost 4<i>s.</i> 8½<i>d.</i> is mamodes 004 20; All amounting to 18 ma. . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0018",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s021",
+      "page_number": 147,
+      "block_id": "p0147-b0007",
+      "anchor_text": "The 21st ditto.\nPresented to the Ponlema1 of Tecoo",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The 21st ditto. Presented to the Ponlema<sup>1</sup> of Tecoo by Mr. Spaight and John Sandcroft, he being at Achin: one fine bafta white, No. 8, cost 12 mamodes 17 pice . . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0012",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s022",
+      "page_number": 147,
+      "block_id": "p0147-b0008",
+      "anchor_text": "Given to the Dutch Ambassador: one coarse bafta wh",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Given to the Dutch Ambassador: one coarse bafta white, of 54 mamodes per corge, for divers services done for us, cost . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0002",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s023",
+      "page_number": 147,
+      "block_id": "p0147-b0009",
+      "anchor_text": "The 24th ditto.\nGiven to the Wrankiaw Hassaman and",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The 24th ditto. Given to the Wrankiaw Hassaman and the Sabandar: two sword-blades, to do us favour in the writing of the licence which the King gave us to trade at Priaman .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0008",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s024",
+      "page_number": 149,
+      "block_id": "p0149-b0003",
+      "anchor_text": "Mamodes. Pice.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mamodes.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pice.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s025",
+      "page_number": 173,
+      "block_id": "p0173-b0010",
+      "anchor_text": "112",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "112",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s026",
+      "page_number": 203,
+      "block_id": "p0203-b0006",
+      "anchor_text": "Nos. 1, 2, 3, 4, 5, 6, are six packs of red yarn,",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Nos. 1, 2, 3, 4, 5, 6, are six packs of red yarn,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s027",
+      "page_number": 203,
+      "block_id": "p0203-b0015",
+      "anchor_text": "Sa. T.2 895 3 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sa. T.<sup>2</sup> 895 3 0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s028",
+      "page_number": 204,
+      "block_id": "p0204-b0023",
+      "anchor_text": "T. 2,025 2 2½",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "T. 2,025",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s029",
+      "page_number": 205,
+      "block_id": "p0205-b0004",
+      "anchor_text": "Ticalls. Tecalls. mas.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ticalls.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Tecalls. mas.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
+    },
+    {
+      "correction_id": "v3-s030",
+      "page_number": 205,
+      "block_id": "p0205-b0010",
+      "anchor_text": "357⅜ ticalls weight gold amounteth in Sciam mint o",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "357⅜ ticalls weight gold",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "amounteth in Sciam mint or coin to tecalls",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,456 2¾",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align accounting table columns."
     }
   ]
 }

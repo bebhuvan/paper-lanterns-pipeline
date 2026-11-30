@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "eic-letters-received-vol-6-1617b",
-  "created_at": "2026-11-18T06:11:30.893186+00:00",
+  "created_at": "2026-11-30T13:58:32.424540+00:00",
   "corrections": [
     {
       "correction_id": "v6-p0061-b0004-clear-to",
@@ -972,6 +972,273 @@
       "reviewer": "visual-audit",
       "note": "Verified on page_0340.png: explicit Footnote 1 type and label for p0340-b0010.",
       "created_at": "2026-11-18T02:13:00+00:00"
+    },
+    {
+      "correction_id": "para-break-pair_0111-p0083-b0003",
+      "page_number": 83,
+      "block_id": "p0083-b0003",
+      "anchor_text": "Farther, you may please to know that our presents and carriages, which came by c",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0111, INDENTED_NEW_PARA): Line 1 'Farther, you may...' is visibly indented; p.82 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0112-p0097-b0003",
+      "page_number": 97,
+      "block_id": "p0097-b0003",
+      "anchor_text": "Wherefore you may be pleased to understand that since the departure of Captain K",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0112, INDENTED_NEW_PARA): Line 1 on p.97 ('Wherefore you may...') has clear first-line indent relative to line 2; p.96 ends near right margin (~93% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0113-p0118-b0003",
+      "page_number": 118,
+      "block_id": "p0118-b0003",
+      "anchor_text": "It was ill determined by them at Teco to send the Rose hither, although you assi",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0113, INDENTED_NEW_PARA): Line 1 'It' is clearly indented relative to line 2 'hither,'; p.117 ends with short line 'a greater present.' above footnotes."
+    },
+    {
+      "correction_id": "para-break-pair_0115-p0177-b0003",
+      "page_number": 177,
+      "block_id": "p0177-b0003",
+      "anchor_text": "It shall be a great happiness to us if these people can be drawn to entreat our ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0115, INDENTED_NEW_PARA): Line 1 'It shall be...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0116-p0199-b0003",
+      "page_number": 199,
+      "block_id": "p0199-b0003",
+      "anchor_text": "Lastly, and which is of most consequence, the disaster of the James.1 I am of op",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0116, INDENTED_NEW_PARA): Line 1 'Lastly, and which' is visibly first-line indented; p.198 ends with short line 'and her brother my broker.'"
+    },
+    {
+      "correction_id": "para-break-pair_0118-p0226-b0003",
+      "page_number": 226,
+      "block_id": "p0226-b0003",
+      "anchor_text": "I was in good hope at my first coming that the Bee might have rode in some place",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0118, INDENTED_NEW_PARA): Line 1 on p.226 ('I was in good hope...') has clear first-line indent relative to line 2; p.225 ends near right margin (~93% width)."
+    },
+    {
+      "correction_id": "para-break-pair_0120-p0259-b0003",
+      "page_number": 259,
+      "block_id": "p0259-b0003",
+      "anchor_text": "Their despatch from Agra and manner (which gives me much content) I doubt not th",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0120, INDENTED_NEW_PARA): Line 1 ('Their despatch...') is clearly indented relative to line 2 ('content)')."
+    },
+    {
+      "correction_id": "para-break-pair_0121-p0268-b0002",
+      "page_number": 268,
+      "block_id": "p0268-b0002",
+      "anchor_text": "They1 have forsaken the aldeas2 about Agra, and upon good reason, not only for t",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0121, INDENTED_NEW_PARA): Line 1 'They have forsaken...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0122-p0284-b0003",
+      "page_number": 284,
+      "block_id": "p0284-b0003",
+      "anchor_text": "About the beginning of November we received our last bills of exchange from Sura",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0122, INDENTED_NEW_PARA): Line 1 'About the beginning' is visibly first-line indented; p.283 ends with short line 'letter sent by this fleet.'"
+    },
+    {
+      "correction_id": "para-break-pair_0849-p0289-b0003",
+      "page_number": 289,
+      "block_id": "p0289-b0003",
+      "anchor_text": "Thus at present not having further to enlarge, take leave and rest",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0849, INDENTED_NEW_PARA): p.288 'cry unto me for cask every day.' ends short (~50% width); p.289 line 1 'Thus at present...' is visibly first-line indented relative to line 2 'and rest'."
+    },
+    {
+      "correction_id": "para-break-pair_0123-p0309-b0003",
+      "page_number": 309,
+      "block_id": "p0309-b0003",
+      "anchor_text": "My letter to the Worshipful Company is all one as this. I have written to your W",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0123, INDENTED_NEW_PARA): Line 1 'My letter...' is visibly indented; p.308 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0124-p0315-b0003",
+      "page_number": 315,
+      "block_id": "p0315-b0003",
+      "anchor_text": "I am of opinion that from henceforth it is not good to send any commodities in s",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0124, INDENTED_NEW_PARA): p.314 ends very short ('advice.'); line 1 on p.315 ('I am of opinion...') has clear first-line indent."
+    },
+    {
+      "correction_id": "para-break-pair_0125-p0323-b0003",
+      "page_number": 323,
+      "block_id": "p0323-b0003",
+      "anchor_text": "This good service done to the Guzaratts the Lord Ambassador by letter to Mr. Ker",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0125, INDENTED_NEW_PARA): Line 1 'This' is clearly indented relative to line 2 'by letter'; p.322 ends with short line 'of Diu.'."
+    },
+    {
+      "correction_id": "para-break-pair_0126-p0324-b0003",
+      "page_number": 324,
+      "block_id": "p0324-b0003",
+      "anchor_text": "And touching the presents, there were some things landed and brought to the cust",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0126, INDENTED_NEW_PARA): Line 1 ('And touching the presents...') is clearly indented relative to line 2 ('brought to the customhouse')."
+    },
+    {
+      "correction_id": "para-break-pair_0127-p0328-b0003",
+      "page_number": 328,
+      "block_id": "p0328-b0003",
+      "anchor_text": "In yours to Surratt you advise about sugar, which you desire to have sent home; ",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0127, INDENTED_NEW_PARA): Line 1 'In yours to Surratt...' is visibly first-line indented relative to line 2."
+    },
+    {
+      "correction_id": "para-break-pair_0128-p0335-b0003",
+      "page_number": 335,
+      "block_id": "p0335-b0003",
+      "anchor_text": "We have here found out a river which runneth some four or five miles into the co",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0128, INDENTED_NEW_PARA): Line 1 'We have here found' is visibly first-line indented; p.334 ends with single-word line 'requisite.'"
+    },
+    {
+      "correction_id": "para-break-pair_0129-p0337-b0003",
+      "page_number": 337,
+      "block_id": "p0337-b0003",
+      "anchor_text": "Thus at present not having farther to enlarge, take leave and rest",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0129, INDENTED_NEW_PARA): Line 1 'Thus at present...' is visibly indented; p.336 ends short."
+    },
+    {
+      "correction_id": "para-break-pair_0130-p0350-b0002",
+      "page_number": 350,
+      "block_id": "p0350-b0002",
+      "anchor_text": "The journey of Robert Young needed no more excuse ; when you found it fit, I was",
+      "op": "set_alignment",
+      "replacement_alignment": "indented",
+      "source": "machine",
+      "note": "Shelf-wide pixel audit (pair_0130, INDENTED_NEW_PARA): p.349 ends short (~65% width); line 1 on p.350 ('The journey...') has clear first-line indent."
+    },
+    {
+      "correction_id": "v6-s001",
+      "page_number": 218,
+      "block_id": "p0218-b0002",
+      "anchor_text": "Your incro1 or medicine box Skinro2 told me he wou",
+      "op": "set_type",
+      "replacement_type": "postscript",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Signed postscript ('W. A.') at top of p.218 (folio 170) after 'Wm. Addames.' on p.217."
+    },
+    {
+      "correction_id": "v6-s002",
+      "page_number": 304,
+      "block_id": "p0304-b0005",
+      "anchor_text": "tayes. m. c.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "tayes.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "m.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "c.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Align 4-column accounting header."
+    },
+    {
+      "correction_id": "v6-s003",
+      "page_number": 315,
+      "block_id": "p0315-b0007",
+      "anchor_text": "Kept till the 30th December, 1617.",
+      "op": "set_type",
+      "replacement_type": "postscript",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Cocks's 'Kept till' postscript header before second 'Ric. Cocks.'."
+    },
+    {
+      "correction_id": "v6-s004",
+      "page_number": 315,
+      "block_id": "p0315-b0008",
+      "anchor_text": "I could not send you a packing bill of the goods l",
+      "op": "set_type",
+      "replacement_type": "postscript",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Cocks's 'Kept till' postscript body before second 'Ric. Cocks.'."
+    },
+    {
+      "correction_id": "v6-s005",
+      "page_number": 330,
+      "block_id": "p0330-b0005",
+      "anchor_text": "The reasons of our stay are these following: First",
+      "op": "set_transition",
+      "replacement_transition": "starts_enclosure",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Joint 'Reasons of our stay' statement enclosed with Monox's letter 586 (i)."
+    },
+    {
+      "correction_id": "v6-s006",
+      "page_number": 335,
+      "block_id": "p0335-b0007",
+      "anchor_text": "Edward Monox.\nFra. Tipton.",
+      "op": "set_transition",
+      "replacement_transition": "ends_enclosure",
+      "source": "machine",
+      "reviewer": "sweep85-pixel-v1",
+      "note": "Close joint 'Reasons of our stay' enclosure signed by Monox and Tipton."
     }
   ]
 }

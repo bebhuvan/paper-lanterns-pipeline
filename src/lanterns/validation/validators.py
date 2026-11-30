@@ -521,6 +521,7 @@ def footnote_parity(
 
 
 _CALENDARED_STUB_TYPES = frozenset({"letter_header", "dateline", "editorial", "margin_note", "ornamental_break"})
+_ADJUDICATED_BOUNDARY_CONFIDENCES = frozenset({"adjudicated", "human_mapped"})
 
 
 def _calendared_or_missing_stub_letter_ids(ast: CollectionAST) -> set[str]:
@@ -580,7 +581,11 @@ def epistolary_boundary_anomalies(
             span_pages > 25
             and not any(b.type == "heading" for b in lu.blocks)
         ):
-            ov_sev = "info" if (lu.boundary_confidence == "adjudicated" or (first_bid and first_bid in confirmed)) else "warning"
+            ov_sev = (
+                "info"
+                if (lu.boundary_confidence in _ADJUDICATED_BOUNDARY_CONFIDENCES or (first_bid and first_bid in confirmed))
+                else "warning"
+            )
             findings.append(
                 ValidationFinding(
                     code="oversized_letter_unit",

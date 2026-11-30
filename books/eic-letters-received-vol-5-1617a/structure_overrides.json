@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "eic-letters-received-vol-5-1617a",
+  "notes": "Pin Edward Connock's genuine 28-page Persian Embassy dispatch '342 & 424' (pp. 47-74) verified on scan.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 47,
+        "block_id": "p0047-b0003",
+        "bbox_y0": 498.0,
+        "anchor_text_prefix": "342 & 424",
+        "source": "model"
+      },
+      "kind": "letter"
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

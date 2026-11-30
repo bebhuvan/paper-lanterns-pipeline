@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from lanterns.core.config import load_schema, validate_data
 from lanterns.core.models import BlockIR, PageIR
-from lanterns.core.tags import parse_tagged_text
+from lanterns.core.tags import parse_tagged_text, resolve_endnote_row_target
 from lanterns.epistolary.compiler import compile_collection_ast, resolve_block_callout_targets
 from lanterns.extraction.line_wraps import apply_cross_page_prose_joins
 from lanterns.extraction.normalize import (
@@ -652,5 +652,108 @@ def test_phase_a7_subbatch_enclosure_state_reset_across_unclosed_enclosures() ->
             )
     hl_batches = _split_section_subbatches(headerless, max_openers=24, max_lines=60)
     assert len(hl_batches) >= 3
+
+
+def test_phase_a8_backmatter_endnote_paren_and_dotted_folio_plus_space_labels() -> None:
+    folio_map = {"18": 28, "24": 34, "3": 107}
+    # 1. Parenthetical Stephanus/page endnotes: '1. (360a; p. 18) In the Greek...'
+    tp, tf, lbl, rest = resolve_endnote_row_target(
+        "1. (360a; p. 18) In the Greek, the salutation forms part of the first sentence.",
+        None,
+        folio_map,
+        current_page=149,
+        target_page=None,
+        target_folio=None,
+    )
+    assert (tp, tf, lbl) == (28, "18", "1")
+    assert rest.startswith("(360a; p. 18) In the Greek")
+
+    # 2. Dotted folio endnotes: '3. 1. Soror is here used for cousin.'
+    tp2, tf2, lbl2, rest2 = resolve_endnote_row_target(
+        "3. 1. <i>Soror</i> is here used for cousin.",
+        None,
+        folio_map,
+        current_page=232,
+        target_page=None,
+        target_folio=None,
+    )
+    assert (tp2, tf2, lbl2) == (107, "3", "1")
+    assert rest2 == "<i>Soror</i> is here used for cousin."
+
+    # 3. Space-consolidated numeric footnote labels: '5 6'
+    assert split_note_label_markers("5 6") == ("5", "6")
+
+
+def test_phase_a9_human_mapped_boundary_confidence_adjudicates_oversized_and_multisig_warnings() -> None:
+    pages = [
+        PageIR(
+            page_number=p,
+            blocks=[
+                _blk(f"p{p:04d}-b0001", p, "letter_header" if p == 1 else "body", "Epistle VII" if p == 1 else f"Page {p} prose.")
+                if p not in {29, 30}
+                else _blk(f"p{p:04d}-b0001", p, "signature", f"Sig {p}")
+            ],
+        )
+        for p in range(1, 31)
+    ]
+    structure_plan = {
+        "schema_version": "structure-auto-v1",
+        "book_id": "test-book",
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "kind": "epistolary_part",
+                "title_plain": "Epistles",
+                "start_block_id": "p0001-b0001",
+                "end_block_id": "p0030-b0001",
+                "units": [
+                    {
+                        "unit_id": "unit-0001",
+                        "kind": "letter",
+                        "start_block_id": "p0001-b0001",
+                        "end_block_id": "p0030-b0001",
+                        "block_ids": [f"p{p:04d}-b0001" for p in range(1, 31)],
+                        "label": "Epistle VII",
+                        "senders": [],
+                        "recipients": [],
+                        "children": [],
+                        "boundary_confidence": "high",
+                    }
+                ],
+            }
+        ],
+    }
+    structure_overrides = {
+        "schema_version": "1.0.0",
+        "book_id": "test-book",
+        "force_unit_starts": [
+            {
+                "anchor": {
+                    "page_number": 1,
+                    "block_id": "p0001-b0001",
+                    "bbox_y0": 100.0,
+                    "anchor_text_prefix": "Epistle VII",
+                    "source": "human",
+                },
+                "kind": "letter",
+                "label": "Epistle VII",
+            }
+        ],
+    }
+    ast = compile_collection_ast(
+        book_id="test-book",
+        collection="world-correspondence",
+        title="Test Epistles",
+        pages=pages,
+        structure_plan=structure_plan,
+        structure_overrides=structure_overrides,
+    )
+    assert ast.letters[0].boundary_confidence == "human_mapped"
+    findings = run_ast_validators(ast)
+    by_code = {f.code: f.severity for f in findings if f.code in {"oversized_letter_unit", "multiple_signatures_without_enclosure"}}
+    assert by_code["oversized_letter_unit"] == "info"
+    assert by_code["multiple_signatures_without_enclosure"] == "warning"
+
+
 
 

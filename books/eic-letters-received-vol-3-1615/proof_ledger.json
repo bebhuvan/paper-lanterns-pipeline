@@ -1,7 +1,7 @@
 {
   "version": "proof-ledger-v2",
   "book_id": "eic-letters-received-vol-3-1615",
-  "updated_at": "2026-11-17T20:59:32.678231+00:00",
+  "updated_at": "2026-11-30T13:58:17.764401+00:00",
   "pages": {
     "34": {
       "page_number": 34,
@@ -7936,6 +7936,31 @@
         ],
         "confirmed_block_ids": [
           "p0387-b0027"
+        ]
+      },
+      "notes": null
+    },
+    "389": {
+      "page_number": 389,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:58:17.764298+00:00",
+      "source_page_sha256": "307878bdef42d63fe4de56411e1e23c0a75c9ee7ed98380151d6e5d8957733d6",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0389",
+        "reread_block_ids": [
+          "p0389-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0389-b0005"
         ]
       },
       "notes": null

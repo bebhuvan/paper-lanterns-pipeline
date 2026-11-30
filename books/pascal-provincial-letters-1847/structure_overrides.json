@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "pascal-provincial-letters-1847",
+  "notes": "Pin genuine >25-page Provincial Letters openings verified on scan (Letter XVI pp. 386-416 [31p]; Letter XVII pp. 417-444 [28p]; Letter XVIII pp. 455-485 [31p]).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 386,
+        "block_id": "p0386-b0001",
+        "bbox_y0": 235.0,
+        "anchor_text_prefix": "LETTER XVI.",
+        "source": "model"
+      },
+      "kind": "letter"
+    },
+    {
+      "anchor": {
+        "page_number": 417,
+        "block_id": "p0417-b0001",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "LETTER XVII.",
+        "source": "model"
+      },
+      "kind": "letter"
+    },
+    {
+      "anchor": {
+        "page_number": 455,
+        "block_id": "p0455-b0001",
+        "bbox_y0": 285.0,
+        "anchor_text_prefix": "LETTER XVIII.",
+        "source": "model"
+      },
+      "kind": "letter"
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

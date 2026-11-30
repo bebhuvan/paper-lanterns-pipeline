@@ -1,7 +1,7 @@
 {
   "version": "proof-ledger-v2",
   "book_id": "eic-letters-received-vol-5-1617a",
-  "updated_at": "2026-11-17T17:59:36.545426+00:00",
+  "updated_at": "2026-11-30T13:58:30.446569+00:00",
   "pages": {
     "69": {
       "page_number": 69,
@@ -386,6 +386,114 @@
         ],
         "confirmed_block_ids": [
           "p0417-b0029"
+        ]
+      },
+      "notes": null
+    },
+    "47": {
+      "page_number": 47,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:58:25.600674+00:00",
+      "source_page_sha256": "2ededcc338cb95d050766dbb22bd6dbee158f4d4998c8fd5832548c480c6daa4",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0047",
+        "reread_block_ids": [
+          "p0047-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0047-b0003"
+        ]
+      },
+      "notes": null
+    },
+    "72": {
+      "page_number": 72,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:58:27.532070+00:00",
+      "source_page_sha256": "3949391124738b46024b09323d6645dfd519f78190bc0f1ff999b9145857f044",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0072",
+        "reread_block_ids": [
+          "p0072-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0072-b0008"
+        ]
+      },
+      "notes": null
+    },
+    "96": {
+      "page_number": 96,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:58:29.110278+00:00",
+      "source_page_sha256": "3096b61d3c09e2b798b3df89c4112217cfcbb5c34f7ea77db397035725268002",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0096",
+        "reread_block_ids": [
+          "p0096-b0009",
+          "p0096-b0014"
+        ],
+        "confirmed_block_ids": [
+          "p0096-b0009",
+          "p0096-b0014"
+        ]
+      },
+      "notes": null
+    },
+    "415": {
+      "page_number": 415,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:58:30.446495+00:00",
+      "source_page_sha256": "1a767888dd6218218f3396bf59d1675eeb14bbbc36599a53b27340f8acc04ac9",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0415",
+        "reread_block_ids": [
+          "p0415-b0005",
+          "p0415-b0020",
+          "p0415-b0032",
+          "p0415-b0038"
+        ],
+        "confirmed_block_ids": [
+          "p0415-b0005",
+          "p0415-b0020",
+          "p0415-b0032",
+          "p0415-b0038"
         ]
       },
       "notes": null

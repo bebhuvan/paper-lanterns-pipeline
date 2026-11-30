@@ -551,9 +551,14 @@ def strip_glued_footnote_digits(text: str) -> str:
 
 
 _ENDNOTE_ROW_FOLIO_RE = re.compile(
-    r"^\s*(?:(?:PAGE|<sc>\s*Page\s*</sc>)\s+)?(\d+|[ivxlcdm]+)\s+(\d+|[A-Za-z])\.\s+([\s\S]+)$",
+    r"^\s*(?:(?:PAGE|<sc>\s*Page\s*</sc>)\s+)?(\d+|[ivxlcdm]+)\.?\s+(\d+|[A-Za-z])\.\s+([\s\S]+)$",
     re.IGNORECASE,
 )
+_ENDNOTE_ROW_PAREN_PAGE_RE = re.compile(
+    r"^\s*(?:(\d+|[A-Za-z])\.\s+)?\(([^)\n]*?\bp\.\s*(\d+|[ivxlcdm]+))\)\s+([\s\S]+)$",
+    re.IGNORECASE,
+)
+_SPACE_SEPARATED_NUM_LABELS_RE = re.compile(r"^\d{1,3}(?:\s+\d{1,3})+$")
 _SUP_TAG_MASK_RE = re.compile(r"<(?:sup|fnref)>.*?</(?:sup|fnref)>", re.DOTALL | re.IGNORECASE)
 _CIPHER_INITIAL_RE = re.compile(r"(?:^|[\s(\[\"“‘>])[A-Z]\.?$")
 
@@ -595,6 +600,11 @@ def promote_bare_symbol_in_tagged(
     return "".join(out), True
 
 
+def _lookup_prior_folio(folio_to_pnum: Mapping[str, int], folio_tok: str, current_page: int) -> int | None:
+    mapped = folio_to_pnum.get(folio_tok) or folio_to_pnum.get(folio_tok.lower())
+    return mapped if mapped is not None and mapped < current_page else None
+
+
 def resolve_endnote_row_target(
     tagged_text: str,
     raw_note_label: str | None,
@@ -603,14 +613,20 @@ def resolve_endnote_row_target(
     target_page: int | None,
     target_folio: str | None,
 ) -> tuple[int | None, str | None, str, str]:
-    """Resolve optional leading `<folio> <label>. <text>` on backmatter endnote rows."""
+    """Resolve optional leading `<folio>[.] <label>. <text>` or `<label>. (...; p. <folio>) <text>` on endnotes."""
     norm_lbl = (raw_note_label or "").strip().strip("()[]").rstrip(".")
-    match = _ENDNOTE_ROW_FOLIO_RE.match(tagged_text or "")
-    if match:
+    text_in = tagged_text or ""
+    if match := _ENDNOTE_ROW_FOLIO_RE.match(text_in):
         folio_tok, lbl_tok, rest_text = match.group(1), match.group(2), match.group(3).lstrip()
-        mapped_page = folio_to_pnum.get(folio_tok) or folio_to_pnum.get(folio_tok.lower())
-        if mapped_page is not None and mapped_page < current_page and (not norm_lbl or norm_lbl == lbl_tok):
+        mapped_page = _lookup_prior_folio(folio_to_pnum, folio_tok, current_page)
+        if mapped_page is not None and (not norm_lbl or norm_lbl == lbl_tok):
             return mapped_page, folio_tok, lbl_tok, rest_text
+    if pmatch := _ENDNOTE_ROW_PAREN_PAGE_RE.match(text_in):
+        lbl_tok = pmatch.group(1) or norm_lbl
+        paren_body, folio_tok, rest_text = pmatch.group(2), pmatch.group(3), pmatch.group(4).lstrip()
+        mapped_page = _lookup_prior_folio(folio_to_pnum, folio_tok, current_page)
+        if lbl_tok and mapped_page is not None and (not norm_lbl or norm_lbl == lbl_tok):
+            return mapped_page, folio_tok, lbl_tok, f"({paren_body}) {rest_text}"
     return target_page, target_folio, norm_lbl, tagged_text
 
 
@@ -629,14 +645,14 @@ def normalize_note_label(raw_label: str | None) -> str:
 
 
 def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
-    """Expand single, comma-consolidated, or bounded range `note_label` into bare markers."""
+    """Expand single, comma/space-consolidated, or bounded range `note_label` into bare markers."""
     if note_label is None:
         return ()
     raw = normalize_diplomatic_text(str(note_label)).strip()
     if not raw:
         return ()
-    if "," in raw:
-        parts = [normalize_note_label(p) for p in raw.split(",") if normalize_note_label(p)]
+    if "," in raw or _SPACE_SEPARATED_NUM_LABELS_RE.match(raw):
+        parts = [normalize_note_label(p) for p in re.split(r"[\s,]+", raw) if normalize_note_label(p)]
         if len(parts) >= 2 and all(
             p in _EXPANDABLE_TYPO_SYMBOLS or (p.isascii() and p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha())
             for p in parts

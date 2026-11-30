@@ -1,7 +1,7 @@
 {
   "version": "proof-ledger-v2",
   "book_id": "pascal-provincial-letters-1847",
-  "updated_at": "2026-11-17T13:38:19.172203+00:00",
+  "updated_at": "2026-11-30T13:57:05.575141+00:00",
   "pages": {
     "8": {
       "page_number": 8,
@@ -42,14 +42,14 @@
       "p1_verified_at": null,
       "p2_verifier_id": null,
       "p2_verified_at": null,
-      "reviewer": "native-vision-350ppi-scan-check",
-      "verified_at": "2026-11-17T13:38:19.172203+00:00",
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:56:58.673354+00:00",
       "source_page_sha256": "a8461dbe242e5a163a7371ccaf49525f1bab779e43724255dc51ddfcd2e31e1a",
       "page_text_sha256": null,
       "attestation": null,
       "evidence": {
         "kind": "scan_check",
-        "verify_id": "scan-check-p0009",
+        "verify_id": "sweep85-p0009",
         "reread_block_ids": [
           "p0009-b0001",
           "p0009-b0002",
@@ -75,9 +75,9 @@
           "p0009-b0010",
           "p0009-b0011",
           "p0009-b0012"
-        ],
-        "notes": "Verified Title Page epigraph '—FAUGERE.' literally unaccented in small-caps metal type."
-      }
+        ]
+      },
+      "notes": null
     },
     "14": {
       "page_number": 14,
@@ -182,14 +182,14 @@
       "p1_verified_at": null,
       "p2_verifier_id": null,
       "p2_verified_at": null,
-      "reviewer": "native-vision-350ppi-scan-check",
-      "verified_at": "2026-11-17T13:38:19.172203+00:00",
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:57:02.195292+00:00",
       "source_page_sha256": "eca71b49e0835ac33dbbb3d0306aefeec7371e394407f5fe5ec9c3dfee682a3d",
       "page_text_sha256": null,
       "attestation": null,
       "evidence": {
         "kind": "scan_check",
-        "verify_id": "scan-check-p0146",
+        "verify_id": "sweep85-p0146",
         "reread_block_ids": [
           "p0146-b0003",
           "p0146-b0004",
@@ -199,9 +199,9 @@
           "p0146-b0003",
           "p0146-b0004",
           "p0146-b0005"
-        ],
-        "notes": "Verified 'Pére Petau' literally printed accented 'Pére' and unaccented 'Petau' on p.60."
-      }
+        ]
+      },
+      "notes": null
     },
     "176": {
       "page_number": 176,
@@ -800,6 +800,131 @@
         ],
         "notes": "Verified Index entry for 'Le Moine'; corrected paper speck above 'e' in 'Praises of Modesty' (not macron ē)."
       }
+    },
+    "129": {
+      "page_number": 129,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:56:59.802961+00:00",
+      "source_page_sha256": "f7f7faf3cf9d349d45297213ff4a873c3a9655b82bfa2a7bb5b9e0d7c63e280f",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0129",
+        "reread_block_ids": [
+          "p0129-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0129-b0006"
+        ]
+      },
+      "notes": null
+    },
+    "132": {
+      "page_number": 132,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:57:00.955140+00:00",
+      "source_page_sha256": "2e6efaac56ebf2a895090558d2a431781541a2d9104c0b41d2209524f503c9df",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0132",
+        "reread_block_ids": [
+          "p0132-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0132-b0004"
+        ]
+      },
+      "notes": null
+    },
+    "386": {
+      "page_number": 386,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:57:03.422878+00:00",
+      "source_page_sha256": "3017705151e74e6083189e915d1f09c528a1184794f2380487fbf2f7a7f4bd22",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0386",
+        "reread_block_ids": [
+          "p0386-b0001"
+        ],
+        "confirmed_block_ids": [
+          "p0386-b0001"
+        ]
+      },
+      "notes": null
+    },
+    "417": {
+      "page_number": 417,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:57:04.490781+00:00",
+      "source_page_sha256": "227bdf960aa273cf1fa2375184f8f503147de5800216192a6e34a4a8e651b81f",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0417",
+        "reread_block_ids": [
+          "p0417-b0001"
+        ],
+        "confirmed_block_ids": [
+          "p0417-b0001"
+        ]
+      },
+      "notes": null
+    },
+    "455": {
+      "page_number": 455,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-scan-check",
+      "verified_at": "2026-11-30T13:57:05.575091+00:00",
+      "source_page_sha256": "60e84aff5d39a8695a39fd99ddb7c2db02d1f29dea4e9ba72e2102c79d67c69f",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "sweep85-p0455",
+        "reread_block_ids": [
+          "p0455-b0001"
+        ],
+        "confirmed_block_ids": [
+          "p0455-b0001"
+        ]
+      },
+      "notes": null
     }
   }
 }

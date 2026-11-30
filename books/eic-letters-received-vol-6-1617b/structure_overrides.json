@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "eic-letters-received-vol-6-1617b",
+  "notes": "Mark Monox & Tipton joint 'Reasons of our stay' statement (pp. 330-335) as enclosure inside Letter 586 (i).",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 330,
+        "block_id": "p0330-b0005",
+        "bbox_y0": 335.0,
+        "anchor_text_prefix": "The reasons of our stay are these following: First, the death of",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0007",
+        "bbox_y0": 672.0,
+        "anchor_text_prefix": "Edward Monox.\nFra. Tipton.",
+        "source": "model"
+      },
+      "title": "Reasons of our stay at Jask (Monox & Tipton)"
+    }
+  ],
+  "section_overrides": []
+}

@@ -23,15 +23,15 @@
 | `cicero-letters-vol2-1899` | 1899 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 438 | 222 | $5.6581 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `cicero-letters-vol3-1900` | 1900 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 458 | 302 | $6.3753 | 92.5 | `community` | 29 | 0.0% | Verify 29 hotspot(s) in Proofing Studio |
 | `cicero-letters-vol4-1900` | 1900 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 476 | 218 | $7.2703 | 95.0 | `community` | 2 | 0.0% | Verify 2 hotspot(s) in Proofing Studio |
-| `cortes-letters-vol1-1908` | 1908 | `world-correspondence` | `canonical-hydrogen-batch-v1` | 382 | 3 | $3.8949 | 82.0 | `community` | 7 | 0.0% | Verify 7 hotspot(s) in Proofing Studio |
+| `cortes-letters-vol1-1908` | 1908 | `world-correspondence` | `canonical-hydrogen-batch-v1` | 382 | 3 | $3.8949 | 90.0 | `community` | 5 | 0.0% | Verify 5 hotspot(s) in Proofing Studio |
 | `dostoevsky-family-friends-1914` | 1914 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 398 | 87 | $5.1983 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `dostoevsky-letters-reminiscences-1923` | 1923 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 310 | 31 | $3.1582 | 96.0 | `community` | 3 | 0.0% | Verify 3 hotspot(s) in Proofing Studio |
 | `eic-letters-received-vol-1-1602-1613` | 1896 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 414 | 106 | $6.0517 | 91.0 | `community` | 12 | 0.0% | Verify 12 hotspot(s) in Proofing Studio |
 | `eic-letters-received-vol-2-1613-1615` | 1897 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 410 | 138 | $5.8627 | 95.5 | `community` | 7 | 0.0% | Verify 7 hotspot(s) in Proofing Studio |
-| `eic-letters-received-vol-3-1615` | 1899 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 412 | 78 | $6.3596 | 81.5 | `community` | 34 | 0.0% | Verify 34 hotspot(s) in Proofing Studio |
-| `eic-letters-received-vol-4-1616` | 1900 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 424 | 87 | $6.6538 | 81.0 | `community` | 22 | 0.0% | Verify 22 hotspot(s) in Proofing Studio |
-| `eic-letters-received-vol-5-1617a` | 1901 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 423 | 78 | $6.5376 | 80.0 | `community` | 29 | 0.0% | Verify 29 hotspot(s) in Proofing Studio |
-| `eic-letters-received-vol-6-1617b` | 1902 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 394 | 73 | $5.9989 | 77.0 | `community` | 19 | 0.0% | Verify 19 hotspot(s) in Proofing Studio |
+| `eic-letters-received-vol-3-1615` | 1899 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 412 | 78 | $6.3596 | 87.5 | `community` | 12 | 0.0% | Verify 12 hotspot(s) in Proofing Studio |
+| `eic-letters-received-vol-4-1616` | 1900 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 424 | 87 | $6.6538 | 90.0 | `community` | 12 | 0.0% | Verify 12 hotspot(s) in Proofing Studio |
+| `eic-letters-received-vol-5-1617a` | 1901 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 423 | 78 | $6.5376 | 87.5 | `community` | 25 | 0.0% | Verify 25 hotspot(s) in Proofing Studio |
+| `eic-letters-received-vol-6-1617b` | 1902 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 394 | 73 | $5.9989 | 87.5 | `community` | 15 | 0.0% | Verify 15 hotspot(s) in Proofing Studio |
 | `emily-dickinson-letters-1894` | 1894 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 250 | 160 | $3.4230 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `emma-darwin-letters-vol1-1915` | 1915 | `world-correspondence` | `canonical-opus55-batch-v1` | 364 | 166 | $9.4022 | 96.5 | `community` | 44 | 0.0% | Verify 44 hotspot(s) in Proofing Studio |
 | `emma-darwin-letters-vol2-1915` | 1915 | `world-correspondence` | `canonical-opus55-batch-v1` | 376 | 391 | $10.6727 | 95.0 | `community` | 51 | 0.0% | Verify 51 hotspot(s) in Proofing Studio |
@@ -58,7 +58,7 @@
 | `julian-works-vol3-1923` | 1923 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 522 | 83 | $4.0727 | 100.0 | `community` | 1 | 0.0% | Verify 1 hotspot(s) in Proofing Studio |
 | `letters-from-famous-people-1925` | 1925 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 392 | 326 | $4.8636 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `literature-in-letters-1870` | 1870 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 552 | 198 | $10.8863 | 98.0 | `community` | 16 | 0.0% | Verify 16 hotspot(s) in Proofing Studio |
-| `lyell-life-letters-vol1-1881` | 1881 | `scientific-and-philosophical-letters` | `canonical-opus55-batch-v1` | 504 | 168 | $12.6229 | 82.5 | `community` | 32 | 0.0% | Verify 32 hotspot(s) in Proofing Studio |
+| `lyell-life-letters-vol1-1881` | 1881 | `scientific-and-philosophical-letters` | `canonical-opus55-batch-v1` | 504 | 168 | $12.6229 | 90.0 | `community` | 7 | 0.0% | Verify 7 hotspot(s) in Proofing Studio |
 | `lyell-life-letters-vol2-1881` | 1881 | `scientific-and-philosophical-letters` | `canonical-opus55-batch-v1` | 518 | 246 | $13.5051 | 89.0 | `community` | 47 | 0.0% | Verify 47 hotspot(s) in Proofing Studio |
 | `mary-shelley-letters-1918` | 1918 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 200 | 36 | $2.0094 | 100.0 | `community` | 2 | 0.0% | Verify 2 hotspot(s) in Proofing Studio |
 | `michelangelo-letters-1913` | 1913 | `world-correspondence` | `canonical-hydrogen-batch-v1` | 390 | 215 | $4.3691 | 100.0 | `community` | 3 | 0.0% | Verify 3 hotspot(s) in Proofing Studio |
@@ -71,9 +71,9 @@
 | `old-love-letters-1883` | 1883 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 352 | 148 | $4.2385 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `ovid-tristia-ex-ponto-1924` | 1924 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 559 | 96 | $3.8652 | 100.0 | `community` | 1 | 0.0% | Verify 1 hotspot(s) in Proofing Studio |
 | `pascal-miscellaneous-writings-1849` | 1849 | `scientific-and-philosophical-letters` | `canonical-sonnet55-batch-v1` | 468 | 15 | $5.3236 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
-| `pascal-provincial-letters-1847` | 1847 | `scientific-and-philosophical-letters` | `canonical-sonnet55-batch-v1` | 570 | 23 | $6.1476 | 84.0 | `community` | 7 | 0.0% | Verify 7 hotspot(s) in Proofing Studio |
+| `pascal-provincial-letters-1847` | 1847 | `scientific-and-philosophical-letters` | `canonical-sonnet55-batch-v1` | 570 | 23 | $6.1476 | 92.0 | `community` | 4 | 0.0% | Verify 4 hotspot(s) in Proofing Studio |
 | `percy-shelley-hogg-letters-1897` | 1897 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 116 | 18 | $1.2078 | 100.0 | `community` | 5 | 0.0% | Verify 5 hotspot(s) in Proofing Studio |
-| `plato-epistles-1925` | 1925 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 178 | 13 | $2.1707 | 84.0 | `community` | 142 | 0.0% | Verify 142 hotspot(s) in Proofing Studio |
+| `plato-epistles-1925` | 1925 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 178 | 13 | $2.1707 | 88.0 | `community` | 11 | 0.0% | Verify 11 hotspot(s) in Proofing Studio |
 | `pliny-letters-vol1-1915` | 1915 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 558 | 150 | $3.7997 | 100.0 | `community` | 1 | 0.0% | Verify 1 hotspot(s) in Proofing Studio |
 | `pliny-letters-vol2-1915` | 1915 | `world-correspondence` | `canonical-sonnet55-batch-v1` | 452 | 221 | $2.8706 | 100.0 | `community` | 1 | 0.0% | Verify 1 hotspot(s) in Proofing Studio |
 | `poe-valentine-letters-1925` | 1925 | `world-correspondence` | `canonical-hydrogen-batch-v1` | 376 | 35 | $3.2781 | 94.0 | `community` | 7 | 0.0% | Verify 7 hotspot(s) in Proofing Studio |
@@ -96,7 +96,7 @@
 | `tagore-glimpses-of-bengal-1921` | 1921 | `indian-epistolary-heritage` | `canonical-hydrogen-batch-v1` | 184 | 78 | $2.3335 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `tagore-letters-1917` | 1917 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 26 | 13 | $0.4155 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `tagore-letters-to-a-friend-1928` | 1928 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 212 | 115 | $2.6224 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
-| `tipu-sultan-select-letters-1811` | 1811 | `indian-epistolary-heritage` | `canonical-hydrogen-v1` | 670 | 436 | $9.7059 | 74.0 | `community` | 196 | 0.0% | Verify 196 hotspot(s) in Proofing Studio |
+| `tipu-sultan-select-letters-1811` | 1811 | `indian-epistolary-heritage` | `canonical-hydrogen-v1` | 670 | 436 | $9.7059 | 87.5 | `community` | 80 | 0.0% | Verify 80 hotspot(s) in Proofing Studio |
 | `tolstoy-essays-letters-1903` | 1903 | `world-correspondence` | `canonical-20261116-132507` | 388 | 12 | $4.7997 | 100.0 | `machine_checked` | 0 | 0.0% | Ready for P1 → P2 community proofreading |
 | `toru-dutt-life-letters-1921` | 1921 | `indian-epistolary-heritage` | `canonical-sonnet55-batch-v1` | 408 | 76 | $5.4263 | 98.0 | `community` | 1 | 0.0% | Verify 1 hotspot(s) in Proofing Studio |
 | `vivekananda-letters-1944` | 1944 | `indian-epistolary-heritage` | `canonical-hydrogen-batch-v1` | 522 | 317 | $6.6552 | 90.0 | `community` | 6 | 0.0% | Verify 6 hotspot(s) in Proofing Studio |
