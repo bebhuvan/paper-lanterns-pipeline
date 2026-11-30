@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "julia-maitland-letters-madras-1846",
+  "notes": "Isolate frontmatter through p.13, keep Letters I-XXVII through p.159 body end, move THE END. + Clowes imprint on p.159 to sec-03 backmatter, and lock Spectator enclosure span.",
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 137,
+        "block_id": "p0137-b0005",
+        "bbox_y0": 745.0,
+        "anchor_text_prefix": "NATIVE EDUCATION.\nTo the Editor of ‘ The Spectator.’",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 140,
+        "block_id": "p0140-b0013",
+        "bbox_y0": 448.0,
+        "anchor_text_prefix": "Matter of Fact.",
+        "source": "human"
+      },
+      "title": "Native Education (To the Editor of The Spectator)"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "Front Matter",
+      "title_tagged": "Front Matter",
+      "start_anchor": {
+        "page_number": 5,
+        "block_id": "p0005-b0002",
+        "bbox_y0": 70.0,
+        "anchor_text_prefix": "LETTERS\nFROM\nM A D R A S,\nDURING THE YEARS 1836—1839.\nBY A LADY.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 13,
+        "block_id": "p0013-b0010",
+        "bbox_y0": 686.0,
+        "anchor_text_prefix": "Climate—European ladies in Bangalore—Conspiracy at Kurnool—Unjus",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "epistolary_part",
+      "title_plain": "Letters from Madras, During the Years 1836—1839",
+      "title_tagged": "Letters from Madras, During the Years 1836—1839",
+      "start_anchor": {
+        "page_number": 15,
+        "block_id": "p0015-b0002",
+        "bbox_y0": 290.0,
+        "anchor_text_prefix": "LETTER THE FIRST.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 159,
+        "block_id": "p0159-b0003",
+        "bbox_y0": 462.0,
+        "anchor_text_prefix": "Vellore, December 18th.—We are again on our road to Madras, and ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "backmatter",
+      "title_plain": "Back Matter",
+      "title_tagged": "Back Matter",
+      "start_anchor": {
+        "page_number": 159,
+        "block_id": "p0159-b0004",
+        "bbox_y0": 820.0,
+        "anchor_text_prefix": "THE END.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 159,
+        "block_id": "p0159-b0005",
+        "bbox_y0": 935.0,
+        "anchor_text_prefix": "London: Printed by William Clowes and Sons, Stamford Street.",
+        "source": "human"
+      }
+    }
+  ]
+}

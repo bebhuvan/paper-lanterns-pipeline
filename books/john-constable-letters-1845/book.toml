@@ -1,0 +1,21 @@
+[book]
+book_id = "john-constable-letters-1845"
+title = "Memoirs of the Life of John Constable, Esq. R.A., Composed Chiefly of His Letters"
+author_or_editor = "Charles Robert Leslie"
+authors = ["Charles Robert Leslie"]
+publication_year = 1845
+subtitle = "Composed Chiefly of His Letters (Second Edition)"
+imprint = "Longman, Brown, Green, and Longmans"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "archaic_18c_epistolary"
+active_run_id = "canonical-hydrogen-batch-v1"
+
+[source]
+archive_id = "memoirsoflifeofj1845lesl"
+source_pdf = "sources/memoirsoflifeofj1845lesl/memoirsoflifeofj1845lesl.originals.pdf"
+source_pdf_sha256 = "09e94d0a45a877eecb371739e481f916bee4d076b2f67e324ae505ffcd2bf5c2"
+
+[extraction]
+profile = "archaic_18c_epistolary"

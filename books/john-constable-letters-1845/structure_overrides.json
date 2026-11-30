@@ -1,0 +1,1425 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "john-constable-letters-1845",
+  "notes": "Wave-2 Plane-2 structural fixes on canonical-hydrogen-batch-v1: partition all 20 sections cleanly (fixing 18 chapter headpiece strands + backmatter colophon/device), unmerge 4-in-1 pp.228-230, fix phantom letter-0162 & letter-0257 and severed p.251-252 letter, separate Leslie intros from quoted letters, disambiguate Ann Constable (1815) from Maria Bicknell (Mrs. Constable), and fill missing correspondents/dates.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 34,
+        "block_id": "p0034-b0006",
+        "bbox_y0": 396.0,
+        "anchor_text_prefix": "In another letter, to the ſame correſpondent, without date, he ſ",
+        "source": "human"
+      },
+      "kind": "letter_excerpt",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Dunthorne",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 49,
+        "block_id": "p0049-b0004-s2",
+        "bbox_y0": 102.0,
+        "anchor_text_prefix": "“Dear John, I am ſorry to ſee too viſible traits in your whole p",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Unidentified friend",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "1811",
+      "date_iso": "1811"
+    },
+    {
+      "anchor": {
+        "page_number": 49,
+        "block_id": "p0049-b0004-s3",
+        "bbox_y0": 102.0,
+        "anchor_text_prefix": "I will ſpare the reader any more of this letter, which compriſes",
+        "source": "human"
+      },
+      "kind": "narrative"
+    },
+    {
+      "anchor": {
+        "page_number": 53,
+        "block_id": "p0053-b0005-s1",
+        "bbox_y0": 362.0,
+        "anchor_text_prefix": "Conſtable, however, abated not “ a jot of heart or hope.” “ Be a",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 53,
+        "block_id": "p0053-b0005-s2",
+        "bbox_y0": 362.0,
+        "anchor_text_prefix": "“ You grieve and ſurpriſe me by continuing ſo ſanguine on a ſubj",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Maria Bicknell",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Spring Grove, Dec. 1811.",
+      "date_iso": "1811-12"
+    },
+    {
+      "anchor": {
+        "page_number": 64,
+        "block_id": "p0064-b0005-s1",
+        "bbox_y0": 278.0,
+        "anchor_text_prefix": "Conſtable had preſented to his friend Fiſher a ſmall landſcape, ",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 64,
+        "block_id": "p0064-b0005-s2",
+        "bbox_y0": 278.0,
+        "anchor_text_prefix": "“Nov. 13, 1812. Your painting has been much criticiſed; diſliked",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Nov. 13, 1812",
+      "date_iso": "1812-11-13"
+    },
+    {
+      "anchor": {
+        "page_number": 74,
+        "block_id": "p0074-b0005-s2",
+        "bbox_y0": 106.0,
+        "anchor_text_prefix": "“63, Charlotte Street, April 12th, 1814. My dear Uncle, I receiv",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Pike Watts",
+          "kind": "person"
+        }
+      ],
+      "place": "63, Charlotte Street, London",
+      "date_raw": "April 12th, 1814",
+      "date_iso": "1814-04-12"
+    },
+    {
+      "anchor": {
+        "page_number": 74,
+        "block_id": "p0074-b0007",
+        "bbox_y0": 853.0,
+        "anchor_text_prefix": "“Dear Sir, Many years ago, I purchaſed at the Britiſh Inſtitutio",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Mr. Allnutt",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "place": "Clapham Common",
+      "date_raw": "Clapham Common, February 2nd, 1843.",
+      "date_iso": "1843-02-02"
+    },
+    {
+      "anchor": {
+        "page_number": 81,
+        "block_id": "p0081-b0006",
+        "bbox_y0": 581.0,
+        "anchor_text_prefix": "“EAST BERGHOLT. January 6th, 1815.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Ann Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "East Bergholt",
+      "date_raw": "January 6th, 1815",
+      "date_iso": "1815-01-06"
+    },
+    {
+      "anchor": {
+        "page_number": 104,
+        "block_id": "p0104-b0004-s2",
+        "bbox_y0": 113.0,
+        "anchor_text_prefix": "July 17th. I ſhould like of all things to make you a viſit in th",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Archdeacon Fisher",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "July 17th [1819]",
+      "date_iso": "1819-07-17"
+    },
+    {
+      "anchor": {
+        "page_number": 106,
+        "block_id": "p0106-b0004-s2",
+        "bbox_y0": 107.0,
+        "anchor_text_prefix": "“ April 19th, 1820. My dear Conſtable. I am under obligations to",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "April 19th, 1820",
+      "date_iso": "1820-04-19"
+    },
+    {
+      "anchor": {
+        "page_number": 109,
+        "block_id": "p0109-b0006-s1",
+        "bbox_y0": 669.0,
+        "anchor_text_prefix": "Conſtable, in his reply to this letter, after condoling with Mr.",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 109,
+        "block_id": "p0109-b0006-s2",
+        "bbox_y0": 669.0,
+        "anchor_text_prefix": "“ My picture is getting on, and the frame will be here in three ",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "1821",
+      "date_iso": "1821"
+    },
+    {
+      "anchor": {
+        "page_number": 110,
+        "block_id": "p0110-b0005",
+        "bbox_y0": 226.0,
+        "anchor_text_prefix": "The “pantomime” here alluded to was an extravagant and melo-dram",
+        "source": "human"
+      },
+      "kind": "narrative"
+    },
+    {
+      "anchor": {
+        "page_number": 171,
+        "block_id": "p0171-b0004-s2",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "“ I am pleaſed to find they are engraving your pictures, becauſe",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "1824",
+      "date_iso": "1824"
+    },
+    {
+      "anchor": {
+        "page_number": 175,
+        "block_id": "p0175-b0007-s1",
+        "bbox_y0": 875.0,
+        "anchor_text_prefix": "Conſtable’s anſwer to this letter is miſſing, but its tenor may,",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 175,
+        "block_id": "p0175-b0007-s2",
+        "bbox_y0": 875.0,
+        "anchor_text_prefix": "“ Bath, April",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "Bath",
+      "date_raw": "Bath, April 10th [1825]",
+      "date_iso": "1825-04-10"
+    },
+    {
+      "anchor": {
+        "page_number": 180,
+        "block_id": "p0180-b0004-s2",
+        "bbox_y0": 101.0,
+        "anchor_text_prefix": "“ It ſtruck me after I had diſpatched my blank memorandum, that ",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "Osmington, Weymouth",
+      "date_raw": "Osmington, August 24th [1825]",
+      "date_iso": "1825-08-24"
+    },
+    {
+      "anchor": {
+        "page_number": 203,
+        "block_id": "p0203-b0008-s2",
+        "bbox_y0": 717.0,
+        "anchor_text_prefix": "“My dear Lane, I am glad to hear of your return. I hope we ſhall",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Samuel Lane",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "1828",
+      "date_iso": "1828"
+    },
+    {
+      "anchor": {
+        "page_number": 206,
+        "block_id": "p0206-b0006-s2",
+        "bbox_y0": 623.0,
+        "anchor_text_prefix": "“ Cloſe, Saliſbury, October 4th. My dear Conſtable, Your ſad let",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "Close, Salisbury",
+      "date_raw": "October 4th [1828]",
+      "date_iso": "1828-10-04"
+    },
+    {
+      "anchor": {
+        "page_number": 211,
+        "block_id": "p0211-b0003",
+        "bbox_y0": 114.0,
+        "anchor_text_prefix": "Chap. XI. 1829.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Fisher",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "Lodge, Charter House",
+      "date_raw": "February 11th [1829]",
+      "date_iso": "1829-02-11"
+    },
+    {
+      "anchor": {
+        "page_number": 211,
+        "block_id": "p0211-b0006",
+        "bbox_y0": 703.0,
+        "anchor_text_prefix": "“ 34, Gerrard Street, Soho, February 11th. My dear Conſtable, Ou",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Andrew Robertson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "34, Gerrard Street, Soho",
+      "date_raw": "February 11th [1829]",
+      "date_iso": "1829-02-11"
+    },
+    {
+      "anchor": {
+        "page_number": 213,
+        "block_id": "p0213-b0004-s2",
+        "bbox_y0": 120.0,
+        "anchor_text_prefix": "“ Hampſtead, April 5th. Since I ſaw you I have been ſhut up here",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "place": "Hampstead",
+      "date_raw": "Hampstead, April 5th [1829]",
+      "date_iso": "1829-04-05"
+    },
+    {
+      "anchor": {
+        "page_number": 229,
+        "block_id": "p0229-b0004-s2",
+        "bbox_y0": 122.0,
+        "anchor_text_prefix": "In another note, Conſtable ſays,",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 229,
+        "block_id": "p0229-b0004-s3",
+        "bbox_y0": 122.0,
+        "anchor_text_prefix": "“ I ſhall look for you this evening at five, or you will look in",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "January 1831",
+      "date_iso": "1831-01"
+    },
+    {
+      "anchor": {
+        "page_number": 229,
+        "block_id": "p0229-b0006-s1",
+        "bbox_y0": 433.0,
+        "anchor_text_prefix": "Conſtable ſet two male figures at the Academy from The Laſt Judg",
+        "source": "human"
+      },
+      "kind": "narrative"
+    },
+    {
+      "anchor": {
+        "page_number": 229,
+        "block_id": "p0229-b0006-s2",
+        "bbox_y0": 433.0,
+        "anchor_text_prefix": "“ January 27th, My dear Leſlie, I hope you will find an evening ",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "January 27th [1831]",
+      "date_iso": "1831-01-27"
+    },
+    {
+      "anchor": {
+        "page_number": 229,
+        "block_id": "p0229-b0007-s1",
+        "bbox_y0": 631.0,
+        "anchor_text_prefix": "Mr. Lucas was interrupted in the work he was engaged on, by the ",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 229,
+        "block_id": "p0229-b0007-s2",
+        "bbox_y0": 631.0,
+        "anchor_text_prefix": "“ I am ſo very anxious to hear how things are going on in your h",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Lucas",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "January 4th [1831]",
+      "date_iso": "1831-01-04"
+    },
+    {
+      "anchor": {
+        "page_number": 245,
+        "block_id": "p0245-b0005-s2",
+        "bbox_y0": 120.0,
+        "anchor_text_prefix": "“ From my bed, Charlotte Street, January 14th. My dear Leſlie, A",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "place": "Charlotte Street",
+      "date_raw": "January 14th [1832]",
+      "date_iso": "1832-01-14"
+    },
+    {
+      "anchor": {
+        "page_number": 251,
+        "block_id": "p0251-b0006-s2",
+        "bbox_y0": 333.0,
+        "anchor_text_prefix": "“ Charlotte Street, June 22nd. My dear Leſlie, Thank you for you",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "place": "Charlotte Street",
+      "date_raw": "Charlotte Street, June 22nd [1832]",
+      "date_iso": "1832-06-22"
+    },
+    {
+      "anchor": {
+        "page_number": 252,
+        "block_id": "p0252-b0005",
+        "bbox_y0": 151.0,
+        "anchor_text_prefix": "“June 24th. My dear Leſlie, I ſend you a packet which I had made",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "June 24th [1832]",
+      "date_iso": "1832-06-24"
+    },
+    {
+      "anchor": {
+        "page_number": 258,
+        "block_id": "p0258-b0005-s1",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "Conſtable had recently formed an acquaintance with a gentleman o",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 258,
+        "block_id": "p0258-b0005-s2",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "“Charlotte Street, December 14th. My dear Sir, I beg to ſend the",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "George Constable",
+          "kind": "person"
+        }
+      ],
+      "place": "Charlotte Street",
+      "date_raw": "Charlotte Street, December 14th [1832]",
+      "date_iso": "1832-12-14"
+    },
+    {
+      "anchor": {
+        "page_number": 258,
+        "block_id": "p0258-b0006",
+        "bbox_y0": 773.0,
+        "anchor_text_prefix": "He was now engaged on a portrait of Englefield Houſe, Berkſhire,",
+        "source": "human"
+      },
+      "kind": "narrative"
+    },
+    {
+      "anchor": {
+        "page_number": 266,
+        "block_id": "p0266-b0008",
+        "bbox_y0": 858.0,
+        "anchor_text_prefix": "Mrs. Leſlie had ſeen in Charlotte Street a proof impreſſion of t",
+        "source": "human"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 267,
+        "block_id": "p0267-b0004-s2",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "“ Dear Mrs. Leſlie. I have no idea that huſbands ſhould control ",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mrs. Leslie",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "1833",
+      "date_iso": "1833"
+    },
+    {
+      "anchor": {
+        "page_number": 283,
+        "block_id": "p0283-b0006-s2",
+        "bbox_y0": 661.0,
+        "anchor_text_prefix": "“ December 4th. My dear Leſlie, I have never left my large ‘ Sal",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "December 4th [1834]",
+      "date_iso": "1834-12-04"
+    },
+    {
+      "anchor": {
+        "page_number": 285,
+        "block_id": "p0285-b0007-s2",
+        "bbox_y0": 441.0,
+        "anchor_text_prefix": "“My dear friend. I hope you will receive the prints ſafe. Mr. Lu",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Dunthorne",
+          "kind": "person"
+        }
+      ],
+      "place": "Charlotte Street",
+      "date_raw": "Charlotte Street, February 14th [1835]",
+      "date_iso": "1835-02-14"
+    },
+    {
+      "anchor": {
+        "page_number": 289,
+        "block_id": "p0289-b0007-s2",
+        "bbox_y0": 730.0,
+        "anchor_text_prefix": "“June 30th. Dear Lucas. I ſhould be glad if you would leave the ",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Constable",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Lucas",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "June 30th [1835]",
+      "date_iso": "1835-06-30"
+    },
+    {
+      "anchor": {
+        "page_number": 317,
+        "block_id": "p0317-b0006",
+        "bbox_y0": 566.0,
+        "anchor_text_prefix": "“ 19, Berners Street, Auguſt 21ſt, 1837. My dear Sir, I have had",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Andrew Robertson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "C. R. Leslie",
+          "kind": "person"
+        }
+      ],
+      "place": "19, Berners Street",
+      "date_raw": "August 21st, 1837",
+      "date_iso": "1837-08-21"
+    },
+    {
+      "anchor": {
+        "page_number": 387,
+        "block_id": "p0387-b0006",
+        "bbox_y0": 239.0,
+        "anchor_text_prefix": "From theſe outlines but a faint impreſſion can be formed of Conſ",
+        "source": "human"
+      },
+      "kind": "narrative"
+    },
+    {
+      "anchor": {
+        "page_number": 387,
+        "block_id": "p0387-b0007",
+        "bbox_y0": 657.0,
+        "anchor_text_prefix": "THE END.",
+        "source": "human"
+      },
+      "kind": "apparatus"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 49,
+      "block_id": "p0049-b0004-s1",
+      "bbox_y0": 102.0,
+      "anchor_text_prefix": "intentioned. It is addreſſed to “J. C. aged thirty-five,” which ",
+      "source": "human"
+    },
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0005-s1",
+      "bbox_y0": 106.0,
+      "anchor_text_prefix": "Gallery to Mr. Allnutt, and a larger one of a “Lock” to Mr. Jame",
+      "source": "human"
+    },
+    {
+      "page_number": 104,
+      "block_id": "p0104-b0004-s1",
+      "bbox_y0": 113.0,
+      "anchor_text_prefix": "Stour,” afterwards called, from a white horſe in a barge near th",
+      "source": "human"
+    },
+    {
+      "page_number": 106,
+      "block_id": "p0106-b0004-s1",
+      "bbox_y0": 107.0,
+      "anchor_text_prefix": "will be ſeen in a letter dated",
+      "source": "human"
+    },
+    {
+      "page_number": 171,
+      "block_id": "p0171-b0004-s1",
+      "bbox_y0": 108.0,
+      "anchor_text_prefix": "The following is part of Mr. Fiſher’s reply to this letter.",
+      "source": "human"
+    },
+    {
+      "page_number": 180,
+      "block_id": "p0180-b0004-s1",
+      "bbox_y0": 101.0,
+      "anchor_text_prefix": "“ Oſmington, Weymouth, Auguſt 12th,” and containing, only a pen ",
+      "source": "human"
+    },
+    {
+      "page_number": 203,
+      "block_id": "p0203-b0008-s1",
+      "bbox_y0": 717.0,
+      "anchor_text_prefix": "The following note to Mr. Samuel Lane muſt have been written at ",
+      "source": "human"
+    },
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0006-s1",
+      "bbox_y0": 623.0,
+      "anchor_text_prefix": "The letter, to which the following is a reply, is miſſing. It, n",
+      "source": "human"
+    },
+    {
+      "page_number": 213,
+      "block_id": "p0213-b0004-s1",
+      "bbox_y0": 120.0,
+      "anchor_text_prefix": "upon his election as an act of juſtice rather than favour. What ",
+      "source": "human"
+    },
+    {
+      "page_number": 229,
+      "block_id": "p0229-b0006-s1",
+      "bbox_y0": 433.0,
+      "anchor_text_prefix": "Conſtable ſet two male figures at the Academy from The Laſt Judg",
+      "source": "human"
+    },
+    {
+      "page_number": 229,
+      "block_id": "p0229-b0007-s1",
+      "bbox_y0": 631.0,
+      "anchor_text_prefix": "Mr. Lucas was interrupted in the work he was engaged on, by the ",
+      "source": "human"
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0005-s1",
+      "bbox_y0": 120.0,
+      "anchor_text_prefix": "fered ſo ſeverely, had not yet left him. I had written from Petw",
+      "source": "human"
+    },
+    {
+      "page_number": 251,
+      "block_id": "p0251-b0006-s1",
+      "bbox_y0": 333.0,
+      "anchor_text_prefix": "When the following note was written, every thought of art was ba",
+      "source": "human"
+    },
+    {
+      "page_number": 267,
+      "block_id": "p0267-b0004-s1",
+      "bbox_y0": 118.0,
+      "anchor_text_prefix": "it, to which I objected, thinking it was of value to Conſtable. ",
+      "source": "human"
+    },
+    {
+      "page_number": 283,
+      "block_id": "p0283-b0006-s1",
+      "bbox_y0": 661.0,
+      "anchor_text_prefix": "He was now again at work on the “ Saliſbury from the Meadows.” T",
+      "source": "human"
+    },
+    {
+      "page_number": 285,
+      "block_id": "p0285-b0007-s1",
+      "bbox_y0": 441.0,
+      "anchor_text_prefix": "The following letter to Mr. Dunthorne accompanied a preſent of M",
+      "source": "human"
+    },
+    {
+      "page_number": 289,
+      "block_id": "p0289-b0007-s1",
+      "bbox_y0": 730.0,
+      "anchor_text_prefix": "Mr. Lucas was now proceeding with his large plate of the “Saliſb",
+      "source": "human"
+    },
+    {
+      "page_number": 104,
+      "block_id": "p0104-b0005",
+      "bbox_y0": 407.0,
+      "anchor_text_prefix": "“The price I have put on my large landſcape is one hundred guine",
+      "source": "human"
+    },
+    {
+      "page_number": 180,
+      "block_id": "p0180-b0005",
+      "bbox_y0": 897.0,
+      "anchor_text_prefix": "“ Pity me. I am ſitting in the ſhade with my children",
+      "source": "human"
+    },
+    {
+      "page_number": 204,
+      "block_id": "p0204-b0004",
+      "bbox_y0": 124.0,
+      "anchor_text_prefix": "much better that I am cheered. I adviſed him to ſend away all hi",
+      "source": "human"
+    },
+    {
+      "page_number": 229,
+      "block_id": "p0229-b0005",
+      "bbox_y0": 375.0,
+      "anchor_text_prefix": "I was delighted to find how much I was agreeably reminded of poo",
+      "source": "human"
+    },
+    {
+      "page_number": 252,
+      "block_id": "p0252-b0003",
+      "bbox_y0": 108.0,
+      "anchor_text_prefix": "CHAP. XIII. 1832.",
+      "source": "human"
+    },
+    {
+      "page_number": 252,
+      "block_id": "p0252-b0004",
+      "bbox_y0": 99.0,
+      "anchor_text_prefix": "remain to me. I do not contemplate a happy old age even if I ſho",
+      "source": "human"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": [
+    {
+      "kind": "frontmatter",
+      "title_plain": "Frontmatter",
+      "title_tagged": "Frontmatter",
+      "start_anchor": {
+        "page_number": 8,
+        "block_id": "p0008-b0001",
+        "bbox_y0": 144.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 19,
+        "block_id": "p0019-b0012",
+        "bbox_y0": 720.0,
+        "anchor_text_prefix": "“ Spring,” to face page 5.",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER I. 1776—1810.",
+      "title_tagged": "CHAPTER I. 1776—1810.",
+      "start_anchor": {
+        "page_number": 21,
+        "block_id": "p0021-b0001",
+        "bbox_y0": 52.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 45,
+        "block_id": "p0045-b0009",
+        "bbox_y0": 785.0,
+        "anchor_text_prefix": "Conſtable and Wilkie were alſo much together at that time, and t",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER II. 1811—1812.",
+      "title_tagged": "CHAPTER II. 1811—1812.",
+      "start_anchor": {
+        "page_number": 46,
+        "block_id": "p0046-b0002",
+        "bbox_y0": 106.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 66,
+        "block_id": "p0066-b0004",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "profeſſion, you will very much help to beſtow calm on my mind, w",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER III. 1813—1814.",
+      "title_tagged": "CHAPTER III. 1813—1814.",
+      "start_anchor": {
+        "page_number": 67,
+        "block_id": "p0067-b0002",
+        "bbox_y0": 111.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 80,
+        "block_id": "p0080-b0005",
+        "bbox_y0": 550.0,
+        "anchor_text_prefix": "“ Dec. 12. When I took leave of you, my deareſt John, laſt Satur",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER IV. 1815—1816.",
+      "title_tagged": "CHAPTER IV. 1815—1816.",
+      "start_anchor": {
+        "page_number": 81,
+        "block_id": "p0081-b0002",
+        "bbox_y0": 113.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 100,
+        "block_id": "p0100-b0006",
+        "bbox_y0": 350.0,
+        "anchor_text_prefix": "Mr. Bicknell did not long withhold his forgiveneſs from his daug",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER V. 1817—1821.",
+      "title_tagged": "CHAPTER V. 1817—1821.",
+      "start_anchor": {
+        "page_number": 101,
+        "block_id": "p0101-b0002",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 118,
+        "block_id": "p0118-b0005",
+        "bbox_y0": 393.0,
+        "anchor_text_prefix": "In November, Conſtable viſited Saliſbury, where, notwithſtanding",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER VI. 1822.",
+      "title_tagged": "CHAPTER VI. 1822.",
+      "start_anchor": {
+        "page_number": 119,
+        "block_id": "p0119-b0002",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 130,
+        "block_id": "p0130-b0004",
+        "bbox_y0": 101.0,
+        "anchor_text_prefix": "may effect ſome good.* Conſtable, at this moment, forgot what at",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER VII. 1823.",
+      "title_tagged": "CHAPTER VII. 1823.",
+      "start_anchor": {
+        "page_number": 131,
+        "block_id": "p0131-b0002",
+        "bbox_y0": 117.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 150,
+        "block_id": "p0150-b0010",
+        "bbox_y0": 770.0,
+        "anchor_text_prefix": "“Fourth. What you ſay of Southey is wiſe, juſt, moderate, and un",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER VIII. 1824.",
+      "title_tagged": "CHAPTER VIII. 1824.",
+      "start_anchor": {
+        "page_number": 151,
+        "block_id": "p0151-b0002",
+        "bbox_y0": 112.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 171,
+        "block_id": "p0171-b0004",
+        "bbox_y0": 108.0,
+        "anchor_text_prefix": "The following is part of Mr. Fiſher’s reply to this letter. “ I ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER IX. 1825.",
+      "title_tagged": "CHAPTER IX. 1825.",
+      "start_anchor": {
+        "page_number": 172,
+        "block_id": "p0172-b0002",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 187,
+        "block_id": "p0187-b0007",
+        "bbox_y0": 833.0,
+        "anchor_text_prefix": "Miſs Arnott called to aſk me, with her mother’s compliments, to ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER X. 1826—1827.",
+      "title_tagged": "CHAPTER X. 1826—1827.",
+      "start_anchor": {
+        "page_number": 188,
+        "block_id": "p0188-b0002",
+        "bbox_y0": 121.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 202,
+        "block_id": "p0202-b0006",
+        "bbox_y0": 648.0,
+        "anchor_text_prefix": "Conſtable paſſed the remainder of this year happily with his fam",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XI. 1828—1829.",
+      "title_tagged": "CHAPTER XI. 1828—1829.",
+      "start_anchor": {
+        "page_number": 203,
+        "block_id": "p0203-b0002",
+        "bbox_y0": 117.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 221,
+        "block_id": "p0221-b0007",
+        "bbox_y0": 391.0,
+        "anchor_text_prefix": "The “Autumnal Sunſet,” the ſubject mentioned in this note was ſk",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XII. 1830—1831.",
+      "title_tagged": "CHAPTER XII. 1830—1831.",
+      "start_anchor": {
+        "page_number": 222,
+        "block_id": "p0222-b0002",
+        "bbox_y0": 128.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 243,
+        "block_id": "p0243-b0007",
+        "bbox_y0": 453.0,
+        "anchor_text_prefix": "“ December 29th. I ſhall try all I can to get well, and come to ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XIII. 1832.",
+      "title_tagged": "CHAPTER XIII. 1832.",
+      "start_anchor": {
+        "page_number": 244,
+        "block_id": "p0244-b0002",
+        "bbox_y0": 130.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 259,
+        "block_id": "p0259-b0005",
+        "bbox_y0": 137.0,
+        "anchor_text_prefix": "“ December 17th. My dear Leſlie, I was ſadly diſappointed at miſ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XIV. 1833.",
+      "title_tagged": "CHAPTER XIV. 1833.",
+      "start_anchor": {
+        "page_number": 260,
+        "block_id": "p0260-b0002",
+        "bbox_y0": 111.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 273,
+        "block_id": "p0273-b0004",
+        "bbox_y0": 110.0,
+        "anchor_text_prefix": "ous object in that picture).—The reader cannot fail to have obſe",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XV. 1834—1835.",
+      "title_tagged": "CHAPTER XV. 1834—1835.",
+      "start_anchor": {
+        "page_number": 274,
+        "block_id": "p0274-b0002",
+        "bbox_y0": 104.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 296,
+        "block_id": "p0296-b0004",
+        "bbox_y0": 92.0,
+        "anchor_text_prefix": "at Bergholt with my own family. We ſhall leave town on the 24th,",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XVI. 1836—1837.",
+      "title_tagged": "CHAPTER XVI. 1836—1837.",
+      "start_anchor": {
+        "page_number": 297,
+        "block_id": "p0297-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0008",
+        "bbox_y0": 667.0,
+        "anchor_text_prefix": "might well be applied to the loſs his family and friends had now",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XVII.",
+      "title_tagged": "CHAPTER XVII.",
+      "start_anchor": {
+        "page_number": 316,
+        "block_id": "p0316-b0002",
+        "bbox_y0": 102.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 341,
+        "block_id": "p0341-b0004",
+        "bbox_y0": 103.0,
+        "anchor_text_prefix": "ſcenes in Berkſhire viſited by him with Mr. Fiſher. With the exc",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "chapter",
+      "title_plain": "CHAPTER XVIII. Notes of Six Lectures, delivered by Constable, on Landscape Painting.",
+      "title_tagged": "CHAPTER XVIII. Notes of Six Lectures, delivered by Constable, on Landscape Painting.",
+      "start_anchor": {
+        "page_number": 342,
+        "block_id": "p0342-b0002",
+        "bbox_y0": 103.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 387,
+        "block_id": "p0387-b0006",
+        "bbox_y0": 239.0,
+        "anchor_text_prefix": "From theſe outlines but a faint impreſſion can be formed of Conſ",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "backmatter",
+      "title_plain": "Backmatter",
+      "title_tagged": "Backmatter",
+      "start_anchor": {
+        "page_number": 387,
+        "block_id": "p0387-b0007",
+        "bbox_y0": 657.0,
+        "anchor_text_prefix": "THE END.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 388,
+        "block_id": "p0388-b0001",
+        "bbox_y0": 334.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      }
+    }
+  ]
+}

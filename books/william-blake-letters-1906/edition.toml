@@ -1,0 +1,146 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Methuen & Co."  # title page (scan page 9, IA leaf n8): "METHUEN & CO. / 36 ESSEX STREET W.C. / LONDON" ; verso (scan page 10, IA leaf n9): "First Published in 1906" ; colophon (scan page 314, IA leaf n313): "Printed by / MORRISON & GIBB LIMITED / Edinburgh"
+editors = ["Archibald G. B. Russell"]
+
+[default_sender]
+name = "William Blake"
+source = "Title page (scan page 9, IA leaf n8) prints 'THE LETTERS OF WILLIAM BLAKE TOGETHER WITH A LIFE BY FREDERICK TATHAM EDITED FROM THE ORIGINAL MANUSCRIPTS WITH AN INTRODUCTION AND NOTES BY ARCHIBALD G. B. RUSSELL'; unsigned letter extracts lacking a byline in the Letters section (scan pages 129, 162, 286, 295 / IA leaves n128, n161, n285, n294) include Letter 9 ('Extract from a Letter to George Cumberland') and Letters 20, 63, and 71 ('To Thomas Butts', 'To John Linnell', 'To George Cumberland') as letters of Blake."
+
+[about]
+paragraphs = [
+  "Edited from the original manuscripts by art historian and Lancaster Herald Archibald George Blomefield Russell (1879–1955) and published by Methuen & Co. in 1906 (Getty Research Institute witness, scan pages 9–10 / IA leaves n8–n9 title and copyright; Morrison & Gibb colophon at scan page 314 / IA leaf n313), this volume pairs the first full, verbatim publication of Frederick Tatham's manuscript Life of William Blake (written c. 1832 on the leaves of Blake's coloured Jerusalem, folios 1–49 / scan pages 55–107) with seventy-five letters chiefly spanning 1795 to 1827 (opening with an undated Flaxman extract ascribed to c. 1784 and closing with John Linnell's 3 April 1830 letter to Bernard Barton).",
+  "Together with select letters from Blake's circle (including John Flaxman, Richard Cosway, William Hayley, Thomas Butts, R. H. Cromek, George Cumberland, and John Linnell) and twelve monochrome plates—among them the cast of Blake's head by Deville, the Whitworth Ancient of Days, and a foldout facsimile of Blake's 23 December 1796 letter to George Cumberland (List of Illustrations, scan pages 21–22 / IA leaves n20–n21)—the edition preserves Russell's typographical note in the Preface (folios ix–x, scan pages 15–16 / IA leaves n14–n15), where modernised punctuation and orthography in prose contrast with unmodernised poem texts embedded in the letters."
+]
+
+[[correspondents]]
+name = "William Blake"
+printed = ["William Blake", "Will Blake", "Willm. Blake", "Will. Blake", "W. Blake", "Wm. Blake", "W. B.", "Blake"]
+
+[[correspondents]]
+name = "Catherine Blake"
+printed = ["Catherine Blake", "Mrs. Blake", "C. Blake"]
+
+[[correspondents]]
+name = "William Hayley"
+printed = ["William Hayley"]
+
+[[correspondents]]
+name = "John Flaxman"
+printed = ["John Flaxman"]
+
+[[correspondents]]
+name = "Ann Flaxman"
+printed = ["Mrs. Flaxman"]
+
+[[correspondents]]
+name = "George Cumberland"
+printed = ["George Cumberland", "G. Cumberland"]
+
+[[correspondents]]
+name = "Thomas Butts"
+printed = ["Thomas Butts", "Mr. Butts"]
+
+[[correspondents]]
+name = "John Linnell"
+printed = ["John Linnell"]
+
+[[correspondents]]
+name = "Mary Ann Linnell"
+printed = ["Mrs. Linnell"]
+
+[[correspondents]]
+name = "John Trusler"
+printed = ["Revd. Dr. Trusler", "Rev. Dr. Trusler", "John Trusler"]
+
+[[correspondents]]
+name = "Ozias Humphrey"
+printed = ["Ozias Humphrey"]
+
+[[correspondents]]
+name = "Sir Richard Phillips"
+printed = ["Richard Phillips", "Editor of the Monthly Magazine"]
+
+[[correspondents]]
+name = "George Romney"
+printed = ["George Romney"]
+
+[[correspondents]]
+name = "Richard Cosway"
+printed = ["Richard Cosway"]
+
+[[correspondents]]
+name = "Robert Hartley Cromek"
+printed = ["R. H. Cromek"]
+
+[[correspondents]]
+name = "Dawson Turner"
+printed = ["Dawson Turner"]
+
+[[correspondents]]
+name = "Bernard Barton"
+printed = ["Bernard Barton"]
+
+[[people]]
+name = "William Blake"
+dates = "1757–1827"
+bio = "English poet, painter, and printmaker (born 28 November 1757 at 28 Broad Street, Carnaby Market, London; died 12 August 1827; scan page 55 / IA leaf n54, folio 1 n. 1). His letters record his Lambeth illuminated printing, the three years at Felpham under William Hayley (1800–1803), the Cromek 'Grave' dispute, and the late Dante and Job commissions supported by John Linnell."
+wikipedia = "https://en.wikipedia.org/wiki/William_Blake"
+
+[[people]]
+name = "Frederick Tatham"
+dates = "1805–1878"
+bio = "Sculptor, miniature painter, and member of the 'Ancients' circle around Blake in his final years, whose manuscript 'Life of Blake' (prefixed to Captain Archibald Stirling's coloured copy of Jerusalem) was printed for the first time in full in this 1906 edition (Preface, scan page 15 / IA leaf n14, folio ix)."
+wikipedia = "https://en.wikipedia.org/wiki/Frederick_Tatham"
+
+[[people]]
+name = "Archibald G. B. Russell"
+dates = "1879–1955"
+bio = "English art historian, Clarenceux King of Arms, and Blake scholar who edited 'The Letters of William Blake' from the original manuscripts with an introduction and biographical notes in 1906 (title page, scan page 9 / IA leaf n8)."
+wikipedia = "https://en.wikipedia.org/wiki/Archibald_Russell_(herald)"
+
+[[people]]
+name = "John Flaxman"
+dates = "1755–1826"
+bio = "Celebrated English sculptor and draughtsman, friend of Blake from around 1780, who introduced him to William Hayley (scan page 109 / IA leaf n108, folio 51 n. 1; scan page 131 / IA leaf n130, folio 71 n. 1)."
+wikipedia = "https://en.wikipedia.org/wiki/John_Flaxman"
+
+[[people]]
+name = "William Hayley"
+dates = "1745–1820"
+bio = "Poet and biographer of Cowper and Romney who invited Blake to Felpham, Sussex, from 1800 to 1803 to engrave plates for his publications (scan page 109 / IA leaf n108, folio 51 n. 2)."
+wikipedia = "https://en.wikipedia.org/wiki/William_Hayley"
+
+[[people]]
+name = "George Cumberland"
+dates = "1754–1848"
+bio = "English art collector, writer, and inventor residing near Bishopsgate, Egham, and later Bristol; lifelong friend of Blake who also introduced him to John Linnell in 1818 (scan page 111 / IA leaf n110, folio 53 n. 1; scan page 303 / IA leaf n302, folio 227 n. 2)."
+wikipedia = "https://en.wikipedia.org/wiki/George_Cumberland"
+
+[[people]]
+name = "Thomas Butts"
+dates = "1759–1846"
+bio = "Muster Master General and Blake's patron and friend for over thirty years, buying temperas, biblical watercolours, and Job series designs (scan page 141 / IA leaf n140, folio 77 n. 1)."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Butts"
+
+[[people]]
+name = "John Linnell"
+dates = "1792–1882"
+bio = "English landscape and portrait painter who befriended Blake in 1818 and commissioned his 'Illustrations of the Book of Job' and Dante watercolours, sustaining him through his final decade (scan page 281 / IA leaf n280, folio 209 n. 3)."
+wikipedia = "https://en.wikipedia.org/wiki/John_Linnell_(painter)"
+
+[[people]]
+name = "Bernard Barton"
+dates = "1784–1849"
+bio = "Quaker poet of Woodbridge, Suffolk, and friend of Charles Lamb and John Linnell; recipient of Linnell's 3 April 1830 letter recounting Blake's final illness and death (scan page 302 / IA leaf n301, folio 226)."
+wikipedia = "https://en.wikipedia.org/wiki/Bernard_Barton"
+
+[[links]]
+label = "William Blake on Wikipedia"
+url = "https://en.wikipedia.org/wiki/William_Blake"
+
+[[links]]
+label = "The Letters of William Blake (1906, Getty Research Institute) at Internet Archive"
+url = "https://archive.org/details/lettersofwilliam00blak_0"

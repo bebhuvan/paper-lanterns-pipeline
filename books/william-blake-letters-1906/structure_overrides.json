@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "william-blake-letters-1906",
+  "notes": "Wave-2 Plane-2 overrides: pin senders/recipients for unsigned/misattributed Blake letters (0009, 0011, 0020, 0032, 0058, 0063, 0071), lock enclosure spans (0045 Will. Blake. sig, 0055 Dear George note), make sec-03 part heading visible in unit-0006, and end sec-05 at p.363 excluding blank verso p.364.",
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 251,
+        "block_id": "p0251-b0007",
+        "bbox_y0": 665.0,
+        "anchor_text_prefix": "“The public ought to be informed that the Ballads were the effus",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 252,
+        "block_id": "p0252-b0003",
+        "bbox_y0": 140.0,
+        "anchor_text_prefix": "Will. Blake.",
+        "source": "human"
+      },
+      "title": "Proposed Ballads Advertisement"
+    },
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 277,
+        "block_id": "p0277-b0005",
+        "bbox_y0": 250.0,
+        "anchor_text_prefix": "Dear George,1—Go, on receipt of this, to Black Friars, and when ",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 277,
+        "block_id": "p0277-b0006",
+        "bbox_y0": 640.0,
+        "anchor_text_prefix": "P.S.—If you have my letter through Sir R. Phillips—it is come sa",
+        "source": "human"
+      },
+      "title": "Covering Note to George Cumberland Jr."
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 129,
+        "block_id": "p0129-b0007",
+        "bbox_y0": 632.0,
+        "anchor_text_prefix": "9.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "George Cumberland",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 132,
+        "block_id": "p0132-b0005",
+        "bbox_y0": 480.0,
+        "anchor_text_prefix": "II.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Catherine Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mrs. Flaxman",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 162,
+        "block_id": "p0162-b0002",
+        "bbox_y0": 142.0,
+        "anchor_text_prefix": "20.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Thomas Butts",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 210,
+        "block_id": "p0210-b0004",
+        "bbox_y0": 458.0,
+        "anchor_text_prefix": "32.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Hayley",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 280,
+        "block_id": "p0280-b0004",
+        "bbox_y0": 478.0,
+        "anchor_text_prefix": "58.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Linnell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 286,
+        "block_id": "p0286-b0002",
+        "bbox_y0": 103.0,
+        "anchor_text_prefix": "63.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Linnell",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 295,
+        "block_id": "p0295-b0008",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "71.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William Blake",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "George Cumberland",
+          "kind": "person"
+        }
+      ]
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "Letters of William Blake",
+      "title_tagged": "Letters of William Blake",
+      "start_anchor": {
+        "page_number": 109,
+        "block_id": "p0109-b0001",
+        "bbox_y0": 200.0,
+        "anchor_text_prefix": "THE LETTERS OF\nWILLIAM BLAKE",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 307,
+        "block_id": "p0307-b0004",
+        "bbox_y0": 214.0,
+        "anchor_text_prefix": "Will. Blake.",
+        "source": "human"
+      }
+    },
+    {
+      "kind": "backmatter",
+      "title_plain": "Colophon & Methuen Catalogue (Sept. 1909)",
+      "title_tagged": "Colophon &amp; Methuen Catalogue (Sept. 1909)",
+      "start_anchor": {
+        "page_number": 314,
+        "block_id": "p0314-b0001",
+        "bbox_y0": 483.0,
+        "anchor_text_prefix": "Printed by\nMorrison & Gibb Limited\nEdinburgh",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 363,
+        "block_id": "p0363-b0045",
+        "bbox_y0": 999.0,
+        "anchor_text_prefix": "White (Percy). A PASSIONATE PILGRIM.",
+        "source": "human"
+      }
+    }
+  ]
+}

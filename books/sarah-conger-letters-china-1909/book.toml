@@ -1,0 +1,21 @@
+[book]
+book_id = "sarah-conger-letters-china-1909"
+title = "Letters from China: With Particular Reference to the Empress Dowager and the Women of China"
+author_or_editor = "Sarah Pike Conger"
+authors = ["Sarah Pike Conger"]
+publication_year = 1909
+subtitle = ""
+imprint = "A. C. McClurg & Co."
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersfromchinacong"
+source_pdf = "sources/lettersfromchinacong/lettersfromchinacong.originals.pdf"
+source_pdf_sha256 = "8b434e644e4bf65d19148aee6d16f828564e79c28e071a5ec2a60a3d379a4ab9"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

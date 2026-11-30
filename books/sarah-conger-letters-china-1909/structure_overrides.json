@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "sarah-conger-letters-china-1909",
+  "notes": "Wave-2 Plane-2 overrides: split LETTERS FROM CHINA opener from letter-0001, forbid false splits on McKinley cablegram (p.231) and Nanking Nov 26 diary entry (p.435), and lock verbatim enclosure spans for McKinley, Mackey's press clip, Imperial Edict, and Dr. Headland.",
+  "forbid_unit_splits": [
+    {
+      "page_number": 231,
+      "block_id": "p0231-b0004",
+      "bbox_y0": 150.0,
+      "anchor_text_prefix": "“Washington.",
+      "source": "human"
+    },
+    {
+      "page_number": 435,
+      "block_id": "p0435-b0004",
+      "bbox_y0": 152.0,
+      "anchor_text_prefix": "Nanking, November 26. We were hospitably entertained by Dr. and ",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 25,
+        "block_id": "p0025-b0001",
+        "bbox_y0": 122.0,
+        "anchor_text_prefix": "LETTERS FROM CHINA",
+        "source": "human"
+      },
+      "kind": "apparatus"
+    },
+    {
+      "anchor": {
+        "page_number": 25,
+        "block_id": "p0025-b0003",
+        "bbox_y0": 208.0,
+        "anchor_text_prefix": "American Legation, Peking,\nJuly 23, 1898.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sarah Pike Conger",
+          "kind": "person"
+        }
+      ]
+    }
+  ],
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 231,
+        "block_id": "p0231-b0004",
+        "bbox_y0": 150.0,
+        "anchor_text_prefix": "“Washington.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 231,
+        "block_id": "p0231-b0007",
+        "bbox_y0": 345.0,
+        "anchor_text_prefix": "William McKinley.”",
+        "source": "human"
+      },
+      "title": "Cablegram from President William McKinley"
+    },
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 314,
+        "block_id": "p0314-b0009",
+        "bbox_y0": 705.0,
+        "anchor_text_prefix": "“Send me a note to Seoul, Korea, before end of May. I may use it",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0003",
+        "bbox_y0": 92.0,
+        "anchor_text_prefix": "ceived? (f) Was hers a luncheon, or reception, or what? I am sor",
+        "source": "human"
+      },
+      "title": "Enclosed Press Questionnaire in Dr. Maud Mackey's Letter"
+    },
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0004",
+        "bbox_y0": 372.0,
+        "anchor_text_prefix": "“Our international relations are of the utmost importance. At th",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0005",
+        "bbox_y0": 832.0,
+        "anchor_text_prefix": "“Respect this.”",
+        "source": "human"
+      },
+      "title": "Imperial Edict of February 1, 1902"
+    },
+    {
+      "kind": "enclosure",
+      "start_anchor": {
+        "page_number": 371,
+        "block_id": "p0371-b0004",
+        "bbox_y0": 268.0,
+        "anchor_text_prefix": "During the past seventeen years in China, I have studied careful",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 372,
+        "block_id": "p0372-b0008",
+        "bbox_y0": 746.0,
+        "anchor_text_prefix": "Isaac T. Headland.",
+        "source": "human"
+      },
+      "title": "Letter from Dr. Isaac T. Headland on Chinese Art"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "epistolary_part",
+      "title_plain": "Letters from China",
+      "title_tagged": "Letters from China",
+      "start_anchor": {
+        "page_number": 25,
+        "block_id": "p0025-b0001",
+        "bbox_y0": 122.0,
+        "anchor_text_prefix": "LETTERS FROM CHINA",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 491,
+        "block_id": "p0491-b0005",
+        "bbox_y0": 845.0,
+        "anchor_text_prefix": "May the Oriental \"dawn\" and the Occidental \"twilight\" be effaced",
+        "source": "human"
+      }
+    }
+  ]
+}

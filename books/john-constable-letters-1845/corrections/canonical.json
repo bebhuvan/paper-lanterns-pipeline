@@ -1,0 +1,1619 @@
+{
+  "version": "correction-v2",
+  "book_id": "john-constable-letters-1845",
+  "created_at": "2026-11-30T03:18:02.091715+00:00",
+  "corrections": [
+    {
+      "correction_id": "constable-w2-0001",
+      "page_number": 11,
+      "block_id": "p0011-b0003",
+      "anchor_text": "IN the firŵt arrangement of the papers of which theŵe Memoirs principally conŵiŵt, many paŵŵages were included that, from the fear of making the book too long, were afterwards omitted. The intereŵt, however with which the retained portions of Conŵtable’s correŵpondence were read, has encouraged me to reŵtore, now, much that had been left out of the firŵt edition. To this I have added a few of his early letters, recently placed in my hands, and by a careful examination of ŵome of his papers, which I had not before ŵeen, I have been enabled to make a few additions to the notes of his Lectures. I have alŵo added to the quotations from the letters of Archdeacon Fiŵher, ŵome paŵŵages which aŵŵiŵt the narrative, and others which appear to me well worthy of preŵervation on their own account.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified Preface (constable_crops_1/p0011_preface_all.jpg): fix 21 'ŵ' VLM substitutions to long-s 'ſ'.",
+      "replacement_tagged_text": "IN the firſt arrangement of the papers of which theſe Memoirs principally conſiſt, many paſſages were included that, from the fear of making the book too long, were afterwards omitted. The intereſt, however with which the retained portions of Conſtable’s correſpondence were read, has encouraged me to reſtore, now, much that had been left out of the firſt edition. To this I have added a few of his early letters, recently placed in my hands, and by a careful examination of ſome of his papers, which I had not before ſeen, I have been enabled to make a few additions to the notes of his Lectures. I have alſo added to the quotations from the letters of Archdeacon Fiſher, ſome paſſages which aſſiſt the narrative, and others which appear to me well worthy of preſervation on their own account."
+    },
+    {
+      "correction_id": "constable-w2-0002",
+      "page_number": 223,
+      "block_id": "p0223-b0005",
+      "anchor_text": "Conſtable, though always on friendly terms, had never been very intimate with Sir Thomas Lawrence, but he felt in common with every artiſts in the kingdom the magnitude of the loſſ of ſuch eminent a painter, cut off with ſuch apparent ſuddenneſſ ; at a time, too, when he was purſuing his art with all the energy of youth, though in his ſikty-firſst year ; and when, indeed, ſſ far from betraying any diminution of power, he ſemed to be improving on himſelf. This, I think, was acknowledged by all who had an opportunity of ſſing the, ſcarcely finiſhed but very fine, portrait of the Earl of Aberdeen in the exhibition at the Academy that followed the death of its Preſident.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.223 Para 2 (p0223_top.jpg): fix mangled 'ſ'/'ſſ' clusters and spurious plural 'artiſts'->'artiſt'.",
+      "replacement_tagged_text": "Conſtable, though always on friendly terms, had never been very intimate with Sir Thomas Lawrence, but he felt in common with every artiſt in the kingdom the magnitude of the loſs of ſo eminent a painter, cut off with ſuch apparent ſuddenneſs ; at a time, too, when he was purſuing his art with all the energy of youth, though in his ſixty-firſt year ; and when, indeed, ſo far from betraying any diminution of power, he ſeemed to be improving on himſelf. This, I think, was acknowledged by all who had an opportunity of ſeeing the, ſcarcely finiſhed but very fine, portrait of the Earl of Aberdeen in the exhibition at the Academy that followed the death of its Preſident."
+    },
+    {
+      "correction_id": "constable-w2-0003",
+      "page_number": 223,
+      "block_id": "p0223-b0006",
+      "anchor_text": "When the painting materials of Sir Thomas were ſſ, Conſtable purchaſſ a palette which had belonged to Sir Joſhua Reynolds, and had been given by him to Sir George Beaumont, who gave it to Lawrence. He preſented this intereſting relic to the Academy, with its hiſſory inſcribed on a ſſ plate inlaid upon it.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.223 Para 3 (p0223_top/bot.jpg): fix 'ſſ'->'ſold'/'ſilver', 'purchaſſ'->'purchaſed', 'hiſſory'->'hiſtory'.",
+      "replacement_tagged_text": "When the painting materials of Sir Thomas were ſold, Conſtable purchaſed a palette which had belonged to Sir Joſhua Reynolds, and had been given by him to Sir George Beaumont, who gave it to Lawrence. He preſented this intereſting relic to the Academy, with its hiſtory inſcribed on a ſilver plate inlaid upon it."
+    },
+    {
+      "correction_id": "constable-w2-0004",
+      "page_number": 223,
+      "block_id": "p0223-b0007",
+      "anchor_text": "“ January 26th. My dear Lane. Mr. Shee was elected laſſ night by a large majority of the Academy ; we expect much from his ſſ devotion and chivalrous ſſ of honour. * * * Yours, ever truly, J. C.” Conſtable lived long enough to witneſſ the ample fulfilment of the higheſſ expectations formed on this occaſion.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.223 Para 4 (p0223_bot.jpg): fix 'laſſ'->'laſt', 'ſelf devotion', 'ſenſe', 'witneſs', 'higheſt'.",
+      "replacement_tagged_text": "“ January 26th. My dear Lane. Mr. Shee was elected laſt night by a large majority of the Academy ; we expect much from his ſelf devotion and chivalrous ſenſe of honour. * * * Yours, ever truly, J. C.” Conſtable lived long enough to witneſs the ample fulfilment of the higheſt expectations formed on this occaſion."
+    },
+    {
+      "correction_id": "constable-w2-0005",
+      "page_number": 223,
+      "block_id": "p0223-b0008",
+      "anchor_text": "“ January 31ſſ. My dear Leſſie. I hope your toothache is better. It is an entire illneſſ with me whenever I am ſſ viſited. It was a grievous diſappointment to all of us, not ſſing you and Mrs. Leſſie. My little girls were all in ‘ apple-pie order,’ to be ſſ. My dear Maria had been practiſing her ſſ and muſic all day that ſhe might appear to advantage. All my boys were in their beſſ, and had allowed a total clearance of the drawing room of their nume-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.223 Para 5 (p0223_bot.jpg): fix '31ſt', 'Leſlie' x2, 'illneſs', 'ſo', 'ſeeing', 'ſeen', 'ſteps', 'beſt'.",
+      "replacement_tagged_text": "“ January 31ſt. My dear Leſlie. I hope your toothache is better. It is an entire illneſs with me whenever I am ſo viſited. It was a grievous diſappointment to all of us, not ſeeing you and Mrs. Leſlie. My little girls were all in ‘ apple-pie order,’ to be ſeen. My dear Maria had been practiſing her ſteps and muſic all day that ſhe might appear to advantage. All my boys were in their beſt, and had allowed a total clearance of the drawing room of their nume-"
+    },
+    {
+      "correction_id": "constable-w2-0006",
+      "page_number": 13,
+      "block_id": "p0013-b0005",
+      "anchor_text": "CHAPTER I. 1776—1810 . . . . . . . . . . . . I",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.13 TOC: old-style Arabic '1', not Roman 'I'.",
+      "replacement_tagged_text": "CHAPTER I. 1776—1810 . . . . . . . . . . . . 1"
+    },
+    {
+      "correction_id": "constable-w2-0007",
+      "page_number": 13,
+      "block_id": "p0013-b0006",
+      "anchor_text": "Conſtable’s Native Scenery. Parentage. Birth. School Days. His Love of Painting. John Dunthorne. Conſtable employed in his Father’s Mills. Introduced to Sir George Beaumont. His firſtt Sight of a Picture by Claude. Girtin’s Drawings. Conſtable’s firſtt Viſit to London. Farrington. Antiquity Smith. Conſtable engaged in his Father’s Counting Houſe. Returns to the Study of Painting. Becomes a Student of the Royal Academy. His Drawings at Helmingham. Viſits Derbyſhire. Anatomical Studies. Exhibits at the Academy. Samuel Strowger. Mr. Weſt. Situation of a Drawing Maſter offered to Conſtable. Diſſuaded by Mr. Weſt from accepting it. Voyage from London to Deal. Altar-Piece for Brantham Church. Viſits Weſtmoreland and Cumberland. Introduced to the Earl and Counteſs of Dyſart. Altar-Piece for Neyland Church. Jackſon. Wilkie.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.13 TOC: 'firſtt' -> 'firſt' (2x).",
+      "replacement_tagged_text": "Conſtable’s Native Scenery. Parentage. Birth. School Days. His Love of Painting. John Dunthorne. Conſtable employed in his Father’s Mills. Introduced to Sir George Beaumont. His firſt Sight of a Picture by Claude. Girtin’s Drawings. Conſtable’s firſt Viſit to London. Farrington. Antiquity Smith. Conſtable engaged in his Father’s Counting Houſe. Returns to the Study of Painting. Becomes a Student of the Royal Academy. His Drawings at Helmingham. Viſits Derbyſhire. Anatomical Studies. Exhibits at the Academy. Samuel Strowger. Mr. Weſt. Situation of a Drawing Maſter offered to Conſtable. Diſſuaded by Mr. Weſt from accepting it. Voyage from London to Deal. Altar-Piece for Brantham Church. Viſits Weſtmoreland and Cumberland. Introduced to the Earl and Counteſs of Dyſart. Altar-Piece for Neyland Church. Jackſon. Wilkie."
+    },
+    {
+      "correction_id": "constable-w2-0008",
+      "page_number": 22,
+      "block_id": "p0022-b0004",
+      "anchor_text": "the moft cultivated part of Suffolk, on a ſpot which overlooks the fertile valley of the Stour, which river ſeparates that county on the ſouth from Eſſex. The beauty of the ſurrounding ſcenery, its gentle declivities, its luxuriant meadow flats ſprinkled with flocks and herds, its well cultivated uplands, its woods and rivers, with numerous ſcattered villages and churches, farms and pictureſque cottages, all impart to this particular ſpot an amenity and elegance hardly any where elſe to be found.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_1 #1: 'moſt'.",
+      "replacement_tagged_text": "the moſt cultivated part of Suffolk, on a ſpot which overlooks the fertile valley of the Stour, which river ſeparates that county on the ſouth from Eſſex. The beauty of the ſurrounding ſcenery, its gentle declivities, its luxuriant meadow flats ſprinkled with flocks and herds, its well cultivated uplands, its woods and rivers, with numerous ſcattered villages and churches, farms and pictureſque cottages, all impart to this particular ſpot an amenity and elegance hardly any where elſe to be found.”"
+    },
+    {
+      "correction_id": "constable-w2-0009",
+      "page_number": 22,
+      "block_id": "p0022-b0005",
+      "anchor_text": "This is Conſtable’s deſcription of the “ ſcenes of his boyhood,” which he was fond of ſaying “ made him a painter.” From among them moft of the ſubjects of his pencil were ſelected. The frontiſpiece to the “ Engliſh Landſcape,” a ſeries of engravings publiſhed by him late in life, is from a ſketch of the houſe in which he was born, and the paſſage I have quoted accompanies the plate. Fearful of having ſaid too much, and yet unwilling to ſay leſs, he adds, “ Perhaps, the Author, with an over-weening affection for theſe ſcenes, may eſtimate them too highly, and may have dwelt on them too excluſively.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_1 #2: 'moſt'.",
+      "replacement_tagged_text": "This is Conſtable’s deſcription of the “ ſcenes of his boyhood,” which he was fond of ſaying “ made him a painter.” From among them moſt of the ſubjects of his pencil were ſelected. The frontiſpiece to the “ Engliſh Landſcape,” a ſeries of engravings publiſhed by him late in life, is from a ſketch of the houſe in which he was born, and the paſſage I have quoted accompanies the plate. Fearful of having ſaid too much, and yet unwilling to ſay leſs, he adds, “ Perhaps, the Author, with an over-weening affection for theſe ſcenes, may eſtimate them too highly, and may have dwelt on them too excluſively.”"
+    },
+    {
+      "correction_id": "constable-w2-0010",
+      "page_number": 37,
+      "block_id": "p0037-b0007",
+      "anchor_text": "Thoſe of my brother artiſts who remember the Academy twenty years ago, will not have forgotten Samuel Strowger, the moft ſymmetrical of models in the Life School, and the beſt of ſervants to the Inſtitution. He was a Suffolk man, and had worked on a farm in Conſtable’s neighbourhood, where he was diſtinguiſhed in the country phraſe as “ a beautiful ploughman,” until he enliſted in the life guards, when his ſtrict attention to his duties ſoon acquired for him the character of the beſt man in his regiment. The models of the Academy are generally ſelected from theſe fine troops; Sam was choſen, and the grace of his attitudes, his intel-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_1 #3: 'moſt'.",
+      "replacement_tagged_text": "Thoſe of my brother artiſts who remember the Academy twenty years ago, will not have forgotten Samuel Strowger, the moſt ſymmetrical of models in the Life School, and the beſt of ſervants to the Inſtitution. He was a Suffolk man, and had worked on a farm in Conſtable’s neighbourhood, where he was diſtinguiſhed in the country phraſe as “ a beautiful ploughman,” until he enliſted in the life guards, when his ſtrict attention to his duties ſoon acquired for him the character of the beſt man in his regiment. The models of the Academy are generally ſelected from theſe fine troops; Sam was choſen, and the grace of his attitudes, his intel-"
+    },
+    {
+      "correction_id": "constable-w2-0011",
+      "page_number": 54,
+      "block_id": "p0054-b0005",
+      "anchor_text": "“ Eaſt Bergholt, Dec. 31, 1811. Dear John, your preſent proſpects and ſituation are far more critical than at any former period of your life. As a ſingle man, I fear your expenſes, on the moft frugal plan, will be found quite equal to the produce of your profeſſion. If my opinion were aſked, it would be to defer all thoughts of marriage for the preſent. I would farther adviſe, a cloſe application to your profeſſion, and to ſuch parts as pay beſt. At preſent you muſt not chooſe your ſubjects, nor waſte your time by accepting invitations not likely to produce future advantages. When you have hit on a ſubject, finiſh it in the beſt manner you are able, and do not in deſpair put it aſide, and ſo fill your room with lumber. I fear your great anxiety to excel, may have carried you too far above yourſelf, and that you make too ſerious a matter of the buſineſs, and thereby render yourſelf leſs capable ; it has impaired your health and ſpirits. Think leſs, and finiſh as you go, (perhaps that may do). Be of good cheer, John, as in me you will always find a parent and a ſincere friend. At your requeſt, you may expect to ſee your ſiſter at No. 63, next Thurſday afternoon.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_1 #4: 'moſt'.",
+      "replacement_tagged_text": "“ Eaſt Bergholt, Dec. 31, 1811. Dear John, your preſent proſpects and ſituation are far more critical than at any former period of your life. As a ſingle man, I fear your expenſes, on the moſt frugal plan, will be found quite equal to the produce of your profeſſion. If my opinion were aſked, it would be to defer all thoughts of marriage for the preſent. I would farther adviſe, a cloſe application to your profeſſion, and to ſuch parts as pay beſt. At preſent you muſt not chooſe your ſubjects, nor waſte your time by accepting invitations not likely to produce future advantages. When you have hit on a ſubject, finiſh it in the beſt manner you are able, and do not in deſpair put it aſide, and ſo fill your room with lumber. I fear your great anxiety to excel, may have carried you too far above yourſelf, and that you make too ſerious a matter of the buſineſs, and thereby render yourſelf leſs capable ; it has impaired your health and ſpirits. Think leſs, and finiſh as you go, (perhaps that may do). Be of good cheer, John, as in me you will always find a parent and a ſincere friend. At your requeſt, you may expect to ſee your ſiſter at No. 63, next Thurſday afternoon.”"
+    },
+    {
+      "correction_id": "constable-w2-0012",
+      "page_number": 68,
+      "block_id": "p0068-b0006",
+      "anchor_text": "In the ſummer of this year, the Directors of the Britiſh Inſtitution exhibited at their rooms the moft ſplendid collection of pictures that were ever ſeen together, as the productions of one man; and the reputation of Reynolds, high as it was, was raiſed by this aſſemblage of his works. Through the kindneſs of Mr. Watts, Conſtable received a card for the dinner, given by the Directors, on this memorable occaſion; and the following is the account he gave of the day to Miſs Bicknell: “ The company aſſembled at an early hour in the Gallery, from which there was a covered way to Willis’s rooms. On the arrival of the Prince Regent, the Marquis of Stafford and the Governors of the Inſtitution haſtened to conduct him up ſtairs. His manner was agreeable, and I ſaw him ſhake hands with many of the company. Dinner was announced at ſeven, the Marquis of Stafford (the Preſident) in the chair, behind which, on a conſiderable elevation, was placed a ſtatue of Sir Joſhua Reynolds, by Flaxman. The Earl of Aberdeen made an excellent ſpeech; he ſaid, that ‘ although the ſtyle of Sir Joſhua Reynolds might differ in appearance from the ſtyle of thoſe ſpecimens of art, which are conſidered the neareſt to perfection in the ancient Greek ſculpture, and the productions of the great ſchools of Italy; yet his works were to be ranked with them, their aim being eſſentially the ſame—<i>the attainment of nature with ſimplicity and truth.</i>’ The Regent left the table about ten, and returned to the Gallery, which was now filled with ladies. Among them I ſaw Mrs.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_1 #5: 'moſt' + genuine compositor foul-case 'fame—' for 'ſame—'.",
+      "replacement_tagged_text": "In the ſummer of this year, the Directors of the Britiſh Inſtitution exhibited at their rooms the moſt ſplendid collection of pictures that were ever ſeen together, as the productions of one man; and the reputation of Reynolds, high as it was, was raiſed by this aſſemblage of his works. Through the kindneſs of Mr. Watts, Conſtable received a card for the dinner, given by the Directors, on this memorable occaſion; and the following is the account he gave of the day to Miſs Bicknell: “ The company aſſembled at an early hour in the Gallery, from which there was a covered way to Willis’s rooms. On the arrival of the Prince Regent, the Marquis of Stafford and the Governors of the Inſtitution haſtened to conduct him up ſtairs. His manner was agreeable, and I ſaw him ſhake hands with many of the company. Dinner was announced at ſeven, the Marquis of Stafford (the Preſident) in the chair, behind which, on a conſiderable elevation, was placed a ſtatue of Sir Joſhua Reynolds, by Flaxman. The Earl of Aberdeen made an excellent ſpeech; he ſaid, that ‘ although the ſtyle of Sir Joſhua Reynolds might differ in appearance from the ſtyle of thoſe ſpecimens of art, which are conſidered the neareſt to perfection in the ancient Greek ſculpture, and the productions of the great ſchools of Italy; yet his works were to be ranked with them, their aim being eſſentially the fame—<i>the attainment of nature with ſimplicity and truth.</i>’ The Regent left the table about ten, and returned to the Gallery, which was now filled with ladies. Among them I ſaw Mrs."
+    },
+    {
+      "correction_id": "constable-w2-0013",
+      "page_number": 82,
+      "block_id": "p0082-b0006",
+      "anchor_text": "Mrs. Conſtable, in a letter to her ſon, dated, “Eaſt Bergholt, March 7th,” thus ſpeaks of this unexpected gleam of ſunſhine on the proſpect of the lovers. “It gives me pleaſure to know you are a viſiter in a friendly way, in Spring Gardens. You muſt make every allowance for Mr. Bicknell, who is, moft aſſuredly, not a free agent in this matter. He is under rigid reſtrictions; from which, for the ſake of his family, he muſt not ſwerve. As circumſtances ſtand, I eſteem it a great point gained; and it is a comfort to my mind, which has long been a ſilent ſufferer from the treatment you have met with, ſo derogatory to your reſpectability and honourable intentions.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_2 #1: 'moſt'.",
+      "replacement_tagged_text": "Mrs. Conſtable, in a letter to her ſon, dated, “Eaſt Bergholt, March 7th,” thus ſpeaks of this unexpected gleam of ſunſhine on the proſpect of the lovers. “It gives me pleaſure to know you are a viſiter in a friendly way, in Spring Gardens. You muſt make every allowance for Mr. Bicknell, who is, moſt aſſuredly, not a free agent in this matter. He is under rigid reſtrictions; from which, for the ſake of his family, he muſt not ſwerve. As circumſtances ſtand, I eſteem it a great point gained; and it is a comfort to my mind, which has long been a ſilent ſufferer from the treatment you have met with, ſo derogatory to your reſpectability and honourable intentions.”"
+    },
+    {
+      "correction_id": "constable-w2-0014",
+      "page_number": 83,
+      "block_id": "p0083-b0005",
+      "anchor_text": "The death of this excellent woman was felt by her ſon as a very heavy blow. She had cheered and encouraged him in his profeſſion, and obtained for him introductions calculated to advance his proſpects, at a time when his other friends conſidered them hopeleſs. She, more than any one elſe, ſhared in all the anxieties ariſing out of his engagement with Miſs Bicknell, which ſhe hoped to ſee happily fulfilled; and ſhe neglected no means, however trifling, to propitiate Dr. Rhudde, as a ſingle inſtance will ſhow. Conſtable had ſent her a preſent of a large drawing in water colours of Bergholt Church,<fnref>*</fnref> which, in the letter ſhe wrote to acknowledge its receipt, ſhe deſcribed as “the moft beautiful drawing ſhe had ever beheld.” But it immediately occurred to her to preſent it to the Rector, which ſhe did in the name of her ſon. It was uſeleſs. Dr. Rhudde acknowledged the preſent in a polite letter; but, unwilling to remain the obliged perſon, he encloſed a bank note, requeſting Conſtable to purchaſe with it, ſomething to remember him by, “when he ſhould be no more.” The death of Miſs Bicknell’s mother, who had long been ill, occurred not many days after that of Mrs. Conſtable.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_2 #2: 'moſt'.",
+      "replacement_tagged_text": "The death of this excellent woman was felt by her ſon as a very heavy blow. She had cheered and encouraged him in his profeſſion, and obtained for him introductions calculated to advance his proſpects, at a time when his other friends conſidered them hopeleſs. She, more than any one elſe, ſhared in all the anxieties ariſing out of his engagement with Miſs Bicknell, which ſhe hoped to ſee happily fulfilled; and ſhe neglected no means, however trifling, to propitiate Dr. Rhudde, as a ſingle inſtance will ſhow. Conſtable had ſent her a preſent of a large drawing in water colours of Bergholt Church,<fnref>*</fnref> which, in the letter ſhe wrote to acknowledge its receipt, ſhe deſcribed as “the moſt beautiful drawing ſhe had ever beheld.” But it immediately occurred to her to preſent it to the Rector, which ſhe did in the name of her ſon. It was uſeleſs. Dr. Rhudde acknowledged the preſent in a polite letter; but, unwilling to remain the obliged perſon, he encloſed a bank note, requeſting Conſtable to purchaſe with it, ſomething to remember him by, “when he ſhould be no more.” The death of Miſs Bicknell’s mother, who had long been ill, occurred not many days after that of Mrs. Conſtable."
+    },
+    {
+      "correction_id": "constable-w2-0015",
+      "page_number": 89,
+      "block_id": "p0089-b0004",
+      "anchor_text": "it is my wiſh to ſecure in a great meaſure before I leave this place ; as I here find many aids, and I am ſure that if I go to London to ſtay, firſt, I ſhall meet with many trifling jobs to interrupt me, which I ſhall do with pleaȷure when I have my own pictures under command. You ſhall hear from me again in a day or two.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.89: snapped/broken long-s type sort in 'pleaſure' (not dotless j).",
+      "replacement_tagged_text": "it is my wiſh to ſecure in a great meaſure before I leave this place ; as I here find many aids, and I am ſure that if I go to London to ſtay, firſt, I ſhall meet with many trifling jobs to interrupt me, which I ſhall do with pleaſure when I have my own pictures under command. You ſhall hear from me again in a day or two.”"
+    },
+    {
+      "correction_id": "constable-w2-0016",
+      "page_number": 96,
+      "block_id": "p0096-b0005",
+      "anchor_text": "When Conſtable, on one of his viſits to Spring Garden Terrace, placed himſelf beſide Miſs Bicknell, and took the hand, which was ſoon to be given to him for life, her father ſaid, “Sir, if you were the moft approved of lovers, you could not take a greater liberty with my daughter.”—“And don’t you know, Sir,” he replied, “that I am the moft approved of lovers?”—She had been treated, for five years, as if ſhe were a boarding-ſchool girl in danger of falling a prey to a fortune-hunter. But ſhe had now arrived at the age of twenty-nine; a time of life at which, patient as ſhe was, ſhe felt entitled to determine for herſelf, a matter which ſo entirely affected her own happineſs. A journey into Wales, under the care of an uncle, was propoſed to her; and in alluſion to this, ſhe ſays, in a letter to Conſtable, dated July 30th, “I am not to go unleſs I get ſtronger than I am at preſent, and then it will do me much good, the change of air and ſcene. My uncle intends to take plenty of time for the journey, that it may not be fatiguing. I think, therefore, you may ſafely truſt to my diſcretion, and then my dear John ſhall find me ready, if it is his decided wiſh, for another and far pleaſanter journey.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_2 #3 (2x): 'moſt'.",
+      "replacement_tagged_text": "When Conſtable, on one of his viſits to Spring Garden Terrace, placed himſelf beſide Miſs Bicknell, and took the hand, which was ſoon to be given to him for life, her father ſaid, “Sir, if you were the moſt approved of lovers, you could not take a greater liberty with my daughter.”—“And don’t you know, Sir,” he replied, “that I am the moſt approved of lovers?”—She had been treated, for five years, as if ſhe were a boarding-ſchool girl in danger of falling a prey to a fortune-hunter. But ſhe had now arrived at the age of twenty-nine; a time of life at which, patient as ſhe was, ſhe felt entitled to determine for herſelf, a matter which ſo entirely affected her own happineſs. A journey into Wales, under the care of an uncle, was propoſed to her; and in alluſion to this, ſhe ſays, in a letter to Conſtable, dated July 30th, “I am not to go unleſs I get ſtronger than I am at preſent, and then it will do me much good, the change of air and ſcene. My uncle intends to take plenty of time for the journey, that it may not be fatiguing. I think, therefore, you may ſafely truſt to my diſcretion, and then my dear John ſhall find me ready, if it is his decided wiſh, for another and far pleaſanter journey.”"
+    },
+    {
+      "correction_id": "constable-w2-0017",
+      "page_number": 98,
+      "block_id": "p0098-b0004",
+      "anchor_text": "will pleaſe me, and I am ſure they will ſhow you the ſame attentions they ſhow me. I feel comfortable with them, becauſe I know them to be ſincere people; and though of family, and in the higheſt degree refined, they are not at all people of the world, in the common acceptation of the word. I am going on very well with my pictures for them. The park is the moft forward. The great difficulty has been to get ſo much in it as they wanted. On my left is a grotto with ſome elms, at the head of a piece of water; in the centre is the houſe over a beautiful wood; and very far to the right is a deer houſe, which it was neceſſary to add; ſo that my view comprehended too large a ſpace. But to-day I have got over the difficulty, and begin to like it myſelf. I think I ſhall make a large picture from what I am now about. When do you return? If I ſhould be delayed longer in the country than I at firſt expected, I ſhall run up for a day, to ſee you. I ſhall write to John Fiſher ſoon.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_2 #4: 'moſt'.",
+      "replacement_tagged_text": "will pleaſe me, and I am ſure they will ſhow you the ſame attentions they ſhow me. I feel comfortable with them, becauſe I know them to be ſincere people; and though of family, and in the higheſt degree refined, they are not at all people of the world, in the common acceptation of the word. I am going on very well with my pictures for them. The park is the moſt forward. The great difficulty has been to get ſo much in it as they wanted. On my left is a grotto with ſome elms, at the head of a piece of water; in the centre is the houſe over a beautiful wood; and very far to the right is a deer houſe, which it was neceſſary to add; ſo that my view comprehended too large a ſpace. But to-day I have got over the difficulty, and begin to like it myſelf. I think I ſhall make a large picture from what I am now about. When do you return? If I ſhould be delayed longer in the country than I at firſt expected, I ſhall run up for a day, to ſee you. I ſhall write to John Fiſher ſoon.”"
+    },
+    {
+      "correction_id": "constable-w2-0018",
+      "page_number": 100,
+      "block_id": "p0100-b0005",
+      "anchor_text": "They were married on the 2nd of October, 1816, at St. Martin’s Church, by Mr. Fiſher, whoſe invitation to Ofmington they accepted. Mr. Fiſher had himſelf been married but three months.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.100: 'Oſmington' uses long-s 'ſ'.",
+      "replacement_tagged_text": "They were married on the 2nd of October, 1816, at St. Martin’s Church, by Mr. Fiſher, whoſe invitation to Oſmington they accepted. Mr. Fiſher had himſelf been married but three months."
+    },
+    {
+      "correction_id": "constable-w2-0019",
+      "page_number": 102,
+      "block_id": "p0102-b0005",
+      "anchor_text": "In 1818, he ſent to the Academy, “Landſcape, breaking up of a Shower,” three other landſcapes, “A Gothic Porch,” and “A Group of Elms;” the two laſt being drawings in lead pencil; and to the Britiſh Gallery he ſent, “A Cottage in a Corn-field,” probably exhibited at the Academy the year before. The cottage in this little picture is cloſely ſurrounded by the corn, which on the ſide moft ſhaded from the ſun, remains green, while over the reſt of the field it has ripened; one of many circumſtances that may be diſcovered in Conſtable’s landſcapes, which mark them as the productions of an inceſſant obſerver of nature. But theſe and other latent beauties paſſed wholly unnoticed in the Exhibitions; indeed, the pictures that contained them were for the moft part unheeded, while more ſhowy works by artiſts whoſe very names are now nearly forgotten, were the favourites of the day.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_2 #5: 'moſt' (2x).",
+      "replacement_tagged_text": "In 1818, he ſent to the Academy, “Landſcape, breaking up of a Shower,” three other landſcapes, “A Gothic Porch,” and “A Group of Elms;” the two laſt being drawings in lead pencil; and to the Britiſh Gallery he ſent, “A Cottage in a Corn-field,” probably exhibited at the Academy the year before. The cottage in this little picture is cloſely ſurrounded by the corn, which on the ſide moſt ſhaded from the ſun, remains green, while over the reſt of the field it has ripened; one of many circumſtances that may be diſcovered in Conſtable’s landſcapes, which mark them as the productions of an inceſſant obſerver of nature. But theſe and other latent beauties paſſed wholly unnoticed in the Exhibitions; indeed, the pictures that contained them were for the moſt part unheeded, while more ſhowy works by artiſts whoſe very names are now nearly forgotten, were the favourites of the day."
+    },
+    {
+      "correction_id": "constable-w2-0020",
+      "page_number": 103,
+      "block_id": "p0103-b0004",
+      "anchor_text": "whiteneſs. The diſtance is of a deep blue, and the near trees and graſs of the freſheſt green; for Conſtable could never conſent to parch up the verdure of nature to obtain warmth. Theſe tints are balanced by a very little warm colour on a road and gravel pit in the foreground, a ſingle houſe in the middle diſtance, and the ſcarlet jacket of a labourer. Yet I know no picture in which the mid-day heat of Midſummer is ſo admirably expreſſed; and were not the eye refreſhed by the ſhade thrown over a great part of the foreground by ſome young trees, that border the road, and the cool blue of water near it, one would wiſh, in looking at it, for a paraſol, as Fuſeli wiſhed for an umbrella when ſtanding before of Conſtable’s ſhowers. I am writing of this picture, which appears to have been wholly painted in the open air, after an acquaintance with it of five-and-twenty years; and, on referring to it again and again, I feel my firſt impreſſions, whether right or wrong, entirely confirmed. At later periods of his life, Conſtable aimed, and ſucceſsfully, at grander and more evaneſcent effects of nature; but in copying her ſimpleſt aſpects, he never ſurpaſſed ſuch pictures as this; and which, I cannot but think, will obtain for him, when his merits are fully acknowledged, the praiſe of having been the moft genuine painter of Engliſh landſcape that has yet lived.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.103: restore dropped 'one' and 'moſt'.",
+      "replacement_tagged_text": "whiteneſs. The diſtance is of a deep blue, and the near trees and graſs of the freſheſt green; for Conſtable could never conſent to parch up the verdure of nature to obtain warmth. Theſe tints are balanced by a very little warm colour on a road and gravel pit in the foreground, a ſingle houſe in the middle diſtance, and the ſcarlet jacket of a labourer. Yet I know no picture in which the mid-day heat of Midſummer is ſo admirably expreſſed; and were not the eye refreſhed by the ſhade thrown over a great part of the foreground by ſome young trees, that border the road, and the cool blue of water near it, one would wiſh, in looking at it, for a paraſol, as Fuſeli wiſhed for an umbrella when ſtanding before one of Conſtable’s ſhowers. I am writing of this picture, which appears to have been wholly painted in the open air, after an acquaintance with it of five-and-twenty years; and, on referring to it again and again, I feel my firſt impreſſions, whether right or wrong, entirely confirmed. At later periods of his life, Conſtable aimed, and ſucceſsfully, at grander and more evaneſcent effects of nature; but in copying her ſimpleſt aſpects, he never ſurpaſſed ſuch pictures as this; and which, I cannot but think, will obtain for him, when his merits are fully acknowledged, the praiſe of having been the moſt genuine painter of Engliſh landſcape that has yet lived."
+    },
+    {
+      "correction_id": "constable-w2-0021",
+      "page_number": 103,
+      "block_id": "p0103-b0007",
+      "anchor_text": "In 1819, he ſent two pictures to the Britiſh Gallery, not before exhibited, “Oſmington Shore, near Weymouth,” and “A Mill;” and to the Academy he ſent the largeſt and moft important work he had yet produced, “A Scene on the river",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.103: 'moſt'.",
+      "replacement_tagged_text": "In 1819, he ſent two pictures to the Britiſh Gallery, not before exhibited, “Oſmington Shore, near Weymouth,” and “A Mill;” and to the Academy he ſent the largeſt and moſt important work he had yet produced, “A Scene on the river"
+    },
+    {
+      "correction_id": "constable-w2-0022",
+      "page_number": 108,
+      "block_id": "p0108-b0007",
+      "anchor_text": "“ When you next ſee Stothard tell him the following anecdote. I went to call upon a poor curate, living in one of our mud villages on a lonely part of this coaſt, and was ſhown into a dark low underground parlour. Caſting my eye round the comfortleſs walls, it was refreſhed by ſpying in a corner a moft charming bit of light and ſhadow; and walking up to ſee what elſe it contained, I found Stothard’s Canterbury Pilgrims,<fnref>†</fnref> with the morning light breaking over",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_3 #2: 'moſt'.",
+      "replacement_tagged_text": "“ When you next ſee Stothard tell him the following anecdote. I went to call upon a poor curate, living in one of our mud villages on a lonely part of this coaſt, and was ſhown into a dark low underground parlour. Caſting my eye round the comfortleſs walls, it was refreſhed by ſpying in a corner a moſt charming bit of light and ſhadow; and walking up to ſee what elſe it contained, I found Stothard’s Canterbury Pilgrims,<fnref>†</fnref> with the morning light breaking over"
+    },
+    {
+      "correction_id": "constable-w2-0023",
+      "page_number": 119,
+      "block_id": "p0119-b0007",
+      "anchor_text": "SOON after his firſti arrival in London, Conſtable had become acquainted with Mr. Samuel Lane, of Greek Street, Soho; and this acquaintance ripened into a friendſhip which continued to the end of his life. The following paſſage is from one of his letters which Mr. Lane has permitted me to make uſe of: “ February, 1822. My dear Lane, I have been with my wife to look over Mr. Farrington’s houſe, which has left a deep impreſſion on us both. I could ſcarcely believe that I was not to meet the elegant and dignified figure of our departed friend, where I had been ſo long uſed to ſee him, or hear again the wiſdom that always attended his advice, which I do indeed miſs greatly.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.119: 'firſti' -> 'firſt'.",
+      "replacement_tagged_text": "SOON after his firſt arrival in London, Conſtable had become acquainted with Mr. Samuel Lane, of Greek Street, Soho; and this acquaintance ripened into a friendſhip which continued to the end of his life. The following paſſage is from one of his letters which Mr. Lane has permitted me to make uſe of: “ February, 1822. My dear Lane, I have been with my wife to look over Mr. Farrington’s houſe, which has left a deep impreſſion on us both. I could ſcarcely believe that I was not to meet the elegant and dignified figure of our departed friend, where I had been ſo long uſed to ſee him, or hear again the wiſdom that always attended his advice, which I do indeed miſs greatly.”"
+    },
+    {
+      "correction_id": "constable-w2-0024",
+      "page_number": 125,
+      "block_id": "p0125-b0005",
+      "anchor_text": "“ Oſmington, October 1ſt. My dear Conſtable. * * * Captain Forſter, a gentleman of property, near Windſor, is an admirer of your art. He is to meet you at Saliſbury, he was firft caught by a ſketch-book of yours which I had. Your pencil ſketches always take people, both learned and unlearned. Surely it would anſwer to publiſh a few of them. Get one done on ſtone, as an experiment, unleſs it is derogatory from the ſtation you hold in the art. * * * J. Fiſher.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_3 #3: 'firſt'.",
+      "replacement_tagged_text": "“ Oſmington, October 1ſt. My dear Conſtable. * * * Captain Forſter, a gentleman of property, near Windſor, is an admirer of your art. He is to meet you at Saliſbury, he was firſt caught by a ſketch-book of yours which I had. Your pencil ſketches always take people, both learned and unlearned. Surely it would anſwer to publiſh a few of them. Get one done on ſtone, as an experiment, unleſs it is derogatory from the ſtation you hold in the art. * * * J. Fiſher.”"
+    },
+    {
+      "correction_id": "constable-w2-0025",
+      "page_number": 132,
+      "block_id": "p0132-b0004",
+      "anchor_text": "better, and determined to write to you. What with anxiety, watching, nurſing, and my own indiſpoſition, I have not ſeen the face of my eaſel ſince Chriſtmas, and it is not the leaſt of my troubles that the good Biſhop's picture is not fit to be ſeen; pray, my dear Fiſher, prepare his Lordſhip for this; it has been no fault of my own. Your excellent mother and family, hearing of our diſtreſs, moft kindly called here. The ſight of Mrs. P. Fiſher always does one good; her looks ſay we ſhould patiently ſubmit to all things, and this is confirmed in her own conduct, for ſhe can.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_3 #4: 'moſt'.",
+      "replacement_tagged_text": "better, and determined to write to you. What with anxiety, watching, nurſing, and my own indiſpoſition, I have not ſeen the face of my eaſel ſince Chriſtmas, and it is not the leaſt of my troubles that the good Biſhop's picture is not fit to be ſeen; pray, my dear Fiſher, prepare his Lordſhip for this; it has been no fault of my own. Your excellent mother and family, hearing of our diſtreſs, moſt kindly called here. The ſight of Mrs. P. Fiſher always does one good; her looks ſay we ſhould patiently ſubmit to all things, and this is confirmed in her own conduct, for ſhe can.”"
+    },
+    {
+      "correction_id": "constable-w2-0026",
+      "page_number": 132,
+      "block_id": "p0132-b0005",
+      "anchor_text": "“ Charlotte Street, February 21ſt. My dear Fiſher, I was cheered by your letter and kind inquiries. I am now at work again, and ſome of my children are better, but my poor darling boy John is in a ſad ſtate indeed; God only knows how it will end. Baillie and Gooch ſee him continually, and are not without hope; but I am worn with anxiety. * * * I am weak and much emaciated. They took a great deal of blood from me which I could ill ſpare. I have fretted for the loſs of time, and being away from my eaſel, but moft of all for my poor dear boy; but I will leave my houſe, and go into my painting-room. I have put a large upright landſcape in hand, and I hope I ſhall hold up to get it ready for the Academy, with the Biſhop's picture.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_3 #5: 'moſt'.",
+      "replacement_tagged_text": "“ Charlotte Street, February 21ſt. My dear Fiſher, I was cheered by your letter and kind inquiries. I am now at work again, and ſome of my children are better, but my poor darling boy John is in a ſad ſtate indeed; God only knows how it will end. Baillie and Gooch ſee him continually, and are not without hope; but I am worn with anxiety. * * * I am weak and much emaciated. They took a great deal of blood from me which I could ill ſpare. I have fretted for the loſs of time, and being away from my eaſel, but moſt of all for my poor dear boy; but I will leave my houſe, and go into my painting-room. I have put a large upright landſcape in hand, and I hope I ſhall hold up to get it ready for the Academy, with the Biſhop's picture.”"
+    },
+    {
+      "correction_id": "constable-w2-0027",
+      "page_number": 140,
+      "block_id": "p0140-b0006",
+      "anchor_text": "“ October 19th. My dear Fiſher, Thank you for your kind, amuſing, and inſtructive letter. I ſhall always be glad to hear any thing that is ſaid of me and my pictures. My object is the improvement of both. L * * * * *, like moft men living on the outſkirts of the art, and like followers and attendants on armies, &c. is a great talker of what <i>ſhould be</i>, and this is not always without malignity. Such perſons ſtroll about the foot of Parnaſſus, only to pull down by the legs thoſe who are laboriouſly climbing its ſides. He may be ſincere in what he tells Tinney; he wonders at what is done, and concludes the picture cannot be made better becauſe he knows no better. I ſhall write to Tinney and requeſt the picture, but with a promiſe not to meddle",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_4 #1: 'moſt'.",
+      "replacement_tagged_text": "“ October 19th. My dear Fiſher, Thank you for your kind, amuſing, and inſtructive letter. I ſhall always be glad to hear any thing that is ſaid of me and my pictures. My object is the improvement of both. L * * * * *, like moſt men living on the outſkirts of the art, and like followers and attendants on armies, &c. is a great talker of what <i>ſhould be</i>, and this is not always without malignity. Such perſons ſtroll about the foot of Parnaſſus, only to pull down by the legs thoſe who are laboriouſly climbing its ſides. He may be ſincere in what he tells Tinney; he wonders at what is done, and concludes the picture cannot be made better becauſe he knows no better. I ſhall write to Tinney and requeſt the picture, but with a promiſe not to meddle"
+    },
+    {
+      "correction_id": "constable-w2-0028",
+      "page_number": 142,
+      "block_id": "p0142-b0006",
+      "anchor_text": "“ Cole-Orton Hall, November 2nd. My very dear Fiſher. Your letter is delightful, and its coming here ſerves to help me in the eſtimation of Sir George and Lady Beaumont. Nothing can be more kind, and in every poſſible way more obliging than they both are to me. I am left entirely to do as I like, with full range over the whole houſe, in which I may <i>ſaturate</i> myſelf with art; only on condition of letting them do as they like. I have copied one of the ſmall Claudes; a breezy ſunriſe, a moft pathetic picture.<fnref>†</fnref> Perhaps a ſketch would have ſerved my preſent pur-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_4 #2: 'moſt'.",
+      "replacement_tagged_text": "“ Cole-Orton Hall, November 2nd. My very dear Fiſher. Your letter is delightful, and its coming here ſerves to help me in the eſtimation of Sir George and Lady Beaumont. Nothing can be more kind, and in every poſſible way more obliging than they both are to me. I am left entirely to do as I like, with full range over the whole houſe, in which I may <i>ſaturate</i> myſelf with art; only on condition of letting them do as they like. I have copied one of the ſmall Claudes; a breezy ſunriſe, a moſt pathetic picture.<fnref>†</fnref> Perhaps a ſketch would have ſerved my preſent pur-"
+    },
+    {
+      "correction_id": "constable-w2-0029",
+      "page_number": 143,
+      "block_id": "p0143-b0008",
+      "anchor_text": "† Wilkie, who, in company with Mr. Haydon, viſited Cole-Orton Hall in Auguſt 1809, thus deſcribes the houſe and its ſituation. “Dance, who deſigned it, has acquitted himſelf well. We found it moft ſpacious and magnificent. We entered firft through a large portico into the lobby which leads into a",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified fu_4 (p.143 fn.): 'moſt' and 'firſt'.",
+      "replacement_tagged_text": "† Wilkie, who, in company with Mr. Haydon, viſited Cole-Orton Hall in Auguſt 1809, thus deſcribes the houſe and its ſituation. “Dance, who deſigned it, has acquitted himſelf well. We found it moſt ſpacious and magnificent. We entered firſt through a large portico into the lobby which leads into a"
+    },
+    {
+      "correction_id": "constable-w2-0030",
+      "page_number": 148,
+      "block_id": "p0148-b0005",
+      "anchor_text": "Though Sir George Beaumont and Conſtable agreed, generally, in their opinions of the old maſters, yet their taſtes differed materially on ſome points of art, and their diſcourſe never languiſhed for want of “ an animated no.” A conſtant communion with pictures, the tints of which are ſubdued by time, no doubt tends to unfit the eye for the enjoyment of freſhneſs ; and Sir George thought Conſtable too daring in the modes he adopted to obtain this quality ; while Conſtable ſaw, that Sir George often allowed himſelf to be deceived by the effects of time, of accident, and by the tricks that are, far oftener than is generally ſuppoſed, played by dealers, to give mellowness to pictures ; and, in theſe matters, each was diſpoſed to ſet the other right. Sir George had placed a ſmall landſcape by Gaſpar Pouſſin on his eaſel, cloſe to a picture he was painting, and ſaid, “ Now, if I can match theſe tints I am ſure to be right.” “ But ſuppoſe, Sir George,” replied Conſtable, “ Gaſpar could riſe from his grave, do you think he would know his own picture in its preſent ſtate ? or if he did, ſhould we not find it difficult to perſuade him that ſomebody had not ſmeared tar or cart greaſe over its ſurface, and then wiped it imperfectly off ?” At another time, Sir George recommended the colour of an old Cremona fiddle for the prevailing tone of every thing, and this Conſtable anſwered by laying an old fiddle on the green lawn before the houſe. Again, Sir George, who",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified fu_4 (p.148): 'mellowneſs'.",
+      "replacement_tagged_text": "Though Sir George Beaumont and Conſtable agreed, generally, in their opinions of the old maſters, yet their taſtes differed materially on ſome points of art, and their diſcourſe never languiſhed for want of “ an animated no.” A conſtant communion with pictures, the tints of which are ſubdued by time, no doubt tends to unfit the eye for the enjoyment of freſhneſs ; and Sir George thought Conſtable too daring in the modes he adopted to obtain this quality ; while Conſtable ſaw, that Sir George often allowed himſelf to be deceived by the effects of time, of accident, and by the tricks that are, far oftener than is generally ſuppoſed, played by dealers, to give mellowneſs to pictures ; and, in theſe matters, each was diſpoſed to ſet the other right. Sir George had placed a ſmall landſcape by Gaſpar Pouſſin on his eaſel, cloſe to a picture he was painting, and ſaid, “ Now, if I can match theſe tints I am ſure to be right.” “ But ſuppoſe, Sir George,” replied Conſtable, “ Gaſpar could riſe from his grave, do you think he would know his own picture in its preſent ſtate ? or if he did, ſhould we not find it difficult to perſuade him that ſomebody had not ſmeared tar or cart greaſe over its ſurface, and then wiped it imperfectly off ?” At another time, Sir George recommended the colour of an old Cremona fiddle for the prevailing tone of every thing, and this Conſtable anſwered by laying an old fiddle on the green lawn before the houſe. Again, Sir George, who"
+    },
+    {
+      "correction_id": "constable-w2-0031",
+      "page_number": 155,
+      "block_id": "p0155-b0006",
+      "anchor_text": "Conſtable exhibited but one picture this year. “A Boat paſſing a Lock.”—The ſcene of this ſubject is cloſe to Flatford Mill, and was often painted by him from different points of view. An early picture of it, in which the lock is on the right of the foreground, forms one of the moft complete ſubjects of the “Engliſh Landſcape.” The little wooden bridge, a principal feature in the engraving entitled the “River Stour, Suffolk,” is here introduced at a greater diſtance, with the whole of the pictureſque cottage near it.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_4 #3: 'moſt'.",
+      "replacement_tagged_text": "Conſtable exhibited but one picture this year. “A Boat paſſing a Lock.”—The ſcene of this ſubject is cloſe to Flatford Mill, and was often painted by him from different points of view. An early picture of it, in which the lock is on the right of the foreground, forms one of the moſt complete ſubjects of the “Engliſh Landſcape.” The little wooden bridge, a principal feature in the engraving entitled the “River Stour, Suffolk,” is here introduced at a greater diſtance, with the whole of the pictureſque cottage near it."
+    },
+    {
+      "correction_id": "constable-w2-0032",
+      "page_number": 168,
+      "block_id": "p0168-b0004",
+      "anchor_text": "Can any thing exceed the villany of the newſpapers? after having ſaid every thing bad of ——, moſt of which is true, they are now endeavouring to turn juftice from its courſe. I met Sir —— ſeveral times at Brighton. He is a ftrong, ſenſible, ftupid, clever, fooliſh, vulgar dog; very amuſing, no doubt a great liar, has long been carried about on the ſhoulders of the world, and his mind is filled with all the dirt of life. I fear you will be annoyed by this ill-written rigmarole letter. But forgive it, as it has afforded much amuſement to my mind to write it. My wife wants fome account of Mrs. Fiſher and your children.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.168: 4 long-s 'ſ' slips.",
+      "replacement_tagged_text": "Can any thing exceed the villany of the newſpapers? after having ſaid every thing bad of ——, moſt of which is true, they are now endeavouring to turn juſtice from its courſe. I met Sir —— ſeveral times at Brighton. He is a ſtrong, ſenſible, ſtupid, clever, fooliſh, vulgar dog; very amuſing, no doubt a great liar, has long been carried about on the ſhoulders of the world, and his mind is filled with all the dirt of life. I fear you will be annoyed by this ill-written rigmarole letter. But forgive it, as it has afforded much amuſement to my mind to write it. My wife wants ſome account of Mrs. Fiſher and your children.”"
+    },
+    {
+      "correction_id": "constable-w2-0033",
+      "page_number": 190,
+      "block_id": "p0190-b0004",
+      "anchor_text": "unuſually occupied for the laſt ſix months. I do not affect the plea that I could not find <i>time</i>, but I could not find the <i>diſengaged mind</i>. When I write to you, I do it with all my heart, and when its impulſes are obſtructed with care or buſineſs, I have no appetite for our agreeable correſpondence. * * * Biſhop Burgeſs has, in a moft flattering manner, reinſtated me in my old ſituation as chaplain, and I am juſt where I was in my uncle’s time. This is a very tall feather in my cap, and I am not a little elevated by it. I ſit at the bottom of the old table, but, I confeſs, I painfully miſs old faces. * * * I ſhall be at Saliſbury for ſome days at the end of this month, and I ſhould like much to have Perne’s Mill there to look at. J. Fiſher.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_4 #4: 'moſt' + genuine stray '‘' before 'correſpondence.'.",
+      "replacement_tagged_text": "unuſually occupied for the laſt ſix months. I do not affect the plea that I could not find <i>time</i>, but I could not find the <i>diſengaged mind</i>. When I write to you, I do it with all my heart, and when its impulſes are obſtructed with care or buſineſs, I have no appetite for our agreeable ‘correſpondence. * * * Biſhop Burgeſs has, in a moſt flattering manner, reinſtated me in my old ſituation as chaplain, and I am juſt where I was in my uncle’s time. This is a very tall feather in my cap, and I am not a little elevated by it. I ſit at the bottom of the old table, but, I confeſs, I painfully miſs old faces. * * * I ſhall be at Saliſbury for ſome days at the end of this month, and I ſhould like much to have Perne’s Mill there to look at. J. Fiſher.”"
+    },
+    {
+      "correction_id": "constable-w2-0034",
+      "page_number": 193,
+      "block_id": "p0193-b0004",
+      "anchor_text": "“ Charlotte Street, April 26th. My dear Fiſher, I received your letter and the books; and the kind recollections of Mrs. Fiſher and yourſelf towards your Godchildren have afforded me great pleaure. I ſhall proceed to <i>anſwer</i> your letter. Firſt, to ſay that you may have the comfortable room next ours, with either a feather-bed or mattraſs, as you pleaſe, and for as long as you pleaſe. Secondly, the ſpot you ſpeak of, I well recollect, is lovely; the expanſe around, contraſted with the deep receſſes and ſolitudes below; but in general theſe ſubjects deceive on canvaſs. The anecdote of dear Belim is very pretty; depend on it, the love of nature is ſtrongly implanted in man. I have lately been into Suffolk, and have had ſome delightful walks ‘in the <i>ſame fields.</i>’ Bleſs the dear boy! our ideas of happineſs are the ſame, and I join with you in praying that he may never ſeek it in leſs hallowed places.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p0193_b4_check.jpg: 'pleaſure.'.",
+      "replacement_tagged_text": "“ Charlotte Street, April 26th. My dear Fiſher, I received your letter and the books; and the kind recollections of Mrs. Fiſher and yourſelf towards your Godchildren have afforded me great pleaſure. I ſhall proceed to <i>anſwer</i> your letter. Firſt, to ſay that you may have the comfortable room next ours, with either a feather-bed or mattraſs, as you pleaſe, and for as long as you pleaſe. Secondly, the ſpot you ſpeak of, I well recollect, is lovely; the expanſe around, contraſted with the deep receſſes and ſolitudes below; but in general theſe ſubjects deceive on canvaſs. The anecdote of dear Belim is very pretty; depend on it, the love of nature is ſtrongly implanted in man. I have lately been into Suffolk, and have had ſome delightful walks ‘in the <i>ſame fields.</i>’ Bleſs the dear boy! our ideas of happineſs are the ſame, and I join with you in praying that he may never ſeek it in leſs hallowed places.”"
+    },
+    {
+      "correction_id": "constable-w2-0035",
+      "page_number": 193,
+      "block_id": "p0193-b0008",
+      "anchor_text": "but it is a delightful ſhow. Turner never gave me ſo much pleaure or ſo much pain before. Callcott has a fine picture of a pictureſque boat driven before the wind on a ſtormy ſea; it is ſimple, grand, and affecting. He has another large",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p0193_197_255.jpg: 'pleaſure'.",
+      "replacement_tagged_text": "but it is a delightful ſhow. Turner never gave me ſo much pleaſure or ſo much pain before. Callcott has a fine picture of a pictureſque boat driven before the wind on a ſtormy ſea; it is ſimple, grand, and affecting. He has another large"
+    },
+    {
+      "correction_id": "constable-w2-0036",
+      "page_number": 197,
+      "block_id": "p0197-b0005",
+      "anchor_text": "The cottage with Langham Church was a pet ſubject with Conſtable; he repeated it frequently, and left one or two unfiniſhed pictures and ſketches of it with conſiderable variations. His beſt picture of this pretty ſubject, and one of his moft perfect works, is that from which the engraving in the “Engliſh Landſcape,” with the title of “The Glebe Farm” is taken. The riſing ground and trees on the right hand are imaginary, as the ground, in reality, deſcends rather ſteeply on that ſide of the Church.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.197: 'moſt'.",
+      "replacement_tagged_text": "The cottage with Langham Church was a pet ſubject with Conſtable; he repeated it frequently, and left one or two unfiniſhed pictures and ſketches of it with conſiderable variations. His beſt picture of this pretty ſubject, and one of his moſt perfect works, is that from which the engraving in the “Engliſh Landſcape,” with the title of “The Glebe Farm” is taken. The riſing ground and trees on the right hand are imaginary, as the ground, in reality, deſcends rather ſteeply on that ſide of the Church."
+    },
+    {
+      "correction_id": "constable-w2-0037",
+      "page_number": 197,
+      "block_id": "p0197-b0007",
+      "anchor_text": "“Maidenhead, September 27th. My dear Conſtable. Do not accuſe me of neglect. You were never more occupied in the month of April preparing for the exhibition, than I have been ſince the month of Auguſt. Laſt week there was an ordination, and I preached the ſermon which you will ſoon ſee in print. * * * I write this ſitting in commiſſion upon a diſpute between a clergyman and his pariſhioners, and compoſe while the parties argue. There is a brother parſon arguing his own caſe, with powder, white forehead, and a very red face, like a copper veſſel newly tinned. He is mixing up, in a tremulous tone, with an eager blood ſhot eye, accuſations,—apologies,—ſtatements,—refer-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.197->198 seam: 'reſer-' with long-s 'ſ'.",
+      "replacement_tagged_text": "“Maidenhead, September 27th. My dear Conſtable. Do not accuſe me of neglect. You were never more occupied in the month of April preparing for the exhibition, than I have been ſince the month of Auguſt. Laſt week there was an ordination, and I preached the ſermon which you will ſoon ſee in print. * * * I write this ſitting in commiſſion upon a diſpute between a clergyman and his pariſhioners, and compoſe while the parties argue. There is a brother parſon arguing his own caſe, with powder, white forehead, and a very red face, like a copper veſſel newly tinned. He is mixing up, in a tremulous tone, with an eager blood ſhot eye, accuſations,—apologies,—ſtatements,—reſer-"
+    },
+    {
+      "correction_id": "constable-w2-0038",
+      "page_number": 209,
+      "block_id": "p0209-b0006",
+      "anchor_text": "“ January 8th, 1829. My dear Conſtable, * * * The tone of your letter to me was very ſatisfactory. You appear to be ſmitten, but not caſt down. I will lend you any aſſiſtance, in my power, in the education of your children. There is a little book publiſhed by the Society for Promoting Chriſtian Knowledge, which is all you want for religious inſtruction, ‘ Croſſman’s Introduction,’ to which you may add ‘ Nelſon’s Practice of True Devotion.’ It is a moft ſenſible book. * * * J. Fiſher.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_5 #1: 'moſt'.",
+      "replacement_tagged_text": "“ January 8th, 1829. My dear Conſtable, * * * The tone of your letter to me was very ſatisfactory. You appear to be ſmitten, but not caſt down. I will lend you any aſſiſtance, in my power, in the education of your children. There is a little book publiſhed by the Society for Promoting Chriſtian Knowledge, which is all you want for religious inſtruction, ‘ Croſſman’s Introduction,’ to which you may add ‘ Nelſon’s Practice of True Devotion.’ It is a moſt ſenſible book. * * * J. Fiſher.”"
+    },
+    {
+      "correction_id": "constable-w2-0039",
+      "page_number": 215,
+      "block_id": "p0215-b0004",
+      "anchor_text": "* * * I beg your pardon for uſing you ſo ill when in London. But the cold, bitter, north-eaſt winds kept me in ſuch a ſtate of irritation, the whole of my ſtay, that I ſhould have been a moft unpleaſant inmate to you, and have diſturbed your ſerenity. I felt this, and ſtaid purpoſely away. I gave you all of my company that I <i>dare</i>; and at laſt ſuddenly left London, and its windy ſtreets, in a precipitate fit of deſperation. I have not yet recovered it. There is a deep cellar in the infernal regions reſerved for the moſt deſperate. London, in March, is a type of it. See Milton’s <i>Cold</i> Hell. Why did you turn out into an unwholeſome room on my account? I cannot hold myſelf reſponſible for ſuch inſtances of unwiſe hoſpitality. Your life is valuable.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_5 #2: 'moſt'.",
+      "replacement_tagged_text": "* * * I beg your pardon for uſing you ſo ill when in London. But the cold, bitter, north-eaſt winds kept me in ſuch a ſtate of irritation, the whole of my ſtay, that I ſhould have been a moſt unpleaſant inmate to you, and have diſturbed your ſerenity. I felt this, and ſtaid purpoſely away. I gave you all of my company that I <i>dare</i>; and at laſt ſuddenly left London, and its windy ſtreets, in a precipitate fit of deſperation. I have not yet recovered it. There is a deep cellar in the infernal regions reſerved for the moſt deſperate. London, in March, is a type of it. See Milton’s <i>Cold</i> Hell. Why did you turn out into an unwholeſome room on my account? I cannot hold myſelf reſponſible for ſuch inſtances of unwiſe hoſpitality. Your life is valuable."
+    },
+    {
+      "correction_id": "constable-w2-0040",
+      "page_number": 217,
+      "block_id": "p0217-b0005",
+      "anchor_text": "“I took a farewell look with him at the Academy on Thurſday.—He is impreſſed with my Caſtle. * * * He will be delighted to join us at Saliſbury.—His intellect and cultivation are, as you diſcovered, of the firſst claſs, and his integrity invaluable. I have juſt done a ſmall portrait of his mother.—If you have not your book of Claude’s etchings at Saliſbury, will you procure it?—as it contains his epitaph and ſome memoranda, and I am engaged to give a ſketch of his character to prefix to a book of engravings, now making from the National Gallery.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.217: 'firſst' -> 'firſt'.",
+      "replacement_tagged_text": "“I took a farewell look with him at the Academy on Thurſday.—He is impreſſed with my Caſtle. * * * He will be delighted to join us at Saliſbury.—His intellect and cultivation are, as you diſcovered, of the firſt claſs, and his integrity invaluable. I have juſt done a ſmall portrait of his mother.—If you have not your book of Claude’s etchings at Saliſbury, will you procure it?—as it contains his epitaph and ſome memoranda, and I am engaged to give a ſketch of his character to prefix to a book of engravings, now making from the National Gallery."
+    },
+    {
+      "correction_id": "constable-w2-0041",
+      "page_number": 219,
+      "block_id": "p0219-b0004",
+      "anchor_text": "ſcape” was printed, ſaying, “It is the deſire of the Author in this publication to increaſe the intereſt for, and promote the ſtudy of the rural ſcenery of England, with all its endearing aſſociations, and even in its moft ſimple localities; of England with her climate of more than vernal freſhneſs, in whoſe ſummer ſkies and rich autumnal clouds, ‘in thouſand liveries dight,’ the obſerver of nature may daily watch her endleſs varieties of effect.” He was by this time fully aware of the obſtacles that exiſted to a juſt eſtimation of his art, and he drew up a preface to his work, in which the following paſſage ſeems to me to be a true ſtatement of the caſe between the public and himſelf. “In art, there are two modes by which men aim at diſtinction. In the one, by a careful application to what others have accompliſhed, the artiſt imitates their works, or ſelects and combines their various beauties; in the other, he ſeeks excellence at its primitive ſource, nature. In the firſt, he forms a ſtyle upon the ſtudy of pictures, and produces either imitative or eclectic art; in the ſecond, by a cloſe obſervation of nature, he diſcovers qualities exiſting in her which have never been portrayed before, and thus forms a ſtyle which is original. The reſults of the one mode, as they repeat that with which the eye is already familiar, are ſoon recognized and eſtimated, while the advances of the artiſt in a new path muſt neceſſarily be ſlow, for few are able to judge of that which deviates from the uſual courſe, or are qualified to appreciate original ſtudies.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_5 #3: 'moſt'.",
+      "replacement_tagged_text": "ſcape” was printed, ſaying, “It is the deſire of the Author in this publication to increaſe the intereſt for, and promote the ſtudy of the rural ſcenery of England, with all its endearing aſſociations, and even in its moſt ſimple localities; of England with her climate of more than vernal freſhneſs, in whoſe ſummer ſkies and rich autumnal clouds, ‘in thouſand liveries dight,’ the obſerver of nature may daily watch her endleſs varieties of effect.” He was by this time fully aware of the obſtacles that exiſted to a juſt eſtimation of his art, and he drew up a preface to his work, in which the following paſſage ſeems to me to be a true ſtatement of the caſe between the public and himſelf. “In art, there are two modes by which men aim at diſtinction. In the one, by a careful application to what others have accompliſhed, the artiſt imitates their works, or ſelects and combines their various beauties; in the other, he ſeeks excellence at its primitive ſource, nature. In the firſt, he forms a ſtyle upon the ſtudy of pictures, and produces either imitative or eclectic art; in the ſecond, by a cloſe obſervation of nature, he diſcovers qualities exiſting in her which have never been portrayed before, and thus forms a ſtyle which is original. The reſults of the one mode, as they repeat that with which the eye is already familiar, are ſoon recognized and eſtimated, while the advances of the artiſt in a new path muſt neceſſarily be ſlow, for few are able to judge of that which deviates from the uſual courſe, or are qualified to appreciate original ſtudies.”"
+    },
+    {
+      "correction_id": "constable-w2-0042",
+      "page_number": 228,
+      "block_id": "p0228-b0007",
+      "anchor_text": "“Dear Leſlie, I ſet my firſ figure yeſterday, and it is much liked; Etty congratulates me upon it; do, dear Leſlie, come and ſee it. I have dreſſed up a bower of laurel, and I told the ſtudents they probably expected a landſcape background from me. I am quite popular in the Life; at all events I ſpare neither pains nor expenſe to become a good Academician. My garden of Eden coſt me ten ſhillings, and my men were twice ſtopped coming from Hampſtead with the green boughs, by the police, who thought (as was the caſe) they had robbed ſome gentleman’s grounds. * * * The fun is, my garden at the Academy was taken for a Chriſtmas decoration, holly and miſletoe. Wilkie called yeſterday; I was unfortunately at the Academy; but he good-naturedly came in, and aſked to ſee my children, and",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p0089_228_272.jpg: 'firſt figure'.",
+      "replacement_tagged_text": "“Dear Leſlie, I ſet my firſt figure yeſterday, and it is much liked; Etty congratulates me upon it; do, dear Leſlie, come and ſee it. I have dreſſed up a bower of laurel, and I told the ſtudents they probably expected a landſcape background from me. I am quite popular in the Life; at all events I ſpare neither pains nor expenſe to become a good Academician. My garden of Eden coſt me ten ſhillings, and my men were twice ſtopped coming from Hampſtead with the green boughs, by the police, who thought (as was the caſe) they had robbed ſome gentleman’s grounds. * * * The fun is, my garden at the Academy was taken for a Chriſtmas decoration, holly and miſletoe. Wilkie called yeſterday; I was unfortunately at the Academy; but he good-naturedly came in, and aſked to ſee my children, and"
+    },
+    {
+      "correction_id": "constable-w2-0043",
+      "page_number": 240,
+      "block_id": "p0240-b0005",
+      "anchor_text": "In a note to Mr. Benjamin Dawſon of Hampſtead, Conſtable, ſpeaking of Old Sarum ſays : “ Who can viſit ſuch a ſolemn ſpot, once the moft powerful city of the Weſt, and not feel the truth and awfulneſs of the words of St. Paul : ‘ Here we have no continuing city !’ ”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_5 #4: 'moſt'.",
+      "replacement_tagged_text": "In a note to Mr. Benjamin Dawſon of Hampſtead, Conſtable, ſpeaking of Old Sarum ſays : “ Who can viſit ſuch a ſolemn ſpot, once the moſt powerful city of the Weſt, and not feel the truth and awfulneſs of the words of St. Paul : ‘ Here we have no continuing city !’ ”"
+    },
+    {
+      "correction_id": "constable-w2-0044",
+      "page_number": 246,
+      "block_id": "p0246-b0006",
+      "anchor_text": "“ My dear Leſlie, After three weeks inability to hold my pen, I reſume it for the firft time to write to you. * * * So far had I written when your letter arrived. I am now recovering, I may ſay faſt, and am beyond the fear of relapſes ; but certainly, as you ſay, ‘ excitement under illneſs is a much worſe thing than is generally imagined.’ I ſat up yeſterday, dreſſed, by the fire, and ate a ſmall fiſh for my dinner, to the great delight of Alfred, who would dine with me, as he it was, he ſaid, (and truly,) ‘ who nurſed me ſo well.’ How heavenly it is to wake, as I now do, after a good night, and ſee all theſe dear infants about my bed, all up early to know how papa paſſed the night. Even little Lionel puts out his little face to be kiſſed, and ſmacking his lip, ſays, ‘ Are you well, better to-day ?’ I am often inquired after by kind friends, and the ſympathy of my real, own, and dear friends is great indeed. I have got my ‘ Church’ from Hampſtead, to hang at the foot of my bed to amuſe me.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.246 / moft_group_6 #1: 'firſt'.",
+      "replacement_tagged_text": "“ My dear Leſlie, After three weeks inability to hold my pen, I reſume it for the firſt time to write to you. * * * So far had I written when your letter arrived. I am now recovering, I may ſay faſt, and am beyond the fear of relapſes ; but certainly, as you ſay, ‘ excitement under illneſs is a much worſe thing than is generally imagined.’ I ſat up yeſterday, dreſſed, by the fire, and ate a ſmall fiſh for my dinner, to the great delight of Alfred, who would dine with me, as he it was, he ſaid, (and truly,) ‘ who nurſed me ſo well.’ How heavenly it is to wake, as I now do, after a good night, and ſee all theſe dear infants about my bed, all up early to know how papa paſſed the night. Even little Lionel puts out his little face to be kiſſed, and ſmacking his lip, ſays, ‘ Are you well, better to-day ?’ I am often inquired after by kind friends, and the ſympathy of my real, own, and dear friends is great indeed. I have got my ‘ Church’ from Hampſtead, to hang at the foot of my bed to amuſe me."
+    },
+    {
+      "correction_id": "constable-w2-0045",
+      "page_number": 250,
+      "block_id": "p0250-b0004",
+      "anchor_text": "finiſhed. The firſst mode is the moſt favourable to preciſion of touch, the laſt to richneſs of ſurface and truth of tone. I need not ſay this was the mode adopted by Conſtable. Indeed, in landſcape it ſeems impoſſible that thoſe almoſt imperceptible gradations of colour and light and ſhadow which form ſo much of its charm, ſhould be obtained by any other proceſs. It has, however, the diſadvantage of tempting the artiſt at times to ſacrifice parts too much to the general effect. With Conſtable chiaroſcuro was the one thing to be obtained at whatever coſt. “I was always determined,” he ſaid, “that my pictures ſhould have chiaroſcuro, if they had nothing elſe.” In the purſuit of this indiſpenſable quality, and of that brightneſs in nature which baffles all the ordinary proceſſes of painting, and which it is hardly poſſible to unite with ſmoothneſs of ſurface, he was led by degrees into a peculiar mode of execution, which too much offended thoſe who were unable to ſee the look of nature it gave at the proper diſtance. In the “Waterloo Bridge” he had indulged in the vagaries of the palette knife, (which he uſed with great dexterity) to an exceſs. The ſubject challenged a compariſon with Canaletti, the preciſion of whoſe execution is wonderful, and the compariſon was made to Conſtable’s great diſadvantage; even his friend, Mr. Stothard, ſhook his head and ſaid, “Very unfiniſhed, ſir,” and the picture was generally pronounced a failure. It was a glorious failure, however; I have ſeen it often ſince it was exhibited, and I will venture to ſay, that the noonday ſplendour of its colour, would make almoſt any work of Canaletti, if placed beſide it, look like moonlight. But ſuch pictures ought not to be compared, each has its own excellence, and nothing can be more true than Conſtable’s remark, that “<i>fine pictures neither want nor will bear compariſon.</i>”<fnref>*</fnref> It might be at this time that",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.250: 'firſst' -> 'firſt'.",
+      "replacement_tagged_text": "finiſhed. The firſt mode is the moſt favourable to preciſion of touch, the laſt to richneſs of ſurface and truth of tone. I need not ſay this was the mode adopted by Conſtable. Indeed, in landſcape it ſeems impoſſible that thoſe almoſt imperceptible gradations of colour and light and ſhadow which form ſo much of its charm, ſhould be obtained by any other proceſs. It has, however, the diſadvantage of tempting the artiſt at times to ſacrifice parts too much to the general effect. With Conſtable chiaroſcuro was the one thing to be obtained at whatever coſt. “I was always determined,” he ſaid, “that my pictures ſhould have chiaroſcuro, if they had nothing elſe.” In the purſuit of this indiſpenſable quality, and of that brightneſs in nature which baffles all the ordinary proceſſes of painting, and which it is hardly poſſible to unite with ſmoothneſs of ſurface, he was led by degrees into a peculiar mode of execution, which too much offended thoſe who were unable to ſee the look of nature it gave at the proper diſtance. In the “Waterloo Bridge” he had indulged in the vagaries of the palette knife, (which he uſed with great dexterity) to an exceſs. The ſubject challenged a compariſon with Canaletti, the preciſion of whoſe execution is wonderful, and the compariſon was made to Conſtable’s great diſadvantage; even his friend, Mr. Stothard, ſhook his head and ſaid, “Very unfiniſhed, ſir,” and the picture was generally pronounced a failure. It was a glorious failure, however; I have ſeen it often ſince it was exhibited, and I will venture to ſay, that the noonday ſplendour of its colour, would make almoſt any work of Canaletti, if placed beſide it, look like moonlight. But ſuch pictures ought not to be compared, each has its own excellence, and nothing can be more true than Conſtable’s remark, that “<i>fine pictures neither want nor will bear compariſon.</i>”<fnref>*</fnref> It might be at this time that"
+    },
+    {
+      "correction_id": "constable-w2-0046",
+      "page_number": 255,
+      "block_id": "p0255-b0004",
+      "anchor_text": "I shall paſs this week at Hampſtead, to copy the ‘Winter,’<fnref>*</fnref> for which, indeed, my mind is in a fit ſtate. Evans has returned with his nice bride.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.255: 'I ſhall'.",
+      "replacement_tagged_text": "I ſhall paſs this week at Hampſtead, to copy the ‘Winter,’<fnref>*</fnref> for which, indeed, my mind is in a fit ſtate. Evans has returned with his nice bride.”"
+    },
+    {
+      "correction_id": "constable-w2-0047",
+      "page_number": 267,
+      "block_id": "p0267-b0010",
+      "anchor_text": "* From “ Elegiac Stanzas, ſuggeſted by a picture of Peele Caſtle, in a ſtorm, painted by Sir George Beaumont.” The death of Captain Wordſworth is alſo alluded to, in another moft affecting poem, by his brother, addreſſed “ To the Daiſy.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_6 #3: 'moſt'.",
+      "replacement_tagged_text": "* From “ Elegiac Stanzas, ſuggeſted by a picture of Peele Caſtle, in a ſtorm, painted by Sir George Beaumont.” The death of Captain Wordſworth is alſo alluded to, in another moſt affecting poem, by his brother, addreſſed “ To the Daiſy.”"
+    },
+    {
+      "correction_id": "constable-w2-0048",
+      "page_number": 286,
+      "block_id": "p0286-b0005",
+      "anchor_text": "“To Mr. George Conſtable. April 8th. Your trips to France muſt be delightful, and John bids me tell you that of all things he ſhould like to go with you at ſome time or other. At preſent, however, it is impoſſible, as all his lectures now are in regular courſe; he is a pupil of Faraday’s at the Inſtitution in Albemarle Street on chymiſtry, he is alſo a pupil at the London Univerſity in ſurgery and phyſiology, and he is attending a courſe of lectures on anatomy in Windmill Street. To all theſe things he is as regular as a clock; all I pray for is, that his health will continue to bear it; nevertheleſs, he muſt take ſome trips in the ſummer, and he, as well as I look with great pleaſure to a repetition of our moft unalloyed and delightful viſit to Arundel. Having ſpoken of the young chymiſt and ſurgeon, let me ſpeak of the old landſcape painter. I have got my picture into a very beautiful ſtate; I have kept my brightneſs without my ſpottineſs, and I have preſerved God Almighty’s daylight, which is enjoyed by all mankind, excepting only the lovers of old dirty canvaſs, periſhed pictures at a thouſand guineas each, cart greaſe, tar, and ſnuff of candle. Mr. * * *, an admirer of common place, called to ſee my picture, and did not like",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_6 #4: 'moſt'.",
+      "replacement_tagged_text": "“To Mr. George Conſtable. April 8th. Your trips to France muſt be delightful, and John bids me tell you that of all things he ſhould like to go with you at ſome time or other. At preſent, however, it is impoſſible, as all his lectures now are in regular courſe; he is a pupil of Faraday’s at the Inſtitution in Albemarle Street on chymiſtry, he is alſo a pupil at the London Univerſity in ſurgery and phyſiology, and he is attending a courſe of lectures on anatomy in Windmill Street. To all theſe things he is as regular as a clock; all I pray for is, that his health will continue to bear it; nevertheleſs, he muſt take ſome trips in the ſummer, and he, as well as I look with great pleaſure to a repetition of our moſt unalloyed and delightful viſit to Arundel. Having ſpoken of the young chymiſt and ſurgeon, let me ſpeak of the old landſcape painter. I have got my picture into a very beautiful ſtate; I have kept my brightneſs without my ſpottineſs, and I have preſerved God Almighty’s daylight, which is enjoyed by all mankind, excepting only the lovers of old dirty canvaſs, periſhed pictures at a thouſand guineas each, cart greaſe, tar, and ſnuff of candle. Mr. * * *, an admirer of common place, called to ſee my picture, and did not like"
+    },
+    {
+      "correction_id": "constable-w2-0049",
+      "page_number": 294,
+      "block_id": "p0294-b0004",
+      "anchor_text": "Academy has given Mrs. * * * forty pounds, ſo I hope Parliament will not put it down.—I muſt go to Worceſter, or they will think me ſhabby and a charlatan. I have got my picture back ; they tell me I played firſtt fiddle. John tells me of Lord Egremont ſhooting three brace of partridges and a hare on the 1ſt of September ; wonderful at his age.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.294: 'firſtt' -> 'firſt'.",
+      "replacement_tagged_text": "Academy has given Mrs. * * * forty pounds, ſo I hope Parliament will not put it down.—I muſt go to Worceſter, or they will think me ſhabby and a charlatan. I have got my picture back ; they tell me I played firſt fiddle. John tells me of Lord Egremont ſhooting three brace of partridges and a hare on the 1ſt of September ; wonderful at his age."
+    },
+    {
+      "correction_id": "constable-w2-0050",
+      "page_number": 299,
+      "block_id": "p0299-b0004",
+      "anchor_text": "melancholy but ſtriking characteriſtic of theſe churches is, their being found in ſituations now comparatively lonely, ſome of them ſtanding in obſcure villages containing a few ſcattered houſes only, and thoſe but ill according with ſuch large and beautiful ſtructures; but it is thus accounted for : theſe ſpots were the ſeats of thoſe flouriſhing manufactories once ſo numerous in theſe counties, where they had from a remote period been eſtabliſhed, and were during the reigns of Henry VII.<fnref>*</fnref> and VIII. greatly increaſed by the continual arrival of the Flemings, who found here a refuge from the perſecutions of the Low Countries; as well as afterwards in the reign of Elizabeth, whom the courſe of events had raiſed to be the glory and the ſupport of Proteſtant Europe. The vaſt ſize of theſe noble ſtructures, with the charm that the mellowing hand of time has caſt over them, gives them an aſpect of extreme ſolemnity and grandeur, and they ſtand laſting monuments of the power and ſplendour of our eccleſiaſtical government, as well as of the piety and ſkill of our anceſtors. Stoke, though by no means one of the largeſt, certainly ranks with the churches alluded to. It was probably erected about the end of the thirteenth century. The length of the nave, with its continuous line of embattled parapet, and its finely proportioned chancel, may challenge the admiration of the architect, as well as its majeſtic tower, which from its commanding height may be ſaid to impart a portion of its own dignity to the ſurrounding country. In the church are many intereſting monuments; and here, as well as at Neyland, are many of the tombſtones of the clothiers; being moftly laid in the pavement, they are much defaced, but are known to belong to them by the ſmall braſſes ſtill remaining.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_6 #5: 'moſtly'.",
+      "replacement_tagged_text": "melancholy but ſtriking characteriſtic of theſe churches is, their being found in ſituations now comparatively lonely, ſome of them ſtanding in obſcure villages containing a few ſcattered houſes only, and thoſe but ill according with ſuch large and beautiful ſtructures; but it is thus accounted for : theſe ſpots were the ſeats of thoſe flouriſhing manufactories once ſo numerous in theſe counties, where they had from a remote period been eſtabliſhed, and were during the reigns of Henry VII.<fnref>*</fnref> and VIII. greatly increaſed by the continual arrival of the Flemings, who found here a refuge from the perſecutions of the Low Countries; as well as afterwards in the reign of Elizabeth, whom the courſe of events had raiſed to be the glory and the ſupport of Proteſtant Europe. The vaſt ſize of theſe noble ſtructures, with the charm that the mellowing hand of time has caſt over them, gives them an aſpect of extreme ſolemnity and grandeur, and they ſtand laſting monuments of the power and ſplendour of our eccleſiaſtical government, as well as of the piety and ſkill of our anceſtors. Stoke, though by no means one of the largeſt, certainly ranks with the churches alluded to. It was probably erected about the end of the thirteenth century. The length of the nave, with its continuous line of embattled parapet, and its finely proportioned chancel, may challenge the admiration of the architect, as well as its majeſtic tower, which from its commanding height may be ſaid to impart a portion of its own dignity to the ſurrounding country. In the church are many intereſting monuments; and here, as well as at Neyland, are many of the tombſtones of the clothiers; being moſtly laid in the pavement, they are much defaced, but are known to belong to them by the ſmall braſſes ſtill remaining.”"
+    },
+    {
+      "correction_id": "constable-w2-0051",
+      "page_number": 313,
+      "block_id": "p0313-b0005",
+      "anchor_text": "On Thurſday, the 30th of March, I met him at a general aſſembly of the Academy, and as the night, though very cold, was fine, he walked a great part of the way home with me. The moft trifling occurrences of that evening remain on my memory. As we proceeded along Oxford Street, he heard a child cry on the oppoſite ſide of the way; the griefs of childhood never failed to arreſt his attention, and he croſſed over to a little beggar girl who had hurt her knee; he gave",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_7 #1: 'moſt'.",
+      "replacement_tagged_text": "On Thurſday, the 30th of March, I met him at a general aſſembly of the Academy, and as the night, though very cold, was fine, he walked a great part of the way home with me. The moſt trifling occurrences of that evening remain on my memory. As we proceeded along Oxford Street, he heard a child cry on the oppoſite ſide of the way; the griefs of childhood never failed to arreſt his attention, and he croſſed over to a little beggar girl who had hurt her knee; he gave"
+    },
+    {
+      "correction_id": "constable-w2-0052",
+      "page_number": 315,
+      "block_id": "p0315-b0004",
+      "anchor_text": "half an hour of the firft attack of pain.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.315: 'firſt'.",
+      "replacement_tagged_text": "half an hour of the firſt attack of pain."
+    },
+    {
+      "correction_id": "constable-w2-0053",
+      "page_number": 316,
+      "block_id": "p0316-b0005",
+      "anchor_text": "BY a law of the Royal Academy works, not before exhibited, of a deceaſed artiſt are allowed to appear in the firſtt exhibition, and that one only, which follows his death ; and Conſtable’s picture of “Arundel Mill and Caſtle” was conſidered by his friends ſufficiently completed to be ſent to the Academy. He had begun two ſmaller pictures, but they were not forward enough to be admitted even as ſketches ; and the “Mill” was therefore the only work of his pencil that graced the Exhibition of 1837, the firſtt in Trafalgar Square. The ſcene was one entirely after his own heart, and he had taken great pains to render it complete in all its details ; and in that ſilvery brightneſs of effect which was a chief aim with him, in the latter",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.316 (2x): 'firſtt' -> 'firſt'.",
+      "replacement_tagged_text": "BY a law of the Royal Academy works, not before exhibited, of a deceaſed artiſt are allowed to appear in the firſt exhibition, and that one only, which follows his death ; and Conſtable’s picture of “Arundel Mill and Caſtle” was conſidered by his friends ſufficiently completed to be ſent to the Academy. He had begun two ſmaller pictures, but they were not forward enough to be admitted even as ſketches ; and the “Mill” was therefore the only work of his pencil that graced the Exhibition of 1837, the firſt in Trafalgar Square. The ſcene was one entirely after his own heart, and he had taken great pains to render it complete in all its details ; and in that ſilvery brightneſs of effect which was a chief aim with him, in the latter"
+    },
+    {
+      "correction_id": "constable-w2-0054",
+      "page_number": 318,
+      "block_id": "p0318-b0006",
+      "anchor_text": "He had his peculiarities, but they were not in conception, nor in the way in which he looked at nature ; he ſaw clearly, and not through a glaſs darkly, nor through other men’s eyes. His peculiarities were only in his execution, and in the admirable picture ſelected for his monument in the National Gallery, we find all his truth of conception, with leſs of the manner that was objected to, than in moft of his later works. I remain, my dear Sir, always truly and ſincerely yours, A. Robertſon.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_7 #2: 'moſt'.",
+      "replacement_tagged_text": "He had his peculiarities, but they were not in conception, nor in the way in which he looked at nature ; he ſaw clearly, and not through a glaſs darkly, nor through other men’s eyes. His peculiarities were only in his execution, and in the admirable picture ſelected for his monument in the National Gallery, we find all his truth of conception, with leſs of the manner that was objected to, than in moſt of his later works. I remain, my dear Sir, always truly and ſincerely yours, A. Robertſon.”"
+    },
+    {
+      "correction_id": "constable-w2-0055",
+      "page_number": 321,
+      "block_id": "p0321-b0009",
+      "anchor_text": "“ Died on the 29th ult. at Great Wenham, Thomas Cheverton, aged 48 years, leaving a widow and nine children. This individual, although in the humble condition of a day labourer, may fairly claim ſome further notice in our obituary from the circumſtance of his being gifted with a moft extra-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_7 #3: 'moſt'.",
+      "replacement_tagged_text": "“ Died on the 29th ult. at Great Wenham, Thomas Cheverton, aged 48 years, leaving a widow and nine children. This individual, although in the humble condition of a day labourer, may fairly claim ſome further notice in our obituary from the circumſtance of his being gifted with a moſt extra-"
+    },
+    {
+      "correction_id": "constable-w2-0056",
+      "page_number": 328,
+      "block_id": "p0328-b0005",
+      "anchor_text": "“ ‘ To Claude Gellée Lorraine, a moſſt eminent painter, born in the province of Champagne, who, in painting landſcape, repreſented to admiration the very rays of the riſing and ſetting ſun. In this city, where he practiſed his art, he obtained the higheſt celebrity among the great. He died the 9th of the Kalends of December, 1682, (i. e. 23rd of November), aged 82.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.328: 'moſſt' -> 'moſt'.",
+      "replacement_tagged_text": "“ ‘ To Claude Gellée Lorraine, a moſt eminent painter, born in the province of Champagne, who, in painting landſcape, repreſented to admiration the very rays of the riſing and ſetting ſun. In this city, where he practiſed his art, he obtained the higheſt celebrity among the great. He died the 9th of the Kalends of December, 1682, (i. e. 23rd of November), aged 82."
+    },
+    {
+      "correction_id": "constable-w2-0057",
+      "page_number": 333,
+      "block_id": "p0333-b0008",
+      "anchor_text": "A picture of a murder ſent to the Academy for exhibition while he was on the Council, was refuſed admittance on account of a diſguſting display of blood and brains in it; but he objected ſtill more to the wretchedneſs of the work, and ſaid, “ I ſee no <i>brains</i> in the picture.”<fnref>*</fnref>",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified fu_5 (p.333): 'diſplay'.",
+      "replacement_tagged_text": "A picture of a murder ſent to the Academy for exhibition while he was on the Council, was refuſed admittance on account of a diſguſting diſplay of blood and brains in it; but he objected ſtill more to the wretchedneſs of the work, and ſaid, “ I ſee no <i>brains</i> in the picture.”<fnref>*</fnref>"
+    },
+    {
+      "correction_id": "constable-w2-0058",
+      "page_number": 336,
+      "block_id": "p0336-b0004",
+      "anchor_text": "lence in it which I had not before noticed ; and if his intimate acquaintance with nature made him more than uſually faſtidious in his admiration of pictures, it gave him a reliſh for the beſt, of which no mere connoiſſeur can form the leaſt conception. But the light in which Conſtable conſidered works of art, was exactly that in which Lord Bacon places the ſciences, when he ſays, “ It is a fatal miſtake to ſuppoſe that they have gradually arrived at a ſtate of perfection, and then been recorded by ſome one writer or other ; and that as better can afterwards be invented, men need but cultivate and ſet off what is thus diſcovered and completed : whereas in reality, this regiſtering of the ſciences proceeds only from the aſſurance of a few, and the ſloth and ignorance of many.”—And again, “ As water aſcends no higher than the level of the firſt ſpring, ſo knowledge derived from Ariſtotle will at moft riſe no higher again than the knowledge of Ariſtotle. And therefore, though a ſcholar muſt have faith in his maſter, yet a man well inſtructed muſt judge for himſelf; for learners owe to their maſters only a temporary belief, and a ſuſpenſion of their own judgment till they are fully inſtructed, and not an abſolute reſignation, or perpetual captivity. Let great authors, therefore, have their due; but ſo as not to defraud time, which is the author of authors, and the parent of truth.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_7 #4: 'moſt'.",
+      "replacement_tagged_text": "lence in it which I had not before noticed ; and if his intimate acquaintance with nature made him more than uſually faſtidious in his admiration of pictures, it gave him a reliſh for the beſt, of which no mere connoiſſeur can form the leaſt conception. But the light in which Conſtable conſidered works of art, was exactly that in which Lord Bacon places the ſciences, when he ſays, “ It is a fatal miſtake to ſuppoſe that they have gradually arrived at a ſtate of perfection, and then been recorded by ſome one writer or other ; and that as better can afterwards be invented, men need but cultivate and ſet off what is thus diſcovered and completed : whereas in reality, this regiſtering of the ſciences proceeds only from the aſſurance of a few, and the ſloth and ignorance of many.”—And again, “ As water aſcends no higher than the level of the firſt ſpring, ſo knowledge derived from Ariſtotle will at moſt riſe no higher again than the knowledge of Ariſtotle. And therefore, though a ſcholar muſt have faith in his maſter, yet a man well inſtructed muſt judge for himſelf; for learners owe to their maſters only a temporary belief, and a ſuſpenſion of their own judgment till they are fully inſtructed, and not an abſolute reſignation, or perpetual captivity. Let great authors, therefore, have their due; but ſo as not to defraud time, which is the author of authors, and the parent of truth.”"
+    },
+    {
+      "correction_id": "constable-w2-0059",
+      "page_number": 345,
+      "block_id": "p0345-b0004",
+      "anchor_text": "“ Pictures are books; and they were eſpecially ſo conſidered in the earlieſt ages of painting in Europe, when ſo few even of the higheſt claſſes could either read or write. The great importance of painting, therefore, as a means of inſtruction, will account for the whole hiſtory of our Saviour being painted on one panel. The artiſts, very juſtly, conſidered themſelves engaged in works of piety, and they employed all their powers to tell their ſtories with the greateſt perſpicuity. In the firft ſimple ages of painting there was no diſplay of the technicalities of art; they were indeed unknown. The holy truths of Chriſtianity were told with ſincerity, in pictures filled with natural expreſſion and purity of ſentiment. The works of Cimabue, Giotto, &c., were carried in proceſſion to the churches, there to remain, to enlighten the ignorant, and to add to the fervours of the devout.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.345: 'firſt'.",
+      "replacement_tagged_text": "“ Pictures are books; and they were eſpecially ſo conſidered in the earlieſt ages of painting in Europe, when ſo few even of the higheſt claſſes could either read or write. The great importance of painting, therefore, as a means of inſtruction, will account for the whole hiſtory of our Saviour being painted on one panel. The artiſts, very juſtly, conſidered themſelves engaged in works of piety, and they employed all their powers to tell their ſtories with the greateſt perſpicuity. In the firſt ſimple ages of painting there was no diſplay of the technicalities of art; they were indeed unknown. The holy truths of Chriſtianity were told with ſincerity, in pictures filled with natural expreſſion and purity of ſentiment. The works of Cimabue, Giotto, &c., were carried in proceſſion to the churches, there to remain, to enlighten the ignorant, and to add to the fervours of the devout."
+    },
+    {
+      "correction_id": "constable-w2-0060",
+      "page_number": 345,
+      "block_id": "p0345-b0005",
+      "anchor_text": "“ It was fortunate, therefore, for landſcape, deſtined as it was to become ſo material a feature of the art, that it originated and was in its infancy nurſed in the hands of men who were maſters of pathos. As early, I believe, as Cimabue, and certainly Giotto, landſcape became impreſſive. I am told that in the Campo Santo at Piſa, the freſcos exhibit wonderful proofs of its uſe and power. The names of Ghirlandaio, Barnardo, and Paolo Uccello (the firft maſter of perſpective,) follow. By theſe artiſts architecture, viſtas, and other materials, were added with great intelligence; ſo much ſo, as to cauſe us not to be ſurpriſed at the future advance of landſcape, as an accompaniment, in the hands of Raphael. In his early pictures, generally Holy Families, and many of which may be ſeen in England, it is moſt beautifully and appropriately introduced; the ſingle leaves of plants, flowers, and that religious emblem the trefoil, in his foregrounds are very elegantly detailed; and the ſoothing ſolitudes of his middle diſtances find a correſponding ſerenity in the features of the benign and lovely ſubjects of theſe works. In the firft of",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.345 (2x): 'firſt'.",
+      "replacement_tagged_text": "“ It was fortunate, therefore, for landſcape, deſtined as it was to become ſo material a feature of the art, that it originated and was in its infancy nurſed in the hands of men who were maſters of pathos. As early, I believe, as Cimabue, and certainly Giotto, landſcape became impreſſive. I am told that in the Campo Santo at Piſa, the freſcos exhibit wonderful proofs of its uſe and power. The names of Ghirlandaio, Barnardo, and Paolo Uccello (the firſt maſter of perſpective,) follow. By theſe artiſts architecture, viſtas, and other materials, were added with great intelligence; ſo much ſo, as to cauſe us not to be ſurpriſed at the future advance of landſcape, as an accompaniment, in the hands of Raphael. In his early pictures, generally Holy Families, and many of which may be ſeen in England, it is moſt beautifully and appropriately introduced; the ſingle leaves of plants, flowers, and that religious emblem the trefoil, in his foregrounds are very elegantly detailed; and the ſoothing ſolitudes of his middle diſtances find a correſponding ſerenity in the features of the benign and lovely ſubjects of theſe works. In the firſt of"
+    },
+    {
+      "correction_id": "constable-w2-0061",
+      "page_number": 348,
+      "block_id": "p0348-b0005",
+      "anchor_text": "“ However juſtly the hiſtoric art of the Bologneſe ſchool may be termed ‘ eclectic,’ the landſcape of the Caracci and Domenichino cannot be ſo conſidered, as each poſſeſſes a character of its own.—The landſcape of Annibal Caracci, though ſevere, is grand and poetic, not to meddle with the ambiguous term <i>claſſic</i>, and is admirably adapted to the fauns and ſatyrs, and other mythological beings with which he peopled it, as may be ſeen in that moft felicitous concep-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_7 #5: 'moſt'.",
+      "replacement_tagged_text": "“ However juſtly the hiſtoric art of the Bologneſe ſchool may be termed ‘ eclectic,’ the landſcape of the Caracci and Domenichino cannot be ſo conſidered, as each poſſeſſes a character of its own.—The landſcape of Annibal Caracci, though ſevere, is grand and poetic, not to meddle with the ambiguous term <i>claſſic</i>, and is admirably adapted to the fauns and ſatyrs, and other mythological beings with which he peopled it, as may be ſeen in that moſt felicitous concep-"
+    },
+    {
+      "correction_id": "constable-w2-0062",
+      "page_number": 356,
+      "block_id": "p0356-b0007",
+      "anchor_text": "“Lecture 2nd, June 2nd. Eſtabliſhment of Landſcape—The Bologneſe School. By this School Landſcape was firſtm ade a ſeparate Claſs of Art—The Sixteenth and Seventeenth Centuries—The Caracci—Domenichino—Albano—Mola—Landſcape ſoon after perfected in Rome—The Pouſſins—Claude Lorraine—Bourdon—Salvator Roſa—The ‘Bamboc-",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.356: line wrap 'firſt' / 'made'.",
+      "replacement_tagged_text": "“Lecture 2nd, June 2nd. Eſtabliſhment of Landſcape—The Bologneſe School. By this School Landſcape was firſt made a ſeparate Claſs of Art—The Sixteenth and Seventeenth Centuries—The Caracci—Domenichino—Albano—Mola—Landſcape ſoon after perfected in Rome—The Pouſſins—Claude Lorraine—Bourdon—Salvator Roſa—The ‘Bamboc-"
+    },
+    {
+      "correction_id": "constable-w2-0063",
+      "page_number": 362,
+      "block_id": "p0362-b0007",
+      "anchor_text": "“ Claude, though one of the moft iſolated of all painters, was ſtill legitimately connected with the chain of art. Elſheimer and Paul Bril opened the way to him, coming after the Caracci, with a ſofter and richer ſtyle than theirs.—Could the hiſtories of all the fine arts be compared, we ſhould find in them many ſtriking analogies. Corelli was to Handel what Elſheimer and Paul Bril were to Claude. Claude (as he is) could not have exiſted without them. He was, therefore, not a <i>ſelf-taught artiſt</i>, nor did there ever exiſt a great artiſt who was ſo. A <i>ſelf-taught artiſt</i> is one taught by a very ignorant perſon.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_8 #2: 'moſt'.",
+      "replacement_tagged_text": "“ Claude, though one of the moſt iſolated of all painters, was ſtill legitimately connected with the chain of art. Elſheimer and Paul Bril opened the way to him, coming after the Caracci, with a ſofter and richer ſtyle than theirs.—Could the hiſtories of all the fine arts be compared, we ſhould find in them many ſtriking analogies. Corelli was to Handel what Elſheimer and Paul Bril were to Claude. Claude (as he is) could not have exiſted without them. He was, therefore, not a <i>ſelf-taught artiſt</i>, nor did there ever exiſt a great artiſt who was ſo. A <i>ſelf-taught artiſt</i> is one taught by a very ignorant perſon."
+    },
+    {
+      "correction_id": "constable-w2-0064",
+      "page_number": 367,
+      "block_id": "p0367-b0004",
+      "anchor_text": "ſhipper; he preferred forms of his own imagination to thoſe of nature. In his works may be ſeen the beginning of that prettineſs which ſoon afterwards in Marco Ricci, Paulo Panini, and Zuccherelli, and Vernet in landſcape, diſplayed itſelf ſo offenſively. In hiſtory, Mengs, Cipriani, Angelica Kauffman, &c. followed this emaſculated taſte, to the excluſion of all that is found in art.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.367: 'all that is ſound in art.'.",
+      "replacement_tagged_text": "ſhipper; he preferred forms of his own imagination to thoſe of nature. In his works may be ſeen the beginning of that prettineſs which ſoon afterwards in Marco Ricci, Paulo Panini, and Zuccherelli, and Vernet in landſcape, diſplayed itſelf ſo offenſively. In hiſtory, Mengs, Cipriani, Angelica Kauffman, &c. followed this emaſculated taſte, to the excluſion of all that is ſound in art."
+    },
+    {
+      "correction_id": "constable-w2-0065",
+      "page_number": 376,
+      "block_id": "p0376-b0005",
+      "anchor_text": "“ The art of painting was in all its branches in the moft degraded ſtate, not only in England but thoughout Europe, when Hogarth and Reynolds appeared, and thought and ſtudied for themſelves. Burke has ſaid that Reynolds ‘ was the firſt Engliſhman who added the praiſe of the elegant arts to the other glories of his country.’ But he forgot that Hogarth was born twenty-ſix years before Sir Joſhua, and had publiſhed his engravings of the ‘ Harlot’s Progreſs’ when Reynolds was but eleven years old ; or it may be he was influenced by the common opinion of that time which we find echoed by Walpole, that Hogarth was <i>no painter</i>. It is, however, to Reynolds that the honour of eſtabliſhing the Engliſh ſchool belongs. Hogarth had no ſchool, nor has he ever been imitated with any tolerable ſucceſs.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified moft_group_8 #3: 'moſt'.",
+      "replacement_tagged_text": "“ The art of painting was in all its branches in the moſt degraded ſtate, not only in England but thoughout Europe, when Hogarth and Reynolds appeared, and thought and ſtudied for themſelves. Burke has ſaid that Reynolds ‘ was the firſt Engliſhman who added the praiſe of the elegant arts to the other glories of his country.’ But he forgot that Hogarth was born twenty-ſix years before Sir Joſhua, and had publiſhed his engravings of the ‘ Harlot’s Progreſs’ when Reynolds was but eleven years old ; or it may be he was influenced by the common opinion of that time which we find echoed by Walpole, that Hogarth was <i>no painter</i>. It is, however, to Reynolds that the honour of eſtabliſhing the Engliſh ſchool belongs. Hogarth had no ſchool, nor has he ever been imitated with any tolerable ſucceſs.”"
+    },
+    {
+      "correction_id": "constable-w2-0066",
+      "page_number": 379,
+      "block_id": "p0379-b0004",
+      "anchor_text": "this falſe eſtimate has been ſanctioned by the extravagant epithets that have been applied to painters, as ‘the divine,’ ‘the inſpired,’ and ſo forth.<fnref>*</fnref> Yet, in reality, what are the moft ſublime productions of the pencil but ſelections of ſome of the forms of nature, and copies of a few of her evaneſcent effects ; and this is the reſult, not of inſpiration, but of long and patient ſtudy, under the direction of much good ſenſe.—It was ſaid by Sir Thomas Lawrence, that ‘we can never hope to compete with nature in the beauty and delicacy of her ſeparate forms or colours,—our only chance lies in ſelection and combination.’ Nothing can be more true,—and it may be added, that ſelection and combination are learned from nature herſelf, who conſtantly preſents us with compoſitions of her own, far more beautiful than the happieſt arranged by human ſkill. I have endeavoured to draw a line between genuine art and manneriſm, but even the greateſt painters have never been wholly untainted by manner.—Painting is a ſcience, and ſhould be purſued as an inquiry into the laws of nature. Why, then may not landſcape painting be conſidered as a branch of natural philoſophy, of which pictures are but the experiments ?”<fnref>†</fnref>",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified fu_3b (p.379): 'moſt'.",
+      "replacement_tagged_text": "this falſe eſtimate has been ſanctioned by the extravagant epithets that have been applied to painters, as ‘the divine,’ ‘the inſpired,’ and ſo forth.<fnref>*</fnref> Yet, in reality, what are the moſt ſublime productions of the pencil but ſelections of ſome of the forms of nature, and copies of a few of her evaneſcent effects ; and this is the reſult, not of inſpiration, but of long and patient ſtudy, under the direction of much good ſenſe.—It was ſaid by Sir Thomas Lawrence, that ‘we can never hope to compete with nature in the beauty and delicacy of her ſeparate forms or colours,—our only chance lies in ſelection and combination.’ Nothing can be more true,—and it may be added, that ſelection and combination are learned from nature herſelf, who conſtantly preſents us with compoſitions of her own, far more beautiful than the happieſt arranged by human ſkill. I have endeavoured to draw a line between genuine art and manneriſm, but even the greateſt painters have never been wholly untainted by manner.—Painting is a ſcience, and ſhould be purſued as an inquiry into the laws of nature. Why, then may not landſcape painting be conſidered as a branch of natural philoſophy, of which pictures are but the experiments ?”<fnref>†</fnref>"
+    },
+    {
+      "correction_id": "constable-w2-0067",
+      "page_number": 383,
+      "block_id": "p0383-b0005",
+      "anchor_text": "“The young painter, who regardleſs of preſent popularity, would leave a name behind him, muſt become the patient pupil of nature. If we refer to the lives of all who have diſtinguiſhed themſelves in art or ſcience, we ſhall find they have always been laborious. The landſcape painter muſt walk in the fields with an humble mind. No arrogant man was ever permitted to ſee nature in all her beauty. If I may be allowed to uſe a very ſolemn quotation, I would ſay moft emphatically to the ſtudent, ‘Remember now thy Creator in the days of thy youth.’ The friends of a young artiſt ſhould not look or hope for precocity. It is often diſeaſe only. Quintilian makes uſe of a beautiful ſimile in ſpeaking of precocious talent. He compares it to the forward ear of corn that turns yellow and dies before the harveſt. Precocity often leads to criticiſm,—ſharp, and ſevere as the feelings are morbid from ill health. Lord Bacon ſays, ‘when a young man becomes a critic, he will find much for his amuſement, little for his inſtruction.’ The young artiſt muſt receive with deference the advice of his elders, not haſtily queſtioning what he does not yet underſtand, otherwiſe his maturity will bear no fruit. The art of ſeeing nature is a thing almoſt as much to be acquired as the art of reading the Egyptian hieroglyphics. The Chineſe have painted for two thouſand years, and have not diſcovered that there is ſuch a thing as chiaroſcuro.<fnref>*</fnref>",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.383: 'ſay moſt'.",
+      "replacement_tagged_text": "“The young painter, who regardleſs of preſent popularity, would leave a name behind him, muſt become the patient pupil of nature. If we refer to the lives of all who have diſtinguiſhed themſelves in art or ſcience, we ſhall find they have always been laborious. The landſcape painter muſt walk in the fields with an humble mind. No arrogant man was ever permitted to ſee nature in all her beauty. If I may be allowed to uſe a very ſolemn quotation, I would ſay moſt emphatically to the ſtudent, ‘Remember now thy Creator in the days of thy youth.’ The friends of a young artiſt ſhould not look or hope for precocity. It is often diſeaſe only. Quintilian makes uſe of a beautiful ſimile in ſpeaking of precocious talent. He compares it to the forward ear of corn that turns yellow and dies before the harveſt. Precocity often leads to criticiſm,—ſharp, and ſevere as the feelings are morbid from ill health. Lord Bacon ſays, ‘when a young man becomes a critic, he will find much for his amuſement, little for his inſtruction.’ The young artiſt muſt receive with deference the advice of his elders, not haſtily queſtioning what he does not yet underſtand, otherwiſe his maturity will bear no fruit. The art of ſeeing nature is a thing almoſt as much to be acquired as the art of reading the Egyptian hieroglyphics. The Chineſe have painted for two thouſand years, and have not diſcovered that there is ſuch a thing as chiaroſcuro.<fnref>*</fnref>"
+    },
+    {
+      "correction_id": "constable-w2-0068",
+      "page_number": 384,
+      "block_id": "p0384-b0005",
+      "anchor_text": "Conſtable exhibited an outline of the principal figure in Fuſeli’s “ Lazar hou houſe,” and ſhowed that the ſwellings and depreſſions in the outline of a figure in fine action never occur exactly on the oppoſite ſides, and the ſame he ſaid would be found true of trees when healthy.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.384: duplicated 'hou' -> 'Lazar houſe'.",
+      "replacement_tagged_text": "Conſtable exhibited an outline of the principal figure in Fuſeli’s “ Lazar houſe,” and ſhowed that the ſwellings and depreſſions in the outline of a figure in fine action never occur exactly on the oppoſite ſides, and the ſame he ſaid would be found true of trees when healthy."
+    },
+    {
+      "correction_id": "constable-w2-0069",
+      "page_number": 384,
+      "block_id": "p0384-b0006",
+      "anchor_text": "He quoted from Thomſon’s “ Seaſons” the ſixteen introductory lines to the “ Winter” as a beautiful inſtance of the poet identifying his own feelings with external nature. He noticed alſo Milton’s love of landſcape, and how often in his poems the moft ſimple imagery is mingled with the moft ſublime. “ Thus he has compared the army of the Cherubim attendant on the Archangel, while conducting our firſt parents from Paradiſe, to an evening miſt.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified p.384 (2x): 'moſt'.",
+      "replacement_tagged_text": "He quoted from Thomſon’s “ Seaſons” the ſixteen introductory lines to the “ Winter” as a beautiful inſtance of the poet identifying his own feelings with external nature. He noticed alſo Milton’s love of landſcape, and how often in his poems the moſt ſimple imagery is mingled with the moſt ſublime. “ Thus he has compared the army of the Cherubim attendant on the Archangel, while conducting our firſt parents from Paradiſe, to an evening miſt."
+    },
+    {
+      "correction_id": "constable-w2-0070",
+      "page_number": 101,
+      "block_id": "p0101-b0007",
+      "anchor_text": "ALTHOUGH my acquaintance with Conſtable began about this time, I have little to tell of the next two years of his life but that which the catalogues of the Exhibitions furniſh. I remember him in 1817, living in a ſmall houſe, No. 1, Keppel Street, Ruſſell Square; and that his firſt child, a fine boy, to whom his own name had been given, might be ſeen almoſt as often in his arms as in thoſe of his nurſe, or even his mother. His fondneſs for children exceeded, indeed, that of any man I ever knew.",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Fix p0101-b0007 VLM y0=3 bbox glitch (fu_4 p.101 confirms it sits below synopsis y~590).",
+      "replacement_bbox": [
+        7,
+        600,
+        845,
+        868
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0071",
+      "page_number": 104,
+      "block_id": "p0104-b0007",
+      "anchor_text": "* Mr. Fiſher had been inſtalled Archdeacon of Berkſhire, in the latter part of 1817.",
+      "op": "set_note_label",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified app_0085_0104_0137.jpg: footnote marker is '*', not '1'.",
+      "replacement_note_label": "*"
+    },
+    {
+      "correction_id": "constable-w2-0072",
+      "page_number": 116,
+      "block_id": "p0116-b0004",
+      "anchor_text": "* * * I am moſt anxious to get into my London painting-room, for I do not conſider myſelf at work unleſs I am before a ſix-foot canvaſs. I have done a good deal of ſkying, for I am determined to conquer all difficulties, and that among the reſt. And now talking of ſkies, it is amuſing to us to ſee how admirably you fight my battles; you certainly take the beſt poſſible ground for getting your friend out of a ſcrape (the example of the old maſters). That landſcape painter who does not make his ſkies a very material part of his compoſition, neglects to avail himſelf of one of his greateſt aids. Sir Joſhua Reynolds, ſpeaking of the landſcapes of Titian, of Salvator, and of Claude, ſays: ‘Even their <i>ſkies</i> ſeem to ſympathize with their ſubjects.’ I have often been adviſed to conſider my ſky as ‘<i>a white ſheet thrown behind the objects.</i>’ Certainly, if the ſky is obtruſive, as mine are, it is bad; but if it is evaded, as mine are not, it is worſe; it muſt and always ſhall with me make an effectual part of the compoſition. It will be difficult to name a claſs of landſcape in which the ſky is not the key note, the ſtandard of ſcale, and the chief organ of ſentiment. You may conceive, then, what a ‘white ſheet’ would do for me, impreſſed as I am with theſe notions, and they cannot be erroneous. The ſky is the ſource of light in nature, and governs every thing; even our common obſervations on the weather of every day are altogether ſuggeſted by it. The difficulty of ſkies in painting is very great, both as to compoſition and execution; becauſe, with all their brilliancy, they ought not to come forward, or, indeed, be hardly thought of any more than extreme diſtances are; but this does not apply to phenomena or accidental effects of ſky, becauſe they always attract particularly. I may ſay all this to you, though <i>you</i> do not want to be told that I know very well what I am about, and that my ſkies have not been neglected, though they have often failed in execution, no doubt, from an over-anxiety about",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified seams_pack_2.jpg (p.115->116): '* * * I am moſt anxious' sits flush left continuing salutation.",
+      "replacement_continues_from_prev": true
+    },
+    {
+      "correction_id": "constable-w2-0073",
+      "page_number": 137,
+      "block_id": "p0137-b0006",
+      "anchor_text": "Conſtable told me of Sir William Curtis, that during an illneſs he had a fine picture by Gainſborough hung in his chamber, that he might ſee it through the opening of his bed curtains.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified app_0085_0104_0137.jpg: add printed leading '*' and note_label='*' linking nature.*.",
+      "replacement_tagged_text": "* Conſtable told me of Sir William Curtis, that during an illneſs he had a fine picture by Gainſborough hung in his chamber, that he might ſee it through the opening of his bed curtains.",
+      "replacement_note_label": "*"
+    },
+    {
+      "correction_id": "constable-w2-0074",
+      "page_number": 236,
+      "block_id": "p0236-b0007",
+      "anchor_text": "“ Thomas, the ſecond Lord Lyttelton had great parts and ambition. He had all his father’s foibles, but without his ſound principles of religion and morality; for want of which he fell into great enormities and vices. His pleaſures were reſtrained by no ties of relationſhip, friendſhip, or decency. He was a great lover of gaming; in his younger years he was unſucceſsful, but he afterwards became more artful, and at his death he was ſuppoſed to have acquired thirty thouſand pounds by play. His conſtitution was feeble, and by his vices ſo enervated, that he died an old man at the age of thirty-five. He was like his father a believer in ghoſts, and many ſtories are told, with conſiderable confidence, which have relation to his death. About three days before he died, a female figure with a bird on her hand appeared to him, as he imagined, and told him he ſhould die in three days. The day of this ſuppoſed appearance he went to the Houſe of Lords, and ſpoke with great earneſtneſs on ſome buſineſs",
+      "op": "set_note_label",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified app_0236_0276_0334.jpg: link footnote fn-p0236-1 to ghoſt.* via note_label='*' (1845 compositor omitted '*' in ink before quote).",
+      "replacement_note_label": "*"
+    },
+    {
+      "correction_id": "constable-w2-0075",
+      "page_number": 276,
+      "block_id": "p0276-b0009",
+      "anchor_text": "Mr. George Conſtable’s ſon.",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Fix swapped bbox coordinates [504,182,896,916] on p0276-b0009.",
+      "replacement_bbox": [
+        182,
+        900,
+        480,
+        918
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0076",
+      "page_number": 340,
+      "block_id": "p0340-b0006",
+      "anchor_text": "* The reader will remember Mrs. Fiſher’s remark on the arrival of the “White Horſe” at Saliſbury, that ſhe carried her eye from the picture to the garden, and obſerved “the ſame ſort of look in both;” and Lady Morley’s exclamation on ſeeing the view of Englefield Houſe, “How freſh, how dewy, how exhilarating!” It was for thoſe who feel and judge in this way Conſtable painted; but connoiſſeurs, and even artiſts, are not always ſuch judges.",
+      "op": "set_note_label",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified fu_3b: p.340 has only callout face.† and footnote *; assign note_label='†' to link while keeping printed '* The reader...' verbatim.",
+      "replacement_note_label": "†"
+    },
+    {
+      "correction_id": "constable-w2-0077",
+      "page_number": 355,
+      "block_id": "p0355-b0005",
+      "anchor_text": "The great merit of Wouvermans only makes it the more important that the wide departure from nature in his highly wrought works ſhould be pointed out. No perfection of execution can atone for inky foregrounds, ſlaty trees and diſtances, and leaden ſkies; but it may well be doubted whether that execution ſhould be called perfect which reduces every object to a Lilliputian ſcale. They are exactly ſuch painters as Wouvermans, ſo near excellence in the minutiæ of a picture, and at the ſame time ſo falſe in the whole together, of whom Conſtable has well ſaid, “had they never exiſted, painting would always have been eaſily underſtood.”",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified app_0340_0355_0373.jpg: add printed '*' prefix and note_label='*' linking Wouvermans,*.",
+      "replacement_tagged_text": "* The great merit of Wouvermans only makes it the more important that the wide departure from nature in his highly wrought works ſhould be pointed out. No perfection of execution can atone for inky foregrounds, ſlaty trees and diſtances, and leaden ſkies; but it may well be doubted whether that execution ſhould be called perfect which reduces every object to a Lilliputian ſcale. They are exactly ſuch painters as Wouvermans, ſo near excellence in the minutiæ of a picture, and at the ſame time ſo falſe in the whole together, of whom Conſtable has well ſaid, “had they never exiſted, painting would always have been eaſily underſtood.”",
+      "replacement_note_label": "*"
+    },
+    {
+      "correction_id": "constable-w2-0078",
+      "page_number": 355,
+      "block_id": "p0355-b0006",
+      "anchor_text": "There is a claſs of the Dutch painters of familiar life, men of much talent, ingenuity, and patience, at the head of which Gerard Dow may be placed, whoſe works call forth the wonder of ignorance rather than the admiration of taſte, though from their ſcarcity they often command higher prices than the pictures of Jan Steen, Oſtade, Terburgh, Metzu, De Hooghe, and Nicholas Maas, the great maſters of familiar life of the Dutch ſchool, and in ſome of whoſe beſt works is perhaps to be found the moft perfect art the world ever ſaw.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified app_0340_0355_0373.jpg & moft_group_8 #1: paragraph 2 of '*' footnote is indented new paragraph (cfp=False) + 'moſt'.",
+      "replacement_tagged_text": "There is a claſs of the Dutch painters of familiar life, men of much talent, ingenuity, and patience, at the head of which Gerard Dow may be placed, whoſe works call forth the wonder of ignorance rather than the admiration of taſte, though from their ſcarcity they often command higher prices than the pictures of Jan Steen, Oſtade, Terburgh, Metzu, De Hooghe, and Nicholas Maas, the great maſters of familiar life of the Dutch ſchool, and in ſome of whoſe beſt works is perhaps to be found the moſt perfect art the world ever ſaw.",
+      "replacement_continues_from_prev": false
+    },
+    {
+      "correction_id": "constable-w2-0079",
+      "page_number": 373,
+      "block_id": "p0373-b0007",
+      "anchor_text": "I am glad to be able, in ſupport of theſe concluſions, to quote ſo high an authority as that of my friend Mr. George Field, whoſe valuable works on the philoſophy of colour are known to moſt artiſts, and ſhould be to all. In his “Chromatography” Mr. Field ſays, “Colour, and what in painting is called tranſparency, belong principally to ſhade; and the judgment of great authorities by which they have been attached to light as its properties merely, has led to error in an art to which colour is pre-eminently appropriate; hence the painter has conſidered colour in his practice as belonging to light only, and hence many have employed a uniform ſhade tint, regarding ſhadows only as darkneſs, blackneſs, or the mere abſence of light, when in truth ſhadows are infinitely varied by colour.”",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified app_0340_0355_0373.jpg: p.373 footnote para 2 is indented new paragraph inside p.371 '*' footnote.",
+      "replacement_continues_from_prev": false
+    },
+    {
+      "correction_id": "constable-w2-0080",
+      "page_number": 384,
+      "block_id": "p0384-b0007",
+      "anchor_text": "‘ The Archangel ſtood, and from the other hill\nTo their fix’d ſtation, all in bright array",
+      "op": "set_alignment",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified seams_pack_6.jpg: uniform block-verse indent across pp.384-385.",
+      "replacement_alignment": "indented"
+    },
+    {
+      "correction_id": "constable-w2-0081",
+      "page_number": 385,
+      "block_id": "p0385-b0004",
+      "anchor_text": "The Cherubim deſcended; on the ground,\nGliding meteorous, as evening miſt\nRiſ’n from a river o’er the mariſh glides,\nAnd gathers ground faſt at the lab’rer’s heel,\nHomeward returning.’",
+      "op": "set_alignment",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Pixel-verified seams_pack_6.jpg: uniform block-verse indent across pp.384-385.",
+      "replacement_alignment": "indented"
+    },
+    {
+      "correction_id": "constable-w2-0082",
+      "page_number": 49,
+      "block_id": "p0049-b0004",
+      "anchor_text": "intentioned. It is addreſſed to “J. C. aged thirty-five,” which marks it as belonging to this period. “Dear John, I am ſorry to ſee too viſible traits in your whole perſon of an inward anxiety which irritates your nervous ſyſtem, deranges the digeſtion, and undermines the health. But health alone, that invaluable poſſeſſion, is not the ſole thing impaired; the mental powers are liable to participate in the depreſſion of the animal ſyſtem. It is not in the power of even your neareſt friend to ſee into the ſecret cauſes of the operations of the mind; but a tolerable opinion may be formed of what paſſes within the thoughts of another perſon by certain external traits. The concluſion to be drawn from theſe is, that your indiſpoſition ariſes from more than one cauſe, though one has of late been predominant, and has become the main trouble which abſorbs the minor ones, and reſolves all the ſubordinate cares into one overwhelming ſolicitude, and this is a deep concern of the heart and affections.” I will ſpare the reader any more of this letter, which compriſes four pages of the uſual advice as to the beſt means of combating a hopeleſs paſſion, which is generally thrown away on ſimilar occaſions; one page being a quotation from “an able Divine.” Encloſed in the letter I found a printed paper entitled: “A Cure for Love. Take half a grain of ſenſe, half a grain of prudence, &c. &c.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Split Leslie framing (s1/s3) from mentor letter 'Dear John' (s2).",
+      "split_blocks": [
+        {
+          "block_id": "p0049-b0004-s1",
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "tagged_text": "intentioned. It is addreſſed to “J. C. aged thirty-five,” which marks it as belonging to this period."
+        },
+        {
+          "block_id": "p0049-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "“Dear John, I am ſorry to ſee too viſible traits in your whole perſon of an inward anxiety which irritates your nervous ſyſtem, deranges the digeſtion, and undermines the health. But health alone, that invaluable poſſeſſion, is not the ſole thing impaired; the mental powers are liable to participate in the depreſſion of the animal ſyſtem. It is not in the power of even your neareſt friend to ſee into the ſecret cauſes of the operations of the mind; but a tolerable opinion may be formed of what paſſes within the thoughts of another perſon by certain external traits. The concluſion to be drawn from theſe is, that your indiſpoſition ariſes from more than one cauſe, though one has of late been predominant, and has become the main trouble which abſorbs the minor ones, and reſolves all the ſubordinate cares into one overwhelming ſolicitude, and this is a deep concern of the heart and affections.”"
+        },
+        {
+          "block_id": "p0049-b0004-s3",
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "I will ſpare the reader any more of this letter, which compriſes four pages of the uſual advice as to the beſt means of combating a hopeleſs paſſion, which is generally thrown away on ſimilar occaſions; one page being a quotation from “an able Divine.” Encloſed in the letter I found a printed paper entitled: “A Cure for Love. Take half a grain of ſenſe, half a grain of prudence, &c. &c.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0083",
+      "page_number": 53,
+      "block_id": "p0053-b0005",
+      "anchor_text": "Conſtable, however, abated not “ a jot of heart or hope.” “ Be aſſured,” he wrote to her, “ we have only to conſider our union as an event that muſt happen, and we ſhall yet be happy.” To this ſhe replied, “ You grieve and ſurpriſe me by continuing ſo ſanguine on a ſubject altogether hopeleſs. I cannot endure that you ſhould harbour expectations that muſt terminate in diſappointment. I never can conſent to act in oppoſition to the wiſhes of my father; how then can I continue a correſpondence wholly diſapproved of by him? He tells me that I am conſulting your happineſs as well as my own by putting an end to it. Let me then entreat that you will ceaſe to think of me. Forget that you have ever known me, and I will willingly reſign all pretenſions to your regard, or even acquaintance, to facilitate the tranquillity and peace of mind which is ſo eſſential to your ſucceſs in a profeſſion, which will ever be in itſelf a ſource of continued delight. You muſt be certain that you cannot write without increaſing feelings that muſt be entirely ſuppreſſed. You will, therefore, I am ſure, ſee the impropriety of ſending me any more letters. I congratulate you on your change of reſidence. It is, I think, a very deſirable ſituation. Farewell, my dear Sir, and ever believe me your ſincere and conſtant well-wiſher, M. E. B. Spring Grove, Dec. 1811.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate full Dec 1811 Maria Bicknell letter from Leslie bridge.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0053-b0005-s1",
+          "tagged_text": "Conſtable, however, abated not “ a jot of heart or hope.” “ Be aſſured,” he wrote to her, “ we have only to conſider our union as an event that muſt happen, and we ſhall yet be happy.” To this ſhe replied,"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0053-b0005-s2",
+          "tagged_text": "“ You grieve and ſurpriſe me by continuing ſo ſanguine on a ſubject altogether hopeleſs. I cannot endure that you ſhould harbour expectations that muſt terminate in diſappointment. I never can conſent to act in oppoſition to the wiſhes of my father; how then can I continue a correſpondence wholly diſapproved of by him? He tells me that I am conſulting your happineſs as well as my own by putting an end to it. Let me then entreat that you will ceaſe to think of me. Forget that you have ever known me, and I will willingly reſign all pretenſions to your regard, or even acquaintance, to facilitate the tranquillity and peace of mind which is ſo eſſential to your ſucceſs in a profeſſion, which will ever be in itſelf a ſource of continued delight. You muſt be certain that you cannot write without increaſing feelings that muſt be entirely ſuppreſſed. You will, therefore, I am ſure, ſee the impropriety of ſending me any more letters. I congratulate you on your change of reſidence. It is, I think, a very deſirable ſituation. Farewell, my dear Sir, and ever believe me your ſincere and conſtant well-wiſher, M. E. B. Spring Grove, Dec. 1811.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0084",
+      "page_number": 64,
+      "block_id": "p0064-b0005",
+      "anchor_text": "Conſtable had preſented to his friend Fiſher a ſmall landſcape, of which that gentleman writes in a letter, dated “Nov. 13, 1812. Your painting has been much criticiſed; diſliked by <i>bad</i> judges, gaped at by <i>no</i> judges, and admired by good ones. Among theſe, Coxe the hiſtorian, who has ſeen much, was particularly pleaſed with it. It put him in mind, he ſaid, ‘of the good old Dutch foreſt painting ſchool.’ He looks at it whenever he comes into my room, which is moſt days. What it wants, he ſays, is, that ‘what is <i>depth</i> near, ſhould not be <i>gloom</i> at a diſtance.’ By the words far and near, I mean as the ſpectator recedes from or approaches the picture. This is, I think, a juſt obſervation. I am now looking at it. It is moſt pleaſing when you are directed to look at it; but you muſt be <i>taken</i> to it. It does not <i>ſolicit attention</i>; and this I think true of all your pictures, and the real cauſe of your want of popularity. I have heard it remarked of Rubens, that one of his pictures <i>illuminates</i> a room. It gives a cheerfulneſs to everything about it. It pleaſes before you examine it, or even know the ſubject. How he obtained this, or how it is to be obtained—hic labor, hoc opus eſt. Don’t laugh at my feeble criticiſms, Conſtable; I mean your ſervice, and all men are allowed to talk <i>good-natured</i> nonſenſe. You ſhall have ſomething to put you in mind of the great Eſcurial<fnref>*</fnref> at Lord Radnor’s. I have to thank you for the ability to view that work as it ought to",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie intro from Fisher's Nov 13, 1812 letter.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0064-b0005-s1",
+          "tagged_text": "Conſtable had preſented to his friend Fiſher a ſmall landſcape, of which that gentleman writes in a letter, dated"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0064-b0005-s2",
+          "tagged_text": "“Nov. 13, 1812. Your painting has been much criticiſed; diſliked by <i>bad</i> judges, gaped at by <i>no</i> judges, and admired by good ones. Among theſe, Coxe the hiſtorian, who has ſeen much, was particularly pleaſed with it. It put him in mind, he ſaid, ‘of the good old Dutch foreſt painting ſchool.’ He looks at it whenever he comes into my room, which is moſt days. What it wants, he ſays, is, that ‘what is <i>depth</i> near, ſhould not be <i>gloom</i> at a diſtance.’ By the words far and near, I mean as the ſpectator recedes from or approaches the picture. This is, I think, a juſt obſervation. I am now looking at it. It is moſt pleaſing when you are directed to look at it; but you muſt be <i>taken</i> to it. It does not <i>ſolicit attention</i>; and this I think true of all your pictures, and the real cauſe of your want of popularity. I have heard it remarked of Rubens, that one of his pictures <i>illuminates</i> a room. It gives a cheerfulneſs to everything about it. It pleaſes before you examine it, or even know the ſubject. How he obtained this, or how it is to be obtained—hic labor, hoc opus eſt. Don’t laugh at my feeble criticiſms, Conſtable; I mean your ſervice, and all men are allowed to talk <i>good-natured</i> nonſenſe. You ſhall have ſomething to put you in mind of the great Eſcurial<fnref>*</fnref> at Lord Radnor’s. I have to thank you for the ability to view that work as it ought to"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0085",
+      "page_number": 74,
+      "block_id": "p0074-b0005",
+      "anchor_text": "Gallery to Mr. Allnutt, and a larger one of a “Lock” to Mr. James Carpenter. The laſt is mentioned in the following note to Mr. Watts :—“63, Charlotte Street, April 12th, 1814. My dear Uncle, I received your kind note this morning. Accept my beſt thanks for the excellent advice it contained, and which, I am well aware, I ſtand much in need of. I am willing to allow that I poſſeſs more than a uſual ſhare of the failings incident to the ſpecies; as an artiſt, I know I have many great deficiencies, and that I have not yet, in a ſingle inſtance, realized my ideas of art. Your kind ſolicitude reſpecting my picture of the Lock is highly gratifying to me; but it may now ceaſe, as the picture has become the property of Mr. Carpenter, who purchaſed it this morning. He is a ſtranger to me, and bought it becauſe he liked it. You ſay, truly, that my mind is not at eaſe. Perhaps there may be ſomething conſtitutional; but it is certainly much increaſed, ſince I have had the misfortune to involve the happineſs of the moſt amiable being on the face of the earth in my own fate. The excellent lady to whom I allude continues faithful to me in my adverſity; and that too amidſt a ſcene of perſecution and unkindneſs, which has continued many years; therefore I may yet be happy; and believe me, my dear uncle, the great kindneſs which you have always ſhewn me at your table, and elſewhere, as a friend and relation, has not a little contributed to ſupport my mind through much trouble, which I believe has been increaſed by an extraordinary ſuſceptibility of feeling.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Extract swallowed April 12, 1814 Constable -> Watts letter from narrative.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "block_id": "p0074-b0005-s1",
+          "tagged_text": "Gallery to Mr. Allnutt, and a larger one of a “Lock” to Mr. James Carpenter. The laſt is mentioned in the following note to Mr. Watts :—"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0074-b0005-s2",
+          "tagged_text": "“63, Charlotte Street, April 12th, 1814. My dear Uncle, I received your kind note this morning. Accept my beſt thanks for the excellent advice it contained, and which, I am well aware, I ſtand much in need of. I am willing to allow that I poſſeſs more than a uſual ſhare of the failings incident to the ſpecies; as an artiſt, I know I have many great deficiencies, and that I have not yet, in a ſingle inſtance, realized my ideas of art. Your kind ſolicitude reſpecting my picture of the Lock is highly gratifying to me; but it may now ceaſe, as the picture has become the property of Mr. Carpenter, who purchaſed it this morning. He is a ſtranger to me, and bought it becauſe he liked it. You ſay, truly, that my mind is not at eaſe. Perhaps there may be ſomething conſtitutional; but it is certainly much increaſed, ſince I have had the misfortune to involve the happineſs of the moſt amiable being on the face of the earth in my own fate. The excellent lady to whom I allude continues faithful to me in my adverſity; and that too amidſt a ſcene of perſecution and unkindneſs, which has continued many years; therefore I may yet be happy; and believe me, my dear uncle, the great kindneſs which you have always ſhewn me at your table, and elſewhere, as a friend and relation, has not a little contributed to ſupport my mind through much trouble, which I believe has been increaſed by an extraordinary ſuſceptibility of feeling.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0086",
+      "page_number": 104,
+      "block_id": "p0104-b0004",
+      "anchor_text": "Stour,” afterwards called, from a white horſe in a barge near the foreground, “Conſtable’s White Horſe.” This fine landſcape, which was too large to remain unnoticed, attracted more attention than anything he had before exhibited. It is the one mentioned by him in the following letter to Archdeacon Fiſher,<fnref>*</fnref> dated July 17th. I ſhould like of all things to make you a viſit in the autumn, though I cannot allow myſelf to be ſanguine; yet it is cheering to think about it; ſuch a viſit would have many charms for me. Your ſociety, the cathedral, the walks, and thoſe mines of art, Longford and Wilton, to which you could procure me admiſſion to make ſome ſtudies.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Extract swallowed July 17, 1819 Constable -> Fisher letter.",
+      "split_blocks": [
+        {
+          "block_id": "p0104-b0004-s1",
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "tagged_text": "Stour,” afterwards called, from a white horſe in a barge near the foreground, “Conſtable’s White Horſe.” This fine landſcape, which was too large to remain unnoticed, attracted more attention than anything he had before exhibited. It is the one mentioned by him in the following letter to Archdeacon Fiſher,<fnref>*</fnref> dated"
+        },
+        {
+          "block_id": "p0104-b0004-s2",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "July 17th. I ſhould like of all things to make you a viſit in the autumn, though I cannot allow myſelf to be ſanguine; yet it is cheering to think about it; ſuch a viſit would have many charms for me. Your ſociety, the cathedral, the walks, and thoſe mines of art, Longford and Wilton, to which you could procure me admiſſion to make ſome ſtudies.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0087",
+      "page_number": 106,
+      "block_id": "p0106-b0004",
+      "anchor_text": "will be ſeen in a letter dated “ April 19th, 1820. My dear Conſtable. I am under obligations to an architect here, who has retired from buſineſs. I want to make him a preſent of ſomething near 20<i>l</i>. I would rather give him one of your pictures, if I thought he would appreciate it. See what you can do for me. * * * Do not part with your London and Weſtminſter view without apprizing me; as I rather think I ſhall like to have it, in caſe I am ſtrong enough in purſe. At any rate, <i>I</i> can do you no harm by ſaying <i>no</i>, if I cannot purchaſe. I am infinitely obliged by your purchaſe of the Claude. You can ſend it me down with the picture. You did right in ſending the ſea-coaſt windmill to the exhibition. Pray come as ſoon as you can, and ſtay as long as you can.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Extract swallowed April 19, 1820 Fisher -> Constable letter (incl. 'andhis'/? no 'ftrong' already 'ſtrong'!).",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "block_id": "p0106-b0004-s1",
+          "tagged_text": "will be ſeen in a letter dated"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0106-b0004-s2",
+          "tagged_text": "“ April 19th, 1820. My dear Conſtable. I am under obligations to an architect here, who has retired from buſineſs. I want to make him a preſent of ſomething near 20<i>l</i>. I would rather give him one of your pictures, if I thought he would appreciate it. See what you can do for me. * * * Do not part with your London and Weſtminſter view without apprizing me; as I rather think I ſhall like to have it, in caſe I am ſtrong enough in purſe. At any rate, <i>I</i> can do you no harm by ſaying <i>no</i>, if I cannot purchaſe. I am infinitely obliged by your purchaſe of the Claude. You can ſend it me down with the picture. You did right in ſending the ſea-coaſt windmill to the exhibition. Pray come as ſoon as you can, and ſtay as long as you can.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0088",
+      "page_number": 109,
+      "block_id": "p0109-b0006",
+      "anchor_text": "Conſtable, in his reply to this letter, after condoling with Mr. and Mrs. Fiſher on the melancholy news with which it commenced, ſays, of another large work he was engaged on, “ My picture is getting on, and the frame will be here in three weeks or a fortnight. Believe me, my dear Fiſher, I ſhould almoſt faint by the way when I am ſtanding before my large canvaſſes, were I not cheered and encouraged by your friendſhip and approbation. I now fear (for my family’s ſake) I ſhall never make a popular artiſt, <i>a gentlemen and ladies’ painter</i>. But I am ſpared making a fool of myſelf, and your hand ſtretched forth, teaches me to value what",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie bridge from Constable's March 1821 reply to Fisher.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0109-b0006-s1",
+          "tagged_text": "Conſtable, in his reply to this letter, after condoling with Mr. and Mrs. Fiſher on the melancholy news with which it commenced, ſays, of another large work he was engaged on,"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0109-b0006-s2",
+          "tagged_text": "“ My picture is getting on, and the frame will be here in three weeks or a fortnight. Believe me, my dear Fiſher, I ſhould almoſt faint by the way when I am ſtanding before my large canvaſſes, were I not cheered and encouraged by your friendſhip and approbation. I now fear (for my family’s ſake) I ſhall never make a popular artiſt, <i>a gentlemen and ladies’ painter</i>. But I am ſpared making a fool of myſelf, and your hand ſtretched forth, teaches me to value what"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0089",
+      "page_number": 171,
+      "block_id": "p0171-b0004",
+      "anchor_text": "The following is part of Mr. Fiſher’s reply to this letter. “ I am pleaſed to find they are engraving your pictures, becauſe it will tend to ſpread your fame : but I am almoſt timid about the reſult. There is, in your pictures, too much evaneſcent effect, and general tone, to be expreſſed by black and white. Your charm is colour, and the cool tint of Engliſh daylight. The burr of mezzotint will never touch that.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie intro from Fisher's reply on p.171.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0171-b0004-s1",
+          "tagged_text": "The following is part of Mr. Fiſher’s reply to this letter."
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0171-b0004-s2",
+          "tagged_text": "“ I am pleaſed to find they are engraving your pictures, becauſe it will tend to ſpread your fame : but I am almoſt timid about the reſult. There is, in your pictures, too much evaneſcent effect, and general tone, to be expreſſed by black and white. Your charm is colour, and the cool tint of Engliſh daylight. The burr of mezzotint will never touch that.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0090",
+      "page_number": 175,
+      "block_id": "p0175-b0007",
+      "anchor_text": "Conſtable’s anſwer to this letter is miſſing, but its tenor may, in part, be ſeen by Mr. Fiſher’s reply. “ Bath, April",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie intro from Fisher's April 10, 1825 letter split across p.175-176.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0175-b0007-s1",
+          "tagged_text": "Conſtable’s anſwer to this letter is miſſing, but its tenor may, in part, be ſeen by Mr. Fiſher’s reply."
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0175-b0007-s2",
+          "tagged_text": "“ Bath, April"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0091",
+      "page_number": 180,
+      "block_id": "p0180-b0004",
+      "anchor_text": "“ Oſmington, Weymouth, Auguſt 12th,” and containing, only a pen ſketch of an hour glaſs with wings. That Conſtable was at this time in a ſtate of extreme anxiety on account of his eldeſt ſon, who was very ill, will be ſeen by Mr. Fiſher’s next letter, dated, “ Oſmington, Auguſt 24th,” in which he ſays, “ It ſtruck me after I had diſpatched my blank memorandum, that the illneſs of yourſelf, or ſome of your family, was the cauſe of your non-appearance here. Your letter with its uncomfortable details has juſt reached me. If you can get the conſent of the mother, bring your poor boy down here directly; or ſend him to my houſe at Saliſbury and we will meet him there. He ſhall have the beſt advice the country affords, with ſea air, ſea bathing, and good food. You muſt exonerate me from any reſponſibility if any thing happens: and if he does well we will ſee what can be done for him in the way of education. This will relieve the mind and ſpirits of your wife, who is not ſtrong, and will give you more leiſure for your eaſel. * * * Bring your boy down yourſelf by eaſy ſtages, or if you prefer it, bring one of your healthy boys and leave him here to take his chance. As for money matters do not make yourſelf uneaſy. Write for any thing you want, and ſend me any picture, in pledge, you think proper. Your family or yourſelf ſhall have the <i>difference</i> whenever it is called for. Whatever you do, Conſtable, get rid of anxiety. It hurts the ſtomach more than arſenic. It generates only freſh cauſe for anxiety by producing inaction and loſs of time. I have heard it ſaid of generals who have failed, that they would have been good officers if they had not haraſſed themſelves by looking too narrowly into <i>details</i>. Does the cap fit? It does <i>me</i>. * * * I would have come to Hampſtead had I been able. I could ſooner do it now and at this diſtance, and <i>will</i> come if it will do you any good.",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Fisher's August 24, 1825 letter opening from Leslie's Aug 12 narrative.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "block_id": "p0180-b0004-s1",
+          "tagged_text": "“ Oſmington, Weymouth, Auguſt 12th,” and containing, only a pen ſketch of an hour glaſs with wings. That Conſtable was at this time in a ſtate of extreme anxiety on account of his eldeſt ſon, who was very ill, will be ſeen by Mr. Fiſher’s next letter, dated, “ Oſmington, Auguſt 24th,” in which he ſays,"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0180-b0004-s2",
+          "tagged_text": "“ It ſtruck me after I had diſpatched my blank memorandum, that the illneſs of yourſelf, or ſome of your family, was the cauſe of your non-appearance here. Your letter with its uncomfortable details has juſt reached me. If you can get the conſent of the mother, bring your poor boy down here directly; or ſend him to my houſe at Saliſbury and we will meet him there. He ſhall have the beſt advice the country affords, with ſea air, ſea bathing, and good food. You muſt exonerate me from any reſponſibility if any thing happens: and if he does well we will ſee what can be done for him in the way of education. This will relieve the mind and ſpirits of your wife, who is not ſtrong, and will give you more leiſure for your eaſel. * * * Bring your boy down yourſelf by eaſy ſtages, or if you prefer it, bring one of your healthy boys and leave him here to take his chance. As for money matters do not make yourſelf uneaſy. Write for any thing you want, and ſend me any picture, in pledge, you think proper. Your family or yourſelf ſhall have the <i>difference</i> whenever it is called for. Whatever you do, Conſtable, get rid of anxiety. It hurts the ſtomach more than arſenic. It generates only freſh cauſe for anxiety by producing inaction and loſs of time. I have heard it ſaid of generals who have failed, that they would have been good officers if they had not haraſſed themſelves by looking too narrowly into <i>details</i>. Does the cap fit? It does <i>me</i>. * * * I would have come to Hampſtead had I been able. I could ſooner do it now and at this diſtance, and <i>will</i> come if it will do you any good."
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0092",
+      "page_number": 203,
+      "block_id": "p0203-b0008",
+      "anchor_text": "The following note to Mr. Samuel Lane muſt have been written at this time. “My dear Lane, I am glad to hear of your return. I hope we ſhall meet ſoon. My poor wife is ſtill very ill at Putney, and when I can get her home I know not. We talk of Brighton, but we only talk of it. She can’t make ſuch a journey. I am glad to remain quiet at my work, as I want to rid my mind of ſome troubleſome jobs. I am juſt returned from Suffolk, where I was again called to ſee my brother, but I left him ſo",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie intro (s1) from Samuel Lane 1828 letter (s2) so p0204-b0004 is typed body.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0203-b0008-s1",
+          "tagged_text": "The following note to Mr. Samuel Lane muſt have been written at this time."
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0203-b0008-s2",
+          "tagged_text": "“My dear Lane, I am glad to hear of your return. I hope we ſhall meet ſoon. My poor wife is ſtill very ill at Putney, and when I can get her home I know not. We talk of Brighton, but we only talk of it. She can’t make ſuch a journey. I am glad to remain quiet at my work, as I want to rid my mind of ſome troubleſome jobs. I am juſt returned from Suffolk, where I was again called to ſee my brother, but I left him ſo"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0093",
+      "page_number": 206,
+      "block_id": "p0206-b0006",
+      "anchor_text": "The letter, to which the following is a reply, is miſſing. It, no doubt, contained a deſponding account of the ſtate of Mrs. Conſtable’s health. “ Cloſe, Saliſbury, October 4th. My dear Conſtable, Your ſad letter has juſt reached me, and I grieve to ſay, at a time when I fear I cannot move. I am expecting to be called into reſidence at this place, when I muſt be a fixture until January. But if this be not the caſe, and I can get my liberty, I will come and ſee you ſoon. I fear your friendſhip makes you over value the uſe I can be of to you ; but what I can give, you ſhall have. * * * I began this letter",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Fix phantom_letter_unit letter-0162: separate Leslie intro (s1) from Fisher's Oct 4, 1828 letter (s2).",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0206-b0006-s1",
+          "tagged_text": "The letter, to which the following is a reply, is miſſing. It, no doubt, contained a deſponding account of the ſtate of Mrs. Conſtable’s health."
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0206-b0006-s2",
+          "tagged_text": "“ Cloſe, Saliſbury, October 4th. My dear Conſtable, Your ſad letter has juſt reached me, and I grieve to ſay, at a time when I fear I cannot move. I am expecting to be called into reſidence at this place, when I muſt be a fixture until January. But if this be not the caſe, and I can get my liberty, I will come and ſee you ſoon. I fear your friendſhip makes you over value the uſe I can be of to you ; but what I can give, you ſhall have. * * * I began this letter"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0094",
+      "page_number": 213,
+      "block_id": "p0213-b0004",
+      "anchor_text": "upon his election as an act of juſtice rather than favour. What occurred at this viſit, as well as ſome ill-natured paragraphs in the newſpapers, will explain a paſſage marked by italics in a note to me, dated “ Hampſtead, April 5th. Since I ſaw you I have been ſhut up here. I have forwarded my picture of Hadleigh Caſtle, which I ſhall ſend to Charlotte Street to-morrow morning. Can you oblige me with a call to tell me whether I ought to ſend it to the Exhibition ? I am grievouſly nervous about it, as <i>I am ſtill ſmarting under my election.</i> I have little enough either of prudence or ſelf-knowledge, as you know, and I am willing to ſubmit to what you and others whom I value may decide. I ſhall dine with the Dowager Lady Beaumont to-day, and I hope I ſhall meet you. I could hardly refuſe ; yet at this time (for I am in the height of agony about my crazy old walls of the Caſtle), I could rather wiſh myſelf at home. I beg an anſwer by bearer to tell me how you all are. My children are lovely, and all the better for being here. Laſt Monday we had a little party, it being the birthday of two of mine, and I ſat down to table with fourteen, the eldeſt of whom was only eleven.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Extract swallowed April 5, 1829 Constable -> Leslie letter from narrative.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "block_id": "p0213-b0004-s1",
+          "tagged_text": "upon his election as an act of juſtice rather than favour. What occurred at this viſit, as well as ſome ill-natured paragraphs in the newſpapers, will explain a paſſage marked by italics in a note to me, dated"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0213-b0004-s2",
+          "tagged_text": "“ Hampſtead, April 5th. Since I ſaw you I have been ſhut up here. I have forwarded my picture of Hadleigh Caſtle, which I ſhall ſend to Charlotte Street to-morrow morning. Can you oblige me with a call to tell me whether I ought to ſend it to the Exhibition ? I am grievouſly nervous about it, as <i>I am ſtill ſmarting under my election.</i> I have little enough either of prudence or ſelf-knowledge, as you know, and I am willing to ſubmit to what you and others whom I value may decide. I ſhall dine with the Dowager Lady Beaumont to-day, and I hope I ſhall meet you. I could hardly refuſe ; yet at this time (for I am in the height of agony about my crazy old walls of the Caſtle), I could rather wiſh myſelf at home. I beg an anſwer by bearer to tell me how you all are. My children are lovely, and all the better for being here. Laſt Monday we had a little party, it being the birthday of two of mine, and I ſat down to table with fourteen, the eldeſt of whom was only eleven.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0095",
+      "page_number": 229,
+      "block_id": "p0229-b0004",
+      "anchor_text": "was delighted with my dear girl, who was teaching the leſſer ones; he ‘ hoped they were all good children.’ Jackſon alſo called. I leave home at half-paſt five every evening, at the lateſt. Come and walk down with me. It is no ſmall undertaking to make a Paradiſe of the Life Academy.” In another note, Conſtable ſays, “ I ſhall look for you this evening at five, or you will look in on me in my <i>den</i>; but I muſt ſay my <i>lions</i> are exceedingly well behaved. Saſs and Etty are never abſent; they ſet an excellent example. * * * I have been reading an amuſing lecture to my children over the print of your ‘ Sir Roger De Coverley going to Church.’",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Unmerge Life Academy letter ending from second Life Academy note to Leslie.",
+      "split_blocks": [
+        {
+          "block_id": "p0229-b0004-s1",
+          "type": "body",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "tagged_text": "was delighted with my dear girl, who was teaching the leſſer ones; he ‘ hoped they were all good children.’ Jackſon alſo called. I leave home at half-paſt five every evening, at the lateſt. Come and walk down with me. It is no ſmall undertaking to make a Paradiſe of the Life Academy.”"
+        },
+        {
+          "block_id": "p0229-b0004-s2",
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "In another note, Conſtable ſays,"
+        },
+        {
+          "block_id": "p0229-b0004-s3",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "“ I ſhall look for you this evening at five, or you will look in on me in my <i>den</i>; but I muſt ſay my <i>lions</i> are exceedingly well behaved. Saſs and Etty are never abſent; they ſet an excellent example. * * * I have been reading an amuſing lecture to my children over the print of your ‘ Sir Roger De Coverley going to Church.’"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0096",
+      "page_number": 229,
+      "block_id": "p0229-b0006",
+      "anchor_text": "Conſtable ſet two male figures at the Academy from The Laſt Judgment of M. Angelo;—he afterwards ſet a female figure which he called an Amazon.—“ January 27th, My dear Leſlie, I hope you will find an evening to come down to the Academy and ſee my Amazon. My labours finiſh there on Saturday. This figure is liked beſt of all. Etty is ſo delighted, that he has aſked me to breakfaſt, to meet ſome friends, among them Mr. Stothard.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie bridge from Constable's Jan 27, 1831 letter to Leslie.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0229-b0006-s1",
+          "tagged_text": "Conſtable ſet two male figures at the Academy from The Laſt Judgment of M. Angelo;—he afterwards ſet a female figure which he called an Amazon.—"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0229-b0006-s2",
+          "tagged_text": "“ January 27th, My dear Leſlie, I hope you will find an evening to come down to the Academy and ſee my Amazon. My labours finiſh there on Saturday. This figure is liked beſt of all. Etty is ſo delighted, that he has aſked me to breakfaſt, to meet ſome friends, among them Mr. Stothard.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0097",
+      "page_number": 229,
+      "block_id": "p0229-b0007",
+      "anchor_text": "Mr. Lucas was interrupted in the work he was engaged on, by the illneſs of Mrs. Lucas and one of his children, and in a note to him, dated January 4th, Conſtable ſays, “ I am ſo very anxious to hear how things are going on in your houſe, that I ſend my man, who I truſt will bring me ſome better account, though for the poor little fellow I cannot feel ſanguine. I feel for your diſtreſs, and I truſt you have ſeen Dr. Davis; for if human means can avail they are his. Don’t think of me or my concerns for a moment; your buſi-",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie bridge from Constable's Jan 4, 1831 letter to David Lucas.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0229-b0007-s1",
+          "tagged_text": "Mr. Lucas was interrupted in the work he was engaged on, by the illneſs of Mrs. Lucas and one of his children, and in a note to him, dated January 4th, Conſtable ſays,"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0229-b0007-s2",
+          "tagged_text": "“ I am ſo very anxious to hear how things are going on in your houſe, that I ſend my man, who I truſt will bring me ſome better account, though for the poor little fellow I cannot feel ſanguine. I feel for your diſtreſs, and I truſt you have ſeen Dr. Davis; for if human means can avail they are his. Don’t think of me or my concerns for a moment; your buſi-"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0098",
+      "page_number": 245,
+      "block_id": "p0245-b0005",
+      "anchor_text": "fered ſo ſeverely, had not yet left him. I had written from Petworth deſcribing ſome of the pictures there, and received the following letter, dictated by him, for he was diſabled by rheumatiſm in his hand from holding a pen : “ From my bed, Charlotte Street, January 14th. My dear Leſlie, Accept my thanks for your kind letter. I rejoice to hear that you and Mrs. Leſlie and the dear children got through your journey ſo comfortably. For myſelf, I have had rather a ſevere relapſe, but I paſſed laſt night almoſt wholly free from pain, the firft, I believe, for theſe three weeks. I had great pleaſure in ſeeing my brother, by whom I was much excited on family matters, he entering with great cordiality into all my wiſhes regarding my children. The exertion was, no doubt, too great for me, but Evans aſſured me, laſt night, he had not ſeen me ſo well. I am much intereſted with your account of the pictures at Petworth. I remember moſt of Turner’s early works ; amongſt them was one of ſingular intricacy and beauty ; it was a canal with numerous boats making thouſands of beautiful ſhapes, and I think the moſt complete work of genius I ever ſaw. The Claude I well know ; grand and ſolemn, but cold, dull and heavy ; a picture of his old age. Claude’s exhilaration and light departed from him when he was between fifty and ſixty, and he then became a profeſſor of the ‘ higher walks of art,’ and fell in a great degree into the manner of the painters around him ; ſo difficult it is to be natural, ſo eaſy to be ſuperior in our own opinion. When we have the pleaſure of being together at the National Gallery, I think I ſhall not find it difficult to illuſtrate theſe remarks, as Carr has ſent a large picture<fnref>*</fnref> of the latter deſcription. Hobbema, if he miſſes colour, is very diſagreeable, as he has neither ſhapes nor compoſition.",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie narrative from dictated Jan 14, 1832 letter + pixel-verified 'the firſt'.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "block_id": "p0245-b0005-s1",
+          "tagged_text": "fered ſo ſeverely, had not yet left him. I had written from Petworth deſcribing ſome of the pictures there, and received the following letter, dictated by him, for he was diſabled by rheumatiſm in his hand from holding a pen :"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0245-b0005-s2",
+          "tagged_text": "“ From my bed, Charlotte Street, January 14th. My dear Leſlie, Accept my thanks for your kind letter. I rejoice to hear that you and Mrs. Leſlie and the dear children got through your journey ſo comfortably. For myſelf, I have had rather a ſevere relapſe, but I paſſed laſt night almoſt wholly free from pain, the firſt, I believe, for theſe three weeks. I had great pleaſure in ſeeing my brother, by whom I was much excited on family matters, he entering with great cordiality into all my wiſhes regarding my children. The exertion was, no doubt, too great for me, but Evans aſſured me, laſt night, he had not ſeen me ſo well. I am much intereſted with your account of the pictures at Petworth. I remember moſt of Turner’s early works ; amongſt them was one of ſingular intricacy and beauty ; it was a canal with numerous boats making thouſands of beautiful ſhapes, and I think the moſt complete work of genius I ever ſaw. The Claude I well know ; grand and ſolemn, but cold, dull and heavy ; a picture of his old age. Claude’s exhilaration and light departed from him when he was between fifty and ſixty, and he then became a profeſſor of the ‘ higher walks of art,’ and fell in a great degree into the manner of the painters around him ; ſo difficult it is to be natural, ſo eaſy to be ſuperior in our own opinion. When we have the pleaſure of being together at the National Gallery, I think I ſhall not find it difficult to illuſtrate theſe remarks, as Carr has ſent a large picture<fnref>*</fnref> of the latter deſcription. Hobbema, if he miſſes colour, is very diſagreeable, as he has neither ſhapes nor compoſition."
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0099",
+      "page_number": 251,
+      "block_id": "p0251-b0006",
+      "anchor_text": "When the following note was written, every thought of art was baniſhed from Conſtable’s mind by the ſudden illneſs of his eldeſt daughter with ſcarlet fever : “ Charlotte Street, June 22nd. My dear Leſlie, Thank you for your kind note. I knew you would be anxious, and I regret to ſay this note of mine will not allay your anxiety. My dear child is alarmingly ill ; her pulſe to-day is at a hundred and fifty. My hope is this may be the worſt day, ſo Evans hopes alſo. Mr. Haines ſays her throat is not worſe to-day than yeſterday, but God only knows how it will terminate. I have, as you and Mrs. Leſlie know, looked to this ſweet infant as the hope and comfort of my old age ; but hope is futile, and on what joy can we reckon on this ſide the grave ? * * * I am alſo very anxious about the two other little dears, who muſt remain at ſchool, it being not adviſable to have them home or even away. All our endeavour is to keep this moft cruel diſorder out of the way of my boys. How providential it was that ſhe was not already at home ; ſhe is managed far better where ſhe is, but it is a caſe of hard neceſſity, and poor Roberts<fnref>*</fnref> is crying all day at not being able to adminiſter to the dear darling child’s comfort. Poor John Dunthorne<fnref>†</fnref> is getting daily, nay hourly worſe ; he cannot long",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate June 22, 1832 letter from Leslie bridge + pixel-verified 'neceſity,' & 'moſt'.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0251-b0006-s1",
+          "tagged_text": "When the following note was written, every thought of art was baniſhed from Conſtable’s mind by the ſudden illneſs of his eldeſt daughter with ſcarlet fever :"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0251-b0006-s2",
+          "tagged_text": "“ Charlotte Street, June 22nd. My dear Leſlie, Thank you for your kind note. I knew you would be anxious, and I regret to ſay this note of mine will not allay your anxiety. My dear child is alarmingly ill ; her pulſe to-day is at a hundred and fifty. My hope is this may be the worſt day, ſo Evans hopes alſo. Mr. Haines ſays her throat is not worſe to-day than yeſterday, but God only knows how it will terminate. I have, as you and Mrs. Leſlie know, looked to this ſweet infant as the hope and comfort of my old age ; but hope is futile, and on what joy can we reckon on this ſide the grave ? * * * I am alſo very anxious about the two other little dears, who muſt remain at ſchool, it being not adviſable to have them home or even away. All our endeavour is to keep this moſt cruel diſorder out of the way of my boys. How providential it was that ſhe was not already at home ; ſhe is managed far better where ſhe is, but it is a caſe of hard neceſity, and poor Roberts<fnref>*</fnref> is crying all day at not being able to adminiſter to the dear darling child’s comfort. Poor John Dunthorne<fnref>†</fnref> is getting daily, nay hourly worſe ; he cannot long"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0100",
+      "page_number": 258,
+      "block_id": "p0258-b0005",
+      "anchor_text": "Conſtable had recently formed an acquaintance with a gentleman of his own name, though not a relation, Mr. George Conſtable of Arundel, and this was the beginning of a warm friendſhip which contributed much to the happineſs of the laſt years of his life. The next letter is addreſſed to this gentleman; “Charlotte Street, December 14th. My dear Sir, I beg to ſend the copies of my work for your choice. The proofs that are ſealed have had my cloſe inſpection; but I ſend thoſe you had laſt evening to compare with the India ones. I ſend alſo the prints, which are equally good, for all are printed by ourſelves.<fnref>*</fnref> I ſhould feel happy in the belief that my book ſhould ever remunerate itſelf, for I am gratifying my vanity at the expenſe of my children, and I could have wiſhed that they might have lived on me, not the reverſe. My only conſolation is, that my fortune has not ſheltered me in idleneſs, as my large canvaſſes, the dreams of a happy but unpropitious life, will prove. Pray forgive the unreſerved tone of this haſty ſcrawl. I remain, my dear ſir, always your obliged ſervant, John Conſtable.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate George Constable intro from Dec 14, 1832 letter.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0258-b0005-s1",
+          "tagged_text": "Conſtable had recently formed an acquaintance with a gentleman of his own name, though not a relation, Mr. George Conſtable of Arundel, and this was the beginning of a warm friendſhip which contributed much to the happineſs of the laſt years of his life. The next letter is addreſſed to this gentleman;"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0258-b0005-s2",
+          "tagged_text": "“Charlotte Street, December 14th. My dear Sir, I beg to ſend the copies of my work for your choice. The proofs that are ſealed have had my cloſe inſpection; but I ſend thoſe you had laſt evening to compare with the India ones. I ſend alſo the prints, which are equally good, for all are printed by ourſelves.<fnref>*</fnref> I ſhould feel happy in the belief that my book ſhould ever remunerate itſelf, for I am gratifying my vanity at the expenſe of my children, and I could have wiſhed that they might have lived on me, not the reverſe. My only conſolation is, that my fortune has not ſheltered me in idleneſs, as my large canvaſſes, the dreams of a happy but unpropitious life, will prove. Pray forgive the unreſerved tone of this haſty ſcrawl. I remain, my dear ſir, always your obliged ſervant, John Conſtable.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0101",
+      "page_number": 267,
+      "block_id": "p0267-b0004",
+      "anchor_text": "it, to which I objected, thinking it was of value to Conſtable. He ſent it the next day with the following note : “ Dear Mrs. Leſlie. I have no idea that huſbands ſhould control their wives, any more than that wives ſhould control their huſbands, at leaſt, in trifles ; I therefore make no ſcruple to ſend you what is good for nothing. It is, I hope, a ſufficient excuſe for me that you expreſſed a wiſh for it, and I felt at the ſame time aſſured that its being uſeleſs was the reaſon of your doing ſo ; thus ‘ much ado about nothing.’ I ſhall now, to give value to the fragment I ſend you, apply to it a line of Wordſworth :",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie intro from Weymouth Bay note to Mrs. Leslie.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "left",
+          "epistolary_transition": "none",
+          "continues_from_prev": true,
+          "continues_to_next": false,
+          "block_id": "p0267-b0004-s1",
+          "tagged_text": "it, to which I objected, thinking it was of value to Conſtable. He ſent it the next day with the following note :"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0267-b0004-s2",
+          "tagged_text": "“ Dear Mrs. Leſlie. I have no idea that huſbands ſhould control their wives, any more than that wives ſhould control their huſbands, at leaſt, in trifles ; I therefore make no ſcruple to ſend you what is good for nothing. It is, I hope, a ſufficient excuſe for me that you expreſſed a wiſh for it, and I felt at the ſame time aſſured that its being uſeleſs was the reaſon of your doing ſo ; thus ‘ much ado about nothing.’ I ſhall now, to give value to the fragment I ſend you, apply to it a line of Wordſworth :"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0102",
+      "page_number": 283,
+      "block_id": "p0283-b0006",
+      "anchor_text": "He was now again at work on the “ Saliſbury from the Meadows.” This was a picture which he felt would probably in future be conſidered his greateſt; for if among his ſmaller works there were many of more perfection of finiſh, this he conſidered as conveying the fulleſt impreſſion of the compaſs of his art. But it met with no purchaſer. “ December 4th. My dear Leſlie, I have never left my large ‘ Saliſbury’ ſince I ſaw you. It would much delight me, if in the courſe of to-day or to-morrow you could ſee it for a moment. I cannot help trying to believe that there may be ſomething in it that in ſome meaſure, at leaſt, may warrant your too high opinion of my landſcape in general.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Extract swallowed Dec 4, 1834 Constable -> Leslie letter from narrative.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0283-b0006-s1",
+          "tagged_text": "He was now again at work on the “ Saliſbury from the Meadows.” This was a picture which he felt would probably in future be conſidered his greateſt; for if among his ſmaller works there were many of more perfection of finiſh, this he conſidered as conveying the fulleſt impreſſion of the compaſs of his art. But it met with no purchaſer."
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0283-b0006-s2",
+          "tagged_text": "“ December 4th. My dear Leſlie, I have never left my large ‘ Saliſbury’ ſince I ſaw you. It would much delight me, if in the courſe of to-day or to-morrow you could ſee it for a moment. I cannot help trying to believe that there may be ſomething in it that in ſome meaſure, at leaſt, may warrant your too high opinion of my landſcape in general.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0103",
+      "page_number": 285,
+      "block_id": "p0285-b0007",
+      "anchor_text": "The following letter to Mr. Dunthorne accompanied a preſent of Mr. Lucas’s large engravings of “The Lock,” and “The Cornfield.” “My dear friend. I hope you will receive the prints ſafe. Mr. Lucas bids me tell you that he ſhall ſend two more which he is now about, ‘Saliſbury’ and ‘Stratford Mill.’ If you can lend me two or three of poor John’s ſtudies of the aſhes in the town meadow, and a ſtudy of plants that grew in the lane below, Mr. Coleman’s, near the ſpouts which ran into the pond, I will take great care of them and ſend them ſafe back to you ſoon. I am about an aſh or two now. The prints will come to you from Flatford, as I have ſent a pair to Abram. Yours very truly, John Conſtable. Charlotte Street, February 14th.”",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Separate Leslie intro from Feb 14, 1835 Constable -> John Dunthorne letter.",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0285-b0007-s1",
+          "tagged_text": "The following letter to Mr. Dunthorne accompanied a preſent of Mr. Lucas’s large engravings of “The Lock,” and “The Cornfield.”"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0285-b0007-s2",
+          "tagged_text": "“My dear friend. I hope you will receive the prints ſafe. Mr. Lucas bids me tell you that he ſhall ſend two more which he is now about, ‘Saliſbury’ and ‘Stratford Mill.’ If you can lend me two or three of poor John’s ſtudies of the aſhes in the town meadow, and a ſtudy of plants that grew in the lane below, Mr. Coleman’s, near the ſpouts which ran into the pond, I will take great care of them and ſend them ſafe back to you ſoon. I am about an aſh or two now. The prints will come to you from Flatford, as I have ſent a pair to Abram. Yours very truly, John Conſtable. Charlotte Street, February 14th.”"
+        }
+      ]
+    },
+    {
+      "correction_id": "constable-w2-0104",
+      "page_number": 289,
+      "block_id": "p0289-b0007",
+      "anchor_text": "Mr. Lucas was now proceeding with his large plate of the “Saliſbury Cathedral from the Meadows,” which Conſtable had commiſſioned him to undertake, and it is of this the next note ſpeaks: “June 30th. Dear Lucas. I ſhould be glad if you would leave the plate here a day or two. Leſlie is ſo much impreſſed with the proof, that he would give any money to poſſeſs one; ſo am I, and would give any thing to poſſeſs two at leaſt. Now would you mind printing a few, five or ſix? would it hurt the plate? I know you don’t like",
+      "op": "split_block",
+      "source": "machine",
+      "reviewer": "wave2-pixel-audit",
+      "note": "Fix phantom_letter_unit letter-0257: separate Leslie intro (s1) from June 30, 1835 Lucas letter (s2).",
+      "split_blocks": [
+        {
+          "type": "editorial",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "block_id": "p0289-b0007-s1",
+          "tagged_text": "Mr. Lucas was now proceeding with his large plate of the “Saliſbury Cathedral from the Meadows,” which Conſtable had commiſſioned him to undertake, and it is of this the next note ſpeaks:"
+        },
+        {
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "block_id": "p0289-b0007-s2",
+          "tagged_text": "“June 30th. Dear Lucas. I ſhould be glad if you would leave the plate here a day or two. Leſlie is ſo much impreſſed with the proof, that he would give any money to poſſeſs one; ſo am I, and would give any thing to poſſeſs two at leaſt. Now would you mind printing a few, five or ſix? would it hurt the plate? I know you don’t like"
+        }
+      ]
+    }
+  ]
+}

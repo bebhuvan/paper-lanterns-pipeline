@@ -1,0 +1,63 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "A. C. McClurg & Co."  # title page (scan page 11, IA leaf n10): "CHICAGO / A. C. McCLURG & CO. / 1909" ; copyright page (scan page 12, IA leaf n11): "Copyright / A. C. McCLURG & CO. / 1909 / Published April 17, 1909" ; printer colophon: "The Lakeside Press / R. R. DONNELLEY & SONS COMPANY / CHICAGO"
+
+[default_sender]
+name = "Sarah Pike Conger"
+source = "Title page (scan page 11, IA leaf n10): 'Letters from China / BY SARAH PIKE CONGER (MRS. E. H. CONGER)'; Foreword (scan page 15, IA leaf n14, folio vii): 'I have chosen, and here present, some of my private letters written to our daughter, sisters, nieces, and nephews.' Letters by third-party writers or enclosures (including President William McKinley's cablegram, Dr. Maud Mackey, and Dr. Isaac T. Headland) carry explicit printed attributions."
+
+[about]
+paragraphs = [
+  "Written between July 1898 and September 1907 by Sarah Pike Conger (1843–1932), wife of U.S. Minister to China Edwin Hurd Conger (served in Peking 1898–1905), Letters from China documents diplomatic life at the American Legation in Peking, the 1900 Boxer Uprising and fifty-five-day Siege of the Legations (written from the British Legation compound), post-Boxer audiences with Empress Dowager Cixi and Manchu princesses in the Forbidden City, and later travels through Shanghai, Nanking, and Hankow.",
+  "First published April 17, 1909 in Chicago by A. C. McClurg & Co. and printed at The Lakeside Press by R. R. Donnelley & Sons Company (scan pages 11–12 / IA leaves n10–n11 title and copyright, scan page 13 / IA leaf n12 dedication to granddaughter Sarah Conger Buchan, scan pages 15–16 / IA leaves n14–n15 Foreword folios vii–viii, scan pages 17–19 / IA leaves n16–n18 Contents folios ix–xi, and scan pages 492–493 / IA leaves n491–n492 Afterword 'China's Bereavement' folios 376–377), this UNC Chapel Hill witness preserves eighty-one surviving letters from the printed edition's eighty-two (printed folio 118, bearing the July 15, 1900 letter from the British Legation, is physically unprinted/blank in the digitized leaf at scan page 172), together with verbatim enclosures (including imperial edicts, President McKinley's cablegram, and letters of Dr. Maud Mackey and Dr. Isaac T. Headland), foldout Peking map with Chinese inscription, photographic plates, and original index."
+]
+
+[[correspondents]]
+name = "Sarah Pike Conger"
+printed = ["Sarah Pike Conger", "Mrs. E. H. Conger", "Mrs. Conger"]
+
+[[correspondents]]
+name = "Edwin Hurd Conger"
+printed = ["Conger"]
+
+[[correspondents]]
+name = "William McKinley"
+printed = ["William McKinley"]
+
+[[correspondents]]
+name = "Maud Mackey"
+printed = ["Maud Mackey", "Dr. Mackey"]
+
+[[correspondents]]
+name = "Isaac T. Headland"
+printed = ["Isaac T. Headland", "Isaac T. Headland."]
+
+[[correspondents]]
+name = "Miss Pethick"
+printed = ["Miss Pethick"]
+
+[[correspondents]]
+name = "Princess Shun"
+printed = ["Princess Shun"]
+
+[[people]]
+name = "Sarah Pike Conger"
+dates = "1843–1932"
+bio = "American writer, Christian Scientist, and wife of U.S. Minister Edwin H. Conger who lived in Peking from 1898 to 1905, survived the 1900 Siege of the International Legations, and formed a rare personal acquaintance with Empress Dowager Cixi (Title page, scan page 11 / IA leaf n10; Foreword, scan pages 15–16 / IA leaves n14–n15)."
+wikipedia = "https://en.wikipedia.org/wiki/Sarah_Pike_Conger"
+
+[[people]]
+name = "Empress Dowager Cixi"
+dates = "1835–1908"
+bio = "De facto ruler of the Qing dynasty of China (1861–1908), whose unprecedented court audiences with foreign legation ladies and November 1908 death form central subjects of Letters from China and its closing Afterword ('China's Bereavement', scan pages 492–493 / IA leaves n491–n492)."
+wikipedia = "https://en.wikipedia.org/wiki/Empress_Dowager_Cixi"
+
+[[links]]
+label = "Sarah Pike Conger on Wikipedia"
+url = "https://en.wikipedia.org/wiki/Sarah_Pike_Conger"
+
+[[links]]
+label = "Letters from China (1909, UNC Chapel Hill) at Internet Archive"
+url = "https://archive.org/details/lettersfromchinacong"

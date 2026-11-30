@@ -1,0 +1,21 @@
+[book]
+book_id = "william-blake-letters-1906"
+title = "The Letters of William Blake, Together with a Life by Frederick Tatham"
+author_or_editor = "William Blake (ed. Archibald G. B. Russell)"
+authors = ["William Blake (ed. Archibald G. B. Russell)"]
+publication_year = 1906
+subtitle = ""
+imprint = "Methuen & Co."
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofwilliam00blak_0"
+source_pdf = "sources/lettersofwilliam00blak_0/lettersofwilliam00blak_0.originals.pdf"
+source_pdf_sha256 = "6712201759d99a04bc36a82c7b88bf7f41c78bf134907a553c8d69b1f359bbcb"
+
+[extraction]
+profile = "claude_sonnet_epistolary"
