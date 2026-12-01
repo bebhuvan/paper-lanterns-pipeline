@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "dalhousie-private-letters-1910",
+  "notes": "D38 follow-up (2026-12-01): six dated additions to letters in progress (italic date, ordinary-type opening; new letters here open in small capitals under a place heading) were split off as separate letters; forbid those splits. Found by a sampled boundary check and confirmed on the scans by an AI session; model-sourced anchors, not human proofreading.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 93,
+      "block_id": "p0093-b0005",
+      "bbox_y0": 363.0,
+      "anchor_text_prefix": "March 23rd, 1849.",
+      "source": "model"
+    },
+    {
+      "page_number": 319,
+      "block_id": "p0319-b0005",
+      "bbox_y0": 288.0,
+      "anchor_text_prefix": "H.C.S. “Zenobia,” December 9th.",
+      "source": "model"
+    },
+    {
+      "page_number": 325,
+      "block_id": "p0325-b0005",
+      "bbox_y0": 669.0,
+      "anchor_text_prefix": "February 16th.",
+      "source": "model"
+    },
+    {
+      "page_number": 378,
+      "block_id": "p0378-b0003",
+      "bbox_y0": 332.0,
+      "anchor_text_prefix": "Ootacamund, March 8th.",
+      "source": "model"
+    },
+    {
+      "page_number": 416,
+      "block_id": "p0416-b0003",
+      "bbox_y0": 313.0,
+      "anchor_text_prefix": "June 28th, 1856.",
+      "source": "model"
+    },
+    {
+      "page_number": 427,
+      "block_id": "p0427-b0003",
+      "bbox_y0": 120.0,
+      "anchor_text_prefix": "September 23rd, 1857.",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

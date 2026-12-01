@@ -117,6 +117,7 @@ flowchart TD
    - Wrong or incomplete letter headers: editor's letter number, `"From X to Y"`, date line, or place/address line.
    - Salutations (`"My dear Friend,"`) and valedictions/signatures (`"Yours ever, —"`) merged into body prose or lost.
    - Postscripts (`P.S.`, `P.P.S.`), cross-written additions, and enclosures detached from their parent letter or attached to the next one.
+   - Dated additions to a letter in progress (journal-style letters: a later date line and an ordinary-type paragraph) split off as separate letters ([LAB_NOTEBOOK.md §14](LAB_NOTEBOOK.md)).
    - Letters quoted inside other letters, or replies printed inline, not marked as nested (`ChildSpan`).
    - Fragments, drafts, and `"unsent"` letters not distinguished from complete sent letters.
    - Telegrams, notes, cards, and memoranda forced into a normal letter structure.

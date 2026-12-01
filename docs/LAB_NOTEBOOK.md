@@ -195,3 +195,21 @@ Side finding: the Bacon 1861 gold page (`exam_09`) had kept straight apostrophes
 | **Continuity on published letters (D38)** | **8** | **6 real, 2 false (numbered items inside an EIC digest)** |
 
 Real errors (4 books), all fixed by Plane-2 overrides and rebuilt: Voltaire XXV and LXV, Goethe–Zelter 92 (heading left in 91), Tipu Sultan CV and CLXXVIII (merged into the next letter), Blake 11 (labelled `II.`). Lesson: judge structure checks on what readers see (published letters), not on internal units; the first count (D37) overstated real errors by about 2×.
+
+## 14. Letter-Boundary Accuracy in Unnumbered Sonnet Books (`2026-12-01`, `$0.00`)
+
+**Setup:** 15 random pages from the letter range of each of 4 unnumbered `claude-sonnet-5-5` editions (seed 20261201): Toru Dutt 1921, Christina Rossetti 1908, Conrad vol. 2 1927, Dalhousie 1910. Each page's scan was compared with the edition's letter starts by an AI reviewer, and the disputed and two-start pages were re-checked by eye.
+
+| Book | Letter starts in print | Found by edition | Missed | False splits |
+|---|---:|---:|---:|---:|
+| Toru Dutt | 5 | 5 | 0 | 0 |
+| Christina Rossetti | 14 | 14 | 0 | 0 |
+| Conrad vol. 2 | 12 | 12 | 0 | 0 |
+| Dalhousie | 10 | 10 | 0 | 1 |
+| **Total (60 pages)** | **41** | **41** | **0** | **1** |
+
+**Findings:**
+1. Boundaries in ordinary unnumbered Sonnet books are good: no missed letter in 41, and one false split. The hard-page gold set (`§11`, Sonnet exact on 23/29 pages) over-represents difficult layouts and should not be read as the shelf-wide boundary error rate.
+2. The one false-split class is **dated additions to a letter in progress** (journal-style letters: an italic date, often without place or year, then an ordinary-type paragraph) split off as new letters. A sweep of Dalhousie's 20 letters that open without small capitals found 6 such splits, all confirmed on the scans and fixed by Plane-2 `forbid_unit_splits` (266 → 260 letters). The other 14 were genuine letters.
+3. A yearless opening dateline alone does not identify the class: Ruskin–Norton vol. 2 has 44 such openings but a printed list of 130 letters for 135 compiled, so at most about 5 can be false splits. Candidate books to check on scans next: Ruskin–Norton vols. 1–2, Emily Dickinson 1894, Tagore *Letters to a Friend* 1928, Warren Hastings 1905.
+4. Side findings (not boundaries): letter-0129 in Conrad vol. 2 has the valediction "Yours gratefully." as its sender; Rossetti letter-0153's last paragraph is typed `editorial`.
