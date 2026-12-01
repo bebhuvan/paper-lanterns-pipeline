@@ -377,3 +377,17 @@ Append-only record of foundational architectural choices in **Paper Lanterns**, 
   3. It would change about 56,600 marks across 100 of 103 canonical runs.
   The known residual error is elisions (`’tis`, `’cello`) read as opening `‘`, which no content-free rule can separate.
 - **Rejected:** A percentage threshold for attestation (EIC vol. 6 is curly-typeset, per its gold pages, yet only 2.9% of its read marks were curly); pairing open and close marks across a block (95.6%, because printers' running line-start quotes break the parity); an elision word list (content-word rule, banned by AGENTS §3.1); re-extracting the books (costs money for a deterministic, measured repair). A prompt rule asking readers to keep printed quote shapes still needs a paid ≥3-collection canary and is not part of this decision.
+
+---
+
+## D37. Letter-Number Continuity as Boundary Ground Truth (2026-12-01)
+
+- **Decision:** Use the editor's own letter numbering as ground truth for letter boundaries. `validation/validators.py` (`_check_letter_number_continuity`, called from `_check_unit_level_structure_anomalies`) reads each unit's numeric label: Roman or Arabic; personal initials such as `L. Lucceius` and four-digit years are ignored. It raises two findings:
+  1. **`severed_letter_header_in_bridge`** (existing code, wider rule): an `editorial_bridge`, `narrative` or `letter_excerpt` unit carries number n right after letter n−1 while the next *letter* unit, even several units later, is unnumbered. It is deduplicated against the existing immediate-neighbour rule.
+  2. **`merged_numbered_letter`** (new; rubric −3.0 each, cap −9.0): a `letter_header` numbered n+1 sits inside letter n and outside any enclosure child span. Its evidence says whether letter n+1 still has its own unit (the boundary landed a block late) or not (two letters merged).
+  `document` and `apparatus` units are excluded, because the EIC calendars number documents legitimately, and appendices restart numbering.
+- **Why:** The founder asked for a free check of letter boundaries against printed letter lists. The 39-page gold set showed boundaries are `claude-sonnet-5-5`'s weakest point, and it is per page, so it cannot judge whole books. Run over all 103 compiled editions, the check raised 10 findings, all hand-checked against the extracted pages: **9 real**. The real ones are Voltaire XXV and LXV, Goethe–Zelter 92 (heading left inside 91), Newton III, Carlyle 10, *Fifty Famous Letters* 2 and 7, Aurangzeb CLXXX and Tipu Sultan CCCLXXVII. The 1 false is Ralegh's "Prefatory Note to Letter CXVII". The existing rule already caught 2 more (Voltaire LXXXIV, Warren Hastings XXVII), so 11 boundary errors in 9 books are now visible. It is numbers and unit kinds only: no content words and no `book_id`.
+- **Rejected:**
+  - Reconciling against printed lists of letters or contents pages (`TOC entries ↔ letter start folios`): only about 17 books have a list that aligns, ±1-page matching is near chance in dense books (chance 0.74–0.88), and of 33 "listed but missing" numbers, 29 had no matching heading anywhere (non-letter entries, partial lists, misread years). It surfaced the Voltaire cases first, but numbering continuity finds them without a list.
+  - Raw sequence gaps (n → n+2): 207 hits, mostly selections that skip numbers by design and EIC documents.
+  - Excluding headings whose number already has a unit: that hid the Goethe 92 boundary error.

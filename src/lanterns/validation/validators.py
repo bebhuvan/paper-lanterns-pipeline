@@ -728,7 +728,120 @@ def _check_unit_level_structure_anomalies(ast: CollectionAST, confirmed: set[str
         for idx, u in enumerate(units):
             nxt = units[idx + 1] if idx + 1 < len(units) else None
             findings.extend(_check_single_unit_anomaly(u, nxt, by_id, confirmed, is_sparse_slice))
+        already = {f.block_id for f in findings if f.code == "severed_letter_header_in_bridge"}
+        findings.extend(_check_letter_number_continuity(units, by_id, confirmed, already))
     return findings
+
+
+_ROMAN_NUMERAL_RE = re.compile(r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
+_NUMBER_TOKEN_RE = re.compile(r"\b(\d{1,4}|[IVXLCDM]{1,9})\b")
+_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+_INITIAL_FOLLOWS_RE = re.compile(r"\.\s+\S")
+# Letter numbers in printed collections stay below this; four-digit tokens are years.
+_MAX_LETTER_NUMBER = 999
+_SEVERABLE_UNIT_KINDS = frozenset({"editorial_bridge", "narrative", "letter_excerpt"})
+
+
+def _roman_value(token: str) -> int | None:
+    if not _ROMAN_NUMERAL_RE.fullmatch(token):
+        return None
+    values = [_ROMAN_VALUES[c] for c in token]
+    return sum(-v if i + 1 < len(values) and v < values[i + 1] else v for i, v in enumerate(values))
+
+
+def letter_label_number(label: str | None) -> int | None:
+    """First letter number in a unit label (`XXIV`, `LETTER CLXXX.`, `92.—Goethe to Zelter.`), or None.
+
+    A lone capital followed by a full stop and more text is a personal initial (`L. Lucceius`), not a numeral.
+    """
+    if not label:
+        return None
+    for m in _NUMBER_TOKEN_RE.finditer(label):
+        token = m.group(1)
+        if len(token) == 1 and not token.isdigit() and m.start() == label.find(label.strip()[0]):
+            if _INITIAL_FOLLOWS_RE.match(label, m.end()):
+                continue
+        value = int(token) if token.isdigit() else _roman_value(token)
+        if value and value <= _MAX_LETTER_NUMBER:
+            return value
+    return None
+
+
+def _leading_letter_number(text: str) -> int | None:
+    first = text.strip().split("\n", 1)[0]
+    m = _NUMBER_TOKEN_RE.match(first.lstrip("[(")) if first else None
+    return letter_label_number(first) if m else None
+
+
+def _continuity_severity(block_id: str, unit: Any, confirmed: set[str]) -> str:
+    is_human_anc = getattr(getattr(unit, "start_anchor", None), "source", None) == "human"
+    return "info" if (is_human_anc or block_id in confirmed) else "warning"
+
+
+def _check_letter_number_continuity(
+    units: list[Any], by_id: dict[str, BlockIR], confirmed: set[str], already: set[str | None]
+) -> list[ValidationFinding]:
+    """Use the editor's own letter numbering as ground truth for boundaries (D37).
+
+    Severed header: a non-letter unit carries number n right after letter n-1 while the next letter is unnumbered,
+    so letter n lost its heading. Merge: a letter_header numbered n+1 sits inside letter n outside any enclosure.
+    """
+    out: list[ValidationFinding] = []
+    owned = {n for n in (letter_label_number(u.label) for u in units) if n}
+    last_letter = None
+    for idx, u in enumerate(units):
+        n = letter_label_number(u.label)
+        first_bid = u.block_ids[0] if u.block_ids else None
+        if u.kind == "letter":
+            out.extend(_buried_next_headers(u, n, by_id, confirmed, owned))
+            last_letter = n if n is not None else last_letter
+            continue
+        if u.kind not in _SEVERABLE_UNIT_KINDS or n is None or last_letter is None or n != last_letter + 1:
+            continue
+        nxt_letter = next((x for x in units[idx + 1 :] if x.kind == "letter"), None)
+        if nxt_letter is None or letter_label_number(nxt_letter.label) is not None or first_bid in already:
+            continue
+        out.append(
+            ValidationFinding(
+                code="severed_letter_header_in_bridge",
+                severity=_continuity_severity(first_bid or "", u, confirmed),
+                page_number=u.start_anchor.page_number,
+                block_id=first_bid,
+                message=f"{u.kind} {u.unit_id} carries letter number {n} after letter {last_letter}, "
+                f"but the next letter {nxt_letter.unit_id} is unnumbered: its heading was cut off.",
+                evidence={"letter_number": n, "following_letter_unit": nxt_letter.unit_id},
+            )
+        )
+    return out
+
+
+def _buried_next_headers(
+    u: Any, n: int | None, by_id: dict[str, BlockIR], confirmed: set[str], owned: set[int]
+) -> list[ValidationFinding]:
+    if n is None:
+        return []
+    enclosed = {bid for c in u.children for bid in c.block_ids}
+    out: list[ValidationFinding] = []
+    for bid in u.block_ids[1:]:
+        b = by_id.get(bid)
+        if b is None or b.type != "letter_header" or bid in enclosed:
+            continue
+        m = _leading_letter_number(b.plain_text)
+        if m == n + 1:
+            out.append(
+                ValidationFinding(
+                    code="merged_numbered_letter",
+                    severity=_continuity_severity(bid, u, confirmed),
+                    page_number=b.page_number,
+                    block_id=bid,
+                    message=(
+                        f"Letter {n} ({u.unit_id}) contains the heading of letter {m}: "
+                        + ("the boundary falls after letter {m}'s heading." if m in owned else "two letters merged.").format(m=m)
+                    ),
+                    evidence={"letter_number": n, "next_number": m, "next_number_has_unit": m in owned},
+                )
+            )
+    return out
 
 
 _is_valid_calendar_date_iso = is_valid_calendar_date_iso
