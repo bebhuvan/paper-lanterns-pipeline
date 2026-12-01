@@ -312,5 +312,10 @@ Re-reads must rebase Plane-2 anchors (`BoundaryAnchor` rebasing exists). They ne
 
 **Rate estimate:** Sonnet leaves about 0.19 serious errors per page on these books, roughly 1,400 across the 7,368 pages. The sample is small (11 errors), so read that as an order of magnitude.
 
-**Decision:** no wholesale Hydrogen re-read. The 12 serious errors this found in the published editions (Sonnet's 11 plus the shared one) are Plane-2 corrections for the affected books. Artifacts: `workspace/experiments/<book>/pilot-hydrogen-20261201/` (gitignored).
+**Decision:** no wholesale Hydrogen re-read. The 12 serious errors this found in the published editions (Sonnet's 11 plus the shared one) were then checked against the corrected editions:
+- 4 had already been fixed by earlier corrections: the Fronto and Cicero Greek, and one EIC footnote merge.
+- 1 sits on a duplicate photographed leaf that the edition already drops.
+- The other 6 were confirmed on the scan and fixed as `corrections/z_reread_pilot.json` in 5 books.
+
+The pilot's "old-style figure 1 read as i" error then led to a sweep of all four Cicero volumes. Letter references use Arabic numbers, as in "(A XIV, 21)", so a lone i there is always a 1. The sweep fixed 14 more (letter references and datelines, one spot-checked on the scan), for 20 corrections in 7 books in all. The rebuilds also landed the pending D36 curly-quote repair in these books. Artifacts: `workspace/experiments/<book>/pilot-hydrogen-20261201/` (gitignored).
 

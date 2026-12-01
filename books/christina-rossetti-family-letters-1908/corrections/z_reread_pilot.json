@@ -1,0 +1,22 @@
+{
+  "version": "correction-v2",
+  "book_id": "christina-rossetti-family-letters-1908",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "reread-pilot-scan-adjudication",
+  "generated_by": "reread-pilot-2026-12-01",
+  "created_at": "2026-12-01T14:33:39Z",
+  "corrections": [
+    {
+      "correction_id": "reread-pilot-001",
+      "page_number": 263,
+      "block_id": "p0263-b0004",
+      "anchor_text": "1887. July 3. I called in the evening to inquire after my Aunt Charlotte, and I ",
+      "op": "set_text",
+      "replacement_tagged_text": "1887. July 3. I called in the evening to inquire after my Aunt Charlotte, and I saw her for a minute or two. She seems to have again taken a turn for the worse, and, to judge by appearances, might be accounted very near her end: however, the reserve of vitality and strength has evidently been very great, and possibly it so continues. Christina tells me Charlotte has left to her an amount of money about double what she has left to Eliza. This, however, is on the understanding that Christina will continue keeping up certain benefactions &c. which Charlotte had at heart, especially to the Polidori family in Florence: insomuch that Christina regards about half of the money left to her as being practically trust-money, and to be still applied as such (more or less) even after Christina’s own decease. I recommended her to carry out (of course) with strict faithfulness whatever is really incumbent upon her in this regard; but not to indulge in mere fancies and wire-drawings, such as mere voluntary largesses to the Polidoris, or continuance of this full allowance (some £40 p.a.) after the widow (Amalia) of Filippo Polidori shall have ceased to live. In especial, I dissuaded her from trenching on the capital sum—a course which she seemed inclined to adopt without much reluctance should it serve some ostensible convenience.",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): print reads Filippo.",
+      "created_at": "2026-12-01T14:33:39Z"
+    }
+  ]
+}

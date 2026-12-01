@@ -1,0 +1,22 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol1-1920",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "reread-pilot-scan-adjudication",
+  "generated_by": "reread-pilot-2026-12-01",
+  "created_at": "2026-12-01T14:33:39Z",
+  "corrections": [
+    {
+      "correction_id": "reread-pilot-001",
+      "page_number": 254,
+      "block_id": "p0254-b0003",
+      "anchor_text": "XCIV (f i, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "XCIV (<sc>f i</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    }
+  ]
+}

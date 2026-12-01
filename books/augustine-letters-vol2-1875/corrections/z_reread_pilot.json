@@ -1,0 +1,35 @@
+{
+  "version": "correction-v2",
+  "book_id": "augustine-letters-vol2-1875",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "reread-pilot-scan-adjudication",
+  "generated_by": "reread-pilot-2026-12-01",
+  "created_at": "2026-12-01T14:33:39Z",
+  "corrections": [
+    {
+      "correction_id": "reread-pilot-001",
+      "page_number": 436,
+      "block_id": "p0436-b0004",
+      "anchor_text": "1 Matt. v. 44. 2 Matt. xvi. 26.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0436-b0004-s1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Matt. v. 44."
+        },
+        {
+          "block_id": "p0436-b0004-s2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Matt. xvi. 26."
+        }
+      ],
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): two footnotes printed side by side were read as one.",
+      "created_at": "2026-12-01T14:33:39Z"
+    }
+  ]
+}

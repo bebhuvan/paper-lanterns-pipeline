@@ -1,0 +1,22 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-letters-received-vol-3-1615",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "reread-pilot-scan-adjudication",
+  "generated_by": "reread-pilot-2026-12-01",
+  "created_at": "2026-12-01T14:33:39Z",
+  "corrections": [
+    {
+      "correction_id": "reread-pilot-001",
+      "page_number": 275,
+      "block_id": "p0275-b0003",
+      "anchor_text": "considering their condition and how they were valued. They would have bought all",
+      "op": "set_text",
+      "replacement_tagged_text": "considering their condition and how they were valued. They would have bought all the goods in the ship but they had no rials. The country gold, being base, is not valuable in any place but there, and for commodities there is none to make any profitable return of, all things being there very dear; pepper some store there was, but the people durst make no price, the King’s being unsold, which he held at 8 tale the baharr, that is 25 rials ⅗; but I think, if your Worships please to give 20 rials per bahaar, you may lade from thence some quantity every year, and in my opinion (under correction) you were better to give 20 there than 15 at Teco or Priaman, for, first, the goods sell there better by at least thirty in the hundred, and what is to be had is suddenly gotten, whereas at the other places the merchants are but pedlars.",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): print shows the fraction 3/5.",
+      "created_at": "2026-12-01T14:33:39Z"
+    }
+  ]
+}

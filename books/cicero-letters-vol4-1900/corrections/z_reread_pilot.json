@@ -1,0 +1,46 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol4-1900",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "reread-pilot-scan-adjudication",
+  "generated_by": "reread-pilot-2026-12-01",
+  "created_at": "2026-12-01T14:33:39Z",
+  "corrections": [
+    {
+      "correction_id": "reread-pilot-001",
+      "page_number": 88,
+      "block_id": "p0088-b0004",
+      "anchor_text": "DCCXX (f xii, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "DCCXX (<sc>f xii</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-002",
+      "page_number": 183,
+      "block_id": "p0183-b0002",
+      "anchor_text": "DCCLXXXIV (f x, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "DCCLXXXIV (<sc>f x</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-003",
+      "page_number": 254,
+      "block_id": "p0254-b0004",
+      "anchor_text": "DCCCXXXII (f XII, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "DCCCXXXII (<sc>f</sc> XII, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    }
+  ]
+}

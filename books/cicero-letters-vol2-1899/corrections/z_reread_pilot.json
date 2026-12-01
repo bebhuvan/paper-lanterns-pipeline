@@ -1,0 +1,118 @@
+{
+  "version": "correction-v2",
+  "book_id": "cicero-letters-vol2-1899",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "reread-pilot-scan-adjudication",
+  "generated_by": "reread-pilot-2026-12-01",
+  "created_at": "2026-12-01T14:33:39Z",
+  "corrections": [
+    {
+      "correction_id": "reread-pilot-001",
+      "page_number": 26,
+      "block_id": "p0026-b0003",
+      "anchor_text": "CLXXXIII (a v, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CLXXXIII (<sc>a v</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-002",
+      "page_number": 39,
+      "block_id": "p0039-b0004",
+      "anchor_text": "Rome, 24 May-i June",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Rome</sc>, 24 <sc>May</sc>-1 <sc>June</sc>",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-003",
+      "page_number": 51,
+      "block_id": "p0051-b0002",
+      "anchor_text": "CXCVIII (f xiii, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CXCVIII (<sc>f xiii</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-004",
+      "page_number": 89,
+      "block_id": "p0089-b0004",
+      "anchor_text": "CCXX (f xv, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CCXX (<sc>f xv</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-005",
+      "page_number": 173,
+      "block_id": "p0173-b0006",
+      "anchor_text": "Laodicea, May (between i and 7)",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Laodicea, May (between</sc> 1 <sc>and</sc> 7)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-006",
+      "page_number": 226,
+      "block_id": "p0226-b0003",
+      "anchor_text": "CCLXXXIII (a vii, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CCLXXXIII (<sc>a vii</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-007",
+      "page_number": 335,
+      "block_id": "p0335-b0002",
+      "anchor_text": "CCCLII (a ix, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CCCLII (<sc>a ix</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-008",
+      "page_number": 381,
+      "block_id": "p0381-b0002",
+      "anchor_text": "CCCLXXVII (a x, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CCCLXXVII (<sc>a x</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    },
+    {
+      "correction_id": "reread-pilot-009",
+      "page_number": 396,
+      "block_id": "p0396-b0003",
+      "anchor_text": "CCCLXXXVI (f iv, i)",
+      "op": "set_text",
+      "replacement_tagged_text": "CCCLXXXVI (<sc>f iv</sc>, 1)",
+      "source": "machine",
+      "reviewer": "reread-pilot-scan-adjudication",
+      "note": "Re-read pilot (LAB_NOTEBOOK §16): old-style figure 1 printed, read as the letter i (scan-verified pattern).",
+      "created_at": "2026-12-01T14:33:39Z"
+    }
+  ]
+}
