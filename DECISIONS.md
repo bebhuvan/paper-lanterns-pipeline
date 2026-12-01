@@ -359,3 +359,21 @@ Append-only record of foundational architectural choices in **Paper Lanterns**, 
 - **Decision:** Human verification of gold pages uses `lanterns gold-review` to build a static local page (`renderers/gold_review.py`), optionally served at `127.0.0.1` with the standard library's HTTP server. It shows each scan with zoom beside the gold text rendered as printed, with editable text, labels, footnote markers, letter starts and continuation flags, block insert/delete/reorder, the AI checker's notes, and a special-character highlight. Progress is kept in the browser's local storage, keyed to each gold file's sha256 so stale work is discarded. The reviewer downloads one `gold-review-v1` file, and `lanterns gold-intake` applies it all-or-nothing: every page must validate, be NFC-normalized and still match the sha256 it was reviewed against. Only pages explicitly marked verified become `human_verified`, recording the reviewer's name and date. Edits without verification are applied but keep their status.
 - **Why:** Scores stay provisional until people verify gold, and the founder reviews by eye, not by editing JSON. A downloaded file plus a checking intake keeps the page incapable of writing to the repository, and keeps every change reviewable in git. The sha256 check stops a stale review from overwriting newer gold.
 - **Rejected:** Reusing the P1→P2 Proofing Studio (it proofs compiled `CollectionAST` books, not standalone gold pages, and is coupled to the relay); a hosted page or Artifact (scans and review state would leave the machine, and it still could not write the repo); editing JSON by hand; letting the page save straight to disk through a local server endpoint (that is a write surface for any local process).
+
+---
+
+## D36. Book-Attested Curly-Quote Harmonization at Compile Time (2026-12-01)
+
+- **Decision:** `extraction/quote_glyphs.py` restores curly quotation marks that a reader flattened to straight `'`/`"`. It runs in `resolve_compile_pages`, after `seam_breaks_auto` and before Plane-2 corrections and human proof snapshots. It acts only when the book attests curly typesetting (at least 20 curly glyphs in prose blocks); otherwise the book is untouched. Context rules decide each mark:
+  - an apostrophe inside a word, or before a digit (`’40`), becomes `’`;
+  - a mark after a word, a closing punctuation mark or an inline closing tag closes;
+  - a mark before a word, an opening tag or a quote opens;
+  - a mark with spaces on both sides is decided by what follows the spaces;
+  - a mark after a digit (feet, minutes, ditto) stays straight.
+  Table rows (ditto marks) and page furniture are never touched. The change is length- and tag-preserving, and `plain_text` is re-derived from `tagged_text`, so spans stay valid.
+- **Why:** `claude-sonnet-5-5` emits straight or curly quotes at random from page to page in the same book. Goethe–Zelter had 336 straight, 41 curly and 128 mixed pages, so published editions switch quote styles mid-book. `gemini-4-hydrogen` is almost always curly. This is a structural glyph-form invariant routed on punctuation context, with no content words and no `book_id`. Evidence:
+  1. Straightening and re-curling `gemini-4-hydrogen`'s curly text restores 98.81% of 23,908 quotes across 16 collections (the worst book is 96.5%).
+  2. On the 39-page gold set it lowers CER for every model and worsens no page (`claude-sonnet-5-5` 0.519% → 0.404%, `claude-opus-5-5` 0.297% → 0.170%, `gemini-4-hydrogen` 0.208% → 0.160%).
+  3. It would change about 56,600 marks across 100 of 103 canonical runs.
+  The known residual error is elisions (`’tis`, `’cello`) read as opening `‘`, which no content-free rule can separate.
+- **Rejected:** A percentage threshold for attestation (EIC vol. 6 is curly-typeset, per its gold pages, yet only 2.9% of its read marks were curly); pairing open and close marks across a block (95.6%, because printers' running line-start quotes break the parity); an elision word list (content-word rule, banned by AGENTS §3.1); re-extracting the books (costs money for a deterministic, measured repair). A prompt rule asking readers to keep printed quote shapes still needs a paid ≥3-collection canary and is not part of this decision.

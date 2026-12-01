@@ -147,6 +147,7 @@ flowchart TD
    - Non-English or non-Latin-script passages garbled, silently translated, or transliterated.
    - Facing-page originals and translations mixed together or placed out of order.
    - Model `"smoothing"` an awkward or broken sentence the historical writer actually wrote.
+   - Curly quotation marks flattened to straight `'`/`"` at random from page to page (`claude-sonnet-5-5`); restored at compile time when the book attests curly type (`extraction/quote_glyphs.py`, D36).
 5. **Layout & Images**
    - Plates (portraits, handwritten letter facsimiles, envelopes, seals, postmarks) misplaced, misaligned, or missing illustration markers/captions.
    - Running heads, page numbers, catchwords, or marginal dates/letter numbers leaking into body text.

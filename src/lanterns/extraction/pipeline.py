@@ -25,6 +25,7 @@ from lanterns.core.cost import CostLedger
 from lanterns.core.models import BlockIR, PageIR
 from lanterns.core.paths import RepoPaths
 from lanterns.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, parse_model_route
+from lanterns.extraction.quote_glyphs import harmonize_quote_glyphs
 from lanterns.extraction.batch_runner import execute_batch_candidate_pages
 from lanterns.extraction.line_wraps import resolve_page_ir_line_wraps
 from lanterns.extraction.normalize import normalize_wire_to_page_ir, solve_monotonic_folios
@@ -180,7 +181,8 @@ def resolve_compile_pages(
     active_run_id: str,
     repo_root: str | Path | None,
 ) -> tuple[list[PageIR], Path | None]:
-    """Resolve explicit `pages` or load extracted `PageIR`s (with optional `seam_breaks_auto.json`) from `run_dir`."""
+    """Resolve explicit `pages` or load extracted `PageIR`s from `run_dir`, applying `seam_breaks_auto.json` and
+    book-attested quote-glyph harmonization (D36) before any Plane-2 human corrections."""
     resolved_run_dir = (
         Path(run_dir)
         if run_dir is not None
@@ -189,7 +191,7 @@ def resolve_compile_pages(
     if pages is not None:
         return list(pages), resolved_run_dir
     raw_pages = load_pages_from_run_dir(resolved_run_dir or "")
-    return apply_seam_breaks_auto(raw_pages, resolved_run_dir), resolved_run_dir
+    return harmonize_quote_glyphs(apply_seam_breaks_auto(raw_pages, resolved_run_dir)), resolved_run_dir
 
 
 def read_ledger_spend(run_dir: Path | None, pages: list[PageIR]) -> float:

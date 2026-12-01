@@ -8,7 +8,7 @@
       "claude-opus-5-5 visual check against benchmark scan"
     ],
     "checked_on": "2026-12-01",
-    "notes": "10 corrections: printed_folio '[30]' -> '20' and folio block -> '<unclear>20</unclear>' (digits are destroyed by a compression blot; '20' read from the source PDF's text layer and confirmed by neighbouring pages 19 and 21); running header: '<unclear>LIFE</unclear>' marked (blotted) and '[CHAP. II.' -> '[<sc>Chap.</sc> II.' (C + small caps); footnote callout after 'Bianca,' changed from <sup>1</sup> to <fnref>1</fnref>; blotted word 'the <unclear>most</unclear> in number' -> '<unclear>more</unclear>' and 'growing, <unclear>by</unclear> the most' -> '<unclear>as</unclear>' (both read from the source PDF's text layer, which was OCR'd from the image before the blots, and agree with witnesses); wrapped seven blotted single-letter words in <unclear>a</unclear> (is a great justicer, palace a fair, concubine, a Venetian, passage of a river, raise a great toll, married a year) - the blots hide them on the scan, readings from the source PDF text layer. Uncertain: all <unclear> spans are invisible on this scan, so they rest on the source PDF text layer, not the benchmark image. Kept the convention of closing up the printer's thin space before ';' and ':'. Library stamp kept as empty scanner_residue."
+    "notes": "10 corrections: printed_folio '[30]' -> '20' and folio block -> '<unclear>20</unclear>' (digits are destroyed by a compression blot; '20' read from the source PDF's text layer and confirmed by neighbouring pages 19 and 21); running header: '<unclear>LIFE</unclear>' marked (blotted) and '[CHAP. II.' -> '[<sc>Chap.</sc> II.' (C + small caps); footnote callout after 'Bianca,' changed from <sup>1</sup> to <fnref>1</fnref>; blotted word 'the <unclear>most</unclear> in number' -> '<unclear>more</unclear>' and 'growing, <unclear>by</unclear> the most' -> '<unclear>as</unclear>' (both read from the source PDF's text layer, which was OCR'd from the image before the blots, and agree with witnesses); wrapped seven blotted single-letter words in <unclear>a</unclear> (is a great justicer, palace a fair, concubine, a Venetian, passage of a river, raise a great toll, married a year) - the blots hide them on the scan, readings from the source PDF text layer. Uncertain: all <unclear> spans are invisible on this scan, so they rest on the source PDF text layer, not the benchmark image. Kept the convention of closing up the printer's thin space before ';' and ':'. Library stamp kept as empty scanner_residue.\n2026-12-01: 5 apostrophes (Pope’s, Maximilian’s, d’Este, de’ Medici, Parma’s) corrected from straight ' to ’; at full zoom they have the same comma shape as the printed commas."
   },
   "printed_folio": "20",
   "continues_from_prev": true,
@@ -34,13 +34,13 @@
     },
     {
       "type": "body",
-      "text": "Two years since he married la Signora Bianca,<fnref>1</fnref> his concubine, <unclear>a</unclear> Venetian of Casa Capelli, whereby he entered straiter amity with the Venetians. With the Pope he hath good intelligence, and some affinity by the marriage of Signor Jacomo, the Pope's son, in Casa Sforza.",
+      "text": "Two years since he married la Signora Bianca,<fnref>1</fnref> his concubine, <unclear>a</unclear> Venetian of Casa Capelli, whereby he entered straiter amity with the Venetians. With the Pope he hath good intelligence, and some affinity by the marriage of Signor Jacomo, the Pope’s son, in Casa Sforza.",
       "epistolary_transition": "none",
       "note_label": null
     },
     {
       "type": "body",
-      "text": "To the Emperor he is allied, his first wife being the emperor Maximilian's sister.",
+      "text": "To the Emperor he is allied, his first wife being the emperor Maximilian’s sister.",
       "epistolary_transition": "none",
       "note_label": null
     },
@@ -82,7 +82,7 @@
     },
     {
       "type": "body",
-      "text": "The Duke of Ferrara, Alfonso d'Este, the fifth duke, now about forty years of age; his first wife Lucretia, daughter to Cosmo de' Medici, whom they say he poisoned; his second, daughter to Ferdinand the Emperor; his third wife now living, Anne, daughter to the Duke of Mantua. He hath no child. The chief cities of his state are Ferrara, Modena, and Reggio: he is rich in money, growing, <unclear>as</unclear> the most of Italy, of exactions; of all the princes in Italy, alone inclineth to the French; with the Pope hath some jar about the passage of <unclear>a</unclear> river. The Venetians and he still in great hatred; with Florence hath enmity; with Lucca little skirmishes every year for a castle he buildeth on their confines, to raise <unclear>a</unclear> great toll in a strait passage, by reason of his mother a Guise.",
+      "text": "The Duke of Ferrara, Alfonso d’Este, the fifth duke, now about forty years of age; his first wife Lucretia, daughter to Cosmo de’ Medici, whom they say he poisoned; his second, daughter to Ferdinand the Emperor; his third wife now living, Anne, daughter to the Duke of Mantua. He hath no child. The chief cities of his state are Ferrara, Modena, and Reggio: he is rich in money, growing, <unclear>as</unclear> the most of Italy, of exactions; of all the princes in Italy, alone inclineth to the French; with the Pope hath some jar about the passage of <unclear>a</unclear> river. The Venetians and he still in great hatred; with Florence hath enmity; with Lucca little skirmishes every year for a castle he buildeth on their confines, to raise <unclear>a</unclear> great toll in a strait passage, by reason of his mother a Guise.",
       "epistolary_transition": "none",
       "note_label": null
     },
@@ -94,7 +94,7 @@
     },
     {
       "type": "body",
-      "text": "William, of the house of Gonsaga, the third duke of Mantua; his wife Barbara daughter to the Emperor Ferdinand, by whom he hath a son of twenty-two years of age, and a daughter. His son is called Vincentio, his daughter Anne married of late to the Duke of Ferrara; his son likewise married <unclear>a</unclear> year sithence to the Prince of Parma's daughter. The Duke hisself very deformed and crook-backed, well in years. Monferrat like-",
+      "text": "William, of the house of Gonsaga, the third duke of Mantua; his wife Barbara daughter to the Emperor Ferdinand, by whom he hath a son of twenty-two years of age, and a daughter. His son is called Vincentio, his daughter Anne married of late to the Duke of Ferrara; his son likewise married <unclear>a</unclear> year sithence to the Prince of Parma’s daughter. The Duke hisself very deformed and crook-backed, well in years. Monferrat like-",
       "epistolary_transition": "none",
       "note_label": null
     },

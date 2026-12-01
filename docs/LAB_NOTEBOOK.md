@@ -170,3 +170,15 @@ Reproducible scripts, seam strips, and `cost_ledger*.jsonl` preserved in gitigno
 2. **Claude, ranked:** Opus is a close third on text and is the best Claude reader. Sonnet makes about 2.8× Hydrogen's character errors, keeps fewer special characters (95.4%) and misses 6 of 29 letter-start pages. The Hydrogen diff-audit lifts Sonnet's text (CER 0.557% → 0.389%, special characters 95.4% → 98.6%) but cannot fix its structure. Haiku is unfit as a Pass-1 reader: it modernizes long-s, scores 0.787 on block types, and collapsed the 26-row 1615 invoice table (38% CER on that page).
 3. **The bake-off's "scan truth" was wrong in at least three places** (Hooker c/e mix-up, Colville `lieutenantis`, Aurangzeb `Bahádūr`/`Firūz`). On Hooker the Claude models were the faithful ones and Gemini Flash had silently corrected the printer. Gold built from "the best model plus patches" inherits such errors, which is why D33 requires gold checked against the scan.
 4. **Biggest remaining error sources** (across models): multi-barred `f` notation (Euler), worn type in Latin astronomy tables (Newton–Cotes), table rows, Perso-Arabic footnotes (Tipu) and polytonic Greek. These are the page types to add next.
+
+## 12. Curly-Quote Harmonization Benchmark (`2026-12-01`, `$0.00`, `D36`)
+
+| Test | Data | Result |
+|---|---|---|
+| Straighten and re-curl `gemini-4-hydrogen`'s curly prose | 23,908 marks, 16 collections | **98.81%** restored; worst book 96.5% (Tagore *Glimpses* 1921) |
+| Rule variant: pairing open and close marks across a block | same | 95.6% (running line-start quotes in Tipu Sultan 1811 break parity); rejected |
+| Rule variant: look behind past spaces | same | 91.6% (an opening quote often follows a full stop); rejected |
+| Apply to bake-off outputs on the 39 gold pages | 6 models | CER lower for every model, 0 pages worse: Sonnet 0.519→0.404%, Opus 0.297→0.170%, Hydrogen 0.208→0.160%, Carbon 0.176→0.166% |
+| Corpus reach | 103 canonical runs | ≈56,600 marks changed in 100 runs; not attested (left as read): Newton–Bentley 1756, Tagore 1917 |
+
+Side finding: the Bacon 1861 gold page (`exam_09`) had kept straight apostrophes from its draft; at full zoom the print shows the same comma shape as its commas, so they were corrected to `’`.
