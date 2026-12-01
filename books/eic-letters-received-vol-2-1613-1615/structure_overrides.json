@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "eic-letters-received-vol-2-1613-1615",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): the second consultation printed under No. 169 had been published as a letter.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 166,
+      "block_id": "p0166-b0014",
+      "bbox_y0": 405.0,
+      "anchor_text_prefix": "A consultation of merchants whose names ",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

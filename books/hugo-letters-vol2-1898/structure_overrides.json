@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "hugo-letters-vol2-1898",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): Poirson's note, quoted inside Hugo's letter, had been published as a separate letter.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 24,
+      "block_id": "p0024-b0005",
+      "bbox_y0": 345.0,
+      "anchor_text_prefix": "I wish to congratulate you to-day, dear ",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

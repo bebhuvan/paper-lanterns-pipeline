@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "bapu-mira-letters",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): a letter's last page (p. 391) had been split off after a plate; two postcards (18-5-'42, 3-8-'44) had been merged into the editor's narrative. Also: the plate on p. 390 sits mid-letter; keep it in place so the letter's last page stays with the letter.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 366,
+        "block_id": "p0366-b0003",
+        "bbox_y0": 467.0,
+        "anchor_text_prefix": "Postcard",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Postcard"
+    },
+    {
+      "anchor": {
+        "page_number": 376,
+        "block_id": "p0376-b0002",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "Postcard",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Postcard"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 390,
+      "block_id": "p0390-b0001",
+      "bbox_y0": 15.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 391,
+      "block_id": "p0391-b0001",
+      "bbox_y0": 70.0,
+      "anchor_text_prefix": "to be doing your duty to the fullest ext",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "letters-from-famous-people-1925",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): five closing verse quotations (with their writers' signatures) had been split off from the pieces they end.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 73,
+      "block_id": "p0073-b0005",
+      "bbox_y0": 535.0,
+      "anchor_text_prefix": "“No man is born into the world whose wor",
+      "source": "model"
+    },
+    {
+      "page_number": 92,
+      "block_id": "p0092-b0008",
+      "bbox_y0": 385.0,
+      "anchor_text_prefix": "“This above all—to thine own self be tru",
+      "source": "model"
+    },
+    {
+      "page_number": 169,
+      "block_id": "p0169-b0006",
+      "bbox_y0": 410.0,
+      "anchor_text_prefix": "“Are you in earnest? Seize this very min",
+      "source": "model"
+    },
+    {
+      "page_number": 236,
+      "block_id": "p0236-b0004",
+      "bbox_y0": 277.0,
+      "anchor_text_prefix": "“Take temperance to thy breast, while ye",
+      "source": "model"
+    },
+    {
+      "page_number": 348,
+      "block_id": "p0348-b0003",
+      "bbox_y0": 235.0,
+      "anchor_text_prefix": "“To thrill with the joy of girded men\nTo",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

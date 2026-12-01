@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "eic-letters-received-vol-3-1615",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): No. 251's 10 March addition ('kept till the 10th March') rejoined; two abstract entries in the No. 313 digest are not letters; No. 291 (Antheuniss to Samuel, printed in full) had been classed as a document.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 201,
+        "block_id": "p0201-b0010",
+        "bbox_y0": 682.0,
+        "anchor_text_prefix": "291",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "291"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 61,
+      "block_id": "p0061-b0004",
+      "bbox_y0": 268.0,
+      "anchor_text_prefix": "Aboard the Hector in 14° latitude, the 1",
+      "source": "model"
+    },
+    {
+      "page_number": 278,
+      "block_id": "p0278-b0008",
+      "bbox_y0": 435.0,
+      "anchor_text_prefix": "The New Year's Gift and Solomon depart c",
+      "source": "model"
+    },
+    {
+      "page_number": 279,
+      "block_id": "p0279-b0004",
+      "bbox_y0": 555.0,
+      "anchor_text_prefix": "4\nJohn Sandcroft and Edmond Aspinall in ",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

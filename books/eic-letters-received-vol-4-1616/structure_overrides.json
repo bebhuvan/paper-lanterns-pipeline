@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "eic-letters-received-vol-4-1616",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): No. 358 (Cocks to Wickham, 'kept till' 1 and 11 May) had been split into three letters; No. 346 (the Zamorin of Calicut to King James, printed in full) had been classed as a document.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 104,
+        "block_id": "p0104-b0007",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "346",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "346"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 136,
+      "block_id": "p0136-b0009",
+      "bbox_y0": 758.0,
+      "anchor_text_prefix": "Kept till the 1st of May, 1616.",
+      "source": "model"
+    },
+    {
+      "page_number": 138,
+      "block_id": "p0138-b0008",
+      "bbox_y0": 495.0,
+      "anchor_text_prefix": "Mr. Wickham, For want of conveyance I ha",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

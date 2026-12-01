@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "dostoevsky-letters-reminiscences-1923",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): lines quoted from a letter inside the editor's narrative had been published as a letter.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 186,
+      "block_id": "p0186-b0005",
+      "bbox_y0": 385.0,
+      "anchor_text_prefix": "' On June 11 I returned from Moscow to R",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "dostoevsky-family-friends-1914",
+  "notes": "2026-12-01 legacy-letter-map reconciliation (AI scan check, model-sourced anchors, not human proofreading): a Tolstoy quotation in the closing narrative had been published as a letter.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 387,
+      "block_id": "p0387-b0005",
+      "bbox_y0": 262.0,
+      "anchor_text_prefix": "“ I wish I had the power to say all that",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}
