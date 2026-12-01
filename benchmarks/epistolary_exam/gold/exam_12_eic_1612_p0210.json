@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_12_eic_1612_p0210",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: the hanging-indent argument 'A relation in two papers ...' retyped editorial -> letter_header (it is the document's own title, not an editor's note; manifest expects no editorial block); 'quantity ;' -> 'quantity;' (typographic space before semicolon not transcribed, same policy as exam_10 and exam_11). Everything else checked line by line and matches: woodcut initial T read as 'THE 2nd of April'; old-style figures 1612/16th/7th/9th; the stray mark in 'in-the Peppercorn' is scan residue; blank lacuna '[       ]' kept as a bracketed gap; 'Bab-el-' / 'Mandeb' line break joined as the genuine compound 'Bab-el-Mandeb'. 'May, and' in the argument is a comma (zoomed). Uncertain: running-head apostrophe in COMPANY’S is tiny italic, read as curly."
+  },
+  "printed_folio": "162",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "162",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<i>EAST INDIA COMPANY’S RECORDS</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "83",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "A relation in two papers of my time spent since the second of April 1612 when I was left by Sir H. M. to guard Aden till [<i>torn away</i>] of May, and from thence of the principals of our business till the 16th of August, when we disembarked out of the Straits of Bab-el-Mandeb.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "THE 2nd of April, in the Peppercorn, I took leave of Sir H. M. 9 leagues E.N.E. from the city of Aden before which town I lay till the 16th August, my business there was, by my direction from my General, to keep all nations both friends and foes from arriving there for this monsoon, and to put them [<i>torn</i>] the straits of Bab-el-Mandeb (where he, with the Trades Increase and Darling were gone to lie to intercept their passage). Which business with all diligence I did perform. The 7th of May when I esteemed the easterly monsoon expired, finding variable winds to be come, I departed towards the Red Sea, and by reason of scanty winds it was the 9th day morning before I recovered the Bab, or Straits, where to some trouble of mind, in regard to the contrary winds I found and for that as I expected I found not Sir H. M. nor any to inform me whither he was gone, or whether I might on the Arabian or on the Habishin coast I were best to seek for him, notwithstanding, the General, at his departure, left a letter at the Bab for me, but none came to me. This present 9th day morning, in the Straits, I took [<i>torn</i>] Larree (Lahori Bandar) the port town of the river Sinda (Indus), who at first acknowledged himself a subject to the great Mogul, with whom I luffed up into [a bay on the East] side and anchored, I sending my merchants to search what he was laden with, who found divers packs and fardles of cloth, packs and fardles of seeds [of divers sorts, leather] jars of butter and jars of [       ] oil (which some eat and some burn in lamps) a great quantity; and since, for want of water, she having many passengers, I could not fitly keep her with me being uncertain of a wind, I resolved to take out of her the likeliest packs of Indian cloth to serve for our return, with some butter and oil for our needful uses, as by the purser’s and factor’s notes appear, and so send them with the rest to hasten to Moho, into",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

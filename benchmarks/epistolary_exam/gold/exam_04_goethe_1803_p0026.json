@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_04_goethe_1803_p0026",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) signature recased to <sc>Goethe.</sc> (full-size G, rest small capitals; convention inside <sc>: full capitals upper case, small capitals lower case, matching the guard's sc-visual uppercasing); (2) ENCLOSURE heading recased to <sc>enclosure.</sc> (all small capitals); (3) italic question mark after Concert-Meister moved inside <i>. Typographic thin spaces before ; and ? (e.g. 'Meister ?', 'possible ;') are not transcribed. A faint speck after 'published.' before the four spaced dots is ink noise, not a character. Running header left as plain upper case (furniture). No uncertain readings."
+  },
+  "printed_folio": "12",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "12",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "GOETHE’S LETTERS",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "[1803.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "only a few words, to accompany the enclosed sheet. I shall continue my reflections, and therefore only touch the main points as briefly as possible; you will yourself of course supply the details.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Of Mozart’s biography I have heard nothing further as yet, but shall inquire about it, and about the author too.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Your beautiful Queen made several people happy on her journey, none more so than my mother; nothing could have given her more pleasure in her declining years.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Be sure to write to me from time to time, and please send me the play-bills month by month. Pray also give me some account of the performance of my <i>Natürliche Tochter</i>, only speak frankly and without reserve. As it is, I am inclined to shorten some scenes, which must seem long, even if they are admirably acted.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Will you give me a sketch of the duties of a <i>Concert-Meister?</i> in so far, at least, as it is necessary for one like me to know, so that I may to some extent be able to judge of a man in this position, and possibly to guide him.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Madame Mara sang last Tuesday in Lauchstädt; I have not yet heard how it went off.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Thank you heartily for myself and my friends for the songs, which I received through Herr von Wolzogen. There was no time to think of producing anything new.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I hope soon to send you the proof-sheets of my poems, with the request that you will keep them secret until they are published. . . . .",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "<sc>Goethe.</sc>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "heading",
+      "text": "<sc>enclosure.</sc>",
+      "epistolary_transition": "starts_enclosure",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "You will by this time have before you in print the <i>Braut von Messina</i>, and be able to appreciate more accurately what the poet has achieved; you will also gather from his preface, what he thinks about the matter, and learn how far you agree with him. With reference to your letter, I will jot down my thoughts on this subject, for a few words will suffice to make us intelligible to one another.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "In Greek tragedy the Chorus is seen in four Epochs.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "In the first Epoch, a few characters calling up the past into the present are introduced between the singing, in",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_11_dostoevsky_1870_p0219",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: 'Æt. 48]' was a separate margin_note; it is part of the printed running-head line, so merged into the running_header ('<sc>Æt.</sc> 48] TELEGRAMS AND THALERS'); italics fixed in 'it <i>is</i> a serious personal offence!' (only 'is' is italic; draft italicised the whole clause); body callout 'hand<sup>1</sup>' -> 'hand<fnref>1</fnref>'; continues_from_prev false -> true (page opens mid-sentence 'the envelope...'). Notes: thin typographic spaces before ! ? : and inside quotation marks ('days !', 'adds : “ Of', 'expense ”!') are not transcribed (policy shared with exam_10 and exam_12; a human checker may prefer to keep them); footnote's leading superscript marker kept as <sup>1</sup> (it is the note's own label, not a callout). A pencil bracket in the right margin beside the last six text lines is a reader mark and is not transcribed."
+  },
+  "printed_folio": "183",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<sc>Æt.</sc> 48] TELEGRAMS AND THALERS",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "183",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "the envelope with the post-mark intact. It’s unheard of—not to reply for <i>six days</i> to a telegram, that he himself <i>made me send</i>, when a letter would have taken only four days! Such negligence is unpardonable, insulting! It is a personal offence. For I had told him about my wife and her accouchement. He had bound himself to me in advance, by making it seem superfluous that I should apply to Katkov: it <i>is</i> a serious personal offence!",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "He requests me to explain by telegram what my first telegram meant, and adds: “Of course at my expense”! Doesn’t he know, then, that an unstamped telegram is accepted nowhere, and that consequently I must have two thalers before I can send one? After all my letters, is he unable to divine that it’s possible I may not have those two thalers? It is the thoughtlessness of a man who cares nothing for his fellow’s perplexity. And then they demand of me lucid art, effortless and untroubled poetry, and point me to Turgenev and Gontscharov! If they but knew the conditions under which <i>I</i> have to work! . . .",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "LII",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<i>To Apollon Nikolayevitch Maikov</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "<sc>Dresden</sc>,\n<i>February</i> 12 [24], 1870.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "My attacks, after a long respite, are now coming on me terribly again, and disturb me in my work. I have a big idea in hand<fnref>1</fnref>; I don’t mean that the execution is big, but the idea <i>as such</i>. It is somewhat in the kind of “Raskolnikov” [“Crime and Punishment”], but is still closer to actuality, and deals with",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "<sup>1</sup> “The Possessed.”",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_08_gandhi_govt_1943_p0079",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "3 corrections: joined line-end hyphenation 'distinc-tion' to 'distinction'; split letter 45's body into its three printed paragraphs as separate body blocks (draft had joined them with newlines); 'objection, he' changed to 'objection. he' as printed (the mark after 'objection' is a small baseline dot, a period-like glyph, possibly a damaged comma; transcribed as a period, the printed glyph). Letter numbers 44/45 kept as letter_header, 49 and 'G.C.–4' (en dash confirmed) kept as folio furniture."
+  },
+  "printed_folio": "49",
+  "continues_from_prev": false,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "letter_header",
+      "text": "44",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Detention Camp,\n2nd March, 1943",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "Dear Col. Bhandari,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "You were good enough yesterday, my day of silence, to tell me that the Government had restricted to my two sons the admission of outsiders at the breaking of the fast tomorrow. Whilst I am thankful for the concession I am unable to avail myself of it. For, as the Government know, I make no distinction between sons born to me and numerous others who are as dear to me even as they are. I told you three or four days ago that, if the Government allowed any outsiders to be present at the breaking of the fast, they should allow all—nearly fifty—who are at present in Poona, and who have been allowed to visit me during the fast. I see that that was not to be.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "valediction",
+      "text": "Yours sincerely,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "M. K. Gandhi",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "45",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Detention Camp,\n12-3-1943",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "Dear Col. Bhandari,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "With reference to the talk this morning, we would like to bring the following facts to your notice.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "As regards Mrs. Gandhi, she has been suffering from chronic bronchitis with dilatation of the bronchi. She has also complained latterly of pain of an anginal character and has had attacks of tachycardia with heart rate of 180 per minute. As you must have noticed, she often gets puffiness of the face and eyelids especially in the mornings. Her physical disabilities are telling upon her mental condition, though Gandhiji’s company mitigates that to a large extent. In view of all this we are of the opinion that she should have a whole time nurse companion with her. A person who can speak her language and is known to her personally is likely to succeed better.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "As regards Gandhiji we are of the opinion that he will require careful nursing and looking after for another month or so. If Kanu Gandhi can be left for that period it will be the best, as he is attached to Gandhiji and has been trained to anticipate his wants. If the Government have no objection. he is ready and willing to stay as long as he is required.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "valediction",
+      "text": "Yours sincerely,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "M. D. D. Gilder\nS. Nayyar",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "49",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "G.C.–4",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

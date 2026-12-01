@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_06_eic_1611_p0150",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) 'MR. FEMELL' is printed in full capitals (woodcut drop-cap M joined to 'R. FEMELL'), not small caps — removed <sc> and restored upper case; (2) straight apostrophes to ’ in 'Aga’s' and in the running header 'COMPANY’S'; (3) continues_from_prev set to false because the first line 'Thus with very hearty...' is first-line indented (prompt rule), even though letter 51 continues from the previous page and the expectations file says true. Ink specks after 'both,' and 'to' are noise. '52' kept as <b> (heavier face than the body text, mildly uncertain). No other uncertain readings."
+  },
+  "printed_folio": "102",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "102",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<i>EAST INDIA COMPANY’S RECORDS</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Thus with very hearty commendations and prayers to the Almighty for your safety, I rest",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "valediction",
+      "text": "Your very loving friend",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "Henry Middleton.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "postscript",
+      "text": "P.S. I pray you let Mr. Williams buy me some buttons and silk of several colours.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<b>52</b>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "Sir Henry Middleton to Lawrence Femell.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Laus Deo. Increase. the 16th of May, 1611.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "MR. FEMELL, I have received yours this morning, whereby I perceive the Aga’s answer to my former demands to be negative and respectless. Whereas he saith he will send me neither beeves nor sheep, were it not for harming you, I would make him send me both, and he should know that he is more in my debt. But forbearance is no acquittance, but let him not presume too far for having you in his hand, neither let him think that I will be tied to anything unreasonable, or which in some sort seemeth not good to myself. For your sakes which are there, I will forbear to use what means I could for the recovering of old ropes, cables, plate and suchlike (which I formerly demanded and he denieth) otherwise I would make him glad to send them. It is but his bragging to say he little esteemeth my threats, for I know his fear well enough. Whereas he wisheth me to be quiet, how can I contain myself, having received so many wrongs and just causes of disquiet, but at the entreaty of the Shabunder and Nahuda Mahomet I will forbear to do what I might, and for the ending of things well, how can I choose but doubt it, having to deal with such faithless people. I will not forbear to burn the India ships, which are my friends, rather than I will lose the benefit of a revenge upon so vile a traitor. Whereas he braggeth that he is governor by land as I am by sea, his government hath been such as hath spoiled the scale and before long will cost him his head. If I shoot at the",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

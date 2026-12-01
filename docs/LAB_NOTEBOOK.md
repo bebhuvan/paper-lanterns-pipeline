@@ -131,3 +131,20 @@ Reproducible scripts, seam strips, and `cost_ledger*.jsonl` preserved in gitigno
 
 
 
+
+## 10. First Gold-Standard Accuracy Baseline (`2026-12-01`, `$0.00`, `D33`)
+
+**Setup:** The 12 exam pages were drafted from `_exam_live_v1` (`gemini-3.8-flash` / `gemini-4-hydrogen`) and checked line by line against the scans by AI reviewers (status `model_checked`, **not** `human_verified`, so every number below is provisional). About 55 corrections were made across the 12 drafts. Typical fixes: line-end hyphens left in words, `<sup>` used where a footnote callout `<fnref>` was needed, merged paragraphs, mistyped blocks, and guessed words under ink blots. Model outputs from the 2026-11-29 bake-off were re-scored on the 5 pages they share with the exam (`exam_01, 02, 07, 08, 09` ↔ bake-off `p09, p15, p11, p04, p08`) with `lanterns gold-score --predictions-dir <arm dir of <exam_id>.json wire files>`.
+
+| Model (bake-off arm) | Pages | CER | WER | Diplomatic-char recall | Block-type acc. |
+|---|---:|---:|---:|---:|---:|
+| `gemini-4-carbon` (`G4`) | 5 | **0.027%** | 0.15% | 100% | 0.96 |
+| `claude-opus-5-5` (`A4`) | 5 | 0.066% | 0.37% | 100% | 1.00 |
+| `claude-sonnet-5-5` (`A2`) | 5 | 0.186% | 0.74% | 100% | 0.89 |
+| `gemini-4-hydrogen` (`G3`) | 5 | 0.199% | 0.44% | 100% | 1.00 |
+| `gemini-3.8-flash` (`G2`) | 5 | 0.398% | 0.59% | 100% | 0.96 |
+| `claude-haiku-5-5` (`A1`) | 5 | 0.890% | 3.01% | **8.7%** | 0.84 |
+| `gemini-3.5-flash-lite` (`G1`) | 5 | 1.647% | 2.87% | 95.7% | 0.85 |
+| Drafting models (`_exam_live_v1`, biased: gold started from their output) | 12 | 0.256% | 1.00% | 100% | 0.92 |
+
+**Findings:** (1) `claude-haiku-5-5` turned every long-`ſ` on both Newton pages into `s` (0/21 kept), so it is unfit as a Pass-1 reader for pre-1800 print. (2) The audit hybrids `H1_auto`/`H2_auto` scored identically to their base readers on these 5 pages; the audit layer made no difference here. (3) 5 pages is far too few to rank the top models: one or two words decide the order. Grow the gold set before acting on rankings. (4) For 3 pages (`exam_01`, `exam_05`, `exam_06`), the expectation files' `continues_from_prev_page` / `continues_to_next_page` (meaning "the letter carries over") disagree with the gold's Pass-1 paragraph rule (meaning "a paragraph is split across the page"); this needs reconciling.

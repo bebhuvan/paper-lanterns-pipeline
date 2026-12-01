@@ -603,6 +603,33 @@ def _cmd_benchmark(args: argparse.Namespace, repo: RepoPaths) -> int:
     return 0 if res.get("ok", True) else 1
 
 
+def _cmd_gold_score(args: argparse.Namespace, repo: RepoPaths) -> int:
+    from lanterns.validation.gold_standard import score_gold_set
+
+    exam_dir = Path(args.exam_dir) if args.exam_dir else repo.benchmarks_dir / "epistolary_exam"
+    res = score_gold_set(exam_dir, Path(args.predictions_dir))
+    if not args.per_page:
+        res.pop("pages")
+    _print_json(res)
+    return 0
+
+
+def _cmd_gold_draft(args: argparse.Namespace, repo: RepoPaths) -> int:
+    from lanterns.validation.gold_standard import draft_gold_from_prediction
+
+    exam_dir = Path(args.exam_dir) if args.exam_dir else repo.benchmarks_dir / "epistolary_exam"
+    target = exam_dir / "gold" / f"{args.page_id}.json"
+    if target.exists():
+        print(f"Refusing to overwrite existing gold file: {target}", file=sys.stderr)
+        return 1
+    prediction = json.loads(Path(args.from_prediction).read_text(encoding="utf-8"))
+    label = args.drafted_from or str(prediction.get("model") or Path(args.from_prediction).name)
+    draft = draft_gold_from_prediction(args.page_id, prediction, drafted_from=label)
+    atomic_write_json(target, draft.model_dump(mode="json"))
+    print(f"Wrote draft gold page {target} (status: draft; check it against the scan before relying on it)")
+    return 0
+
+
 def _register_ingest_subparsers(sub: Any) -> None:
     p_init = sub.add_parser("init-book", help="Register a correspondence volume in books/<book_id>/book.toml")
     p_init.add_argument("book_id")
@@ -720,6 +747,15 @@ def _register_ops_subparsers(sub: Any) -> None:
         action="store_true",
         help="Validate exam splits and expectations without scoring PageIR predictions",
     )
+    p_gs = sub.add_parser("gold-score", help="Score page predictions against hand-checked gold transcriptions ($0)")
+    p_gs.add_argument("--predictions-dir", required=True, help="Directory of <page_id>.json PageIR or wire predictions")
+    p_gs.add_argument("--exam-dir", default=None)
+    p_gs.add_argument("--per-page", action="store_true", help="Include every page's scores and type confusions")
+    p_gd = sub.add_parser("gold-draft", help="Start a draft gold transcription from a model prediction")
+    p_gd.add_argument("page_id")
+    p_gd.add_argument("--from-prediction", required=True, help="PageIR or wire JSON to start from")
+    p_gd.add_argument("--drafted-from", default=None, help="Label recorded as the draft's origin")
+    p_gd.add_argument("--exam-dir", default=None)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -752,6 +788,8 @@ COMMAND_HANDLERS: dict[str, Callable[[argparse.Namespace, RepoPaths], int]] = {
     "doctor": _cmd_doctor,
     "gc": _cmd_gc,
     "benchmark": _cmd_benchmark,
+    "gold-score": _cmd_gold_score,
+    "gold-draft": _cmd_gold_draft,
 }
 
 

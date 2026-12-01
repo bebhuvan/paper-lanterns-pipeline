@@ -102,6 +102,8 @@ flowchart TD
 
 **Provenance Tiers:** `blocked` (any blocker or `< 70`) -> `community` (`0` blockers, `>= 70`) -> `machine_checked` (`0` blockers, `0` hotspots, `>= 95`) -> `source_certified` (`>= 96` AND `100%` pages `verified` in `proof_ledger.json` with `p2_verifier_id != p1_reviewer_id`).
 
+**The rubric is not an accuracy measure.** It counts what automatic checks can see (leaks, lost blocks, broken footnote links, invalid files). It cannot see a wrong word that looks plausible. Character-level accuracy is measured separately against hand-checked gold transcriptions (§3.5).
+
 ### 3.4 Quality North Star, Living Failure-Class Taxonomy & Model Strategy
 
 **Quality North Star:** Approach **Project Gutenberg** and **Standard Ebooks** publication craft across **extraction** (as close to 100% diplomatic fidelity as possible), **assembly** (clean boundaries, apparatus, and metadata), and **packaging** (world-class EPUB 3.3, full-book HTML, Individual Online Letters, Scholarly Markdown, Hugo content, and TEI P5 XML), leaving only a small, well-flagged residual tail for community proofreading.
@@ -166,6 +168,12 @@ flowchart TD
 - **Gemini (Primary Frontier Backbone):** Strongest all-era archival model in both founder experience and empirical benchmarks (`gemini-4-hydrogen` Batch for primary extraction across archaic long-s, polyglot, Indic, and modern print; `gemini-3.8-flash` for Pass 2A/2B structure; `gemini-decision-1` for zero-output-token Pass 2C boundary checks; see [LAB_NOTEBOOK.md §§1, 3–5](LAB_NOTEBOOK.md)).
 - **DeepSeek (Candidate Low-Cost Bulk & Text Third-Eye Route):** Reserved as a low-cost candidate for bulk text-layer verification (e.g., cross-checking assembled prose for abrupt page-turn drops, broken cross-references, sequence skips, and name/spelling anomalies) and third-eye auditing—**must** pass pixel-/ground-truth-scored canaries in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) before assuming any vision-OCR role.
 - **Claude (Opus/Sonnet — Cross-Family Fallback & Selective Witness):** Founder's early tests found Claude weaker on archaic historical material—consistent with [LAB_NOTEBOOK.md §§1, 3.2](LAB_NOTEBOOK.md), where `claude-sonnet-5-5` dropped pre-1800 medial `ſ` and trailed `gemini-4-hydrogen` on `<fnref>` recall (`82.4%` vs. `100%`), while `claude-haiku-5-5` dropped Russian acutes. At the same time, `claude-opus-5-5` matched `17/17` long-s fidelity and `claude-sonnet-5-5` Batch reliably extracted post-1800 volumes and rescued `RECITATION`/content-filtered pages, making Claude valuable strictly as a targeted cross-family fallback and verification witness rather than an across-the-board primary reader on archaic volumes.
+
+### 3.5 Gold-Standard Accuracy (`validation/gold_standard.py`, D33)
+- **Gold pages** live in `benchmarks/epistolary_exam/gold/<page_id>.json`, one per exam page, beside the scan in `pages/`. Each holds the exact diplomatic reading text, block types, letter starts, footnote labels and page continuation flags.
+- **Verification status is mandatory:** `draft` (a model's output, unchecked) → `model_checked` (checked against the scan by an AI reviewer) → `human_verified` (checked by a person). Any score against gold that is not all `human_verified` is reported as `provisional`.
+- **Metrics** (`lanterns gold-score --predictions-dir DIR`): character error rate and word error rate over reading text (furniture excluded, whitespace collapsed, the printer's space before `; : ! ?` ignored, text inside `<sc>` compared in capitals, nothing else folded), diplomatic-character recall (share of non-ASCII letters and marks such as `ſ`, `æ`, `ā`, Devanagari that survive), block-type accuracy with a list of confusions, letter-start, `<fnref>` and continuation agreement. Rates are micro-averaged per split.
+- **Growing the set:** `lanterns gold-draft <page_id> --from-prediction FILE` writes a `draft`; correct it against the scan and raise its status. Never score a model against gold drafted from that same model's output without saying so, because unchecked errors it shares with the draft go uncounted.
 
 ---
 

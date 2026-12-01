@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_07_newton_1756_p0015",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "1 correction: joined line-end hyphenation 'Earth-/quakes' to 'Earthquakes' (all four witnesses agree; the break falls at the line end so the scan cannot show whether the printer intended a hyphenated compound). Everything else matched the scan: long-s, small-caps BENTLEY, italic/roman split in the address, spaced 'SIR,' kept as 'SIR,', double rule as ornamental_break, catchword 'The' as folio furniture."
+  },
+  "printed_folio": "[ 13 ]",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "[ 13 ]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "LETTER II.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "address_block",
+      "text": "<i>For Mr.</i> <sc>Bentley</sc>, <i>at the Palace\nat</i> Worceſter.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "SIR,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I Agree with you, that if Matter evenly diffuſed through a finite Space, not ſpherical, ſhould fall into a ſolid Maſs, this Maſs would affect the Figure of the whole Space, provided it were not ſoft, like the old Chaos, but ſo hard and ſolid from the Beginning, that the Weight of its protuberant Parts could not make it yield to their Preſſure. Yet by Earthquakes looſening the Parts of this Solid, the Protuberances might ſometimes ſink a little by their Weight, and thereby the Maſs might, by Degrees, approach a ſpherical Figure.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "The",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

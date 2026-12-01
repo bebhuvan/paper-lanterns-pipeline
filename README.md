@@ -67,6 +67,8 @@ uv run lanterns render-hugo toru-dutt-life-letters-1921   # Hugo content for the
 # 6. Community proofing intake, benchmark, cache GC & catalog status
 uv run lanterns intake newton-bentley-1756 path/to/proposal.json
 uv run lanterns benchmark
+uv run lanterns gold-score --predictions-dir path/to/predictions   # accuracy vs hand-checked gold pages (D33)
+uv run lanterns gold-draft exam_13_some_page --from-prediction path/to/page.json   # start a new gold page
 uv run lanterns gc --apply
 uv run lanterns status
 uv run lanterns doctor

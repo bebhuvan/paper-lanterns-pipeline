@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_01_newton_1756_p0013",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Fixed valediction and dateline line breaks (draft held a literal backslash-n instead of a newline). Signature final mark changed from '.' to ',': the blurred mark descends below the baseline like the commas after 'Servant' and 'command'; all four second witnesses read '.', so this is the least certain reading on the page. Dateline '1692.' has a faint speck above the period (could be read as ':'), kept as '.'. continues_from_prev kept false although the letter continues from p. 10: line 1 is first-line indented, so the paragraph itself starts fresh on this page. Catchword 'LET-' and gathering mark 'C 2' kept as folio furniture."
+  },
+  "printed_folio": "[ 11 ]",
+  "continues_from_prev": false,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "[ 11 ]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "There is yet another Argument for a Deity, which I take to be a very ſtrong one, but till the Principles on which it is grounded are better received, I think it more adviſable to let it ſleep.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "valediction",
+      "text": "<i>I am,</i>\n<i>Your moſt humble Servant,</i>\n<i>to command,</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Cambridge,\nDecemb. 10, 1692.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "IS. NEWTON,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "C 2",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "LET-",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

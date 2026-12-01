@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_02_napoleon_1795_p0033",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Shoulder date 'Sept. 1795.' retyped margin_note -> running_header (it sits in the headline). 'Good bye! ... Marseilles.' retyped valediction -> body and its newline removed (it is an ordinary indented paragraph). Split merged paragraphs to match print: letter [19.] into 2 body blocks, letter [20.] into 4. Footnote callout 'Chiapé*' tagged <fnref>*</fnref>. 'to-mor-row' joined to 'to-morrow' (line-end soft hyphen removed, compound hyphen kept). Final 'Mediter-' kept with hyphen as it runs onto the next page. Print spaces before ! : ; (e.g. 'bye !', 'Rossi :') not reproduced, matching the other gold files. 'Milleli' is correct even though the typeface's e looks like c."
+  },
+  "printed_folio": "25",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<sc>Sept.</sc> 1795.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "ROYALIST AGITATION.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "25",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "[18.] <sc>Napoleon to Joseph.</sc>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Paris, Aug. 29, 1795.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Our affair with Milleli cannot be disposed of without the evidences. The army of the interior has accepted the constitution; several of the Sections of Paris have required the troops to be sent away, and the repeal of the decree which limits the renewal of the Convention to one-third; they have been ill received. In other respects all is quiet here; the mass of the Parisian people is good; some of the young people would like to carry further the reaction, but they are not dangerous.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Good bye! health, gaiety and happiness! I have heard nothing of what you tell me from Marseilles.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "[19.] <sc>Napoleon to Joseph.</sc>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Paris, Aug. 30, 1795.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I do not know what is become of Antoine Rossi: I am told that he is living near Avallon, in Burgundy.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "We are negotiating with the Empire; La Vendée is still in force; it is said that the English contemplate another landing. I should like to have my portfolio with all my papers. Let me know the political state of Corsica.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "[20.] <sc>Napoleon to Joseph.</sc>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Paris, Sept. 1, 1795.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "You wished to have letters of introduction to Villard from his father: I send them to you.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Chiapé<fnref>*</fnref> is to join the army of the Alps; Riter and Mayre remain with the army of Italy.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "There is here, as there is everywhere else, some excitement on account of the renewal of the Convention; the Royalists are agitating: we shall see what will happen.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "The estate which I wish to buy for you is to be sold to-morrow. Scherer is to join the army of Italy, Kellermann the army of the Alps, and Canclaux the army on the shores of the Mediter-",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "* Afterwards Director-General of the Telegraph.",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    },
+    {
+      "type": "folio",
+      "text": "<sc>Vol.</sc> I.—2",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

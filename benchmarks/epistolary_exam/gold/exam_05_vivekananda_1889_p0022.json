@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_05_vivekananda_1889_p0022",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) Devanagari line 1 had a spurious final anusvara: printed आपूर्यमाणमचलप्रतिष्ठ (no ं); (2) space before danda in line 2 (यद्वत् ।) to match the print and line 4 — the gap is narrow, mildly uncertain; (3) callouts 1, 2 and * changed from <sup> to <fnref>; (4) 'Bagh-bazar' joined to 'Baghbazar' (soft line-end hyphen); (5) '(8)' tagged italic; (6) printer's slips restored diplomatically: 'kept wel, but' (one l clearly printed) and 'you, sir. have' (point on the baseline with no comma tail; could be a broken comma); (7) footnote 1: removed spurious leading ‘ before “Not, removed space before the colon and before the closing ”, joined 'them-selves' to 'themselves'; (8) footnote 2: straight apostrophe to ’ in Shankaracharya’s. Uncertain: footnote 1 'Gita' — the second letter is damaged (could be î); footnote 2 'Jânashruti' — the circumflex is broken and looks like a grave (à); '3-37' read as printed (first digit damaged). continues_from_prev left false (page opens with a complete centred verse) and continues_to_next left false (list item ends short after '?'), although the expectations file says true for both; only footnote 2 runs on ('explana-'). Running header left as plain upper case (furniture)."
+  },
+  "printed_folio": "7",
+  "continues_from_prev": false,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "LETTERS OF SWAMI VIVEKANANDA",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "7",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "verse",
+      "text": "आपूर्यमाणमचलप्रतिष्ठ\n    समुद्रमापः प्रविशन्ति यद्वत् ।\nतद्वत् कामा यं प्रविशन्ति सर्वे\n    स शान्तिमाप्नोति न कामकामी ॥<fnref>1</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Bless me that my heart may wax strong with supreme strength Divine and all forms of Maya may be foiled off from me far away: For “We have taken up the Cross, Thou hast laid it upon us and grant us strength that we bear it unto death. Amen.”—Imitation of Christ.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I am now staying in Calcutta. My address is: C/o Balaram Babu, 57, Ramkanta Bose’s Street, Baghbazar, Calcutta.—Yours etc., <sc>Vivekananda</sc>.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<i>(8)</i>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<i>To The Same</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "<sc>Baranagore, Calcutta</sc>,<fnref>*</fnref>\n<i>7th Aug., 1889.</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<sc>Dear Sir</sc>—It is more than a week since I received your letter, but being again attacked with fever at that time, I could not send a reply so long, for which please excuse me. For an interval of a month and a half I kept wel, but suffered again for the last ten days; now I am doing well. I have certain questions to put, and you, sir. have a wide knowledge of Sanskrit; so please favour me highly with answers to the following:",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "list_item",
+      "text": "1. Does any narrative occur about Satyakâma, son of Jabâlâ, and Jânashruti, anywhere else in the Vedas excepting the Upanishads?<fnref>2</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "<sup>1</sup> The Gita, II. 70: “Not he that lusteth after objects of desire, but he alone obtaineth peace in whom desires lose themselves like river-water flowing into the ocean but leaving it unaffected and unmodified in spite of constant accession.”",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "<sup>2</sup>The real import of this question lies in the fact that Shankaracharya in his commentary on the Vedanta-Sutras, I. iii. 3-37, interprets the aphorisms to prove that Upanishadic wisdom was imparted to Jânashruti and Satyakâma, only because they were not Shudras, as borne out by actual texts. But as these texts are doubtful even after Shankaracharya’s explana-",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    }
+  ]
+}

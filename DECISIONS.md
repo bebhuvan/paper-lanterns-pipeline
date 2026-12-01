@@ -335,3 +335,11 @@ Append-only record of foundational architectural choices in **Paper Lanterns**, 
 
 
 
+
+---
+
+## D33. Gold-Standard Accuracy Measurement Against Hand-Checked Transcriptions (2026-12-01)
+
+- **Decision:** Measure extraction accuracy directly, character by character, against gold transcriptions stored beside the exam scans (`benchmarks/epistolary_exam/gold/<page_id>.json`), scored by the pure, offline `validation/gold_standard.py` (`lanterns gold-score`, `lanterns gold-draft`). Metrics: CER/WER over reading text (furniture excluded; only NFC, whitespace runs, and the period printer's thin space before `; : ! ?` normalized, since that space is typesetting rather than text; text inside `<sc>` is compared upper-cased because which letters are full vs small capitals is recorded inconsistently), diplomatic-character recall (non-ASCII letters and marks surviving in aligned text), block-type accuracy with confusions, letter-start, `<fnref>` and continuation agreement, micro-averaged per tuning/held-out split. Every gold file carries `verification.status` (`draft` → `model_checked` → `human_verified`); results are flagged `provisional` until all scored gold is `human_verified`. Seeded with the 12 exam pages, drafted from `_exam_live_v1` Gemini outputs and visually checked against the scans.
+- **Why:** The 100-point rubric and the exam's `must_preserve_verbatim` spot checks only see what automated checks can detect; a plausible wrong word, a modernized spelling outside the spot list, or a dropped clause scores 100. The 2026-11-29 bake-off's "gold CER" was built by picking the best model output per page plus patches (23 of 32 pages from `gemini-4-carbon`), which biases scores toward the base model and was never stored as a reusable artifact.
+- **Rejected:** Treating the rubric as accuracy; gold assembled silently from model outputs; a `rapidfuzz`/`Levenshtein` dependency (stdlib `difflib` anchoring plus exact dynamic programming inside mismatched regions is exact on realistic pages and needs no new package); a separate `benchmarks/gold/` tree (gold belongs with the exam pages, splits and scans it describes).

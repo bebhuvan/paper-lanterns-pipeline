@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_10_bapu_mira_1926_p0027",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: headnote restored printed space after opening bracket '[ Bapu'; 'Unrevised' retyped address_block -> editorial (status endorsement, per prompt) and its callout <sup>* -> <fnref>*; dateline straight apostrophe -> curly '’' as printed (27-12-’26); 'way. . . . But' -> 'way. ... But' (period then tight three-dot ellipsis as printed); 'Raisina' callout <sup>† -> <fnref>†; footnote 'Bapu's' straight -> curly apostrophe. Notes: 'expenses?' has only a thin typographic gap before '?' and is kept unspaced (typographic pre-punctuation spaces not transcribed, same policy as exam_11/exam_12); 'Miss. . . .' and 'and . . . !' keep the spaced dots as printed; bottom-left '2' is a gathering signature (folio). Non-textual pencil strokes in the left margin (top-left curve, small scrawl beside 'I have all your love letters') are not transcribed."
+  },
+  "printed_folio": "17",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "letter_header",
+      "text": "9",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "[ Bapu was at the Gauhati Congress.]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "Unrevised<fnref>*</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "27-12-’26 (Post Mark)",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "चि. मीरां,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I have all your love letters. . . .",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "You are doing the right thing there. Watch everything. Mend where you can. Be still where you are helpless. You have gone there only as a learner. Your <i>business</i> is to finish your Hindi. You will teach and reform only by the way. ... But this is not to criticize anything you have hitherto done. This is merely to assure you that you are doing quite well.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Why apologize about the expenses? We do want to be stingy. But we do not want to deny ourselves the things we need for keeping us fit for service. You know that you can get what funds you need from Mr. Gadodia.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<i>Rita</i> is <i>aritha</i>—the soap nut.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "You will see many more Miss. . . . May your contact open their eyes. Raisina<fnref>†</fnref> is all you describe it to be and much worse. It is built with blood money. Instead of the blood circulating down to the feet, it is all being sucked by the head. Presently there will be meningitis and . . . !",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Here the scenery is beautiful. Our hut is on the edge of the bank of the mighty Brahmaputra. It is damp and cold; very windy. But the weather is most bracing if one would take vigorous exercise. I",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "* It was Bapu’s custom, when signing his letters, to write ‘unrevised’ at the top, if he had not time to read them through.",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    },
+    {
+      "type": "footnote",
+      "text": "† New Delhi.",
+      "epistolary_transition": "none",
+      "note_label": "†"
+    },
+    {
+      "type": "folio",
+      "text": "17",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "2",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

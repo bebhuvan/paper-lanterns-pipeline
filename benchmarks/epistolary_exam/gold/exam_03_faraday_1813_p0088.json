@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "exam_03_faraday_1813_p0088",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-3.8-flash (workspace/experiments/_exam_live_v1, 2026-11-16)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Merged the draft's separate salutation '‘Dear A——,' into the opening body paragraph: in print it runs straight into 'As when on some secluded branch...' in one paragraph, so per the extraction rules it is one body block (carrying starts_new_letter). All other text checked word for word; no other changes. The margin '1813.' looks like '1818.' at scan size but matches the body date's 3. The redaction dash after 'A' is a long rule, kept as '——'."
+  },
+  "printed_folio": "68",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "68",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<sc>life of faraday.</sc>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "margin_note",
+      "text": "1813.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "margin_note",
+      "text": "Æ<sc>t.</sc> 21.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "The last letter to Abbott before he went abroad is dated June 18, 1813.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘Dear A——, As when on some secluded branch in forest far and wide sits perched an owl, who, full of self-conceit and self-created wisdom, explains, comments, condemns, ordains, and orders things not understood, yet full of his importance still holds forth to stocks and stones around—so sits and scribbles Mike; so he declaims to walls, stones, tables, chairs, hats, books, pens, shoes, and all the things inert that be around him, and so he will to the end of the chapter.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘In compliance with that precept which desires us to finish one thing before we begin another, I shall at once fall to work on the lecturer, and continue those observations which I have from time to time both made and gained about them. Happy am I to say that the fault I shall now notice has seldom met my observation, yet, as I have witnessed it, and as it does exist, it is necessary to notice it.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘A lecturer falls deeply beneath the dignity of his character when he descends so low as to angle for claps, and asks for commendation. Yet have I seen a lecturer even at this point. I have heard him causelessly condemn his own powers. I have heard him dwell for a length of time on the extreme care and niceness that the experiment he will make requires. I have heard him hope for indulgence when no indulgence was wanted, and I have even heard him declare that the experiment now made cannot fail from its beauty, its correctness, and its application, to gain the approbation of all. Yet surely such an error in the character of a lecturer cannot require pointing",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}
