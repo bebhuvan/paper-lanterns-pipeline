@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "warren-hastings-letters-wife-1905",
+  "notes": "The body of LETTER XV ('My beloved Marian,—Hearing that...') was split from its own heading, dateline and endorsement; forbid that split. Found by a boundary check of opening-without-heading letters and confirmed on the scan by an AI session; model-sourced anchor, not human proofreading.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 294,
+      "block_id": "p0294-b0013",
+      "bbox_y0": 912.0,
+      "anchor_text_prefix": "My beloved Marian,—Hearing that the Warr",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

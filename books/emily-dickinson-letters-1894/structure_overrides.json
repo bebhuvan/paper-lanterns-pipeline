@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "book_id": "emily-dickinson-letters-1894",
-  "notes": "Native-vision scan adjudication of Pass 2B merged letters on pages 218-220 (letter-0120), 226-227 (letter-0128), and 240-241 (letter-0151).",
+  "notes": "Native-vision scan adjudication of Pass 2B merged letters on pages 218-220 (letter-0120), 226-227 (letter-0128), and 240-241 (letter-0151). | 2026-12-01 AI scan check (model-sourced): the 1846 'Sabbath Eve' letter (p.42) had been merged into the postscripts of the preceding letter; force its start, and keep the editor's note and the postscripts it introduces ('Numerous postscripts are appended') with the signed letter they follow.",
   "force_unit_starts": [
     {
       "anchor": {
@@ -87,6 +87,33 @@
           "kind": "person"
         }
       ]
+    },
+    {
+      "anchor": {
+        "page_number": 42,
+        "block_id": "p0042-b0004",
+        "bbox_y0": 101.0,
+        "anchor_text_prefix": "Sabbath Eve, 1846.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Sabbath Eve, 1846."
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 41,
+      "block_id": "p0041-b0004",
+      "bbox_y0": 315.0,
+      "anchor_text_prefix": "Numerous postscripts are appended, as us",
+      "source": "model"
+    },
+    {
+      "page_number": 41,
+      "block_id": "p0041-b0005",
+      "bbox_y0": 375.0,
+      "anchor_text_prefix": "I have really suffered from the heat the",
+      "source": "model"
     }
   ]
 }

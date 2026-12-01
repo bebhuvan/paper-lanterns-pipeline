@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "tagore-letters-to-a-friend-1928",
+  "notes": "A translated poem that the June 4th, 1921 letter introduces ('the following translation') and the paragraph after it were split off as a separate letter; forbid that split. Found by a boundary check of opening-without-heading letters and confirmed on the scan by an AI session (the book's legacy letter_map also ends that letter after the poem); model-sourced anchor, not human proofreading.",
+  "force_unit_starts": [],
+  "forbid_unit_splits": [
+    {
+      "page_number": 181,
+      "block_id": "p0181-b0005",
+      "bbox_y0": 282.0,
+      "anchor_text_prefix": "My Vina breaks out in strange disquiet m",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}
