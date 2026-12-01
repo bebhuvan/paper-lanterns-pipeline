@@ -192,8 +192,8 @@ def test_gold_draft_command_writes_draft_and_refuses_to_overwrite(tmp_path: Path
 
 
 def test_printers_space_before_punctuation_is_not_an_error() -> None:
-    gold = _gold([{"type": "body", "text": "What days! he adds: so it is; is it?"}])
-    pred = {"blocks": [{"type": "body", "text": "What days ! he adds : so it is ; is it ?"}]}
+    gold = _gold([{"type": "body", "text": "What days! he adds: so it is; is it? করেন।"}])
+    pred = {"blocks": [{"type": "body", "text": "What days ! he adds : so it is ; is it ? করেন ।"}]}
     assert score_gold_page(gold, pred)["char_errors"] == 0
 
 
@@ -203,3 +203,62 @@ def test_letter_case_inside_small_caps_is_not_an_error_but_lost_small_caps_case_
     untagged = {"blocks": [{"type": "letter_header", "text": "[18.] Napoleon to Joseph."}]}
     assert score_gold_page(gold, same)["char_errors"] == 0
     assert score_gold_page(gold, untagged)["char_errors"] > 0
+
+
+def test_gold_only_pages_are_listed_and_their_scan_hash_is_checked(tmp_path: Path) -> None:
+    exam = tmp_path / "exam"
+    (exam / "gold").mkdir(parents=True)
+    (exam / "pages").mkdir()
+    (exam / "pages" / "g9.png").write_bytes(b"scan")
+    manifest = {
+        "pages": [],
+        "gold_pages": [{"page_id": "g9", "split": "held_out", "page_image": "pages/g9.png", "page_sha256": "0" * 64}],
+    }
+    (exam / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    doc = _gold(NEWTON_GOLD).model_dump()
+    doc["page_id"] = "g9"
+    (exam / "gold" / "g9.json").write_text(json.dumps(doc), encoding="utf-8")
+    with pytest.raises(GoldScoringError, match="sha256"):
+        load_gold_pages(exam)
+    import hashlib
+
+    manifest["gold_pages"][0]["page_sha256"] = hashlib.sha256(b"scan").hexdigest()
+    (exam / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    assert list(load_gold_pages(exam)) == ["g9"]
+
+
+def test_spaces_inside_curly_quotes_are_typesetting_not_text() -> None:
+    gold = _gold([{"type": "body", "text": "He said “Thus the scribe” and ‘Gaj Pati’ left."}])
+    pred = {"blocks": [{"type": "body", "text": "He said “ Thus the scribe ” and ‘ Gaj Pati ’ left."}]}
+    assert score_gold_page(gold, pred)["char_errors"] == 0
+
+
+def test_a_footnote_repeating_its_own_marker_is_not_an_error() -> None:
+    gold = _gold([{"type": "footnote", "text": "It was his custom.", "note_label": "*"}])
+    for text in ("* It was his custom.", "<sup>*</sup> It was his custom.", "It was his custom."):
+        pred = {"blocks": [{"type": "footnote", "text": text, "note_label": "*"}]}
+        assert score_gold_page(gold, pred)["char_errors"] == 0, text
+
+
+def test_space_before_comma_and_bracketed_callout_labels_are_normalized() -> None:
+    gold = _gold([{"type": "body", "text": "Il fut surpris, que<fnref>(1)</fnref> non."}])
+    pred = {"blocks": [{"type": "body", "text": "Il fut surpris , que<fnref>1</fnref> non."}]}
+    s = score_gold_page(gold, pred)
+    assert s["fnref"] == {"gold": 1, "predicted": 1, "matched": 1}
+    assert s["char_errors"] == 2  # only the parentheses printed around the callout differ
+
+
+def test_dot_leaders_in_table_rows_are_ignored_but_prose_ellipses_count() -> None:
+    gold = _gold(
+        [
+            {"type": "table_row", "text": "Cloves . . . . . . 115⅜"},
+            {"type": "body", "text": "He went away. . . . But"},
+        ]
+    )
+    pred = {
+        "blocks": [
+            {"type": "table_row", "text": "Cloves 115⅜"},
+            {"type": "body", "text": "He went away. But"},
+        ]
+    }
+    assert score_gold_page(gold, pred)["char_errors"] == len(" . . .")

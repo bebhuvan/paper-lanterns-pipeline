@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_35_newton_cotes_1850_p215",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p28_newton_cotes_1850_p215)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: ASCII minute/second marks replaced by printed primes ′ ″ ‴ throughout; fourths '50'v', '20'v', '22''', '42''' -> 50<sup>iv</sup>, 20<sup>iv</sup>, 22<sup>iv</sup>, 42<sup>iv</sup> (the printed superscript is a tiny italic 'iv'; the draft had misread two of them as double primes); '17⅕' -> '17⅙'; closing quote after 'adjiciantur.' -> curly ”; equation spacing matched to print (body: no spaces around x terms '12307251,44x+75578,14xx'; footnote: '75578,14xx', '5082017,44x³'); footnote: removed the repeated '* ' marker from the text and set note_label '*' (convention 5). Confirmed: 20<sup>gr</sup>, printer's split 'Descripsim usjam' kept, ratione/proinde/Ideoq (the worn face makes e look like c/o, as in 'ficret'), S<sup>r</sup>., xxv<sup>th</sup>, Æquation<fnref>*</fnref> joined across the line, fractions 70<sup>1</sup>/<sub>24</sub> and 70<sup>3</sup>/<sub>73</sub>, 0071900057, both flags true. Uncertain: whether the fourths mark is 'iv' or a prime plus a superscript v/r (followed the earlier adjudication, iv); denominator of 17⅙ is small and worn (6 is the likelier reading); equation spacing is approximate; a faint dot after 'quinquaginta' was judged a speck and left out. No non-Latin script."
+  },
+  "printed_folio": "98",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "98",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "CORRESPONDENCE OF",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "ad motum 20<sup>gr</sup> 11′ 46″, ut 1436 ad 39343 et 4590 ad 489813 conjunctim, id est, ut 100 ad 292368. Vires autem quibus &c.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Pag. 471 lin 19 write —— atq: adeo ad movenda puncta æquinoctialia evaderet minor quam prius in ratione 2 ad 5. Ideoq: annuus Æquinoctiorum regressus jam esset ad 20<sup>gr</sup> 11′ 46″ ut 10 ad 73092, ac proinde fieret 9″ 56‴ 50<sup>iv</sup>.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Cæterum hic motus ob inclinationem plani Æquatoris ad planum Eclipticæ minuendus est, idq: in ratione sinus 91706 (qui sinus est complementi graduum 23½) ad Radium 100000. Qua ratione motus iste jam fiet 9″. 7‴. 20<sup>iv</sup>. Hæc est annua Præcessio Æquinoctiorum a vi Solis oriunda.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Vis autem Lunæ ad mare movendum erat ad vim Solis ut 4,4824 ad 1 circiter. Et vis Lunæ ad Æquinoctia movenda est ad vim Solis in eadem proportione. Indeq: prodit annua Æquinoctiorum Præcessio a vi Lunæ oriunda 40″ 53‴ 22<sup>iv</sup>, ac tota Præcessio annua a vi utraq: oriunda 50″. 00‴. 42<sup>iv</sup>. Et hic motus cum phænomenis congruit. Nam Præcessio æquinoctiorum ex Observationibus Astronomicis est minutorum secundorum plus minus quinquaginta",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Si altitudo Terræ ad Æquatorem superet altitudinem ejus ad Polos milliaribus plus quam 17⅙, materia ejus rarior erit ad circumferentiam quam ad centrum: et Præcessio Æquinoctiorum ob altitudinem illam augeri, ob raritatem diminui debet.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Descripsim usjam Systema Solis, Terræ, Lunæ, et Planetarum: superest ut de Cometis nonnulla adjiciantur.”",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "LETTER XLVII.\nCOTES TO NEWTON.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "S<sup>r</sup>.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I have received Your last, but have not yet had time to try the Calculations of the inclosed sheet. I am satisfied as to the xxv<sup>th</sup> Proposition, upon reconsidering it.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "In Page 441, lin: 25, the first & last numbers are 368682 & 362046: they should be 368676 & 362047. The Æquation<fnref>*</fnref> which results from hence will be\n88487,19 − 12307251,44<i>x</i>+75578,14<i>xx</i> − 5082017,44<i>x</i><sup>3</sup> + 42456,19<i>x</i><sup>4</sup> = 0,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "The following is on a separate piece of paper, (No. 209):\nÆquatio fit 88487,19 − 12307251,44 <i>x</i> + 75578,14<i>xx</i> − 5082017,44<i>x</i><sup>3</sup> + 42456,19 <i>x</i><sup>4</sup> = 0.\nInde <i>x</i> = 0,00719, <i>CT</i> = 1,00719, <i>AT</i> = 0,99281 adeoq: <i>CT</i> ad <i>AT</i> ut 70,041 ad 69,041, sive ut 70<sup>1</sup>/<sub>24</sub> ad 69<sup>1</sup>/<sub>24</sub> vel 70<sup>3</sup>/<sub>73</sub> ad 69<sup>3</sup>/<sub>73</sub>.\nVera Radix iterato examine est, 0071900057 ter exam:",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    }
+  ]
+}

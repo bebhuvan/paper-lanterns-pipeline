@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_13_nehru_1929_p18",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p01_nehru_1929_p18)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: none; draft matches the scan line by line (ornamental head-band as ornamental_break, 'II' + title as letter_header starting a new letter, drop-cap 'IN', 'every thing' and 'far off' as two words as printed, 'atten-tion' joined, folio '[ 5'). Uncertain: none. No non-Latin script on page."
+  },
+  "printed_folio": "[ 5",
+  "continues_from_prev": false,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "II\nHOW EARLY HISTORY WAS WRITTEN",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "IN my letter to you yesterday I pointed out that we have to study the early story of the earth from the book of nature. This book consists of every thing that you see around you—the rocks and mountains and valleys and rivers and seas and volcanoes. This book is always open before us but how few of us pay any attention to it or try to read it! If we learned how to read it and understand it, how many interesting stories it could tell us! The stories we would read about in its pages of stone would be more interesting than a fairy tale.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "And so from this book of nature we would learn something of those far off days when no man or animal lived on this earth of ours. As we read on we shall see the first animals appear and later more and more animals. And then will come man and woman but they will be very different from the men and women we see today.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "[ 5",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

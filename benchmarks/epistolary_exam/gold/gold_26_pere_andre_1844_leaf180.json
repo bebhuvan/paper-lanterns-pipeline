@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_26_pere_andre_1844_leaf180",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p19_pere_andre_1844_leaf180)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) letter header: 'à Rouen' changed to 'á Rouen' (printed acute, as adjudicated earlier and visible on the zoomed crop); (2) all 15 apostrophes changed from straight ' to curly ’, which is the printed form (m’avise, l’honneur, m’ecrire, l’année, m’en, jusqu’ici, j’ai x2, l’outrage, m’ecrivant, l’espérance, l’emporte, c’est, d’en); (3) printer's spaces before ; : ? closed up per convention 2 (jusqu’ici: , hérésiarques; , calomniez; , soutenable?); (4) the salutation 'Pere ,' closed up to 'Pere,' to match the treatment of every other comma on the page. Confirmed unchanged: l’outrage and l’emporte with plain e (the hairline marks above the final e are the same specks that sit over 'davantage' and elsewhere on this leaf), tâche with circumflex, crû, empêché, V. R<sup>ce</sup>., italic run 'leur doctrine avec celle de Calvin', joined line-end hyphens exa-miné, permet-toient, cons-cience, de-sabuser, block types and flags false/true. Uncertain: (a) 'davantage a me reprocher': a thin dotted mark sits over the a; it looks like the specks on this leaf rather than the heavy grave of the page's other à, so I kept plain 'a', but it may be a damaged accent (à or á); (b) 'ne sera pas fort' is printed very tight ('nesera', 'pasfort'); I kept the word spaces. Convention question: this 1844 French print sets a visible space before many commas ('surpris , que', 'lettre , que', 'déplaire , et', 'effet , le'); convention 2 names only ; : ! ?, so I closed up commas too for consistency, and that should be confirmed. Non-Latin script: none on this page."
+  },
+  "printed_folio": "162",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "— 162 —",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<i>Lett. 26. au P. Guymond. á Rouen, le 15. juillet\n1708.</i>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "†",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "Mon tres Révérend Pere,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Vous serez sans doute surpris, que je m’avise si tard de répondre à la lettre, que vous me fites l’honneur de m’ecrire l’année derniere. Plusieurs raisons tres fortes m’en ont empêché jusqu’ici: mais apres avoir tout examiné, j’ai crû que la justice et la charité ne me permettoient plus de me taire. Je ne veux point que ma conscience ait davantage a me reprocher, que j’ai souffert sans reponse l’outrage, que vous faites en m’ecrivant à deux auteurs tres catholiques, de les placer au rang des plus infames hérésiarques; et que je laisse une personne, qui me doit être si chere, que V. R<sup>ce</sup>. dans une erreur si contraire à la charité, et par conséquent si préjudiciable à son salut. Souffrez donc, mon R. Pere, que l’espérance de vous être utile l’emporte sur la crainte de vous déplaire, et que je tâche de vous desabuser au sujet de ces deux illustres calomniez; c’est ce qui ne sera pas fort difficile, pour peu que vous soyez capable d’en juger sans prevention.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "En effet, le prejugé à part, la comparaison, que vous faites de <i>leur doctrine avec celle de Calvin</i> est elle soutenable? Est il une page dans cet hérésiarque, qui",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "scanner_residue",
+      "text": "Digitized by Google",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

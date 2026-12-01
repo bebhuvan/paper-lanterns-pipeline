@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_38_tipu_sultan_1811_p462",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p31_tipu_sultan_1811_p462)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) footnotes 1-10: removed the printed '(n) ' marker from the start of each footnote text (it lives in note_label only, as the bare digit); (2) address line: the month name is printed in italic small capitals and the semicolon is roman, so the line is now '<i>To</i> <sc>Bûdruz Zumân Khân</sc>; <i>dated 13th</i> <sc>Wásaaey</sc>. <i>(12th September.)</i>' (text unchanged apart from tag placement); (3) printer's spaces before ; and : closed up per convention 2 (Khân;, oppressor;, Kilaadár;, be:, enemy:). Confirmed against the scan: LETTER CCCLXII., <sc>We</sc>, Râjah and Khân with circumflex (roman), all bracketed insertions, callouts (1)-(10), joined line-end hyphen Lud-dasheoo-ghurr (genuine hyphen in dasheoo-ghurr kept), Bullalraedoorg (sic, differs from Bullaraedoorg in the text, both as printed), surprized, musquetry, comprizes, the catchword 'unable' as furniture, flags false/true. Uncertain: (a) the italic accents in Kázy, Kilaadár (x3), Wásaaey (x2) and Shám are an asymmetric peaked mark that could be read as an italic circumflex rather than an acute; I kept the acute that the earlier scan adjudication settled, but my own zoomed reading leans slightly towards a circumflex shape, so this deserves a second look; (b) the quoted passage in the first paragraph prints a running opening quote “ at the start of each continuation line (4 lines, including one that splits Lud-/dasheoo); these are not transcribed, following the draft, and whether running quotes should be kept is an open convention question. Non-Latin script: the eight Perso-Arabic phrases (خاين, متاذي, اذيت, اگرحكم شود, بهتراست, معروضه خود, برسرمقاهيررفته, فرقه خباله) were checked letter by letter on zoomed crops for letter shapes and dots and match the print; three things I could only partly confirm: whether the kaf in حكم is Arabic ك or Persian ک (indistinguishable in medial form in this type), whether اگر carries the second stroke of گ, and whether there are word spaces after the non-joining ر in اگرحكم, بهتراست and برسرمقاهيررفته (the visible gaps are the normal break after ر, so I left the draft's unspaced forms)."
+  },
+  "printed_folio": "402",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "402",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "SELECT LETTERS OF",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "LETTER CCCLXII.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<i>To</i> <sc>Bûdruz Zumân Khân</sc>; <i>dated 13th</i> <sc>Wásaaey</sc>. <i>(12th September.)</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<sc>We</sc> have received your three letters, together with those addressed to you by Ali Râjah<fnref>(1)</fnref> and the <i>Kázy</i> of <i>Nugr</i>, and also the statement of the peculations of the <i>Kilaadár</i> of <i>Bullaraedoorg</i>.<fnref>(2)</fnref> You write, “ that the aforesaid <i>Kilaadár</i> is a cheat<fnref>(3)</fnref> and an oppressor;<fnref>(4)</fnref> and that, with our permission,<fnref>(5)</fnref> you will appoint and send [thither] Kureem Khân, who, agreeably to our orders, has [lately] joined you from <i>Luddasheoo-ghurr</i>.”",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "It is known. It is well.<fnref>(6)</fnref> Displace the aforesaid <i>Kilaadár</i>; and, according to your proposal,<fnref>(7)</fnref> appoint and dispatch the above named [Kureem Khân] to [take charge of] the fort [in question.]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "On the night<fnref>(8)</fnref> of the 13th of the month <i>Wásaaey</i>, we detached two <i>Kushoons</i> [with orders] to make a night-attack upon the enemy. The detachment accordingly surprized the enemy,<fnref>(9)</fnref> poured such a discharge of cannon and musquetry among them, that the reprobate crew,<fnref>(10)</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "unable",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "That is, the <i>Beeby</i> of <i>Cannanore</i>.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "Probably the <i>Bullalraedoorg</i> of Colonel Wilks’s map.",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "Original خاين “ dishonest, fraudulent.”",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "Original متاذي from اذيت “ vexation, oppression,” &c.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    },
+    {
+      "type": "footnote",
+      "text": "Original اگرحكم شود literally, “ if order be:” <i>i. e.</i> “ if it be ordered.”",
+      "epistolary_transition": "none",
+      "note_label": "5"
+    },
+    {
+      "type": "footnote",
+      "text": "Original بهتراست literally, “ it is better,” or “ it is very well.”",
+      "epistolary_transition": "none",
+      "note_label": "6"
+    },
+    {
+      "type": "footnote",
+      "text": "Original معروضه خود “ your own humble representation.”",
+      "epistolary_transition": "none",
+      "note_label": "7"
+    },
+    {
+      "type": "footnote",
+      "text": "By the night of the 13th is here meant the time between the preceding midnight and the morning of the 13th. <i>Shám</i>, or evening, comprizes the time between sun-setting and midnight.",
+      "epistolary_transition": "none",
+      "note_label": "8"
+    },
+    {
+      "type": "footnote",
+      "text": "Original برسرمقاهيررفته “ going, or falling upon, the head of the enemy:” by which expression a sudden or unexpected attack is meant.",
+      "epistolary_transition": "none",
+      "note_label": "9"
+    },
+    {
+      "type": "footnote",
+      "text": "Original فرقه خباله",
+      "epistolary_transition": "none",
+      "note_label": "10"
+    }
+  ]
+}

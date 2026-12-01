@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_25_dostoevsky_1914_p41",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p18_dostoevsky_1914_p41)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) running header: small-caps case set as printed, <sc>Æt.</sc> 22] (full-capital Æ, small-capital T); scorer-neutral. No other corrections: every body line, the bracketed editorial, the italic Otetchestvennia Zapiski. (period inside the italic run, callout 3 after it), callouts 1-4, curly apostrophes and quotes, em dashes, the joined line-end hyphen retire-ment, the four separate footnotes 1-4 in order with labels only in note_label, the bottom gathering signature '2' as folio furniture, and continuation flags true/true were confirmed against the scan. The dot under 'salvation lies' is a speck. Uncertain: none. Non-Latin script: none on this page."
+  },
+  "printed_folio": "17",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<sc>Æt.</sc> 22]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "“POOR FOLK”",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "17",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "there.<fnref>1</fnref> They always send me a third of what I ask for.) Nobody knows yet that I am retiring. Now, what shall I do at first, when I am no longer in the service? I haven’t even the money to buy civilian clothes. I retire on October 14. If I don’t receive money from Moscow at once, I am lost. Seriously, they will put me in prison—this is certain. It’s a quaint situation.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "[There is further discussion of how he shall get money from his relatives.]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "You say that my salvation lies in my drama. But it will be a long time before it’s played, and longer still before I get any money for it. Meanwhile, my retirement stares me in the face. (My dear fellow, if I had not already sent in my papers, I should do so now; I in no wise regret that step.) I have one hope more. I am just finishing a novel,<fnref>2</fnref> about the length of “Eugénie Grandet.” It is most original. I am now making the fair copy; by the 14th I ought certainly to have an answer from the editor. I want to bring it out in the <i>Otetchestvennia Zapiski.</i><fnref>3</fnref> (I am well pleased with my work.) I shall probably get four hundred roubles for it—that is all I hope for. I would have liked to tell you more about the book, but I haven’t time. (I shall certainly produce the play, anyhow. For that is the way I wish to make a living.)",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "The Moscovians are incredibly stupid, conceited, and priggish. K.<fnref>4</fnref> in his last letter advises me, with no apparent relevancy, not to let myself be so carried away by Shakespeare. He says that Shakespeare is",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "His father was now dead, and an uncle-in-law acted as Dostoevsky’s guardian.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "His “Poor Folk.”",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "“Annals of the Fatherland.”",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "Dostoevsky’s guardian.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    },
+    {
+      "type": "folio",
+      "text": "2",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

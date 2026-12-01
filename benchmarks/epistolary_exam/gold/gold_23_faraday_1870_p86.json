@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_23_faraday_1870_p86",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p16_faraday_1870_p86)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: none needed. Confirmed margin note '1813.' / 'Æt. 21.' (Æ full capital, t small capital, kept as <sc>Æt.</sc> per convention 3), redaction dash 'Dear A——', starts_new_letter on the letter, 'Mike;' closed, 'self-conceit' kept as genuine compound across the line break, 'cause-lessly' and 'in-dulgence' joined. continues_from_prev false (first prose line, the editorial sentence, is indented). Uncertain: 'pens,' (line 8 of the letter) is partly obscured by a stain, but the reading is clear enough at full resolution that no <unclear> was used. No non-Latin script on the page."
+  },
+  "printed_folio": "68",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "68",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "LIFE OF FARADAY.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "margin_note",
+      "text": "1813.\n<sc>Æt.</sc> 21.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "The last letter to Abbott before he went abroad is dated June 18, 1813.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘Dear A——, As when on some secluded branch in forest far and wide sits perched an owl, who, full of self-conceit and self-created wisdom, explains, comments, condemns, ordains, and orders things not understood, yet full of his importance still holds forth to stocks and stones around—so sits and scribbles Mike; so he declaims to walls, stones, tables, chairs, hats, books, pens, shoes, and all the things inert that be around him, and so he will to the end of the chapter.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘In compliance with that precept which desires us to finish one thing before we begin another, I shall at once fall to work on the lecturer, and continue those observations which I have from time to time both made and gained about them. Happy am I to say that the fault I shall now notice has seldom met my observation, yet, as I have witnessed it, and as it does exist, it is necessary to notice it.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘A lecturer falls deeply beneath the dignity of his character when he descends so low as to angle for claps, and asks for commendation. Yet have I seen a lecturer even at this point. I have heard him causelessly condemn his own powers. I have heard him dwell for a length of time on the extreme care and niceness that the experiment he will make requires. I have heard him hope for indulgence when no indulgence was wanted, and I have even heard him declare that the experiment now made cannot fail from its beauty, its correctness, and its application, to gain the approbation of all. Yet surely such an error in the character of a lecturer cannot require pointing",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

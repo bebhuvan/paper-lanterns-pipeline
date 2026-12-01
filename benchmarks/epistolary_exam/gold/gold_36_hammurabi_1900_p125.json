@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_36_hammurabi_1900_p125",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p29_hammurabi_1900_p125)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) footnote 4 'patesi' changed to 'palesi' as printed: at high zoom the third italic letter is a full-height l with no crossbar (the italic t elsewhere on the page, e.g. Bītu, is short and crossed), so the print carries the printer's error for patesi; kept diplomatically. (2) salutation 'say :—' closed up to 'say:—' per convention 2. (3) small-caps text retyped as printed per convention 3: heading 'Translation.' (capital T, rest small caps), 'du-gab', 'mu', 'mu e-uzu'. Confirmed against the colour original: Ḫ/ḫ (H with breve below) in Ḫammurabi, Aḫamnuta, nu-ḫa-tim; macrons in Bītu-rabi, gišdubbā, mār, mārē, bīt; š in Ištar and giš-; ṣ in na-aṣ-ri; Über Bäcker; en dashes in 82–8–16; superscript m before Bītu-ra-bi; five footnote callouts and labels 1–5. The per-line running quotation marks down the left of the quoted letter are omitted per the prompt rule; the opening “ is kept. Uncertain: 'palesi' (see above; a broken t cannot be fully excluded, but no crossbar trace is visible). A stray dot between 'na-aṣ-ri;' and 'and' in footnote 5 is treated as a print speck and not transcribed. The opening quotation mark is printed with a space before 'Thus' and before 'scribe'/'baker'; kept closed up as drafted, matching the other checked gold files. Running header kept as drafted in <sc> capitals. No non-Latin script; the Assyriological romanization diacritics were confirmed character by character."
+  },
+  "printed_folio": "43",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<sc>POSTPONEMENT OF A CASE.</sc>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "43",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "heading",
+      "text": "<sc>Translation.</sc>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "Unto Sin-idinnam say:—",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "“Thus saith Ḫammurabi. Concerning Ili-ippalzam,<fnref>1</fnref> who hath brought an action in the matter of certain land against Sin-gimlanni, the son of Bītu-rabi,<fnref>2</fnref> the [ . . . . ], and Libit-Ištar, one of the company of the <i>gišdubbā</i><fnref>3</fnref> of [ . . . . ], who is attached to the service of Taribatum,<fnref>4</fnref> of which matter I have already written unto thee. Behold, I have appointed Ili-ippalzam, who is scribe of the temple-bakers,<fnref>5</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "Two men bearing this name are mentioned in No. 42 as natives of the city of Aḫamnuta near Larsam; the name was not an uncommon one.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "That <i>Bītu-ra-bi</i> is to be taken as a proper name is proved by No. 29, l. 25, where a shepherd in Ḫammurabi’s service bears this name, and by No. 49, l. 2, where a certain <i><sup>m</sup>Bītu-ra-bi</i> is mentioned as one of the recipients of a letter from Samsu-iluna.",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "<i>giš-dub-ba</i> is the name of the class or profession to which Libit-Ištar belonged. The phrase occurs again in No. 27, where Ḫammurabi gives instructions for 1 <i>mār giš-dub-ba-ka</i> to take command of a company of workmen. In No. 78 two men are described as <sc>du-gab</sc>-officials and also as <i>mārē giš-dub-ba-a</i>.",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "Taribatum was an official of some importance. From No. 75 we gather that he had control of a district, and that part of his duties consisted in the regulation of transport on the canals. From No. 43 we further learn that at least one <i>palesi</i> was attached to his household.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    },
+    {
+      "type": "footnote",
+      "text": "The title is met with again in No. 1, where Ibni-Martu is stated to be the “scribe of the bakers of Emutbalum.” The meaning “baker” was suggested for the ideogram <sc>mu</sc> by Zimmern in his paper <i>Über Bäcker und Mundschenk im Altsemitischen</i> (Z.D.M.G., 1899, pp. 155 ff.). In Rm. 338, col. iii (Rev.), l. 16, <sc>mu e-uzu</sc> is explained as <i>nu-ḫa-tim bīt na-aṣ-ri</i>; and in 82–8–16, 1,",
+      "epistolary_transition": "none",
+      "note_label": "5"
+    }
+  ]
+}

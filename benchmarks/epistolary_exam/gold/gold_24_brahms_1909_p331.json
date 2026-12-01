@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_24_brahms_1909_p331",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p17_brahms_1909_p331)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed printer's thin space in 'slain ;' to 'slain;'; footnote note_label '* ' trimmed to '*'; removed the printed markers (* † ‡ § ‖ ¶ **) from the start of all seven footnote texts (markers kept in note_label). Checked against scan: 'P. 26, bar 11.' (Arabic 11), seven separate footnote blocks, curly quotes in ‘night-song’ and Herzogenberg’s, ‖ as double bar, small caps in salutation/dateline/signature, continuation flags (first line unindented continuation; last line runs on). Uncertain: none. No non-Latin script on this page."
+  },
+  "printed_folio": "305",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "SONATA AND TRIO",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "305",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "interest in your puppets, but leave them to their own devices. Your big paw comes down heavily with the very opening of the Finale, however, and one sees stars, and begins to count the slain; at least, it nearly proved the death of my wife, that stormy semiquaver passage<fnref>*</fnref> in particular. How splendid the <i>pp</i> subject is, with chords for the strings and splashes for the piano,<fnref>†</fnref> and then the coda in C major with the subject played <i>legato</i>,<fnref>‡</fnref> and finally the tremendous jubilations,<fnref>§</fnref> where the rhythm would not come right—not that it matters! And here I am on the point of forgetting the second subject in the first movement,<fnref>‖</fnref> for which I could kiss your hand if you were Liszt, but then you would never have had the inspiration!",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Well, if the blessings and thanks of an old cackler like myself are of any account, I hope you will accept them, together with my apologies for failing to provide a more suitable wrapper for the music.<fnref>¶</fnref>—Ever yours sincerely,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "<sc>Herzogenberg.</sc>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "200. <i>Brahms to Elisabet von Herzogenberg.</i>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "[<sc>Vienna</sc>, <i>January</i> 15, 1887.]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<sc>My dear Friend</sc>,—I have to thank you for a pleasant evening and a pleasant morning; the one brought your letter, and the other the many enclosures which I unfolded one after the other from your rolls—to my delectation in every respect.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "The ‘night-song’<fnref>**</fnref> sounded like velvet in my ears",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "P. 27, bar 15.",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    },
+    {
+      "type": "footnote",
+      "text": "P. 26, bar 11.",
+      "epistolary_transition": "none",
+      "note_label": "†"
+    },
+    {
+      "type": "footnote",
+      "text": "P. 34, bar 6.",
+      "epistolary_transition": "none",
+      "note_label": "‡"
+    },
+    {
+      "type": "footnote",
+      "text": "P. 35, <i>tempo primo</i>.",
+      "epistolary_transition": "none",
+      "note_label": "§"
+    },
+    {
+      "type": "footnote",
+      "text": "P. 4, bar 3.",
+      "epistolary_transition": "none",
+      "note_label": "‖"
+    },
+    {
+      "type": "footnote",
+      "text": "Herzogenberg’s own compositions.",
+      "epistolary_transition": "none",
+      "note_label": "¶"
+    },
+    {
+      "type": "footnote",
+      "text": "Herzogenberg’s chorus <i>In der Nacht</i>, from Op. 57.",
+      "epistolary_transition": "none",
+      "note_label": "**"
+    },
+    {
+      "type": "folio",
+      "text": "20",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

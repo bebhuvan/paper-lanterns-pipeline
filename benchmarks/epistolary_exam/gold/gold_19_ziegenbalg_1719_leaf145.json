@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_19_ziegenbalg_1719_leaf145",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p10_ziegenbalg_1719_leaf145)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: 4 apostrophes changed from straight ' to the printed curly ’ (addreſs’d, ſeem’d, endeavour’d, ask’d). Confirmed against the colour original: 'fluity' with fl ligature at line 1 (the page-turn hyphenated continuation of a word from the previous page), all long-ſ forms (Noughtineſs, ſingular, theſe, Duſt, Aſhes, Carkaſſes, Diſcourſe, poſſeſs, aſſented, diſtribute etc.), printer's thin spaces before ? and ; closed up per convention, bottom gathering signature 'I' kept as folio. Uncertain: '(i. e.' in the Bareyers paragraph: the mark after 'e' is a small blob that could be a damaged full stop or a comma; kept as a full stop. Commas directly after italic words (Bramans, Bareyers) look slanted and are left inside the <i> tags as drafted; roman vs italic comma cannot be told reliably. No non-Latin script on this page."
+  },
+  "printed_folio": "111",
+  "continues_from_prev": true,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<i>of the</i> Malabarian <i>Gods.</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "111",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "fluity of Noughtineſs, and ſingular, uncommon Impieties.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Then another <i>Braman</i> addreſs’d me in theſe Words; Sir, All what you have ſaid in relation to the Family of the <i>Bramans,</i> is very true: For as to our bodily Appearance, what are we better than the vileſt of the Populace? And when we die, our Bodies are reduced to Duſt and Aſhes, as the Carkaſſes of the <i>Bareyers,</i> (i. e. common Scavengers.)",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "At which Diſcourſe, the others ſeem’d to be much offended; but he went on, and ſaid, what Madneſs and Folly does poſſeſs your Minds? I will Eat and Drink with this Man, and am ſure to receive no Damage by ſo doing; and thereupon came near me, and took me by the Hand, intimating that he aſſented to all that I ſaid on that Head. An old Man that had been formerly the Governor of the Place, did me the ſame Complement, and endeavour’d to confirm all that I ſaid, to the reſt of the <i>Bramans,</i> and others there preſent.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Thereupon more <i>Bramans</i> came to me, and ask’d me, if I had more Sermons to diſtribute?",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "I",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

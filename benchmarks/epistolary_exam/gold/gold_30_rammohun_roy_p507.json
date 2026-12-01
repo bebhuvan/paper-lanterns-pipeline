@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_30_rammohun_roy_p507",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p23_rammohun_roy_p507)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: Bengali 'কর্তৃক' -> 'কর্ত্তৃক' (same ত্ত glyph as in কর্ত্তব্যবোধ on line 2, plus ৃ); 'যদ্যপি' -> 'যদ্যাপি' (a separate া stroke follows the য-ফলা; compare যোগ্য on the same line, where the য-ফলা has no stroke after it); thin space before ';' closed 'যায় ;' -> 'যায়;' (convention 2); English address: removed the line break after 'Bentinck', because the line is ordinary justified wrapping, not a layout break. Confirmed: সূচনার্থ, প্রস্থাপিত, পরমানুগ্রাহক, তদ্দ্বারা (doubled দ visible compared with plain দ্বারা on line 8), ধর্ম্ম with ordinary র reph, মেজেষ্ট্রেট, পুনর্ব্বার, নিবেদনমিতি; heading bold; flags true/true. Uncertain: danda spacing (print shows a slight space before some dandas, e.g. 'করেন ।'; kept closed as drafted); যদ্যাপি is a reading of an old ligature form, moderately confident. Bengali script: checked word by word against full-resolution line crops for all 23 lines; conjunct shapes in old type (ত্ত, দ্দ্ব, দ্য) were checked at higher zoom by comparing them with the same conjuncts elsewhere on the page. I could not rule out every hasanta or ya-phala nuance with certainty, but I found no other discrepancy."
+  },
+  "printed_folio": "463",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "APPENDIX III",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "463",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "প্রদর্শিত নীতির বিশেষানুষ্ঠানে উদ্যুক্ত হইয়া ইংলণ্ডীয় নামের মহিমা সূচনার্থ আবশ্যক কর্ত্তব্যবোধ এই ২ নিয়মকে নির্দ্ধারিত করিলেন যে শ্রীল শ্রীযুতের হিন্দুপ্রজাদের স্ত্রীলোকের প্রাণরক্ষা অধিক যত্নপূর্ব্বক করিতে হইবেক এবং স্ত্রীলোকের প্রতি নিষ্ঠুর ব্যবহার অতিশয় পাতক পুনর্ব্বার আর হইতে না পায়, এবং হিন্দুদের অতি প্রাচীন পরম পবিত্র ধর্ম্মকে তাঁহারা নিজে যেন তুচ্ছ না করেন। সাম্প্রতিক এ অধীনদের জ্ঞাতসার হইল ওই আজ্ঞানুসারে মেজেষ্ট্রেট সাহেবদের প্রতি বিশেষরূপে লিপি প্রস্থাপিত হইয়াছে যে সর্ব্বোপায়ের দ্বারা শ্রীল শ্রীযুতের আজ্ঞা প্রতিপালন করেন।",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "শ্রীল শ্রীযুতের মহোচ্চপদের নিয়মের বিবেচনা করিয়া এ শরণাগত প্রজারা আপনাদের অন্তঃকরণের ভাবকে কোন প্রকাশিত সম্মানের চিহ্ন যাহা এমত স্থানে ব্যবহার্য্য হয় তদ্দ্বারা দর্শাইতে নিবারিত হইয়াছে কিন্তু এ অধীনদের অন্তঃকরণ ও ধর্ম্ম বারম্বার আজ্ঞা দিতেছেন যে এ শরণাগতরা অন্তঃকরণের ভাব যাহা তাবৎ হিন্দুর প্রতি পরমানুগ্রাহক শ্রীল শ্রীযুতের এই চিরস্থায়ী মহোপকার কর্ত্তৃক উৎপন্ন হইয়াছে তাহা সর্ব্বসাধারণ বিজ্ঞপ্তি করা যায়; যদি এ সময় এ শরণাগতরা তাচ্ছিল্যপূর্ব্বক মৌনাবলম্বন করে তবে সর্ব্বথা কৃতঘ্ন ও প্রবঞ্চকরূপে গণিত হইবেক এ নিমিত্ত এ অধীনেরা এ নিবেদন পত্রীকে এই প্রার্থনার দ্বারা সমাপ্তি করিতেছে যে এ অধীনদের সর্ব্বান্তঃকরণ সহিত শ্রীল শ্রীযুতের মহোপকারের অঙ্গীকার রূপ উপহার যাহা যদ্যাপি শ্রীল শ্রীযুতের মহোচ্চপদের যোগ্য হয় না, তাহা কৃপাপূর্ব্বক গ্রাহ্য করেন। ও যাঁহারা শ্রীল শ্রীযুতের এই পরম অনুগ্রহকে এ অধীনদের সহিত তুল্যরূপে প্রাপ্ত হইয়াছেন অথচ এই সর্ব্বসাধারণ কর্ম্মে অজ্ঞতা অথবা অসংস্কার প্রযুক্ত অধীনদের সহিত ঐক্য হইলেন নাই তাহাদের এই ঔদাস্যকে কৃপাপূর্ব্বক ক্ষমা করেন সবিনয় নিবেদনমিতি।",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "heading",
+      "text": "<b>B. English Address.</b>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "address_block",
+      "text": "To the Right Honorable Lord William Cavendish Bentinck K. C. B. G. C.H. Governor General in Council, Fort William.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "My Lord—With hearts filled with the deepest gratitude, and impressed with the utmost reverence, we the undersigned Native inhabitants of Calcutta and its vicinity, beg to be permitted to approach your Lordship, to offer personally our humble but warmest acknowledgements for the invaluable",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

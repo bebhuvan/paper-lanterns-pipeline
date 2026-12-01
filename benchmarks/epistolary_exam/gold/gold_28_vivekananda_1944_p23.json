@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_28_vivekananda_1944_p23",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p21_vivekananda_1944_p23)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed printer's thin space before '?' in 'fact?', 'transmission?', 'Upanishad?' and in 'logic ” ?' -> 'logic ”?' (the space between “ / ” and the clause words is kept as printed, giving '“ by force of the same logic ”?'); footnote quotation marks changed from doubled single quotes (‘‘ ’’) to the printed double quotes “ ” ; footnote 1 'jna' -> '<unclear>Ya</unclear>jna' (letters missing in a blank gap in the print); footnote 2 'Vasa' -> 'V<unclear>y</unclear>asa' and 'bout' -> '<unclear>ab</unclear>out' (both under a vertical scratch/blot on the scan); inner quote ‘‘Now -> ‘Now; carried-over footnote 'texts where' -> 'texts w<unclear>h</unclear>ere' (h hidden under the same scratch); removed footnote markers 1 and 2 from footnote texts (kept in note_label). Uncertain: footnote 2 inner opening quote before 'Now' shows a clear ‘ followed by a faint thin tick that may be a damaged second quote stroke (transcribed ‘); 'It means.' read as full stop (scan shows a baseline dot), comma or colon not excluded only by meaning; the carried-over first footnote block continues a note from the previous page (note_label null). Devanagari: यज्ञेऽनवक्लृप्त (no visarga), अथातो ब्रह्मजिज्ञासा and अथ match the scan as far as I can resolve glyph shapes at high zoom; the क्लृ conjunct and the ज्ञ ligatures are confirmed only by shape, not with full certainty character by character."
+  },
+  "printed_folio": "8",
+  "continues_from_prev": false,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "8",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "LETTERS OF SWAMI VIVEKANANDA",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "2. In most cases where Shankaracharya quotes Smriti in his commentary on the Vedanta-Sutras, he cites the authority of the Mahabharata. But seeing that we find clear proofs about caste being based on qualification both in the Bhishma-parva of the Mahabharata and in the stories there of the Ajagara and of Uma and Maheshwara, has he made any mention in his writings of this fact?",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "3. The doctrine of caste in the Purushasukta of the Vedas does not make it hereditary—so what are those instances in the Vedas where caste has been made a matter of hereditary transmission?",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "4. The Acharya could not adduce any proof from the Vedas to the effect that a Shudra should not study the Vedas. He only quotes “यज्ञेऽनवक्लृप्त”<fnref>1</fnref> to maintain that when he is not entitled to perform Yajnas, he has neither any right to study the Upanishads and the like. But the same Acharya contends with reference to अथातो ब्रह्मजिज्ञासा<fnref>2</fnref> that the अथ here does not mean “subsequent to the study of the Vedas,” because it is contrary to proof that the study of the Upanishad is not permissible without the previous study of the Vedic Mantras and Brâhmanas and because there is no intrinsic sequence between the Vedic Karmakânda and Vedic Jnânakânda. It is evident, therefore, that one may attain to the knowledge of Brahman without having studied the ceremonial parts of the Vedas. So if there is no sequence between the sacrificial practices and Jnana, why does the Acharya contradict his own statement when it is a case of the Shudras, by inserting the clause “ by force of the same logic ”? Why should the Shudra not study the Upanishad?",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "tion, Swamiji wants to be referred to other Vedic texts w<unclear>h</unclear>ere mention has been made of these persons.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "“ The Shudra is not conceived of as a performer of <unclear>Ya</unclear>jna or Vedic sacrifices.”—Taittiriya Samhitâ, VII. i. 1. 6.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "“This is the first aphorism in the Vedanta-Sutras of V<unclear>y</unclear>asa, It means. ‘Now then commences hence the enquiry <unclear>ab</unclear>out Brahman.”",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_17_colville_scots_1594_leaf185",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p06_colville_scots_1594_leaf185)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: 'fuir' -> 'ſuir' (long-s, left-only nub, no right crossbar; reads 'sure'); 'leutenantis' -> 'lieutenantis' (scan shows single n, so the earlier adjudication 'lieutennantis' is not followed; the scan reads lieutenantis); 'firſst' -> 'firſt' twice (hallucinated extra s). All other text, small caps 'Tres fidell.', M‘Intoſhe turned-comma apostrophe, footnote callouts 1-4, margin date and the four footnotes checked line by line against the scan and found correct. Uncertain: none significant; 'ſuir' vs 'fuir' decided from a zoomed crop comparing with 'of' (f with full crossbar) and 'ſt'. No non-Latin script on page."
+  },
+  "printed_folio": "111",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "1594.]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "LETTERS OF JOHN COLVILLE.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "111",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "COLVILLE TO LOK.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "margin_note",
+      "text": "1594.\nJuly 29.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<sc>Tres fidell.</sc> I writ now with certanty that Mr Ja. Gordon hes brocht in money with him, and that he hes put theis Papiſt lordis in ſuir hoip of ſtrangeris befor the end of this harveſt; for preventing wharof, as I writ in my laſt, the Miniſtry hes bein at his Majeſtie; and it is concludet, ſince he can not him ſelf befor this Baptiſme go agans thame, that Argyill, Atholl, Forbes, M‘Intoſhe, ſall be lieutenantis; that the Bourrowis ſhall furnis on thair charg 600 hagbuttaris, and the Barrons 400 hors, all to be done preſentlie and immediatlie after the ſaid baptiſme, his Majeſtie to follow. This concluſion hes weill pleaſed the Churche, and thai think the ſame ſtuff ſhall content you. It is trew Edinburg, for thair pairt, is buſy to furnis out thair extent; bot befor the Barrons can convene, lying ſo far ſundry, and tharefter mak collection and left<fnref>1</fnref> thair men, the baptiſme will be paſt to all menns opinion. The Secretary<fnref>2</fnref> will cum up with theis and ſuche other plauſibill promeſes from the Court, provyding you will give him money: as thocht<fnref>3</fnref> the caus wer propirlie youris and not his,<fnref>4</fnref> and as if he ſhuld be hyred to that which his awin conſcience, the preſervacion of his Crown, and erneſt inſtance of his pepill, urges him unto ſo importunatlie, that he ſeethe weill aneuche his awin perrell if he hearken not unto thame. Tharfor, lett him not have that advantage of you as to think he wer out of danger of King Philip bot for your caus, bot rether urge that in reſpect thai ar lyik firſt to arryve in his Realme, wharin ar a gret part of his nobilite redy to reſeve thame, that he is in the firſt danger, and ſo ſhuld rether invyit others nor be invyted. Winning this point of him, then can he crave no moir help of you in money or men, nor as is contened in the leage, whiche bindis you not to any preſent deburſing; or rether it ſhuld perſuad him, if he have a power of ſtrangeris and of his awin pepill, which he may not reſiſt, bot with your help, to indent with you as the Proteſtantis of France ons did, or as the Eſtatis of Flanderis laitlie had done, which is to put in your handis ſum ſtrenthis moſt fitt to reſiſt the enemie. If it be objected that ſuche coldnes may",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "Left, lift, or raise.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "See p. 116, foot-note.",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "Thocht, though.",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "His, obviously not the Secretary, but King James.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    }
+  ]
+}

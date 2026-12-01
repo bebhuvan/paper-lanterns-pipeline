@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_31_william_jones_1807_leaf410",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p24_william_jones_1807_leaf410)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed up the printer's space before 6 colons/semicolons per convention 2 (subjects:, parties;, Justinian:, law:, labour;, contracts;). All words, line-end hyphen joins (Ro-man, inherit-ances, pri-vate, be-tween, com-pilations, com-posed, com-prised, super-fluous) and italics (Raghunanden, Indian decisions, Fetaweh Aalemgiri, Aurangzeb) confirmed against the colour original; the comma after Raghunanden is roman and faint but present. Bottom-right catchword 'though' kept as folio furniture and not merged into the body. continues_from_prev true (unindented 'of a feudal origin'), continues_to_next true (ends 'purpose,'). Uncertain: none. No non-Latin script on this page (the Orientalist names are romanized without diacritics in the print)."
+  },
+  "printed_folio": "384",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "384",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "of a feudal origin. It would not be unworthy of a British government, to give the natives of these Indian provinces a permanent security for the due administration of justice among them, similar to that which Justinian gave to his Greek and Roman subjects: but our compilation would require far less labour, and might be completed with far greater exactness in as short a time, since it would be confined to the laws of contracts and inheritances, which are of the most extensive use in private life, and to which the legislature has limited the decisions of the supreme court in causes between native parties; the labour of the work would also be greatly diminished by two compilations already made in Sanscrit and Arabic, which approach nearly in merit and in method, to the digest of Justinian: the first was composed a few centuries ago by a Brahman of this province, named <i>Raghunanden</i>, and is comprised in twenty-seven books at least, on every branch of Hindu law: the second, which the Arabs called the <i>Indian decisions</i>, is known here by the title of <i>Fetaweh Aalemgiri</i>, and was compiled by the order of <i>Aurangzeb</i>, in five large volumes, of which I possess a perfect and well-collated copy. To translate these immense works, would be superfluous labour; but they will greatly facilitate the compilation of a digest on the laws of inheritance and contracts; and the code, as it is called, of Hindu law, which was compiled at the request of Mr. Hastings, will be useful for the same purpose,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "though",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

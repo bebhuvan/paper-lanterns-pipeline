@@ -148,3 +148,25 @@ Reproducible scripts, seam strips, and `cost_ledger*.jsonl` preserved in gitigno
 | Drafting models (`_exam_live_v1`, biased: gold started from their output) | 12 | 0.256% | 1.00% | 100% | 0.92 |
 
 **Findings:** (1) `claude-haiku-5-5` turned every long-`ſ` on both Newton pages into `s` (0/21 kept), so it is unfit as a Pass-1 reader for pre-1800 print. (2) The audit hybrids `H1_auto`/`H2_auto` scored identically to their base readers on these 5 pages; the audit layer made no difference here. (3) 5 pages is far too few to rank the top models: one or two words decide the order. Grow the gold set before acting on rankings. (4) For 3 pages (`exam_01`, `exam_05`, `exam_06`), the expectation files' `continues_from_prev_page` / `continues_to_next_page` (meaning "the letter carries over") disagree with the gold's Pass-1 paragraph rule (meaning "a paragraph is split across the page"); this needs reconciling.
+
+## 11. Gold Set Grown to 39 Pages: Re-Scored Bake-Off (`2026-12-01`, `$0.00`, `D34`)
+
+**Setup:** The 27 non-overlapping bake-off pages were added as gold-only pages, drafted (mostly from `gemini-4-hydrogen`), and checked against full-resolution scans by AI reviewers. Each reviewer had a list of every span where five other models disagreed with the draft. All 39 gold pages are `model_checked`; none is `human_verified`, so these numbers are **provisional**. The bake-off outputs were then re-scored with the D34 typesetting-neutral rules. The table uses the **29 pages every listed model completed**; RECITATION or schema failures are excluded, not scored as zero. Median page CER and the count of pages with zero character errors are shown because one catastrophic page dominates the overall CER (Flash emitted raw `<span style=…>` HTML on the Euler page, 69% CER on that page).
+
+| Model (bake-off arm) | CER | Median page CER | Zero-error pages /29 | WER | Diplomatic-char recall | Block-type acc. | Letter starts exact | Continuations ok |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gemini-4-carbon` (`G4`) | **0.158%** | 0.043% | 14 | **0.63%** | 98.1% | 0.972 | 28 | **28** |
+| `gemini-4-hydrogen` (`G3`) | 0.202% | **0.000%** | **16** | 0.85% | **99.6%** | **1.000** | **29** | **28** |
+| `claude-opus-5-5` (`A4`) | 0.304% | 0.102% | 11 | 1.28% | 97.9% | 0.949 | 26 | 25 |
+| Sonnet + Hydrogen audit (`H1_auto`) | 0.389% | 0.337% | 7 | 1.68% | 98.6% | 0.910 | 23 | 23 |
+| `claude-sonnet-5-5` (`A2`) | 0.557% | 0.339% | 7 | 1.79% | 95.4% | 0.908 | 23 | 23 |
+| `claude-haiku-5-5` (`A1`) | 1.088% | 0.565% | 3 | 4.04% | 89.0% | 0.787 | 19 | 20 |
+| `gemini-3.8-flash` (`G2`) | 2.706% | 0.223% | 8 | 1.76% | 97.6% | 0.958 | 27 | 25 |
+| Flash + Hydrogen audit (`H2_auto`) | 2.681% | 0.130% | 7 | 1.65% | 97.8% | 0.958 | 27 | 25 |
+| `gemini-3.5-flash-lite` (`G1`, 28 pp.) | 7.992% | 1.555% | 3 | 9.53% | 96.3% | 0.814 | 14 | 18 |
+
+**Findings (provisional):**
+1. **Hydrogen remains the right production reader.** Carbon has the lowest overall CER, but Hydrogen has the most error-free pages, the best special-character survival and perfect block types and letter starts, at lower cost. Their gap (0.04 points CER) is within what a handful of pages can swing.
+2. **Claude, ranked:** Opus is a close third on text and is the best Claude reader. Sonnet makes about 2.8× Hydrogen's character errors, keeps fewer special characters (95.4%) and misses 6 of 29 letter-start pages. The Hydrogen diff-audit lifts Sonnet's text (CER 0.557% → 0.389%, special characters 95.4% → 98.6%) but cannot fix its structure. Haiku is unfit as a Pass-1 reader: it modernizes long-s, scores 0.787 on block types, and collapsed the 26-row 1615 invoice table (38% CER on that page).
+3. **The bake-off's "scan truth" was wrong in at least three places** (Hooker c/e mix-up, Colville `lieutenantis`, Aurangzeb `Bahádūr`/`Firūz`). On Hooker the Claude models were the faithful ones and Gemini Flash had silently corrected the printer. Gold built from "the best model plus patches" inherits such errors, which is why D33 requires gold checked against the scan.
+4. **Biggest remaining error sources** (across models): multi-barred `f` notation (Euler), worn type in Latin astronomy tables (Newton–Cotes), table rows, Perso-Arabic footnotes (Tipu) and polytonic Greek. These are the page types to add next.

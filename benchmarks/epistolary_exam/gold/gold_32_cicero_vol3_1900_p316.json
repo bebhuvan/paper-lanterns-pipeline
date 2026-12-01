@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_32_cicero_vol3_1900_p316",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p25_cicero_vol3_1900_p316)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed up the printer's thin space before colon/semicolon in 4 places (\"Piso :\", \"power :\", \"little ;\", \"347 :\"); running header recased inside <sc> as printed (all small capitals: \"b.c. 45, æt. 61\"); marked the small-capital \"(a xiii, 12)\" in the letter number as <sc> (\"DCXXIII (<sc>a xiii</sc>, 12)\"); removed the <i> wrapper from the two Greek verse lines in footnote 5 (this is upright Greek type, not italic, and other gold pages leave Greek untagged). Confirmed: the B.C. 45, ÆT. 61 header is running_header furniture, not a margin note; continues_from_prev true (page opens mid-sentence, unindented); continues_to_next true (\"As things stand at present\" runs on); five footnote callouts and five footnotes (the manifest's \"7 footnotes\" description does not match this page: only 5 are printed); curly quotes and apostrophes as printed. Uncertain: none. Greek: confirmed character by character from the scan, including εὖ (smooth breathing + circumflex), δ’ elision mark (kept as U+2019), iota subscripts on αὐτῷ τῷ μέτρῳ, λώιον without diaeresis, αἴκε, and δύνηαι without iota subscript."
+  },
+  "printed_folio": "284",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "284",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "CICERO’S LETTERS",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<sc>b.c. 45, æt. 61</sc>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "meet Cæsar—anything in fact that I ought to know. If you can, call on Piso:<fnref>1</fnref> you see how pressing it is.<fnref>2</fnref> Yet only if it is no inconvenience to you.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "DCXXIII (<sc>a xiii</sc>, 12)",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "TO ATTICUS (AT ROME)",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "<sc>Arpinum</sc> (23 <sc>June</sc>)",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<sc>Your</sc> letters about our dear Attica stung me to the heart. However, they also healed the wound. For the fact that you consoled yourself in the same letter gave me sufficient assurance to alleviate my distress. You have given my speech for Ligarius<fnref>3</fnref> a famous start. Henceforth, whenever I write anything, I shall intrust the advertising to you. As to what you say in your letter about Varro, you are aware that heretofore my speeches and writings of that nature have been composed in a way that made the introduction anywhere of Varro impossible. But when I began these more literary works, Varro had already announced to me a dedication of an important treatise. Two years have passed, and that “Callippides,”<fnref>4</fnref> though perpetually on the move, has not advanced a yard. I, on the other hand, am preparing to return anything he sent me, “measure and all and even better”—if I had but the power: for even Hesiod adds the proviso “if you can.”<fnref>5</fnref> As things stand at present",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "A money-lender.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "Because the <i>horti Scapulani</i> were soon to be sold, and money would be wanted.",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "Delivered in <sc>b.c.</sc> 46 before Cæsar at his house in defence of Q. Ligarius, accused of <i>maiestas</i>.",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "Callippides appears to have been someone who, like Mr. Pecksniff’s horse, made a great show but did little; but whether he was an actor or a runner seems uncertain.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    },
+    {
+      "type": "footnote",
+      "text": "Hesiod, “W. and D.” 347:\nεὖ μὲν μετρεῖσθαι παρὰ γείτονος, εὖ δ’ ἀποδοῦναι\nαὐτῷ τῷ μέτρῳ καὶ λώιον αἴκε δύνηαι.\n“From neighbour take full measure, and pay him back no lower,\nMeasure and all or better still, if thou but hast the power.”",
+      "epistolary_transition": "none",
+      "note_label": "5"
+    }
+  ]
+}

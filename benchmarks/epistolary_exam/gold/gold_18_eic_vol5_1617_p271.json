@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_18_eic_vol5_1617_p271",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p07_eic_vol5_1617_p271)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: 'Endorsed :' closed to 'Endorsed:' with the colon inside the italic as printed (convention 2); footnote 1 'palá' -> 'palâ' (under 12x zoom the mark over the final a is a peaked circumflex like the one on bûah, not an acute; consistent with the circumflex long-vowel marking of bûah). Confirmed: t[aye]s, (sic) italic, [friends?], blank endorsement bracket, drop-cap WORSHIPFUL, Corthoppe joined, footnote callouts 1-4 and note_labels, signature marks 'Y 6085. I. 467.' and 'Q' as folio furniture, both continuation flags true. Uncertain: palâ vs palá in footnote 1 (the earlier adjudication recorded palá; the zoomed scan looks like a circumflex to me, but the glyph is small and blotted); apostrophes kept curly throughout (body clearly curly; footnote ones too small to be certain). Dark smudges at the top-left margin left untranscribed as scan noise. No non-Latin script."
+  },
+  "printed_folio": "225",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<i>EAST INDIA COMPANY’S RECORDS</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "225",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "This place I doubt not but will prove very profitable to the Worshipful Company for sale of Massalapatan, Suratt, Dabull, and Massalapatan (<i>sic</i>), I say Camboja clothing, with English cloth, pieces, with looking-glasses, lead and such like. The commodities that are to be had are hides, sold this year for 8 tayes (which is 4 t[aye]s Syam, one with another), benjamin, elephants’ teeth, bees’ wax, lumra, lumracke, camboja, huma (?), boapollapote.<fnref>1</fnref> I know not any Japon commodities requested in this place more as (<i>sic</i>) your silver. Therefore, entreating your advice, I commit you to the gracious tuition of the Almighty’s protection, and rest",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "George Savidge.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "postscript",
+      "text": "P.S.—I pray commend to Captain Addames, Mr. Sayres, Fernando and all our [friends?].",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "address_block",
+      "text": "<i>Endorsed:</i> [        ] Copy from Mr. George Savidge, received in Firando in Japan the 30 July, 1617, per a China friend from Camboja.<fnref>2</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "479",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "Kellum Throgmorton to George Berkeley, President in Bantam.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "In Macassar, this 12th of May, 1617.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "WORSHIPFUL Captain Barkley, May it please you to understand that yours I have received by Mr. Corthoppe, commander of the Swan and Defence, who arrived here the 19th of November; in the which two ships was laden a hundred quoynes<fnref>3</fnref> of rice, according to your Worship’s order,<fnref>4</fnref> but some of it they were forced to buy with their own moneys, this factory being not so well furnished with moneys as your Worship did expect, for I had turned such",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "<i>Lumra</i> is a black gum (vol. iv., p. 87<i>n</i>); <i>lumracke</i>, possibly the copyist’s corruption of <i>calambac</i> (eagle-wood); <i>camboja</i> is of course gamboge; and <i>boapollapote</i> seems to have some connection with nutmeg (Malay <i>bûah palâ</i>).",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "Its receipt is noted in Cocks’s <i>Diary</i>, vol. i., p. 288.",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "The <i>coyan</i> of rice contains about two tons (vol. iii., p. 320).",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "See vol. iv., p. 215.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    },
+    {
+      "type": "folio",
+      "text": "Y 6085.  I. 467.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "Q",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

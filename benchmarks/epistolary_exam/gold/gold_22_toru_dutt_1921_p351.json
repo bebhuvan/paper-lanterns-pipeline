@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_22_toru_dutt_1921_p351",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p14_toru_dutt_1921_p351)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections (2, both convention 2 spacing): closed up printer's thin space before colon in 'her father :' and 'in 1878 :'. All other text, curly quotes, the three letter starts (dateline-led letter of 26 Nov 1877 plus two 1878 excerpts), block types and continuation flags confirmed against the scan; the A2 straight-quote readings are wrong (print has curly quotes). Kept the printed space after opening quotes ('‘ I received', '‘ . . . I am'). Uncertain: none. No non-Latin script on the page."
+  },
+  "printed_folio": "311",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "LAST DAYS",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "311",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "think I can dimly see that there is a fitness, a preparation required for the life beyond, which they had, and I have not. One day I shall see it all clearly. Blessed be the Lord. His will be done.’",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "Further reminiscences occur in Mr. Dutt’s acknowledgement of sympathetic letters from Miss Martin and her father:",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "November 26, 1877.",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘ I received your very kind letter of the 3rd October and its enclosure, the letter from your father, some days ago. Yes, you are right, Toru was ready, and ready for a long time to meet the Blessed Saviour. You know she left us on the 30th August at 8 in the evening. Her end here was very peaceful and happy, and her mother and myself will never, never forget the expression that was on her face when all was over. Such a glory there was on it. She reckoned you as her first and best friend, and was rarely so happy as when she got a letter from you. When it was decided by the doctor that we should go to England, she purchased some <i>tussore</i> dresses for you to take with her and give them to you when you met each other. That meeting, the Lord has willed it—is never more to be on earth. But I thought it right to send you these dresses purchased expressly for you, and also her Cashmere shawl, to be kept as a remembrance of her. I could write to you much more about our darling, but I have to enclose a letter to your father. . . .’",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "That Toru’s loss was no easier to bear as the months went by is shown by other letters written to Miss Martin in 1878:",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘ I cannot tell you how precious to me are all your reminiscences of Toru, and the short quotations you give me from her letters to you. She always considered you her first friend, as dear to her as a sister, and she wrote to you more unreservedly and openly than she ever did to anyone else, I believe. I am become so grey now that I almost doubt if you would recognize me at first sight. Mrs. Dutt and I find it very difficult to drag on our chain, now that the sunshine of our house has gone. But the Lord will send me and her both rest and deliverance in His own good time. You are always in our hearts and in our prayers. . . .’",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "‘ . . . I am always very glad to hear from you. Sometimes for days and days, my heart seems brass or iron, and I almost envy my wife her softer woman’s nature, but a perusal of one of your letters always brings the mist into my eyes, and I find",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    }
+  ]
+}

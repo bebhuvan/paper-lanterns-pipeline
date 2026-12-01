@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_20_euler_1802_leaf090",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p12_euler_1802_leaf090)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed up the printer's thin space before colons and semicolons in 5 places (\"octave :\", \"preceding :\", \"ſixteen :\", \"a ſingle ;\", \"ſingle f ;\") per convention 2. Confirmed against the full-resolution scan: every medial long-s, the ct ligature rendered as plain \"ct\", the comma after each note symbol (including the commas printed beneath the triple-barred f in \"f̄̄̄, each\" and \"from f̄̄̄, is\"), the 1/2/3-bar note symbols, \"Theſe\" catchword kept as folio furniture (same convention as the checked Newton pages), continuation flags (page opens mid-sentence; ends with a full stop before the catchword). Encoding note: the draft writes the double- and triple-barred f as f plus two or three stacked U+0304 combining macrons; I kept this because it is consistent across all 11 occurrences, NFC-stable, and distinguishes 1/2/3 bars as printed (the earlier adjudication asked only for distinct bar counts and no HTML spans). Witnesses used U+033F/U+0305 combinations instead; a scorer comparing exact code points will penalise those as substitutions. Uncertain: none in the text. No non-Latin script on this page."
+  },
+  "printed_folio": "18",
+  "continues_from_prev": true,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "18",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "OF UNISON AND OCTAVES.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "eaſily perceptible, as it is expreſſed by ſmall numbers. Now, next to the relation of equality, which denotes two ſounds in uniſon, the ratio of two to one is undoubtedly the moſt ſimple, and it is this which furniſhes the accord of an octave: hence it is evident, that this accord poſſeſſes many advantages above every other conſonance. Having thus explained the accord, or interval of two notes denominated by muſicians an octave, let us conſider ſeveral notes, as F, f, f̄, f̄̄, f̄̄̄, each of which is an octave higher than the one immediately preceding: ſince then the interval of F from f, of f from f̄, of f̄ from f̄̄, of f̄̄ from f̄̄̄, is an octave, the interval of F to f̄ will be a double octave, that of F to f̄̄, a triple octave, and that of F to f̄̄̄, a quadruple octave. Now, while note F makes one vibration, note f makes two, note f̄ makes four, note f̄̄ makes eight, and note f̄̄̄ makes ſixteen: hence we ſee, that as an octave correſponds in the relation of 1 to 2, a double octave muſt be in the ratio of 1 to 4, a triple in that of 1 to 8, and a quadruple in that of 1 to 16. And the ratio of 1 to 4, not being ſo ſimple as that of 1 to 2, for it does not ſo readily ſtrike the eye, a double octave is not ſo eaſily perceptible to the ear as a ſingle; a triple is ſtill leſs perceptible, and a quadruple ſtill much leſs ſo. When, therefore, in tuning a harpſichord, you have fixed the note F, it is not ſo eaſy to attune the double octave f̄ as the ſingle f; it is ſtill more difficult to attune the triple octave f̄̄ and the quadruple f̄̄̄ without riſing through the intermediate octaves.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "Theſe",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_14_gandhi_famous_1947_p93",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p02_gandhi_famous_1947_p93)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed printer's thin space in heading 'JUSTIFIED !' -> 'JUSTIFIED!' (convention 2). Confirmed against scan: compositor typo 'regrer' kept; 'effect my argument' kept as printed; curly apostrophe in Excellency’s; starts_new_letter on heading; continues_from_prev false (indented first paragraph), continues_to_next true. No folio printed on this page. Uncertain: none. No non-Latin script."
+  },
+  "printed_folio": null,
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "letter_header",
+      "text": "TIME ALONE WILL SHOW WHO WAS\nJUSTIFIED!",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Thanks for your wire of even date. I cannot help expressing deep regrer for the decision of His Excellency and his Government. Surely it is wrong to describe an honest expression of opinion as a threat. May I remind the Government that the Delhi negotiations were opened and carried on whilst civil disobedience was not given up but only discontinued. This position was reasserted and accepted by His Excellency and his Government in Simla in September last prior to my departure for London. Although I had made it clear that under certain circumstances the Congress might have to resume Civil Disobedience the Government did not break off negotiations. That it was made clear by the Government that Civil Disobedience carried with it the penalty for disobedience merely proves what civil resisters bargain for but does not in any way effect my argument. Had the Government resented that attitude, it was open to them not to send me to London. On the contrary my departure had His Excellency’s blessings.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Nor is it fair or correct to suggest that I have ever advanced the claim that any policy of the",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

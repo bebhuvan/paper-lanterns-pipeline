@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_39_hooker_1848_p11",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "claude-opus-5-5 (bake-off arm A4, _bakeoff_epistolary_models_20261129:p32_hooker_1848_p11)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections (2): removed the '* ' marker repeated at the start of the footnote text (it belongs only in note_label, convention 5); 'Seville' -> 'Scville' in the footnote (the print has c, not e, after S). Kept the printer's errors in the footnote, which is set from a foul case with c and e sorts swapped: 'speeies', 'Vineent', 'eependant', 'herbaeée', 'eouper eomme', 'Scville'. At full-resolution zoom these letters carry the e crossbar (or lack it, in Scville) while neighbouring true c's ('tronc', 'arborescent', 'conserve') are open, so this is the printed text, not a scan artefact; this overrides the earlier study's 'scan truth' (species/Vincent/cependant/herbacée/couper comme), which records the intended words rather than the printed ones. Body text, italics, Labiatæ, joined line-end hyphens (limestone, vegetation, particularly) and both continuation flags confirmed. Uncertain: 'de Triana' could be read 'dc' (the e is faint), kept 'de'; spacing inside '“Sidon,”)' where the print shows small gaps after the opening quote and before ')' was left closed as drafted. French passage confirmed character by character, including accents (été, transporté, près, à)."
+  },
+  "printed_folio": "7",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "GIBRALTAR.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "7",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "<i>Palms,</i> a few <i>Agaves,</i> &c. From the top, a narrow ridge about 1400 feet high, we obtained a glorious prospect both of the Spanish and African coasts. The descent on the east is a sheer precipice down to the sea, all but perpendicular; and nothing grows, at least at this season, among the confused masses of limestone, of which it, in common with the rest of the rock, consists. On the west side, by which we ascended, I observed, besides the <i>Agave</i> and <i>Dwarf Fan-Palm,</i> an introduced <i>Aloe, Asparagus,</i> some <i>Labiatæ,</i> and a pretty species of <i>Arum.</i> The <i>Palmetto,</i> or <i>Dwarf Fan-Palm,</i> was to me the most interesting among this stinted vegetation; not merely because it is the only European Palm, but because it is the most northern species of the genus, as my old friend, the New Zealand <i>Palmetto,</i> is the most southern species known. Of the <i>Labiatæ</i> there were several kinds, but none either in flower or fruit. The <i>Phytolacca,</i><fnref>*</fnref> for which I sought particularly, is not to be seen on the wild parts of the rock, but it grows, apparently cultivated, in the gardens about the town. It forms a very handsome, leafy, rounded and massy looking tree, with a stout trunk, and rather short spreading branches; and appears, specifically, the same as that which I observed in the Island of Ascension, where it grows with such wonderful rapidity. I had seen a solitary <i>Phytolacca</i> at Cintra, but did not then recognize it. To have obtained, as I much wished, a section of the stem, for the Museum at Kew, was impossible: the trees are jealously guarded by soldiers, and in the public gardens it is prohibited to touch and pluck a plant, as with you at Kew. If we had stayed longer at Gibraltar, (but after spending six hours on the rock we returned to the “Sidon,”) I could easily have procured the <i>Phytolacca</i> from a private garden. Its general aspect reminds me of the",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "<i>Phytolacca dioica,</i> an arborescent speeies of Poke-weed, native of Buenos Ayres, but introduced into Europe by the Spaniards and Portuguese. It is remarkable for the softness of its wood. “Il est,” says M. Bory de St. Vineent, “un assez grand et fort bel arbre, dont le tronc eependant conserve une mollesse herbaeée, telle qu’on peut le eouper eomme on ferait d’une enorme Carrotte; il a été des longtems transporté et forme à Scville une partie de la promenade publique le long du Guadalquivir, près le pont de Triana. A la forme des feuilles et à la hauteur de plusieurs individus, on dirait des Peupliers.”—<sc>Ed.</sc>",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    }
+  ]
+}

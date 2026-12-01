@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_21_bapu_mira_1949_p353",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p13_bapu_mira_1949_p353)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) body 2: added the printed stray apostrophe before 'spin' (\"to 'spin fine counts\"), which is solid black type on the scan, not a speck; (2) footnotes *, †, ‡, §: removed the printed marker from the start of each footnote text (it lives in note_label only) and normalized note_label '* ' to '*'. Everything else (text, italics sadhana/japa/Harijan, callouts * † ‡ §, block types, 333 letter number, Postcard, dateline with curly ’40, continuation flags false/true) confirmed against the scan. The grey dot before 'is' in 'stone is' is a speck, not type, and was not transcribed. Uncertain: the stray mark before 'spin' is a vertical wedge that I transcribed as a straight apostrophe U+0027; it is not shaped like the curly ’ in '14-10-’40', but it could be argued to be a damaged curly quote. Non-Latin script: the Devanagari salutation चि. मीरां, was confirmed character by character on a zoomed crop (anusvara present above रा)."
+  },
+  "printed_folio": "341",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "body",
+      "text": "Kanaiyalal<fnref>*</fnref> has sent a sweet reply. He understands and appreciates the position. You will therefore have no difficulty.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I see your point about slivers.<fnref>†</fnref> I have now asked Lakshmidas to send you best slivers so as to enable you to 'spin fine counts. You will tell me when you receive them and warn me in good time when you are likely to run out of stock.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "The descriptive parts of your letter are just as fresh and delightful as ever. From that I infer that you are enjoying inner peace. Your <i>sadhana</i> there will be vain if it does not give you ever-growing peace. Your affinity for bird, beast, tree and stone is your greatest support. They are never failing friends and companions.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "valediction",
+      "text": "Love,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "Bapu",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "postscript",
+      "text": "I expect you do not want me to give you political news or even Ashram news.<fnref>‡</fnref>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<b>333</b>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "Postcard",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Sevagram,\n14-10-’40",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "salutation",
+      "text": "चि. मीरां,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I am glad you are in your new abode<fnref>§</fnref>. There is a ring of sadness about the few lines you have sent",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "Lala Kanaiyalal Butail, my host who had the hut prepared for me in his pine forest.",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    },
+    {
+      "type": "footnote",
+      "text": "I had explained to Bapu that as I was combining <i>japa</i> with spinning, the turn of the wheel taking the place of the bead, I was most anxious not to have to interrupt spinning for carding and sliver-making in which no <i>japa</i> could be easily combined.",
+      "epistolary_transition": "none",
+      "note_label": "†"
+    },
+    {
+      "type": "footnote",
+      "text": "I had stopped seeing all newspapers including <i>Harijan</i> and all letters except Bapu’s.",
+      "epistolary_transition": "none",
+      "note_label": "‡"
+    },
+    {
+      "type": "footnote",
+      "text": "A solitary little hut in a pinewood on the mountain side.",
+      "epistolary_transition": "none",
+      "note_label": "§"
+    },
+    {
+      "type": "folio",
+      "text": "341",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

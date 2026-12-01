@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_15_tagore_friend_1928_p102",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p03_tagore_friend_1928_p102)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: none; the draft matches the scan. Checked at zoom: 'perspective.' ends with a full stop (the mark above it is a stain/thread on the scan, not a colon; witnesses reading 'perspective:' or 'perspectives' are wrong); 'this great fact' has no full stop in the print (printer's omission, kept); line-end hyphens spread-ing, fort-night, con-sciousness, whirl-wind joined. Two letters start on the page (Antwerp, October 3rd, 1920; London, October 18th, 1920), place names in small caps, dates italic with roman years. continues_from_prev true (first line unindented continuation), continues_to_next true (ends 'narrow in'). Uncertain: none. No non-Latin script on this page."
+  },
+  "printed_folio": "96",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "96",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<i>Letters to a Friend</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "injustice and insult heaped upon my motherland. But this anger of mine should be turned into the fire of love for lighting the lamp of worship to be dedicated through my country to my God.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "It would be an insult to humanity if I use the sacred energy of my moral indignation for the purpose of spreading a blind passion all over my country. It would be like using the fire from the altar of sacrifice for the purpose of incendiarism.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "<sc>Antwerp</sc>, <i>October 3rd</i>, 1920",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I have spent about a fortnight in Holland. This fortnight has been most generous in its gifts to me. Of one thing you may be sure, that a communication of heart has been opened up between this little country and Santiniketan; and it remains with us to widen it and make use of it for the interchange of spiritual wealth. Altogether, Europe has come closer to us by this visit of ours. I only wish that all my friends in Santiniketan could realize how true this is and what a wealth it represents. Now I know more clearly than ever before that Santiniketan belongs to the world and we have to be worthy of this great fact It is extremely difficult for us Indians to forget all the irritations that ever keep our consciousness concentrated on our own daily annoyances. But emancipation of consciousness is both the means and end of spiritual life. Therefore Santiniketan must be saved from the whirlwind of our dusty politics.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I am writing this letter from Antwerp, where I came yesterday morning; and I am getting ready to go to Brussels, where I have an invitation. And then I go to Paris.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "<sc>London</sc>, <i>October 18th</i>, 1920",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Our vision of truth varies according to its perspective. I feel certain that this perspective has become narrow in",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

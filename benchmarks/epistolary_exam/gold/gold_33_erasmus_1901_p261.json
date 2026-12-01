@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_33_erasmus_1901_p261",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p26_erasmus_1901_p261)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: closed printer's thin space before ';' in '(1497);', 'Holland;' and 'wish;'; collapsed a double space after 'Epistle 50.' to one; removed the '*' marker from the footnote text (kept in note_label). Checked: Odæ and Œdipus ligatures, small-caps EPISTLE, italic running header and addressee line, footnote roman (not italic) Latin, 'volentem' reading, line-end hyphen 'con-versation' joined, continuation flags (new letter starts here; last line runs on with 'whether'). Uncertain: none. No non-Latin script on this page."
+  },
+  "printed_folio": "119",
+  "continues_from_prev": false,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<i>Dedication to the Bishop of Cambrai</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "119",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "<sc>Epistle</sc> 50. Hermani Odæ (1497); C. 1781 (395).\n<i>Erasmus to Henry Bishop of Cambrai.</i>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "*                *                *",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "William of Gouda, who from my earliest youth has been my Patroclus or my Pirithous, my one sweetest companion in every thing and especially in liberal studies, is now the first and highest hope of our country of Holland; which formerly neglected and untilled grew nothing but briars and thistles and weeds, but has begun at last to produce a harvest worthy of Italy. A train of circumstances has led to the first fruits of this harvest being offered in sacrifice to your name. When some time ago I was staying several days with this friend in order to complete the recovery of my health, among many subjects of familiar and delightful conversation he discovered and brought out some Odes which had been the amusement of his youth, but only to submit them to my censure with a view to their destruction. For he said, in his own modest and humorous way, that their faults were such as could not be mended by six hundred blots, but might by one, and that he thought they would make a fit offering, not to Apollo, but to Vulcan or Neptune. He jestingly added that he had long hated his immature and therefore degenerate offspring, from which a parent could expect nothing. “A natural scruple,” said he, “forbids me to do myself what I wish;<fnref>*</fnref> I pray you to be Harpagus.” And with that he put them in my hands to be destroyed, little apprehending what has been the result. Pleased with the omen suggested by the name of Harpagus, and passing from the story of Cyrus to that of Moses, of Œdipus and of Romulus, I resolved by a pious fraud to save the offspring which he in impious severity had doomed, hoping that it might flourish in a future day and mount the throne, whether",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "Me, inquit, ipsum facere pietas prohibet valentem (read volentem), C. 1782 D.",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    }
+  ]
+}

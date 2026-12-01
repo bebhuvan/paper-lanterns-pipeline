@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_37_eic_vol3_1615_p204",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-carbon (bake-off arm G4, _bakeoff_epistolary_models_20261129:p30_eic_vol3_1615_p204)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: (1) \"tecalls 424⅝\" in the postscript paragraph corrected to \"424⅜\" (the full-resolution scan clearly shows 3 over 8, matching the 424⅜ total under the conversion table); (2) removed the space before the footnote callout (\"tecalls<fnref>1</fnref>\"), consistent with the other callouts on the page; (3) closed up the thin space in \"followeth :\"; (4) trimmed stray leading spaces from the total row \"T. 2,025 2 2½\" and trailing spaces from \"424⅜ tecalls.\". Confirmed against the scan: all 26 table_row blocks (19 invoice rows + total, 5 conversion rows + total), every number and fraction (2½, 1½, 115¾, 97½, 7½, 91¾, 9½, 8½, 90⅞, 54, 23½, 7¼, 357¾), the leader-dot count in every invoice row, \"gingams\" vs \"ginghams\" as printed, soft-wrapped \"account-ing\" joined, ditto marks kept as „ (the printed glyph is a comma-shaped pair; all witnesses agree), footnote callouts 1-4 (their footnotes are not printed on this page), continuation flags. Uncertain: the denominator of the final \"424⅜ tecalls.\" is ink-filled in the print; numerator 3 is clear and 8 is the only reading consistent with the glyph shape and the 424⅜ in the text. Note the printed figures do not sum exactly (the five weights add to 424¾); kept as printed. No non-Latin script on this page."
+  },
+  "printed_folio": "156",
+  "continues_from_prev": true,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "156",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<i>EAST INDIA COMPANY’S RECORDS</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "long factory at large appeareth, in Sciam money unto T. 2,025 2 2½, collected into this brief as followeth:",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "162 pieces Tallapanies of several sorts, together . . T. 209 3 2",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "1,675 single pieces of painted Sawayes . . . . „ 522 0 3",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "80 pieces of boxsha gingams . . . . . „ 40 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "112 pieces of Narsapouries . . . . . . „ 49 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "56 single pieces gravyes Narsapouries . . . „ 14 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "41 pieces Dubeties gouzerams . . . . . „ 12 3 1",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "95 pieces red beathiles . . . . . . „ 166 1 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "46 pieces white beathiles . . . . . . „ 23 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "100 pieces popenies . . . . . . . „ 75 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "71 pieces Jeckandams . . . . . . „ 106 2 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "104 pieces red popely gingams . . . . . „ 45 2 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "51 pieces white and painted fine Tampees . . . „ 37 0 2",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "69 pieces single painted guinees . . . . „ 25 3 2",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "28 pieces single painted Sawayes Percallis . . „ 21 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "49 pieces red popelyees . . . . . . „ 16 3 1½",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "30 pieces woven Tampees . . . . . . „ 6 2 1",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "2 pieces painted ginghams . . . . . „ 3 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "9 pieces single woven Sawayes . . . . „ 1 0 2",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "25 packs red yarn, weighing Sciam weight and accounting the pack at 63 cattees, is 1,575 cattees . „ 650 0 0",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "T. 2,025 2 2½",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "These above specified goods are rated according as they were bought, except some few augmented for secret consideration.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "Lucas Antheuniss.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "postscript",
+      "text": "Hereunder followeth the particulars of such return of the aforesaid cargazon as hath been sent from Thomas Samuell at Janggamay by Thomas Driver, and received by me in gold badly conditioned without any factory thereof, only by small bills or screets found in the bags, was together in Janggamay money weight tecalls<fnref>1</fnref> 424⅜, which is here Sciam 357¾ tecalls weight, as underwritten at large appeareth, with the difference of weight and mint betwixt Sciam and Janggamay.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "115¾<fnref>2</fnref> tecalls weigh Sciams 97½ tecalls the matte<fnref>3</fnref> Janggamay 8 is Sciam 7½",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "109 „ „ „ 91¾ „ „ „ „ 9½ „ „ 8½",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "108 „ „ „ 90⅞ „ „ „ „ 9 „ „ 8",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "64 „ „ „ 54<fnref>4</fnref> „ „ „ „ 8½ „ „ 7½",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "28 „ „ „ 23½ „ „ „ „ 8 „ „ 7¼",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "table_row",
+      "text": "424⅜ tecalls.",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

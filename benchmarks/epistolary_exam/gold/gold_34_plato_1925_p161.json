@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_34_plato_1925_p161",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p27_plato_1925_p161)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: 'ἀδικημάτος' -> 'ἀδικήματος' in note 34 (accent on eta, as printed). Everything else checked line by line on zoomed crops and found correct: English text, italics (running header 'Notes', 'Life of Dion'), joined line-end hyphens (Philostratus, manuscripts, ἀδικήσαντι), thin spaces before ';' closed per convention. Greek in notes 33 and 34 checked word by word against zoomed crops: ὁ ἀνὴρ ἁρπάζει πᾶν ὅτιπερ ἂν οἴηται ποριεῖν αὑτῷ φαγεῖν ἢ πιεῖν ἢ τοὐμπίμπλασθαι περὶ τὴν ἡδονὴν κτλ.; ἀνοσιουργίαι; οὐχ ὁρῶν ὡς συνέπεται τῇ τῶν ἁρπαγμάτων ἀνοσιουργίᾳ κακὸν ἡλίκον ἀεὶ μετ’ ἀδικήματος ἑκάστου, ἀναγκαῖον τῷ ἀδικήσαντι κτλ.; τὸ ἀδίκημα; καταβαλεῖ; ἀπέσωσεν; τῇ; -ται; οἷς; ὡς; ἣν. Uncertain: smooth vs rough breathing on αὑτῷ is hard to separate at scan resolution (kept rough, matching the earlier adjudication); the breathing on ὡς (both occurrences) read as rough. Greek confirmed character by character except those two breathing marks, which are confirmed only as far as the scan resolution allows. Greek is printed in a sloping Greek fount and is not tagged <i>, as in the draft."
+  },
+  "printed_folio": "151",
+  "continues_from_prev": false,
+  "continues_to_next": false,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "<i>Notes</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "151",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "30. (333 e; p. 79) The brothers were Callippus and Philostratus. For details see Plutarch’s <i>Life of Dion</i>.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "31. (334 d; p. 81) Plato refers to the custom of offering the third libation at banquets to Zeus Saviour. Salvation may be expected on the third attempt.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "32. (334 e; p. 81) Dionysius had retired to Italy and was leading a life of pleasure.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "33. (335 b; p. 82) Wilamowitz points out the construction of this sentence, which has been mistaken by Apelt and others. ὁ ἀνὴρ ἁρπάζει πᾶν ὅτιπερ ἂν οἴηται ποριεῖν αὑτῷ φαγεῖν ἢ πιεῖν ἢ τοὐμπίμπλασθαι περὶ τὴν ἡδονὴν κτλ.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "34. (335 b; p. 82) It is possible to read this sentence as it stands, but Plato expresses himself elsewhere with a clear and rhythmic utterance not found in the words as they are given in the text. Furthermore the ἀνοσιουργίαι of the manuscripts must represent some earlier tradition. I propose to read οὐχ ὁρῶν ὡς συνέπεται τῇ τῶν ἁρπαγμάτων ἀνοσιουργίᾳ κακὸν ἡλίκον ἀεὶ μετ’ ἀδικήματος ἑκάστου, ἀναγκαῖον τῷ ἀδικήσαντι κτλ. After κακὸν ἡλίκον there is an ellipsis of τὸ ἀδίκημα, ‘an evil as great in each case as the wrongdoing’. The ellipsis, unparalleled elsewhere, is similar to the ellipsis of the direct object after καταβαλεῖ in 344 c and ἀπέσωσεν in 336 b. The accusative or nominative is in each case to be supplied from the dative or genitive that actually occurs. The omission of τῇ after -ται, the reading of οἷς for ὡς with συνέπεται, which requires a dative, the change of ἀνοσιουργίᾳ to a nominative, and the insertion of a relative ἣν to mend the grammar are all easy steps in the corruption of a text. The emendation is confirmed by the satisfactory sense and style that result.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "35. (336 d; p. 84) Here we have a plea that members of the Academy be not excluded from consideration because Callippus and his brother, who were Athenians, proved traitors and assassins.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "editorial",
+      "text": "36. (337 b; p. 85) Plato’s early experiences at Athens are doubtless reflected in this paragraph. He had seen an amnesty put into successful operation after the fall of the thirty in 403.",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_29_aurangzeb_1908_p94",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p22_aurangzeb_1908_p94)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections (all spacing/dash, no word changes): printed spaces inside quotes restored as the print shows them: '“ If you' (body), '‘ Ma’asir' (fn 1), '‘ Gaj Pati ’ or ‘ Gan Pati ’' (fn 8), '“ Again' (Ain-i-Akbari quote); space before '=' restored in fn 3 ('‘agni-bán’ =fire-arrows'); 'gaj-náls' in the Ain-i-Akbari quote changed to en dash 'gaj–náls' (dash clearly longer than the hyphens in 'Ain-i-Akbari' and in the body). Diacritics checked on zoomed crops: the print has Bahádūr and Bahádūrgadh (acute á, macron ū), Firūz (plain i, macron ū) and shūtūr-náls; the earlier adjudication 'Bahādūr, Fīrūz' (macron a, macron i) is NOT supported by the scan, so the draft readings are kept. Footnote markers printed '1.'..'8.' kept as note_label '1'..'8'. Thin spaces before ; closed per convention. Uncertain: the space in '‘ Ma’asir' is narrow and could be read as closed; the en dash in 'gaj–náls' (quote) vs hyphen; whether quote-internal spaces should be kept (followed the 'keep spaces the print shows' rule and other checked gold files). No non-Latin script on page (romanized only)."
+  },
+  "printed_folio": "82",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "82",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "God, you can do (something) for the stability and extent (of the empire), the eloquent historians will write down the details of it which will remain memorable upon the book of the pages of everlasting time. (Couplet) “ If you are going to enjoy the garden, be quick; because the spring will pass away like the colour of lawsonia inermis (a colouring shrub—<i>i.e.</i>, don’t delay in taking advantage of the opportunity offered to you; otherwise you will lose it and there will be no chance of your having it again)”.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "1703. LETTER LXXXIV.<fnref>1</fnref>",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Grandson Bahádūr, the expenses incurred by Khán Firūz Jang for his followers (in receiving me when I was passing from Bahádūrgadh) appeared to me more than proportionate to his rank and salary. (During my reception by him) I observed guns, ‘rekhlás’<fnref>2</fnref>, ‘báns’<fnref>3</fnref>, ‘rám-jangis’<fnref>4</fnref>, ‘jazáyars’<fnref>5</fnref>, ‘god-náls’<fnref>6</fnref>, ‘shūtūr-náls’<fnref>7</fnref>, ‘gaj-náls’<fnref>8</fnref>, riding",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "In this letter we find that Aurungzebe could not bear to see his generals displaying greater pomp and dignity than himself; and confiscated much of their property. A part of this letter is quoted by the author of ‘ Ma’asir-i-Alamgiri.’ Cf. Let. CLVII.",
+      "epistolary_transition": "none",
+      "note_label": "1"
+    },
+    {
+      "type": "footnote",
+      "text": "Wheels or carriages on which guns are carried. An Indian word, also used for carriages drawn by bullocks, seen often in Bombay.",
+      "epistolary_transition": "none",
+      "note_label": "2"
+    },
+    {
+      "type": "footnote",
+      "text": "Contraction of ‘agni-bán’ =fire-arrows. (Sans.).",
+      "epistolary_transition": "none",
+      "note_label": "3"
+    },
+    {
+      "type": "footnote",
+      "text": "Harps invented by Rám, the lover of Vees. (Pers. Jangis=changis=harps). Hence, military horns.",
+      "epistolary_transition": "none",
+      "note_label": "4"
+    },
+    {
+      "type": "footnote",
+      "text": "Large muskets (an Indian term).",
+      "epistolary_transition": "none",
+      "note_label": "5"
+    },
+    {
+      "type": "footnote",
+      "text": "Guns carried on horses (an Indian word).",
+      "epistolary_transition": "none",
+      "note_label": "6"
+    },
+    {
+      "type": "footnote",
+      "text": "Guns carried on camels (a Persian word).",
+      "epistolary_transition": "none",
+      "note_label": "7"
+    },
+    {
+      "type": "footnote",
+      "text": "Guns carried on elephants (an Indian word). Sans. ‘gaj’ or ‘gan’=an elephant. Cf. ‘ Gaj Pati ’ or ‘ Gan Pati ’ (the Lord of Elephants), a Hindu god, son of Shiva and Párvati.",
+      "epistolary_transition": "none",
+      "note_label": "8"
+    },
+    {
+      "type": "footnote",
+      "text": "“ Again, he (Akbar) made another kind of gun, which can easily be carried by a single elephant; such guns have the name of gaj–náls.”\nAin-i-Akbari.",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

@@ -20,8 +20,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from lanterns.core.hashes import sha256_file
 from lanterns.core.models import FURNITURE_BLOCK_TYPES, BlockType, EpistolaryTransition
-from lanterns.core.tags import tokenize_tagged_text
+from lanterns.core.tags import normalize_note_label, strip_redundant_leading_label, tokenize_tagged_text
 
 GOLD_SCHEMA_VERSION = "1.0.0"
 VerificationStatus = Literal["draft", "model_checked", "human_verified"]
@@ -32,10 +33,15 @@ _BLOCK_MATCH_MIN_RATIO = 0.6
 # Exact Levenshtein on one unmatched region is quadratic; past this many cells we use the region's longer
 # side, which is an upper bound and only reachable when a page is almost entirely wrong anyway.
 _EXACT_REGION_MAX_CELLS = 4_000_000
+# Dot leaders guide the eye across a table row; they are layout, not text (prose ellipses are kept).
+_TABLE_DOT_LEADER_RE = re.compile(r"(?:\s*\.){2,}\s+(?=\S)")
 _FNREF_RE = re.compile(r"<fnref>(.*?)</fnref>", re.DOTALL)
 _WS_RE = re.compile(r"\s+")
 # Period printers set a thin space before these marks; it is typesetting, not text, so it never counts.
-_SPACE_BEFORE_MARK_RE = re.compile(r" (?=[;:!?])")
+_SPACE_BEFORE_MARK_RE = re.compile(r" (?=[,;:!?।॥])")
+# The same holds for spaces set just inside curly quotes. Removing them on both sides can only hide a
+# missing space (e.g. before an elided ’tis), never invent an error.
+_SPACE_INSIDE_QUOTES_RE = re.compile(r"(?<=[“‘]) | (?=[”’])")
 
 
 class GoldScoringError(ValueError):
@@ -119,7 +125,7 @@ def _plain(tagged_text: str) -> str:
 
 def _normalize(text: str) -> str:
     collapsed = _WS_RE.sub(" ", unicodedata.normalize("NFC", text)).strip()
-    return _SPACE_BEFORE_MARK_RE.sub("", collapsed)
+    return _SPACE_INSIDE_QUOTES_RE.sub("", _SPACE_BEFORE_MARK_RE.sub("", collapsed))
 
 
 def _block_raw_text(block: dict[str, Any]) -> str:
@@ -128,6 +134,11 @@ def _block_raw_text(block: dict[str, Any]) -> str:
         text = block.get("text") or ""
     if not text.strip() and block.get("cells"):
         text = " ".join(str(c.get("text") or "") for c in block["cells"])
+    if block.get("type") == "table_row":
+        text = _TABLE_DOT_LEADER_RE.sub(" ", str(text))
+    if block.get("type") == "footnote":
+        # Whether a note repeats its own printed marker is a recording convention; the marker lives in note_label.
+        text = strip_redundant_leading_label(str(text), normalize_note_label(block.get("note_label")))
     return str(text)
 
 
@@ -196,7 +207,7 @@ def _structure_scores(gold_blocks: list[dict[str, Any]], pred_blocks: list[dict[
 
 
 def _fnref_labels(blocks: list[dict[str, Any]]) -> Counter[str]:
-    return Counter(m.strip() for b in blocks for m in _FNREF_RE.findall(_block_raw_text(b)))
+    return Counter(normalize_note_label(m) for b in blocks for m in _FNREF_RE.findall(_block_raw_text(b)))
 
 
 def _predicted_continuations(content: list[dict[str, Any]]) -> tuple[bool, bool]:
@@ -240,18 +251,34 @@ def score_gold_page(gold: GoldPage, prediction: dict[str, Any]) -> dict[str, Any
     }
 
 
-def _manifest_splits(exam_dir: Path) -> dict[str, str]:
+def _manifest_entries(exam_dir: Path) -> dict[str, dict[str, Any]]:
+    """Exam pages (with structural expectations) plus gold-only pages, keyed by page id."""
     manifest_path = exam_dir / "manifest.json"
     if not manifest_path.is_file():
         raise GoldScoringError(f"missing exam manifest: {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    cases = manifest.get("cases") or manifest.get("pages") or []
-    return {str(c.get("exam_id") or c.get("case_id")): str(c.get("split")) for c in cases}
+    cases = (manifest.get("cases") or manifest.get("pages") or []) + (manifest.get("gold_pages") or [])
+    return {str(c.get("page_id") or c.get("exam_id") or c.get("case_id")): c for c in cases}
+
+
+def _manifest_splits(exam_dir: Path) -> dict[str, str]:
+    return {pid: str(c.get("split")) for pid, c in _manifest_entries(exam_dir).items()}
+
+
+def _check_scan_hash(exam_dir: Path, entry: dict[str, Any], page_id: str) -> None:
+    """The gold text is only meaningful for the exact scan it was checked against."""
+    if not entry.get("page_image") or not entry.get("page_sha256"):
+        return
+    scan = exam_dir / str(entry["page_image"])
+    if not scan.is_file():
+        raise GoldScoringError(f"{page_id}: scan {scan} is missing")
+    if sha256_file(scan) != entry["page_sha256"]:
+        raise GoldScoringError(f"{page_id}: scan {scan} does not match its manifest sha256")
 
 
 def load_gold_pages(exam_dir: Path) -> dict[str, GoldPage]:
     """Load and check every gold file; any malformed or unlisted file stops the run."""
-    splits = _manifest_splits(exam_dir)
+    entries = _manifest_entries(exam_dir)
     pages: dict[str, GoldPage] = {}
     for path in sorted((exam_dir / "gold").glob("*.json")):
         try:
@@ -260,8 +287,9 @@ def load_gold_pages(exam_dir: Path) -> dict[str, GoldPage]:
             raise GoldScoringError(f"{path}: invalid gold file: {exc}") from exc
         if page.page_id != path.stem:
             raise GoldScoringError(f"{path}: page_id {page.page_id!r} does not match filename")
-        if page.page_id not in splits:
+        if page.page_id not in entries:
             raise GoldScoringError(f"{path}: page_id {page.page_id!r} is not listed in manifest.json")
+        _check_scan_hash(exam_dir, entries[page.page_id], page.page_id)
         if any(b.text != unicodedata.normalize("NFC", b.text) for b in page.blocks):
             raise GoldScoringError(f"{path}: gold text must be NFC-normalized")
         pages[page.page_id] = page

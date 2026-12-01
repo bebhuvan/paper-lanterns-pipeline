@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_16_eic_vol1_1602_p158",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p05_eic_vol1_1602_p158)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: removed <sc> from \"REIGUB AGAO\" (printed in full capitals at body-cap height, not small capitals; the opening \"I\" is the woodcut drop cap and is kept as a separate word). All other text, block types, the letter number 58 (letter_header, regular weight, matching exam_06 from the same book) and continuation flags confirmed against the scan; straight vs curly apostrophes confirmed curly as printed. Uncertain: none. No non-Latin script on this page."
+  },
+  "printed_folio": "112",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "folio",
+      "text": "112",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "running_header",
+      "text": "<i>EAST INDIA COMPANY’S RECORDS</i>",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "pray you will [direct] my man to send me my prayer book with the velvet cover. Your letters are all dated a day after they are written, unless you have gotten a day of us.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "valediction",
+      "text": "Thus at present I rest and commend you to the Lord’s protection.\nYour very loving friend.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "signature",
+      "text": "[<i>unsigned.</i>]",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "postscript",
+      "text": "I pray you send Mr. Bownes his bible, cornet, viol, and what other books and instruments are here. I have sent by Sufrage for his master the Shabunder a piece of gilt plate of about 7 oz. You write me not whether you have satisfied him for the quilt and calicoes, if you have not, I pray you see it done.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "ornamental_break",
+      "text": "",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "58",
+      "epistolary_transition": "starts_new_letter",
+      "note_label": null
+    },
+    {
+      "type": "letter_header",
+      "text": "Regib Aga, Governor of Mocha, to the Right Worshipful Sir Henry Middleton, Knight, General of the English Fleet, aboard the Increase.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "dateline",
+      "text": "Laus Deo In Moha the 19th of May, 1611.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "I REIGUB AGAO, governor of Moha, salute you. I have by chance found one of your swords, which I send you, without a scabbard, I will do what I can to find the other. Likewise I have sent you herewith in token of good will, two oxen, 5 bags of tame and 5 rowels of rice, which I pray you take in good part. The time runneth on apace, and we very shortly expect news from Zenan, for the delivery of your people, who, we hope, shall be shortly delivered. In doing yourself no hurt, I pray you do me a pleasure to suffer the ships to unlade such goods as in them is remaining. There is a ship of Diu come to the Bab, she will be here, I think, to-morrow, pray suffer them quietly to land. Every day here are great braggings aboard your ships and that you find yourself greatly grieved against me, which did but execute (as you yourself know) my master’s commands. I pray you let things be referred, as they must be, to our betters in Constantinople, and let us part friends. If you please to permit these ships to discharge their goods, I will be",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}

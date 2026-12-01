@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "gold_27_tolstoy_1903_p207",
+  "verification": {
+    "status": "model_checked",
+    "drafted_from": "gemini-4-hydrogen (bake-off arm G3, _bakeoff_epistolary_models_20261129:p20_tolstoy_1903_p207)",
+    "checked_by": [
+      "claude-opus-5-5 visual check against benchmark scan"
+    ],
+    "checked_on": "2026-12-01",
+    "notes": "Corrections: none needed. Confirmed acute accents Radístchef (í, both in text and note), Sténka Rázin, Pougatchéf; five symbol callouts * † ‡ § ‖ as <fnref> with markers only in note_label; curly ’sixties and ‘Gradualists,’; 'As to the Decembrists, see footnote on p. 160.' kept as an unlabelled second paragraph of the * note; bottom 'N 2' gathering signature kept as folio per the prompt's furniture rule; continues_from_prev true (unindented carry-over), continues_to_next true. Uncertain: 'o.s.' and 'n.s.' in the ‖ note look like lowercase but could be small capitals (indistinguishable at this face for o and s); kept lowercase as the draft has it. No non-Latin script on the page (Russian names are romanized)."
+  },
+  "printed_folio": "195",
+  "continues_from_prev": true,
+  "continues_to_next": true,
+  "blocks": [
+    {
+      "type": "running_header",
+      "text": "A LETTER TO RUSSIAN LIBERALS",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "folio",
+      "text": "195",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "that our Government is very bad, and who struggle against it. From before the days of Radístchef<fnref>*</fnref> and the Decembrists there have been two ways of carrying on the struggle. One way is that of Sténka Rázin,<fnref>†</fnref> Pougatchéf,<fnref>‡</fnref> the Decembrists, the Revolutionary party of the ’sixties,<fnref>§</fnref> the Terrorists of March 1,<fnref>‖</fnref> and others. The other way is that which is preached and practised by you, the method of the ‘Gradualists,’ which consists in carrying on the struggle without violence and within the limits of the law, conquering constitutional rights bit by bit.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "body",
+      "text": "Within my memory both these methods have been employed unremittingly for more than half a century,",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "Radístchef, the author of <i>A Journey from Petersburg to Moscow</i>, was a Liberal whose efforts towards the abolition of serfdom led to his being banished to Siberia. Recalled to Petersburg after five years, he recommenced his activity as a reformer, was reproved and threatened by the Government, became hypochondriac, and committed suicide in 1802.",
+      "epistolary_transition": "none",
+      "note_label": "*"
+    },
+    {
+      "type": "footnote",
+      "text": "As to the Decembrists, see footnote on p. 160.",
+      "epistolary_transition": "none",
+      "note_label": null
+    },
+    {
+      "type": "footnote",
+      "text": "Sténka Rázin was a Cossack who raised a formidable insurrection in the seventeenth century. He was eventually defeated and captured, and was executed in Moscow in 1671.",
+      "epistolary_transition": "none",
+      "note_label": "†"
+    },
+    {
+      "type": "footnote",
+      "text": "Pougatchéf headed the most formidable Russian insurrection of the eighteenth century. He was executed in Moscow in 1775.",
+      "epistolary_transition": "none",
+      "note_label": "‡"
+    },
+    {
+      "type": "footnote",
+      "text": "The series of reforms, including the abolition of serfdom, which followed the Crimean War and the death of Nicholas I., were, from the first, adopted half-heartedly, and since the time of the Polish insurrection (1863) the control of the Government has been in reactionary hands. The more vehement members of the Liberal party, losing hope of constitutional reform, formed a Revolutionary party in the ’sixties, and later on the Terrorist party was started, which organized assassinations as a means towards liberty, equality, and fraternity.",
+      "epistolary_transition": "none",
+      "note_label": "§"
+    },
+    {
+      "type": "footnote",
+      "text": "Alexander II. was killed by a bomb thrown at him in the streets of Petersburg on March 1, o.s. (March 13, n.s.), 1881. This assassination was organized by the Terrorist party.",
+      "epistolary_transition": "none",
+      "note_label": "‖"
+    },
+    {
+      "type": "folio",
+      "text": "N 2",
+      "epistolary_transition": "none",
+      "note_label": null
+    }
+  ]
+}
