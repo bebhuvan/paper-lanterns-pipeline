@@ -1,0 +1,237 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-letters-received-vol-3-1615",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "merged-footnote-scan-check",
+  "generated_by": "merged_footnote_block sweep 2026-12-01",
+  "created_at": "2026-12-01T14:55:19Z",
+  "corrections": [
+    {
+      "correction_id": "merged-fn-001",
+      "page_number": 366,
+      "block_id": "p0366-b0003",
+      "anchor_text": "3 Gujárāti merchants.  4 Spaight.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0366-b0003-n1",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Gujárāti merchants.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0366-b0003-n2",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Spaight.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-002",
+      "page_number": 366,
+      "block_id": "p0366-b0014",
+      "anchor_text": "1 Aron Caie.—See note 2 to p. 96.  2 See p. 114.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0366-b0014-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> <i>Aron Caie.</i>—See note 2 to p. 96.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0366-b0014-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> See p. 114.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-003",
+      "page_number": 368,
+      "block_id": "p0368-b0011",
+      "anchor_text": "Nanking.   4 Boeroe.   5 See vol. ii., pp. 32, 33, 78, 79.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0368-b0011-n1",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Nanking.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0368-b0011-n2",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Boeroe.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0368-b0011-n3",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> See vol. ii., pp. 32, 33, 78, 79.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-004",
+      "page_number": 374,
+      "block_id": "p0374-b0011",
+      "anchor_text": "4 Mamede.—Mamūdi.                5 Shahey.—Shāhi.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0374-b0011-n1",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> <i>Mamede.</i>—Mamūdi.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0374-b0011-n2",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> <i>Shahey.</i>—Shāhi.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-005",
+      "page_number": 374,
+      "block_id": "p0374-b0016",
+      "anchor_text": "1 Drames.—Drams.        2 Zegam.—Shiraz ?        3 Towris.—Tauris.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0374-b0016-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> <i>Drames.</i>—Drams.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0374-b0016-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> <i>Zegam.</i>—Shiraz ?",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0374-b0016-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> <i>Towris.</i>—Tauris.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-006",
+      "page_number": 378,
+      "block_id": "p0378-b0003",
+      "anchor_text": "1 Portage or carriage. 2 See vol. i., p. 316.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0378-b0003-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Portage or carriage.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0378-b0003-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> See vol. i., p. 316.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-007",
+      "page_number": 387,
+      "block_id": "p0387-b0027",
+      "anchor_text": "“ Countries “ (Purchas).    3 “ Country “ (Purchas).    4 “ Would “ (Purchas).",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0387-b0027-n1",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "“ Countries “ (<i>Purchas</i>).",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0387-b0027-n2",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> “ Country “ (<i>Purchas</i>).",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0387-b0027-n3",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> “ Would “ (<i>Purchas</i>).",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    }
+  ]
+}

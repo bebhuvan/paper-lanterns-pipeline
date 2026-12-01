@@ -1,0 +1,39 @@
+{
+  "version": "correction-v2",
+  "book_id": "ruskin-norton-letters-vol2-1904",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "merged-footnote-scan-check",
+  "generated_by": "merged_footnote_block sweep 2026-12-01",
+  "created_at": "2026-12-01T14:55:19Z",
+  "corrections": [
+    {
+      "correction_id": "merged-fn-001",
+      "page_number": 145,
+      "block_id": "p0145-b0005",
+      "anchor_text": "1 In the summer of 1871. 2 Of Boehm’s statue of Carlyle.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0145-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> In the summer of 1871.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0145-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Of Boehm’s statue of Carlyle.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    }
+  ]
+}

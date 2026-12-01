@@ -285,15 +285,15 @@ Re-reads must rebase Plane-2 anchors (`BoundaryAnchor` rebasing exists). They ne
 
 | | Serious | Minor |
 |---|---:|---:|
-| Sonnet wrong | 11 (on 9 pages) | 79 |
+| Sonnet wrong | 9 (on 7 pages) | 81 |
 | Hydrogen wrong | 12 (11 distinct, on 11 pages) | 60 |
 | Both wrong | 1 | 6 |
 | Equivalent | 171 | — |
 
-**1. No net gain.** On these books the two readers are level on serious errors. The 16 → 2 gap of §15 came from features this shelf lacks (long-s, Arabic script, page seams), so it does not transfer here.
+**1. No net gain.** On these books Hydrogen is no better on serious errors (Sonnet 9, Hydrogen 12). The 16 → 2 gap of §15 came from features this shelf lacks (long-s, Arabic script, page seams), so it does not transfer here.
 
 **2. The two readers fail differently:**
-- **Sonnet:** Greek accents and breathings (3); old-style figure 1 read as the letter i (3); a misspelt name and a wrong diacritic; a wrong fraction; two adjacent footnotes merged into one block (2).
+- **Sonnet:** Greek accents and breathings (3); old-style figure 1 read as the letter i (3); a misspelt name and a wrong diacritic; a wrong fraction. Two footnotes run into one block were first scored serious too. They are minor: the compiler already publishes notes printed side by side as separate notes, by their own labels (see the sweep below).
 - **Hydrogen:** it silently drops or changes words.
   - Dropped: "one", "not" (reversing the sense), "regard to", "my", "iterum".
   - Changed: was → is; flattering → flattening.
@@ -302,20 +302,26 @@ Re-reads must rebase Plane-2 anchors (`BoundaryAnchor` rebasing exists). They ne
   These dropped words are the most dangerous failure seen in either reader, because nothing in the text looks wrong.
 
 **3. Every serious error by either reader showed up as a disagreement.**
-- All 24 were in the word-level class, which is 61 of the 555 hunks (about one per page).
+- All 22 were in the word-level class, which is 61 of the 555 hunks (about one per page).
 - A second reading is therefore worth paying for only as a cross-check: read twice, then judge the word-level disagreements on the scan. Replacing one reading with the other gains nothing.
-- A merged reading of these 59 pages, with only those 61 hunks judged, has 1 known serious error instead of 11 or 12.
+- A merged reading of these 59 pages, with only those 61 hunks judged, has 1 known serious error instead of 9 or 12.
 
 **4. Cost was higher than estimated:** $0.0162 per page against §15's $0.0124 shelf average, since these pages are denser. At that rate:
 - the 21 books would cost ≈ $120 to read a second time;
 - all 79 Sonnet books ≈ $420.
 
-**Rate estimate:** Sonnet leaves about 0.19 serious errors per page on these books, roughly 1,400 across the 7,368 pages. The sample is small (11 errors), so read that as an order of magnitude.
+**Rate estimate:** Sonnet leaves about 0.15 serious errors per page on these books, roughly 1,100 across the 7,368 pages. The sample is small (9 errors), so read that as an order of magnitude.
 
-**Decision:** no wholesale Hydrogen re-read. The 12 serious errors this found in the published editions (Sonnet's 11 plus the shared one) were then checked against the corrected editions:
-- 4 had already been fixed by earlier corrections: the Fronto and Cicero Greek, and one EIC footnote merge.
+**Decision:** no wholesale Hydrogen re-read. The 10 serious errors this found in the published editions (Sonnet's 9 plus the shared one) were then checked against the corrected editions:
+- 4 had already been fixed by earlier corrections: the Fronto Greek and the three Cicero Greek slips.
 - 1 sits on a duplicate photographed leaf that the edition already drops.
-- The other 6 were confirmed on the scan and fixed as `corrections/z_reread_pilot.json` in 5 books.
+- The other 5 were confirmed on the scan and fixed as `corrections/z_reread_pilot.json` in 4 books. A sixth correction there splits the Augustine footnote block. It is cosmetic, as explained below.
 
 The pilot's "old-style figure 1 read as i" error then led to a sweep of all four Cicero volumes. Letter references use Arabic numbers, as in "(A XIV, 21)", so a lone i there is always a 1. The sweep fixed 14 more (letter references and datelines, one spot-checked on the scan), for 20 corrections in 7 books in all. The rebuilds also landed the pending D36 curly-quote repair in these books. Artifacts: `workspace/experiments/<book>/pilot-hydrogen-20261201/` (gitignored).
+
+**Merged-footnote sweep: no reader-visible defect.**
+- *Hypothesis:* the side-by-side footnote merge (Augustine p. 436) was a shelf-wide defect.
+- *What was found:* a search for footnote blocks opening two or more labelled notes found 81 such blocks in 8 books, 68 of them in Augustine. All 81 were confirmed on the scans as separate printed notes.
+- *What it showed:* rebuilding with the blocks split left every published footnote identical, in id, label and text. The compiler already splits a block's notes by their inline labels. Because a check for these blocks would warn only about correct output, none was added.
+- *What was kept:* the splits, as `corrections/z_split_merged_footnotes.json`. They make the stored page blocks match the print, which proofreaders see, and change nothing for readers. The rebuilds also landed the D36 quote repair in those books.
 

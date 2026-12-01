@@ -1,0 +1,1470 @@
+{
+  "version": "correction-v2",
+  "book_id": "augustine-letters-vol2-1875",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "merged-footnote-scan-check",
+  "generated_by": "merged_footnote_block sweep 2026-12-01",
+  "created_at": "2026-12-01T14:55:19Z",
+  "corrections": [
+    {
+      "correction_id": "merged-fn-001",
+      "page_number": 61,
+      "block_id": "p0061-b0004",
+      "anchor_text": "1 Ps. cxv. 5, 6.  2 Ps. xcvi. 5 : δαιμόνια, LXX.  3 1 John v. 21.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0061-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ps. cxv. 5, 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0061-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ps. xcvi. 5 : δαιμόνια, LXX.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0061-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> 1 John v. 21.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-002",
+      "page_number": 69,
+      "block_id": "p0069-b0004",
+      "anchor_text": "Prov. xxx. 3, 4.    2 Eph. iv. 10.    3 Col. iii. 3.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0069-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Prov. xxx. 3, 4.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0069-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Eph. iv. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0069-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Col. iii. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-003",
+      "page_number": 90,
+      "block_id": "p0090-b0006",
+      "anchor_text": "1 Ps. li. 13.    2 Ps. lxxxvi. 11.    3 Ps. xxv. 10.    4 John xiv. 6.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0090-b0006-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ps. li. 13.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0090-b0006-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ps. lxxxvi. 11.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0090-b0006-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Ps. xxv. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0090-b0006-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> John xiv. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-004",
+      "page_number": 170,
+      "block_id": "p0170-b0004",
+      "anchor_text": "1 Luke xi. 5–8. 2 Luke xi. 9–13, and Matt. vii. 7–11. 3 Rom. viii. 24.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0170-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Luke xi. 5–8.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0170-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Luke xi. 9–13, and Matt. vii. 7–11.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0170-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Rom. viii. 24.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-005",
+      "page_number": 171,
+      "block_id": "p0171-b0004",
+      "anchor_text": "1 2 Cor. vi. 13, 14.  2 1 Cor. ii. 9.  3 1 Thess. v. 17.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0171-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> 2 Cor. vi. 13, 14.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0171-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 Cor. ii. 9.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0171-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> 1 Thess. v. 17.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-006",
+      "page_number": 175,
+      "block_id": "p0175-b0005",
+      "anchor_text": "1 Ps. cxxxii. 1 (LXX.).    2 Ps. vii. 3, 4.    3 Ecclus. xxiii. 6.    4 Ps. lix.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0175-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ps. cxxxii. 1 (LXX.).",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0175-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ps. vii. 3, 4.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0175-b0005-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Ecclus. xxiii. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0175-b0005-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Ps. lix. 1.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-007",
+      "page_number": 181,
+      "block_id": "p0181-b0004",
+      "anchor_text": "1 Juliana, the mother of Demetrias.          2 Tobit xii. 8.          3 Eph. iii",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0181-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Juliana, the mother of Demetrias.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0181-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Tobit xii. 8.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0181-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Eph. iii. 20.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-008",
+      "page_number": 202,
+      "block_id": "p0202-b0005",
+      "anchor_text": "1 1 Cor. i. 24.  2 Wisd. viii. 1.  3 1 Tim. ii. 5.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0202-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> 1 Cor. i. 24.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0202-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Wisd. viii. 1.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0202-b0005-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> 1 Tim. ii. 5.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-009",
+      "page_number": 237,
+      "block_id": "p0237-b0004",
+      "anchor_text": "1 Gal. v. 17.    2 2 Cor. v. 4.    3 Wisd. ix. 15.    4 1 Cor. xv. 53.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0237-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Gal. v. 17.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0237-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 2 Cor. v. 4.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0237-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Wisd. ix. 15.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0237-b0004-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> 1 Cor. xv. 53.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-010",
+      "page_number": 248,
+      "block_id": "p0248-b0005",
+      "anchor_text": "1 Ps. xix. 9. 2 1 John iv. 18. 3 Rom. vi. 19. 4 Matt. v. 16.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0248-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ps. xix. 9.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0248-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 John iv. 18.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0248-b0005-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Rom. vi. 19.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0248-b0005-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Matt. v. 16.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-011",
+      "page_number": 282,
+      "block_id": "p0282-b0004",
+      "anchor_text": "1 Matt. xxvi. 53. 2 1 Sam. xxviii. 14. 3 Matt. xvii. 3.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0282-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Matt. xxvi. 53.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0282-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 Sam. xxviii. 14.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0282-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Matt. xvii. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-012",
+      "page_number": 307,
+      "block_id": "p0307-b0004",
+      "anchor_text": "1 Matt. viii. 22. 2 Eph. v. 14. 3 John v. 25. 4 1 Pet. iv. 6.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0307-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Matt. viii. 22.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0307-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Eph. v. 14.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0307-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> John v. 25.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0307-b0004-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> 1 Pet. iv. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-013",
+      "page_number": 342,
+      "block_id": "p0342-b0003",
+      "anchor_text": "1 Job xxviii. 28, Sept. ver.     2 1 Tim. i. 5.     3 Song of Sol. viii. 6.\n4 Jo",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0342-b0003-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Job xxviii. 28, Sept. ver.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0342-b0003-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 Tim. i. 5.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0342-b0003-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Song of Sol. viii. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0342-b0003-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> John xv. 13.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0342-b0003-n5",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> 1 Cor. viii. 1.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0342-b0003-n6",
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "<sup>6</sup> Job xxviii. 28.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0342-b0003-n7",
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "<sup>7</sup> Rom. xiii. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-014",
+      "page_number": 345,
+      "block_id": "p0345-b0005",
+      "anchor_text": "1 Eccles. v. 7.    2 Ps. cxliii. 2.    3 1 John i. 8.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0345-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Eccles. v. 7.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0345-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ps. cxliii. 2.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0345-b0005-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> 1 John i. 8.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-015",
+      "page_number": 345,
+      "block_id": "p0345-b0006",
+      "anchor_text": "4 Matt. vi. 12.    5 Matt. xxii. 40.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0345-b0006-n1",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Matt. vi. 12.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0345-b0006-n2",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> Matt. xxii. 40.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-016",
+      "page_number": 347,
+      "block_id": "p0347-b0004",
+      "anchor_text": "1 Jas. ii. 8, 9.  2 Jas. ii. 13.  3 Luke vi. 37, 38.  4 Matt. v. 7.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0347-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Jas. ii. 8, 9.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0347-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Jas. ii. 13.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0347-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Luke vi. 37, 38.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0347-b0004-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Matt. v. 7.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-017",
+      "page_number": 356,
+      "block_id": "p0356-b0007",
+      "anchor_text": "1 1 Cor. ii. 8. 2 Ex. xix. 18. 3 Ex. xiii. 21. 4 1 Cor. x. 4.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0356-b0007-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> 1 Cor. ii. 8.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0356-b0007-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ex. xix. 18.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0356-b0007-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Ex. xiii. 21.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0356-b0007-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> 1 Cor. x. 4.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-018",
+      "page_number": 363,
+      "block_id": "p0363-b0004",
+      "anchor_text": "1 Eccles. xxx. 12.    2 Prov. xxiii. 14.    3 Ezek. xxxiv. 4.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0363-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Eccles. xxx. 12.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0363-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Prov. xxiii. 14.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0363-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Ezek. xxxiv. 4.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-019",
+      "page_number": 371,
+      "block_id": "p0371-b0004",
+      "anchor_text": "1 Gen. xxii. 12.   2 Gal. ii. 14.   3 Gal. iv. 19.   4 Gal. i. 20.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0371-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Gen. xxii. 12.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0371-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Gal. ii. 14.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0371-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Gal. iv. 19.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0371-b0004-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Gal. i. 20.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-020",
+      "page_number": 377,
+      "block_id": "p0377-b0004",
+      "anchor_text": "1 Jas. i. 17.    2 Luke xi. 3.    3 1 Thess. v. 17, 18.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0377-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Jas. i. 17.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0377-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Luke xi. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0377-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> 1 Thess. v. 17, 18.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-021",
+      "page_number": 377,
+      "block_id": "p0377-b0005",
+      "anchor_text": "4 Luke xix. 10.    5 1 Cor. iv. 7.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0377-b0005-n1",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Luke xix. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0377-b0005-n2",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> 1 Cor. iv. 7.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-022",
+      "page_number": 381,
+      "block_id": "p0381-b0006",
+      "anchor_text": "1 Wisd. viii. 21.  2 Rom. xii. 3.  3 Heb. xi. 6.\n4 Rom. i. 17.  5 Gal. v. 6.  6 ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0381-b0006-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Wisd. viii. 21.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Rom. xii. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Heb. xi. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Rom. i. 17.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n5",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> Gal. v. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n6",
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "<sup>6</sup> Rom. xiv. 23.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n7",
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "<sup>7</sup> Rom. xii. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n8",
+          "type": "footnote",
+          "note_label": "8",
+          "tagged_text": "<sup>8</sup> 1 Cor. viii. 1.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0381-b0006-n9",
+          "type": "footnote",
+          "note_label": "9",
+          "tagged_text": "<sup>9</sup> Rom. xiii. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-023",
+      "page_number": 383,
+      "block_id": "p0383-b0006",
+      "anchor_text": "1 Matt. xxii. 37-40.    2 Rom. v. 5.    3 Rom. xiii. 10.    4 Gal. v. 6.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0383-b0006-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Matt. xxii. 37-40.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0383-b0006-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Rom. v. 5.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0383-b0006-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Rom. xiii. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0383-b0006-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Gal. v. 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-024",
+      "page_number": 387,
+      "block_id": "p0387-b0008",
+      "anchor_text": "1 Jas. i. 17.          2 Job vii. 1, LXX.          3 Matt. vi. 12.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0387-b0008-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Jas. i. 17.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0387-b0008-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Job vii. 1, LXX.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0387-b0008-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Matt. vi. 12.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-025",
+      "page_number": 397,
+      "block_id": "p0397-b0005",
+      "anchor_text": "1 Phil. ii. 21.    2 1 Cor. xi. 26.    3 Matt. xxiv. 12, 13.    4 Matt. iii. 12.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0397-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Phil. ii. 21.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0397-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 Cor. xi. 26.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0397-b0005-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Matt. xxiv. 12, 13.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0397-b0005-n4",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Matt. iii. 12.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-026",
+      "page_number": 398,
+      "block_id": "p0398-b0004",
+      "anchor_text": "1 Matt. iii. 12. 2 Matt. v. 14, 15, 16. 3 Matt. xxiii. 2, 3.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0398-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Matt. iii. 12.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0398-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Matt. v. 14, 15, 16.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0398-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Matt. xxiii. 2, 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-027",
+      "page_number": 398,
+      "block_id": "p0398-b0005",
+      "anchor_text": "4 1 Cor. xi. 1. 5 Gal. vi. 14. 6 1 Cor. iv. 15.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0398-b0005-n1",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> 1 Cor. xi. 1.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0398-b0005-n2",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> Gal. vi. 14.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0398-b0005-n3",
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "<sup>6</sup> 1 Cor. iv. 15.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-028",
+      "page_number": 405,
+      "block_id": "p0405-b0004",
+      "anchor_text": "1 1 Pet. v. 3.    2 1 Cor. xi. 31.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0405-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> 1 Pet. v. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0405-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 Cor. xi. 31.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-029",
+      "page_number": 426,
+      "block_id": "p0426-b0010",
+      "anchor_text": "1 Ecclus. vi. 18.  2 Wisd. iv. 9.  3 Matt. vii. 11.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0426-b0010-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ecclus. vi. 18.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0426-b0010-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Wisd. iv. 9.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0426-b0010-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Matt. vii. 11.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-030",
+      "page_number": 427,
+      "block_id": "p0427-b0004",
+      "anchor_text": "1 Wisd. viii. 20.    2 Ps. xxxvii. 5, 6.    3 Prov. iv. 27, LXX.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0427-b0004-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Wisd. viii. 20.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0427-b0004-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ps. xxxvii. 5, 6.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0427-b0004-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Prov. iv. 27, LXX.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-031",
+      "page_number": 427,
+      "block_id": "p0427-b0005",
+      "anchor_text": "4 Matt. xi. 30.    5 Ps. xlix. 6, LXX.    6 Jer. xvii. 5.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0427-b0005-n1",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Matt. xi. 30.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0427-b0005-n2",
+          "type": "footnote",
+          "note_label": "5",
+          "tagged_text": "<sup>5</sup> Ps. xlix. 6, LXX.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0427-b0005-n3",
+          "type": "footnote",
+          "note_label": "6",
+          "tagged_text": "<sup>6</sup> Jer. xvii. 5.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-032",
+      "page_number": 427,
+      "block_id": "p0427-b0006",
+      "anchor_text": "7 Ps. xviii. 1.    8 1 John iv. 18.    9 Rom. v. 5.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0427-b0006-n1",
+          "type": "footnote",
+          "note_label": "7",
+          "tagged_text": "<sup>7</sup> Ps. xviii. 1.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0427-b0006-n2",
+          "type": "footnote",
+          "note_label": "8",
+          "tagged_text": "<sup>8</sup> 1 John iv. 18.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0427-b0006-n3",
+          "type": "footnote",
+          "note_label": "9",
+          "tagged_text": "<sup>9</sup> Rom. v. 5.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-033",
+      "page_number": 430,
+      "block_id": "p0430-b0005",
+      "anchor_text": "1 Gal. vi. 1, 3.   2 Deut. xxxii. 39.   3 1 John iv. 8, 16.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0430-b0005-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Gal. vi. 1, 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0430-b0005-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Deut. xxxii. 39.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0430-b0005-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> 1 John iv. 8, 16.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-034",
+      "page_number": 453,
+      "block_id": "p0453-b0006",
+      "anchor_text": "1 Ps. lxviii. 29.  2 Verimodus, the son of Darius.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0453-b0006-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ps. lxviii. 29.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0453-b0006-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Verimodus, the son of Darius.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-035",
+      "page_number": 456,
+      "block_id": "p0456-b0003",
+      "anchor_text": "1 Gal. i. 10.    2 1 Cor. x. 33.    3 Phil. iv. 8-9.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0456-b0003-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Gal. i. 10.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0456-b0003-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> 1 Cor. x. 33.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0456-b0003-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Phil. iv. 8-9.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    },
+    {
+      "correction_id": "merged-fn-036",
+      "page_number": 473,
+      "block_id": "p0473-b0003",
+      "anchor_text": "1 Ps. vi. 8, LXX.    2 Ps. vi. 3.    3 Jas. i. 20.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0473-b0003-n1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Ps. vi. 8, LXX.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0473-b0003-n2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Ps. vi. 3.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0473-b0003-n3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Jas. i. 20.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    }
+  ]
+}

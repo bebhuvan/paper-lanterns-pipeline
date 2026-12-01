@@ -1,0 +1,47 @@
+{
+  "version": "correction-v2",
+  "book_id": "ralegh-letters-vol2-1868",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "merged-footnote-scan-check",
+  "generated_by": "merged_footnote_block sweep 2026-12-01",
+  "created_at": "2026-12-01T14:55:19Z",
+  "corrections": [
+    {
+      "correction_id": "merged-fn-001",
+      "page_number": 370,
+      "block_id": "p0370-b0008",
+      "anchor_text": "Matt. xviii. 16.      3 John viii. 17.      4 1 Cor. iii. 11.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0370-b0008-n1",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Matt. xviii. 16.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0370-b0008-n2",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> John viii. 17.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        },
+        {
+          "block_id": "p0370-b0008-n3",
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> 1 Cor. iii. 11.",
+          "continues_from_prev": false,
+          "continues_to_next": false
+        }
+      ],
+      "source": "machine",
+      "reviewer": "merged-footnote-scan-check",
+      "note": "Side-by-side footnotes read as one block; split confirmed on the scan (D40).",
+      "created_at": "2026-12-01T14:55:19Z"
+    }
+  ]
+}
