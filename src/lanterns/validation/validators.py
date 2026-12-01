@@ -16,6 +16,7 @@ from lanterns.core.models import (
     FURNITURE_BLOCK_TYPES,
     BlockIR,
     CollectionAST,
+    LetterUnit,
     ValidationFinding,
 )
 from lanterns.core.tags import SYMBOL_NOTE_LABELS, build_page_legacy_sup_map, split_note_label_markers
@@ -636,6 +637,7 @@ def epistolary_boundary_anomalies(
             )
     findings.extend(_check_frontmatter_and_salutation_dates(ast, confirmed))
     findings.extend(_check_unit_level_structure_anomalies(ast, confirmed))
+    findings.extend(_check_letter_number_continuity(ast, confirmed))
     return findings
 
 
@@ -728,18 +730,16 @@ def _check_unit_level_structure_anomalies(ast: CollectionAST, confirmed: set[str
         for idx, u in enumerate(units):
             nxt = units[idx + 1] if idx + 1 < len(units) else None
             findings.extend(_check_single_unit_anomaly(u, nxt, by_id, confirmed, is_sparse_slice))
-        already = {f.block_id for f in findings if f.code == "severed_letter_header_in_bridge"}
-        findings.extend(_check_letter_number_continuity(units, by_id, confirmed, already))
     return findings
 
 
 _ROMAN_NUMERAL_RE = re.compile(r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
-_NUMBER_TOKEN_RE = re.compile(r"\b(\d{1,4}|[IVXLCDM]{1,9})\b")
+_NUMBER_TOKEN_RE = re.compile(r"\b(\d{1,4}|[IVXLCDM]{1,15})\b")
 _ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
-_INITIAL_FOLLOWS_RE = re.compile(r"\.\s+\S")
 # Letter numbers in printed collections stay below this; four-digit tokens are years.
 _MAX_LETTER_NUMBER = 999
-_SEVERABLE_UNIT_KINDS = frozenset({"editorial_bridge", "narrative", "letter_excerpt"})
+# Numbered units that are legitimately not letters: calendared documents and appendices restart numbering.
+_NON_LETTER_NUMBERED_KINDS = frozenset({"document", "apparatus"})
 
 
 def _roman_value(token: str) -> int | None:
@@ -752,95 +752,97 @@ def _roman_value(token: str) -> int | None:
 def letter_label_number(label: str | None) -> int | None:
     """First letter number in a unit label (`XXIV`, `LETTER CLXXX.`, `92.—Goethe to Zelter.`), or None.
 
-    A lone capital followed by a full stop and more text is a personal initial (`L. Lucceius`), not a numeral.
+    A lone capital followed by more text is a word or a personal initial (`I Made You`, `L. Lucceius`), not a numeral.
     """
     if not label:
         return None
     for m in _NUMBER_TOKEN_RE.finditer(label):
         token = m.group(1)
-        if len(token) == 1 and not token.isdigit() and m.start() == label.find(label.strip()[0]):
-            if _INITIAL_FOLLOWS_RE.match(label, m.end()):
-                continue
+        # A lone capital is a numeral only when nothing but punctuation follows (`LETTER I.`, not `I Made You`).
+        if len(token) == 1 and not token.isdigit() and label[m.end() :].strip(" .,;:)]}—–-"):
+            continue
         value = int(token) if token.isdigit() else _roman_value(token)
         if value and value <= _MAX_LETTER_NUMBER:
             return value
     return None
 
 
+# A numeral opens a heading line, or follows one word on a short line (`LETTER III.`, `Letter 10`).
+_SHORT_HEADING_MAX_WORDS = 3
+
+
 def _leading_letter_number(text: str) -> int | None:
-    first = text.strip().split("\n", 1)[0]
-    m = _NUMBER_TOKEN_RE.match(first.lstrip("[(")) if first else None
-    return letter_label_number(first) if m else None
+    first = text.strip().split("\n", 1)[0].lstrip("[(")
+    words = first.split()
+    if not words:
+        return None
+    if _NUMBER_TOKEN_RE.match(first):
+        return letter_label_number(first)
+    if len(words) <= _SHORT_HEADING_MAX_WORDS and len(words) >= 2:
+        return letter_label_number(" ".join(words[1:]))
+    return None
 
 
-def _continuity_severity(block_id: str, unit: Any, confirmed: set[str]) -> str:
-    is_human_anc = getattr(getattr(unit, "start_anchor", None), "source", None) == "human"
-    return "info" if (is_human_anc or block_id in confirmed) else "warning"
+def _published_letter_number(lu: LetterUnit) -> int | None:
+    """The number readers see on a published letter: its label, else a numbered heading among its first blocks."""
+    n = letter_label_number(lu.metadata.letter_number_label)
+    if n is not None:
+        return n
+    head = next((b for b in lu.blocks[:3] if b.type == "letter_header"), None)
+    return _leading_letter_number(head.plain_text) if head is not None else None
 
 
-def _check_letter_number_continuity(
-    units: list[Any], by_id: dict[str, BlockIR], confirmed: set[str], already: set[str | None]
-) -> list[ValidationFinding]:
-    """Use the editor's own letter numbering as ground truth for boundaries (D37).
+def _continuity_finding(code: str, b: BlockIR, n: int, message: str, confirmed: set[str]) -> ValidationFinding:
+    return ValidationFinding(
+        code=code,
+        severity="info" if b.block_id in confirmed else "warning",
+        page_number=b.page_number,
+        block_id=b.block_id,
+        message=message,
+        evidence={"letter_number": n},
+    )
 
-    Severed header: a non-letter unit carries number n right after letter n-1 while the next letter is unnumbered,
-    so letter n lost its heading. Merge: a letter_header numbered n+1 sits inside letter n outside any enclosure.
+
+def _check_letter_number_continuity(ast: CollectionAST, confirmed: set[str]) -> list[ValidationFinding]:
+    """Use the editor's own letter numbering as ground truth for the boundaries readers see (D37).
+
+    A heading numbered n, with letters n-1 and n+1 published but no letter n, means letter n was lost: its
+    heading sits inside another letter (merged), or outside every letter while its body was published headless
+    or the letter was classed as an excerpt (unpublished). A published letter n holding heading n+1 outside an
+    enclosure means the boundary fell late. Numbered documents, appendices and enclosures are left alone.
     """
+    numbers = [_published_letter_number(lu) for lu in ast.letters]
+    published = {n for n in numbers if n}
+    owner = {bid: i for i, lu in enumerate(ast.letters) for bid in lu.block_ids}
+    unit_kind = {bid: u.kind for sec in ast.sections for u in sec.units for bid in u.block_ids}
+    enclosed = {bid for lu in ast.letters for c in lu.children if c.kind == "enclosure" for bid in c.block_ids}
+    order = {b.block_id: i for i, b in enumerate(b for p in ast.pages for b in p.blocks)}
+    starts = sorted((order[lu.block_ids[0]], i) for i, lu in enumerate(ast.letters) if lu.block_ids and lu.block_ids[0] in order)
     out: list[ValidationFinding] = []
-    owned = {n for n in (letter_label_number(u.label) for u in units) if n}
-    last_letter = None
-    for idx, u in enumerate(units):
-        n = letter_label_number(u.label)
-        first_bid = u.block_ids[0] if u.block_ids else None
-        if u.kind == "letter":
-            out.extend(_buried_next_headers(u, n, by_id, confirmed, owned))
-            last_letter = n if n is not None else last_letter
-            continue
-        if u.kind not in _SEVERABLE_UNIT_KINDS or n is None or last_letter is None or n != last_letter + 1:
-            continue
-        nxt_letter = next((x for x in units[idx + 1 :] if x.kind == "letter"), None)
-        if nxt_letter is None or letter_label_number(nxt_letter.label) is not None or first_bid in already:
-            continue
-        out.append(
-            ValidationFinding(
-                code="severed_letter_header_in_bridge",
-                severity=_continuity_severity(first_bid or "", u, confirmed),
-                page_number=u.start_anchor.page_number,
-                block_id=first_bid,
-                message=f"{u.kind} {u.unit_id} carries letter number {n} after letter {last_letter}, "
-                f"but the next letter {nxt_letter.unit_id} is unnumbered: its heading was cut off.",
-                evidence={"letter_number": n, "following_letter_unit": nxt_letter.unit_id},
-            )
-        )
-    return out
-
-
-def _buried_next_headers(
-    u: Any, n: int | None, by_id: dict[str, BlockIR], confirmed: set[str], owned: set[int]
-) -> list[ValidationFinding]:
-    if n is None:
-        return []
-    enclosed = {bid for c in u.children for bid in c.block_ids}
-    out: list[ValidationFinding] = []
-    for bid in u.block_ids[1:]:
-        b = by_id.get(bid)
-        if b is None or b.type != "letter_header" or bid in enclosed:
-            continue
-        m = _leading_letter_number(b.plain_text)
-        if m == n + 1:
-            out.append(
-                ValidationFinding(
-                    code="merged_numbered_letter",
-                    severity=_continuity_severity(bid, u, confirmed),
-                    page_number=b.page_number,
-                    block_id=bid,
-                    message=(
-                        f"Letter {n} ({u.unit_id}) contains the heading of letter {m}: "
-                        + ("the boundary falls after letter {m}'s heading." if m in owned else "two letters merged.").format(m=m)
-                    ),
-                    evidence={"letter_number": n, "next_number": m, "next_number_has_unit": m in owned},
+    for p in ast.pages:
+        for b in p.blocks:
+            if b.type != "letter_header" or b.block_id in enclosed or unit_kind.get(b.block_id) in _NON_LETTER_NUMBERED_KINDS:
+                continue
+            n = _leading_letter_number(b.plain_text)
+            if n is None or n in published or n - 1 not in published or n + 1 not in published:
+                continue
+            if b.block_id in owner:
+                held = numbers[owner[b.block_id]]
+                msg = f"The heading of letter {n} sits inside published letter {held}: the two letters are merged."
+                out.append(_continuity_finding("merged_numbered_letter", b, n, msg, confirmed))
+                continue
+            nxt = next((i for pos, i in starts if pos > order[b.block_id]), None)
+            headless = nxt is not None and not any(x.type == "letter_header" for x in ast.letters[nxt].blocks[:2])
+            if headless or unit_kind.get(b.block_id) == "letter_excerpt":
+                msg = f"Letter {n} is not published as a letter: its heading is outside every letter " + (
+                    "and the next letter starts without one." if headless else "and it was classed as an excerpt."
                 )
-            )
+                out.append(_continuity_finding("unpublished_numbered_letter", b, n, msg, confirmed))
+    for lu, n in zip(ast.letters, numbers, strict=True):
+        for b in lu.blocks[1:]:
+            if n and b.type == "letter_header" and b.block_id not in enclosed and _leading_letter_number(b.plain_text) == n + 1:
+                msg = f"Published letter {n} contains the heading of letter {n + 1}: the boundary falls too late."
+                out.append(_continuity_finding("merged_numbered_letter", b, n + 1, msg, confirmed))
     return out
 
 

@@ -183,7 +183,7 @@ Reproducible scripts, seam strips, and `cost_ledger*.jsonl` preserved in gitigno
 
 Side finding: the Bacon 1861 gold page (`exam_09`) had kept straight apostrophes from its draft; at full zoom the print shows the same comma shape as its commas, so they were corrected to `’`.
 
-## 13. Letter-Boundary Checks From the Editor's Own Numbering (`2026-12-01`, `$0.00`, `D37`)
+## 13. Letter-Boundary Checks From the Editor's Own Numbering (`2026-12-01`, `$0.00`, `D37`–`D38`)
 
 | Signal | Corpus hits | Verdict after hand check |
 |---|---:|---|
@@ -191,6 +191,7 @@ Side finding: the Bacon 1861 gold page (`exam_09`) had kept straight apostrophes
 | Printed list numbers missing from compiled labels | 33 | 29 have no heading anywhere: list noise |
 | Raw numbering gaps (n → n+2/n+3) | 207 | Mostly deliberate selections and EIC documents |
 | Numbered heading inside the previous letter (any) | 4 | 3 were genuine enclosures, so enclosures are excluded |
-| **Continuity rule (D37): severed numbered header + heading of n+1 inside letter n** | **10** | **9 real, 1 false (Ralegh prefatory note)**; plus 2 already caught by the older rule |
+| Continuity on internal units (D37, superseded) | 10 | 4–5 were internal label artefacts invisible to readers |
+| **Continuity on published letters (D38)** | **8** | **6 real, 2 false (numbered items inside an EIC digest)** |
 
-Real errors found (9 books): Voltaire XXV, LXV (and LXXXIV via the old rule); Goethe–Zelter 92 left inside 91; Newton–Bentley III; Carlyle–Welsh vol. 1, Letter 10; *Fifty Famous Letters* 2 and 7; Aurangzeb CLXXX; Tipu Sultan CCCLXXVII; Warren Hastings XXVII (old rule). The common mechanism is a letter's numbered heading classified as an editorial bridge, narrative or excerpt, so the letter body starts unnumbered.
+Real errors (4 books), all fixed by Plane-2 overrides and rebuilt: Voltaire XXV and LXV, Goethe–Zelter 92 (heading left in 91), Tipu Sultan CV and CLXXVIII (merged into the next letter), Blake 11 (labelled `II.`). Lesson: judge structure checks on what readers see (published letters), not on internal units; the first count (D37) overstated real errors by about 2×.

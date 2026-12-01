@@ -120,7 +120,7 @@ flowchart TD
    - Letters quoted inside other letters, or replies printed inline, not marked as nested (`ChildSpan`).
    - Fragments, drafts, and `"unsent"` letters not distinguished from complete sent letters.
    - Telegrams, notes, cards, and memoranda forced into a normal letter structure.
-   - Broken letter numbering sequences: skipped, duplicated, or silently renumbered numbers. The editor's own numbering is used as boundary ground truth: a numbered heading cut off into a bridge or narrative unit, or the heading of letter n+1 inside letter n, is flagged (`severed_letter_header_in_bridge`, `merged_numbered_letter`, D37).
+   - Broken letter numbering sequences: skipped, duplicated, or silently renumbered numbers. The editor's own numbering is used as boundary ground truth: a numbered heading whose letter is missing from the published letters, because it was merged into another letter, published headless or classed as an excerpt, is flagged (`merged_numbered_letter`, `unpublished_numbered_letter`, D38).
    - Inconsistent letter metadata schema (sender, recipient, date, place, source archive) preventing clean indexing, sorting, or linking.
 2. **Dates, Names & Places**
    - Dates mis-read or silently `"corrected"`: archaic formats, dual Old Style/New Style dates, Hindu/Islamic/regnal calendar dates, or editor-bracketed guesses (`[1857?]`, `[c. March]`).
