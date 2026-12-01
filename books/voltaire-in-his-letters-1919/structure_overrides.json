@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "voltaire-in-his-letters-1919",
+  "notes": "D37 (2026-12-01): letter-number continuity fixes proposed by an AI session from the editor's own numbering and checked against the extracted page text; anchors are model-sourced, not human proofreading.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 112,
+        "block_id": "p0112-b0006",
+        "bbox_y0": 625.0,
+        "anchor_text_prefix": "XXV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "XXV"
+    },
+    {
+      "anchor": {
+        "page_number": 256,
+        "block_id": "p0256-b0004",
+        "bbox_y0": 675.0,
+        "anchor_text_prefix": "LXV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LXV"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 113,
+      "block_id": "p0113-b0002",
+      "bbox_y0": 128.0,
+      "anchor_text_prefix": "CAROLUS DE SECONDAT\nBARO DE MONTESQUIEU,\nnatus 18 Januar. 1689.\n",
+      "source": "model"
+    },
+    {
+      "page_number": 115,
+      "block_id": "p0115-b0003",
+      "bbox_y0": 105.0,
+      "anchor_text_prefix": "eight and twenty, who had been with Marshal Villars on his last ",
+      "source": "model"
+    },
+    {
+      "page_number": 116,
+      "block_id": "p0116-b0003",
+      "bbox_y0": 452.0,
+      "anchor_text_prefix": "Paris, April 15, 1743.",
+      "source": "model"
+    },
+    {
+      "page_number": 257,
+      "block_id": "p0257-b0001",
+      "bbox_y0": 120.0,
+      "anchor_text_prefix": "J. F. MARMONTEL\nDE L'ACADEMIE FRANCOISE",
+      "source": "model"
+    },
+    {
+      "page_number": 259,
+      "block_id": "p0259-b0003",
+      "bbox_y0": 100.0,
+      "anchor_text_prefix": "The disputes in the Genevan republic between the governing class",
+      "source": "model"
+    },
+    {
+      "page_number": 260,
+      "block_id": "p0260-b0004",
+      "bbox_y0": 420.0,
+      "anchor_text_prefix": "May 18, 1767.",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

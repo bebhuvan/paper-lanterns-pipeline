@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "tipu-sultan-select-letters-1811",
+  "notes": "D37 (2026-12-01): letter-number continuity fixes proposed by an AI session from the editor's own numbering and checked against the extracted page text; anchors are model-sourced, not human proofreading.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 197,
+        "block_id": "p0197-b0006",
+        "bbox_y0": 389.0,
+        "anchor_text_prefix": "LETTER CV.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LETTER CV."
+    },
+    {
+      "anchor": {
+        "page_number": 197,
+        "block_id": "p0197-b0010",
+        "bbox_y0": 602.0,
+        "anchor_text_prefix": "LETTER CVI.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LETTER CVI."
+    },
+    {
+      "anchor": {
+        "page_number": 273,
+        "block_id": "p0273-b0009",
+        "bbox_y0": 706.0,
+        "anchor_text_prefix": "LETTER CLXXVIII.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LETTER CLXXVIII."
+    },
+    {
+      "anchor": {
+        "page_number": 274,
+        "block_id": "p0274-b0003",
+        "bbox_y0": 121.0,
+        "anchor_text_prefix": "LETTER CLXXIX.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LETTER CLXXIX."
+    }
+  ],
+  "forbid_unit_splits": [],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

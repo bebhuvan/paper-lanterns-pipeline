@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "book_id": "william-blake-letters-1906",
-  "notes": "Wave-2 Plane-2 overrides: pin senders/recipients for unsigned/misattributed Blake letters (0009, 0011, 0020, 0032, 0058, 0063, 0071), lock enclosure spans (0045 Will. Blake. sig, 0055 Dear George note), make sec-03 part heading visible in unit-0006, and end sec-05 at p.363 excluding blank verso p.364.",
+  "notes": "Wave-2 Plane-2 overrides: pin senders/recipients for unsigned/misattributed Blake letters (0009, 0011, 0020, 0032, 0058, 0063, 0071), lock enclosure spans (0045 Will. Blake. sig, 0055 Dear George note), make sec-03 part heading visible in unit-0006, and end sec-05 at p.363 excluding blank verso p.364. D37 (2026-12-01): letter-number continuity fixes proposed by an AI session from the editor's own numbering and checked against the extracted page text; anchors are model-sourced, not human proofreading.",
   "enclosure_spans": [
     {
       "kind": "enclosure",
@@ -83,7 +83,8 @@
           "name": "Mrs. Flaxman",
           "kind": "person"
         }
-      ]
+      ],
+      "label": "11."
     },
     {
       "anchor": {
@@ -235,5 +236,6 @@
         "source": "human"
       }
     }
-  ]
+  ],
+  "forbid_unit_splits": []
 }
