@@ -20,6 +20,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from lanterns.core.atomic import atomic_write_json
 from lanterns.core.hashes import sha256_file
 from lanterns.core.models import FURNITURE_BLOCK_TYPES, BlockType, EpistolaryTransition
 from lanterns.core.tags import normalize_note_label, strip_redundant_leading_label, tokenize_tagged_text
@@ -251,7 +252,7 @@ def score_gold_page(gold: GoldPage, prediction: dict[str, Any]) -> dict[str, Any
     }
 
 
-def _manifest_entries(exam_dir: Path) -> dict[str, dict[str, Any]]:
+def manifest_entries(exam_dir: Path) -> dict[str, dict[str, Any]]:
     """Exam pages (with structural expectations) plus gold-only pages, keyed by page id."""
     manifest_path = exam_dir / "manifest.json"
     if not manifest_path.is_file():
@@ -262,7 +263,7 @@ def _manifest_entries(exam_dir: Path) -> dict[str, dict[str, Any]]:
 
 
 def _manifest_splits(exam_dir: Path) -> dict[str, str]:
-    return {pid: str(c.get("split")) for pid, c in _manifest_entries(exam_dir).items()}
+    return {pid: str(c.get("split")) for pid, c in manifest_entries(exam_dir).items()}
 
 
 def _check_scan_hash(exam_dir: Path, entry: dict[str, Any], page_id: str) -> None:
@@ -278,7 +279,7 @@ def _check_scan_hash(exam_dir: Path, entry: dict[str, Any], page_id: str) -> Non
 
 def load_gold_pages(exam_dir: Path) -> dict[str, GoldPage]:
     """Load and check every gold file; any malformed or unlisted file stops the run."""
-    entries = _manifest_entries(exam_dir)
+    entries = manifest_entries(exam_dir)
     pages: dict[str, GoldPage] = {}
     for path in sorted((exam_dir / "gold").glob("*.json")):
         try:
@@ -360,3 +361,74 @@ def draft_gold_from_prediction(page_id: str, prediction: dict[str, Any], *, draf
             for b in blocks
         ],
     )
+
+
+REVIEW_SCHEMA = "gold-review-v1"
+
+
+def gold_file_sha256(exam_dir: Path, page_id: str) -> str:
+    """Fingerprint of a gold file as stored, so a review can tell whether the file moved underneath it."""
+    return sha256_file(exam_dir / "gold" / f"{page_id}.json")
+
+
+def _reviewed_page(
+    current: GoldPage, item: dict[str, Any], reviewer: str, today: str
+) -> tuple[GoldPage, dict[str, Any]]:
+    """Merge one page of a human review into its gold page (pure: no files touched)."""
+    try:
+        edited = GoldPage.model_validate({**item["page"], "page_id": current.page_id, "verification": current.verification.model_dump()})
+    except (KeyError, ValidationError) as exc:
+        raise GoldScoringError(f"{current.page_id}: invalid reviewed page: {exc}") from exc
+    blocks = [b.model_copy(update={"text": unicodedata.normalize("NFC", b.text)}) for b in edited.blocks]
+    old = [b.model_dump_json() for b in current.blocks]
+    new = [b.model_dump_json() for b in blocks]
+    sm = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    changed = sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
+    verified = bool(item.get("verified"))
+    note = f"Human review by {reviewer} on {today}: {changed} block(s) changed"
+    note += "; verified against the scan." if verified else "; not yet verified."
+    if str(item.get("comment") or "").strip():
+        note += f" Comment: {str(item['comment']).strip()}"
+    v = current.verification
+    verification = v.model_copy(
+        update={
+            "status": "human_verified" if verified else v.status,
+            "checked_by": [*v.checked_by, reviewer] if verified and reviewer not in v.checked_by else list(v.checked_by),
+            "checked_on": today if verified else v.checked_on,
+            "notes": f"{v.notes}\n{note}".strip(),
+        }
+    )
+    page = edited.model_copy(update={"blocks": blocks, "verification": verification})
+    return page, {"page_id": current.page_id, "verified": verified, "blocks_changed": changed}
+
+
+def prepare_gold_review(
+    exam_dir: Path, review: dict[str, Any], *, reviewer: str, today: str
+) -> tuple[list[GoldPage], list[dict[str, Any]]]:
+    """Check a whole review before anything is written; one bad page rejects the review."""
+    reviewer = reviewer.strip()
+    if not reviewer:
+        raise GoldScoringError("a reviewer name is required")
+    if review.get("schema") != REVIEW_SCHEMA:
+        raise GoldScoringError(f"not a gold review file (expected schema {REVIEW_SCHEMA!r})")
+    gold = load_gold_pages(exam_dir)
+    pages: list[GoldPage] = []
+    summary: list[dict[str, Any]] = []
+    for item in review.get("pages") or []:
+        page_id = str(item.get("page_id"))
+        if page_id not in gold:
+            raise GoldScoringError(f"{page_id}: no such gold page")
+        if item.get("base_sha256") != gold_file_sha256(exam_dir, page_id):
+            raise GoldScoringError(f"{page_id}: gold file changed since this review started; rebuild the review page")
+        page, line = _reviewed_page(gold[page_id], item, reviewer, today)
+        pages.append(page)
+        summary.append(line)
+    return pages, summary
+
+
+def apply_gold_review(exam_dir: Path, review: dict[str, Any], *, reviewer: str, today: str) -> list[dict[str, Any]]:
+    """Write a checked human review into the gold files."""
+    pages, summary = prepare_gold_review(exam_dir, review, reviewer=reviewer, today=today)
+    for page in pages:
+        atomic_write_json(exam_dir / "gold" / f"{page.page_id}.json", page.model_dump(mode="json"))
+    return summary

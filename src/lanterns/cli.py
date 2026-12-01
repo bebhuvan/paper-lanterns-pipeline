@@ -630,6 +630,45 @@ def _cmd_gold_draft(args: argparse.Namespace, repo: RepoPaths) -> int:
     return 0
 
 
+def _cmd_gold_review(args: argparse.Namespace, repo: RepoPaths) -> int:
+    from lanterns.renderers.gold_review import render_gold_review
+
+    exam_dir = Path(args.exam_dir) if args.exam_dir else repo.benchmarks_dir / "epistolary_exam"
+    out_dir = repo.root / "workspace" / "builds" / "previews" / "gold_review"
+    index = render_gold_review(exam_dir, out_dir)
+    print(f"Wrote gold review page: {index}")
+    if not args.serve:
+        return 0
+    import functools
+    import http.server
+
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out_dir))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
+        print(f"Open http://127.0.0.1:{args.port}/ in your browser. Press Ctrl+C to stop.")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("Stopped.")
+    return 0
+
+
+def _cmd_gold_intake(args: argparse.Namespace, repo: RepoPaths) -> int:
+    from datetime import date
+
+    from lanterns.validation.gold_standard import GoldScoringError, apply_gold_review
+
+    exam_dir = Path(args.exam_dir) if args.exam_dir else repo.benchmarks_dir / "epistolary_exam"
+    review = json.loads(Path(args.review_file).read_text(encoding="utf-8"))
+    reviewer = args.reviewer or str(review.get("reviewer") or "")
+    try:
+        summary = apply_gold_review(exam_dir, review, reviewer=reviewer, today=date.today().isoformat())
+    except GoldScoringError as exc:
+        print(f"Review not applied: {exc}", file=sys.stderr)
+        return 1
+    _print_json({"reviewer": reviewer.strip(), "pages": summary})
+    return 0
+
+
 def _register_ingest_subparsers(sub: Any) -> None:
     p_init = sub.add_parser("init-book", help="Register a correspondence volume in books/<book_id>/book.toml")
     p_init.add_argument("book_id")
@@ -756,6 +795,14 @@ def _register_ops_subparsers(sub: Any) -> None:
     p_gd.add_argument("--from-prediction", required=True, help="PageIR or wire JSON to start from")
     p_gd.add_argument("--drafted-from", default=None, help="Label recorded as the draft's origin")
     p_gd.add_argument("--exam-dir", default=None)
+    p_gr = sub.add_parser("gold-review", help="Build the local scan-beside-text page for verifying gold pages")
+    p_gr.add_argument("--serve", action="store_true", help="Also serve it at http://127.0.0.1:<port>/ until Ctrl+C")
+    p_gr.add_argument("--port", type=int, default=8731)
+    p_gr.add_argument("--exam-dir", default=None)
+    p_gi = sub.add_parser("gold-intake", help="Apply a downloaded gold review file to the gold pages")
+    p_gi.add_argument("review_file")
+    p_gi.add_argument("--reviewer", default=None, help="Name recorded as verifier (defaults to the name in the file)")
+    p_gi.add_argument("--exam-dir", default=None)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -790,6 +837,8 @@ COMMAND_HANDLERS: dict[str, Callable[[argparse.Namespace, RepoPaths], int]] = {
     "benchmark": _cmd_benchmark,
     "gold-score": _cmd_gold_score,
     "gold-draft": _cmd_gold_draft,
+    "gold-review": _cmd_gold_review,
+    "gold-intake": _cmd_gold_intake,
 }
 
 

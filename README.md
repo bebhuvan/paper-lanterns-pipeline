@@ -69,6 +69,8 @@ uv run lanterns intake newton-bentley-1756 path/to/proposal.json
 uv run lanterns benchmark
 uv run lanterns gold-score --predictions-dir path/to/predictions   # accuracy vs hand-checked gold pages (D33)
 uv run lanterns gold-draft exam_13_some_page --from-prediction path/to/page.json   # start a new gold page
+uv run lanterns gold-review --serve   # review gold pages beside their scans at http://127.0.0.1:8731/
+uv run lanterns gold-intake ~/Downloads/gold-review-*.json   # apply a downloaded review (only marked pages become human_verified)
 uv run lanterns gc --apply
 uv run lanterns status
 uv run lanterns doctor
