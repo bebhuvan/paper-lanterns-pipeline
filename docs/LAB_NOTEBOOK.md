@@ -229,3 +229,43 @@ Real errors (4 books), all fixed by Plane-2 overrides and rebuilt: Voltaire XXV 
    - Missed letters: EIC No. 291 and No. 346, printed in full but classed as documents, and two Bapu postcards merged into the editor's narrative.
 
    Lesson: a forbidden split joins the *preceding unit*, whatever its kind. After a plate the preceding unit is the plate's apparatus, so the plate must be kept in the letter as well. Every repair was checked as a whole compiled letter after the rebuild.
+
+## 15. What a Hydrogen Re-read of the Sonnet Shelf Would Buy (`2026-12-01`, `$0.00`)
+
+**Question:** 79 books (25,866 pages) were read by `claude-sonnet-5-5`. How much better would a `gemini-4-hydrogen` re-read make them, and what would it cost?
+
+**1. The gold set cannot answer this fairly.** 29 of its 39 pages were drafted from a Hydrogen reading (25 from the bake-off arm `G3` itself) and then checked by Opus. Any Hydrogen slip the checker missed counts as correct, so Hydrogen's gold CER is flattering. Re-scored with D36 quote harmonization applied, on the 30 pages all arms completed, the raw figures are:
+
+| Reader | Char errors | CER |
+|---|---:|---:|
+| Sonnet | 213 | 0.43% |
+| Sonnet + Hydrogen diff-audit | 132 | 0.26% |
+| Hydrogen | 80 | 0.16% |
+
+On the only 3 such pages drafted from another model, Sonnet (9) and Hydrogen (10) are level. Lesson: gold pages used to compare models must not be drafted from one of the compared models. Future gold growth should draft from a model outside the comparison, or adjudicate disagreements instead.
+
+**2. The fair measure is the bake-off's scan-adjudicated disagreement ledger** (`_bakeoff_epistolary_models_20261129/adjudication_ledger.json`, 64 clusters on 32 hard pages; each disagreement was judged on the scan, independent of who drafted what):
+
+| Reader | Serious (S0+S1) | Minor (S2) |
+|---|---:|---:|
+| Sonnet | 16 | 10 |
+| Sonnet + Hydrogen diff-audit (H1) | 13 | 7 |
+| Hydrogen | 2 | 7 |
+
+The diff-audit fixes only 3 of Sonnet's 16 serious errors: Arabic-script placeholders, transliteration slips and table fractions. The rest are page structure, which a text audit does not touch: paragraph seams across pages (3), footnotes merged into one block (2), letter starts (2), a dropped header, plus word and number slips. **A full re-read, not an audit, is what removes them.**
+
+**3. How much of that risk the Sonnet shelf carries.** Measured from the current readings:
+- No Sonnet book has medial long-s, and none uses Arabic or Indic script beyond Toru Dutt. Sonnet's worst panel failures (long-s collapse, `[Arabic]` placeholders) are therefore largely absent. The two `[Persian]`/`[Greek]` brackets found are printed text.
+- 21 books (7,368 pages) carry the features where Sonnet's serious errors clustered: Greek (Cicero ×4, Fronto ×2, Augustine ×2, Julian, Synesius, Plato, Horace, Ruskin–Norton), dense footnotes (EIC vols 3–6), tables (Rossetti, R. C. Dutt), Indic (Toru Dutt). The other 58 books (18,498 pages) are mostly 19th–20th-century English prose, where the panel shows Sonnet close to Hydrogen.
+- Letter boundaries on ordinary Sonnet books were already measured as good (§14: 41/41 starts on random pages).
+
+**4. Cost at Hydrogen's actual batch rate on this shelf** (16 canonical Hydrogen runs: $0.0087–$0.0145 per page, about $0.0124 on average):
+
+| Scope | Pages | Estimate |
+|---|---:|---:|
+| 21 risk-flagged books | 7,368 | ≈ $91 |
+| All 79 Sonnet books | 25,866 | ≈ $320 |
+
+Re-reads must rebase Plane-2 anchors (`BoundaryAnchor` rebasing exists). They never overwrite `p1_proofed`/`verified` pages.
+
+**5. Open question.** The 16 → 2 gap was measured on deliberately hard pages, so the gain on these 21 books is unmeasured. A pilot would measure it: Hydrogen batch re-reads of 60 random pages from the flagged books (about $0.75), with Sonnet–Hydrogen disagreements adjudicated on the scans at $0. Not run; it needs approval because it spends.
