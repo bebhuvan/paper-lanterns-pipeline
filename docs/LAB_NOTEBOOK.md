@@ -268,4 +268,49 @@ The diff-audit fixes only 3 of Sonnet's 16 serious errors: Arabic-script placeho
 
 Re-reads must rebase Plane-2 anchors (`BoundaryAnchor` rebasing exists). They never overwrite `p1_proofed`/`verified` pages.
 
-**5. Open question.** The 16 → 2 gap was measured on deliberately hard pages, so the gain on these 21 books is unmeasured. A pilot would measure it: Hydrogen batch re-reads of 60 random pages from the flagged books (about $0.75), with Sonnet–Hydrogen disagreements adjudicated on the scans at $0. Not run; it needs approval because it spends.
+**5. Open question.** The 16 → 2 gap was measured on deliberately hard pages, so the gain on these 21 books is unmeasured. A pilot would measure it: Hydrogen batch re-reads of 60 random pages from the flagged books (about $0.75), with Sonnet–Hydrogen disagreements adjudicated on the scans at $0. Run in §16: on these books there is no gain.
+
+## 16. Hydrogen Re-read Pilot on the Risk-Flagged Sonnet Books (`2026-12-01`, `$0.96`)
+
+**Question:** do the 21 risk-flagged Sonnet books of §15 get better if Hydrogen re-reads them?
+
+**Method:**
+- **Sample:** 60 pages drawn at random (seed `20261201`) from the 6,856 Sonnet-read pages of the 21 books that hold at least two content blocks.
+- **Re-read:** `gemini/gemini-4-hydrogen` re-read the sample in batch, as `--kind experiment` runs `pilot-hydrogen-20261201` with a per-book cost ceiling. 59 pages came back; one Cicero page hit its ceiling and failed closed.
+- **Comparison:** each page was compared with the canonical Sonnet reading word by word, ignoring whitespace and quote shape.
+- **Judging:** 555 disagreements came out. The 215 that differ only in inline style were not judged; most are small caps on numerals. Six reviewers judged the other 340 on the scans, blind to which reader was which.
+- **Artifact removed:** 30 apparent "lost footnote numbers" were a schema artifact, not errors. Hydrogen keeps the number in `note_label`, not inline, so they are counted as equal.
+
+**Result (59 pages, 20,790 words):**
+
+| | Serious | Minor |
+|---|---:|---:|
+| Sonnet wrong | 11 (on 9 pages) | 79 |
+| Hydrogen wrong | 12 (11 distinct, on 11 pages) | 60 |
+| Both wrong | 1 | 6 |
+| Equivalent | 171 | — |
+
+**1. No net gain.** On these books the two readers are level on serious errors. The 16 → 2 gap of §15 came from features this shelf lacks (long-s, Arabic script, page seams), so it does not transfer here.
+
+**2. The two readers fail differently:**
+- **Sonnet:** Greek accents and breathings (3); old-style figure 1 read as the letter i (3); a misspelt name and a wrong diacritic; a wrong fraction; two adjacent footnotes merged into one block (2).
+- **Hydrogen:** it silently drops or changes words.
+  - Dropped: "one", "not" (reversing the sense), "regard to", "my", "iterum".
+  - Changed: was → is; flattering → flattening.
+  - Other: running-header dates promoted into the text as margin notes (2); an index cross-reference moved to the page foot.
+
+  These dropped words are the most dangerous failure seen in either reader, because nothing in the text looks wrong.
+
+**3. Every serious error by either reader showed up as a disagreement.**
+- All 24 were in the word-level class, which is 61 of the 555 hunks (about one per page).
+- A second reading is therefore worth paying for only as a cross-check: read twice, then judge the word-level disagreements on the scan. Replacing one reading with the other gains nothing.
+- A merged reading of these 59 pages, with only those 61 hunks judged, has 1 known serious error instead of 11 or 12.
+
+**4. Cost was higher than estimated:** $0.0162 per page against §15's $0.0124 shelf average, since these pages are denser. At that rate:
+- the 21 books would cost ≈ $120 to read a second time;
+- all 79 Sonnet books ≈ $420.
+
+**Rate estimate:** Sonnet leaves about 0.19 serious errors per page on these books, roughly 1,400 across the 7,368 pages. The sample is small (11 errors), so read that as an order of magnitude.
+
+**Decision:** no wholesale Hydrogen re-read. The 12 serious errors this found in the published editions (Sonnet's 11 plus the shared one) are Plane-2 corrections for the affected books. Artifacts: `workspace/experiments/<book>/pilot-hydrogen-20261201/` (gitignored).
+
