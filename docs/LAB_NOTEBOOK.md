@@ -325,3 +325,40 @@ The pilot's "old-style figure 1 read as i" error then led to a sweep of all four
 - *What it showed:* rebuilding with the blocks split left every published footnote identical, in id, label and text. The compiler already splits a block's notes by their inline labels. Because a check for these blocks would warn only about correct output, none was added.
 - *What was kept:* the splits, as `corrections/z_split_merged_footnotes.json`. They make the stored page blocks match the print, which proofreaders see, and change nothing for readers. The rebuilds also landed the D36 quote repair in those books.
 
+
+## 17. Dropped-Word Check on the Hydrogen Shelf (`2026-12-02`, `$0.85`)
+
+**Question:** §16 found that Hydrogen sometimes drops or changes words without leaving a trace. How often does that happen in the 16 Hydrogen-read books (5,866 pages)?
+
+**Method:**
+- **Sample:** 60 pages drawn at random (seed `20261202`) from the 16 books. Each book's share is proportional to its page count.
+- **Second reader:** `anthropic/claude-sonnet-5-5` read the pages in batch, as experiment run `pilot-sonnet-20261202`. All 60 came back from Sonnet itself; no fallback was used.
+- **Comparison:** the Sonnet reading was set against the *published* text, with all Plane-2 corrections applied, word by word. Before comparing, the script ignored punctuation, case, quote shape, inline tags and footnote labels kept in `note_label`. It also treated long-s as s, and an f misread for a long-s as the same letter. That left 101 word-level disagreements on 32 pages; the other 28 pages agreed word for word. Long-s alone accounted for 85 more disagreements, all of them on the 1845 Constable pages.
+- **Judging:** four reviewers judged all 101 on the scans. They saw the readings as A and B, with the order shuffled on each page. Every error charged to Hydrogen was then checked on the scan again.
+
+**Result (60 pages, 16,404 words):**
+
+| | Serious | Minor |
+|---|---:|---:|
+| Sonnet wrong | 24 | 28 |
+| Hydrogen wrong | 3 | 7 |
+| Both wrong | 0 | 1 |
+| Equivalent | 38 | — |
+
+The reviewers marked three disagreements on Tipu pages "both wrong / serious"; above they count as Sonnet errors, since Sonnet's reading was wrong in all three. Two were wrong for Hydrogen only because the comparison repeated a footnote label that the edition stores separately. The third is also counted under Hydrogen: one Persian word printed مُلبّب was read as ملّب.
+
+**1. Hydrogen makes about one serious error for every eight of Sonnet's on these books:** 3 on 60 pages, or ≈ 0.05 per page, which is ≈ 300 across the shelf. That is an order-of-magnitude estimate from a small sample.
+
+**2. The Hydrogen errors are all of one kind: words that look plausible but were changed.**
+- A changed word: "ſo exceedingly well" was read as "exceeding".
+- **A normalised name.** The 1913 Michelangelo translation prints "Lionardo" throughout, including "Lionardo da Vinci". Hydrogen wrote "Leonardo" in 18 places: letter headings, a running header, a salutation and two footnotes. Pass 2 then copied the wrong spelling into the recipients of 13 letters. All 18 were checked on the scans.
+- **Silently corrected printer's errors.** The print has "princibles", "Nollekins" and "sufficent", and Hydrogen modernised all three. That breaks diplomatic fidelity, though no reader is misled.
+
+**3. Sonnet is the weaker reader on this shelf.** It replaced Persian and Arabic words with `[unclear]` 12 times, and dropped or changed diacritics, such as the macron in Gūjarát, the circumflex in Ghûlâm and the dot in ṇ. It also dropped a signature and a facsimile caption. Sonnet did keep the printer's errors that Hydrogen had corrected.
+
+**4. As in §16, every Hydrogen error surfaced as a word-level disagreement.** Reading twice and judging only the disagreements remains the cheapest way to catch errors that leave no trace in the text. At $0.014 per page, cross-reading the whole Hydrogen shelf would cost ≈ $83.
+
+**Decision:** no shelf-wide cross-read for now.
+- **Fixed:** the 6 confirmed misreads and all 18 "Lionardo" places, as `corrections/zz_hydrogen_check.json` in 5 books. The 13 recipients were fixed as Michelangelo `structure_overrides.json` entries.
+- **Unchanged:** letter boundaries in all 5 books. The rebuilds also landed the pending D36 curly-quote repair.
+- **Open question:** the name normalisation suggests a cheap targeted check. Compare each recipient or heading name with the salutation or body spelling of the same name in that letter. That check is not yet built.
