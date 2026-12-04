@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from lanterns.core.display_text import is_valid_calendar_date_iso, parse_bibliographic_contributors
+from lanterns.core.genre_ui import archive_imprint_label, colophon_layout_phrase, format_markdown_unit_heading, get_genre_ui
 from lanterns.core.models import (
     BlockIR,
     ChildSpan,
@@ -94,6 +95,7 @@ _PLATE_LABELS: dict[str, str] = {"facsimile_plate": "Facsimile plate", "illustra
 _CORR_TAG_BY_KIND: dict[str, str] = {"org": "orgName", "person": "persName"}
 _UNIT_DIV_TYPE: dict[str, str] = {
     "letter": "letter",
+    "diary_entry": "diaryEntry",
     "letter_excerpt": "letter_excerpt",
     "narrative": "narrative",
     "editorial_bridge": "editorial",
@@ -139,12 +141,13 @@ def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> di
     allow_legacy_sup = not book_uses_numeric_fnref(ast.pages)
     emitted_fn_ids: set[str] = set()
 
+    ui = get_genre_ui(ast.genre)
     lines: list[str] = [
         f"# {' '.join(ast.title.split())}",
         "",
         f"- **Author / Editor**: {ast.author_or_editor or 'Public Domain'}",
         f"- **Year**: {ast.year or 'n.d.'}",
-        f"- **Letters**: {len(ast.letters)}",
+        f"- **{ui.item_plural}**: {len(ast.letters)}",
         f"- **Pages**: {ast.total_pages}",
         "",
     ]
@@ -156,10 +159,8 @@ def render_scholarly_markdown(ast: CollectionAST, edition_dir: str | Path) -> di
         sec_fn_ids, sec_fns = collect_section_footnotes(sec, ast)
         for u_idx, (ukind, ublks, lu, su) in enumerate(iter_section_render_units(sec, ast, block_lookup)):
             u_children = lu.children if lu is not None else (su.children if su is not None else ())
-            if ukind == "letter" and lu is not None:
-                corr = " → ".join(p for p in (lu.metadata.sender_display, lu.metadata.recipient_display) if p)
-                suffix = f": {corr}" if corr else ""
-                lines.append(f"### Letter {lu.sequence_index}{suffix}\n")
+            if ukind in {"letter", "diary_entry"} and lu is not None:
+                lines.append(f"{format_markdown_unit_heading(lu)}\n")
                 lines.extend(
                     md_render_block_lines(
                         ublks,
@@ -385,6 +386,8 @@ def _render_tei_common_single(blk: BlockIR, ctx: _TeiCtx) -> str:
     if blk.type in _PLATE_LABELS:
         inner = _render_tei_inline(blk.tagged_text, fns, ctx)
         fallback = html.escape(f"{blk.type} on p. {blk.printed_folio or blk.page_number}")
+        if "<unclear>" in inner:
+            return f'{pb}<figure type="{blk.type}"><figDesc>{fallback}</figDesc><ab>{inner}</ab></figure>'
         desc = f"{fallback}{inner}" if not FNREF_TAG_RE.sub("", blk.tagged_text).strip() else inner
         return f'{pb}<figure type="{blk.type}"><figDesc>{desc}</figDesc></figure>'
     preserve_lb = blk.line_breaks_preserved or blk.type in {"dateline", "salutation", "valediction", "signature", "address_block"}
@@ -729,6 +732,15 @@ def _render_tei_div_attr_lang(lu: LetterUnit | None, su: Any, book_lang: str | N
     return _tei_unit_lang_attr(raw, book_lang)
 
 
+def _prepend_diary_dateline(inner: str, ukind: str, lu: LetterUnit | None, su: Any) -> str:
+    raw_iso = lu.metadata.date_iso if lu is not None else getattr(su, "date_iso", None)
+    clean = str(raw_iso).strip() if raw_iso else ""
+    if ukind != "diary_entry" or not is_valid_calendar_date_iso(clean):
+        return inner
+    date_attr = "when-iso" if clean.startswith("0000") else "when"
+    return f'<dateline><date {date_attr}="{clean}"/></dateline>\n{inner}'
+
+
 def _render_tei_section(
     sec: Any,
     ast: CollectionAST,
@@ -752,7 +764,7 @@ def _render_tei_section(
             sec_children.append(f'<pb xml:id="{gap_id}" n="{upage}"/><gap reason="unavailable" unit="page" quantity="1"/>')
             unavail_idx += 1
 
-        skip_n = count_redundant_leading_headings(raw_blks, sec.title_plain) if (u_idx == 0 and ukind != "letter") else 0
+        skip_n = count_redundant_leading_headings(raw_blks, sec.title_plain) if (u_idx == 0 and lu is None) else 0
         if skip_n > 0 and raw_blks:
             pb0 = _tei_pb_if_needed(raw_blks[0], ctx.seen_pb_pages, ctx.used_ids)
             if pb0:
@@ -776,7 +788,8 @@ def _render_tei_section(
             div_type = _UNIT_DIV_TYPE.get(ukind, "narrative")
             base_id = su.unit_id if su is not None else f"{sec.section_id}-u{u_idx + 1}"
             div_id = _unique_xml_id(f"div-{base_id}", ctx.used_ids)
-            sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="{div_type}"{lang_a}>\n{inner}\n</div>')
+            dated_inner = _prepend_diary_dateline(inner, ukind, lu, su)
+            sec_children.append(f'<div xml:id="{html.escape(div_id, quote=True)}" type="{div_type}"{lang_a}>\n{dated_inner}\n</div>')
 
     while unavail_idx < len(unavail_sorted):
         upage = unavail_sorted[unavail_idx]
@@ -849,7 +862,9 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
     out_path = tei_dir / f"{ast.book_id}.tei.xml"
 
     used_ids: set[str] = set()
-    corresp_xml, corresp_id_by_letter = _build_corresp_descriptions(ast.letters, used_ids)
+    corresp_xml, corresp_id_by_letter = _build_corresp_descriptions(
+        [lu for lu in ast.letters if lu.unit_kind == "letter"], used_ids
+    )
     block_lookup = index_ast_blocks(ast)
     ctx = _TeiCtx(
         fn_by_block=footnotes_by_block_map(ast.footnotes),
@@ -900,7 +915,7 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
         {author_el}
       </titleStmt>
       <publicationStmt>
-        <publisher>Paper Lanterns Archival Correspondence Library</publisher>
+        <publisher>{html.escape(archive_imprint_label(ast.genre))}</publisher>
         <idno type="book_id">{html.escape(ast.book_id)}</idno>
         <availability status="free"><p>CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</p></availability>
       </publicationStmt>
@@ -913,7 +928,7 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
     </fileDesc>
     <encodingDesc>
       <editorialDecl>
-        <p>Diplomatic archival transcription preserving historical orthography, diacritics, epistolary layouts, and footnotes.</p>
+        <p>Diplomatic archival transcription preserving historical orthography, diacritics, {html.escape(colophon_layout_phrase(ast.genre))}, and footnotes.</p>
       </editorialDecl>
     </encodingDesc>{profile_block}
   </teiHeader>
@@ -926,7 +941,7 @@ def render_tei_edition(ast: CollectionAST, edition_dir: str | Path) -> dict[str,
 """
     ET.fromstring(tei_doc.encode("utf-8"))
     atomic_write_text(out_path, tei_doc)
-    return {"tei_path": str(out_path), "corresp_count": len(ast.letters)}
+    return {"tei_path": str(out_path), "corresp_count": len(corresp_id_by_letter)}
 
 
 def render_markdown_and_tei(ast: CollectionAST, edition_dir: str | Path) -> dict[str, Any]:

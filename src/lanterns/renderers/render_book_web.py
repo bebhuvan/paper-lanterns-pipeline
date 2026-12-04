@@ -13,9 +13,17 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from lanterns.core.display_text import clip_words, format_letter_heading_lines
+from lanterns.core.display_text import clip_words
+from lanterns.core.genre_ui import (
+    format_meta_bar_label,
+    format_unit_title,
+    get_genre_ui,
+    public_domain_byline,
+    stats_unit_label,
+    unit_noun,
+)
 from lanterns.core.models import BlockIR, BookSection, CollectionAST, FootnoteItem
-from lanterns.core.tags import book_uses_numeric_fnref, split_tagged_lines_balanced, strip_footnote_callouts_plain
+from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.html_utils import (
     EDITORIAL_SHARED_CSS,
     READER_STRICT_CSP,
@@ -124,16 +132,20 @@ def _render_section_item_html(
             unavail_idx += 1
 
         if ltr is not None:
+            ui = get_genre_ui(ast.genre)
+            unoun = unit_noun(ltr.unit_kind)
             dom_id = html.escape(letter_dom_anchor(ltr.letter_id), quote=True)
             ltr_lang = ltr.metadata.languages[0] if len(ltr.metadata.languages) == 1 else ""
             ltr_lang_a = unit_lang_attr(ltr_lang, ast.language)
             standalone_link = render_optional_links(
-                ((has_letters_edition, f'<a href="../../letters/{html.escape(ltr.slug, quote=True)}.html">Standalone Letter View →</a>'),)
+                (
+                    (
+                        has_letters_edition,
+                        f'<a href="../../{ui.dir_name}/{html.escape(ltr.slug, quote=True)}.html">Standalone {html.escape(unoun)} View →</a>',
+                    ),
+                )
             )
-            sender_rec = " → ".join(
-                p for p in (ltr.metadata.sender_display, ltr.metadata.recipient_display) if p
-            )
-            meta_txt = html.escape(sender_rec or f"Letter #{ltr.sequence_index}")
+            meta_txt = html.escape(format_meta_bar_label(ltr))
             inner_html = render_block_stream_html(
                 blks,
                 fn_by_block=fn_by_block,
@@ -238,7 +250,12 @@ def _render_section_page(
         f"{section_filename_stem(next_sec.section_id)}.html" if next_sec else None,
         f"{next_sec.title_plain} →" if next_sec else None,
     )
-    letters_nav = render_optional_links(((has_letters_edition, '<a href="../../letters/index.html">Letters Catalog</a>'),))
+    from lanterns.core.genre_ui import get_genre_ui
+
+    ui = get_genre_ui(ast.genre)
+    letters_nav = render_optional_links(
+        ((has_letters_edition, f'<a href="../../{ui.dir_name}/index.html">{html.escape(ui.catalog_label)}</a>'),)
+    )
     proof_nav = render_optional_links(((has_proofing, '<a href="../../proofing/index.html">Proofing Studio</a>'),))
     tier = ast.rubric.provenance_tier if ast.rubric is not None else "community"
     archive_attr = html.escape(ast.archive_id or "", quote=True)
@@ -284,8 +301,7 @@ def _render_section_page(
 
 
 def _letter_search_title(ltr: Any) -> str:
-    corr = " → ".join(p for p in (ltr.metadata.sender_display, ltr.metadata.recipient_display) if p)
-    return f"Letter #{ltr.sequence_index}: {corr}" if corr else f"Letter #{ltr.sequence_index}"
+    return format_unit_title(ltr, include_seq_prefix=True)
 
 
 def _footnote_texts_for_ids(ast: CollectionAST, fn_ids: list[str], covered_fn_ids: set[str]) -> str:
@@ -312,7 +328,7 @@ def _build_search_entries(ast: CollectionAST, block_lookup: dict[str, BlockIR] |
                 searchable = f"{body_txt} {fn_txt}".strip()
                 entries.append(
                     {
-                        "kind": "letter",
+                        "kind": ltr.unit_kind,
                         "title": _letter_search_title(ltr),
                         "href": f"sections/{sec_stem}.html#{letter_dom_anchor(ltr.letter_id)}",
                         "page": ltr.start_page,
@@ -366,7 +382,7 @@ def _build_search_entries(ast: CollectionAST, block_lookup: dict[str, BlockIR] |
         searchable = f"{body_txt} {fn_txt}".strip()
         entries.append(
             {
-                "kind": "letter",
+                "kind": ltr.unit_kind,
                 "title": _letter_search_title(ltr),
                 "href": f"sections/{sec_stem_by_id.get(ltr.section_id, 'sec')}.html#{letter_dom_anchor(ltr.letter_id)}",
                 "page": ltr.start_page,
@@ -398,23 +414,26 @@ def _render_landing_page(
             f"<td>pp. {sec.start_page}–{sec.end_page}</td></tr>"
         )
 
+    from lanterns.core.genre_ui import get_genre_ui
+
+    ui = get_genre_ui(ast.genre)
     sec_stem_by_id = {s.section_id: section_filename_stem(s.section_id) for s in ast.sections}
     letter_rows: list[str] = []
     for ltr in ast.letters:
+        unoun = unit_noun(ltr.unit_kind)
         stem = html.escape(sec_stem_by_id.get(ltr.section_id, "sec"), quote=True)
         dom_id = html.escape(letter_dom_anchor(ltr.letter_id), quote=True)
         in_book_href = f"sections/{stem}.html#{dom_id}"
         standalone_cell = render_optional_links(
-            ((has_letters_edition, f'<a href="../letters/{html.escape(ltr.slug, quote=True)}.html">Letter Page</a>'),)
+            (
+                (
+                    has_letters_edition,
+                    f'<a href="../{ui.dir_name}/{html.escape(ltr.slug, quote=True)}.html">{html.escape(unoun)} Page</a>',
+                ),
+            )
         )
         fol = html.escape(ltr.start_folio or str(ltr.start_page))
-        sender = ltr.metadata.sender_display
-        recipient = ltr.metadata.recipient_display
-        if sender or recipient:
-            corr_txt = f"{sender or '—'} → {recipient or '—'}"
-        else:
-            raw_hdr = [strip_footnote_callouts_plain(x) for x in split_tagged_lines_balanced(ltr.metadata.header_tagged or "")]
-            corr_txt = format_letter_heading_lines(raw_hdr, ltr.metadata.letter_number_label) or f"Letter #{ltr.sequence_index}"
+        corr_txt = format_unit_title(ltr)
         dateline = html.escape(ltr.metadata.dateline_plain or "—")
         incipit = html.escape(clip_words(ltr.metadata.incipit, 90))
         letter_rows.append(
@@ -424,7 +443,7 @@ def _render_landing_page(
         )
 
     download_specs = (
-        (has_letters_edition, '<a href="../letters/index.html">Individual Online Letters</a>'),
+        (has_letters_edition, f'<a href="../{ui.dir_name}/index.html">{html.escape(ui.edition_label)}</a>'),
         (has_epub, f'<a href="../epub/{html.escape(ast.book_id, quote=True)}.epub">EPUB 3</a>'),
         (has_markdown, f'<a href="../markdown/{html.escape(ast.book_id, quote=True)}.md">Scholarly Markdown</a>'),
         (has_tei, f'<a href="../tei/{html.escape(ast.book_id, quote=True)}.tei.xml">TEI P5 XML</a>'),
@@ -435,15 +454,18 @@ def _render_landing_page(
     subtitle_val = getattr(ast, "subtitle", "")
     subtitle_html = f'<p class="edition-subtitle">{html.escape(subtitle_val)}</p>' if subtitle_val else ""
     year_txt = f" ({ast.year})" if ast.year else ""
-    byline = html.escape(f"{ast.author_or_editor}{year_txt}".strip() or "Public Domain Archival Correspondence")
+    byline = html.escape(f"{ast.author_or_editor}{year_txt}".strip() or public_domain_byline(ast.genre))
+    table_noun = stats_unit_label(ast.genre)
+    corr_col = "Correspondents" if ui.show_correspondents else "Entry / Date"
+    search_lbl = "Find word, correspondent, or passage" if ui.show_correspondents else "Find word, date, or passage"
     letters_section = render_optional_links(
         (
             (
                 bool(letter_rows),
                 '<section class="landing-section">'
-                "<h2>Sequential Table of Letters</h2>"
+                f"<h2>Sequential Table of {html.escape(table_noun)}</h2>"
                 '<table class="catalog-table">'
-                '<thead><tr><th scope="col">#</th><th scope="col">Correspondents</th><th scope="col">Dateline</th><th scope="col">Folio</th><th scope="col">Incipit</th><th scope="col">Standalone</th></tr></thead>'
+                f'<thead><tr><th scope="col">#</th><th scope="col">{html.escape(corr_col)}</th><th scope="col">Dateline</th><th scope="col">Folio</th><th scope="col">Incipit</th><th scope="col">Standalone</th></tr></thead>'
                 f'<tbody>{"".join(letter_rows)}</tbody></table></section>',
             ),
         )
@@ -473,14 +495,14 @@ def _render_landing_page(
       {subtitle_html}
       <p class="edition-byline">{byline}</p>
       <p class="edition-stats">
-        Pages: {ast.total_pages} · Letters: {len(ast.letters)} · Footnotes: {len(ast.footnotes)} · Rubric: {html.escape(score_str)}
+        Pages: {ast.total_pages} · {html.escape(table_noun)}: {len(ast.letters)} · Footnotes: {len(ast.footnotes)} · Rubric: {html.escape(score_str)}
       </p>
       <p class="edition-downloads">{downloads_html}</p>
     </section>
     <section class="landing-section">
       <h2>Search Edition (Diacritic-Insensitive)</h2>
       <div class="catalog-filters">
-        <label>Find word, correspondent, or passage
+        <label>{html.escape(search_lbl)}
           <input type="search" id="book-search-input" placeholder="e.g. Rajput matches Rájput, depot matches depôt..." />
         </label>
       </div>

@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from lanterns.core.display_text import parse_bibliographic_contributors
+from lanterns.core.genre_ui import archive_imprint_label, catalog_count_noun, epub_toc_label
 from lanterns.core.models import BlockIR, BookSection, CollectionAST
 from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.epub_cover import (
@@ -237,10 +238,7 @@ def _build_nav_xhtml(
         if not sec_href:
             continue
         dom_id = letter_dom_anchor(ltr.letter_id)
-        corr = " → ".join(p for p in (ltr.metadata.sender_display, ltr.metadata.recipient_display) if p)
-        label = f"{ltr.sequence_index}. {corr or ltr.slug}"
-        if ltr.metadata.dateline_plain:
-            label = f"{label} ({ltr.metadata.dateline_plain})"
+        label = epub_toc_label(ltr)
         letters_by_sec.setdefault(ltr.section_id, []).append(
             f'<li><a href="{html.escape(f"{sec_href}#{dom_id}", quote=True)}">{html.escape(label)}</a></li>'
         )
@@ -367,8 +365,9 @@ def _build_content_opf(
     imprint_src_xml = f"\n    <dc:source>{html.escape(imprint_val)}</dc:source>" if imprint_val else ""
     desc_val = (
         f"Diplomatic archival edition of {ast.title} "
-        f"({len(ast.letters)} letters, {ast.total_pages} leaves, {len(ast.footnotes)} notes)."
+        f"({len(ast.letters)} {catalog_count_noun(ast.genre)}, {ast.total_pages} leaves, {len(ast.footnotes)} notes)."
     )
+    imprint_pub = archive_imprint_label(ast.genre)
     series_xml = _build_series_opf_meta(ast)
     page_a11y_xml = '\n    <meta property="schema:accessibilityFeature">pageNavigation</meta>' if has_pages else ""
     manifest_xml = "\n    ".join(
@@ -394,7 +393,7 @@ def _build_content_opf(
     <dc:language>{lang_code}</dc:language>
     {creator_xml}
     {date_xml}
-    <dc:publisher>Paper Lanterns Archival Correspondence Library</dc:publisher>
+    <dc:publisher>{html.escape(imprint_pub)}</dc:publisher>
     <dc:source>{html.escape(src_val)}</dc:source>{imprint_src_xml}
     <dc:description>{html.escape(desc_val)}</dc:description>
     <dc:rights>Creative Commons Attribution 4.0 International (CC BY 4.0)</dc:rights>

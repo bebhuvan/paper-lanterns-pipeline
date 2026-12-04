@@ -699,6 +699,7 @@ def compile_collection_ast(
     return CollectionAST(
         book_id=book_id,
         collection=str(meta["collection"]),
+        genre=meta.get("genre", "epistolary"),
         title=eff_title,
         subtitle=str(meta.get("subtitle") or ""),
         author_or_editor=str(meta["author_or_editor"]),

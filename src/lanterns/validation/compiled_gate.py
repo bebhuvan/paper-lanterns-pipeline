@@ -44,7 +44,7 @@ _REQUIRED_OPF_A11Y_PROPS = frozenset(
     }
 )
 _TEI_BODY_CHUNK_TAGS = frozenset({"p", "ab", "lg", "list", "table", "quote", "floatingText"})
-_TEI_NON_TESSELLATED_TAGS = _TEI_BODY_CHUNK_TAGS | frozenset({"opener", "closer", "postscript"})
+_TEI_NON_TESSELLATED_TAGS = _TEI_BODY_CHUNK_TAGS | frozenset({"opener", "dateline", "closer", "postscript"})
 
 
 def _local_xml_name(tag: str) -> str:
@@ -279,16 +279,23 @@ def _validate_letters_edition(
     id_cache: dict[Path, set[str]],
     errors: list[dict[str, Any]],
 ) -> None:
-    letters_dir = root / "letters"
+    from lanterns.core.genre_ui import get_genre_ui
+
+    dir_name = (
+        get_genre_ui(ast.genre).dir_name
+        if ast is not None
+        else ("entries" if (root / "entries" / "index.json").is_file() else "letters")
+    )
+    letters_dir = root / dir_name
     idx_json = letters_dir / "index.json"
     idx_html = letters_dir / "index.html"
     if not idx_json.is_file():
-        _record_err(errors, "letters", "missing_letters_index_json", "Missing letters/index.json", "letters/index.json")
+        _record_err(errors, "letters", "missing_letters_index_json", f"Missing {dir_name}/index.json", f"{dir_name}/index.json")
         return
     try:
         payload = json.loads(idx_json.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
-        _record_err(errors, "letters", "invalid_letters_index_json", f"Malformed letters/index.json: {exc}", "letters/index.json")
+        _record_err(errors, "letters", "invalid_letters_index_json", f"Malformed {dir_name}/index.json: {exc}", f"{dir_name}/index.json")
         return
 
     entries = payload.get("letters") if isinstance(payload, dict) else payload
@@ -297,8 +304,8 @@ def _validate_letters_edition(
             errors,
             "letters",
             "letter_count_mismatch",
-            f"letters/index.json has {len(entries)} entries vs {len(ast.letters)} AST letters",
-            "letters/index.json",
+            f"{dir_name}/index.json has {len(entries)} entries vs {len(ast.letters)} AST letters",
+            f"{dir_name}/index.json",
         )
 
     expected_slugs = _extract_expected_slugs(payload, ast)
@@ -306,12 +313,12 @@ def _validate_letters_edition(
     if idx_html.is_file():
         html_targets.append(idx_html)
     elif expected_slugs:
-        _record_err(errors, "letters", "missing_letters_index_html", "Missing letters/index.html", "letters/index.html")
+        _record_err(errors, "letters", "missing_letters_index_html", f"Missing {dir_name}/index.html", f"{dir_name}/index.html")
 
     for slug in expected_slugs:
         l_html = letters_dir / f"{slug}.html"
         if not l_html.is_file():
-            _record_err(errors, "letters", "missing_letter_html", f"Missing letters/{slug}.html", f"letters/{slug}.html")
+            _record_err(errors, "letters", "missing_letter_html", f"Missing {dir_name}/{slug}.html", f"{dir_name}/{slug}.html")
         else:
             html_targets.append(l_html)
         _validate_letter_sidecars(letters_dir, slug, root, errors)
@@ -597,7 +604,7 @@ def _check_single_tei_div(div_el: ET.Element, rel_tei: str, errors: list[dict[st
     seen_body = False
     seen_bottom = False
     for ct in child_tags:
-        if ct in {"head", "opener"} and (seen_body or seen_bottom):
+        if ct in {"head", "opener", "dateline"} and (seen_body or seen_bottom):
             _record_err(errors, "tei", "tei_late_divtop_element", f"<{ct}> after body/closer in {div_id} of {rel_tei}", rel_tei)
             return
         if ct in _TEI_BODY_CHUNK_TAGS or ct == "div":
@@ -673,15 +680,17 @@ def _check_tei_ids_and_pointers(
 
     corresp_descs = [el for el in tree.iter() if _local_xml_name(el.tag) == "correspDesc"]
     letter_divs = [el for el in tree.iter() if _local_xml_name(el.tag) == "div" and el.attrib.get("type") == "letter"]
-    expected_letters = len(ast.letters) if ast is not None else len(letter_divs)
+    expected_letters = (
+        sum(1 for lu in ast.letters if lu.unit_kind == "letter") if ast is not None else len(letter_divs)
+    )
     if expected_letters > 0 and not corresp_descs:
         _record_err(errors, "tei", "missing_corresp_desc", f"Missing <correspDesc> in {rel_tei}", rel_tei)
-    elif ast is not None and len(corresp_descs) != len(ast.letters):
+    elif ast is not None and len(corresp_descs) != expected_letters:
         _record_err(
             errors,
             "tei",
             "corresp_desc_count_mismatch",
-            f"Found {len(corresp_descs)} <correspDesc> vs {len(ast.letters)} AST letters in {rel_tei}",
+            f"Found {len(corresp_descs)} <correspDesc> vs {expected_letters} AST letters in {rel_tei}",
             rel_tei,
         )
 

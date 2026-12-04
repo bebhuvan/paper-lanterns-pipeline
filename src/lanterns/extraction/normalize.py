@@ -410,9 +410,9 @@ def repair_transposed_page_bboxes(blocks: list[BlockIR]) -> tuple[list[BlockIR],
     return swapped, True
 
 
-def _normalize_cells(raw_cells: Any, btype: str) -> list[TableCell] | None:
-    if btype != "table_row" or not isinstance(raw_cells, list) or not raw_cells:
-        return None
+def _parse_raw_cell_items(raw_cells: Any) -> list[TableCell]:
+    if not isinstance(raw_cells, list) or not raw_cells:
+        return []
     cells: list[TableCell] = []
     for item in raw_cells:
         if isinstance(item, dict):
@@ -425,6 +425,13 @@ def _normalize_cells(raw_cells: Any, btype: str) -> list[TableCell] | None:
                     rowspan=max(1, int(item.get("rowspan") or 1)),
                 )
             )
+    return cells
+
+
+def _normalize_cells(raw_cells: Any, btype: str) -> list[TableCell] | None:
+    if btype != "table_row":
+        return None
+    cells = _parse_raw_cell_items(raw_cells)
     return cells or None
 
 
@@ -447,6 +454,56 @@ def _column_divider_side(blk: BlockIR) -> str | None:
     if (x1 - x0) >= 420 or (x0 < 450 and x1 > 550):
         return None
     return "two_column_left" if (x0 + x1) / 2 < 500 else "two_column_right"
+
+
+_MARGIN_HOST_TYPES = frozenset({"body", "editorial", "blockquote", "dateline"})
+
+
+def _reindex_blocks(blocks: list[BlockIR], *, preserve_ids: bool = False) -> list[BlockIR]:
+    final_blocks: list[BlockIR] = []
+    for order_idx, blk in enumerate(blocks):
+        updates: dict[str, Any] = {"reading_order": order_idx}
+        if not preserve_ids:
+            updates["block_id"] = f"p{blk.page_number:04d}-b{order_idx + 1:04d}"
+        final_blocks.append(blk.model_copy(update=updates))
+    return final_blocks
+
+
+def _is_top_aligned_outer_margin(mn: BlockIR, host: BlockIR) -> bool:
+    """Return True when `mn` sits in the left/right outer margin aligned with the top lines of `host`."""
+    if mn.type != "margin_note" or host.type not in _MARGIN_HOST_TYPES:
+        return False
+    if len(mn.bbox) != 4 or len(host.bbox) != 4:
+        return False
+    if mn.bbox == [0, 0, 1000, 1000] or host.bbox == [0, 0, 1000, 1000]:
+        return False
+    if mn.bbox[2] - mn.bbox[0] <= 0 or host.bbox[2] - host.bbox[0] <= 0:
+        return False
+    if host.alignment in {"two_column_left", "two_column_right"}:
+        return False
+    outer_side = mn.bbox[2] <= host.bbox[0] + 25 or mn.bbox[0] >= host.bbox[2] - 25
+    if not outer_side:
+        return False
+    dy_top = mn.bbox[1] - host.bbox[1]
+    return -15 <= dy_top <= 30 and mn.bbox[3] <= host.bbox[3] + 18
+
+
+def reorder_top_aligned_margin_notes(blocks: list[BlockIR], *, preserve_ids: bool = False) -> list[BlockIR]:
+    """Place outer-margin dates/glosses aligned to the top of a prose block directly before that host block."""
+    out: list[BlockIR] = []
+    changed = False
+    for blk in blocks:
+        if out and _is_top_aligned_outer_margin(blk, out[-1]):
+            host = out.pop()
+            if host.epistolary_transition == "starts_new_letter" and blk.epistolary_transition == "none":
+                blk = blk.model_copy(update={"epistolary_transition": "starts_new_letter"})
+                host = host.model_copy(update={"epistolary_transition": "none"})
+            out.append(blk)
+            out.append(host)
+            changed = True
+        else:
+            out.append(blk)
+    return _reindex_blocks(out, preserve_ids=preserve_ids) if changed else blocks
 
 
 def sort_two_column_blocks(blocks: list[BlockIR], *, preserve_ids: bool = False) -> list[BlockIR]:
@@ -484,13 +541,7 @@ def sort_two_column_blocks(blocks: list[BlockIR], *, preserve_ids: bool = False)
         reordered.extend(right_col)
         idx = end
 
-    final_blocks: list[BlockIR] = []
-    for order_idx, blk in enumerate(reordered):
-        updates: dict[str, Any] = {"reading_order": order_idx}
-        if not preserve_ids:
-            updates["block_id"] = f"p{blk.page_number:04d}-b{order_idx + 1:04d}"
-        final_blocks.append(blk.model_copy(update=updates))
-    return final_blocks
+    return _reindex_blocks(reordered, preserve_ids=preserve_ids)
 
 
 def _coerce_block_type(raw_type: Any) -> BlockType:
@@ -550,6 +601,11 @@ def _build_single_block_ir(
         cells = _cells_from_table_tagged_text(canonical_tagged)
     if btype == "table_row" and cells and not plain_text.strip():
         canonical_tagged, plain_text, spans = parse_tagged_text(" | ".join(c.text for c in cells))
+    elif btype != "table_row" and not plain_text.strip() and raw.get("cells"):
+        extra_cells = _parse_raw_cell_items(raw.get("cells"))
+        joined_non_table = " ".join(c.text for c in extra_cells if c.text)
+        if joined_non_table:
+            canonical_tagged, plain_text, spans = parse_tagged_text(joined_non_table)
 
     cont_prev = bool(raw.get("continues_from_prev", False))
     note_label = (
@@ -679,7 +735,9 @@ def normalize_wire_to_page_ir(
             warnings.append(w)
 
     repaired_blocks, _ = repair_transposed_page_bboxes(built_blocks)
-    ordered_blocks = _promote_bare_symbol_callouts(sort_two_column_blocks(repaired_blocks))
+    col_sorted = sort_two_column_blocks(repaired_blocks)
+    margin_sorted = reorder_top_aligned_margin_notes(col_sorted, preserve_ids=False)
+    ordered_blocks = _promote_bare_symbol_callouts(margin_sorted)
     return PageIR(
         page_number=page_number,
         printed_folio=printed_folio,
@@ -1026,6 +1084,7 @@ def _repair_page_geometry_and_entities(page: PageIR) -> PageIR:
     repaired_blks, was_transposed = repair_transposed_page_bboxes(normed)
     if was_transposed and any(b.alignment in {"two_column_left", "two_column_right"} for b in repaired_blks):
         repaired_blks = sort_two_column_blocks(repaired_blks, preserve_ids=True)
+    repaired_blks = reorder_top_aligned_margin_notes(repaired_blks, preserve_ids=True)
     final_blks = _promote_runin_sentence_salutations([_reparse_block_entities(b) for b in repaired_blks])
     return page.model_copy(update={"blocks": final_blks})
 

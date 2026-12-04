@@ -17,6 +17,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
+from lanterns.core.genre_ui import archive_imprint_label, colophon_layout_phrase
 from lanterns.core.tags import strip_constrained_tags
 from lanterns.renderers.html_utils import html_lang_dir_attrs
 
@@ -224,7 +225,7 @@ def build_titlepage_xhtml(ast: Any) -> str:
   <section class="titlepage" epub:type="titlepage" aria-label="Title page">
     <p class="titlepage-kicker">{kicker}</p>
     <h1 class="titlepage-title">{html.escape(ast.title)}</h1>
-{author_p}{year_p}    <p class="titlepage-meta">Paper Lanterns Archival Correspondence Library · CC BY 4.0</p>
+{author_p}{year_p}    <p class="titlepage-meta">{html.escape(archive_imprint_label(getattr(ast, "genre", None)))} · CC BY 4.0</p>
   </section>
 </body>
 </html>
@@ -255,7 +256,7 @@ def build_colophon_xhtml(ast: Any) -> str:
 <body epub:type="backmatter">
   <section class="colophon" epub:type="colophon" aria-label="Colophon">
     <h1>Colophon</h1>
-    <p>This edition of <em>{html.escape(ast.title)}</em> was compiled by Paper Lanterns with strict diplomatic preservation of historical orthography, diacritics, epistolary layouts, and footnotes. {source_line}</p>
+    <p>This edition of <em>{html.escape(ast.title)}</em> was compiled by Paper Lanterns with strict diplomatic preservation of historical orthography, diacritics, {html.escape(colophon_layout_phrase(getattr(ast, "genre", None)))}, and footnotes. {source_line}</p>
 {imprint_p}    <p>Edition transcriptions and structured apparatus are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
   </section>
 </body>

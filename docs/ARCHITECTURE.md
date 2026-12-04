@@ -64,8 +64,15 @@ flowchart TD
    - `structure_overrides.json`: Sparse human `BoundaryAnchor` overrides (`rebases` cleanly across `split_block` / page re-runs); legacy `letter_map.json` & `chapter_map.json` supported via compatibility adapter.
    - `corrections/*.json`, `proof_ledger.json`, `scan_overrides/page_NNNN.json` (wire block overrides only), and consolidated `audit_checks.jsonl`.
 3. **`workspace/` (Plane 3 — Gitignored):** `experiments/<book>/<exp>/` vs. `runs/<book>/<run>/` (`ir/pages.json`, `ir/structure_auto.json`, `cost_ledger.jsonl`) vs. `builds/previews/` vs. `tools/` (`tei_all.rng`, `epubcheck`).
-4. **`library/<collection>/<book_id>/` (Plane 4 — Tracked):** Compiled multi-format shelf editions (`edition_manifest.json`, `collection_ast.json`, `rubric_score.json`, `EDITION_REPORT.md`, `web/`, `letters/`, `epub/`, `markdown/`, `tei/`, `proofing/`).
+4. **`library/<collection>/<book_id>/` (Plane 4 — Tracked):** Compiled multi-format shelf editions (`edition_manifest.json`, `collection_ast.json`, `rubric_score.json`, `EDITION_REPORT.md`, `web/`, `letters/` or `entries/`, `epub/`, `markdown/`, `tei/`, `proofing/`).
 5. **`workers/proofing_relay/` (Plane 5 — Tracked):** Stateless Cloudflare Worker (`worker.js`, `wrangler.toml.example`) + D1 (`schema.sql`).
+
+### 2.1 Sister Shelf: Historical Diaries & Mixed Volumes (`genre = "diary" | "mixed"`)
+
+Diaries share the exact same 5-plane compiler without forking or duplicating code, separated cleanly by collection and genre config (`D40`):
+- **Shelf & Queue Separation:** Diary collection defaults live in `collections/historical-diaries.toml` (`genre = "diary"`), curated diary candidates live in `config/diary_wishlist.json` (separate from letter `config/wishlist.json`), and compiled diary editions land strictly under `library/historical-diaries/<book_id>/`.
+- **Genre Routing (`core/genre_ui.py`):** `BookConfig.genre` inherits from its collection (`epistolary` | `diary` | `mixed`, defaulting to `epistolary`). Pure `diary` volumes emit standalone `entries/index.{html,json}` and `entries/entry-NNNN-YYYY-MM-DD.{html,md,json}` plus TEI `<div type="diaryEntry">` (omitting `<correspDesc>`); `mixed` volumes (*Diary & Letters*) support both `diary_entry` and `letter` units in one AST.
+- **Pass-1 & Pass-2 Diary Contracts:** Pass-1 keeps run-in inline datelines (e.g., `<i>September</i> 8, <i>Monday.</i> ...`) inside their single printed `body` paragraph; Pass-2B preserves styled run-in openers (`_is_compressible_body`) and attaches `[hdr: ...]` glosses from any page `running_header` containing a 4-digit year so yearless daily dates resolve cleanly to ISO `YYYY-MM-DD` while keeping sub-day additions (`Evening.`, `Later.`) unified in one `diary_entry`.
 
 ---
 

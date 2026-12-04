@@ -231,7 +231,7 @@
         "unit_id": { "type": "string" },
         "kind": {
           "type": "string",
-          "enum": ["letter", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
+          "enum": ["letter", "diary_entry", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
         },
         "start_anchor": { "$ref": "#/$defs/BoundaryAnchor" },
         "end_anchor": { "$ref": "#/$defs/BoundaryAnchor" },
@@ -293,6 +293,7 @@
         "slug": { "type": "string" },
         "sequence_index": { "type": "integer", "minimum": 0 },
         "section_id": { "type": "string" },
+        "unit_kind": { "type": "string", "enum": ["letter", "diary_entry"] },
         "start_page": { "type": "integer", "minimum": 1 },
         "end_page": { "type": "integer", "minimum": 1 },
         "start_folio": { "type": ["string", "null"] },
@@ -428,6 +429,7 @@
     "schema_version": { "type": "string" },
     "book_id": { "type": "string" },
     "collection": { "type": "string" },
+    "genre": { "type": "string", "enum": ["epistolary", "diary", "mixed"] },
     "title": { "type": "string" },
     "subtitle": { "type": "string" },
     "author_or_editor": { "type": "string" },

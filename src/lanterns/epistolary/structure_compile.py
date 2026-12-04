@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, cast
 
-from lanterns.core.display_text import parse_explicit_date_iso
+from lanterns.core.display_text import parse_explicit_date_iso, sanitize_calendar_date_iso
 from lanterns.core.models import (
     BlockIR,
     BookSection,
@@ -20,6 +20,8 @@ from lanterns.core.models import (
     CorrespondentRef,
     EpistolaryMetadata,
     LetterUnit,
+    PUBLISHABLE_UNIT_KINDS,
+    PublishableUnitKind,
     SectionItem,
     SectionKind,
     StructuralUnit,
@@ -44,6 +46,8 @@ _UNIT_KIND_BY_TYPE: dict[str, StructuralUnitKind] = {
     "editorial": "editorial_bridge",
 }
 _LEADING_PLATE_TYPES = frozenset({"illustration", "facsimile_plate", "caption"})
+_UNIT_ID_PREFIX: dict[str, str] = {"diary_entry": "entry"}
+_PUBLISHABLE_KIND_MAP: dict[str, PublishableUnitKind] = {"diary_entry": "diary_entry"}
 
 
 def _split_leading_unnumbered_plates(ublks: list[BlockIR]) -> tuple[list[BlockIR], list[BlockIR]]:
@@ -502,7 +506,7 @@ def compile_from_structure_plan(
         for usp in u_spans:
             ublks = sec_blocks[int(usp["start_idx"]) : int(usp["end_idx"]) + 1]
             ukind = cast(StructuralUnitKind, str(usp.get("kind") or "narrative"))
-            lead_plates, ublks = _split_leading_unnumbered_plates(ublks) if ukind == "letter" else ([], ublks)
+            lead_plates, ublks = _split_leading_unnumbered_plates(ublks) if ukind in PUBLISHABLE_UNIT_KINDS else ([], ublks)
             if lead_plates:
                 u_seq += 1
                 sec_units.append(_make_structural_unit(f"unit-{u_seq:04d}", "apparatus", lead_plates))
@@ -529,14 +533,15 @@ def compile_from_structure_plan(
             )
             sec_units.append(unit_obj)
 
-            is_standalone = ukind == "letter" or (
+            is_standalone = ukind in PUBLISHABLE_UNIT_KINDS or (
                 ukind == "letter_excerpt"
                 and sec_kind == "epistolary_part"
                 and any(b.type == "letter_header" for b in ublks)
             )
             if is_standalone:
                 l_seq += 1
-                lid = f"letter-{l_seq:04d}"
+                pub_kind = _PUBLISHABLE_KIND_MAP.get(ukind, "letter")
+                lid = f"{_UNIT_ID_PREFIX.get(pub_kind, 'letter')}-{l_seq:04d}"
                 meta = extract_epistolary_metadata(
                     ublks,
                     enclosure_block_ids={bid for ch in children for bid in ch.block_ids},
@@ -554,10 +559,11 @@ def compile_from_structure_plan(
                     recipients, hdr_r, meta.recipients, meta.recipient_display, locked=("recipients" in locked_keys)
                 )
                 eff_date_iso = (
-                    usp.get("date_iso")
-                    or meta.date_iso
+                    sanitize_calendar_date_iso(usp.get("date_iso"))
+                    or sanitize_calendar_date_iso(meta.date_iso)
                     or parse_explicit_date_iso(meta.dateline_plain or usp.get("date_raw"))
                 )
+                sec_units[-1] = unit_obj.model_copy(update={"date_iso": eff_date_iso})
                 meta = meta.model_copy(
                     update={
                         "letter_number_label": clean_label or meta.letter_number_label,
@@ -573,9 +579,10 @@ def compile_from_structure_plan(
                 )
                 lu = LetterUnit(
                     letter_id=lid,
-                    slug=build_letter_slug(l_seq, meta, used_slugs=used_slugs),
+                    slug=build_letter_slug(l_seq, meta, used_slugs=used_slugs, unit_kind=pub_kind),
                     sequence_index=l_seq,
                     section_id=sec_id,
+                    unit_kind=pub_kind,
                     start_page=ublks[0].page_number,
                     end_page=ublks[-1].page_number,
                     start_folio=ublks[0].printed_folio,

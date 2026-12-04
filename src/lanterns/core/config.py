@@ -116,6 +116,7 @@ class CollectionConfig:
     slug: str
     title: str
     subtitle: str = ""
+    genre: str = "epistolary"
     language_focus: list[str] = field(default_factory=lambda: ["en"])
     source_prep: dict[str, Any] = field(default_factory=dict)
     extraction: dict[str, Any] = field(default_factory=dict)
@@ -133,6 +134,7 @@ class CollectionConfig:
             slug=str(raw.get("slug") or slug),
             title=str(raw.get("title") or slug),
             subtitle=str(raw.get("subtitle") or ""),
+            genre=str(raw.get("genre") or "epistolary").strip().lower(),
             language_focus=list(raw.get("language_focus") or ["en"]),
             source_prep=dict(raw.get("source_prep") or {}),
             extraction=dict(raw.get("extraction") or {}),
@@ -178,6 +180,7 @@ class BookConfig:
     authors: list[str] = field(default_factory=list)
     publication_year: int | None = None
     collection: str = "world-correspondence"
+    genre: str = "epistolary"
     language: str = "en"
     text_direction: str = "ltr"
     series_id: str | None = None
@@ -218,6 +221,10 @@ class BookConfig:
             ext.get("profile"), ext.get("reader_profile"), meta.get("profile"), default="english_epistolary"
         )
         pc_raw = source.get("page_count") if source.get("page_count") is not None else meta.get("page_count")
+        coll_slug = _first_str(meta.get("collection"), default="world-correspondence")
+        genre_raw = str(meta.get("genre") or "").strip().lower()
+        if not genre_raw and repo.collection_path(coll_slug).is_file():
+            genre_raw = CollectionConfig.load(coll_slug, paths=repo).genre
         return cls(
             book_id=_first_str(meta.get("book_id"), default=book_id),
             title=_first_str(meta.get("title"), default=book_id),
@@ -226,7 +233,8 @@ class BookConfig:
             publication_year=int(year_raw) if year_raw is not None else None,
             subtitle=_first_str(meta.get("subtitle")),
             imprint=_first_str(meta.get("imprint")),
-            collection=_first_str(meta.get("collection"), default="world-correspondence"),
+            collection=coll_slug,
+            genre=genre_raw if genre_raw in {"epistolary", "diary", "mixed"} else "epistolary",
             language=_first_str(meta.get("language"), default="en"),
             text_direction="rtl" if dir_raw == "rtl" else "ltr",
             series_id=str(meta["series_id"]) if meta.get("series_id") else None,
@@ -266,6 +274,7 @@ class BookConfig:
                 "title": title or book_id,
                 "subtitle": "",
                 "collection": collection,
+                "genre": CollectionConfig.load(collection, paths=repo).genre if repo.collection_path(collection).is_file() else "epistolary",
                 "author_or_editor": author_or_editor,
                 "authors": [author_or_editor] if author_or_editor else [],
                 "translators": list(overlay.translators),
@@ -284,6 +293,7 @@ class BookConfig:
             "title": title or cfg.title or book_id,
             "subtitle": cfg.subtitle,
             "collection": collection if collection != "world-correspondence" else (cfg.collection or collection),
+            "genre": cfg.genre,
             "author_or_editor": author_or_editor or cfg.author_or_editor,
             "authors": list(cfg.authors) or ([author_or_editor] if author_or_editor else []),
             "translators": list(overlay.translators),
@@ -400,6 +410,7 @@ class BookConfig:
             f"subtitle = {_toml_scalar(self.subtitle)}",
             f"imprint = {_toml_scalar(self.imprint)}",
             f"collection = {_toml_scalar(self.collection)}",
+            *([f"genre = {_toml_scalar(self.genre)}"] if self.genre != "epistolary" else []),
             f"language = {_toml_scalar(self.language)}",
             *([f"text_direction = {_toml_scalar(self.text_direction)}"] if self.text_direction != "ltr" else []),
             *([f"series_id = {_toml_scalar(self.series_id)}"] if self.series_id else []),

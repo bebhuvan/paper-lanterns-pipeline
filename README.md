@@ -64,6 +64,12 @@ uv run lanterns compile toru-dutt-life-letters-1921 --set-active
 uv run lanterns validate-edition toru-dutt-life-letters-1921
 uv run lanterns render-hugo toru-dutt-life-letters-1921   # Hugo content for the website (D23)
 
+# 5b. Historical Diaries sister shelf (`collections/historical-diaries.toml`, `config/diary_wishlist.json`)
+#     Set `collection = "historical-diaries"` (inherits `genre = "diary"`) or `genre = "mixed"` in `book.toml`;
+#     compiled editions land cleanly in `library/historical-diaries/<book_id>/` with `entries/` instead of `letters/`.
+LANTERNS_ANTHROPIC_KEY_SLOT=2 uv run lanterns extract <diary-book-id> \
+  --kind canonical --profile claude_sonnet_epistolary --batch --batch-chunk-size 25 --cost-ceiling-usd 10.00
+
 # 6. Community proofing intake, benchmark, cache GC & catalog status
 uv run lanterns intake newton-bentley-1756 path/to/proposal.json
 uv run lanterns benchmark

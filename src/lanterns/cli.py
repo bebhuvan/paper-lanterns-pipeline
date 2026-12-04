@@ -16,8 +16,9 @@ from pathlib import Path
 from typing import Any
 
 from lanterns.core.atomic import atomic_write_json
-from lanterns.core.config import BookConfig
+from lanterns.core.config import BookConfig, CollectionConfig
 from lanterns.core.env import load_env
+from lanterns.core.genre_ui import get_genre_ui
 from lanterns.core.hashes import sha256_file
 from lanterns.core.paths import RepoPaths
 from lanterns.ops import garbage_collect_workspace, generate_catalog_status, run_doctor
@@ -43,6 +44,11 @@ def _print_json(payload: Any) -> None:
 def _cmd_init_book(args: argparse.Namespace, repo: RepoPaths) -> int:
     authors = list(args.author or [])
     author_str = ", ".join(authors)
+    genre_val = args.genre or (
+        CollectionConfig.load(args.collection, paths=repo).genre
+        if repo.collection_path(args.collection).is_file()
+        else "epistolary"
+    )
     cfg = BookConfig(
         book_id=args.book_id,
         title=args.title,
@@ -50,6 +56,7 @@ def _cmd_init_book(args: argparse.Namespace, repo: RepoPaths) -> int:
         authors=authors,
         publication_year=args.year,
         collection=args.collection,
+        genre=genre_val,
         language=args.language,
         archive_id=args.archive_id or "",
         source_pdf=args.source_pdf or "",
@@ -422,7 +429,7 @@ def _cmd_proof_site(args: argparse.Namespace, repo: RepoPaths) -> int:
         bundle_scans=args.bundle_scans,
         relay_url=args.relay_url,
         has_book_web=(ed_dir / "web" / "index.html").is_file(),
-        has_letters=(ed_dir / "letters" / "index.html").is_file(),
+        has_letters=(ed_dir / get_genre_ui(ast.genre).dir_name / "index.html").is_file(),
     )
     _print_json({"ok": True, **info})
     return 0
@@ -676,6 +683,7 @@ def _register_ingest_subparsers(sub: Any) -> None:
     p_init.add_argument("--author", action="append", default=[])
     p_init.add_argument("--year", type=int, default=None)
     p_init.add_argument("--collection", default="world-correspondence")
+    p_init.add_argument("--genre", choices=["epistolary", "diary", "mixed"], default=None)
     p_init.add_argument("--archive-id", default="")
     p_init.add_argument("--profile", default="english_epistolary")
     p_init.add_argument("--source-pdf", default="")

@@ -32,6 +32,11 @@ from tests.conftest import make_block, make_page
         ("He wrote 'O Goddess' and '40", "He wrote ‘O Goddess’ and ’40"),
         ("'\"Now,\" he said,'", "‘“Now,” he said,’"),
         ('a wall 5\' 3" high', 'a wall 5\' 3" high'),
+        ("But 't is very possible", "But ’t is very possible"),
+        ("'T were well and 't was fitting", "’T were well and ’t was fitting"),
+        ("<i>'Tis</i> likely and I 'm sure, I 'll see, I 've gone, Thou 'rt", "<i>’Tis</i> likely and I ’m sure, I ’ll see, I ’ve gone, Thou ’rt"),
+        ("There 's General ——'s conduct and ship ['s] lading", "There ’s General ——’s conduct and ship [’s] lading"),
+        ("we 're ready 'mid shadows vs 're puro,' and 'd——d Scotsmen.' and 'M. V.,'", "we ’re ready ’mid shadows vs ‘re puro,’ and ‘d——d Scotsmen.’ and ‘M. V.,’"),
     ],
 )
 def test_curl_straight_quotes_by_context(straight: str, curly: str) -> None:

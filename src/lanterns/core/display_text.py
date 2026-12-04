@@ -109,6 +109,7 @@ def is_valid_header_person_fragment(
     return (
         bool(s)
         and ";" not in s
+        and not any(ch in unbrack for ch in ("?", "!"))
         and (allow_quotes or not any(q in s for q in ('"', "“", "”")))
         and sum(ch.isalpha() for ch in s) >= 2
         and s.count("[") == s.count("]")
@@ -166,6 +167,12 @@ def is_valid_calendar_date_iso(val: str) -> bool:
     except ValueError:
         return False
     return True
+
+
+def sanitize_calendar_date_iso(raw: str | None) -> str | None:
+    """Return stripped `raw` if it is a valid ISO calendar date, else None."""
+    val = (raw or "").strip()
+    return val if val and is_valid_calendar_date_iso(val) else None
 
 ELLIPSIS = "…"
 # A sentence ends at . ! or ? followed by whitespace and a Unicode uppercase capital (after optional quote/bracket).
@@ -328,7 +335,12 @@ def parse_bibliographic_contributors(
     translators: Sequence[str] = (),
 ) -> list[tuple[str, str]]:
     """Parse contributor names and MARC relator roles (`aut`, `edt`, `trl`, `com`, `aui`) without guessing."""
-    raw_entries = [str(a).strip() for a in authors if str(a).strip()]
+    raw_entries = [
+        p.strip()
+        for a in authors
+        for p in re.split(r"\s*;\s*", str(a).strip())
+        if p.strip()
+    ]
     if not raw_entries and author_or_editor.strip():
         raw_entries = [p.strip() for p in re.split(r"\s*;\s*|,\s+(?=[A-Z])", author_or_editor.strip()) if p.strip()]
     seen: dict[tuple[str, str], None] = {}
@@ -342,8 +354,12 @@ def parse_bibliographic_contributors(
     return list(seen.keys())
 
 
-def letter_page_title(sender: str, recipient: str, date_display: str) -> str:
-    """"Sender to recipient, date", degrading gracefully when any part is missing."""
+def letter_page_title(sender: str, recipient: str, date_display: str, *, unit_kind: str = "letter") -> str:
+    """"Sender to recipient, date", degrading gracefully for letters and diary entries."""
+    if unit_kind == "diary_entry":
+        if date_display:
+            return f"{sender or 'Entry'}, {date_display}"
+        return f"{sender} — Diary Entry" if sender else "Diary Entry"
     who = (
         f"{sender} to {recipient}"
         if sender and recipient

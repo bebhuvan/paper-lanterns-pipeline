@@ -53,8 +53,10 @@ DEFAULT_ESCALATION_MODEL = "gemini/gemini-4-hydrogen"
 DEFAULT_FALLBACK_MODEL = "anthropic/claude-sonnet-5-5"
 
 SECTION_KINDS = ("frontmatter", "chapter", "epistolary_part", "appendix", "index", "backmatter")
-UNIT_KINDS = ("letter", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus")
+UNIT_KINDS = ("letter", "diary_entry", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus")
 CHILD_KINDS = ("enclosure", "letter_excerpt", "verse_insert")
+_HDR_YEAR_RE = re.compile(r"\b(?:1[4-9]\d{2}|20\d{2})\b")
+_RUN_IN_STYLE_PREFIXES = ("<i>", "<b>", "<sc>")
 # Pass 2C boundary-verification verdicts (distinct from Pass-1 `hotspot_verifier.py` + `boundary_arbiter_v1.md`).
 PASS2C_VERDICTS = ("starts_new_letter", "starts_enclosure", "narrative_or_document", "continuation")
 _QUOTE_OPEN_CHARS = ('"', "“", "'", "‘", "«", "„")
@@ -227,7 +229,7 @@ _OBJECT_SCHEMA_FORMAT_NOTE = (
     "\"recipients\": [{\"name\", \"kind\"}], \"place\", \"date_raw\", \"date_iso\", "
     "\"children\": [{\"kind\", \"start_block_id\", \"end_block_id\", \"title\"}]}`."
 )
-_GLOSS_ELIGIBLE_TYPES = frozenset({"letter_header", "salutation", "dateline", "heading", "signature"})
+_GLOSS_ELIGIBLE_TYPES = frozenset({"letter_header", "salutation", "dateline", "heading", "signature", "margin_note", "body"})
 _PRINTED_YEAR_RE = re.compile(r"\b(1[4-9]\d{2}|20[0-2]\d)\b")
 
 _PASS2C_ESCALATION_SCHEMA: dict[str, Any] = {
@@ -266,6 +268,20 @@ def _build_header_footnote_glosses(pages: list[PageIR]) -> dict[str, str]:
                     snippet = f"{snippet[:117]}..."
                 for lbl in split_note_label_markers(blk.note_label):
                     fn_by_label.setdefault(lbl, snippet)
+        hdr_texts = [
+            " ".join(b.plain_text.split())
+            for b in page.blocks
+            if b.type == "running_header" and _HDR_YEAR_RE.search(b.plain_text or "")
+        ]
+        if hdr_texts:
+            first_content = next(
+                (b for b in page.blocks if b.type not in {"running_header", "folio", "scanner_residue", "noise", "footnote"}),
+                None,
+            )
+            if first_content is not None:
+                hdr_tag = f"[hdr: {hdr_texts[0][:60]}]"
+                prev_g = glosses.get(first_content.block_id)
+                glosses[first_content.block_id] = f"{hdr_tag} {prev_g}" if prev_g else hdr_tag
         if not fn_by_label:
             continue
         for blk in page.blocks:
@@ -277,7 +293,9 @@ def _build_header_footnote_glosses(pages: list[PageIR]) -> dict[str, str]:
                 if m in fn_by_label
             ]
             if notes:
-                glosses[blk.block_id] = " ".join(notes[:2])
+                prev_g = glosses.get(blk.block_id)
+                note_str = " ".join(notes[:2])
+                glosses[blk.block_id] = f"{prev_g} {note_str}" if prev_g else note_str
     return glosses
 
 
@@ -369,27 +387,44 @@ def build_section_skeleton(blocks: list[BlockIR], fn_glosses: dict[str, str] | N
     return "\n".join(lines)
 
 
-def _is_compressible_body(blocks: list[BlockIR], idx: int) -> bool:
+def _is_compressible_body(
+    blocks: list[BlockIR],
+    idx: int,
+    fn_glosses: dict[str, str] | None = None,
+    *,
+    book_genre: str = "epistolary",
+) -> bool:
+    if book_genre != "epistolary":
+        return False
     if idx <= 0 or idx >= len(blocks) - 1:
         return False
     blk = blocks[idx]
     if blk.type != "body" or blk.epistolary_transition != "none":
         return False
+    if fn_glosses and blk.block_id in fn_glosses:
+        return False
     if blk.plain_text.lstrip().startswith(_QUOTE_OPEN_CHARS):
+        return False
+    if blk.tagged_text.lstrip().startswith(_RUN_IN_STYLE_PREFIXES):
         return False
     if blocks[idx - 1].plain_text.rstrip().endswith(":"):
         return False
     return True
 
 
-def build_unit_skeleton(sec_blocks: list[BlockIR], fn_glosses: dict[str, str] | None = None) -> list[str]:
-    """Render Pass 2B skeleton lines, never omitting quoted or colon-preceded body blocks."""
+def build_unit_skeleton(
+    sec_blocks: list[BlockIR],
+    fn_glosses: dict[str, str] | None = None,
+    *,
+    book_genre: str = "epistolary",
+) -> list[str]:
+    """Render Pass 2B skeleton lines, preserving glossed blocks and all prose in diary/mixed books."""
     out: list[str] = []
     idx = 0
     while idx < len(sec_blocks):
-        if _is_compressible_body(sec_blocks, idx):
+        if _is_compressible_body(sec_blocks, idx, fn_glosses, book_genre=book_genre):
             run_end = idx
-            while run_end + 1 < len(sec_blocks) and _is_compressible_body(sec_blocks, run_end + 1):
+            while run_end + 1 < len(sec_blocks) and _is_compressible_body(sec_blocks, run_end + 1, fn_glosses, book_genre=book_genre):
                 run_end += 1
             run_len = run_end - idx + 1
             if run_len >= 3:
@@ -701,9 +736,11 @@ def _split_section_subbatches(
     sec_blocks: list[BlockIR],
     max_openers: int = 160,
     max_lines: int = 420,
+    *,
+    book_genre: str = "epistolary",
 ) -> list[list[BlockIR]]:
     """Split huge sections strictly outside enclosures on top-level letter or structural boundaries."""
-    skeleton = build_unit_skeleton(sec_blocks)
+    skeleton = build_unit_skeleton(sec_blocks, book_genre=book_genre)
     opener_count = sum(
         1
         for b in sec_blocks
@@ -740,11 +777,22 @@ def _split_section_subbatches(
     return batches
 
 
-def _extract_prior_year_hint(sec_blocks: list[BlockIR], stop_idx: int) -> str | None:
-    """Scan preceding blocks in the section for the most recent explicit 4-digit chronology year."""
+def _extract_prior_year_hint(
+    sec_blocks: list[BlockIR],
+    stop_idx: int,
+    fn_glosses: dict[str, str] | None = None,
+) -> str | None:
+    """Scan preceding blocks and glosses in the section for the most recent explicit 4-digit year."""
     for blk in reversed(sec_blocks[:stop_idx]):
-        if blk.type in {"dateline", "letter_header", "heading", "margin_note"}:
+        if fn_glosses and (gloss := fn_glosses.get(blk.block_id)):
+            if g_matches := _PRINTED_YEAR_RE.findall(gloss):
+                return g_matches[-1]
+        if blk.type in {"dateline", "letter_header", "heading", "margin_note", "running_header"}:
             matches = _PRINTED_YEAR_RE.findall(blk.plain_text)
+            if matches:
+                return matches[-1]
+        elif blk.tagged_text.lstrip().startswith(_RUN_IN_STYLE_PREFIXES):
+            matches = _PRINTED_YEAR_RE.findall(blk.plain_text[:120])
             if matches:
                 return matches[-1]
     return None
@@ -770,11 +818,12 @@ def _opt_str(val: Any) -> str | None:
     return str(val) if val else None
 
 
-def _normalize_raw_unit(raw: Any) -> dict[str, Any] | None:
+def _normalize_raw_unit(raw: Any, *, default_kind: str = "letter") -> dict[str, Any] | None:
+    fallback = default_kind if default_kind in UNIT_KINDS else "letter"
     if isinstance(raw, list) and len(raw) >= 3:
-        kind = str(raw[0] or "letter")
+        kind = str(raw[0] or fallback)
         return {
-            "kind": kind if kind in UNIT_KINDS else "letter",
+            "kind": kind if kind in UNIT_KINDS else fallback,
             "start_block_id": str(raw[1] or ""),
             "end_block_id": str(raw[2] or ""),
             "label": _opt_str(raw[3]) if len(raw) > 3 else None,
@@ -786,9 +835,9 @@ def _normalize_raw_unit(raw: Any) -> dict[str, Any] | None:
             "children_raw": list(raw[9]) if len(raw) > 9 and isinstance(raw[9], list) else [],
         }
     if isinstance(raw, dict):
-        kind = str(raw.get("kind") or "letter")
+        kind = str(raw.get("kind") or fallback)
         return {
-            "kind": kind if kind in UNIT_KINDS else "letter",
+            "kind": kind if kind in UNIT_KINDS else fallback,
             "start_block_id": str(raw.get("start_block_id") or ""),
             "end_block_id": str(raw.get("end_block_id") or ""),
             "label": _opt_str(raw.get("label")),
@@ -863,8 +912,15 @@ def _run_pass2b_subbatch(
     repo_root: str | Path | None,
     fn_glosses: dict[str, str] | None = None,
     prior_year_hint: str | None = None,
+    book_genre: str = "epistolary",
 ) -> tuple[list[dict[str, Any]], str, int]:
-    skel_lines = build_unit_skeleton(batch_blocks, fn_glosses)
+    skel_lines = build_unit_skeleton(batch_blocks, fn_glosses, book_genre=book_genre)
+    genre_note = (
+        f"Volume genre: `{book_genre}` (emit `\"diary_entry\"` for dated journal/diary entries; "
+        "keep sub-day continuations inside the same entry).\n"
+        if book_genre != "epistolary"
+        else ""
+    )
     year_note = (
         f"Prior section chronology hint: active printed year preceding this sub-batch is `{prior_year_hint}` "
         "(apply only when a printed dateline omits the year and no new year intervenes).\n"
@@ -873,7 +929,7 @@ def _run_pass2b_subbatch(
     )
     dyn = (
         f"## Task: Pass 2B Section Unit Partition\nSection: `{sec_title}` (kind=`{sec_kind}`)\n"
-        f"{year_note}\n" + "\n".join(skel_lines)
+        f"{genre_note}{year_note}\n" + "\n".join(skel_lines)
     )
     data, used_model, out_tok = _call_structured_llm(
         route_spec=pass2b_model,
@@ -887,8 +943,16 @@ def _run_pass2b_subbatch(
         provider_factory=provider_factory,
         repo_root=repo_root,
     )
-    normalized = [u for item in (data.get("units") or []) if (u := _normalize_raw_unit(item)) is not None]
-    default_kind = "apparatus" if sec_kind in {"frontmatter", "index", "backmatter"} else "letter"
+    default_kind = (
+        "apparatus"
+        if sec_kind in {"frontmatter", "index", "backmatter"}
+        else ("diary_entry" if book_genre == "diary" else "letter")
+    )
+    normalized = [
+        u
+        for item in (data.get("units") or [])
+        if (u := _normalize_raw_unit(item, default_kind=default_kind)) is not None
+    ]
     return _snap_contiguous_spans(normalized, batch_blocks, default_kind=default_kind, default_title=sec_title), used_model, out_tok
 
 
@@ -1020,12 +1084,21 @@ def _find_boundary_candidates(
             and has_left_body
         )
         u = unit_by_start.get(bid)
+        has_diary_opener = (
+            u is not None
+            and u.get("kind") == "diary_entry"
+            and (
+                blk.tagged_text.lstrip().startswith(_RUN_IN_STYLE_PREFIXES)
+                or bool(u.get("date_raw") or u.get("date_iso"))
+            )
+        )
         is_unanchored_split = (
             u is not None
             and idx > 0
-            and u.get("kind") == "letter"
+            and u.get("kind") in {"letter", "diary_entry"}
             and blk.type in {"body", "editorial"}
             and blk.epistolary_transition == "none"
+            and not has_diary_opener
         )
         is_post_closer = bid in post_closer_bids and not in_units_start
         if is_enc or is_missed_p1 or is_unanchored_split or is_post_closer:
@@ -1165,7 +1238,7 @@ def _adjudicate_single_boundary(
                 "type": "choice",
                 "instructions": "Inspect the scan strip and enclosing unit context. Classify the structural role at the target boundary block.",
                 "criteria": {
-                    "starts_new_letter": "Begins a distinct new top-level letter, postcard, or dispatch (never merely a parallel translation/transliteration of the enclosing letter).",
+                    "starts_new_letter": "Begins a distinct new top-level letter, postcard, dispatch, or standalone dated diary entry (never merely a parallel translation/transliteration or sub-day continuation of the enclosing unit).",
                     "starts_enclosure": "Begins an inner letter or document enclosed inside an active parent letter.",
                     "narrative_or_document": "Begins non-letter biographical narrative, editorial bridge, or standalone report.",
                     "continuation": "Continues the enclosing unit (including parallel translations/transliterations, postscripts, diary sub-dates, and bottom datelines).",
@@ -1194,9 +1267,9 @@ def _adjudicate_single_boundary(
         ledger.release_without_spend(reserved)
 
     esc_prompt = (
-        "Classify the epistolary boundary at the TARGET block into one of: "
-        "`starts_new_letter`, `starts_enclosure`, `narrative_or_document`, `continuation`. "
-        "Keep parallel translations or transliterations of the enclosing unit as `continuation`."
+        "Classify the unit boundary at the TARGET block into one of: "
+        "`starts_new_letter` (new top-level letter OR distinct dated diary entry), `starts_enclosure`, `narrative_or_document`, `continuation`. "
+        "Keep sub-day diary timestamps (`Evening.`, `Midnight.`) or parallel translations as `continuation`."
     )
     esc_data, _, _ = _call_structured_llm(
         route_spec=escalation_model,
@@ -1238,9 +1311,11 @@ def _split_unit_for_new_letter(
     r_dl = next((b for b in right_blks[:4] if b.type == "dateline"), None)
     r_date_raw = " ".join(r_dl.plain_text.split()) if r_dl is not None else None
     r_date_iso = parse_explicit_date_iso(r_date_raw)
+    has_epistolary_opener = any(b.type in {"letter_header", "salutation"} for b in right_blks[:3])
+    right_kind = "diary_entry" if (unit.get("kind") == "diary_entry" and not has_epistolary_opener) else "letter"
     right_unit = {
         "unit_id": f"{unit['unit_id']}-b",
-        "kind": "letter",
+        "kind": right_kind,
         "start_block_id": right_blks[0].block_id,
         "end_block_id": right_blks[-1].block_id,
         "start_anchor": make_boundary_anchor(right_blks[0]).model_dump(mode="json"),
@@ -1306,6 +1381,8 @@ def _apply_boundary_verdict(
 
     if verdict == "continuation" and target_bid == unit["start_block_id"] and u_pos > 0:
         prev = sec_units[u_pos - 1]
+        if prev.get("kind") in {"apparatus", "editorial_bridge"} and unit.get("kind") in {"letter", "diary_entry"}:
+            return sec_units
         prev["block_ids"] = [*prev["block_ids"], *unit["block_ids"]]
         prev["end_block_id"] = unit["end_block_id"]
         prev["end_anchor"] = unit["end_anchor"]
@@ -1450,13 +1527,77 @@ _FORWARD_HEADNOTE_TYPES = _FRAMING_ONLY_LETTER_TYPES | frozenset(
 )
 
 
+_COALESCE_UNIT_KINDS = frozenset({"letter", "letter_excerpt", "diary_entry"})
+_PLATE_BRIDGE_PREV_KINDS = _COALESCE_UNIT_KINDS | frozenset({"narrative"})
+_PLATE_BRIDGE_NEXT_KINDS = _COALESCE_UNIT_KINDS | frozenset({"editorial_bridge", "narrative", "document"})
+_PLATE_CONTINUATION_LEAD_TYPES = frozenset(
+    {"facsimile_plate", "illustration", "caption", "imprint", "ornamental_break"}
+)
+_POST_PLATE_BODY_TYPES = frozenset(
+    {"body", "verse", "blockquote", "list_item", "postscript", "valediction", "signed"}
+)
+
+
+def _is_post_plate_continuation_unit(unit: dict[str, Any], by_id: dict[str, BlockIR]) -> bool:
+    """Return True when a non-unit span opens with a mid-unit plate/caption then continues prior prose."""
+    ublks = [by_id[bid] for bid in (unit.get("block_ids") or ()) if bid in by_id]
+    if not ublks or ublks[0].type not in {"facsimile_plate", "illustration"}:
+        return False
+    first_prose = next((b for b in ublks if b.type not in _PLATE_CONTINUATION_LEAD_TYPES), None)
+    return bool(
+        first_prose
+        and first_prose.type in _POST_PLATE_BODY_TYPES
+        and first_prose.continues_from_prev
+        and first_prose.epistolary_transition != "starts_new_letter"
+    )
+
+
+def _is_plate_only_apparatus(unit: dict[str, Any], by_id: dict[str, BlockIR]) -> bool:
+    """Return True when a standalone apparatus unit contains only plate/illustration/caption blocks."""
+    if unit.get("kind") != "apparatus":
+        return False
+    ublks = [by_id[bid] for bid in (unit.get("block_ids") or ()) if bid in by_id]
+    return bool(
+        ublks
+        and all(b.type in _PLATE_CONTINUATION_LEAD_TYPES for b in ublks)
+        and any(b.type in {"facsimile_plate", "illustration"} for b in ublks)
+    )
+
+
+def _is_undated_prose_continuation(unit: dict[str, Any], by_id: dict[str, BlockIR]) -> bool:
+    """Return True when an unheaded unit opens directly with prose continuing from the previous page."""
+    if unit.get("date_raw"):
+        return False
+    ublks = [by_id[bid] for bid in (unit.get("block_ids") or ()) if bid in by_id]
+    return bool(
+        ublks
+        and ublks[0].type in _POST_PLATE_BODY_TYPES
+        and ublks[0].continues_from_prev
+        and ublks[0].epistolary_transition != "starts_new_letter"
+    )
+
+
+def _can_merge_plate_bridge(work: list[dict[str, Any]], idx: int, by_id: dict[str, BlockIR]) -> bool:
+    if idx <= 0 or idx + 1 >= len(work):
+        return False
+    prev_u, curr_u, next_u = work[idx - 1], work[idx], work[idx + 1]
+    if prev_u.get("boundary_confidence") == "human_mapped" or next_u.get("boundary_confidence") == "human_mapped":
+        return False
+    return (
+        prev_u.get("kind") in _PLATE_BRIDGE_PREV_KINDS
+        and next_u.get("kind") in _PLATE_BRIDGE_NEXT_KINDS
+        and _is_plate_only_apparatus(curr_u, by_id)
+        and _is_undated_prose_continuation(next_u, by_id)
+    )
+
+
 def _is_framing_only_letter_unit(
     unit: dict[str, Any],
     by_id: dict[str, BlockIR],
     *,
     allow_illustrated_headnote: bool = False,
 ) -> bool:
-    if unit.get("kind") not in {"letter", "letter_excerpt"}:
+    if unit.get("kind") not in _COALESCE_UNIT_KINDS:
         return False
     ublks = [by_id[bid] for bid in (unit.get("block_ids") or ()) if bid in by_id]
     if not ublks:
@@ -1546,7 +1687,7 @@ def _normalize_plan_units_hygiene(
     out: list[dict[str, Any]] = []
     for raw_u in units:
         u = dict(raw_u)
-        if u.get("boundary_confidence") == "human_mapped" or u.get("kind") not in {"letter", "letter_excerpt"}:
+        if u.get("boundary_confidence") == "human_mapped" or u.get("kind") not in _COALESCE_UNIT_KINDS:
             out.append(u)
             continue
         ublks = [by_id[bid] for bid in (u.get("block_ids") or ()) if bid in by_id]
@@ -1579,14 +1720,23 @@ def _coalesce_section_units(
             continue
         has_prev = (
             idx > 0
-            and work[idx - 1].get("kind") in {"letter", "letter_excerpt"}
+            and work[idx - 1].get("kind") in _COALESCE_UNIT_KINDS
             and work[idx - 1].get("boundary_confidence") != "human_mapped"
         )
         has_next = (
             idx + 1 < len(work)
-            and work[idx + 1].get("kind") in {"letter", "letter_excerpt"}
+            and work[idx + 1].get("kind") in _COALESCE_UNIT_KINDS
             and work[idx + 1].get("boundary_confidence") != "human_mapped"
         )
+        if has_prev and _is_post_plate_continuation_unit(curr, by_id):
+            work[idx - 1 : idx + 1] = [_merge_unit_pair(work[idx - 1], curr, primary_is_second=False)]
+            idx = max(0, idx - 1)
+            continue
+        if _can_merge_plate_bridge(work, idx, by_id):
+            merged_plate = _merge_unit_pair(work[idx - 1], curr, primary_is_second=False)
+            work[idx - 1 : idx + 2] = [_merge_unit_pair(merged_plate, work[idx + 1], primary_is_second=False)]
+            idx = max(0, idx - 1)
+            continue
         is_basic_frame = _is_framing_only_letter_unit(curr, by_id, allow_illustrated_headnote=False)
         is_illus_headnote = has_next and _is_framing_only_letter_unit(curr, by_id, allow_illustrated_headnote=True)
         if not is_basic_frame and not is_illus_headnote:
@@ -1624,7 +1774,7 @@ def _coalesce_section_units(
             and work[idx + 1].get("boundary_confidence") != "human_mapped"
             and any(b.type in {"body", "verse"} for b in next_blks)
         )
-        if next_is_body_bridge and not is_closing_addr and curr.get("kind") == "letter":
+        if next_is_body_bridge and not is_closing_addr and curr.get("kind") in {"letter", "diary_entry"}:
             work[idx : idx + 2] = [_merge_unit_pair(curr, work[idx + 1], primary_is_second=False)]
         elif (is_closing_addr and has_prev) or (is_basic_frame and has_prev and not has_next and not curr_opens_new):
             work[idx - 1 : idx + 1] = [_merge_unit_pair(work[idx - 1], curr, primary_is_second=False)]
@@ -1645,7 +1795,7 @@ def _coalesce_section_units(
 
 def _is_standalone_letter_span(span: dict[str, Any], sec_blocks: list[BlockIR], sec_kind: str) -> bool:
     ukind = str(span.get("kind") or "narrative")
-    if ukind == "letter":
+    if ukind in {"letter", "diary_entry"}:
         return True
     return (
         ukind == "letter_excerpt"
@@ -1754,7 +1904,7 @@ def _reunite_cross_section_headpieces(
 
         moved_bids = [b.block_id for b in moved_blks]
         start_anchor = make_boundary_anchor(moved_blks[0]).model_dump(mode="json")
-        if head_u.get("kind") in {"letter", "letter_excerpt"}:
+        if head_u.get("kind") in {"letter", "letter_excerpt", "diary_entry"}:
             next_units.insert(
                 0,
                 {
@@ -1792,7 +1942,7 @@ def _reunite_cross_section_trailing_openers(
         if (
             tail_u.get("boundary_confidence") == "human_mapped"
             or head_u.get("boundary_confidence") == "human_mapped"
-            or head_u.get("kind") not in {"letter", "letter_excerpt"}
+            or head_u.get("kind") not in {"letter", "letter_excerpt", "diary_entry"}
             or not _is_framing_only_letter_unit(tail_u, by_id, allow_illustrated_headnote=True)
         ):
             continue
@@ -1826,7 +1976,7 @@ def _hoist_frontmatter_trailing_arabic_letters(
         moved = False
         while len(curr_units) >= 2:
             tail_u = curr_units[-1]
-            if tail_u.get("boundary_confidence") == "human_mapped" or tail_u.get("kind") != "letter":
+            if tail_u.get("boundary_confidence") == "human_mapped" or tail_u.get("kind") not in {"letter", "diary_entry"}:
                 break
             first_bid = (tail_u.get("block_ids") or [tail_u.get("start_block_id")])[0]
             first_blk = by_id.get(first_bid) if first_bid else None
@@ -1934,7 +2084,7 @@ def _rescue_and_reunite_bridge_headers(
             curr.get("kind") == "editorial_bridge"
             and curr.get("boundary_confidence") != "human_mapped"
             and nxt is not None
-            and nxt.get("kind") in {"letter", "letter_excerpt"}
+            and nxt.get("kind") in _COALESCE_UNIT_KINDS
             and nxt.get("boundary_confidence") != "human_mapped"
         )
         if can_check:
@@ -2005,6 +2155,7 @@ def _run_pass2b_sections(
     models_used: dict[str, str],
     max_out_tok: int,
     fn_glosses: dict[str, str] | None = None,
+    book_genre: str = "epistolary",
 ) -> tuple[list[dict[str, Any]], int]:
     non_fm_start = next(
         (
@@ -2021,11 +2172,11 @@ def _run_pass2b_sections(
         title_p = str(sp.get("title_plain") or f"Section {sec_i + 1}")
         skind = str(sp.get("kind") or "chapter")
         offset = 0
-        for sub_i, sub_blks in enumerate(_split_section_subbatches(sec_blks)):
+        for sub_i, sub_blks in enumerate(_split_section_subbatches(sec_blks, book_genre=book_genre)):
             g_pos = sec_start + offset
             yr_hint = (
-                _extract_prior_year_hint(content_blocks[non_fm_start:g_pos], g_pos - non_fm_start)
-                if (skind == "epistolary_part" and g_pos > non_fm_start) or sub_i > 0
+                _extract_prior_year_hint(content_blocks[non_fm_start:g_pos], g_pos - non_fm_start, fn_glosses)
+                if (skind in {"epistolary_part", "chapter"} and g_pos > non_fm_start) or sub_i > 0
                 else None
             )
             tasks.append((sec_i, sub_i, title_p, skind, sub_blks, yr_hint))
@@ -2047,6 +2198,7 @@ def _run_pass2b_sections(
                 repo_root=repo_root,
                 fn_glosses=fn_glosses,
                 prior_year_hint=yr_hint,
+                book_genre=book_genre,
             ): (sec_i, sub_i, sub_blks)
             for sec_i, sub_i, title_p, skind, sub_blks, yr_hint in tasks
         }
@@ -2278,6 +2430,8 @@ def run_structure_pass(
         repo_root=repo.root,
         fn_glosses=fn_glosses,
     )
+    book_meta = BookConfig.resolve_collection_defaults(book_id, repo_root=repo.root)
+    book_genre = str(book_meta.get("genre") or "epistolary")
     sections_out, max_out_tok = _run_pass2b_sections(
         content_blocks,
         snapped_sections,
@@ -2291,6 +2445,7 @@ def run_structure_pass(
         models_used=models_used,
         max_out_tok=max_out_tok,
         fn_glosses=fn_glosses,
+        book_genre=book_genre,
     )
     decisions_verified, escalated_count = (
         (0, 0)

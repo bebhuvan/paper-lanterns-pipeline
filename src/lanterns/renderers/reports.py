@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from lanterns.core.genre_ui import stats_unit_label
 from lanterns.core.models import CollectionAST
 from lanterns.renderers.html_utils import atomic_write_text
 
@@ -48,6 +49,10 @@ def render_edition_report(
     tier = rubric.provenance_tier if rubric is not None else "community"
     total_score = f"{rubric.total_score:.1f} / 100.0" if rubric is not None else "Unscored"
 
+    stats_lbl = stats_unit_label(ast.genre)
+    extracted_lbl = "Individual Letters Extracted" if ast.genre == "epistolary" else f"{stats_lbl} Extracted"
+    sec2_hdr = "## 2. Structural & Epistolary Inventory" if ast.genre == "epistolary" else "## 2. Structural & Archival Inventory"
+    rubric_hdr = "## 4. 100-Point Epistolary Quality Rubric" if ast.genre == "epistolary" else "## 4. 100-Point Archival Quality Rubric"
     lines: list[str] = [
         f"# Edition Report — {ast.title}",
         "",
@@ -61,13 +66,13 @@ def render_edition_report(
         f"- **Provenance Tier**: `{tier}`",
         f"- **Total API Spend**: `${ast.total_spend_usd:.4f}`",
         "",
-        "## 2. Structural & Epistolary Inventory",
+        sec2_hdr,
         f"- **Total Source Pages**: {ast.total_pages}",
         f"- **Extracted Pages**: {extracted_pages}",
         f"- **Fail-Closed Pages**: {len(failed_pages)} ({failed_pages or 'none'})",
         f"- **Rescued / Fallback Pages**: {len(rescued_pages)} ({rescued_pages or 'none'})",
         f"- **Sections Compiled**: {len(ast.sections)}",
-        f"- **Individual Letters Extracted**: {len(ast.letters)}",
+        f"- **{extracted_lbl}**: {len(ast.letters)}",
         f"- **Footnotes Linked**: {len(ast.footnotes) - orphan_fns} (Orphan notes preserved: {orphan_fns})",
         "",
     ]
@@ -81,10 +86,10 @@ def render_edition_report(
     if rubric is not None:
         lines.extend(
             [
-                "## 4. 100-Point Epistolary Quality Rubric",
+                rubric_hdr,
                 f"- **Total Score**: **{total_score}**",
                 f"- **Text & Diacritic Fidelity (30)**: {rubric.text_and_diacritic_fidelity:.1f}",
-                f"- **Epistolary Structure & Layout (25)**: {rubric.epistolary_structure_and_layout:.1f}",
+                f"- **Structure & Layout (25)**: {rubric.epistolary_structure_and_layout:.1f}",
                 f"- **Apparatus & Footnote Integrity (20)**: {rubric.apparatus_and_footnote_integrity:.1f}",
                 f"- **Completeness & Page Coverage (15)**: {rubric.completeness_and_page_coverage:.1f}",
                 f"- **Compiled Multi-Format Validity (10)**: {rubric.compiled_output_validity:.1f}",

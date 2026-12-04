@@ -29,6 +29,7 @@ from lanterns.core.display_text import (
     opening_headline,
 )
 from lanterns.core.edition_overlay import EditionOverlay, LifePeriod, iso_date_sort_key
+from lanterns.core.genre_ui import count_unit_kinds, count_unit_months, count_unit_places, unit_noun
 from lanterns.core.hashes import sha256_file
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit, RubricBreakdown, TableCell
 from lanterns.core.tags import (
@@ -263,7 +264,7 @@ def _editorial_payload(
 
 def _letter_heading(letter: LetterUnit) -> str:
     header_lines = [strip_footnote_callouts_plain(x) for x in split_tagged_lines_balanced(letter.metadata.header_tagged or "")]
-    return format_letter_heading_lines(header_lines, letter.metadata.letter_number_label) or f"Letter {letter.sequence_index}"
+    return format_letter_heading_lines(header_lines, letter.metadata.letter_number_label) or f"{unit_noun(letter.unit_kind)} {letter.sequence_index}"
 
 
 def _period_for(date_iso: str, periods: tuple[LifePeriod, ...]) -> str:
@@ -318,8 +319,12 @@ def _letter_footnotes(
 
 
 def _full_sender(letter: LetterUnit, ast: CollectionAST, overlay: EditionOverlay) -> str:
-    # The overlay's default writer applies only inside the volume's own letters section, never to appendices.
-    in_main_part = any(s.section_id == letter.section_id and s.kind == "epistolary_part" for s in ast.sections)
+    # The overlay's default writer applies inside epistolary parts or diary main chapters, never to appendices.
+    in_main_part = any(
+        s.section_id == letter.section_id
+        and (s.kind == "epistolary_part" or (s.kind == "chapter" and (ast.genre == "diary" or letter.unit_kind == "diary_entry")))
+        for s in ast.sections
+    )
     return overlay.full_name(letter.metadata.sender_display) or (overlay.default_sender if in_main_part else "")
 
 
@@ -378,8 +383,10 @@ def build_letter_front_matter(
     return {
         "title": opening_headline(opening, abbreviations=abbreviations) or heading,
         "heading": heading,
-        "page_title": letter_page_title(sender_full, recipient_full, date["display"]),
+        "page_title": letter_page_title(sender_full, recipient_full, date["display"], unit_kind=letter.unit_kind),
         "layout": "letter",
+        "genre": ast.genre,
+        "unit_kind": letter.unit_kind,
         "weight": letter.sequence_index,
         "description": clip_words(opening, 155),
         "book_id": ast.book_id,
@@ -393,6 +400,7 @@ def build_letter_front_matter(
         "letter_count": len(ast.letters),
         "section_id": letter.section_id,
         "letter_date": date,
+        "date_raw": md.dateline_plain or "",
         "period": _period_for(date["iso"], overlay.periods),
         "place": md.place or "",
         "sender": md.sender_display or "",
@@ -459,9 +467,13 @@ def build_book_front_matter(ast: CollectionAST, meta: HugoEditionMeta) -> dict[s
     year_counts = Counter(iso_date_sort_key(d)[0] for d in dates if d)
     title_page = _first_page_with(ast, {"heading", "imprint"}) or _first_page_with(ast, {"imprint"})
     proof = ast.proof_summary
+    kind_counts = count_unit_kinds(ast.letters)
+    month_counts = count_unit_months(dates)
+    place_counts = count_unit_places([lt.metadata.place for lt in ast.letters])
     return {
         "title": ast.title,
         "layout": "book",
+        "genre": ast.genre,
         "book_id": ast.book_id,
         "collection": ast.collection,
         "subtitle": meta.subtitle,
@@ -481,10 +493,14 @@ def build_book_front_matter(ast: CollectionAST, meta: HugoEditionMeta) -> dict[s
         "text_direction": ast.text_direction,
         "counts": {
             "letters": len(ast.letters),
+            "diary_entries": kind_counts.get("diary_entry", 0),
             "notes": len(ast.footnotes),
             "pages": ast.total_pages,
             "dated_letters": sum(1 for d in dates if d),
         },
+        "kind_counts": kind_counts,
+        "month_counts": month_counts,
+        "place_counts": place_counts,
         "provenance_tier": ast.rubric.provenance_tier if ast.rubric else "",
         "quality": _quality(ast.rubric),
         "proof": {

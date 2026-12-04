@@ -53,7 +53,7 @@
                 "unit_id": { "type": "string" },
                 "kind": {
                   "type": "string",
-                  "enum": ["letter", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
+                  "enum": ["letter", "diary_entry", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
                 },
                 "start_block_id": { "type": "string" },
                 "end_block_id": { "type": "string" },

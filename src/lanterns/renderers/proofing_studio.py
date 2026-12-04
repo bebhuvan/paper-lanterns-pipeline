@@ -87,6 +87,12 @@ def _bundle_local_scans(
 _CRITICAL_FN_CODES: frozenset[str] = frozenset({"unmatched_callout", "unlinked_footnote", "footnote_parity"})
 
 
+def _unit_missing_metadata(ltr: dict[str, Any]) -> bool:
+    if ltr.get("unit_kind") == "diary_entry":
+        return not bool(ltr.get("dateline"))
+    return not (ltr.get("sender") and ltr.get("recipient") and ltr.get("dateline"))
+
+
 def _page_queue_metrics(
     page: PageIR,
     page_findings: list[dict[str, Any]],
@@ -101,7 +107,7 @@ def _page_queue_metrics(
         sum(1 for f in page_findings if f.get("code") == "unclear_span"),
     )
     missing_meta = any(
-        ltr.get("is_start", True) and not (ltr.get("sender") and ltr.get("recipient") and ltr.get("dateline"))
+        ltr.get("is_start", True) and _unit_missing_metadata(ltr)
         for ltr in page_letters
     )
     return {
@@ -670,20 +676,31 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     var box = document.getElementById("epistolary-boundary-list");
     clearChildren(box);
     var letters = shard.letters_on_page || [];
+    var bookGenre = (state.manifest && state.manifest.genre) || "epistolary";
     if (letters.length === 0) {
-      box.appendChild(makeEl("div", null, "No letter start/end boundaries flagged on this leaf. Use block Transition selector above to split or enclose a letter."));
+      var emptyMsg = bookGenre === "epistolary"
+        ? "No letter start/end boundaries flagged on this leaf. Use block Transition selector above to split or enclose a letter."
+        : "No entry or letter boundaries flagged on this leaf. Use block Transition selector above to mark a split.";
+      box.appendChild(makeEl("div", null, emptyMsg));
       return;
     }
     var locked = shard.proof_status === "verified";
     letters.forEach(function (ltr) {
+      var isEntry = ltr.unit_kind === "diary_entry";
+      var uLabel = isEntry ? "Entry" : "Letter";
       var row = makeEl("div", "epistolary-letter-row");
-      row.appendChild(makeEl("span", null, "Letter #" + ltr.sequence_index + " (" + ltr.confidence + "):"));
-      var fields = [
-        ["letter_number_label", "letter_number_label", "Number", ltr.letter_number_label || ""],
-        ["sender", "sender_display", "Sender", ltr.sender || ""],
-        ["recipient", "recipient_display", "Recipient", ltr.recipient || ""],
-        ["dateline", "dateline_plain", "Dateline", ltr.dateline || ""]
-      ];
+      row.appendChild(makeEl("span", null, uLabel + " #" + ltr.sequence_index + " (" + ltr.confidence + "):"));
+      var fields = isEntry
+        ? [
+            ["letter_number_label", "letter_number_label", "Entry Label", ltr.letter_number_label || ""],
+            ["dateline", "dateline_plain", "Dateline / Date", ltr.dateline || ""]
+          ]
+        : [
+            ["letter_number_label", "letter_number_label", "Number", ltr.letter_number_label || ""],
+            ["sender", "sender_display", "Sender", ltr.sender || ""],
+            ["recipient", "recipient_display", "Recipient", ltr.recipient || ""],
+            ["dateline", "dateline_plain", "Dateline", ltr.dateline || ""]
+          ];
       var editKey = ltr.start_block_id || ltr.letter_id;
       fields.forEach(function (spec) {
         var inp = makeEl("input", "epistolary-meta-input");
@@ -691,7 +708,7 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
         inp.placeholder = spec[2];
         inp.value = spec[3];
         inp.disabled = locked;
-        inp.setAttribute("aria-label", "Letter " + ltr.sequence_index + " " + spec[2]);
+        inp.setAttribute("aria-label", uLabel + " " + ltr.sequence_index + " " + spec[2]);
         inp.addEventListener("input", function () {
           ltr[spec[0]] = inp.value;
           state.dirty = true;
@@ -737,8 +754,11 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     clearChildren(drawer);
     drawer.classList.remove("is-hidden");
     drawer.setAttribute("data-open-kind", kind);
+    var bookGenre = (state.manifest && state.manifest.genre) || "epistolary";
+    var isDiary = bookGenre === "diary";
+    var unitTitle = isDiary ? "Volume Entries Audit" : (bookGenre === "mixed" ? "Volume Entries & Letters Audit" : "Volume Letters Audit");
     var headRow = makeEl("div", "signoff-row");
-    headRow.appendChild(makeEl("strong", null, kind === "letters" ? "Volume Letters Audit" : "Volume Footnotes Audit"));
+    headRow.appendChild(makeEl("strong", null, kind === "letters" ? unitTitle : "Volume Footnotes Audit"));
     var closeBtn = makeEl("button", null, "Close");
     closeBtn.type = "button";
     closeBtn.addEventListener("click", function () {
@@ -760,7 +780,8 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
     var tbl = makeEl("table", "workbench-table");
     var thead = makeEl("thead");
     var htr = makeEl("tr");
-    var cols = kind === "letters" ? ["#", "Leaf", "Sender", "Recipient", "Dateline", "Flags"] : ["Label", "Leaf", "Refs", "Status"];
+    var letterCols = isDiary ? ["#", "Leaf", "Dateline", "Flags"] : ["#", "Leaf", "Sender", "Recipient", "Dateline", "Flags"];
+    var cols = kind === "letters" ? letterCols : ["Label", "Leaf", "Refs", "Status"];
     cols.forEach(function (c) {
       var th = makeEl("th", null, c);
       th.setAttribute("scope", "col");
@@ -777,15 +798,22 @@ PROOFING_JS = """/* Paper Lanterns v2 — Safe-DOM Distributed Proofreaders (P1 
       var jumpBtn = makeEl("button", "workbench-jump-btn", "Leaf " + pg);
       jumpBtn.type = "button";
       jumpBtn.addEventListener("click", function () { loadPage(pg); });
+      var unitRow;
+      if (isDiary) {
+        unitRow = [
+          "#" + it.sequence_index,
+          null,
+          it.dateline || "—",
+          [it.missing_date ? "missing_date" : "", it.confidence].filter(Boolean).join(" ")
+        ];
+      } else {
+        var flags = it.unit_kind === "diary_entry"
+          ? [it.missing_date ? "missing_date" : "", it.confidence]
+          : [it.missing_sender ? "missing_sender" : "", it.missing_recipient ? "missing_recipient" : "", it.confidence];
+        unitRow = ["#" + it.sequence_index, null, it.sender || "—", it.recipient || "—", it.dateline || "—", flags.filter(Boolean).join(" ")];
+      }
       var rowVals = kind === "letters"
-        ? [
-            "#" + it.sequence_index,
-            null,
-            it.sender || "—",
-            it.recipient || "—",
-            it.dateline || "—",
-            [it.missing_sender ? "missing_sender" : "", it.missing_recipient ? "missing_recipient" : "", it.confidence].filter(Boolean).join(" ")
-          ]
+        ? unitRow
         : [it.label || "*", null, String(it.ref_count || 0), it.is_orphan ? "Orphan footnote" : "Linked"];
       rowVals.forEach(function (val, cIdx) {
         var td = makeEl("td", null, cIdx === 1 ? "" : val);
@@ -1707,8 +1735,16 @@ def _build_studio_index_html(
     has_letters: bool,
     relay_url: str = "",
 ) -> str:
+    from lanterns.core.genre_ui import get_genre_ui
+
+    ui = get_genre_ui(ast.genre)
     web_link = '<a href="../web/index.html">Book Edition</a>' if has_book_web else ""
-    letters_link = '<a href="../letters/index.html">Letters</a>' if has_letters else ""
+    letters_link = f'<a href="../{ui.dir_name}/index.html">{html.escape(ui.item_plural)}</a>' if has_letters else ""
+    table_btn_label = {"diary": "Entries Table", "mixed": "Entries & Letters Table"}.get(ui.genre, "Letters Table")
+    structure_panel_title = {"diary": "Diary Structure &amp; Metadata Check", "mixed": "Diary &amp; Epistolary Check"}.get(
+        ui.genre, "Epistolary Boundary &amp; Metadata Check"
+    )
+    boundary_opt_label = "Wrong letter boundary" if ui.genre == "epistolary" else "Wrong boundary"
     lang_attrs = html_lang_dir_attrs(ast)
     return f"""<!DOCTYPE html>
 <html {lang_attrs}>
@@ -1735,7 +1771,7 @@ def _build_studio_index_html(
         <option value="all_hotspots">All Hotspots</option>
       </select>
       <button type="button" id="btn-hotspot" title="Alt+H">Next Hotspot (Alt+H)</button>
-      <button type="button" id="btn-workbench-letters">Letters Table</button>
+      <button type="button" id="btn-workbench-letters">{html.escape(table_btn_label)}</button>
       <button type="button" id="btn-workbench-footnotes">Footnotes Audit</button>
       {web_link}
       {letters_link}
@@ -1777,7 +1813,7 @@ def _build_studio_index_html(
         <div id="blocks-container"></div>
       </div>
       <div class="epistolary-panel">
-        <div class="panel-title">Epistolary Boundary &amp; Metadata Check</div>
+        <div class="panel-title">{structure_panel_title}</div>
         <div id="epistolary-boundary-list"></div>
       </div>
       <div class="signoff-panel">
@@ -1792,7 +1828,7 @@ def _build_studio_index_html(
           <select id="flag-reason" aria-label="Anonymous flag reason">
             <option value="typo_or_ocr_error">Typo / OCR error</option>
             <option value="missing_diacritic">Missing diacritic</option>
-            <option value="wrong_letter_boundary">Wrong letter boundary</option>
+            <option value="wrong_letter_boundary">{boundary_opt_label}</option>
             <option value="broken_footnote">Broken footnote</option>
             <option value="damaged_or_missing_scan">Damaged / missing scan</option>
           </select>
@@ -1813,6 +1849,7 @@ def _build_volume_audit_index(ast: CollectionAST) -> tuple[list[dict[str, Any]],
     letters_summary = [
         {
             "letter_id": ltr.letter_id,
+            "unit_kind": ltr.unit_kind,
             "sequence_index": ltr.sequence_index,
             "start_page": ltr.start_page,
             "end_page": ltr.end_page,
@@ -1823,9 +1860,10 @@ def _build_volume_audit_index(ast: CollectionAST) -> tuple[list[dict[str, Any]],
             "dateline": ltr.metadata.dateline_plain or "",
             "letter_number_label": ltr.metadata.letter_number_label or "",
             "confidence": ltr.boundary_confidence,
-            "missing_sender": not bool((ltr.metadata.sender_display or "").strip()),
-            "missing_recipient": not bool((ltr.metadata.recipient_display or "").strip()),
+            "missing_sender": False if ltr.unit_kind == "diary_entry" else not bool((ltr.metadata.sender_display or "").strip()),
+            "missing_recipient": False if ltr.unit_kind == "diary_entry" else not bool((ltr.metadata.recipient_display or "").strip()),
             "missing_date": not bool((ltr.metadata.dateline_plain or "").strip()),
+            "missing_dateline": not bool((ltr.metadata.dateline_plain or "").strip()),
         }
         for ltr in ast.letters
     ]
@@ -1886,6 +1924,7 @@ def render_proofing_studio(
             letters_by_page.setdefault(pnum, []).append(
                 {
                     "letter_id": ltr.letter_id,
+                    "unit_kind": ltr.unit_kind,
                     "sequence_index": ltr.sequence_index,
                     "is_start": pnum == ltr.start_page,
                     "start_block_id": ltr.block_ids[0] if ltr.block_ids else "",
@@ -1929,6 +1968,7 @@ def render_proofing_studio(
         "schema_version": "1.0.0",
         "book_id": ast.book_id,
         "title": ast.title,
+        "genre": ast.genre,
         "active_run_id": ast.active_run_id,
         "archive_id": ast.archive_id,
         "relay_url": relay_url,

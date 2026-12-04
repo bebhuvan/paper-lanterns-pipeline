@@ -19,7 +19,7 @@
           "anchor": { "$ref": "#/$defs/BoundaryAnchor" },
           "kind": {
             "type": "string",
-            "enum": ["letter", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
+            "enum": ["letter", "diary_entry", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
           },
           "label": { "type": ["string", "null"] },
           "title": { "type": ["string", "null"] },

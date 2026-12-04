@@ -13,9 +13,18 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from lanterns.core.display_text import clip_words, format_letter_heading_lines
+from lanterns.core.display_text import clip_words
+from lanterns.core.genre_ui import (
+    catalog_count_noun,
+    extract_iso_year_month,
+    format_unit_title,
+    get_genre_ui,
+    letter_header_label,
+    masthead_noun,
+    unit_noun,
+)
 from lanterns.core.models import BlockIR, CollectionAST, FootnoteItem, LetterUnit
-from lanterns.core.tags import book_uses_numeric_fnref, split_tagged_lines_balanced, strip_footnote_callouts_plain
+from lanterns.core.tags import book_uses_numeric_fnref
 from lanterns.renderers.html_utils import (
     EDITORIAL_SHARED_CSS,
     READER_STRICT_CSP,
@@ -49,16 +58,11 @@ from lanterns.renderers.render_book_web import (
 _index_blocks_by_id = index_ast_blocks
 
 
-def _letter_header_label(letter: LetterUnit) -> str:
-    raw_lines = [strip_footnote_callouts_plain(x) for x in split_tagged_lines_balanced(letter.metadata.header_tagged or "")]
-    return format_letter_heading_lines(raw_lines, letter.metadata.letter_number_label)
+_letter_header_label = letter_header_label
 
 
 def _letter_display_title(letter: LetterUnit) -> str:
-    correspondents = " → ".join(
-        p for p in (letter.metadata.sender_display, letter.metadata.recipient_display) if p
-    )
-    return correspondents or _letter_header_label(letter) or f"Letter #{letter.sequence_index}"
+    return format_unit_title(letter, header_label=_letter_header_label(letter))
 
 
 def _yaml_quote(value: str | None) -> str:
@@ -85,9 +89,12 @@ def _render_letter_markdown(
         f"letter_id: {_yaml_quote(letter.letter_id)}",
         f"slug: {_yaml_quote(letter.slug)}",
         f"sequence_index: {letter.sequence_index}",
+        f"unit_kind: {_yaml_quote(letter.unit_kind)}",
         f"sender: {_yaml_quote(meta.sender_display)}",
         f"recipient: {_yaml_quote(meta.recipient_display)}",
         f"dateline: {_yaml_quote(meta.dateline_plain)}",
+        f"date_iso: {_yaml_quote(meta.date_iso)}",
+        f"place: {_yaml_quote(meta.place)}",
         f"start_page: {letter.start_page}",
         f"end_page: {letter.end_page}",
         f"start_folio: {_yaml_quote(letter.start_folio)}",
@@ -228,6 +235,9 @@ def _render_standalone_letter_html(
         proof_href=proof_href,
         allow_legacy_sup=allow_legacy_sup,
     )
+    ui = get_genre_ui(ast.genre)
+    unoun = unit_noun(letter.unit_kind)
+    all_label = f"All {ui.item_plural}"
     apparatus_html = render_footnotes_apparatus_html(
         letter.footnote_ids,
         ltr_footnotes,
@@ -235,7 +245,7 @@ def _render_standalone_letter_html(
         seen_page_ids=seen_page_ids,
         folio_to_page=folio_to_page,
         proof_href_prefix=proof_href,
-        heading_label="Notes to This Letter",
+        heading_label=f"Notes to This {unoun}",
         allow_legacy_sup=allow_legacy_sup,
     )
 
@@ -259,11 +269,11 @@ def _render_standalone_letter_html(
     )
     prev_nav = render_pager_slot(
         f"{prev_letter.slug}.html" if prev_letter else None,
-        f"← Letter #{prev_letter.sequence_index}" if prev_letter else None,
+        f"← {unit_noun(prev_letter.unit_kind)} #{prev_letter.sequence_index}" if prev_letter else None,
     )
     next_nav = render_pager_slot(
         f"{next_letter.slug}.html" if next_letter else None,
-        f"Letter #{next_letter.sequence_index} →" if next_letter else None,
+        f"{unit_noun(next_letter.unit_kind)} #{next_letter.sequence_index} →" if next_letter else None,
     )
 
     archive_attr = html.escape(ast.archive_id or "", quote=True)
@@ -286,9 +296,9 @@ def _render_standalone_letter_html(
 <body data-archive-id="{archive_attr}" data-scan-prefix="../proofing/scans" data-has-local-scans="{int(bool(has_local_scans))}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead">
-    <a class="masthead-brand" href="index.html">{html.escape(ast.title)} · Correspondence</a>
-    <nav class="masthead-nav" aria-label="Letter header navigation">
-      <a href="index.html">All Letters</a>
+    <a class="masthead-brand" href="index.html">{html.escape(ast.title)} · {html.escape(masthead_noun(ast.genre))}</a>
+    <nav class="masthead-nav" aria-label="{html.escape(unoun)} header navigation">
+      <a href="index.html">{html.escape(all_label)}</a>
       {book_deep_link}
       {proof_deep_link}
     </nav>
@@ -296,7 +306,7 @@ def _render_standalone_letter_html(
   <main id="main-content" class="edition-container">
     <article class="reading-column" id="{html.escape(sanitize_xml_id(letter.letter_id, 'letter'), quote=True)}"{unit_lang_attr(letter.metadata.languages[0] if len(letter.metadata.languages) == 1 else "", ast.language)}>
       <div class="letter-meta-bar">
-        <span>Letter #{letter.sequence_index} · {html.escape(letter.metadata.dateline_plain or f"p. {letter.start_folio or letter.start_page}")}</span>
+        <span>{html.escape(unoun)} #{letter.sequence_index} · {html.escape(letter.metadata.dateline_plain or f"p. {letter.start_folio or letter.start_page}")}</span>
         <span>Confidence: {html.escape(letter.boundary_confidence)}</span>
       </div>
       <h1 class="block-heading">{html.escape(display_heading)}</h1>
@@ -306,7 +316,7 @@ def _render_standalone_letter_html(
       </div>
       {foll_html}
       {apparatus_html}
-      <nav class="pager-nav" aria-label="Letter sequence navigation">
+      <nav class="pager-nav" aria-label="{html.escape(unoun)} sequence navigation">
         {prev_nav}
         {next_nav}
       </nav>
@@ -342,6 +352,7 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
   }
 
   function populateSelect(selectEl, values, allLabel) {
+    if (!selectEl) return;
     clearChildren(selectEl);
     var optAll = document.createElement("option");
     optAll.value = "";
@@ -367,6 +378,16 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
     return out.sort();
   }
 
+  function formatUnitLinkTitle(item) {
+    if (item.display_title) return item.display_title;
+    if (item.unit_kind === "diary_entry") {
+      return item.dateline || item.header_label || item.date_iso || ("Entry #" + item.sequence_index);
+    }
+    return (item.sender || item.recipient)
+      ? ((item.sender || "—") + " → " + (item.recipient || "—"))
+      : (item.header_label || ("Letter #" + item.sequence_index));
+  }
+
   function initCatalog() {
     var tbody = document.getElementById("letters-catalog-tbody");
     var countEl = document.getElementById("letters-count-summary");
@@ -375,33 +396,47 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
     var qInput = document.getElementById("filter-query");
     var senderSel = document.getElementById("filter-sender");
     var recSel = document.getElementById("filter-recipient");
+    var yearSel = document.getElementById("filter-year");
+    var monthSel = document.getElementById("filter-month");
+    var placeSel = document.getElementById("filter-place");
+    var kindSel = document.getElementById("filter-kind");
     var dateInput = document.getElementById("filter-date");
     var langSel = document.getElementById("filter-language");
     var secSel = document.getElementById("filter-section");
 
     var letters = [];
+    var bookGenre = "epistolary";
 
     function renderRows() {
-      var q = fold(qInput.value.trim());
-      var sVal = senderSel.value;
-      var rVal = recSel.value;
-      var dVal = fold(dateInput.value.trim());
-      var lVal = langSel.value;
-      var secVal = secSel.value;
+      var q = fold(qInput ? qInput.value.trim() : "");
+      var sVal = senderSel ? senderSel.value : "";
+      var rVal = recSel ? recSel.value : "";
+      var yVal = yearSel ? yearSel.value : "";
+      var mVal = monthSel ? monthSel.value : "";
+      var pVal = placeSel ? placeSel.value : "";
+      var kVal = kindSel ? kindSel.value : "";
+      var dVal = fold(dateInput ? dateInput.value.trim() : "");
+      var lVal = langSel ? langSel.value : "";
+      var secVal = secSel ? secSel.value : "";
 
       var filtered = letters.filter(function (item) {
         if (sVal && item.sender !== sVal) return false;
         if (rVal && item.recipient !== rVal) return false;
+        if (yVal && item.year !== yVal) return false;
+        if (mVal && item.month !== mVal) return false;
+        if (pVal && item.place !== pVal) return false;
+        if (kVal && (item.unit_kind || "letter") !== kVal) return false;
         if (secVal && item.section_title !== secVal) return false;
         if (lVal && (item.languages || []).indexOf(lVal) === -1) return false;
-        if (dVal && fold(item.dateline || "").indexOf(dVal) === -1) return false;
+        if (dVal && fold((item.dateline || "") + " " + (item.place || "")).indexOf(dVal) === -1) return false;
         if (q && item.search_folded.indexOf(q) === -1) return false;
         return true;
       });
 
       clearChildren(tbody);
       if (countEl) {
-        countEl.textContent = "Showing " + filtered.length + " of " + letters.length + " letters";
+        var noun = bookGenre === "diary" ? "entries" : (bookGenre === "mixed" ? "items" : "letters");
+        countEl.textContent = "Showing " + filtered.length + " of " + letters.length + " " + noun;
       }
 
       filtered.forEach(function (item) {
@@ -414,9 +449,7 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
         var tdCorr = document.createElement("td");
         var link = document.createElement("a");
         link.setAttribute("href", item.slug + ".html");
-        link.textContent = (item.sender || item.recipient)
-          ? ((item.sender || "—") + " → " + (item.recipient || "—"))
-          : (item.header_label || ("Letter #" + item.sequence_index));
+        link.textContent = formatUnitLinkTitle(item);
         tdCorr.appendChild(link);
         tr.appendChild(tdCorr);
 
@@ -444,8 +477,13 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
       .then(function (res) { return res.json(); })
       .then(function (doc) {
         letters = doc.letters || [];
+        bookGenre = doc.genre || "epistolary";
         populateSelect(senderSel, uniqueSorted(letters.map(function (x) { return x.sender; })), "All Senders");
         populateSelect(recSel, uniqueSorted(letters.map(function (x) { return x.recipient; })), "All Recipients");
+        populateSelect(yearSel, uniqueSorted(letters.map(function (x) { return x.year; })), "All Years");
+        populateSelect(monthSel, uniqueSorted(letters.map(function (x) { return x.month; })), "All Months");
+        populateSelect(placeSel, uniqueSorted(letters.map(function (x) { return x.place; })), "All Places");
+        populateSelect(kindSel, uniqueSorted(letters.map(function (x) { return x.unit_kind || "letter"; })), "All Kinds");
         var allLangs = [];
         letters.forEach(function (x) {
           (x.languages || []).forEach(function (lg) { allLangs.push(lg); });
@@ -463,7 +501,7 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
     [qInput, dateInput].forEach(function (el) {
       if (el) el.addEventListener("input", renderRows);
     });
-    [senderSel, recSel, langSel, secSel].forEach(function (el) {
+    [senderSel, recSel, yearSel, monthSel, placeSel, kindSel, langSel, secSel].forEach(function (el) {
       if (el) el.addEventListener("change", renderRows);
     });
   }
@@ -474,41 +512,60 @@ LETTERS_CATALOG_JS = """/* Paper Lanterns v2 — Safe-DOM Interactive Correspond
 
 
 def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, has_book_web: bool, has_proofing: bool) -> str:
+    ui = get_genre_ui(ast.genre)
     web_link = render_optional_links(((has_book_web, '<a href="../web/index.html">Complete Book Edition</a>'),))
     proof_link = render_optional_links(((has_proofing, '<a href="../proofing/index.html">Proofing Studio</a>'),))
     lang_attrs = html_lang_dir_attrs(ast)
+    cat_title = "Correspondence Catalog" if ui.genre == "epistolary" else ui.catalog_label
+    brand_sub = "Individual Letters" if ui.genre == "epistolary" else ui.edition_label
+    count_noun = catalog_count_noun(ui.genre)
+    col_heading = "Sender → Recipient" if ui.show_correspondents else "Entry / Date"
+    corr_filters_html = (
+        '      <label>Sender\n        <select id="filter-sender"><option value="">All Senders</option></select>\n      </label>\n'
+        '      <label>Recipient\n        <select id="filter-recipient"><option value="">All Recipients</option></select>\n      </label>\n'
+        if ui.show_correspondents
+        else ""
+    )
+    kind_filter_html = (
+        '      <label>Kind\n        <select id="filter-kind"><option value="">All Kinds</option></select>\n      </label>\n'
+        if ui.genre == "mixed"
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html {lang_attrs}>
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="{html.escape(READER_STRICT_CSP, quote=True)}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Correspondence Catalog — {html.escape(ast.title)}</title>
+  <title>{html.escape(cat_title)} — {html.escape(ast.title)}</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead">
-    <span class="masthead-brand">{html.escape(ast.title)} · Individual Letters</span>
-    <nav class="masthead-nav" aria-label="Correspondence catalog navigation">
+    <span class="masthead-brand">{html.escape(ast.title)} · {html.escape(brand_sub)}</span>
+    <nav class="masthead-nav" aria-label="{html.escape(cat_title)} navigation">
       {web_link}
       {proof_link}
     </nav>
   </header>
   <main id="main-content" class="edition-container">
-    <h1>Interactive Correspondence Catalog</h1>
+    <h1>Interactive {html.escape(cat_title)}</h1>
     <p id="letters-count-summary" class="letters-count-summary">
-      {len(ast.letters)} letters indexed
+      {len(ast.letters)} {html.escape(count_noun)} indexed
     </p>
     <div class="catalog-filters" role="search">
       <label>Full-Text / Incipit Search
         <input type="search" id="filter-query" placeholder="Diacritic-insensitive (e.g. Rajput, depot)..." />
       </label>
-      <label>Sender
-        <select id="filter-sender"><option value="">All Senders</option></select>
+{corr_filters_html}{kind_filter_html}      <label>Year
+        <select id="filter-year"><option value="">All Years</option></select>
       </label>
-      <label>Recipient
-        <select id="filter-recipient"><option value="">All Recipients</option></select>
+      <label>Month
+        <select id="filter-month"><option value="">All Months</option></select>
+      </label>
+      <label>Place
+        <select id="filter-place"><option value="">All Places</option></select>
       </label>
       <label>Dateline / Date
         <input type="search" id="filter-date" placeholder="Year, place, or date..." />
@@ -524,7 +581,7 @@ def _render_letters_index_html(ast: CollectionAST, initial_rows_html: str, *, ha
       <thead>
         <tr>
           <th scope="col">#</th>
-          <th scope="col">Sender → Recipient</th>
+          <th scope="col">{html.escape(col_heading)}</th>
           <th scope="col">Dateline</th>
           <th scope="col">Scripts</th>
           <th scope="col">Incipit</th>
@@ -550,9 +607,10 @@ def render_letters_edition(
     has_proofing: bool = True,
     has_local_scans: bool | None = None,
 ) -> dict[str, Any]:
-    """Render Individual Online Letters Edition into `<edition_dir>/letters/`."""
+    """Render Individual Online Letters/Entries Edition into `<edition_dir>/<dir_name>/`."""
+    ui = get_genre_ui(ast.genre)
     ed_root = Path(edition_dir)
-    letters_dir = ed_root / "letters"
+    letters_dir = ed_root / ui.dir_name
     shutil.rmtree(letters_dir, ignore_errors=True)
     letters_dir.mkdir(parents=True, exist_ok=True)
     local_scans_flag = resolve_has_local_scans(ed_root, has_local_scans)
@@ -615,22 +673,25 @@ def render_letters_edition(
             if p
         )
         hdr_lbl = _letter_header_label(ltr)
-        corr_cell = (
-            f"{ltr.metadata.sender_display or '—'} → {ltr.metadata.recipient_display or '—'}"
-            if (ltr.metadata.sender_display or ltr.metadata.recipient_display)
-            else (hdr_lbl or f"Letter #{ltr.sequence_index}")
-        )
+        display_title = _letter_display_title(ltr)
+        yr, ym = extract_iso_year_month(ltr.metadata.date_iso)
         catalog_records.append(
             {
                 "letter_id": ltr.letter_id,
                 "slug": ltr.slug,
                 "sequence_index": ltr.sequence_index,
+                "unit_kind": ltr.unit_kind,
                 "section_id": ltr.section_id,
                 "section_title": sec_title,
+                "display_title": display_title,
                 "sender": ltr.metadata.sender_display,
                 "recipient": ltr.metadata.recipient_display,
                 "header_label": hdr_lbl,
                 "dateline": ltr.metadata.dateline_plain,
+                "date_iso": ltr.metadata.date_iso or "",
+                "year": yr,
+                "month": ym,
+                "place": ltr.metadata.place or "",
                 "languages": ltr.metadata.languages,
                 "incipit": ltr.metadata.incipit,
                 "start_page": ltr.start_page,
@@ -644,7 +705,7 @@ def render_letters_edition(
         static_rows.append(
             f"<tr><td>{ltr.sequence_index}</td>"
             f'<td><a href="{html.escape(ltr.slug, quote=True)}.html">'
-            f"{html.escape(corr_cell)}</a></td>"
+            f"{html.escape(display_title)}</a></td>"
             f'<td>{html.escape(ltr.metadata.dateline_plain or "—")}</td>'
             f'<td>{html.escape(", ".join(ltr.metadata.languages) or "—")}</td>'
             f"<td>{html.escape(clip_words(ltr.metadata.incipit, 90))}</td>"
@@ -653,7 +714,13 @@ def render_letters_edition(
 
     atomic_write_json(
         letters_dir / "index.json",
-        {"book_id": ast.book_id, "title": ast.title, "letter_count": len(catalog_records), "letters": catalog_records},
+        {
+            "book_id": ast.book_id,
+            "title": ast.title,
+            "genre": ast.genre,
+            "letter_count": len(catalog_records),
+            "letters": catalog_records,
+        },
     )
     atomic_write_text(
         letters_dir / "index.html",

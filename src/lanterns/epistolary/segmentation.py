@@ -612,14 +612,21 @@ def _has_trailing_ornament_after_editorial(blocks: list[BlockIR]) -> bool:
     )
 
 
+_NON_BRIDGE_PROSE_TYPES = frozenset({"body", "verse", "blockquote", "list_item", "table_row", "postscript"})
+
+
 def _attach_framing_side(
     prev_lu: LetterUnit | None,
     next_lu: LetterUnit | None,
     blocks: list[BlockIR],
 ) -> None:
-    if not any(b.type == "editorial" for b in blocks):
+    if not any(b.type == "editorial" for b in blocks) or any(b.type in _NON_BRIDGE_PROSE_TYPES for b in blocks):
         return
-    ed_ids = [b.block_id for b in blocks if b.type == "editorial" or (b.type == "heading" and b.heading_level != 1)]
+    ed_ids = [
+        b.block_id
+        for b in blocks
+        if b.type == "editorial" or (b.type == "heading" and (b.heading_level != 1 or prev_lu is not None))
+    ]
     if prev_lu is None and next_lu is not None:
         _append_framing_ids(next_lu, "preceding_editorial_block_ids", ed_ids)
     elif next_lu is None and prev_lu is not None:
@@ -641,7 +648,7 @@ def _attach_framing_side(
             _attach_framing_side(prev_lu, None, blocks[:orn_idx])
             _attach_framing_side(None, next_lu, blocks[orn_idx + 1 :])
         elif (
-            any(b.type == "heading" and b.heading_level != 1 for b in blocks)
+            (any(b.type == "heading" and b.heading_level != 1 for b in blocks) and blocks[0].heading_level != 1)
             or (blocks[-1].page_number == prev_lu.end_page and next_lu.start_page > prev_lu.end_page)
             or _has_trailing_ornament_after_editorial(blocks)
         ):

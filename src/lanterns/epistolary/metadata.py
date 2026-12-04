@@ -353,27 +353,33 @@ def extract_epistolary_metadata(
     return cast(EpistolaryMetadata, meta.model_copy(update=patch) if patch else meta)
 
 
+_SLUG_PREFIX_BY_KIND: dict[str, str] = {"diary_entry": "entry"}
+
+
 def build_letter_slug(
     sequence_index: int,
     metadata: EpistolaryMetadata,
     *,
     explicit_slug: str | None = None,
     used_slugs: set[str] | None = None,
+    unit_kind: str = "letter",
 ) -> str:
     """Build a deterministic, URL-safe, collision-free slug for a `LetterUnit`."""
     taken = used_slugs if used_slugs is not None else set()
-    sender_tok = (
-        _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(metadata.sender_display)).strip("-")[:24].rstrip("-")
-        if metadata.sender_display
+    prefix = _SLUG_PREFIX_BY_KIND.get(unit_kind, "letter")
+    raw_tok = {"diary_entry": metadata.date_iso or metadata.dateline_plain}.get(unit_kind, metadata.sender_display)
+    tok = (
+        _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(raw_tok)).strip("-")[:24].rstrip("-")
+        if raw_tok
         else ""
     )
-    auto_parts = [p for p in (f"letter-{sequence_index:04d}", sender_tok) if p]
+    auto_parts = [p for p in (f"{prefix}-{sequence_index:04d}", tok) if p]
     base_cand = (
         _SLUG_NON_ALNUM_RE.sub("-", fold_for_search(explicit_slug)).strip("-")
         if explicit_slug
         else "-".join(auto_parts)
     )
-    slug = base_cand or f"letter-{sequence_index:04d}"
+    slug = base_cand or f"{prefix}-{sequence_index:04d}"
     if slug not in taken:
         taken.add(slug)
         return slug

@@ -65,13 +65,24 @@ ProvenanceTier = Literal["blocked", "community", "machine_checked", "source_cert
 CorrespondentRole = Literal["person", "org"]
 TextDirection = Literal["ltr", "rtl"]
 ChildSpanKind = Literal["enclosure", "letter_excerpt", "verse_insert"]
-StructuralUnitKind = Literal["letter", "letter_excerpt", "narrative", "editorial_bridge", "document", "apparatus"]
+GenreKind = Literal["epistolary", "diary", "mixed"]
+PublishableUnitKind = Literal["letter", "diary_entry"]
+StructuralUnitKind = Literal[
+    "letter",
+    "diary_entry",
+    "letter_excerpt",
+    "narrative",
+    "editorial_bridge",
+    "document",
+    "apparatus",
+]
 
 BLOCK_TYPES: tuple[str, ...] = get_args(BlockType)
 BLOCK_ALIGNMENTS: tuple[str, ...] = get_args(BlockAlignment)
 EPISTOLARY_TRANSITIONS: tuple[str, ...] = get_args(EpistolaryTransition)
 STYLE_TAGS: tuple[str, ...] = get_args(StyleTag)
 FURNITURE_BLOCK_TYPES: frozenset[str] = frozenset({"running_header", "folio", "scanner_residue", "noise"})
+PUBLISHABLE_UNIT_KINDS: frozenset[str] = frozenset({"letter", "diary_entry"})
 
 
 class TableCell(BaseModel):
@@ -247,6 +258,7 @@ class LetterUnit(BaseModel):
     slug: str
     sequence_index: int
     section_id: str
+    unit_kind: PublishableUnitKind = "letter"
     start_page: int
     end_page: int
     start_folio: str | None = None
@@ -307,6 +319,7 @@ class CollectionAST(BaseModel):
     schema_version: str = "1.0.0"
     book_id: str
     collection: str = "world-correspondence"
+    genre: GenreKind = "epistolary"
     title: str
     subtitle: str = ""
     author_or_editor: str = ""

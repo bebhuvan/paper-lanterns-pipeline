@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from typing import Any
 
 from lanterns.core.display_text import is_valid_calendar_date_iso
+from lanterns.core.genre_ui import unit_noun
 from lanterns.core.models import (
     FURNITURE_BLOCK_TYPES,
     BlockIR,
@@ -629,7 +630,7 @@ def epistolary_boundary_anomalies(
                     block_id=first_bid,
                     letter_id=lu.letter_id,
                     message=(
-                        f"Letter {lu.letter_id} contains only opener/framing blocks "
+                        f"{unit_noun(lu.unit_kind)} {lu.letter_id} contains only opener/framing blocks "
                         f"({[b.type for b in lu.blocks]}) without substantive body prose."
                     ),
                     evidence={"block_types": [b.type for b in lu.blocks]},
@@ -1472,6 +1473,49 @@ def _check_wave1_block_and_unit_gates(ast: CollectionAST, confirmed: set[str]) -
     return findings
 
 
+def _check_duplicate_page_showthrough(
+    ast: CollectionAST,
+    confirmed: set[str],
+) -> list[ValidationFinding]:
+    """Flag offset-1 or offset-2 pages whose non-furniture body prose duplicates a prior page (e.g. tissue-guard show-through)."""
+    findings: list[ValidationFinding] = []
+    page_words: list[tuple[int, set[str], list[str]]] = []
+    for page in ast.pages:
+        non_furn = [b for b in page.blocks if b.type not in FURNITURE_BLOCK_TYPES]
+        words = set(
+            tok.casefold()
+            for blk in non_furn
+            for tok in _WORD_TOKEN_RE.findall(blk.plain_text or "")
+        )
+        page_words.append((page.page_number, words, [b.block_id for b in non_furn]))
+    for idx, (pnum, words, bids) in enumerate(page_words):
+        if len(words) < 25:
+            continue
+        for prev_idx in range(max(0, idx - 2), idx):
+            prev_pnum, prev_words, _ = page_words[prev_idx]
+            if pnum - prev_pnum > 2 or len(prev_words) < 25:
+                continue
+            union = len(words | prev_words)
+            jaccard = (len(words & prev_words) / union) if union else 0.0
+            if jaccard >= 0.60:
+                sev = "info" if (bids and all(bid in confirmed for bid in bids)) else "warning"
+                findings.append(
+                    ValidationFinding(
+                        code="duplicate_page_showthrough",
+                        severity=sev,
+                        page_number=pnum,
+                        block_id=bids[0] if bids else None,
+                        message=(
+                            f"Page {pnum} duplicates {jaccard:.0%} of body vocabulary from page {prev_pnum} "
+                            "(likely translucent tissue-guard show-through or double scan)."
+                        ),
+                        evidence={"source_page": prev_pnum, "jaccard": round(jaccard, 4)},
+                    )
+                )
+                break
+    return findings
+
+
 def run_ast_validators(
     ast: CollectionAST,
     *,
@@ -1507,6 +1551,7 @@ def run_ast_validators(
     findings.extend(_check_reading_order_and_columns(ast, human_confirmed))
     findings.extend(_check_undeclared_cyrillic_blocks(ast, human_confirmed, declared_scripts))
     findings.extend(_check_wave1_block_and_unit_gates(ast, human_confirmed))
+    findings.extend(_check_duplicate_page_showthrough(ast, human_confirmed))
     preserved = [f for f in (ast.findings or ()) if f.code in _COMPILER_PRESERVED_FINDING_CODES]
     findings.extend(preserved)
     seen_keys: set[tuple[Any, ...]] = set()

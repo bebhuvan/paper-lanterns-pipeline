@@ -25,6 +25,23 @@ _TAG_RE = re.compile(r"<(/?)(?:i|b|sc|fnref|sup|sub|unclear)>")
 _TAG_END, _TAG_START = "\0", "\1"
 _CLOSE_AFTER = frozenset(".,;:!?)]}…")
 _GLYPH = {("'", True): "’", ("'", False): "‘", ('"', True): "”", ('"', False): "“"}
+_ELISION_PREFIX_RE = re.compile(
+    r"(?:[Tt](?:is|was|were|will|would)|[Mm]id|[Nn]eath|[Tt]ween|[Mm]ong|[Gg]ainst|[Cc]ause|[Tt]|s|m|ll|ve|rt)"
+    r"(?=$|[\s\0\1.,;:!?)\]}…])"
+)
+_RE_ELISION_RE = re.compile(r"re(?=$|[\s\0\1.,;:!?)\]}…])")
+_RE_QUOTED_RE = re.compile(
+    r"re(?=$|[\s\0\1.,;:!?)\]}…])[^'\n]{0,24}\S['’](?=$|[\s\0\1.,;:!?)\]}…])"
+)
+
+
+def _is_elision_apostrophe(prev: str, tail: str) -> bool:
+    """Return True when leading ``'`` marks an elided enclitic/proclitic, not an opener."""
+    if prev.isalnum():
+        return False
+    if _ELISION_PREFIX_RE.match(tail):
+        return True
+    return bool(_RE_ELISION_RE.match(tail) and not _RE_QUOTED_RE.match(tail))
 
 
 def _ends_word(ch: str) -> bool:
@@ -57,12 +74,13 @@ def curl_straight_quotes(tagged_text: str) -> str:
             continue
         prev = marked[i - 1] if i else ""
         nxt = marked[i + 1] if i + 1 < len(marked) else ""
+        tail = marked[i + 1 :]
         if prev.isdigit() and not nxt.isalnum():
             out.append(ch)
-        elif ch == "'" and (nxt.isdigit() or (prev.isalnum() and nxt.isalnum())):
+        elif ch == "'" and (nxt.isdigit() or (prev.isalnum() and nxt.isalnum()) or _is_elision_apostrophe(prev, tail)):
             out.append("’")
         else:
-            out.append(_GLYPH[(ch, _closes(prev, nxt, marked[i + 1 :].lstrip(" ")[:1]))])
+            out.append(_GLYPH[(ch, _closes(prev, nxt, tail.lstrip(" ")[:1]))])
     restore = iter(tags)
     return re.sub(f"[{_TAG_END}{_TAG_START}]", lambda _: next(restore), "".join(out))
 
