@@ -56,13 +56,29 @@ GEMINI_TERMINAL_STATES = frozenset(
     }
 )
 
+QWEN_TERMINAL_STATES = frozenset({"completed", "failed", "expired", "cancelled"})
+
 
 def supports_batch_extraction(provider: Any) -> bool:
     """Return True when `provider` supports 50%-discounted batch submission (or mock test mode)."""
+    if hasattr(provider, "supports_batch"):
+        return bool(provider.supports_batch()[0])
     return (
         hasattr(provider, "submit_message_batch")
         or hasattr(provider, "submit_batch_job")
         or getattr(provider, "name", "") == "mock"
+    )
+
+
+def batch_unsupported_reason(provider: Any) -> str:
+    """Return a specific reason explaining why `provider` cannot run in `--batch` mode."""
+    if hasattr(provider, "supports_batch"):
+        ok, reason = provider.supports_batch()
+        if not ok and reason:
+            return reason
+    return (
+        f"Primary provider {getattr(provider, 'name', provider)!r} "
+        f"({getattr(provider, 'model', 'unknown')}) does not support `--batch`."
     )
 
 
@@ -97,6 +113,17 @@ def _submit_provider_chunk(
             display_name=f"lanterns-{chunk_id}",
         )
         return "gemini", job_name
+    if hasattr(provider, "submit_openai_batch") and hasattr(provider, "supports_batch"):
+        ok, reason = provider.supports_batch()
+        if not ok:
+            raise ValueError(reason)
+        items = [BatchItemRequest(key=cid, request=req) for cid, req in reqs_by_cid.items()]
+        batch_id = provider.submit_openai_batch(
+            items,
+            staging_dir / f"{chunk_id}.input.jsonl",
+            metadata={"ds_name": f"lanterns-{chunk_id}"},
+        )
+        return "qwen_cloud", batch_id
     if getattr(provider, "name", "") == "mock":
         return "mock", f"mockbatch-{chunk_id}"
     raise ValueError(f"Provider {getattr(provider, 'name', provider)!r} does not support `--batch` mode.")
@@ -207,6 +234,15 @@ def _check_chunk_finished(provider: Any, backend: str, job_id: str) -> tuple[boo
                 f"proc={counts.get('processing', 0)} err={counts.get('errored', 0)})"
             )
             return proc == "ended", summary
+        if backend == "qwen_cloud":
+            st = provider.retrieve_openai_batch(job_id)
+            status = str(st.get("status") or "")
+            counts = st.get("request_counts") or {}
+            summary = (
+                f"{status} (ok={counts.get('completed', 0)} "
+                f"fail={counts.get('failed', 0)} tot={counts.get('total', 0)})"
+            )
+            return status in QWEN_TERMINAL_STATES, summary
         st = provider.retrieve_batch_job(job_id)
         state = str(st.get("state") or "")
         return state in GEMINI_TERMINAL_STATES, state
@@ -226,6 +262,8 @@ def _collect_provider_chunk(
         return provider.collect_message_batch_results(job_id, reqs_by_cid)
     if backend == "gemini":
         return provider.collect_batch_job_results(job_id, reqs_by_cid)
+    if backend == "qwen_cloud":
+        return provider.collect_openai_batch_results(job_id, reqs_by_cid)
     out: dict[str, ProviderResult] = {}
     for cid, req in reqs_by_cid.items():
         res = provider.generate(req)
@@ -758,9 +796,7 @@ def execute_batch_candidate_pages(
     if not to_extract:
         return
     if not supports_batch_extraction(primary_provider):
-        raise ValueError(
-            f"Primary provider {getattr(primary_provider, 'name', primary_provider)!r} does not support `--batch`."
-        )
+        raise ValueError(batch_unsupported_reason(primary_provider))
 
     remaining = _resolve_scan_override_pages(
         to_extract, router, preflights, raw_wire_dir, pages_out_dir, page_map

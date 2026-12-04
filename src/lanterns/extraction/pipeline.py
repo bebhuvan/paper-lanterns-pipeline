@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import fcntl
 import json
+import sys
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -26,7 +27,11 @@ from lanterns.core.models import BlockIR, PageIR
 from lanterns.core.paths import RepoPaths
 from lanterns.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, parse_model_route
 from lanterns.extraction.quote_glyphs import harmonize_quote_glyphs
-from lanterns.extraction.batch_runner import execute_batch_candidate_pages
+from lanterns.extraction.batch_runner import (
+    batch_unsupported_reason,
+    execute_batch_candidate_pages,
+    supports_batch_extraction,
+)
 from lanterns.extraction.line_wraps import resolve_page_ir_line_wraps
 from lanterns.extraction.normalize import normalize_wire_to_page_ir, solve_monotonic_folios
 from lanterns.extraction.pdf_ingest import (
@@ -393,8 +398,17 @@ def _build_page_provider_request(
     }
     if "enable_batch_context_cache" in settings:
         req_settings["enable_batch_context_cache"] = bool(settings["enable_batch_context_cache"])
-    if settings.get("service_tier"):
-        req_settings["service_tier"] = settings["service_tier"]
+    for opt_key in (
+        "enable_thinking",
+        "reasoning_effort",
+        "vl_high_resolution_images",
+        "context_cache_ttl",
+        "image_detail",
+        "max_pixels",
+        "service_tier",
+    ):
+        if opt_key in settings and settings[opt_key] is not None:
+            req_settings[opt_key] = settings[opt_key]
     if settings.get("timeout_ms"):
         req_settings["timeout_ms"] = int(settings["timeout_ms"])
     if cache_name:
@@ -584,13 +598,24 @@ def _execute_extraction_locked(
 
     extract_prompt = load_prompt("extract_epistolary_v1", root=str(repo.root))
     dossier_hint = _format_observational_dossier_hint(observational_dossier)
+    batch_fallback_reason: str | None = None
+    use_batch = batch
+    if batch and not supports_batch_extraction(primary_provider):
+        batch_fallback_reason = batch_unsupported_reason(primary_provider)
+        print(
+            f"[extract] {batch_fallback_reason} Falling back to concurrent real-time sync.",
+            file=sys.stderr,
+            flush=True,
+        )
+        use_batch = False
+
     cache_name = _maybe_create_cache(
         primary_provider,
         settings,
         extract_prompt,
         len(to_extract),
         book.book_id,
-        is_batch=batch,
+        is_batch=use_batch,
         scanline_flag=scanline_flag,
     )
 
@@ -608,7 +633,7 @@ def _execute_extraction_locked(
 
     batch_has_pending_jobs = False
     try:
-        if batch:
+        if use_batch:
             spread_pages = [
                 p for p in to_extract if preflights[p].spread_gutter_x is not None
             ]
@@ -685,7 +710,7 @@ def _execute_extraction_locked(
                 page_map=page_map,
             )
     finally:
-        still_pending = batch and (
+        still_pending = use_batch and (
             batch_has_pending_jobs or _has_submitted_batch_jobs(run_root / "batch_jobs.json")
         )
         if isinstance(primary_provider, GeminiProvider) and cache_name and not still_pending:
@@ -724,6 +749,7 @@ def _execute_extraction_locked(
         ledger=ledger,
         started_iso=started_iso,
         duration_s=round(time.monotonic() - t0, 3),
+        batch_fallback_reason=batch_fallback_reason,
     )
 
 
@@ -1018,6 +1044,7 @@ def _persist_run_summary_and_ir(
     ledger: CostLedger,
     started_iso: str,
     duration_s: float,
+    batch_fallback_reason: str | None = None,
 ) -> dict[str, Any]:
     pdf_sha = book.source_pdf_sha256 or compute_pdf_sha256(pdf_path)
     serialized_pages = [p.model_dump(mode="json") for p in wrapped_pages]
@@ -1084,6 +1111,8 @@ def _persist_run_summary_and_ir(
         "total_spend_usd": total_spend,
         "run_dir": str(run_root),
     }
+    if batch_fallback_reason:
+        summary["batch_fallback_reason"] = batch_fallback_reason
     atomic_write_json(run_root / "run_summary.json", summary)
     return {
         "ok": failed_count == 0 and not ledger.cancelled_event.is_set(),

@@ -59,11 +59,20 @@ def ensure_priced_routes(routes: list[tuple[str, str | None] | str], *, root: st
         raise ValueError(f"Unpriced model route(s): {unique}. Register rates in config/pricing.json first.")
 
 
-def rates_effective_on(rates: dict[str, Any], on_date: date) -> dict[str, Any]:
+def rates_effective_on(
+    rates: dict[str, Any],
+    on_date: date,
+    *,
+    region: str | None = None,
+) -> dict[str, Any]:
+    resolved = dict(rates)
+    if region:
+        regional = (rates.get("regional_rates") or {}).get(region)
+        if isinstance(regional, dict):
+            resolved.update(regional)
     scheduled = rates.get("scheduled_rates")
     if not scheduled:
-        return rates
-    resolved = dict(rates)
+        return resolved
     for entry in sorted(scheduled, key=lambda item: str(item.get("effective_from", ""))):
         effective_from = entry.get("effective_from")
         if not effective_from or date.fromisoformat(str(effective_from)) > on_date:
@@ -81,8 +90,10 @@ def estimate_cost_usd(
     *,
     cached_input_tokens: int = 0,
     cache_write_input_tokens: int = 0,
+    cache_write_1h_tokens: int = 0,
     is_batch: bool = False,
     service_tier: str | None = None,
+    region: str | None = None,
     explicit_cost: float | None = None,
     on_date: date | None = None,
     root: str | None = None,
@@ -92,23 +103,27 @@ def estimate_cost_usd(
     rates = lookup_rates(load_pricing(root), provider, model)
     if rates is None:
         raise ValueError(f"Cannot estimate cost for unpriced model {provider}/{model}")
-    rates = rates_effective_on(rates, on_date or date.today())
+    rates = rates_effective_on(rates, on_date or date.today(), region=region)
     cached = min(max(int(cached_input_tokens), 0), max(int(input_tokens), 0))
     written = min(max(int(cache_write_input_tokens), 0), max(int(input_tokens) - cached, 0))
+    write_1h = min(max(int(cache_write_1h_tokens), 0), written)
+    write_5m = written - write_1h
     uncached = max(int(input_tokens) - cached - written, 0)
     is_discounted = is_batch or (str(service_tier or "").strip().lower() == "flex")
     batch_mult = float(rates.get("batch_discount_multiplier", 1.0)) if is_discounted else 1.0
 
     in_rate = float(rates.get("input_per_million", 0.0))
     cache_rate = float(rates.get("cached_input_per_million", in_rate))
-    write_rate = float(rates.get("cache_write_per_million", in_rate))
+    write_5m_rate = float(rates.get("cache_write_per_million", in_rate))
+    write_1h_rate = float(rates.get("cache_write_1h_per_million", write_5m_rate))
     out_rate = float(rates.get("output_per_million", 0.0))
     thought_rate = float(rates.get("thoughts_per_million", out_rate))
 
     total_micro = (
         uncached * in_rate * batch_mult
         + cached * cache_rate * batch_mult
-        + written * write_rate * batch_mult
+        + write_5m * write_5m_rate * batch_mult
+        + write_1h * write_1h_rate * batch_mult
         + int(output_tokens) * out_rate * batch_mult
         + int(thoughts_tokens) * thought_rate * batch_mult
     )

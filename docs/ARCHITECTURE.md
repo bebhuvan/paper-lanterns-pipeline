@@ -54,6 +54,18 @@ flowchart TD
 - **`renderers/`**: Pure structural projection (`<= 12` modules, `<= 110`/module with `html_utils.py <= 145` and `render_markdown_tei.py <= 115`, zero `innerHTML`, zero inline `style=`, `style-src 'self'`) into Web HTML, Standalone Letters, EPUB 3.3 (`cover.png`/`cover.xhtml`/`titlepage.xhtml`/`colophon.xhtml`, `landmarks`, nested TOC, `CC BY 4.0`, TTS-safe pagebreaks, dark-mode-safe `EDITORIAL_EPUB_CSS`), Hugo runs, Scholarly Markdown, TEI P5 XML (`<front>`/`<body>`/`<back>`, `<encodingDesc>`, `CC BY 4.0`), and Proofing Studio.
 - **`ops/`**: Repository health & anti-sprawl gate (`doctor.py`) and workspace GC / ledger reporting (`catalog_status.py`, `<= 100` AST branches).
 
+### Model Routing & Tier Selection (`config/profiles.json`, `LAB_NOTEBOOK.md §11, §16, §19`)
+
+| Stage / Book Archetype | Primary Route | Typical Cost (`350p` book) | Constraints & Verified Guardrails |
+| :--- | :--- | :---: | :--- |
+| **Pass 1 — Pre-1800, Long-s (`ſ`), Polyglot, Indic/Arabic/Greek, Heavy Tables, Degraded Scans** | `gemini/gemini-4-hydrogen` Batch (`MEDIA_RESOLUTION_ULTRA_HIGH`, `thinking_level="low"`) | `~$4.35`–`$5.30` (Batch) | Best all-era diplomatic-char recall (`99.6%`) and structural fidelity (`1.000` block-type acc); cross-family fallback `claude-sonnet-5-5`. |
+| **Pass 1 — General 19th–20th c. Archival Correspondence & Diaries (Dense Apparatus / Mixed Scripts)** | `anthropic/claude-sonnet-5-5` Batch (lossless WebP, `4,784` vt) | `~$4.20`–`$5.35` (Batch) | Parity with Hydrogen on post-1800 shelf (`LAB_NOTEBOOK §16`); Tier-2 `[L01]` scanline rescue on HTTP 400 content-filtered pages. |
+| **Pass 1 — Clean Post-1820 Modern English Letters & Diaries (Cost-Optimized Real-Time)** | `qwen_cloud/qwen4-max` (`enable_thinking=False`, `vl_high_resolution_images=True`, `ephemeral` prefix cache, SG `ap-southeast-1`) | **`~$2.58`** (RT) | `0` confirmed word errors across `14,268` words in 12 modern English diary/letter books (`LAB_NOTEBOOK §19`); preserves puns, dialect, and printer typos. Watch running-header year/date promotion (same quirk as Hydrogen). |
+| **Pass 1 — Ultra-Cheap Bulk Clean 1890–1940 Modern English (Gated Experimental Only)** | `qwen_cloud/qwen3.8-flash` (`enable_thinking=False`, `vl_high_resolution_images=True`, SG `ap-southeast-1`) | **`~$0.33`** (RT) | `19/24` zero-diff letter pages, `0` dropped words, **but** requires deterministic post-check for raw `<span` HTML leaks and `s->f`/missing-space anomalies (route flagged pages to `qwen4-max` or Hydrogen). Never use blind on 1860s/worn serif print. |
+| **Pass 2A / 2B — Whole-Book Structure & Unit Boundaries** | `gemini/gemini-3.8-flash` | `~$0.08`–`$0.30` | Pointer-only section/unit plans; absorbs Pass-1 `letter_header`/`epistolary_transition` variance downstream. |
+| **Pass 2C / Seam Verifier — Visual Boundary & Paragraph-Seam Adjudication** | `gemini/gemini-decision-1` (`v1beta`, esc `< 0.85` to `gemini-4-hydrogen`) / rail-aligned `3.8-flash -> 4-hydrogen` | `~$0.02`–`$0.10` | `100%` Pass-2C boundary accuracy; `96.7%` F1 on cross-page paragraph seams (`LAB_NOTEBOOK §9`). |
+| **Disqualified Pass-1 Routes** | `qwen4-35b-a3b`, `qwen3.7-plus`, `qwen3.7-flash`, `qwen3.7-max` (text-only), `claude-haiku-5-5`, `gemini-3.5-flash-lite` | — | `qwen4-35b-a3b` hallucinates medial `ſ` onto 1907–1927 print (worse with thinking ON) and modernizes spellings (`Leipsic -> Leipzig`); `qwen3.7-flash` fails JSON on `10/32` pages; `claude-haiku-5-5` collapses long-s & tables. |
+
 ---
 
 ## 2. Five-Plane Storage Contract

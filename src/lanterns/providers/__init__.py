@@ -31,7 +31,13 @@ from lanterns.providers.gemini_cli_harness import (
     scan_check_path,
     scan_override_path,
 )
-from lanterns.providers.openai_compat import OpenAICompatProvider
+from lanterns.providers.openai_compat import (
+    QWEN_CLOUD_REGIONS,
+    OpenAICompatProvider,
+    is_qwen4_model,
+    qwen_cloud_supports_batch,
+    resolve_qwen_cloud_endpoint,
+)
 from lanterns.providers.router import (
     SCANLINE_PREFIX_SUFFIX,
     FallbackRouter,
@@ -58,6 +64,7 @@ __all__ = [
     "ProviderRequest",
     "ProviderResult",
     "ProviderSuccess",
+    "QWEN_CLOUD_REGIONS",
     "RouterAttempt",
     "RouterOutcome",
     "SCANLINE_PREFIX_SUFFIX",
@@ -71,10 +78,13 @@ __all__ = [
     "gemini_resolve_thinking_level",
     "gemini_supports_explicit_cache",
     "gemini_uses_default_sampling",
+    "is_qwen4_model",
     "load_native_scan_check",
     "make_failed_closed_page_ir",
     "merge_two_band_wires",
     "normalize_media_resolution",
+    "qwen_cloud_supports_batch",
+    "resolve_qwen_cloud_endpoint",
     "save_native_scan_check",
     "scan_check_path",
     "scan_override_path",

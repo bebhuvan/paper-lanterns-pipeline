@@ -340,7 +340,7 @@ class TestProvidersNormalizationAndFallback:
         q4 = OpenAICompatProvider(provider_name="qwen_cloud", model="qwen4-max", api_key="test-key")
         q4_body = q4._build_payload(req, include_response_format=True)
         assert q4_body["reasoning_effort"] == "low"
-        assert "vl_high_resolution_images" not in q4_body
+        assert q4_body["vl_high_resolution_images"] is True
         assert q4_body["messages"][0]["content"][1]["image_url"]["detail"] == "high"
 
         # Verify binder signature 'B' is stripped in _propagate_page_folios
