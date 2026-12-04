@@ -1,0 +1,20 @@
+[book]
+book_id = "clara-schumann-letters-vol1-1913"
+title = "Clara Schumann: An Artist's Life, Based on Material Found in Diaries and Letters, Vol. I"
+author_or_editor = "Berthold Litzmann; Grace E. Hadow (tr.)"
+authors = ["Berthold Litzmann; Grace E. Hadow (tr.)"]
+publication_year = 1913
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+
+[source]
+archive_id = "claraschumannart01litz"
+source_pdf = "sources/claraschumannart01litz/claraschumannart01litz.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

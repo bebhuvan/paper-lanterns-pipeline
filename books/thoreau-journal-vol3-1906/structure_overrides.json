@@ -1,0 +1,49 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "thoreau-journal-vol3-1906",
+  "notes": "Wave 2 audit: unify Jan. 5, 1852 split (pp. 205-206) and rejoin plate-severed Jan. 31, 1852 continuation (p. 295).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 205,
+        "block_id": "p0205-b0006",
+        "bbox_y0": 905,
+        "anchor_text_prefix": "Jan. 5. To-day the trees are white with ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "Jan. 5.",
+      "date_iso": "1852-01-05"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0006",
+      "bbox_y0": 601,
+      "anchor_text_prefix": "It was a dark day, the heavens shut out ",
+      "source": "human"
+    },
+    {
+      "page_number": 291,
+      "block_id": "p0291-b0001",
+      "bbox_y0": 168,
+      "anchor_text_prefix": "",
+      "source": "human"
+    },
+    {
+      "page_number": 293,
+      "block_id": "p0293-b0001",
+      "bbox_y0": 159,
+      "anchor_text_prefix": "",
+      "source": "human"
+    },
+    {
+      "page_number": 295,
+      "block_id": "p0295-b0002",
+      "bbox_y0": 140,
+      "anchor_text_prefix": "the sombre light it makes. The young oak",
+      "source": "human"
+    }
+  ]
+}

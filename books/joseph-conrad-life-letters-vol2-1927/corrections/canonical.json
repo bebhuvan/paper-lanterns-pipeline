@@ -1,0 +1,225 @@
+{
+  "version": "correction-v2",
+  "book_id": "joseph-conrad-life-letters-vol2-1927",
+  "created_at": "2026-12-01T01:42:53.677585+00:00",
+  "corrections": [
+    {
+      "correction_id": "conrad2-p0213-b0003-struggling",
+      "page_number": 213,
+      "block_id": "p0213-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "perfect as his form, we wouldn't get one per cent. of the crowd struggling next door to catch sight of the double-headed Nightingale or of some weak-kneed giant grinning through a collar.<fnref>1</fnref>",
+      "source": "machine",
+      "note": "Pixel-verified on page_0213.png: end-of-line hyphenation 'strug- / gling' was misjoined as 'strugling'."
+    },
+    {
+      "correction_id": "conrad2-p0213-b0016-fn3",
+      "page_number": 213,
+      "block_id": "p0213-b0016",
+      "op": "set_note_label",
+      "replacement_note_label": "3",
+      "source": "machine",
+      "note": "Link p. 193 third footnote (compositor misprinted superscript '1' below notes 1 and 2) to inline callout <fnref>3</fnref> on p0213-b0009."
+    },
+    {
+      "correction_id": "conrad2-p0395-complete-index",
+      "page_number": 395,
+      "block_id": "p0395-b0015",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0395-b0015",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "Naturalization as British subject urged upon Conrad by his uncle, I, 54, 56, 74, 75; finally effected, 87; released from allegiance by Russia, 117."
+        },
+        {
+          "block_id": "p0395-b0016",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "National Committee Polish Government Loan, Washington, D. C. <i>Cablegram to:</i> appeals for Poland, II, 239."
+        },
+        {
+          "block_id": "p0395-b0017",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "National Service Appeal, comments on, in letter to J. B. Pinker, II, 185."
+        },
+        {
+          "block_id": "p0395-b0018",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "Neel, Philippe, translates “Gaspar Ruiz,” II, 299 <i>note.</i>"
+        },
+        {
+          "block_id": "p0395-b0019",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "<i>New Republic</i> (U.S.A.), publishes Conrad's letter denying he is a Jew, II, 136 <i>note.</i>"
+        },
+        {
+          "block_id": "p0395-b0020",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "<i>New Review</i>, Conrad anxious for publishing arrangement with, I, 197, 201."
+        },
+        {
+          "block_id": "p0395-b0021",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "<i>New York Herald</i>, publishes <i>Chance</i>, II, 6; comments on offer, in letter to John Galsworthy, 118; comments on contract, in letter to Hugh Clifford, 131."
+        },
+        {
+          "block_id": "p0395-b0022",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "<i>New York Tribune</i>, publishes letter to John Quinn, II, 237 <i>note.</i>"
+        },
+        {
+          "block_id": "p0395-b0023",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "Niven, John C., second engineer on the <i>Vidar</i>, I, 98; letter to, thirty years later, 99."
+        },
+        {
+          "block_id": "p0395-b0024",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "Noble, Edward. <i>Letters to:</i> encouragement and advice to another struggling writer, I, 175, 182, 184."
+        },
+        {
+          "block_id": "p0395-b0025",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "tagged_text": "Northcliffe, Lord, describes his visit, in letter to Richard Curle, II, 173."
+        },
+        {
+          "block_id": "p0395-b0026",
+          "type": "index_entry",
+          "alignment": "two_column_left",
+          "continues_to_next": true,
+          "tagged_text": "<i>Nostromo</i>, origin of the character, Nostromo, 37; origin of the silver bullion episode, I, 38; writing of the novel, 169; has written only the title, in letter to John Galsworthy, 308; worried about, in letter to H. G. Wells, 310; comments on, in letter to R. B. Cunninghame Graham, 315, 337; to J. B. Pinker, 315; to John Galsworthy, 317; comments on finishing, in letter to John Galsworthy, 332; and to Edward Garnett, 325; and to William Rothenstein, 336; serialized in <i>T.P.'s Weekly</i>, 337 <i>note;</i> comments on Arnold Bennett's praise, in letter to him, II, 142."
+        },
+        {
+          "block_id": "p0395-b0027",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Notes on Life and Letters</i>, comments on publication, in letter to J. M. Dent, II, 230."
+        },
+        {
+          "block_id": "p0395-b0028",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "“Note on the Polish Problem,” comments on, in letter to Richard Curle, II, 173; to Christopher Sandeman, 174."
+        },
+        {
+          "block_id": "p0395-b0029",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Nouvelle Revue Française</i>, publishes translation of complete works, II, 68 <i>note.</i>"
+        },
+        {
+          "block_id": "p0395-b0030",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "“One Day More,” its success encourages Conrad to dramatize his stories, II, 2; comments on its authorship in letter to Sidney Colvin, 17; dramatization of “To-morrow,” 17 <i>note;</i> comments on production, in letter to John Galsworthy, 20; comments on, in letter to Norman Douglas, 22; to H. G. Wells, 26."
+        },
+        {
+          "block_id": "p0395-b0031",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Otago</i>, the barque, Conrad's first command, I, 102 ff."
+        },
+        {
+          "block_id": "p0395-b0032",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Outcast</i>, comments on sale of MS., in letter to John Galsworthy, II, 133."
+        },
+        {
+          "block_id": "p0395-b0033",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Oxford and Cambridge Review</i>, publishes “Prince Roman,” II, 181 <i>note.</i>"
+        },
+        {
+          "block_id": "p0395-b0034",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Page, Walter H., comments on, in letter to J. B. Pinker, II, 144."
+        },
+        {
+          "block_id": "p0395-b0035",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Palestine</i>, voyage on as second mate, I, 61; burned at sea, 70."
+        },
+        {
+          "block_id": "p0395-b0036",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Panama, comments on American intervention, in letter to R. B. Cunninghame Graham, I, 324."
+        },
+        {
+          "block_id": "p0395-b0037",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Patterson, Captain, the Captain Giles of <i>The Shadow Line</i>, I, 102, 103."
+        },
+        {
+          "block_id": "p0395-b0038",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Penfield, Frederick C., helps Conrad family to return to England in 1914, II, 7; <i>The Rescue</i> dedicated to, 241 <i>note.</i>"
+        },
+        {
+          "block_id": "p0395-b0039",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Pension, obtained through Edmund Gosse and William Rothenstein, II, 2; appreciation of, in letters to Edmund Gosse, 14, 15; comments on, in letter to E. L. Sanderson, 130."
+        },
+        {
+          "block_id": "p0395-b0040",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Peter's Mother</i>, comments on, in letter to Hugh Clifford, II, 123."
+        },
+        {
+          "block_id": "p0395-b0041",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "<i>Petersburg Tales</i>, comments on, in letter to Edward Garnett, I, 298."
+        },
+        {
+          "block_id": "p0395-b0042",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Peyrol, origin of the character, I, 37."
+        },
+        {
+          "block_id": "p0395-b0043",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Phillips, Captain A. W., <i>Letter to:</i> on crossing the Atlantic, II, 333."
+        },
+        {
+          "block_id": "p0395-b0044",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "tagged_text": "Pinker, Eric, <i>Letters to:</i> on Corsica, II, 254; on “The Secret Agent,” 272; on possible plays in <i>The Arrow of Gold</i> and <i>Under Western Eyes</i>, 276; on Walter Tittle's approaching visit, 280; on Ibañez's French, 298; on plans preceding American visit, 302; on <i>The Rover</i>, and <i>Suspense</i>, 337; on proposed preface, 347; on <i>The Nature of a Crime</i>, 345, 347.\n<i>Telegram to:</i> on his father's death, II, 265.",
+          "line_breaks_preserved": true
+        },
+        {
+          "block_id": "p0395-b0045",
+          "type": "index_entry",
+          "alignment": "two_column_right",
+          "continues_to_next": true,
+          "line_breaks_preserved": true,
+          "tagged_text": "Pinker, J. B., comments on, in letter to Edmund Gosse, I, 331; suggests revision of <i>The Rescue</i>, II, 165; comments on, in letter to F. N. Doubleday, 266.\n<i>Letters to:</i> on his method of writing, I, 278; on <i>Nostromo</i>, 315; on <i>The Secret Agent</i>, II, 12, 54; on “Autocracy and War” and <i>Suspense</i>, 12; sends text of <i>Mirror of the Sea</i>, 30; on “The Duel” and the idea of <i>Suspense</i>, 41; on composition of <i>Chance</i>, 42; on proposed cure of Borys's lung trouble, 45; on corrections in <i>The Secret Agent</i>, 48; on American publication of “The Duel,” 56; on <i>Some Reminiscences</i>, 87; on his works in the Tauchnitz collection, 61; on his visitor from the Malay Seas, 102; on Ambassador Page, 144; pleased with <i>Chance</i>, 145; caught by mobilization, 159, 160, 162; on dramatization of <i>Victory</i>, 172; on <i>The Rescue</i>, 172, 212; on forthcoming cruise in the <i>Ready</i>, 175; on"
+        }
+      ],
+      "source": "machine",
+      "note": "Restore all 30 remaining left- and right-column Index entries on p. 371 (page_0395.png) truncated after 'Naturalization'."
+    }
+  ]
+}

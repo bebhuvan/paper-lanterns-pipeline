@@ -1,0 +1,142 @@
+{
+  "version": "correction-v2",
+  "book_id": "thoreau-journal-vol1-1906",
+  "run_id": "canonical-20261203-wave2",
+  "reviewer": "wave2-pixel-audit",
+  "generated_by": null,
+  "created_at": "2026-12-03T13:03:39.523251+00:00",
+  "corrections": [
+    {
+      "correction_id": "v1-p0086-text",
+      "page_number": 86,
+      "block_id": "p0086-b0001",
+      "anchor_text": "Frost Crystals",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank plate verso; mirrored show-through of Frost Crystals.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0086-drop",
+      "page_number": 86,
+      "block_id": "p0086-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank plate verso; mirrored show-through of Frost Crystals.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0097-greek",
+      "page_number": 97,
+      "block_id": "p0097-b0005",
+      "anchor_text": "Then Agamemnon darkly lowers on Calchas, prophet of evil, — ὄσσε δέ οἱ πυρὶ λαμπ",
+      "op": "set_text",
+      "replacement_tagged_text": "Then Agamemnon darkly lowers on Calchas, prophet of evil, — ὄσσε δέ οἱ πυρὶ λαμπετόωντε ἐΐκτην, — such a fire-eyed Agamemnon as you may see at town meetings and elections, as well here as in Troy neighborhood.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Preserve 1906 printer ink λαμπετόωντε.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0152-text",
+      "page_number": 152,
+      "block_id": "p0152-b0001",
+      "anchor_text": "View from Annursnuck Hill",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank plate verso; mirrored show-through of View from Annursnuck Hill.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0152-drop",
+      "page_number": 152,
+      "block_id": "p0152-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank plate verso; mirrored show-through of View from Annursnuck Hill.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0164-b8",
+      "page_number": 164,
+      "block_id": "p0164-b0008",
+      "anchor_text": "Βούλουμα μὲν τὸ δῖον, Ἡφαίστου δὲ χεῖρ.",
+      "op": "set_text",
+      "replacement_tagged_text": "Βούλουμα μὲν τὸ δῖον, Ἡφαίστου δὲ χείρ.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Scan prints acute accent χείρ.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0164-b11",
+      "page_number": 164,
+      "block_id": "p0164-b0011",
+      "anchor_text": "Παίσας δὲ τῷδε πρὸς κακῷ, μαθήσεται,\nὍσον τό, τ' ἄρχειν καὶ τὸ δουλούειν δίχα.",
+      "op": "set_text",
+      "replacement_tagged_text": "Πταίσας δὲ τῷδε πρὸς κακῷ, μαθήσεται,\nὍσον τό, τ' ἄρχειν καὶ τὸ δουλούειν δίχα.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Scan prints Πταίσας (dropped τ).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0216-fn",
+      "page_number": 216,
+      "block_id": "p0216-b0008",
+      "anchor_text": "[Week, pp. 319, 320; Riv. 395, 396.] 2 [Week, p. 45; Riv. 56, 57.]",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0216-b0008-s1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "[<i>Week,</i> pp. 319, 320; Riv. 395, 396.]"
+        },
+        {
+          "block_id": "p0216-b0008-s2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "[<i>Week,</i> p. 45; Riv. 56, 57.]"
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Split merged side-by-side footnotes 1 and 2.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v1-p0337-fn",
+      "page_number": 337,
+      "block_id": "p0337-b0006",
+      "anchor_text": "[Week, p. 140 ; Riv. 174, 175.]    [See pp. 124 and 174.]",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0337-b0006-s1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "[<i>Week,</i> p. 140 ; Riv. 174, 175.]"
+        },
+        {
+          "block_id": "p0337-b0006-s2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "[See pp. 124 and 174.]"
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Split merged side-by-side footnotes 1 and 2 (printer omitted superscript 2).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    }
+  ]
+}

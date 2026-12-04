@@ -1,0 +1,54 @@
+[edition]
+publisher = "Houghton, Mifflin and Company (The Riverside Press, Cambridge)"
+
+[default_sender]
+name = "Henry David Thoreau"
+source = "Title page (PDF leaf 13): 'The Writings of Henry David Thoreau: Journal, Edited by Bradford Torrey, I, 1837–1846' (Boston and New York: Houghton, Mifflin and Company, 1906)."
+
+[about]
+paragraphs = [
+  "This diplomatic digital edition transcribes Volume I of Bradford Torrey's 1906 edition of Henry David Thoreau's Journal (Volume VII of the twenty-volume Manuscript Edition of The Writings of Henry David Thoreau, Copy No. 470, Boston Public Library). Covering October 1837 through 1846 (with undated and range-dated notebooks spanning 1837–1847 in Chapters VIII–IX), it traces Thoreau's first decade of daily journal-keeping from his post-Harvard autumn in Concord through his Walden Pond residence.",
+  "As documented in the Publishers' Note (pp. v–vi) and Editor's Preface (pp. vii–ix), the Journal manuscripts passed from Sophia Thoreau (d. 1876) to H. G. O. Blake—who published four seasonal anthologies (1881–1892)—and then to E. H. Russell of Worcester before Houghton, Mifflin and Company commissioned Bradford Torrey and his associate Francis H. Allen to bring out the first practically complete chronological edition. Torrey notes that the earlier manuscript volumes represent Thoreau's own selections from destroyed originals, that editorial footnotes appear in square brackets while unbracketed footnotes preserve Thoreau's later manuscript corrections, and that cross-references cite Thoreau's published books alongside Channing and Sanborn.",
+  "Every printed spelling, historical diæresis (coöperation), Greek or German quotation, poetic line break, and editorial bracketed footnote from the 1906 Riverside Press witness is preserved verbatim without silent modernization."
+]
+
+[[life_periods]]
+label = "Early Concord Journals (Chs. I–VI)"
+start = "1837-10-01"
+end = "1842-12-31"
+source = "Contents (pp. xi–xiv, PDF leaves 21–24): Chapters I–VI, 1837–1842 (Æt. 20–25)."
+
+[[life_periods]]
+label = "Walden Pond Years & Notebooks (Chs. VII–IX)"
+start = "1845-07-01"
+end = "1847-12-31"
+source = "Contents (pp. xiv–xv, PDF leaves 24–25): Chapters VII–IX, 1845–1847 and 1837–1847 (Æt. 20–30)."
+
+[[people]]
+name = "Henry David Thoreau"
+dates = "1817–1862"
+bio = "American naturalist, essayist, poet, and philosopher of Concord, Massachusetts, who kept his Journal from October 1837 until late 1861."
+wikipedia = "https://en.wikipedia.org/wiki/Henry_David_Thoreau"
+wikisource = "https://en.wikisource.org/wiki/Author:Henry_David_Thoreau"
+
+[[people]]
+name = "Bradford Torrey"
+dates = "1843–1912"
+bio = "American ornithologist and essayist who edited the fourteen-volume 1906 Riverside Press edition of Thoreau's Journal and wrote its Introduction (pp. xix–li)."
+wikipedia = "https://en.wikipedia.org/wiki/Bradford_Torrey"
+
+[[people]]
+name = "Francis H. Allen"
+dates = "1866–1953"
+bio = "Houghton Mifflin editor and associate to Bradford Torrey who oversaw and verified the copying of Thoreau's Journal manuscripts (Editor's Preface, p. ix)."
+wikipedia = "https://en.wikipedia.org/wiki/Francis_Henry_Allen"
+
+[[people]]
+name = "H. G. O. Blake"
+dates = "1816–1898"
+bio = "Harrison Gray Otis Blake, Thoreau's friend and literary executor who inherited the Journal manuscripts from Sophia Thoreau in 1876 and edited four seasonal volumes."
+wikipedia = "https://en.wikipedia.org/wiki/Harrison_Gray_Otis_Blake"
+
+[[links]]
+label = "Source Scan on Internet Archive (Boston Public Library, Copy No. 470)"
+url = "https://archive.org/details/writingsofhenryd07thor"

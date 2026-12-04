@@ -1,0 +1,107 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "emerson-furness-lifelong-friendship-1910",
+  "updated_at": "2026-12-01T01:42:54.242791+00:00",
+  "pages": {
+    "76": {
+      "page_number": 76,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:54.221476+00:00",
+      "source_page_sha256": "dd010f4ad505e443a8c529672bdc52f61da91b683d2740f21517bddeab12fbc1",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0076",
+        "reread_block_ids": [
+          "p0076-b0001"
+        ],
+        "confirmed_block_ids": [
+          "p0076-b0001"
+        ]
+      },
+      "notes": null
+    },
+    "171": {
+      "page_number": 171,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:54.227801+00:00",
+      "source_page_sha256": "4e9e833ee360d7bfd6645a940e40212c92e33bf9f7ef8d0d1aedf95f46ca9512",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0171",
+        "reread_block_ids": [
+          "p0171-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0171-b0006"
+        ]
+      },
+      "notes": null
+    },
+    "180": {
+      "page_number": 180,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:54.235341+00:00",
+      "source_page_sha256": "4a8ff9863a43250254271b06eb8fb22685d0182f45cddd693eb3b91eb6f9c3cf",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0180",
+        "reread_block_ids": [
+          "p0180-b0001"
+        ],
+        "confirmed_block_ids": [
+          "p0180-b0001"
+        ]
+      },
+      "notes": null
+    },
+    "197": {
+      "page_number": 197,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:54.242757+00:00",
+      "source_page_sha256": "ba59079adcf8dec4bafd7ed63be6789b8d44505dc912c1b405ec655da6eb6ff8",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0197",
+        "reread_block_ids": [
+          "p0197-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0197-b0005"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

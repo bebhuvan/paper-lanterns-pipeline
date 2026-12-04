@@ -1,0 +1,22 @@
+[book]
+book_id = "thoreau-journal-vol2-1906"
+title = "The Writings of Henry David Thoreau: Journal, Vol. II (1850–September 15, 1851)"
+author_or_editor = "Henry David Thoreau"
+authors = ["Henry David Thoreau"]
+publication_year = 1906
+subtitle = ""
+imprint = ""
+collection = "historical-diaries"
+genre = "diary"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-20261203-wave2"
+
+[source]
+archive_id = "writingsofhenryd08thor"
+source_pdf = "sources/writingsofhenryd08thor/writingsofhenryd08thor.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

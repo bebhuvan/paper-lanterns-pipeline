@@ -1,0 +1,112 @@
+{
+  "version": "correction-v2",
+  "book_id": "emerson-furness-lifelong-friendship-1910",
+  "created_at": "2026-12-01T01:42:54.182594+00:00",
+  "corrections": [
+    {
+      "correction_id": "emerson-p0028-b0001-residue",
+      "page_number": 28,
+      "block_id": "p0028-b0001",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Blank verso leaf (page_0028.png) showing faint reversed show-through from half-title."
+    },
+    {
+      "correction_id": "emerson-p0076-b0001-header-xx",
+      "page_number": 76,
+      "block_id": "p0076-b0001",
+      "op": "set_type",
+      "replacement_type": "letter_header",
+      "replacement_transition": "starts_new_letter",
+      "source": "machine",
+      "note": "Pixel-verified centered Roman numeral 'XX' letter header on page_0076.png (misclassified as folio)."
+    },
+    {
+      "correction_id": "emerson-p0076-b0002-notrans",
+      "page_number": 76,
+      "block_id": "p0076-b0002",
+      "op": "set_transition",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "Letter XX now starts cleanly on p0076-b0001."
+    },
+    {
+      "correction_id": "emerson-p0171-b0002-fnref1",
+      "page_number": 171,
+      "block_id": "p0171-b0002",
+      "op": "set_text",
+      "replacement_tagged_text": "Concord, 16 Nov<sup>r</sup><fnref>1</fnref>",
+      "source": "machine",
+      "note": "Pixel-verified superscript callout '1' after 'Nov^r' on page_0171.png (misread as apostrophe)."
+    },
+    {
+      "correction_id": "emerson-p0171-b0006-fnlabel1",
+      "page_number": 171,
+      "block_id": "p0171-b0006",
+      "op": "set_note_label",
+      "replacement_note_label": "1",
+      "source": "machine",
+      "note": "Link Edward Waldo Emerson's date note '1863 — or 1864. — E. W. E.' to dateline callout 1 on page_0171.png."
+    },
+    {
+      "correction_id": "emerson-p0180-b0001-lxxiii",
+      "page_number": 180,
+      "block_id": "p0180-b0001",
+      "op": "set_text",
+      "replacement_tagged_text": "LXXIII",
+      "source": "machine",
+      "note": "Pixel-verified Roman numeral 'LXXIII' on page_0180.png (misread as 'LXXXIII')."
+    },
+    {
+      "correction_id": "emerson-p0197-b0005-postscript",
+      "page_number": 197,
+      "block_id": "p0197-b0005",
+      "op": "set_type",
+      "replacement_type": "postscript",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "Pixel-verified on page_0197.png: unlabelled postscript following W. H. Furness's signature on Letter LXXXI, not a new letter."
+    },
+    {
+      "correction_id": "emerson-p0219-b0002-facs",
+      "page_number": 219,
+      "block_id": "p0219-b0002",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Remove cursive facsimile transcription from plate page_0219.png (diplomatic typeset text already printed on p. 177; plate conserved in p0219-b0001)."
+    },
+    {
+      "correction_id": "emerson-p0228-b0003-whf",
+      "page_number": 228,
+      "block_id": "p0228-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "W.H.F. Fecit.",
+      "source": "machine",
+      "note": "Pixel-verified 'W.H.F. Fecit.' (William Henry Furness) on page_0228.png."
+    },
+    {
+      "correction_id": "emerson-p0229-b0002-facs",
+      "page_number": 229,
+      "block_id": "p0229-b0002",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Remove cursive facsimile transcription from plate page_0229.png (plate conserved in p0229-b0001)."
+    },
+    {
+      "correction_id": "emerson-p0229-b0003-facs",
+      "page_number": 229,
+      "block_id": "p0229-b0003",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Remove cursive facsimile transcription from plate page_0229.png."
+    },
+    {
+      "correction_id": "emerson-p0229-b0004-facs",
+      "page_number": 229,
+      "block_id": "p0229-b0004",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Remove cursive facsimile transcription from plate page_0229.png."
+    }
+  ]
+}

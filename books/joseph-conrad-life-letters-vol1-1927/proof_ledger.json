@@ -1,0 +1,107 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "joseph-conrad-life-letters-vol1-1927",
+  "updated_at": "2026-12-01T01:42:52.459598+00:00",
+  "pages": {
+    "122": {
+      "page_number": 122,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:52.440216+00:00",
+      "source_page_sha256": "12994565ac10218d070951f732bfa95064eddf795847957451431d7d4e05b1c2",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0122",
+        "reread_block_ids": [
+          "p0122-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0122-b0011"
+        ]
+      },
+      "notes": null
+    },
+    "154": {
+      "page_number": 154,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:52.446708+00:00",
+      "source_page_sha256": "acf5ceca2c2e27d997a928bf8bf17df0722072433d2c6343210f51c818b2007b",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0154",
+        "reread_block_ids": [
+          "p0154-b0002"
+        ],
+        "confirmed_block_ids": [
+          "p0154-b0002"
+        ]
+      },
+      "notes": null
+    },
+    "185": {
+      "page_number": 185,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:52.453098+00:00",
+      "source_page_sha256": "2cde7acffd7fdd60c547345827c737a7eb31a365285cf9e2d1ce122591a26f50",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0185",
+        "reread_block_ids": [
+          "p0185-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0185-b0007"
+        ]
+      },
+      "notes": null
+    },
+    "255": {
+      "page_number": 255,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:52.459566+00:00",
+      "source_page_sha256": "bf528b2921f1734c05597916643b1bdbc6738eb309b627dd7123c68f717183c2",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0255",
+        "reread_block_ids": [
+          "p0255-b0015"
+        ],
+        "confirmed_block_ids": [
+          "p0255-b0015"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

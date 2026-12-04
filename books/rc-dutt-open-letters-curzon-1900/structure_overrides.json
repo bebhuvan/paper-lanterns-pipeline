@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "book_id": "rc-dutt-open-letters-curzon-1900",
+  "notes": "Prevent false letter split inside Footnote 1 (Duke of Argyll despatch on p. 90 / PDF 114) and supply default Romesh Chunder Dutt sender on the five Open Letters to Lord Curzon.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 45,
+        "block_id": "p0045-b0001",
+        "anchor_text_prefix": "FIRST LETTTER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "First Letter",
+      "title": "First Letter to Lord Curzon: The Central Provinces",
+      "senders": [
+        {
+          "name": "Romesh Chunder Dutt",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Curzon",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "20th February 1900",
+      "date_iso": "1900-02-20"
+    },
+    {
+      "anchor": {
+        "page_number": 54,
+        "block_id": "p0054-b0001",
+        "anchor_text_prefix": "SECOND LETTER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Second Letter",
+      "title": "Second Letter to Lord Curzon: Madras",
+      "senders": [
+        {
+          "name": "Romesh Chunder Dutt",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Curzon",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "6th April 1900",
+      "date_iso": "1900-04-06"
+    },
+    {
+      "anchor": {
+        "page_number": 66,
+        "block_id": "p0066-b0001",
+        "anchor_text_prefix": "THIRD LETTER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Third Letter",
+      "title": "Third Letter to Lord Curzon: Bombay",
+      "senders": [
+        {
+          "name": "Romesh Chunder Dutt",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Curzon",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "20th April 1900",
+      "date_iso": "1900-04-20"
+    },
+    {
+      "anchor": {
+        "page_number": 78,
+        "block_id": "p0078-b0001",
+        "anchor_text_prefix": "FOURTH LETTER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Fourth Letter",
+      "title": "Fourth Letter to Lord Curzon: Bengal",
+      "senders": [
+        {
+          "name": "Romesh Chunder Dutt",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Curzon",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "4th May 1900",
+      "date_iso": "1900-05-04"
+    },
+    {
+      "anchor": {
+        "page_number": 89,
+        "block_id": "p0089-b0001",
+        "anchor_text_prefix": "FIFTH LETTER",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "Fifth Letter",
+      "title": "Fifth Letter to Lord Curzon: Northern India",
+      "senders": [
+        {
+          "name": "Romesh Chunder Dutt",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lord Curzon",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "12th May 1900",
+      "date_iso": "1900-05-12"
+    }
+  ]
+}

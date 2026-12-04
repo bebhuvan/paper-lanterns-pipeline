@@ -1,0 +1,124 @@
+# Curated scholarly overlay for The Letters of John Stuart Mill, Vol. II (1910).
+
+[edition]
+publisher = "London: Longmans, Green and Co."
+editors = ["Hugh S. R. Elliot"]
+
+[default_sender]
+name = "John Stuart Mill"
+source = "Title page (PDF leaf 3): THE LETTERS OF JOHN STUART MILL"
+
+[about]
+paragraphs = [
+  "Published in 1910 by Longmans, Green and Co. (London, New York, Bombay, and Calcutta) and edited by Hugh S. R. Elliot, Volume II of The Letters of John Stuart Mill completes the correspondence across Chapters IX–XV (1864–1873, from Mill's St. Véran letter to W. E. Gladstone on the Alabama case through his parliamentary years at Westminster and final residence at Avignon), including letters prepared with his stepdaughter Helen Taylor.",
+  "Following the correspondence, Volume II prints two major primary appendices—Appendix A ('Mill's Diary—January 8 to April 15, 1854') and Appendix B ('Tract on Right of Property in Land')—and the cumulative Index for both volumes. Preserved from the Emmanuel College, University of Toronto 400 PPI continuous-tone JP2 scans on Internet Archive (lettersofjsmill00milluoft, 424 PDF leaves), this edition retains outer-margin chronological shoulder notes ('1864 — Aetat. 57.'), European diacritics, and archival punctuation."
+]
+
+[[correspondents]]
+name = "John Stuart Mill"
+printed = ["John Stuart Mill", "J. S. Mill", "Mill"]
+
+[[correspondents]]
+name = "Helen Taylor"
+printed = ["Helen Taylor"]
+
+[[correspondents]]
+name = "Alexander Bain"
+printed = ["Alexander Bain", "Bain"]
+
+[[correspondents]]
+name = "John Morley"
+printed = ["John Morley", "Mr. John Morley"]
+
+[[correspondents]]
+name = "Sir Charles Dilke"
+printed = ["Sir Charles Dilke", "Charles Dilke"]
+
+[[correspondents]]
+name = "Col. T. A. Cowper"
+printed = ["Col. T. A. Cowper", "T. A. Cowper"]
+
+[[correspondents]]
+name = "Professor John Nichol"
+printed = ["Professor John Nichol", "J. Nichol"]
+
+[[correspondents]]
+name = "W. T. Malleson"
+printed = ["W. T. Malleson", "William Malleson"]
+
+[[correspondents]]
+name = "William Martin Wood"
+printed = ["William Martin Wood", "William Wood"]
+
+[[correspondents]]
+name = "Edwin Chadwick"
+printed = ["Edwin Chadwick"]
+
+[[correspondents]]
+name = "Henry Fawcett"
+printed = ["Henry Fawcett"]
+
+[[correspondents]]
+name = "W. T. Thornton"
+printed = ["W. T. Thornton"]
+
+[[correspondents]]
+name = "T. Cliffe Leslie"
+printed = ["T. Cliffe Leslie"]
+
+[[correspondents]]
+name = "Pasquale Villari"
+printed = ["Pasquale Villari"]
+
+[[correspondents]]
+name = "J. E. Cairnes"
+printed = ["J. E. Cairnes"]
+
+[[correspondents]]
+name = "George Grote"
+printed = ["George Grote"]
+
+[[correspondents]]
+name = "Charles Eliot Norton"
+printed = ["Charles Eliot Norton"]
+
+[[correspondents]]
+name = "W. E. Gladstone"
+printed = ["W. E. Gladstone"]
+
+[[correspondents]]
+name = "Professor T. H. Huxley"
+printed = ["Professor T. H. Huxley"]
+
+[[correspondents]]
+name = "Ralph Waldo Emerson"
+printed = ["R. W. Emerson"]
+
+[[correspondents]]
+name = "Florence Nightingale"
+printed = ["Miss Florence Nightingale"]
+
+[[people]]
+name = "John Stuart Mill"
+dates = "1806–1873"
+bio = "English philosopher, political economist, feminist, and Member of Parliament for Westminster (1865–1868); author of A System of Logic, Principles of Political Economy, On Liberty, and The Subjection of Women."
+wikipedia = "https://en.wikipedia.org/wiki/John_Stuart_Mill"
+
+[[people]]
+name = "Helen Taylor"
+bio = "English feminist, writer, and stepdaughter and literary collaborator of John Stuart Mill after Harriet Taylor Mill's death, assisting with and co-authoring correspondence in Mill's later years."
+wikipedia = "https://en.wikipedia.org/wiki/Helen_Taylor_(feminist)"
+
+[[people]]
+name = "Alexander Bain"
+bio = "Scottish philosopher and psychologist; close intellectual correspondent and later biographer of John Stuart Mill."
+wikipedia = "https://en.wikipedia.org/wiki/Alexander_Bain_(philosopher)"
+
+[[people]]
+name = "John Morley"
+bio = "English Liberal statesman, editor of the Fortnightly Review, and disciple and correspondent of Mill."
+wikipedia = "https://en.wikipedia.org/wiki/John_Morley"
+
+[[links]]
+label = "Internet Archive — Emmanuel College, University of Toronto Vol. II (lettersofjsmill00milluoft)"
+url = "https://archive.org/details/lettersofjsmill00milluoft"

@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "emerson-journals-vol1-1909",
+  "notes": "Plane-2 structural & dating overrides verified against source scans: fix Aug 21 1820 & Dec 13 1823 boundary datelines, split Journal VIII Dedication (July 11, 1822), recover Nov 4 1822 dateline, date undated 1822/1823 diary entries from running headers and surrounding context, split Blotting Book XVIII & Chauncy/Whitefield, and elevate Withington correspondence excerpts (April, July, November 1822).",
+  "forbid_unit_splits": [
+    {
+      "page_number": 70,
+      "block_id": "p0070-b0003",
+      "bbox_y0": 189.0,
+      "anchor_text_prefix": "In the H[arvard] C[ollege] Athenæum I enjoyed a very pleasant ho",
+      "source": "human"
+    },
+    {
+      "page_number": 158,
+      "block_id": "p0158-b0003",
+      "bbox_y0": 205.0,
+      "anchor_text_prefix": "The novelist must fasten the skirts of his tale to scenes or tra",
+      "source": "human"
+    },
+    {
+      "page_number": 339,
+      "block_id": "p0339-b0004",
+      "bbox_y0": 248.0,
+      "anchor_text_prefix": "Edinburgh Review has a fine eulogy of Newton and Dr. Black, etc.",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 70,
+        "block_id": "p0070-b0002",
+        "bbox_y0": 152.0,
+        "anchor_text_prefix": "August 21st.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "August 21st.",
+      "date_iso": "1820-08-21"
+    },
+    {
+      "anchor": {
+        "page_number": 158,
+        "block_id": "p0158-b0002",
+        "bbox_y0": 165.0,
+        "anchor_text_prefix": "[Novels]",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "February, 1822",
+      "date_iso": "1822-02"
+    },
+    {
+      "anchor": {
+        "page_number": 158,
+        "block_id": "p0158-b0004",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "[College revisited]",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "February, 1822",
+      "date_iso": "1822-02"
+    },
+    {
+      "anchor": {
+        "page_number": 176,
+        "block_id": "p0176-b0006",
+        "bbox_y0": 860.0,
+        "anchor_text_prefix": "[Populace]",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "April, 1822",
+      "date_iso": "1822-04"
+    },
+    {
+      "anchor": {
+        "page_number": 204,
+        "block_id": "p0204-b0002",
+        "bbox_y0": 230.0,
+        "anchor_text_prefix": "JOURNAL VIII",
+        "source": "human"
+      },
+      "kind": "editorial_bridge",
+      "date_raw": "1822",
+      "date_iso": "1822"
+    },
+    {
+      "anchor": {
+        "page_number": 204,
+        "block_id": "p0204-b0005",
+        "bbox_y0": 445.0,
+        "anchor_text_prefix": "DEDICATION",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "place": "Boston",
+      "date_raw": "Boston, July 11, 1822.",
+      "date_iso": "1822-07-11"
+    },
+    {
+      "anchor": {
+        "page_number": 218,
+        "block_id": "p0218-b0002",
+        "bbox_y0": 146.0,
+        "anchor_text_prefix": "Saturday Evening, November.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "place": "Boston",
+      "date_raw": "Boston, November 4, 1822.",
+      "date_iso": "1822-11-04"
+    },
+    {
+      "anchor": {
+        "page_number": 257,
+        "block_id": "p0257-b0003",
+        "bbox_y0": 512.0,
+        "anchor_text_prefix": "PRAYER",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "1823",
+      "date_iso": "1823"
+    },
+    {
+      "anchor": {
+        "page_number": 308,
+        "block_id": "p0308-b0005",
+        "bbox_y0": 500.0,
+        "anchor_text_prefix": "Temptation",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "1823",
+      "date_iso": "1823"
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0002",
+        "bbox_y0": 190.0,
+        "anchor_text_prefix": "[In April, 1822, Emerson wrote to Withington at Andover] “to con",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        { "name": "Ralph Waldo Emerson", "kind": "person" }
+      ],
+      "recipients": [
+        { "name": "William Withington", "kind": "person" }
+      ],
+      "date_raw": "(April, 1822.)",
+      "date_iso": "1822-04"
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0004",
+        "bbox_y0": 815.0,
+        "anchor_text_prefix": "(July, 1822.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        { "name": "Ralph Waldo Emerson", "kind": "person" }
+      ],
+      "recipients": [
+        { "name": "William Withington", "kind": "person" }
+      ],
+      "date_raw": "(July, 1822.)",
+      "date_iso": "1822-07"
+    },
+    {
+      "anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0003",
+        "bbox_y0": 712.0,
+        "anchor_text_prefix": "(November, 1822.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        { "name": "Ralph Waldo Emerson", "kind": "person" }
+      ],
+      "recipients": [
+        { "name": "William Withington", "kind": "person" }
+      ],
+      "date_raw": "(November, 1822.)",
+      "date_iso": "1822-11"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0003",
+        "bbox_y0": 205.0,
+        "anchor_text_prefix": "December 13, 1823.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "December 13, 1823.",
+      "date_iso": "1823-12-13"
+    },
+    {
+      "anchor": {
+        "page_number": 367,
+        "block_id": "p0367-b0006",
+        "bbox_y0": 588.0,
+        "anchor_text_prefix": "When Fortune decks old Learning’s naked shrine\nAnd bids his cobw",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "1823",
+      "date_iso": "1823"
+    },
+    {
+      "anchor": {
+        "page_number": 376,
+        "block_id": "p0376-b0002",
+        "bbox_y0": 175.0,
+        "anchor_text_prefix": "CHAUNCY AND WHITEFIELD",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "1823",
+      "date_iso": "1823"
+    }
+  ]
+}

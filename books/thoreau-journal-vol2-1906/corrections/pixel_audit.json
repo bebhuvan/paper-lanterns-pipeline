@@ -1,0 +1,229 @@
+{
+  "version": "correction-v2",
+  "book_id": "thoreau-journal-vol2-1906",
+  "run_id": "canonical-20261203-wave2",
+  "reviewer": "wave2-pixel-audit",
+  "generated_by": null,
+  "created_at": "2026-12-03T13:03:39.523251+00:00",
+  "corrections": [
+    {
+      "correction_id": "v2-p0008-num",
+      "page_number": 8,
+      "block_id": "p0008-b0001",
+      "anchor_text": "MANUSCRIPT EDITION\nLIMITED TO SIX HUNDRED COPIES\nNUMBER 470",
+      "op": "set_text",
+      "replacement_tagged_text": "MANUSCRIPT EDITION\nLIMITED TO SIX HUNDRED COPIES\nNUMBER 470",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Clear handwritten copy number 470 verified on scan.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0078-lig",
+      "page_number": 78,
+      "block_id": "p0078-b0002",
+      "anchor_text": "     And once again,\nWhen I went a-maying,\nAnd once or twice more\nI had seen the",
+      "op": "set_text",
+      "replacement_tagged_text": "     And once again,\nWhen I went a-maying,\nAnd once or twice more\nI had seen thee before,\nFor there grow the mayflower\n     (<i>Epigæa repens</i>)\nAnd the mountain cranberry\n     And the screech owl <i>strepens</i>.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Scan prints a-e ligature Epigæa.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0245-fn",
+      "page_number": 245,
+      "block_id": "p0245-b0011",
+      "anchor_text": "Ivy?   Golden senecio.   Corydalis.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0245-b0011-s1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "Ivy?"
+        },
+        {
+          "block_id": "p0245-b0011-s2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "Golden senecio."
+        },
+        {
+          "block_id": "p0245-b0011-s3",
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "Corydalis."
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Split merged 3 side-by-side footnotes 1, 2, 3.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0001-text",
+      "page_number": 394,
+      "block_id": "p0394-b0001",
+      "anchor_text": "364 JOURNAL [July 31",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0001-drop",
+      "page_number": 394,
+      "block_id": "p0394-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0002-text",
+      "page_number": 394,
+      "block_id": "p0394-b0002",
+      "anchor_text": "nut, Chinese arbor-vitæ, Norway spruce (like our fir balsam), a new kind of fir ",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0002-drop",
+      "page_number": 394,
+      "block_id": "p0394-b0002",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0003-text",
+      "page_number": 394,
+      "block_id": "p0394-b0003",
+      "anchor_text": "Mr. Thomas Russell, who cannot be seventy, at whose house on Leyden Street I too",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0003-drop",
+      "page_number": 394,
+      "block_id": "p0394-b0003",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0004-text",
+      "page_number": 394,
+      "block_id": "p0394-b0004",
+      "anchor_text": "Russell told me that he once bought some primitive woodland in Plymouth which wa",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0004-drop",
+      "page_number": 394,
+      "block_id": "p0394-b0004",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0005-text",
+      "page_number": 394,
+      "block_id": "p0394-b0005",
+      "anchor_text": "[Sir Charles Lyell, A Second Visit to the United States.]",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0394-dup-p0394-b0005-drop",
+      "page_number": 394,
+      "block_id": "p0394-b0005",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 364 (PDF p. 392).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0439-cyr",
+      "page_number": 439,
+      "block_id": "p0439-b0006",
+      "anchor_text": "There was one original name well given, Buster Kendal.1 The fragrance of the cle",
+      "op": "set_text",
+      "replacement_tagged_text": "There was one original name well given, <i>Buster</i> Kendal.<fnref>1</fnref> The fragrance of the clethra fills the air by watersides. In the hollows where in winter is a pond, the grass is short, thick, and green still, and here and there are tufts pulled up as if by the mouth of cows.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Fix Cyrillic с (U+0441) homoglyph; scan prints water-sides.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0485-fn",
+      "page_number": 485,
+      "block_id": "p0485-b0005",
+      "anchor_text": "[Channing, p. 76.]    [Ibid.]",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0485-b0005-s1",
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "[Channing, p. 76.]"
+        },
+        {
+          "block_id": "p0485-b0005-s2",
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "[<i>Ibid.</i>]"
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Split merged side-by-side footnotes 1 and 2.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v2-p0491-sketch",
+      "page_number": 491,
+      "block_id": "p0491-b0005",
+      "anchor_text": "Here crossed the river and climbed the high hills on the west side. The walnut t",
+      "op": "set_text",
+      "replacement_tagged_text": "Here crossed the river and climbed the high hills on the west side. The walnut trees conformed in their branches to the slope of the hill, being just as high from the ground on the upper side as on the lower.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Scan shows inline walnut-tree sketch splitting con-formed cleanly.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    }
+  ]
+}

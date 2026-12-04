@@ -1,0 +1,57 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "lespinasse-letters-1909",
+  "updated_at": "2026-12-01T01:42:55.095132+00:00",
+  "pages": {
+    "50": {
+      "page_number": 50,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:55.088744+00:00",
+      "source_page_sha256": "db790d4f50c20b1524ad723fdbd789c9a44375d33186c472560deb0a321150c5",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0050",
+        "reread_block_ids": [
+          "p0050-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0050-b0005"
+        ]
+      },
+      "notes": null
+    },
+    "368": {
+      "page_number": 368,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:55.095098+00:00",
+      "source_page_sha256": "7ad9b48c06bbbb08e47d744c7e1017d0d9a7f29fb70eade2c3991e43232d7d27",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0368",
+        "reread_block_ids": [
+          "p0368-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0368-b0006"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

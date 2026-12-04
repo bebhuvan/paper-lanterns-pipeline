@@ -1,0 +1,117 @@
+{
+  "version": "correction-v2",
+  "book_id": "napoleon-corsican-diary-1910",
+  "run_id": "canonical-20261203-wave2",
+  "reviewer": "wave2-pixel-audit",
+  "generated_by": null,
+  "created_at": "2026-12-03T13:03:39.523251+00:00",
+  "corrections": [
+    {
+      "correction_id": "nap-p0102-b4",
+      "page_number": 102,
+      "block_id": "p0102-b0004",
+      "anchor_text": ".17th, in front of El Arych:",
+      "op": "set_text",
+      "replacement_tagged_text": "17th, in front of El Arych:",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Remove stray margin ink fleck before 17th.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0102-b6",
+      "page_number": 102,
+      "block_id": "p0102-b0006",
+      "anchor_text": "You are not my friend! — The women! — Josephine! — If you were my friend, you wo",
+      "op": "set_text",
+      "replacement_tagged_text": "You are not my friend! — The women! — Josephine! — If you were my friend, you would long ago have told me what I have just learned from Junot, — there is a true friend. Josephine! — and I am six hundred leagues away — you ought to have told me! — Josephine! — to deceive me in such a fashion! — she! — Let them beware! I will wipe out these dandies and exquisites! — As for her — a divorce. Yes, a divorce, publicly, scandalously! I must write, I know everything! — It's your fault, you ought to have told me!",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Stray ink fleck above e in me.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0166-b4",
+      "page_number": 166,
+      "block_id": "p0166-b0004",
+      "anchor_text": "14th. The cold here is excessive. I am spending my mornings, from six till twelv",
+      "op": "set_text",
+      "replacement_tagged_text": "14th. The cold here is excessive. I am spending my mornings, from six till twelve, receiving the prefects and notables of the neighbouring departments. In conferences of this sort one has to talk at length. To-night the City gives a concert and a ball; I am starting in an hour.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Scan prints notables of the neighbouring departments.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0486-para",
+      "page_number": 486,
+      "block_id": "p0486-b0003",
+      "anchor_text": "16th. Well, my dear fellow, things got pretty hot; I was angry! They have sent m",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0486-b0003-s1",
+          "type": "body",
+          "tagged_text": "16th. Well, my dear fellow, things got pretty hot; I was angry! They have sent me something worse than a gaoler; Sir Hudson Lowe is an executioner! Well, I received him to-day with my face of thunder, head down, and ears back! We stared like two rams on the point of butting at one another; and my emotions must have been quite violent, for I felt my left calf twitching. That is a great symptom with me, and hadn’t occurred for a long time."
+        },
+        {
+          "block_id": "p0486-b0003-s2",
+          "type": "body",
+          "tagged_text": "You say, sir, that your instructions are more terrible than those of the Admiral. Are they to kill me by the sword, or by poison? I am prepared for anything from your Minister; here I am, slaughter your victim! I don’t know how you can manage the poison; but as for the sword you have already found the way. I warn you that if, as you have threatened, you intrude on my privacy, the brave 53d will not pass in except over my body. On learning of your arrival I flattered myself that I should find in you an army officer who, having been on the Continent and having witnessed its great struggles, would have behaved with propriety towards me; I made a profound mistake. Your nation, your government, you yourself, will be covered with opprobrium because of me; and your children too; that will be the verdict of posterity. What subtlety of barbarism could go further, sir, than that which led you a few days ago to invite me to your table under the qualification of General Bonaparte, to make me the amusement and the laughing-stock of your",
+          "continues_to_next": true
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Split two indented paragraphs merged on rescued page 486.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0520-verso-text",
+      "page_number": 520,
+      "block_id": "p0520-b0001",
+      "anchor_text": "APPENDIX",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank verso of APPENDIX half-title; mirrored show-through.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0520-verso-drop",
+      "page_number": 520,
+      "block_id": "p0520-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank verso of APPENDIX half-title; mirrored show-through.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0529-cyr",
+      "page_number": 529,
+      "block_id": "p0529-b0006",
+      "anchor_text": "Kaja, 378-380.\nKalitchy, 155.\nKalmucks, 273.\nKaluga, 357.\nKamen, 350.\nKant, 227.",
+      "op": "set_text",
+      "replacement_tagged_text": "Kaja, 378-380.\nKalitchy, 155.\nKalmucks, 273.\nKaluga, 357.\nKamen, 350.\nKant, 227.\nKaunitz, 219.\nKeilenfels, 235.\nKeith, 174.\nKellermann, Marshal, 28, 44, 371, 373, 408.\nKellermann, General, 139.\nKent, 188.\nKief, 356, 357.\nKilmaine, 37.\nKirgener, 385.\nKlagenfurt, 60.\nKléber, 74, 76, 79, 84, 86, 91, 98, 101, 104, 105, 145, 476, 505.\nKlein, 245.\nKleist, 429, 433.\nKlix, 384.\nKnobelsdorf, 241.\nKoenigsberg, 255, 262, 276, 346.\nKoscziusko, 249.\nKotzebue, 383.\nKourakine, 321.\nKoutousoff, 357.\nKovno, 347.\nKozieltuski, 301.\nKrasnoie, 359.\nKremlin, 358, 359.\nKronach, 241.\nKüstrin, 249, 252.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Fix Cyrillic с (U+0441) homoglyph; scan prints Koscziusko.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "nap-p0531-acc",
+      "page_number": 531,
+      "block_id": "p0531-b0003",
+      "anchor_text": "Marengo, 136-139, 142, 145, 211, 272-274, 485.\nMarat, 149, 267, 283, 319, 320, 3",
+      "op": "set_text",
+      "replacement_tagged_text": "Marengo, 136-139, 142, 145, 211, 272-274, 485.\nMarat, 149, 267, 283, 319, 320, 339, 360, 361, 363, 365, 371, 385-387, 398.\nMaria Louisa, 328-331, 337-340, 344, 387, 391, 410, 415, 419, 420, 422, 435, 440, 443, 444, 449, 453, 454, 480, 486, 491, 500, 503, 506, 507.\nMarmirolo, 35.\nMarmont, 14, 77, 90, 93, 101, 104, 132, 178, 188, 212, 215, 343, 370, 377, 378, 381, 384, 398, 399, 402-406, 419, 421, 431-433, 437, 438.\nMarracq, 292, 411.\nMarriage, 151, 152, 258, 259, 266, 267, 477, 478.\nMarseillais, 10.\nMarseilles, 11, 12, 161.\nMartigny, 131.\nMary Caroline, 221.\nMasséna, 19, 20, 27, 30, 37, 39-41, 47-49, 52-54, 61, 63, 72, 116, 124, 126, 128, 129, 130, 136, 141, 206-208, 308-310, 319, 335, 451, 473, 476, 508.\nMathematics, 7, 9, 488, 499, 501.\nMattei, 43, 46, 55.\nMaximilian Joseph, see Bavaria, King of.\nMeaux, 423, 435.\n<i>Mécanique Céleste</i>, 165.\nMecca, 498.\nMedicine, 503.\nMedina de Rio Seco, 293.\nMeissen, 400.\nMelas, 125, 129, 130, 132-139.\nMelzi, 65.\nMemmingen, 211.\nMemory, 306.\nMéneval, 443, 453, 486.\nMenou, 17, 86, 93.\nMenouf, 104.\nMerseburg, 377.\nMerveldt, 61, 62, 72, 405.\nMéry, 436.\nMetternich, 279, 306, 307, 382, 389, 390, 414, 429.\nMetz, 437, 486.\nMeunier, 40.\nMichaud, 90.\nMichael Angelo, 26.\nMikhailovka, 360.\nMilan, 25, 27-29, 43, 51, 63, 66, 133, 134, 140, 197, 282, 283, 505.\nMilhaud, 392, 458.\nMilitary art, see War.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Scan clearly prints acute accent Masséna.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    }
+  ]
+}

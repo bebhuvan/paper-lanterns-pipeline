@@ -1,0 +1,20 @@
+[book]
+book_id = "nietzsche-selected-letters-1921"
+title = "Selected Letters of Friedrich Nietzsche"
+author_or_editor = "Friedrich Nietzsche; Oscar Levy (ed.); Anthony M. Ludovici (tr.)"
+authors = ["Friedrich Nietzsche; Oscar Levy (ed.); Anthony M. Ludovici (tr.)"]
+publication_year = 1921
+subtitle = ""
+imprint = ""
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+
+[source]
+archive_id = "selectedletterso00nietuoft"
+source_pdf = "sources/selectedletterso00nietuoft/selectedletterso00nietuoft.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

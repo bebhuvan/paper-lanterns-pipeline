@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "book_id": "emerson-furness-lifelong-friendship-1910",
+  "notes": "Restore Letter XX and LXXIII labels, merge Letter LXXXI unlabelled postscript on p. 163 (PDF 197), and supply sender/recipient metadata on unsigned/cut-autograph letters XLIV, LVII, LXIV, and LXXXIV.",
+  "forbid_unit_splits": [
+    {
+      "page_number": 76,
+      "block_id": "p0076-b0002",
+      "anchor_text_prefix": "Concord, Feb",
+      "source": "model"
+    },
+    {
+      "page_number": 197,
+      "block_id": "p0197-b0005",
+      "anchor_text_prefix": "In resigning my pulpit",
+      "source": "model"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 76,
+        "block_id": "p0076-b0001",
+        "anchor_text_prefix": "XX",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "XX",
+      "senders": [
+        {
+          "name": "Ralph Waldo Emerson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Furness",
+          "kind": "person"
+        }
+      ],
+      "place": "Concord",
+      "date_raw": "Feby, 25, 1846",
+      "date_iso": "1846-02-25"
+    },
+    {
+      "anchor": {
+        "page_number": 129,
+        "block_id": "p0129-b0001",
+        "anchor_text_prefix": "XLIV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "XLIV",
+      "senders": [
+        {
+          "name": "Ralph Waldo Emerson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Furness",
+          "kind": "person"
+        }
+      ],
+      "place": "Concord",
+      "date_raw": "13 Oct. 1854.",
+      "date_iso": "1854-10-13"
+    },
+    {
+      "anchor": {
+        "page_number": 151,
+        "block_id": "p0151-b0001",
+        "anchor_text_prefix": "LVII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LVII",
+      "senders": [
+        {
+          "name": "Ralph Waldo Emerson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Furness",
+          "kind": "person"
+        }
+      ],
+      "place": "Concord",
+      "date_raw": "Sept. 22, 1859",
+      "date_iso": "1859-09-22"
+    },
+    {
+      "anchor": {
+        "page_number": 164,
+        "block_id": "p0164-b0001",
+        "anchor_text_prefix": "LXIV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LXIV",
+      "senders": [
+        {
+          "name": "Ralph Waldo Emerson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Furness",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 180,
+        "block_id": "p0180-b0001",
+        "anchor_text_prefix": "LXXIII",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LXXIII",
+      "senders": [
+        {
+          "name": "Ralph Waldo Emerson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Furness",
+          "kind": "person"
+        }
+      ],
+      "place": "Boston",
+      "date_raw": "Thursday, [November ?] 1869.",
+      "date_iso": "1869-11"
+    },
+    {
+      "anchor": {
+        "page_number": 205,
+        "block_id": "p0205-b0001",
+        "anchor_text_prefix": "LXXXIV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "LXXXIV",
+      "senders": [
+        {
+          "name": "Ralph Waldo Emerson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Henry Furness",
+          "kind": "person"
+        }
+      ],
+      "place": "Concord",
+      "date_raw": "April 3, '75.",
+      "date_iso": "1875-04-03"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "thoreau-journal-vol2-1906",
+  "notes": "Wave 2 audit: merge 5 July 1851 sub-day clock-time false splits (pp. 345-360).",
+  "forbid_unit_splits": [
+    {
+      "page_number": 345,
+      "block_id": "p0345-b0006",
+      "bbox_y0": 665,
+      "anchor_text_prefix": "2 p. m. — The weather is warm and dry, a",
+      "source": "human"
+    },
+    {
+      "page_number": 350,
+      "block_id": "p0350-b0003",
+      "bbox_y0": 190,
+      "anchor_text_prefix": "4 p. m. Annursnack.— The under sides of ",
+      "source": "human"
+    },
+    {
+      "page_number": 358,
+      "block_id": "p0358-b0003",
+      "bbox_y0": 185,
+      "anchor_text_prefix": "9 a. m. On Conantum.—A quarter of a mile",
+      "source": "human"
+    },
+    {
+      "page_number": 359,
+      "block_id": "p0359-b0004",
+      "bbox_y0": 225,
+      "anchor_text_prefix": "10 a. m.— The white lily has opened. How",
+      "source": "human"
+    },
+    {
+      "page_number": 360,
+      "block_id": "p0360-b0005",
+      "bbox_y0": 375,
+      "anchor_text_prefix": "8.30 p. m. — The streets of the village ",
+      "source": "human"
+    }
+  ]
+}

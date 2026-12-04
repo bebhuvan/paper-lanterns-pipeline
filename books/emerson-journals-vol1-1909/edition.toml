@@ -1,0 +1,106 @@
+# Curated scholarly overlay for Journals of Ralph Waldo Emerson, Vol. I (1909).
+# Every fact is cited to this edition so readers can verify directly against the source pages.
+
+[edition]
+editors = ["Edward Waldo Emerson", "Waldo Emerson Forbes"]  # title page (leaf 13): "Edited by Edward Waldo Emerson and Waldo Emerson Forbes"
+publisher = "Boston and New York: Houghton Mifflin Company"  # title page (leaf 13); printed at The Riverside Press Cambridge (Published November 1909, leaf 14)
+
+[default_sender]
+name = "Ralph Waldo Emerson"
+source = "Title page (leaf 13): Journals of Ralph Waldo Emerson"
+
+[about]
+paragraphs = [
+  "Published in November 1909 by Houghton Mifflin Company at The Riverside Press in Cambridge, Massachusetts (copyright 1909 by Edward Waldo Emerson, leaf 14), this opening volume of Journals of Ralph Waldo Emerson gathers Emerson's surviving youth notebooks from 1820 to 1824—beginning at age sixteen in Hollis Hall at Harvard College and continuing through his early years teaching at his brother William's school in Boston and his study in Roxbury ('JOURNAL COLLEGE' and 'JOURNAL TEACHER', Contents leaves 31–35).",
+  "Compiled and annotated by Emerson's son, Dr. Edward Waldo Emerson (1844–1930), and grandson, Waldo Emerson Forbes (1879–1917), at the suggestion of literary executor James Elliot Cabot (Introduction, pp. v–xix, leaves 15–29), the edition prints Journal I ('No. XVII') and Journals II–XIV ('The Wide World', Nos. 1–13) alongside five archival plates including Emerson's college room water-colour and margin portrait sketches (Illustrations, leaf 37).",
+  "This Paper Lanterns digital edition is transcribed with strict diplomatic fidelity from the Scott Library / York University continuous-tone copy on Internet Archive (journalsofralphw01emeruoft, 400 PPI JP2 scans across 446 PDF leaves), preserving historical spellings ('shew', 'superiour', 'Shakspeare'), Latin and Greek quotations, editorial brackets, small-caps speaker headings, and interspersed letters with his aunt Mary Moody Emerson."
+]
+
+[[correspondents]]
+name = "Ralph Waldo Emerson"
+printed = [
+  "Ralph Waldo Emerson",
+  "R. W. E.",
+  "R. W. Emerson",
+  "Waldo",
+  "Junio.",
+  "Signed, Junio.",
+]
+
+[[correspondents]]
+name = "Mary Moody Emerson"
+printed = [
+  "Mary Moody Emerson",
+  "His Aunt, Mary Moody Emerson",
+  "Miss Emerson",
+  "HIS AUNT MARY",
+  "Aunt Mary",
+  "Tnam Yram",
+]
+
+[[correspondents]]
+name = "William Withington"
+printed = [
+  "William Withington",
+  "Withington",
+]
+
+[[life_periods]]
+label = "College (Harvard)"
+start = "1820"
+end = "1822"
+source = "Contents, pp. xxi–xxii (leaves 31–32) and Journal I–IV (leaves 39–133): College years, age 16–18 (1820–1821)"
+
+[[life_periods]]
+label = "Schoolmaster Years"
+start = "1822"
+end = "1825"
+source = "Contents, pp. xxii–xxv (leaves 32–35) and JOURNAL TEACHER half-title (p. 95, leaf 135): Journals V–XIV (1822–1824)"
+
+[[people]]
+name = "Ralph Waldo Emerson"
+dates = "1803–1882"
+bio = "American essayist, poet, and philosopher (b. 1803; Harvard Class of 1821); author of these youthful notebooks begun as a Junior in Hollis Hall No. 15 (book p. 3, leaf 41)."
+wikipedia = "https://en.wikipedia.org/wiki/Ralph_Waldo_Emerson"
+
+[[people]]
+name = "Mary Moody Emerson"
+dates = "1774–1863"
+bio = "Emerson's paternal aunt, correspondent, and intellectual mentor ('his Sibyl'), whose letters and theological arguments are transcribed directly inside Journals XIII and XIV, sometimes under the anagram 'Tnam Yram' (Editorial notes, leaves 165, 370, 376, 416)."
+wikipedia = "https://en.wikipedia.org/wiki/Mary_Moody_Emerson"
+
+[[people]]
+name = "Edward Waldo Emerson"
+dates = "1844–1930"
+bio = "Youngest son of Ralph Waldo Emerson, physician, author, and senior co-editor of the Journals; authored the Introduction dated September 1909 (leaves 13, 15–29)."
+wikipedia = "https://en.wikipedia.org/wiki/Edward_Waldo_Emerson"
+
+[[people]]
+name = "Waldo Emerson Forbes"
+dates = "1879–1917"
+bio = "Grandson of Ralph Waldo Emerson and co-editor with Dr. Edward Waldo Emerson of this ten-volume edition of the Journals (title page, leaf 13; Introduction p. vi, leaf 16)."
+
+[[people]]
+name = "James Elliot Cabot"
+dates = "1821–1903"
+bio = "Philosopher, literary executor of Ralph Waldo Emerson, and author of the two-volume Memoir cited repeatedly in the editors' annotations (Introduction p. v, leaf 15)."
+wikipedia = "https://en.wikipedia.org/wiki/James_Elliot_Cabot"
+
+[[people]]
+name = "Martin Gay"
+dates = "1803–1850"
+bio = "Harvard College classmate of Emerson ('born in the same year with Emerson'), chemist and physician of Boston; subject of the 1821 memory portrait facing book p. 70 and recurring college journal passages (annotations on leaves 48, 68–69)."
+
+[[people]]
+name = "Andrews Norton"
+dates = "1786–1853"
+bio = "Harvard Professor of Sacred Literature ('foremost theologian of the liberal Christians'), whose 1822 discourse and intellect Emerson records with admiration (book p. 189 / leaf 239 footnote)."
+wikipedia = "https://en.wikipedia.org/wiki/Andrews_Norton"
+
+[[people]]
+name = "William Withington"
+bio = "Harvard classmate of Emerson (later an Episcopalian minister), to whom Emerson wrote on studies, poetry, and religion in 1822–1823 (annotation in Journal XII, leaf 332)."
+
+[[links]]
+label = "Internet Archive — Scott Library, York University copy (journalsofralphw01emeruoft)"
+url = "https://archive.org/details/journalsofralphw01emeruoft"

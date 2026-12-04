@@ -1,0 +1,47 @@
+[edition]
+publisher = "Houghton, Mifflin and Company (The Riverside Press, Cambridge)"
+
+[default_sender]
+name = "Henry David Thoreau"
+source = "Title page (PDF leaf 13): 'The Writings of Henry David Thoreau: Journal, Edited by Bradford Torrey, II, 1850–September 15, 1851' (Boston and New York: Houghton, Mifflin and Company, 1906)."
+
+[about]
+paragraphs = [
+  "This diplomatic digital edition transcribes Volume II of Bradford Torrey's 1906 edition of Henry David Thoreau's Journal (Volume VIII of the twenty-volume Manuscript Edition of The Writings of Henry David Thoreau, Copy No. 470, Boston Public Library). Spanning 1850 through September 15, 1851 (Chapters I–VIII, pp. 3–505), it marks the beginning of Thoreau's mature, full-length daily field journals in Concord, alongside his Canadian excursion, South Shore walk, moonlight walks, and reflections on the Fugitive Slave Law.",
+  "Preserved verbatim from the 1906 Riverside Press witness, this edition retains Thoreau's period orthography, botanical binomials, inline redaction dashes (where Bradford Torrey suppressed living neighbors' names as explained in Volume I's Editor's Preface), bracketed editorial footnotes, and unbracketed authorial footnotes."
+]
+
+[[life_periods]]
+label = "1850 Concord & Canadian Excursion (Chs. I–II)"
+start = "1850-01-01"
+end = "1850-12-31"
+source = "Contents (pp. v–vi, PDF leaves 15–16): Chapters I–II, 1850 and December 1850 (Æt. 32–33)."
+
+[[life_periods]]
+label = "Winter, Spring & South Shore Walks (Chs. III–VI)"
+start = "1851-01-01"
+end = "1851-07-31"
+source = "Contents (pp. vi–viii, PDF leaves 16–18): Chapters III–VI, January–July 1851 (Æt. 33–34)."
+
+[[life_periods]]
+label = "Late Summer & Perambulating the Bounds (Chs. VII–VIII)"
+start = "1851-08-01"
+end = "1851-09-16"
+source = "Contents (pp. viii–ix, PDF leaves 18–19): Chapters VII–VIII, August–September 15, 1851 (Æt. 34)."
+
+[[people]]
+name = "Henry David Thoreau"
+dates = "1817–1862"
+bio = "American naturalist, essayist, poet, and philosopher of Concord, Massachusetts."
+wikipedia = "https://en.wikipedia.org/wiki/Henry_David_Thoreau"
+wikisource = "https://en.wikisource.org/wiki/Author:Henry_David_Thoreau"
+
+[[people]]
+name = "Bradford Torrey"
+dates = "1843–1912"
+bio = "American ornithologist and essayist who edited the 1906 Riverside Press edition of Thoreau's Journal."
+wikipedia = "https://en.wikipedia.org/wiki/Bradford_Torrey"
+
+[[links]]
+label = "Source Scan on Internet Archive (Boston Public Library, Copy No. 470)"
+url = "https://archive.org/details/writingsofhenryd08thor"

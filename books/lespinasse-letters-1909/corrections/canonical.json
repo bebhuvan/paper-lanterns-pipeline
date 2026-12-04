@@ -1,0 +1,35 @@
+{
+  "version": "correction-v2",
+  "book_id": "lespinasse-letters-1909",
+  "created_at": "2026-12-01T01:42:55.050010+00:00",
+  "corrections": [
+    {
+      "correction_id": "lespinasse-p0261-b0006-unclear",
+      "page_number": 261,
+      "block_id": "p0261-b0006",
+      "op": "set_text",
+      "replacement_tagged_text": "Ah! how unfortunate I am! how ill-timed, how mistaken! Good God, what an error I have fallen into! You write me, with more scruple than feeling, that it would have sufficed you to receive “a sheet of blank paper;” and, alas! it was my misfortune, when you announced to me your will, to be led into writing you all I thought, all I felt. I suffered, my soul was wearied out; it turned to him who had wounded it. Oh! <i>mon ami,</i> when you receive that letter you will not understand it; you will answer me ill, and I shall hate you with all the more force because I have exposed to you my weakness. Cease to torment me; you do too much and too",
+      "source": "machine",
+      "note": "Pixel-verified left-margin characters ('led', 'my', 'it', 'understand') on page_0261.png."
+    },
+    {
+      "correction_id": "lespinasse-p0323-b0004-caption",
+      "page_number": 323,
+      "block_id": "p0323-b0004",
+      "op": "set_note_label",
+      "replacement_type": "caption",
+      "replacement_note_label": null,
+      "source": "machine",
+      "note": "Pixel-verified on page_0323.png: plate caption below full-page lithographic facsimile of Mlle. de Lespinasse's address leaf."
+    },
+    {
+      "correction_id": "lespinasse-p0357-b0003-write",
+      "page_number": 357,
+      "block_id": "p0357-b0003",
+      "op": "set_text",
+      "replacement_tagged_text": "But—you are no more; I am alone in the universe! Nothing remains to me but the dreadful consolation of those who have no other,—that melancholy which likes to drink its tears and shed them without seeking others to share its gloom. Adieu, my dear Julie, adieu; for these eyes, which I would gladly close forever, are filled with tears as I write these lines, and can see no longer the paper on which I write them.",
+      "source": "machine",
+      "note": "Pixel-verified 'write' at right margin of penultimate line on page_0357.png."
+    }
+  ]
+}

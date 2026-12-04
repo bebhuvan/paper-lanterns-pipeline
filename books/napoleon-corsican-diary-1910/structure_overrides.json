@@ -1,0 +1,376 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "napoleon-corsican-diary-1910",
+  "notes": "Wave 2 audit: rename main section 1769-1821, merge 12 sub-day splits & 1 dateline-only split, split 20 missed terse ordinal datelines, date p. 86, reclassify p. 499 as diary_entry.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 22,
+        "block_id": "p0022-b0003",
+        "bbox_y0": 200,
+        "anchor_text_prefix": "30th. The enemy, realizing the importanc",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "30th.",
+      "date_iso": "1793-11-30"
+    },
+    {
+      "anchor": {
+        "page_number": 28,
+        "block_id": "p0028-b0005",
+        "bbox_y0": 655,
+        "anchor_text_prefix": "21st. Departure for Italy.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "21st.",
+      "date_iso": "1796-03-21"
+    },
+    {
+      "anchor": {
+        "page_number": 34,
+        "block_id": "p0034-b0006",
+        "bbox_y0": 246,
+        "anchor_text_prefix": "28th. (To the Directoire.) You will find",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "28th.",
+      "date_iso": "1796-04-28"
+    },
+    {
+      "anchor": {
+        "page_number": 34,
+        "block_id": "p0034-b0008",
+        "bbox_y0": 620,
+        "anchor_text_prefix": "29th. (To the Directoire.) My columns ar",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "29th.",
+      "date_iso": "1796-04-29"
+    },
+    {
+      "anchor": {
+        "page_number": 36,
+        "block_id": "p0036-b0008",
+        "bbox_y0": 500,
+        "anchor_text_prefix": "8th. Beaulieu, perceiving our movement, ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "8th.",
+      "date_iso": "1796-05-08"
+    },
+    {
+      "anchor": {
+        "page_number": 38,
+        "block_id": "p0038-b0006",
+        "bbox_y0": 448,
+        "anchor_text_prefix": "20th. Soldiers! You have rolled down fro",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "20th.",
+      "date_iso": "1796-05-20"
+    },
+    {
+      "anchor": {
+        "page_number": 38,
+        "block_id": "p0038-b0007",
+        "bbox_y0": 653,
+        "anchor_text_prefix": "21st. We have imposed 20 millions of fra",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "21st.",
+      "date_iso": "1796-05-21"
+    },
+    {
+      "anchor": {
+        "page_number": 38,
+        "block_id": "p0038-b0008",
+        "bbox_y0": 703,
+        "anchor_text_prefix": "22d. The troops are marching towards the",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "22d.",
+      "date_iso": "1796-05-22"
+    },
+    {
+      "anchor": {
+        "page_number": 38,
+        "block_id": "p0038-b0009",
+        "bbox_y0": 755,
+        "anchor_text_prefix": "25th, 2 A. M.:",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "25th, 2 A. M.:",
+      "date_iso": "1796-05-25"
+    },
+    {
+      "anchor": {
+        "page_number": 42,
+        "block_id": "p0042-b0004",
+        "bbox_y0": 113,
+        "anchor_text_prefix": "11th. Lombardy is perfectly quiet. Polit",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "11th.",
+      "date_iso": "1796-06-11"
+    },
+    {
+      "anchor": {
+        "page_number": 42,
+        "block_id": "p0042-b0006",
+        "bbox_y0": 313,
+        "anchor_text_prefix": "15th, Tortona:",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "15th, Tortona:",
+      "date_iso": "1796-06-15",
+      "place": "Tortona"
+    },
+    {
+      "anchor": {
+        "page_number": 42,
+        "block_id": "p0042-b0009",
+        "bbox_y0": 553,
+        "anchor_text_prefix": "20th, Bologna:",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "20th, Bologna:",
+      "date_iso": "1796-06-20",
+      "place": "Bologna"
+    },
+    {
+      "anchor": {
+        "page_number": 42,
+        "block_id": "p0042-b0011",
+        "bbox_y0": 693,
+        "anchor_text_prefix": "21st. The Modena pictures have started. ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "21st.",
+      "date_iso": "1796-06-21"
+    },
+    {
+      "anchor": {
+        "page_number": 46,
+        "block_id": "p0046-b0005",
+        "bbox_y0": 266,
+        "anchor_text_prefix": "18th. I passed the night under arms. A b",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "18th.",
+      "date_iso": "1796-07-18"
+    },
+    {
+      "anchor": {
+        "page_number": 46,
+        "block_id": "p0046-b0006",
+        "bbox_y0": 426,
+        "anchor_text_prefix": "19th. We attacked Mantua yesterday. We w",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "19th.",
+      "date_iso": "1796-07-19"
+    },
+    {
+      "anchor": {
+        "page_number": 48,
+        "block_id": "p0048-b0006",
+        "bbox_y0": 250,
+        "anchor_text_prefix": "6th, Castiglione:",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "6th, Castiglione:",
+      "date_iso": "1796-08-06",
+      "place": "Castiglione"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0008",
+        "bbox_y0": 815,
+        "anchor_text_prefix": "4th. Notwithstanding his redoubts and in",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "4th.",
+      "date_iso": "1809-07-04"
+    },
+    {
+      "anchor": {
+        "page_number": 352,
+        "block_id": "p0352-b0003",
+        "bbox_y0": 150,
+        "anchor_text_prefix": "19th. His Majesty wants the most detaile",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "19th.",
+      "date_iso": "1811-12-19"
+    },
+    {
+      "anchor": {
+        "page_number": 353,
+        "block_id": "p0353-b0004",
+        "bbox_y0": 306,
+        "anchor_text_prefix": "24th. I propose having 2016 carts, 4 bat",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "24th.",
+      "date_iso": "1812-01-24"
+    },
+    {
+      "anchor": {
+        "page_number": 86,
+        "block_id": "p0086-b0008",
+        "bbox_y0": 460,
+        "anchor_text_prefix": "28th. Bonaparte, member of the National ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "28th.",
+      "date_iso": "1798-04-28"
+    },
+    {
+      "anchor": {
+        "page_number": 499,
+        "block_id": "p0499-b0004",
+        "bbox_y0": 472,
+        "anchor_text_prefix": "11th. My dear Count Las Cases, I am touc",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "date_raw": "11th.",
+      "date_iso": "1816-12-11"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 30,
+      "block_id": "p0030-b0005",
+      "bbox_y0": 204,
+      "anchor_text_prefix": "At night:",
+      "source": "human"
+    },
+    {
+      "page_number": 37,
+      "block_id": "p0037-b0005",
+      "bbox_y0": 155,
+      "anchor_text_prefix": "At night:",
+      "source": "human"
+    },
+    {
+      "page_number": 47,
+      "block_id": "p0047-b0002",
+      "bbox_y0": 115,
+      "anchor_text_prefix": "Roverbella, evening:",
+      "source": "human"
+    },
+    {
+      "page_number": 89,
+      "block_id": "p0089-b0009",
+      "bbox_y0": 680,
+      "anchor_text_prefix": "The coast near Alexandria, 11 p. m.:",
+      "source": "human"
+    },
+    {
+      "page_number": 175,
+      "block_id": "p0175-b0004",
+      "bbox_y0": 252,
+      "anchor_text_prefix": "(To Laplace.) I thank you for your dedic",
+      "source": "human"
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0009",
+      "bbox_y0": 650,
+      "anchor_text_prefix": "4 P. M.",
+      "source": "human"
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0011",
+      "bbox_y0": 775,
+      "anchor_text_prefix": "4.30 P. M.",
+      "source": "human"
+    },
+    {
+      "page_number": 222,
+      "block_id": "p0222-b0005",
+      "bbox_y0": 182,
+      "anchor_text_prefix": "10.30 p. m.:",
+      "source": "human"
+    },
+    {
+      "page_number": 227,
+      "block_id": "p0227-b0008",
+      "bbox_y0": 474,
+      "anchor_text_prefix": "8.30 P. M.",
+      "source": "human"
+    },
+    {
+      "page_number": 227,
+      "block_id": "p0227-b0010",
+      "bbox_y0": 582,
+      "anchor_text_prefix": "9 P. M.",
+      "source": "human"
+    },
+    {
+      "page_number": 312,
+      "block_id": "p0312-b0009",
+      "bbox_y0": 742,
+      "anchor_text_prefix": "Afternoon, Pass of the Guadarrama: (Napo",
+      "source": "human"
+    },
+    {
+      "page_number": 313,
+      "block_id": "p0313-b0002",
+      "bbox_y0": 114,
+      "anchor_text_prefix": "Espinas, evening :",
+      "source": "human"
+    },
+    {
+      "page_number": 405,
+      "block_id": "p0405-b0007",
+      "bbox_y0": 595,
+      "anchor_text_prefix": "On the Dresden road, 9 a.m.: We are just",
+      "source": "human"
+    }
+  ],
+  "section_overrides": [
+    {
+      "kind": "chapter",
+      "title_plain": "A Diary of Napoleon’s Life (1769–1821)",
+      "title_tagged": "A Diary of Napoleon’s Life (1769–1821)",
+      "start_anchor": {
+        "page_number": 13,
+        "block_id": "p0013-b0001",
+        "bbox_y0": 160,
+        "anchor_text_prefix": "A Diary of Napoleon's Life\n1769-1795",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 518,
+        "block_id": "p0518-b0006",
+        "bbox_y0": 385,
+        "anchor_text_prefix": "THE END",
+        "source": "human"
+      }
+    }
+  ]
+}

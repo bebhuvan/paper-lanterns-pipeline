@@ -1,0 +1,47 @@
+[edition]
+publisher = "Houghton, Mifflin and Company (The Riverside Press, Cambridge)"
+
+[default_sender]
+name = "Henry David Thoreau"
+source = "Title page (PDF leaf 13): 'The Writings of Henry David Thoreau: Journal, Edited by Bradford Torrey, III, September 16, 1851–April 30, 1852' (Boston and New York: Houghton, Mifflin and Company, 1906)."
+
+[about]
+paragraphs = [
+  "This diplomatic digital edition transcribes Volume III of Bradford Torrey's 1906 edition of Henry David Thoreau's Journal (Volume IX of the twenty-volume Manuscript Edition of The Writings of Henry David Thoreau, Copy No. 470, Boston Public Library). Covering September 16, 1851 through April 30, 1852 (Chapters I–VII, pp. 3–487), it documents Thoreau's autumn, winter, and early spring walks around Concord, his observations of the telegraph harp, snow architecture, migrating birds, and river freshets, and his reflections on friendship, science, and natural history.",
+  "Transcribed verbatim from the 1906 Riverside Press witness, this edition preserves original spellings, classical and botanical Latin, historical diæreses (Zoölogical), redaction dashes, bracketed editorial footnotes, and unbracketed authorial footnotes without modernization."
+]
+
+[[life_periods]]
+label = "Autumn in Concord (Chs. I–II)"
+start = "1851-09-16"
+end = "1851-11-30"
+source = "Contents (pp. v–vi, PDF leaves 15–16): Chapters I–II, September–November 1851 (Æt. 34)."
+
+[[life_periods]]
+label = "Winter Walks & Readings (Chs. III–V)"
+start = "1851-12-01"
+end = "1852-02-29"
+source = "Contents (pp. vi–vii, PDF leaves 16–17): Chapters III–V, December 1851–February 1852 (Æt. 34)."
+
+[[life_periods]]
+label = "Early Spring & Returning Birds (Chs. VI–VII)"
+start = "1852-03-01"
+end = "1852-05-01"
+source = "Contents (pp. vii–ix, PDF leaves 17–19): Chapters VI–VII, March–April 30, 1852 (Æt. 34)."
+
+[[people]]
+name = "Henry David Thoreau"
+dates = "1817–1862"
+bio = "American naturalist, essayist, poet, and philosopher of Concord, Massachusetts."
+wikipedia = "https://en.wikipedia.org/wiki/Henry_David_Thoreau"
+wikisource = "https://en.wikisource.org/wiki/Author:Henry_David_Thoreau"
+
+[[people]]
+name = "Bradford Torrey"
+dates = "1843–1912"
+bio = "American ornithologist and essayist who edited the 1906 Riverside Press edition of Thoreau's Journal."
+wikipedia = "https://en.wikipedia.org/wiki/Bradford_Torrey"
+
+[[links]]
+label = "Source Scan on Internet Archive (Boston Public Library, Copy No. 470)"
+url = "https://archive.org/details/writingsofhenryd09thor"

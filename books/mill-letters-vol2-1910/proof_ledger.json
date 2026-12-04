@@ -1,0 +1,132 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "mill-letters-vol2-1910",
+  "updated_at": "2026-12-01T01:42:53.884588+00:00",
+  "pages": {
+    "3": {
+      "page_number": 3,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:53.858056+00:00",
+      "source_page_sha256": "ca0b41350489e14ec056b5d77cf71487680918e2d1bc6a912c6e4c677ac068ba",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0003",
+        "reread_block_ids": [
+          "p0003-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0003-b0004"
+        ]
+      },
+      "notes": null
+    },
+    "99": {
+      "page_number": 99,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:53.864593+00:00",
+      "source_page_sha256": "ce0abe293d411e2835b56aad39c16d4cbb2fec588d015aad33166fdbae7b1713",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0099",
+        "reread_block_ids": [
+          "p0099-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0099-b0004"
+        ]
+      },
+      "notes": null
+    },
+    "204": {
+      "page_number": 204,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:53.871014+00:00",
+      "source_page_sha256": "55dffc4fb654a6cdb4bd0f4c490fb67d65c32f3b6b2e3015f8bb7c37a5210a81",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0204",
+        "reread_block_ids": [
+          "p0204-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0204-b0004"
+        ]
+      },
+      "notes": null
+    },
+    "216": {
+      "page_number": 216,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:53.877812+00:00",
+      "source_page_sha256": "de6fd40c13c8980ed0d56973a23a625f2f5a872845cfc3400b57a9c71afad4e7",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0216",
+        "reread_block_ids": [
+          "p0216-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0216-b0004"
+        ]
+      },
+      "notes": null
+    },
+    "255": {
+      "page_number": 255,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:53.884555+00:00",
+      "source_page_sha256": "83d9c99754bdd69aedfc7652180f5f3ebb96a1b3a83327b27907253c1b9ede30",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0255",
+        "reread_block_ids": [
+          "p0255-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0255-b0003"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

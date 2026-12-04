@@ -1,0 +1,21 @@
+[book]
+book_id = "ananda-ranga-pillai-diary-vol1-1904"
+title = "The Private Diary of Ananda Ranga Pillai, Dubash to Joseph François Dupleix, Vol. I (1736–1746)"
+author_or_editor = "Ananda Ranga Pillai"
+authors = ["Ananda Ranga Pillai"]
+publication_year = 1904
+subtitle = ""
+imprint = ""
+collection = "historical-diaries"
+genre = "diary"
+language = "en"
+declared_scripts = []
+profile = "indic_and_oriental_epistolary"
+
+[source]
+archive_id = "privatediaryofan01ananuoft"
+source_pdf = "sources/privatediaryofan01ananuoft/privatediaryofan01ananuoft.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "indic_and_oriental_epistolary"

@@ -10,6 +10,7 @@ collection = "indian-epistolary-heritage"
 language = "en"
 declared_scripts = []
 profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
 
 [source]
 archive_id = "lettersfromindia00wilsiala"

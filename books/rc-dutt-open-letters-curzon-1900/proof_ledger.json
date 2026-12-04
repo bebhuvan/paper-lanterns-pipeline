@@ -1,0 +1,57 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "rc-dutt-open-letters-curzon-1900",
+  "updated_at": "2026-12-01T01:42:55.884070+00:00",
+  "pages": {
+    "45": {
+      "page_number": 45,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:55.877380+00:00",
+      "source_page_sha256": "77c9a7728859440ff9e8419f6bc831884b89491aac35e193850ee3f4b25057f9",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0045",
+        "reread_block_ids": [
+          "p0045-b0001"
+        ],
+        "confirmed_block_ids": [
+          "p0045-b0001"
+        ]
+      },
+      "notes": null
+    },
+    "146": {
+      "page_number": 146,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "native-vision-adjudicator",
+      "verified_at": "2026-12-01T01:42:55.884036+00:00",
+      "source_page_sha256": "7df0728bab395fd4783d10fc97bd588d46155be38f0762ce37f43d414c2b2efd",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "pixel-audit-p0146",
+        "reread_block_ids": [
+          "p0146-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0146-b0005"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

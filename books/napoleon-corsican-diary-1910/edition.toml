@@ -1,0 +1,60 @@
+[edition]
+publisher = "Houghton Mifflin Company (The Riverside Press, Cambridge)"
+
+[default_sender]
+name = "Napoleon Bonaparte"
+source = "Title page (PDF leaf 7): 'The Corsican: A Diary of Napoleon's Life in His Own Words' (Boston and New York: Houghton Mifflin Company, First Edition, November 1910; copyright by R. M. Johnston)."
+
+[about]
+paragraphs = [
+  "This diplomatic digital edition transcribes the 1910 first edition of The Corsican: A Diary of Napoleon's Life in His Own Words, compiled by Harvard historian Robert Matteson Johnston (Boston and New York: Houghton Mifflin Company, The Riverside Press, November 1910). Spanning August 15, 1769 through Napoleon's death on May 5, 1821 (pp. 1–508), followed by Appendix I (Napoleonic Titles, PDF leaf 521), Appendix II (The Bonaparte Marriages, PDF leaf 522), and an Index, it presents Napoleon's career in first-person chronological sequence.",
+  "Editorial provenance note: As R. M. Johnston candidly explains in his Preface (pp. v–vi, PDF leaves 9–10, dated Cambridge, Mass., Sept., 1910), The Corsican is not a continuous holograph diary kept by Napoleon himself. Rather, Johnston compiled it chronologically from Napoleon's own written and spoken words—letters, military dispatches, orders, proclamations, speeches, and St. Helena dictations and conversations—introducing silent abbreviations, occasional date transpositions (placing post-event letters or St. Helena retrospects under the date of the event itself), and composite texts (such as the 19th of Brumaire speech and the address to the Polish officers on the retreat from Leipzig). Revolutionary calendar dates were modernized by Johnston, while names and noble titles were left un-uniformized and tabulated in Appendix I.",
+  "All printed text, terse day-of-month and hour headings (such as '7th. Castel San Giovanni:', '9 A. M.', 'Afternoon:', and the closing '5th. 5.30 P. M.:' / '5.50 P. M.:'), parenthetical addressee tags, French diacritics, and editorial brackets from the 1910 witness are preserved verbatim."
+]
+
+[[life_periods]]
+label = "Corsica, Brienne & Revolution"
+start = "1769-08-15"
+end = "1796-03-01"
+source = "Year sections 1769–1795 and early 1796 (pp. 1–20), prior to the Italian campaign."
+
+[[life_periods]]
+label = "Italy, Egypt & the Consulate"
+start = "1796-03-02"
+end = "1804-05-18"
+source = "Year sections 1796–1804, from command of the Army of Italy through proclamation of the Empire."
+
+[[life_periods]]
+label = "The First Empire"
+start = "1804-05-19"
+end = "1814-04-11"
+source = "Year sections 1804–1814, from imperial coronation through the first abdication at Fontainebleau."
+
+[[life_periods]]
+label = "Elba & The Hundred Days"
+start = "1814-04-12"
+end = "1815-07-15"
+source = "Year sections 1814–1815, covering exile on Elba, Waterloo, and surrender aboard the Bellerophon."
+
+[[life_periods]]
+label = "Exile at St. Helena"
+start = "1815-07-16"
+end = "1821-05-06"
+source = "Year sections 1815–1821, concluding with Napoleon's final entries on May 5, 1821 (p. 508, PDF leaf 518)."
+
+[[people]]
+name = "Napoleon Bonaparte"
+dates = "1769–1821"
+bio = "French military commander, First Consul (1799–1804), and Emperor of the French (1804–1814, 1815), whose letters, dispatches, speeches, and St. Helena dictations form the text of this volume."
+wikipedia = "https://en.wikipedia.org/wiki/Napoleon"
+wikisource = "https://en.wikisource.org/wiki/Author:Napoleon_Bonaparte"
+
+[[people]]
+name = "Robert Matteson Johnston"
+dates = "1867–1920"
+bio = "American military historian at Harvard University who compiled and arranged The Corsican from Napoleon's written and spoken words (Preface, pp. v–vi, dated Cambridge, Mass., Sept., 1910)."
+wikipedia = "https://en.wikipedia.org/wiki/Robert_Matteson_Johnston"
+
+[[links]]
+label = "Source Scan on Internet Archive (Boston Public Library, 1910 First Edition)"
+url = "https://archive.org/details/corsicandiaryofn00napo_2"

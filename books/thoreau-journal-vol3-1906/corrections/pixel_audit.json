@@ -1,0 +1,503 @@
+{
+  "version": "correction-v2",
+  "book_id": "thoreau-journal-vol3-1906",
+  "run_id": "canonical-20261203-wave2",
+  "reviewer": "wave2-pixel-audit",
+  "generated_by": null,
+  "created_at": "2026-12-03T13:03:39.523251+00:00",
+  "corrections": [
+    {
+      "correction_id": "v3-p0011-noise-text",
+      "page_number": 11,
+      "block_id": "p0011-b0002",
+      "anchor_text": "THE WRITINGS OF HENRY DAVID THOREAU",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Frontispiece tissue guard title-page show-through.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0012-b1-text",
+      "page_number": 12,
+      "block_id": "p0012-b0001",
+      "anchor_text": "[show-through of plate image from facing leaf]",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank tissue-guard verso show-through.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0012-b2-text",
+      "page_number": 12,
+      "block_id": "p0012-b0002",
+      "anchor_text": "Saw Mill Brook (page 61)",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank tissue-guard verso mirrored show-through.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0012-b2-drop",
+      "page_number": 12,
+      "block_id": "p0012-b0002",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Blank tissue-guard verso mirrored show-through.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0001-text",
+      "page_number": 124,
+      "block_id": "p0124-b0001",
+      "anchor_text": "96 JOURNAL [Nov. 7",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0001-drop",
+      "page_number": 124,
+      "block_id": "p0124-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0002-text",
+      "page_number": 124,
+      "block_id": "p0124-b0002",
+      "anchor_text": "Returned by the south side of Dudley Pond, which looked fairer than ever, though",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0002-drop",
+      "page_number": 124,
+      "block_id": "p0124-b0002",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0003-text",
+      "page_number": 124,
+      "block_id": "p0124-b0003",
+      "anchor_text": "At Nonesuch Pond, in Natick, we saw a boulder some thirty-two feet square by six",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0003-drop",
+      "page_number": 124,
+      "block_id": "p0124-b0003",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0004-text",
+      "page_number": 124,
+      "block_id": "p0124-b0004",
+      "anchor_text": "C. kept up an incessant strain of wit, banter, about my legs, which were so spri",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0004-drop",
+      "page_number": 124,
+      "block_id": "p0124-b0004",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0005-text",
+      "page_number": 124,
+      "block_id": "p0124-b0005",
+      "anchor_text": "The sun sets while we are perched on a high rock in the north of Weston. It soon",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0005-drop",
+      "page_number": 124,
+      "block_id": "p0124-b0005",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0006-text",
+      "page_number": 124,
+      "block_id": "p0124-b0006",
+      "anchor_text": "Large Boulder at Nonesuch Pond",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0124-dup-p0124-b0006-drop",
+      "page_number": 124,
+      "block_id": "p0124-b0006",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 96 (PDF p. 122).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0128-sketch",
+      "page_number": 128,
+      "block_id": "p0128-b0003",
+      "anchor_text": "Nov. 9. The boat which we paddled that elysian day, Oct. 7th, was made of three ",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Nov.</i> 9. The boat which we paddled that elysian day, Oct. 7th, was made of three distinct boxes shaped like bread-troughs, excepting the bow piece, which was rounded, [sketch of three-part boat] fastened together by screws and nuts, with stout round leather handles by which to carry the separate parts. It was made of the thinnest and lightest material, without seats or thole-pins, for portability. So that three passengers could sit in three different boats which, by turning the hand-nuts( ?), they might separate and steer different ways.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Clear inline boat diagram verified on scan.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0001-text",
+      "page_number": 292,
+      "block_id": "p0292-b0001",
+      "anchor_text": "260 JOURNAL. [Jan. 31",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0001-drop",
+      "page_number": 292,
+      "block_id": "p0292-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0002-text",
+      "page_number": 292,
+      "block_id": "p0292-b0002",
+      "anchor_text": "I am not sure that I have any right to address to you the words I am about to wr",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0002-drop",
+      "page_number": 292,
+      "block_id": "p0292-b0002",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0003-text",
+      "page_number": 292,
+      "block_id": "p0292-b0003",
+      "anchor_text": "I observed this afternoon, on the Turnpike, that where it drifts over the edge o",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0003-drop",
+      "page_number": 292,
+      "block_id": "p0292-b0003",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0004-text",
+      "page_number": 292,
+      "block_id": "p0292-b0004",
+      "anchor_text": "The value of the pitch pine in winter is that it holds the snow so finely. I see",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0292-dup-p0292-b0004-drop",
+      "page_number": 292,
+      "block_id": "p0292-b0004",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 260 (PDF p. 290).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0420-speck",
+      "page_number": 420,
+      "block_id": "p0420-b0004",
+      "anchor_text": "keeps us from slumping. The rain now turns to snow with large flakes, so soft ma",
+      "op": "set_text",
+      "replacement_tagged_text": "keeps us from slumping. The rain now turns to snow with large flakes, so soft many cohere in the air as they fall. They make us white as millers and wet us through, yet it is clear gain. I hear a solitary hyla for the first time. At Hubbard's Bridge, count eight ducks going over. Had seen one with outstretched neck over the Great Meadows in Sudbury. Looking up, the flakes are black against the sky. And now the ground begins to whiten. Get home at 5.30 <sc>p. m.</sc>",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Stray ink speck in space between clear and gain.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0001-text",
+      "page_number": 434,
+      "block_id": "p0434-b0001",
+      "anchor_text": "398 JOURNAL [April 11",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0001-drop",
+      "page_number": 434,
+      "block_id": "p0434-b0001",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0002-text",
+      "page_number": 434,
+      "block_id": "p0434-b0002",
+      "anchor_text": "before the snow a week ago. As I go over the railroad bridge, I hear the pewee s",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0002-drop",
+      "page_number": 434,
+      "block_id": "p0434-b0002",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0003-text",
+      "page_number": 434,
+      "block_id": "p0434-b0003",
+      "anchor_text": "The sight of Nut Meadow Brook in Brown's land reminds me that the attractiveness",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0003-drop",
+      "page_number": 434,
+      "block_id": "p0434-b0003",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0434-dup-p0434-b0004-text",
+      "page_number": 434,
+      "block_id": "p0434-b0004",
+      "anchor_text": "",
+      "op": "set_text",
+      "replacement_tagged_text": "",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Translucent tissue-guard duplicate scan of printed p. 398 (PDF p. 432).",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0496-speck",
+      "page_number": 496,
+      "block_id": "p0496-b0002",
+      "anchor_text": "April 23. The water has risen one and a half inches at six this morning since la",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>April</i> 23. The water has risen one and a half inches at six this morning since last night. It is now, then, eight and a half inches above the iron truss, <i>i. e.</i> the horizontal part of it.<fnref>1</fnref> There is absolutely no passing, in carriages or otherwise, over Hubbard's and the Red Bridge roads, and over <i>none</i> [<i>sic</i>] of the bridges for foot-travellers. Throughout this part of the country most people do not remember so great a flood, but, judging from some accounts, it was probably as high here thirty-five years ago. The willow catkins have made but little progress for a week. They have suffered from the cold rain and wind, and are partly blasted. It is a pleasant sight, among the pleasantest, at this season, to see the at first reddish anthers of the sterile catkins of our earliest willow bursting forth on their upper sides like rays of sunshine from amidst the <i>downy</i> fog, turning a more and more lively yellow as the pollen appears,—like a flash of sulphur. It is like the sun bursting out of a <i>downy</i> cloud or mists. I hear this morning, in the pine woods above the railroad bridge, for the first time, that delicious cool-sounding <i>wetter-wetter-wetter-wetter-wet'</i> from that small bird (pine warbler?) in the tops of the pines.<fnref>2</fnref> I associate it with the <i>cool</i>, <i>moist</i>, <i>evergreen spring</i> woods.",
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Stray metal-space ink fleck after horizontal.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0512-r1",
+      "page_number": 512,
+      "block_id": "p0512-b0006",
+      "anchor_text": "[1] Symplocarpus fœtidus | (well advanced Feb. 13th, '51)2",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[1] <i>Symplocarpus fœtidus</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(well advanced Feb. 13th, '51)<fnref>2</fnref>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Pad flower table row to 4 columns matching continuation on p. 513.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0512-r2",
+      "page_number": 512,
+      "block_id": "p0512-b0007",
+      "anchor_text": "[2] Alnus incana | April 11",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[2] <i>Alnus incana</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "April",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Pad flower table row to 4 columns matching continuation on p. 513.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    },
+    {
+      "correction_id": "v3-p0512-r3",
+      "page_number": 512,
+      "block_id": "p0512-b0008",
+      "anchor_text": "[3] \" serrulata | 8",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[3] “ <i>serrulata</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "wave2-pixel-audit",
+      "source": "human",
+      "note": "Pad flower table row to 4 columns matching continuation on p. 513.",
+      "created_at": "2026-12-03T13:03:39.523251+00:00"
+    }
+  ]
+}

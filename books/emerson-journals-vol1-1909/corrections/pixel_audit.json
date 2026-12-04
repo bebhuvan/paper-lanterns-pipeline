@@ -1,0 +1,339 @@
+{
+  "version": "correction-v2",
+  "book_id": "emerson-journals-vol1-1909",
+  "run_id": "canonical-20261203-014514",
+  "reviewer": "archival-pixel-audit",
+  "generated_by": "pixel-audit",
+  "created_at": "2026-12-03T09:00:00Z",
+  "corrections": [
+    {
+      "correction_id": "emer-p0032-b0007-set_text",
+      "page_number": 32,
+      "block_id": "p0032-b0007",
+      "anchor_text": "Prophecy . . . . . . . . . . . . . III",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Contents page number for Prophecy is Arabic 111, misread as Roman III.",
+      "replacement_tagged_text": "Dedication. Providence. Novels. College revisited. A Romance ; Verses. Social Feelings. Romance waning. A Vision. Greatness. Ballad, <i>The Knight and the Hag.</i> Social Feelings again. Death. Drama again. Fiction. Prophecy . . . . . . . . . . . . . 111"
+    },
+    {
+      "correction_id": "emer-p0048-b0002-set_text",
+      "page_number": 48,
+      "block_id": "p0048-b0002",
+      "anchor_text": "And paeans are chanted to hallow its name.",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Restore printed ae ligature in 'pæans' verified on page_0048.png.",
+      "replacement_tagged_text": "The annals of ages have blazoned its fame\nAnd pæans are chanted to hallow its name.\n                                        <i>Derry down, etc.</i>"
+    },
+    {
+      "correction_id": "emer-p0050-b0002-set_text",
+      "page_number": 50,
+      "block_id": "p0050-b0002",
+      "anchor_text": "THE WIDE WORLD, NO. i",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Printed subheading reads Arabic 'NO. 1', not lowercase Roman 'i' (verified on page_0050.png).",
+      "replacement_tagged_text": "THE WIDE WORLD, NO. 1"
+    },
+    {
+      "correction_id": "emer-p0077-b0008-set_type",
+      "page_number": 77,
+      "block_id": "p0077-b0008",
+      "anchor_text": "A few words may be said of some of these members. Warren Burton",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Multi-paragraph biographical continuation of Footnote 2 on Pythologian members (verified on page_0077.png).",
+      "replacement_type": "footnote"
+    },
+    {
+      "correction_id": "emer-p0077-b0009-set_type",
+      "page_number": 77,
+      "block_id": "p0077-b0009",
+      "anchor_text": "John Gourdin returned to his home in the South and died early.",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Paragraph in Footnote 2 biographical continuation on p. 37 (verified on page_0077.png).",
+      "replacement_type": "footnote"
+    },
+    {
+      "correction_id": "emer-p0077-b0010-set_type",
+      "page_number": 77,
+      "block_id": "p0077-b0010",
+      "anchor_text": "John Boynton and Joseph Bancroft Hill, twin brothers",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Final paragraph on p. 37 continuing into Footnote 2 on p. 38 (verified on page_0077.png).",
+      "replacement_type": "footnote"
+    },
+    {
+      "correction_id": "emer-p0093-b0003-set_type",
+      "page_number": 93,
+      "block_id": "p0093-b0003",
+      "anchor_text": "“NO. XVIII”",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Title of Emerson's poem heading ('NO. XVIII'), not an epistolary letter number label.",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "emer-p0094-b0003-set_type",
+      "page_number": 94,
+      "block_id": "p0094-b0003",
+      "anchor_text": "<sc>Ben Jonson to Himself.</sc>",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Source citation below quoted poem; reclassify from signature to caption so Ben Jonson is not parsed as diary sender.",
+      "replacement_type": "caption"
+    },
+    {
+      "correction_id": "emer-p0171-b0004-split",
+      "page_number": 171,
+      "block_id": "p0171-b0004",
+      "anchor_text": "<i>March 10.</i> No talent is more prized",
+      "op": "split_block",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Separate right-aligned dateline 'March 10.' onto its own line before indented body paragraph (verified on page_0171.png).",
+      "split_blocks": [
+        {
+          "block_id": "p0171-b0004-d1",
+          "type": "dateline",
+          "alignment": "right",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "<i>March 10.</i>"
+        },
+        {
+          "block_id": "p0171-b0004-b1",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "tagged_text": "No talent is more prized, in society, than that sagacity which, from passing events draws just and profound conclusions regarding their future ter-"
+        }
+      ]
+    },
+    {
+      "correction_id": "emer-p0201-b0008-split",
+      "page_number": 201,
+      "block_id": "p0201-b0008",
+      "anchor_text": "<i>July</i> 6. What imparted that impulse to Greece",
+      "op": "split_block",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Separate right-aligned dateline 'July 6.' onto its own line before indented body paragraph (verified on page_0201.png).",
+      "split_blocks": [
+        {
+          "block_id": "p0201-b0008-d1",
+          "type": "dateline",
+          "alignment": "right",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "<i>July</i> 6."
+        },
+        {
+          "block_id": "p0201-b0008-b1",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "tagged_text": "What imparted that impulse to Greece which may be said to have created literature, which has been communicated through Rome to the world?"
+        }
+      ]
+    },
+    {
+      "correction_id": "emer-p0204-b0004-set_text",
+      "page_number": 204,
+      "block_id": "p0204-b0004",
+      "anchor_text": "Ζήτω γὰρ τὴν ἀλήθειαν",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Restore circumflex on omega in 'Ζητῶ' verified on page_0204.png.",
+      "replacement_tagged_text": "<i>Ζητῶ γὰρ τὴν ἀλήθειαν, ὑφ᾽ ἧς οὐδεὶς πώποτε ἐβλάβη.</i>\n<sc>Marcus Antoninus.</sc>"
+    },
+    {
+      "correction_id": "emer-p0289-b0004-set_type",
+      "page_number": 289,
+      "block_id": "p0289-b0004",
+      "anchor_text": "[<sc>America a field for work</sc>]",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Editor-supplied topical heading matching section heading style rather than letter header.",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "emer-p0313-b0002-set_text",
+      "page_number": 313,
+      "block_id": "p0313-b0002",
+      "anchor_text": "THE WIDE WORLD, NO. II",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Printed subheading reads Arabic 'NO. 11', not Roman 'NO. II' (verified on page_0313.png).",
+      "replacement_tagged_text": "THE WIDE WORLD, NO. 11"
+    },
+    {
+      "correction_id": "emer-p0332-b0003-split",
+      "page_number": 332,
+      "block_id": "p0332-b0003",
+      "anchor_text": "<i>October 5.</i> Milord W.<fnref>2</fnref>",
+      "op": "split_block",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Separate right-aligned dateline 'October 5.' onto its own line before indented body paragraph (verified on page_0332.png).",
+      "split_blocks": [
+        {
+          "block_id": "p0332-b0003-d1",
+          "type": "dateline",
+          "alignment": "right",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "<i>October 5.</i>"
+        },
+        {
+          "block_id": "p0332-b0003-b1",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "tagged_text": "Milord W.<fnref>2</fnref> from Andover let me into his mystery about <i>Edwards on the Will</i>, and told me,"
+        }
+      ]
+    },
+    {
+      "correction_id": "emer-p0334-b0002-set_type",
+      "page_number": 334,
+      "block_id": "p0334-b0002",
+      "anchor_text": "[In April, 1822, Emerson wrote to Withington at Andover] “to congratulate",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Paragraph mixes inline editorial lead-in with substantive quoted letter prose to William Withington; classify as body.",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "emer-p0334-b0005-set_type",
+      "page_number": 334,
+      "block_id": "p0334-b0005",
+      "anchor_text": "[Emerson praises <i>The Fortunes of Nigel,</i>",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Paragraph mixes inline editorial bridge with substantive quoted letter continuation across p. 288-289.",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "emer-p0339-b0003-set_transition",
+      "page_number": 339,
+      "block_id": "p0339-b0003",
+      "anchor_text": "<i>December</i> 13, 1823.",
+      "op": "set_transition",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Dateline opens the December 13, 1823 diary entry, rather than closing the October entry.",
+      "replacement_transition": "starts_new_letter"
+    },
+    {
+      "correction_id": "emer-p0339-b0004-set_transition",
+      "page_number": 339,
+      "block_id": "p0339-b0004",
+      "anchor_text": "<i>Edinburgh Review</i> has a fine eulogy",
+      "op": "set_transition",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Body continues immediately under the December 13, 1823 dateline above.",
+      "replacement_transition": "none"
+    },
+    {
+      "correction_id": "emer-p0376-b0006-set_type",
+      "page_number": 376,
+      "block_id": "p0376-b0006",
+      "anchor_text": "and disappointed, cried out, ‘The man is inspired!",
+      "op": "set_type",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Continuation of Footnote 1 from p. 329 (verified on page_0375.png & page_0376.png), mistakenly interleaved into Aunt Mary's letter body.",
+      "replacement_type": "footnote"
+    },
+    {
+      "correction_id": "emer-p0386-b0002-set_text",
+      "page_number": 386,
+      "block_id": "p0386-b0002",
+      "anchor_text": "vexat censura colum-bas",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Rejoin end-of-line hyphenation 'colum-bas' -> 'columbas' verified on page_0386.png.",
+      "replacement_tagged_text": "after your fervent admiration has cooled into disgust. Milton was very frugal of his praise. A man is not more known by the company he keeps. <i>Dat veniam corvis, vexat censura columbas</i> — is a decisive index of perverted character."
+    },
+    {
+      "correction_id": "emer-p0386-b0006-split",
+      "page_number": 386,
+      "block_id": "p0386-b0006",
+      "anchor_text": "<i>February</i> 20. “<i>Tout commence</i>,”",
+      "op": "split_block",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Separate right-aligned dateline 'February 20.' onto its own line before indented body paragraph (verified on page_0386.png).",
+      "split_blocks": [
+        {
+          "block_id": "p0386-b0006-d1",
+          "type": "dateline",
+          "alignment": "right",
+          "epistolary_transition": "starts_new_letter",
+          "continues_from_prev": false,
+          "continues_to_next": false,
+          "tagged_text": "<i>February</i> 20."
+        },
+        {
+          "block_id": "p0386-b0006-b1",
+          "type": "body",
+          "alignment": "indented",
+          "epistolary_transition": "none",
+          "continues_from_prev": false,
+          "continues_to_next": true,
+          "tagged_text": "“<i>Tout commence</i>,” says Father Bossuet, of the first ages. All has the air of beginning. They form societies, devise arts, polish manners, and make laws. This return to the cradle is useful. Now, when all things are tried and trite, when"
+        }
+      ]
+    },
+    {
+      "correction_id": "emer-p0388-b0005-set_text",
+      "page_number": 388,
+      "block_id": "p0388-b0005",
+      "anchor_text": "<sc>Auld L'ang Syne</sc>",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Remove spurious apostrophe caused by paper fleck over 'a' in 'AULD LANG SYNE' (verified on page_0388.png).",
+      "replacement_tagged_text": "<sc>Auld Lang Syne</sc>"
+    },
+    {
+      "correction_id": "emer-p0434-b0006-set_text",
+      "page_number": 434,
+      "block_id": "p0434-b0006",
+      "anchor_text": "Salamis and Plataea",
+      "op": "set_text",
+      "reviewer": "archival-pixel-audit",
+      "source": "machine",
+      "note": "Restore printed ae ligature in 'Platæa' verified on page_0434.png.",
+      "replacement_tagged_text": ". . . The Grecian genius did not start into life with the victories of Salamis and Platæa, but was born and disciplined before Homer sang."
+    }
+  ]
+}

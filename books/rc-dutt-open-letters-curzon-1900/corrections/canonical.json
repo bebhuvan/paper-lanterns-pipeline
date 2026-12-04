@@ -1,0 +1,2020 @@
+{
+  "version": "correction-v2",
+  "book_id": "rc-dutt-open-letters-curzon-1900",
+  "created_at": "2026-12-01T01:47:31.102413+00:00",
+  "corrections": [
+    {
+      "correction_id": "dutt-p0010-b0004-empty",
+      "page_number": 10,
+      "block_id": "p0010-b0004",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Drop duplicate empty toc_entry artifact on page_0010.png."
+    },
+    {
+      "correction_id": "dutt-p0045-b0001-lettter",
+      "page_number": 45,
+      "block_id": "p0045-b0001",
+      "op": "set_text",
+      "replacement_tagged_text": "FIRST LETTTER TO LORD CURZON: THE\nCENTRAL PROVINCES.",
+      "source": "machine",
+      "note": "Pixel-verified authentic 1900 printer spelling 'LETTTER' (three Ts) on page_0045.png."
+    },
+    {
+      "correction_id": "dutt-p0059-b0005-fn2",
+      "page_number": 59,
+      "block_id": "p0059-b0005",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_note_label": "2",
+      "replacement_tagged_text": "Rs. As. P.",
+      "source": "machine",
+      "note": "Pixel-verified on page_0059.png: itemized cost list is Footnote 2 at foot of p. 35 (not an inline body table breaking 'Your Excellency / will perceive')."
+    },
+    {
+      "correction_id": "dutt-p0059-b0006-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0006",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Value of bullocks . . . 1 5 6",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0007-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0007",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Agricultural implements . . . 1 7 6",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0008-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0008",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Seeds . . . 2 3 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0009-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0009",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Coolies for ploughing . . . 1 10 3",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0010-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0010",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Cost of manuring . . . 2 12 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0011-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0011",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Coolies for transplanting . . . 1 4 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0012-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0012",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Weeding . . . 0 11 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0013-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0013",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Watering and watching . . . 0 7 6",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0014-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0014",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Clearing silt from canal . . . 0 3 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0015-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0015",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Reaping and stacking . . . 1 6 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0016-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0016",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Lowering levels of fields . . . 0 10 3",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0059-b0017-fn2cont",
+      "page_number": 59,
+      "block_id": "p0059-b0017",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_tagged_text": "Total: Rs.14 0 0",
+      "source": "machine",
+      "note": "Continuation line of Footnote 2 on p. 35 (page_0059.png)."
+    },
+    {
+      "correction_id": "dutt-p0085-b0005-hdr",
+      "page_number": 85,
+      "block_id": "p0085-b0005",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "District.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce per Acre.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rent per Acre.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Proportion of Rent to Produce.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "note": "Align p. 61 Bengal table header to 9-column grid matching continuation on p. 62 (page_0085.png)."
+    },
+    {
+      "correction_id": "dutt-p0085-b0006-subhdr",
+      "page_number": 85,
+      "block_id": "p0085-b0006",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "note": "Align p. 61 £/s./d. subheader to 9-column grid."
+    },
+    {
+      "correction_id": "dutt-p0085-b0007",
+      "page_number": 85,
+      "block_id": "p0085-b0007",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0007-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "24 <sc>Perganas</sc> . . | (a) | 5 | 2 | 0 | 0 | 18 | 0 | 18·7 per cent.",
+          "cells": [
+            {
+              "text": "24 <sc>Perganas</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18·7 per cent.",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0085-b0007-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 2 | 2 | 0 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0008",
+      "page_number": 85,
+      "block_id": "p0085-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0008-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Nadiya</sc> . . | (a) | 3 | 3 | 0 | 0 | 7 | 6 | 13·8 „",
+          "cells": [
+            {
+              "text": "<sc>Nadiya</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "13·8 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0085-b0008-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 0 | 13 | 6 | 0 | 3 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "13",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0009",
+      "page_number": 85,
+      "block_id": "p0085-b0009",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Jessor</sc> . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12·3 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0010",
+      "page_number": 85,
+      "block_id": "p0085-b0010",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Midnapur</sc> . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12·0 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0011",
+      "page_number": 85,
+      "block_id": "p0085-b0011",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0011-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Hugli</sc> . . . | (a) | 3 | 12 | 0 | 1 | 1 | 0 | 29·4 „",
+          "cells": [
+            {
+              "text": "<sc>Hugli</sc> . . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "29·4 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0085-b0011-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 1 | 10 | 0 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0012",
+      "page_number": 85,
+      "block_id": "p0085-b0012",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0012-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Howrah</sc> . . | (a) | 3 | 8 | 0 | 0 | 18 | 0 | 25·0 „",
+          "cells": [
+            {
+              "text": "<sc>Howrah</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "25·0 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0085-b0012-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 2 | 0 | 0 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0013",
+      "page_number": 85,
+      "block_id": "p0085-b0013",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0013-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Bankura</sc> . . | (a) | 2 | 17 | 0 | 0 | 14 | 3 | 25·5 „",
+          "cells": [
+            {
+              "text": "<sc>Bankura</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "17",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "14",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "25·5 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0085-b0013-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 1 | 14 | 6 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "14",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0014",
+      "page_number": 85,
+      "block_id": "p0085-b0014",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0085-b0014-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Birbhum</sc> . . | (a) | 4 | 3 | 0 | 0 | 18 | 0 | 22·7 „",
+          "cells": [
+            {
+              "text": "<sc>Birbhum</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "22·7 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0085-b0014-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 1 | 16 | 0 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "16",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0085-b0015",
+      "page_number": 85,
+      "block_id": "p0085-b0015",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Dacca</sc> . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11·2 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0086-b0006",
+      "page_number": 86,
+      "block_id": "p0086-b0006",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0086-b0006-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Mymensing</sc> . . | (a) | 5 | 2 | 0 | 0 | 18 | 0 | 17·3 „",
+          "cells": [
+            {
+              "text": "<sc>Mymensing</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "17·3 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0086-b0006-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 2 | 14 | 0 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "14",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0086-b0008",
+      "page_number": 86,
+      "block_id": "p0086-b0008",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0086-b0008-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Tipperh</sc> . . | (a) | 3 | 12 | 0 | 0 | 18 | 0 | 24·5 „",
+          "cells": [
+            {
+              "text": "<sc>Tipperh</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "24·5 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0086-b0008-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 1 | 18 | 3 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0086-b0012",
+      "page_number": 86,
+      "block_id": "p0086-b0012",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0086-b0012-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Gaya</sc> . . . | (a) | 3 | 12 | 0 | 0 | 18 | 0 | 21·1 „",
+          "cells": [
+            {
+              "text": "<sc>Gaya</sc> . . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "21·1 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0086-b0012-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 2 | 10 | 5 | 0 | 9 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0086-b0014",
+      "page_number": 86,
+      "block_id": "p0086-b0014",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0086-b0014-a",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "<sc>Balasor</sc> . . | (a) | 1 | 0 | 0 | 0 | 6 | 0 | 28·1 „",
+          "cells": [
+            {
+              "text": "<sc>Balasor</sc> . .",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "(a)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "28·1 „",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "block_id": "p0086-b0014-b",
+          "type": "table_row",
+          "alignment": "left",
+          "tagged_text": "(b) | 0 | 12 | 0 | 0 | 3 | 0",
+          "cells": [
+            {
+              "text": "(b)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-b0005-fn",
+      "page_number": 114,
+      "block_id": "p0114-b0005",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_transition": "none",
+      "source": "machine",
+      "note": "Pixel-verified on page_0114.png: 8-pt quoted despatch inside Footnote 1 at foot of p. 90."
+    },
+    {
+      "correction_id": "dutt-p0114-b0006-fn",
+      "page_number": 114,
+      "block_id": "p0114-b0006",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-b0007-fn",
+      "page_number": 114,
+      "block_id": "p0114-b0007",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-b0008-fn",
+      "page_number": 114,
+      "block_id": "p0114-b0008",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-b0009-fn",
+      "page_number": 114,
+      "block_id": "p0114-b0009",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-b0005-fn",
+      "page_number": 115,
+      "block_id": "p0115-b0005",
+      "op": "set_note_label",
+      "replacement_note_label": null,
+      "source": "machine",
+      "note": "Paragraph 4 inside continued Footnote 1 on p. 91 (page_0115.png), not a separate footnote 4."
+    },
+    {
+      "correction_id": "dutt-p0115-b0006-fn",
+      "page_number": 115,
+      "block_id": "p0115-b0006",
+      "op": "set_note_label",
+      "replacement_note_label": null,
+      "source": "machine",
+      "note": "Paragraph 5 inside continued Footnote 1 on p. 91 (page_0115.png), not a separate footnote 5."
+    },
+    {
+      "correction_id": "dutt-p0115-b0007-fn",
+      "page_number": 115,
+      "block_id": "p0115-b0007",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-b0008-fn",
+      "page_number": 115,
+      "block_id": "p0115-b0008",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0003",
+      "page_number": 138,
+      "block_id": "p0138-b0003",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "RS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "A.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "P.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "note": "Align Appendix B continuation on p. 114 (page_0138.png) to 4 columns matching p. 113."
+    },
+    {
+      "correction_id": "dutt-p0138-b0004",
+      "page_number": 138,
+      "block_id": "p0138-b0004",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oudh . . ⎰ Temporarily settled .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0005",
+      "page_number": 138,
+      "block_id": "p0138-b0005",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "⎱ Permanently settled .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0006",
+      "page_number": 138,
+      "block_id": "p0138-b0006",
+      "op": "set_cells",
+      "replacement_type": "table_row",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1897-78. <i>Appendices</i>, pp. 18 to 21.]",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "note": "Bracketed source line inside Appendix B table on page_0138.png."
+    },
+    {
+      "correction_id": "dutt-p0138-b0007",
+      "page_number": 138,
+      "block_id": "p0138-b0007",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Punjab . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0008",
+      "page_number": 138,
+      "block_id": "p0138-b0008",
+      "op": "set_cells",
+      "replacement_type": "table_row",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1898-99.]",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0009",
+      "page_number": 138,
+      "block_id": "p0138-b0009",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bombay . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0010",
+      "page_number": 138,
+      "block_id": "p0138-b0010",
+      "op": "set_cells",
+      "replacement_type": "table_row",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1898-99. <i>Statistical Returns</i>, p. 75.]",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0011",
+      "page_number": 138,
+      "block_id": "p0138-b0011",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Madras . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0138-b0012",
+      "page_number": 138,
+      "block_id": "p0138-b0012",
+      "op": "set_cells",
+      "replacement_type": "table_row",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1898-99. <i>Statistical Returns</i>, p. xxiv.]",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0310-b0030-note",
+      "page_number": 310,
+      "block_id": "p0310-b0030",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "source": "machine",
+      "note": "Unnumbered general 'Note.—' below Table I on page_0310.png."
+    },
+    {
+      "correction_id": "dutt-p0311-b0027-note",
+      "page_number": 311,
+      "block_id": "p0311-b0027",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "replacement_continues_from_prev": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0314-b0003-pensions-cap",
+      "page_number": 314,
+      "block_id": "p0314-b0003",
+      "op": "set_type",
+      "replacement_type": "table_caption",
+      "source": "machine",
+      "note": "Pixel-verified on page_0314.png: 'Pensions' is the section/table caption separating Table II (p. 289, 12 cols) from Table III (p. 290, 13 cols), not the page running header."
+    },
+    {
+      "correction_id": "dutt-p0314-b0031-note",
+      "page_number": 314,
+      "block_id": "p0314-b0031",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "source": "machine",
+      "note": "Unnumbered general 'Note.—' below Table III on page_0314.png."
+    },
+    {
+      "correction_id": "dutt-p0315-b0007-star-callouts",
+      "page_number": 315,
+      "block_id": "p0315-b0007",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<fnref>*</fnref>8,875",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<fnref>*</fnref>10,650",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<fnref>*</fnref>16,363",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "498",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,73,230",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "source": "machine",
+      "note": "Tag '*' callouts on right-hand spread p. 291 linking to '* Amount drawn by members of the Indian Civil Service...' on facing p. 290 (p0314-b0032)."
+    },
+    {
+      "correction_id": "dutt-p0315-b0024-split",
+      "page_number": 315,
+      "block_id": "p0315-b0024",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "block_id": "p0315-b0024-a",
+          "type": "caption",
+          "alignment": "left",
+          "continues_from_prev": true,
+          "tagged_text": "India is comparatively insignificant."
+        },
+        {
+          "block_id": "p0315-b0024-b",
+          "type": "footnote",
+          "alignment": "left",
+          "continues_from_prev": true,
+          "note_label": null,
+          "tagged_text": "tion of their pensions by deduction from their salaries."
+        }
+      ],
+      "source": "machine",
+      "note": "Separate right-hand spread continuations of 'Note.—' (p0314-b0031) and '* Amount drawn...' (p0314-b0032)."
+    },
+    {
+      "correction_id": "dutt-p0318-b0015-vide",
+      "page_number": 318,
+      "block_id": "p0318-b0015",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "source": "machine",
+      "note": "Pixel-verified on page_0318.png: italicized source line 'Vide Report...' below Appendix W table, not an unlinked footnote."
+    },
+    {
+      "correction_id": "dutt-p0348-b0001-res",
+      "page_number": 348,
+      "block_id": "p0348-b0001",
+      "op": "drop_residue",
+      "source": "machine",
+      "note": "Blank verso leaf (page_0348.png) showing faint reversed ink show-through."
+    },
+    {
+      "correction_id": "dutt-p0348-b0002-res",
+      "page_number": 348,
+      "block_id": "p0348-b0002",
+      "op": "drop_residue",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0348-b0003-res",
+      "page_number": 348,
+      "block_id": "p0348-b0003",
+      "op": "drop_residue",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0348-b0004-res",
+      "page_number": 348,
+      "block_id": "p0348-b0004",
+      "op": "drop_residue",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-b0004-lbp",
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine",
+      "note": "Preserve paragraph breaks across merged multi-paragraph Footnote 1 (Duke of Argyll despatch)."
+    },
+    {
+      "correction_id": "dutt-p0114-m1",
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-m2",
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-m3",
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-m4",
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0114-m5",
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-b0004-lbp",
+      "page_number": 115,
+      "block_id": "p0115-b0004",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_line_breaks_preserved": true,
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-m1",
+      "page_number": 115,
+      "block_id": "p0115-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-m2",
+      "page_number": 115,
+      "block_id": "p0115-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-m3",
+      "page_number": 115,
+      "block_id": "p0115-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    },
+    {
+      "correction_id": "dutt-p0115-m4",
+      "page_number": 115,
+      "block_id": "p0115-b0004",
+      "op": "merge_with_next",
+      "source": "machine"
+    }
+  ]
+}

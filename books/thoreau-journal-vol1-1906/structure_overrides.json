@@ -1,0 +1,14 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "thoreau-journal-vol1-1906",
+  "notes": "Wave 2 audit: merge sub-day P. M. false split (p. 367).",
+  "forbid_unit_splits": [
+    {
+      "page_number": 367,
+      "block_id": "p0367-b0003",
+      "bbox_y0": 470,
+      "anchor_text_prefix": "P. M. Walden. — I seem to discern the ve",
+      "source": "human"
+    }
+  ]
+}

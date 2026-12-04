@@ -1,0 +1,73 @@
+{
+  "version": "correction-v2",
+  "book_id": "joseph-conrad-life-letters-vol1-1927",
+  "created_at": "2026-12-01T01:42:52.379607+00:00",
+  "corrections": [
+    {
+      "correction_id": "conrad1-p0067-b0007-fn2",
+      "page_number": 67,
+      "block_id": "p0067-b0007",
+      "op": "set_text",
+      "replacement_note_label": "2",
+      "replacement_tagged_text": "They are related again in <i>The Arrow of Gold</i> (Part V, Chap. III).",
+      "source": "machine",
+      "note": "Strip duplicate leading <sup>1</sup> and bind to p. 41 inline callout 2 (compositor misnumbered footnote as 1 below continuation note, causing cross-page cascade onto pp. 42-43)."
+    },
+    {
+      "correction_id": "conrad1-p0093-b0005-year",
+      "page_number": 93,
+      "block_id": "p0093-b0005",
+      "op": "set_text",
+      "replacement_tagged_text": "Your misfortunes of the past year filled me with despair. I speak of it as a year already over, as I hope and trust fervently that your bad luck will be over with it. Fate is no doubt in part responsible, but your judgment is also to blame. This time, at least, after your accident, your cool judgment seems to have deserted you in accepting such a wretched ship as the <i>Palestine.</i> I quite understand that you made up your mind to do so to avoid being a burden to me in London, and to qualify by serving as a second officer for your final examination. But, my dear boy, you did not",
+      "source": "machine",
+      "note": "Pixel-verified on page_0093.png: faint loop on 'e' in 'year' is 100% legible."
+    },
+    {
+      "correction_id": "conrad1-p0213-b0004-minerva",
+      "page_number": 213,
+      "block_id": "p0213-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "On the 16th while I sat patting myself on the back I received a cable from a man called Maharg—also an old acquaintnce of mine, who is now in Johannesburg. Dazzled by my success with Rorke that fellow offered me the selling of 50 claims on the black reef next to the Minerva Mine (whose shares stand now at 20 per cent. premium). He was so certain of the value of that property that he did not want any cash for it. Was content to get paid in shares only,—but there were conditions about working capital and such like,—all calculated to guarantee the safety of future investors,—and therefore difficult to obtain from the common, garden kind of promoter. After a due amount of reflection I took the thing up. You know that I wanted funds for the base purpose of carrying on a wretched and useless existence. The thing was as honest as such things can be. In fact exceptionally so. It is a first-class property and offered cheap. I could with all due care for my honour (which is my only hereditary property) take it up. And I did so. I went over to Paris again but ultimately I have sold it here in London to people of high repute. It was exciting and interesting work and I had a glimpse into curious depths! Very curious!",
+      "source": "machine",
+      "note": "Pixel-verified 'Minerva' on page_0213.png; preserved authentic period typo 'acquaintnce' verbatim."
+    },
+    {
+      "correction_id": "conrad1-p0215-b0008-strip-sup",
+      "page_number": 215,
+      "block_id": "p0215-b0008",
+      "op": "set_text",
+      "replacement_tagged_text": "The division and numbering of the chapters were altered before the completion of the book and it is impossible now to know to what passages of the book Conrad was alluding.",
+      "source": "machine",
+      "note": "Strip redundant leading <sup>1</sup> already stored in note_label='1'."
+    },
+    {
+      "correction_id": "conrad1-p0215-b0009-strip-sup",
+      "page_number": 215,
+      "block_id": "p0215-b0009",
+      "op": "set_text",
+      "replacement_tagged_text": "A rare example of Conrad's using a French word for lack of an English equivalent.",
+      "source": "machine",
+      "note": "Strip redundant leading <sup>2</sup> already stored in note_label='2'."
+    },
+    {
+      "correction_id": "conrad1-p0224-b0013-fn3",
+      "page_number": 224,
+      "block_id": "p0224-b0013",
+      "op": "set_text",
+      "replacement_type": "footnote",
+      "replacement_note_label": "3",
+      "replacement_tagged_text": "Adolf Kriege",
+      "source": "machine",
+      "note": "Pixel-verified on page_0224.png: smudged superscript '3 Adolf Kriege' at foot of p. 190 was misread as scanner_residue '©Adolf Kriege'."
+    },
+    {
+      "correction_id": "conrad1-p0236-b0008-powers",
+      "page_number": 236,
+      "block_id": "p0236-b0008",
+      "op": "set_text",
+      "replacement_tagged_text": "Languidness was to be expected; only you must permit me to point out that the kind of languidness following upon influenza must not be combated otherwise than in spirit: <i>think</i> cheerfully,—even uproariously! —but do not overtax your physical powers.",
+      "source": "machine",
+      "note": "Pixel-verified 'powers' on page_0236.png."
+    }
+  ]
+}

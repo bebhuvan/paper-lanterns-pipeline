@@ -1,0 +1,22 @@
+[book]
+book_id = "napoleon-corsican-diary-1910"
+title = "The Corsican: A Diary of Napoleon's Life in His Own Words"
+author_or_editor = "Napoleon Bonaparte"
+authors = ["Napoleon Bonaparte"]
+publication_year = 1910
+subtitle = ""
+imprint = ""
+collection = "historical-diaries"
+genre = "diary"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-20261203-wave2"
+
+[source]
+archive_id = "corsicandiaryofn00napo_2"
+source_pdf = "sources/corsicandiaryofn00napo_2/corsicandiaryofn00napo_2.originals.pdf"
+source_pdf_sha256 = ""
+
+[extraction]
+profile = "claude_sonnet_epistolary"

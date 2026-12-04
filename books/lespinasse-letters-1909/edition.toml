@@ -1,0 +1,74 @@
+# Curated scholarly overlay for Letters of Mlle. de Lespinasse (1909).
+
+[edition]
+publisher = "Boston: J. B. Millet Company"
+translators = ["Katharine Prescott Wormeley"]
+editors = ["G. K. Fortescue"]
+
+[default_sender]
+name = "Julie de Lespinasse"
+source = "Section heading p. 41 (PDF leaf 57): LETTERS OF MLLE. DE LESPINASSE TO M. DE GUIBERT"
+
+[about]
+paragraphs = [
+  "Issued in 1909 in Boston by J. B. Millet Company in the Romances of Royalty / Marie Antoinette Edition (under the general editorship of G. K. Fortescue, LL.D., Keeper of Printed Books at the British Museum; copyright 1901 by Hardy, Pratt & Company; printed at the University Press, John Wilson and Son, Cambridge, U.S.A.), Katharine Prescott Wormeley's translation presents Julie de Lespinasse's passionate correspondence of 1773–1776 with Jacques-Antoine-Hippolyte, comte de Guibert.",
+  "Opening with C.-A. Sainte-Beuve's critical Introduction and early letters concerning Mme. du Deffand's salon, the volume concludes with contemporary memorials and correspondence by d'Alembert ('Portrait of Mlle. de Lespinasse'), Guibert ('The Eulogy of Eliza'), Frederick II of Prussia, and Voltaire on Mlle. de Lespinasse's death in May 1776, followed by an Index. Digitized from the Library of Congress 400 PPI continuous-tone JP2 copy on Internet Archive (lettersofmlledel01lesp, 374 PDF leaves), preserving French phrases, diacritics, and archival typography."
+]
+
+[[correspondents]]
+name = "Julie de Lespinasse"
+printed = ["Julie de Lespinasse", "Mlle. de Lespinasse", "MLLE. DE LESPINASSE"]
+
+[[correspondents]]
+name = "Comte de Guibert"
+printed = ["Jacques-Antoine-Hippolyte, comte de Guibert", "M. de Guibert", "M. DE GUIBERT"]
+
+[[correspondents]]
+name = "Jean le Rond d'Alembert"
+printed = ["d'Alembert", "D'Alembert", "D'ALEMBERT"]
+
+[[correspondents]]
+name = "Marquise du Deffand"
+printed = ["Mme. la Marquise du Deffand"]
+
+[[correspondents]]
+name = "Frederick II of Prussia"
+printed = ["King of Prussia"]
+
+[[correspondents]]
+name = "Voltaire"
+printed = ["Voltaire"]
+
+[[correspondents]]
+name = "C.-A. Sainte-Beuve"
+printed = ["C.-A. Sainte-Beuve"]
+
+[[people]]
+name = "Julie de Lespinasse"
+dates = "1732–1776"
+bio = "French Enlightenment salonnière and epistolary writer whose Paris salon gathered the leading Encyclopédistes, and whose letters to the Comte de Guibert (first published in 1809) became a landmark of French Romantic sensibility."
+wikipedia = "https://en.wikipedia.org/wiki/Julie_de_Lespinasse"
+
+[[people]]
+name = "Comte de Guibert"
+bio = "French general, military theorist (Essai général de tactique), and dramatist; recipient of Mlle. de Lespinasse's letters and author of 'The Eulogy of Eliza.'"
+wikipedia = "https://en.wikipedia.org/wiki/Jacques_Antoine_Hippolyte,_Comte_de_Guibert"
+
+[[people]]
+name = "Jean le Rond d'Alembert"
+bio = "French mathematician, philosopher, and co-editor of the Encyclopédie; devoted companion of Mlle. de Lespinasse who lived beneath her apartment on the rue Saint-Dominique and wrote her 'Portrait.'"
+wikipedia = "https://en.wikipedia.org/wiki/Jean_le_Rond_d%27Alembert"
+
+[[people]]
+name = "C.-A. Sainte-Beuve"
+bio = "French literary critic and historian whose Causeries du lundi essay introduces this edition."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Augustin_Sainte-Beuve"
+
+[[people]]
+name = "Katharine Prescott Wormeley"
+bio = "English-born American translator of classic French literature and memoirs (including Balzac, Molière, Saint-Simon, and Mlle. de Lespinasse)."
+wikipedia = "https://en.wikipedia.org/wiki/Katherine_Prescott_Wormeley"
+
+[[links]]
+label = "Internet Archive — Library of Congress copy (lettersofmlledel01lesp)"
+url = "https://archive.org/details/lettersofmlledel01lesp"
