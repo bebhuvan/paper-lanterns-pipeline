@@ -1,0 +1,21 @@
+[book]
+book_id = "danvers-india-china-letters-1898"
+title = "Letters from India and China During the Years 1854–1858"
+author_or_editor = "Robert William Danvers"
+authors = ["Robert William Danvers"]
+publication_year = 1898
+subtitle = ""
+imprint = "London and Aylesbury: Hazell, Watson, and Viney, Ld. (Printed for Private Circulation only), 1898"
+collection = "indian-epistolary-heritage"
+language = "en"
+declared_scripts = []
+profile = "qwen4_modern_english"
+active_run_id = "canonical-qwen4max-20261204"
+
+[source]
+archive_id = "indiachinaletters00danvrich"
+source_pdf = "sources/indiachinaletters00danvrich/indiachinaletters00danvrich.originals.pdf"
+source_pdf_sha256 = "10b6da76a9604b9930c77c28bc641e84cb953be4fe2d1bfb68424501db9b1590"
+
+[extraction]
+profile = "qwen4_modern_english"

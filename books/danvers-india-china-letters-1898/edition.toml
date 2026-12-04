@@ -1,0 +1,115 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Hazell, Watson, and Viney, Ld."  # title page (scan page 9): "Printed for Private Circulation only by / HAZELL, WATSON, AND VINEY, LD. / LONDON AND AYLESBURY / 1898"
+
+[default_sender]
+name = "Robert William Danvers"
+source = "Title page (scan page 9) prints 'LETTERS FROM INDIA AND CHINA DURING THE YEARS 1854–1858 BY ROBERT WILLIAM DANVERS 70TH BENGAL N.I.' and Introduction (scan pages 11–12, folios v–vi) confirms he wrote the family letters between February 1854 and August 1858."
+
+[about]
+paragraphs = [
+  "Written between February 1854 and August 7th, 1858 by Ensign (later Lieutenant) Robert William Danvers of the 70th Bengal Native Infantry—and attached as Interpreter to H.M.'s 5th Fusiliers during the First Relief and Second Siege of Lucknow—these ninety-four letters and dispatches record his outward voyage via Malta, Alexandria, and Madras, garrison life at Barrackpore, Umballa, and Delhi, the 1857 march up the Ganges under Havelock and Outram, the defence and relief of the Lucknow Residency, and his final campaign with the Military Train in Canton and Namtow (scan pages 9, 11–14, 17, 71, 169, 211).",
+  "Printed for private circulation only by Hazell, Watson, and Viney, Ld., London and Aylesbury in 1898 from the University of California Library copy (500 PPI JP2 originals, 236 leaves: frontispiece portrait, title page, Introduction folios v–viii, Contents folio ix, Parts I–III pp. 1–191, and Appendix pp. 193–214), the edition preserves original 1898 orthography, compositor forms ('Leiut.-Governor', 'Danyers', 'villlages'), Anglo-Indian transliterations ('chēētah', 'bārā-sing', 'dhoolie', 'Ghât'), redacted initials ('B——', 'L——'), and contemporary family footnotes verbatim."
+]
+
+[[correspondents]]
+name = "Frederick Dawes Danvers"
+printed = ["Father", "Fredk. Dawes Danvers, Esq.", "F. D. Danvers", "F. D. D."]
+
+[[correspondents]]
+name = "Charlotte Maria Danvers"
+printed = ["Mother"]
+
+[[correspondents]]
+name = "Sir Juland Danvers"
+printed = ["Juland", "Brother Juland", "Juland Danvers"]
+
+[[correspondents]]
+name = "James F. Danvers"
+printed = ["James", "Brother James", "James F. Danvers Esq."]
+
+[[correspondents]]
+name = "Mary Danvers (Mrs. William Brinton)"
+printed = ["Mary", "Sister Mary"]
+
+[[correspondents]]
+name = "Charlotte Danvers (Miss Danvers)"
+printed = ["Charlotte", "Sister Charlotte", "Miss Danvers"]
+
+[[correspondents]]
+name = "Georgina Danvers (Mrs. Edward Z. Thornton)"
+printed = ["Georgina", "Sister Georgina"]
+
+[[correspondents]]
+name = "Lydia Danvers (Mrs. Henry M. Sladen)"
+printed = ["Lydia", "Sister Lydia"]
+
+[[correspondents]]
+name = "Emily Danvers (Viscountess Hambleden)"
+printed = ["Emily", "Sister Emily"]
+
+[[correspondents]]
+name = "Rebecca Danvers (Mrs. Samuel B. Power)"
+printed = ["Rebecca", "Sister Rebecca"]
+
+[[correspondents]]
+name = "Amy Danvers (Mrs. F. N. Macnamara)"
+printed = ["Amy"]
+
+[[correspondents]]
+name = "Fanny Danvers (Lady Danvers)"
+printed = ["Fanny Danvers"]
+
+[[correspondents]]
+name = "Lieut.-Colonel J. D. Kennedy"
+printed = ["J. D. Kennedy", "Kennedy"]
+
+[[correspondents]]
+name = "Major-General Sir C. T. Van Straubenzee"
+printed = ["C. T. Van Straubenzee", "Straubenzee"]
+
+[[correspondents]]
+name = "Brigadier-General Sir Henry Havelock"
+printed = ["H. Havelock"]
+
+[[correspondents]]
+name = "Major-General Sir James Outram"
+printed = ["J. Outram"]
+
+[[correspondents]]
+name = "Admiral Sir Michael Seymour"
+printed = ["M. Seymour"]
+
+[[people]]
+name = "Robert William Danvers"
+dates = "1833–1858"
+bio = "Third son of Frederick Dawes and Charlotte Maria Danvers; educated at King's College, London, commissioned in the 70th Bengal Native Infantry (1854), served as Interpreter to H.M.'s 5th Fusiliers during the Relief of Lucknow (1857), and died at Namtow near Canton on August 12th, 1858 from an accidental musket discharge."
+
+[[people]]
+name = "Frederick Dawes Danvers"
+dates = "died 1867"
+bio = "Father of Robert William Danvers; served forty-five years as Registrar and Clerk of the Council of the Duchy of Lancaster before retiring in 1861 (scan page 11 footnote 1, scan page 50 footnote 1)."
+
+[[people]]
+name = "Sir Juland Danvers, K.C.S.I."
+bio = "Elder brother and primary family correspondent of Robert William Danvers, serving at the India House in London (scan page 23 footnote 1, scan page 92)."
+
+[[people]]
+name = "Sir Henry Havelock"
+dates = "1795–1857"
+bio = "British Brigadier-General commanding the Oudh Field Force in the September 1857 advance from Cawnpore to the Lucknow Residency, to whose relief force Danvers was attached as Interpreter (scan pages 9, 213–216)."
+
+[[people]]
+name = "Sir James Outram"
+dates = "1803–1863"
+bio = "Major-General and Chief Commissioner in Oudh who accompanied Havelock's relief column and subsequently commanded the 1st Division defending Alumbagh (scan pages 9, 213, 217–220)."
+
+[[people]]
+name = "Sir Charles Thomas Van Straubenzee"
+bio = "Major-General commanding Her Majesty's Troops in China who appointed Danvers to the Military Train at Canton and led the August 1858 expedition against Namtow (scan pages 13, 221–223, 231)."
+
+[[links]]
+label = "Letters from India and China (1898) at Internet Archive"
+url = "https://archive.org/details/indiachinaletters00danvrich"

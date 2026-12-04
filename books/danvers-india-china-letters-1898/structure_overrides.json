@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "danvers-india-china-letters-1898",
+  "notes": "Keep Friday. (p. 58), Wednesday, 16th. (p. 59) inside Letter to Sister Charlotte (April 10th, 1856), and Sunday, 7th. (p. 154) inside Letter to Sister Lydia (Dec 3rd, 1857).",
+  "forbid_unit_splits": [
+    {
+      "page_number": 58,
+      "block_id": "p0058-b0004",
+      "bbox_y0": 536.0,
+      "anchor_text_prefix": "Friday.—Well, I went out this morning, but not early; my lazy se",
+      "source": "human"
+    },
+    {
+      "page_number": 59,
+      "block_id": "p0059-b0004",
+      "bbox_y0": 305.0,
+      "anchor_text_prefix": "Wednesday, 16th.—I got a tiger the other night, but unfortunatel",
+      "source": "human"
+    },
+    {
+      "page_number": 154,
+      "block_id": "p0154-b0004",
+      "bbox_y0": 820.0,
+      "anchor_text_prefix": "Sunday, 7th.—I was suddenly ordered off yesterday to the old for",
+      "source": "human"
+    }
+  ]
+}
