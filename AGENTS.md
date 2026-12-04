@@ -84,3 +84,22 @@ Documentation sprawl and drift are treated as architectural defects enforced by 
    - `docs/FOUNDER_INTENT_AND_MANIFESTO.md` — Origin story (in Bhuvan's voice), solo mission, and philosophical manifesto.
    - `docs/ARCHITECTURE.md` — Single unified technical specification (pipeline, schemas, diplomatic/rubric standards, living failure-class taxonomy, model/resource view, targeted `P1 -> P2` proofing, audit checklist). Link to it; never copy its tables elsewhere.
    - `docs/LAB_NOTEBOOK.md` — Reproducible cross-book R&D benchmarks & falsification experiments **only**. Per-book run telemetry belongs strictly in JSON (`edition_manifest.json`, `cost_ledger.jsonl`) and auto-generated `CATALOG_STATUS.md`—never manual prose essays per book, and never leave handoff/scratch `.md` files behind after implementation lands.
+
+---
+
+## 7. Git Commit, Public Pipeline Sync & Live Release Discipline
+
+Agents must keep the repository clean without ever pushing or deploying unprompted:
+
+1. **Pre-Flight Hygiene & Parallel-Session Safety:**
+   - Run `git status --short` (and check file `mtime`s if dirty) at the start of every task and immediately before committing. Keep `git config core.hooksPath .githooks` active so `gitleaks` scans every staged commit.
+   - **Never** run `git reset --hard`, `git clean`, or blind `git add -A` / `git add .` when untracked or modified files outside your task exist. If another session is actively editing files (`mtime < 5 min`), do not stage or overwrite them; use isolated `git worktree` checkouts or `/swarm` `workspace="share"` for concurrent writers.
+2. **Tier 1 — Auto-Commit Locally at Every Verified Milestone (No Prompt Needed):**
+   - Once a requested task or milestone passes its verification gates, **commit locally before ending the task**—never leave completed, verified work sitting uncommitted in the working tree:
+     - *Pipeline / schema / prompt / test / doc changes*: `uv run ruff check src tests`, relevant `uv run pytest` tests, and `uv run lanterns doctor` pass (`./verify` for full pipeline waves).
+     - *Book or wave editions / Plane-2 remediations*: `uv run lanterns validate-edition <book_id> --external-tools --require-hugo` (`0` errors) and `uv run lanterns status` (`CATALOG_STATUS.md`) pass.
+   - Stage **explicit paths only** (`git add <paths>`) using Conventional Commits (`feat(...)`, `fix(...)`, `content(...)`, `docs(...)`, `chore(...)`). Never commit failing code, `--kind experiment` outputs, `.env*` secrets, or scratch scripts.
+3. **Tier 2 & Tier 3 — Never Push or Deploy Live Without Explicit Owner Instruction:**
+   - **Never** push to GitHub or run `wrangler deploy` automatically.
+   - **Public Pipeline Repo (`bebhuvan/paper-lanterns-pipeline`):** Sync **only** when the owner explicitly says `"push"`, `"sync public repo"`, or `"take live"`, exclusively via `./scripts/sync_public_pipeline.sh` (exports committed non-`library/` patches into an isolated `/tmp` clone, verifies `0` local `.env` values appear in any git object, runs `gitleaks git` + `gitleaks dir`, and fast-forwards `origin/main`).
+   - **Live Website (`paperlanterns.ink` / `../Paper Lanterns Site`):** Push and run `wrangler deploy` **only** when the owner explicitly says `"take live"` or `"deploy"`, after `../Paper Lanterns Site/verify` passes completely.

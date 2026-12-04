@@ -1,8 +1,10 @@
 # Paper Lanterns
 
-**An Archival Correspondence Digitization Compiler & Distributed Community Proofreading System**
+**An Archival Correspondence & Diary Digitization Compiler & Distributed Community Proofreading System**
 
-Paper Lanterns transforms historical scanned correspondence—letters, dispatches, telegrams, diaries-in-letters, and *Life and Letters* volumes—into verified, diplomatic public-domain digital editions. A sister project to **Project Akshara** (*"Project Gutenberg for India"*), Paper Lanterns treats correspondence as a first-class archival medium: simultaneously publishing **Complete Book Editions** (faithful from frontmatter through interleaved biography to index) and **Individual Online Letters** (each self-contained with its own framing context and linked scholarly apparatus).
+Live library: **[paperlanterns.ink](https://paperlanterns.ink)** · Website design repo: **[bebhuvan/paper-lanterns-site](https://github.com/bebhuvan/paper-lanterns-site)** · Pipeline code: **[bebhuvan/paper-lanterns-pipeline](https://github.com/bebhuvan/paper-lanterns-pipeline)**
+
+Paper Lanterns transforms historical scanned correspondence and journals—letters, dispatches, telegrams, historical diaries, and *Life and Letters* volumes—into verified, diplomatic public-domain digital editions. A sister project to **[Project Akshara](https://akshara.ink)** (*"Project Gutenberg for India"*), Paper Lanterns treats correspondence and diaries as first-class archival media: simultaneously publishing **Complete Book Editions** (faithful from frontmatter through interleaved biography to index) and **Individual Online Letters & Diary Entries** (each self-contained with its own framing context and linked scholarly apparatus).
 
 ---
 
