@@ -1,0 +1,100 @@
+# Curated scholarly overlay for Diary of Gideon Welles, Vol. I (1911).
+# Every fact is cited to this edition so readers can verify directly against the source pages.
+
+[edition]
+editors = ["Edgar T. Welles"]  # Preface signed "Edgar T. Welles." (p. vi, PDF p. 12); Introduction by John T. Morse, Jr. (title page, PDF p. 9)
+publisher = "Boston and New York: Houghton Mifflin Company (The Riverside Press, Cambridge)"  # title page (leaf 9); "Published October 1911" (copyright leaf 10)
+
+[default_sender]
+name = "Gideon Welles"
+source = "Title page (leaf 9): Diary of Gideon Welles, Secretary of the Navy under Lincoln and Johnson, Volume I (1861–March 30, 1864)"
+
+[about]
+paragraphs = [
+  "Published in October 1911 by Houghton Mifflin Company at the Riverside Press, Cambridge, Massachusetts (title page, leaf 9; copyright leaf 10), this first volume of the Diary of Gideon Welles preserves the private daily record kept by President Abraham Lincoln's Secretary of the Navy from the outbreak of the American Civil War in 1861 through March 30, 1864 (Chapters I–XVII, pp. 3–549, leaves 63–631). Edited and copyrighted by his son Edgar T. Welles (copyright leaf 10; Preface, pp. v–vi, leaves 11–12), the text was printed without mutilation or revision—retaining only indicated omissions of purely personal allusions—after eminent authorities advised against expurgation.",
+  "Preceded by Edgar T. Welles's Preface (pp. v–vi, leaves 11–12), the Table of Contents (pp. vii–xiii, leaves 13–19), and a biographical Introduction by John T. Morse, Jr. (pp. xvii–liii, leaves 23–59), the volume chronicles the Fort Sumter and Fort Pickens expeditions, the loss of the Norfolk Navy Yard, the Monitor and Merrimac crisis, Cabinet deliberations on emancipation and the Emancipation Proclamation, blockade policy, naval command controversies involving Du Pont, Wilkes, Dahlgren, and Porter, and an Appendix examining Admiralty Law (leaves 541–558).",
+  "This Paper Lanterns digital edition is transcribed with strict diplomatic fidelity from the University of Toronto Library continuous-tone copy on Internet Archive (diaryofgideonwel01welluoft, 500 PPI JP2 scans across 636 PDF leaves), preserving Welles's exact period orthography ('coöperate', 'Merrimac', 'to-day', 'programme'), editorial bracketed dates and omissions, small-caps headings, photogravure portrait plates (Illustrations, leaf 21), and all 56 original footnotes."
+]
+
+[[correspondents]]
+name = "Gideon Welles"
+printed = [
+  "Gideon Welles",
+  "Mr. Welles",
+  "Secretary Welles",
+]
+
+[[people]]
+name = "Gideon Welles"
+dates = "1802–1878"
+bio = "Born July 1, 1802, in Glastonbury, Connecticut; newspaper editor of the Hartford Times, Connecticut legislator, Chief of the Bureau of Provisions and Clothing in the Navy Department (1846–1849), and Secretary of the Navy under Presidents Lincoln and Johnson (1861–1869), who kept this diary in the evenings in Washington (Preface, leaf 11; Introduction, pp. xvii–liii, leaves 23–59)."
+wikipedia = "https://en.wikipedia.org/wiki/Gideon_Welles"
+
+[[people]]
+name = "Abraham Lincoln"
+dates = "1809–1865"
+bio = "Sixteenth President of the United States; central figure throughout Volume I in Cabinet discussions of the Sumter relief expedition, military command, emancipation, and naval blockade policy (title page, leaf 9; Contents, leaves 13–19)."
+wikipedia = "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+
+[[people]]
+name = "Edgar T. Welles"
+dates = "1843–1914"
+bio = "Son of Gideon Welles, literary executor, and copyright holder who edited and published the Diary after consulting historical authorities (copyright leaf 10; Preface, pp. v–vi, leaves 11–12)."
+
+[[people]]
+name = "John T. Morse, Jr."
+dates = "1840–1937"
+bio = "Boston biographer and historian who contributed the fifty-three-page biographical Introduction tracing Welles's early political career, Navy Department administration, and later years (title page, leaf 9; Introduction, pp. xvii–liii, leaves 23–59)."
+wikipedia = "https://en.wikipedia.org/wiki/John_T._Morse"
+
+[[people]]
+name = "William H. Seward"
+dates = "1801–1872"
+bio = "Secretary of State in Lincoln's Cabinet, whose foreign policy, blockade correspondence, and departmental rivalries with Welles and Chase recur throughout Volume I (Contents, leaves 13–19; portrait plate, leaf 21)."
+wikipedia = "https://en.wikipedia.org/wiki/William_H._Seward"
+
+[[people]]
+name = "Edwin M. Stanton"
+dates = "1814–1869"
+bio = "Secretary of War appointed in January 1862, whose relations with Lincoln, Seward, McClellan, and the Navy Department are frequently recorded by Welles (Contents, leaves 13–19)."
+wikipedia = "https://en.wikipedia.org/wiki/Edwin_Stanton"
+
+[[people]]
+name = "Salmon P. Chase"
+dates = "1808–1873"
+bio = "Secretary of the Treasury in Lincoln's Cabinet, whose financial policy, Cabinet resignation crisis of December 1862, and presidential aspirations are detailed across Volume I (Contents, leaves 13–19)."
+wikipedia = "https://en.wikipedia.org/wiki/Salmon_P._Chase"
+
+[[people]]
+name = "Gustavus V. Fox"
+dates = "1821–1883"
+bio = "Assistant Secretary of the Navy under Gideon Welles, closely involved in the Fort Sumter expedition, ironclad construction, and naval operations (Contents, leaves 13–17)."
+wikipedia = "https://en.wikipedia.org/wiki/Gustavus_Fox"
+
+[[people]]
+name = "Samuel Francis Du Pont"
+dates = "1803–1865"
+bio = "Rear-Admiral commanding the South Atlantic Blockading Squadron at Port Royal and the April 1863 ironclad attack on Charleston (Contents, leaves 14–17)."
+wikipedia = "https://en.wikipedia.org/wiki/Samuel_Francis_Du_Pont"
+
+[[people]]
+name = "John A. Dahlgren"
+dates = "1809–1870"
+bio = "Rear-Admiral and ordnance expert who succeeded Admiral Foote in command of the South Atlantic Blockading Squadron (Contents, leaves 14–19; portrait plate, leaf 21)."
+wikipedia = "https://en.wikipedia.org/wiki/John_A._Dahlgren"
+
+[[people]]
+name = "David Dixon Porter"
+dates = "1813–1891"
+bio = "Naval officer appointed to command the Mississippi Squadron (Western Flotilla) in October 1862 (Contents, leaf 14)."
+wikipedia = "https://en.wikipedia.org/wiki/David_Dixon_Porter"
+
+[[people]]
+name = "Charles Sumner"
+dates = "1811–1874"
+bio = "United States Senator from Massachusetts and Chair of the Senate Foreign Relations Committee, frequently consulted by Welles on prize law and British relations (Contents, leaves 15–18; portrait plate, leaf 21)."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Sumner"
+
+[[links]]
+label = "Internet Archive — University of Toronto Library copy (diaryofgideonwel01welluoft)"
+url = "https://archive.org/details/diaryofgideonwel01welluoft"

@@ -1,0 +1,118 @@
+{
+  "version": "correction-v2",
+  "book_id": "russell-diary-india-vol1-1860",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "wave1-adversarial-pixel-audit",
+  "generated_by": "wave1-adversarial-pixel-audit",
+  "created_at": "2026-12-04T05:09:06.465253+00:00",
+  "corrections": [
+    {
+      "correction_id": "rus-p6-res",
+      "page_number": 6,
+      "block_id": "p0006-b0001",
+      "anchor_text": "O",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Endpaper library accession mark",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "rus-p20-toc",
+      "page_number": 20,
+      "block_id": "p0020-b0004",
+      "anchor_text": "Page",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Contents PAGE column header",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "rus-p193-clear",
+      "page_number": 193,
+      "block_id": "p0193-b0004",
+      "anchor_text": "Whilst I am writing about it, I may as well relate an incident in connection wit",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Right-margin e's legible on scan",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "Whilst I am writing about it, I may as well relate an incident in connection with one of the Nana's chief advisers, which I mentioned to the Governor-General, who appeared much struck with it. After the repulse of the allies in their assault on Sebastopol, 18th June, an event closely followed by the death of Lord Raglan and a cessation of any operations, except such as were connected with a renewed assault upon the place, I went down for a few days to Constantinople, and, whilst stopping at Missirie's Hotel, saw, on several occasions, a handsome slim young man, of dark-olive complexion, dressed in an Oriental costume which was new to me, and covered with rings and finery. He spoke French and English, dined at the <i>table d'hôte,</i> and, as far as I could make out, was an Indian prince, who was on his way back from the prosecution of an unsuccessful claim against the East India Company in London. He had made the acquaintance of Mr. Doyne, who was going out to the Crimea as the superintendent of Sir Joseph Paxton's Army Works Corps, and by that gentleman he was introduced to me one fine summer's evening, as we were smoking on the roof of the hotel. I did not remember his name, but I recollect that he expressed great anxiety about a passage to the Crimea, “as,” said he, “I want to see this famous city, and those great Roostums, the Russians, who have beaten"
+    },
+    {
+      "correction_id": "rus-p257-imprint",
+      "page_number": 257,
+      "block_id": "p0257-b0002",
+      "anchor_text": "Day & Son, Lithrs to the Queen\n& New-York\nRoutledge\nWarne, &\nLondon",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Unscramble rotated lithograph imprint lines",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "Routledge, Warne, & Routledge, <unclear>London</unclear> & New-York.\nDay & Son, Lith<sup>rs</sup> to the Queen."
+    },
+    {
+      "correction_id": "rus-p267-pencil",
+      "page_number": 267,
+      "block_id": "p0267-b0004",
+      "anchor_text": "Kya k",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Handwritten pencil reader marginalia",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "rus-p329-pencil",
+      "page_number": 329,
+      "block_id": "p0329-b0005",
+      "anchor_text": "Choo",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Handwritten pencil reader marginalia",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "rus-seam-p358",
+      "page_number": 358,
+      "block_id": "p0358-b0003",
+      "anchor_text": "I came at last to an immense earthwork, which crossed the road, with a deep ditc",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left mid-sentence continuation from p.357",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_from_prev": true
+    },
+    {
+      "correction_id": "rus-seam-p373",
+      "page_number": 373,
+      "block_id": "p0373-b0004",
+      "anchor_text": "We passed through the 20th Regiment, which was left in possession of this positi",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Next page opens indented paragraph",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": false
+    },
+    {
+      "correction_id": "rus-p403-fn",
+      "page_number": 403,
+      "block_id": "p0403-b0008",
+      "anchor_text": "* He died shortly afterwards.",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Strip duplicate leading <i>*</i> echo",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "He died shortly afterwards."
+    }
+  ]
+}

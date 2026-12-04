@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "william-allingham-diary-1907",
+  "notes": "Model-sourced Phase 4 pixel audit: reunite 2 indented post-plate continuations (pp. 351, 399) and supply YYYY-MM ISO dates on 2 date-range entries.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 173,
+        "block_id": "p0173-b0006",
+        "bbox_y0": 462.0,
+        "anchor_text_prefix": "April 18 to 25.—In London, staying at Tom Taylor’s—old Mr. Barke",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1867-04"
+    },
+    {
+      "anchor": {
+        "page_number": 416,
+        "block_id": "p0416-b0005",
+        "bbox_y0": 255.0,
+        "anchor_text_prefix": "November 30 to December 8.—H. paying many calls, people all kind",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1888-11"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 350,
+      "block_id": "p0350-b0001",
+      "bbox_y0": 270.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 351,
+      "block_id": "p0351-b0002",
+      "bbox_y0": 105.0,
+      "anchor_text_prefix": "Nine years of subediting and editing Fraser, and what a list of ",
+      "source": "model"
+    },
+    {
+      "page_number": 398,
+      "block_id": "p0398-b0001",
+      "bbox_y0": 112.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 399,
+      "block_id": "p0399-b0002",
+      "bbox_y0": 108.0,
+      "anchor_text_prefix": "W. doesn't know. ‘There were so many Rameses. Overflow of the Ni",
+      "source": "model"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[book]
+book_id = "william-allingham-diary-1907"
+title = "William Allingham: A Diary"
+author_or_editor = "William Allingham"
+authors = ["William Allingham", "Helen Allingham (ed.)", "Dollie Radford (ed.)"]
+publication_year = 1907
+subtitle = ""
+imprint = "London: Macmillan and Co., Limited, 1907 (reprinted 1908)"
+collection = "historical-diaries"
+genre = "mixed"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "williamallingham00alli"
+source_pdf = "sources/williamallingham00alli/williamallingham00alli.originals.pdf"
+source_pdf_sha256 = "e20f22f3cb94f2c95365ec8330c111bf4a61174b835549bc2173666fbffb1425"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

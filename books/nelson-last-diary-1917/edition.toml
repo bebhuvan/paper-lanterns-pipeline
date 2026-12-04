@@ -1,0 +1,117 @@
+# Curated scholarly overlay for Nelson's Last Diary, September 13–October 21, 1805 (1917).
+# Every fact is cited to this edition so readers can verify directly against the source pages.
+
+[edition]
+editors = ["Gilbert Hudson"]  # title page (leaf 7): "With an Introduction and Notes by Gilbert Hudson"; Note signed "G. H." (leaf 17)
+publisher = "London: Elkin Mathews, Cork Street"  # title page (leaf 7): "M CM XVII"; printed by William Clowes and Sons, Limited, London (colophon, leaf 53)
+
+[default_sender]
+name = "Horatio, Viscount Nelson"
+source = "Title page (leaf 7): Nelson's Last Diary, September 13–October 21, 1805"
+
+[about]
+paragraphs = [
+  "Published in 1917 by Elkin Mathews of Cork Street, London, and printed by William Clowes and Sons, Limited (title page, leaf 7; colophon, leaf 53), this edition presents Admiral Lord Nelson's final private journal from his departure from Merton on September 13, 1805, to the morning of the Battle of Trafalgar on October 21, 1805. Transcribed and annotated by Gilbert Hudson at the suggestion of F. W. X. Fincham, Superintendent of the Literary Department at the Principal Probate Registry, Somerset House (Note, leaf 11), it reproduces the twenty-leaf red leather memorandum book preserved at Somerset House (Introduction, pp. 9–13, leaves 13–17).",
+  "Following the Private Diary (pp. 15–24, PDF pp. 19–30)—including the two missing leaves supplied from the British Museum transcript (pp. 20* and 23*, PDF pp. 25 and 29)—the volume prints Nelson's Trafalgar Codicil (pp. 25–26, PDF pp. 31–32), the Probate Affidavit sworn by Dr. William Beatty and Captain Thomas Masterman Hardy (pp. 27–29, PDF pp. 33–35), Gilbert Hudson's historical and textual Notes (pp. 30–40, PDF pp. 36–46), and seven Additional Letters written by Nelson to Lady Hamilton during the same weeks, drawn from Thomas Joseph Pettigrew's Memoirs Vol. II and the Alfred Morrison Collection (pp. 41–46, PDF pp. 47–52; Contents, PDF p. 9).",
+  "This Paper Lanterns digital edition is transcribed with strict diplomatic fidelity from the University of Toronto Library continuous-tone copy on Internet Archive (nelsonslastdiary00nelsuoft, 500 PPI JP2 scans across 58 PDF leaves), preserving Nelson's original orthography ('arrainged', 'fullfill', 'sayd', 'stopt', 'intreat'), nautical weather abbreviations ('Mode. Breezes ESE'), editorial '[sic]' and missing-fragment brackets, George Cruikshank's title-page vignette portrait (leaf 7; Contents, leaf 9), and the polytonic Greek quotation from Hesiod closing the Notes (p. 40, leaf 46)."
+]
+
+[[correspondents]]
+name = "Horatio, Viscount Nelson"
+printed = [
+  "Horatio, Viscount Nelson",
+  "Nelson and Bronté",
+  "Nelson and Bronte.",
+  "Nelson and Bronte",
+  "Nelson & Bronte",
+  "Lord Nelson",
+]
+
+[[correspondents]]
+name = "Emma, Lady Hamilton"
+printed = [
+  "Lady Hamilton",
+  "Emma, Lady Hamilton",
+  "My beloved Emma",
+  "my own dearest Emma",
+  "my dearest Emma",
+  "my dear Emma",
+  "Ly. H.",
+]
+
+[[correspondents]]
+name = "Horatia Nelson Thompson"
+printed = [
+  "Horatia Nelson",
+  "Horatia",
+  "Horatia Nelson Thompson",
+]
+
+[[people]]
+name = "Horatio, Viscount Nelson"
+dates = "1758–1805"
+bio = "Vice-Admiral of the White, Viscount Nelson and Duke of Bronté; kept this private diary from leaving Merton on September 13, 1805, until writing his final entry and codicil aboard HMS Victory off Cape Trafalgar on October 21, 1805 (leaves 13, 19, 31–32)."
+wikipedia = "https://en.wikipedia.org/wiki/Horatio_Nelson,_1st_Viscount_Nelson"
+
+[[people]]
+name = "Emma, Lady Hamilton"
+dates = "1765–1815"
+bio = "Recipient of Nelson's Additional Letters written off Dunmore, Portland, Plymouth, and Cadiz in September–October 1805, and commended together with Horatia to the King and Country in the Trafalgar Codicil (leaves 31–32, 47–52)."
+wikipedia = "https://en.wikipedia.org/wiki/Emma,_Lady_Hamilton"
+
+[[people]]
+name = "Horatia Nelson Thompson"
+dates = "1801–1881"
+bio = "Adopted daughter of Horatio Nelson and Emma, Lady Hamilton, named alongside Lady Hamilton in the Trafalgar Codicil and Dr. Beatty's Probate Affidavit (leaves 31–34)."
+wikipedia = "https://en.wikipedia.org/wiki/Horatia_Nelson"
+
+[[people]]
+name = "Gilbert Hudson"
+dates = "1873–1952"
+bio = "Editor of this 1917 diplomatic edition, who transcribed the original manuscript diary at Somerset House and authored the Introduction and Notes (title page, PDF p. 7; Note, PDF p. 11; Introduction, PDF pp. 13–17)."
+
+[[people]]
+name = "Sir Thomas Masterman Hardy"
+dates = "1769–1839"
+bio = "Captain of HMS Victory at Trafalgar who brought Nelson's Memorandum Book back to England and joined Dr. William Beatty in proving the Trafalgar Codicil (Introduction, PDF p. 13; Affidavit, PDF pp. 33–35)."
+wikipedia = "https://en.wikipedia.org/wiki/Sir_Thomas_Hardy,_1st_Baronet"
+
+[[people]]
+name = "Sir William Beatty"
+dates = "1773–1842"
+bio = "Surgeon aboard HMS Victory who attended Nelson's fatal wound at Trafalgar, authored Authentic Narrative of the Death of Nelson (1807), and swore the Probate Affidavit proving the Codicil (Introduction, leaf 13; Affidavit, leaves 33–35)."
+wikipedia = "https://en.wikipedia.org/wiki/William_Beatty_(surgeon)"
+
+[[people]]
+name = "Cuthbert Collingwood, 1st Baron Collingwood"
+dates = "1748–1810"
+bio = "Vice-Admiral and Nelson's second-in-command off Cadiz, mentioned in Nelson's diary and Additional Letters (leaves 47–52)."
+wikipedia = "https://en.wikipedia.org/wiki/Cuthbert_Collingwood,_1st_Baron_Collingwood"
+
+[[people]]
+name = "Sir Robert Calder"
+dates = "1745–1818"
+bio = "Vice-Admiral whose return to England for court-martial inquiry is recorded with sympathy in Nelson's letter of October 12, 1805 (leaves 51–52)."
+wikipedia = "https://en.wikipedia.org/wiki/Sir_Robert_Calder,_1st_Baronet"
+
+[[people]]
+name = "Sir Thomas Louis"
+dates = "1758–1807"
+bio = "Rear-Admiral commanding the detachment off Cadiz whose squadron is noted in the October 4, 1805 diary entry (leaf 25)."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Louis"
+
+[[people]]
+name = "Thomas Joseph Pettigrew"
+dates = "1791–1865"
+bio = "Surgeon and antiquary whose two-volume Memoirs of the Life of Vice-Admiral Lord Viscount Nelson (1849) supplied six of the seven Additional Letters to Lady Hamilton printed at the close of this edition (PDF pp. 47–52)."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Pettigrew"
+
+[[people]]
+name = "George Cruikshank"
+dates = "1792–1878"
+bio = "English caricaturist and illustrator after whose drawing the vignette portrait of Nelson on the title page was engraved (title page, leaf 7; Contents, leaf 9)."
+wikipedia = "https://en.wikipedia.org/wiki/George_Cruikshank"
+
+[[links]]
+label = "Internet Archive — University of Toronto Library copy (nelsonslastdiary00nelsuoft)"
+url = "https://archive.org/details/nelsonslastdiary00nelsuoft"

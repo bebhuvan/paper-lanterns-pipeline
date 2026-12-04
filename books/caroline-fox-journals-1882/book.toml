@@ -1,0 +1,22 @@
+[book]
+book_id = "caroline-fox-journals-1882"
+title = "Memories of Old Friends: Being Extracts from the Journals and Letters of Caroline Fox, of Penjerrick, Cornwall, from 1835 to 1871"
+author_or_editor = "Caroline Fox"
+authors = ["Caroline Fox", "Horace N. Pym (ed.)"]
+publication_year = 1883
+subtitle = "To which are added Fourteen Original Letters from J. S. Mill never before published"
+imprint = "London: Smith, Elder, & Co., 15 Waterloo Place, 1883"
+collection = "historical-diaries"
+genre = "mixed"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "memoriesoldfrien00foxc"
+source_pdf = "sources/memoriesoldfrien00foxc/memoriesoldfrien00foxc.originals.pdf"
+source_pdf_sha256 = "31b50e3725773a6e34943e1364ab2b888dc0bb1e47bcfed47a69a97e5247eeeb"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

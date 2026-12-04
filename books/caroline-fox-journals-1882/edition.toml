@@ -1,0 +1,120 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Smith, Elder, & Co."  # title leaf (PDF p. 7): "LONDON / SMITH, ELDER, & CO., 15 WATERLOO PLACE / 1883 / [All rights reserved]" ; printer leaf (PDF p. 8): "Ballantyne Press / BALLANTYNE, HANSON AND CO. / EDINBURGH AND LONDON"
+editors = ["Horace N. Pym"]  # title leaf (PDF p. 7): "EDITED BY HORACE N. PYM" ; dedication leaf (PDF p. 9): "TO Anna Maria Fox ... BY THE EDITOR. Harley Street, 1881."
+
+[default_sender]
+name = "Caroline Fox"
+source = "title leaf (PDF p. 7): \"Being Extracts from the Journals and Letters of Caroline Fox, of Penjerrick, Cornwall, From 1835 to 1871\"; all journal entries and primary letters are authored by Caroline Fox except where explicitly headed or signed by John Stuart Mill, John Sterling, or interleaved enclosures."
+
+[about]
+paragraphs = [
+  "Published in London by Smith, Elder, & Co. in 1883 (\"New and Revised Edition\") and edited by Horace N. Pym (dedication to Anna Maria Fox dated Harley Street, 1881, PDF p. 9), this volume presents Caroline Fox's surviving journals and correspondence from 1835 to 1871 across twenty-seven chronological chapters (pp. 1–417), preceded by Pym's biographical Memoir (PDF pp. 17–30) and followed by an Appendix of fourteen previously unpublished letters from John Stuart Mill to her brother Robert Barclay Fox (pp. 419–436) and an analytical Index (pp. 437–443).",
+  "Born into the prominent Quaker scientific and philanthropic Fox family of Falmouth and Penjerrick, Cornwall, Caroline Fox (1819–1871) kept vivid records of her conversations, reading, and correspondence with leading Victorian thinkers, poets, and reformers—including John Stuart Mill, John Sterling, Thomas and Jane Welsh Carlyle, William Wordsworth, Samuel Taylor Coleridge (via Sterling), Baron Bunsen, F. D. Maurice, Alfred Tennyson, and John Bright.",
+  "Digitized from the 400 PPI continuous-tone JP2 camera scans of the University of California, Santa Barbara copy (Internet Archive: memoriesoldfrien00foxc), this Paper Lanterns edition preserves Caroline Fox's diplomatic punctuation, italics, small caps, interleaved enclosures, verse extracts, and Horace N. Pym's biographical footnotes verbatim."
+]
+
+[[correspondents]]
+name = "Caroline Fox"
+printed = ["Caroline Fox", "C. F.", "Carry"]
+
+[[correspondents]]
+name = "John Stuart Mill"
+printed = ["John Stuart Mill", "J. S. Mill", "J. S. MILL"]
+
+[[correspondents]]
+name = "Robert Barclay Fox"
+printed = ["Robert Barclay Fox", "R. Barclay Fox", "Barclay Fox", "R. B. F."]
+
+[[correspondents]]
+name = "Elizabeth Treffry Carne"
+printed = ["E. T. Carne", "Elizabeth T. Carne"]
+
+[[correspondents]]
+name = "John Sterling"
+printed = ["John Sterling", "Sterling"]
+
+[[correspondents]]
+name = "Julia Maria Sterling"
+printed = ["J. M. Sterling"]
+
+[[correspondents]]
+name = "M. E. Tregelles"
+printed = ["M. E. Tregelles"]
+
+[[correspondents]]
+name = "Clara Mill"
+printed = ["Clara Mill"]
+
+[[correspondents]]
+name = "Lucy Hodgkin"
+printed = ["Lucy Hodgkin"]
+
+[[correspondents]]
+name = "Charlotte O'Brien"
+printed = ["Charlotte O'Brien", "Charlotte O’Brien"]
+
+[[people]]
+name = "Caroline Fox"
+dates = "1819–1871"
+bio = "English Quaker diarist and letter-writer of Penjerrick, Falmouth, Cornwall, whose journals (1835–1871) record intimate portraits and conversations of John Stuart Mill, John Sterling, Thomas Carlyle, Wordsworth, and Tennyson."
+wikipedia = "https://en.wikipedia.org/wiki/Caroline_Fox"
+
+[[people]]
+name = "Horace N. Pym"
+dates = "1844–1896"
+bio = "English solicitor, bibliophile, and editor of Memories of Old Friends (first published 1882; New and Revised Edition with J. S. Mill's letters, 1883)."
+wikipedia = "https://en.wikipedia.org/wiki/Horace_Pym"
+
+[[people]]
+name = "John Stuart Mill"
+dates = "1806–1873"
+bio = "English philosopher, political economist, and civil servant, close friend of the Fox family at Falmouth (1840–1843); fourteen of his original letters to Robert Barclay Fox appear in the Appendix of this 1883 edition."
+wikipedia = "https://en.wikipedia.org/wiki/John_Stuart_Mill"
+
+[[people]]
+name = "John Sterling"
+dates = "1806–1844"
+bio = "Scottish-born author, poet, and clergyman who spent his later years in Falmouth (1840–1843), introducing Caroline Fox and her brother Barclay to Carlyle's and Mill's circle."
+wikipedia = "https://en.wikipedia.org/wiki/John_Sterling_(author)"
+
+[[people]]
+name = "Thomas Carlyle"
+dates = "1795–1881"
+bio = "Scottish essayist, historian, and philosopher whose London lectures and conversations are extensively chronicled in Caroline Fox's journals."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Carlyle"
+
+[[people]]
+name = "Jane Welsh Carlyle"
+dates = "1801–1866"
+bio = "Scottish writer and letter-writer, wife of Thomas Carlyle and friend of Caroline Fox and John Sterling."
+wikipedia = "https://en.wikipedia.org/wiki/Jane_Welsh_Carlyle"
+
+[[people]]
+name = "Robert Were Fox"
+dates = "1789–1877"
+bio = "Cornish Quaker geologist, natural philosopher, and Fellow of the Royal Society, father of Caroline, Anna Maria, and Robert Barclay Fox, and inventor of the deflector dipping needle."
+wikipedia = "https://en.wikipedia.org/wiki/Robert_Were_Fox_the_Younger"
+
+[[people]]
+name = "Robert Barclay Fox"
+dates = "1817–1855"
+bio = "Cornish Quaker writer and brother of Caroline Fox, close friend and correspondent of John Stuart Mill and John Sterling; died in Egypt in 1855."
+
+[[people]]
+name = "Samuel Taylor Coleridge"
+dates = "1772–1834"
+bio = "English poet, literary critic, and philosopher; mentor to John Sterling, whose unpublished letter to Sterling is transcribed in Caroline Fox's journal for April 9, 1840."
+wikipedia = "https://en.wikipedia.org/wiki/Samuel_Taylor_Coleridge"
+
+[[people]]
+name = "William Wordsworth"
+dates = "1770–1850"
+bio = "English Romantic poet Laureate visited by Caroline Fox at Rydal Mount in the Lake District."
+wikipedia = "https://en.wikipedia.org/wiki/William_Wordsworth"
+
+[[links]]
+label = "Internet Archive (memoriesoldfrien00foxc)"
+url = "https://archive.org/details/memoriesoldfrien00foxc"

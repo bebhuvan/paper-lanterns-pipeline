@@ -1,0 +1,124 @@
+# Curated scholarly overlay for William Allingham: A Diary (1907; reprinted 1908).
+# Every fact is cited to this edition so readers can verify directly against the source pages.
+
+[edition]
+editors = ["Helen Allingham", "Dollie Radford"]  # title page (leaf 11): "EDITED BY H. ALLINGHAM and D. RADFORD"; Preface signed "HELEN ALLINGHAM." (leaf 14)
+publisher = "London: Macmillan and Co., Limited"  # title page (leaf 11); imprint leaf 12: "First Edition 1907 / Reprinted 1908"
+
+[default_sender]
+name = "William Allingham"
+source = "Title page (leaf 11): William Allingham: A Diary"
+
+[about]
+paragraphs = [
+  "First published in 1907 and reprinted in 1908 by Macmillan and Co., Limited, St. Martin's Street, London (title page, leaf 11; imprint leaf 12), William Allingham: A Diary brings together Allingham's unfinished autobiography of his childhood and youth at Ballyshannon, Co. Donegal, with chronological selections from his diaries, notebooks, and letters spanning 1824 to 1889 across twenty-three chapters, followed by a List of Works and an Index (Contents, pp. vii–viii, leaves 15–16).",
+  "Edited by his widow, the watercolourist Helen Allingham (1848–1926), with literary assistance from the poet Dollie Radford (1858–1920) and an Index compiled by Miss Toulmin Smith (Preface, pp. v–vi, leaves 13–14), the volume preserves vivid contemporary conversations with Alfred Tennyson, Thomas Carlyle, Dante Gabriel Rossetti, Robert Browning, Coventry Patmore, and Arthur Hugh Clough, alongside eight archival plates including Helen Allingham's portraits of Carlyle and Tennyson and D. G. Rossetti's cover design for Day and Night Songs (Illustrations, p. ix, leaf 17).",
+  "This Paper Lanterns digital edition is transcribed with strict diplomatic fidelity from the continuous-tone copy on Internet Archive (williamallingham00alli, 400 PPI JP2 scans across 442 PDF leaves), preserving original nineteenth-century spellings, Latin and French ligatures and diacritics, editorial square brackets, interspersed letters, inline verse quotations, and footnotes."
+]
+
+[[correspondents]]
+name = "William Allingham"
+printed = [
+  "William Allingham",
+  "W. Allingham, Junior",
+  "W. A., Jr.",
+  "W. A.",
+]
+
+[[correspondents]]
+name = "William Allingham (Senior)"
+printed = [
+  "My dear Father",
+  "His father",
+  "Father",
+]
+
+[[correspondents]]
+name = "Catherine Allingham"
+printed = [
+  "My dear Catherine",
+  "Catherine",
+]
+
+[[correspondents]]
+name = "William Barnes"
+printed = [
+  "Mr. Barnes",
+  "William Barnes",
+]
+
+[[life_periods]]
+label = "Ballyshannon & Early Autobiography"
+start = "1824"
+end = "1851"
+source = "Contents, p. vii (PDF p. 15): Chapters I–III (1824–1850)"
+
+[[life_periods]]
+label = "London, Customs & Lymington"
+start = "1851"
+end = "1871"
+source = "Contents, p. vii (PDF p. 15): Chapters IV–XI (1851–1870)"
+
+[[life_periods]]
+label = "Fraser's Magazine, Chelsea & Surrey"
+start = "1871"
+end = "1890"
+source = "Contents, pp. vii–viii (PDF pp. 15–16): Chapters XII–XXIII (1871–1889)"
+
+[[people]]
+name = "William Allingham"
+dates = "1824–1889"
+bio = "Irish poet, diarist, Customs officer, and editor of Fraser's Magazine, born at Ballyshannon, Co. Donegal; author of Day and Night Songs and these autobiographical chapters and diaries (title page, leaf 11; Chapter I, leaf 19)."
+wikipedia = "https://en.wikipedia.org/wiki/William_Allingham"
+
+[[people]]
+name = "Helen Allingham"
+dates = "1848–1926"
+bio = "English watercolourist and illustrator (née Paterson), wife of William Allingham and principal editor of this volume; contributed three portraits of Allingham, Carlyle, and Tennyson (Preface, leaves 13–14; Illustrations, leaf 17)."
+wikipedia = "https://en.wikipedia.org/wiki/Helen_Allingham"
+
+[[people]]
+name = "Dollie Radford"
+dates = "1858–1920"
+bio = "English poet and writer (Caroline Maitland Radford), co-editor credited on the title page as 'D. Radford' for literary assistance with the editorship (title page, leaf 11; Preface, leaf 14)."
+wikipedia = "https://en.wikipedia.org/wiki/Dollie_Radford"
+
+[[people]]
+name = "Alfred, Lord Tennyson"
+dates = "1809–1892"
+bio = "Poet Laureate of the United Kingdom and close friend of Allingham, whose conversations at Twickenham and Farringford appear throughout the diary (e.g., book pp. 55, 61, leaves 73, 79; portrait plate listed at leaf 17)."
+wikipedia = "https://en.wikipedia.org/wiki/Alfred,_Lord_Tennyson"
+
+[[people]]
+name = "Thomas Carlyle"
+dates = "1795–1881"
+bio = "Scottish essayist and historian of Cheyne Row, Chelsea, whose walks, table talk, and advice to Allingham recur across the London and Chelsea chapters (e.g., leaf 54, leaf 91; portrait plate listed at leaf 17)."
+wikipedia = "https://en.wikipedia.org/wiki/Thomas_Carlyle"
+
+[[people]]
+name = "Dante Gabriel Rossetti"
+dates = "1828–1882"
+bio = "Pre-Raphaelite poet and painter, intimate friend of Allingham in the 1850s and designer of the cover for Day and Night Songs (Illustrations, leaf 17; editorial note, leaf 90)."
+wikipedia = "https://en.wikipedia.org/wiki/Dante_Gabriel_Rossetti"
+
+[[people]]
+name = "Robert Browning"
+dates = "1812–1889"
+bio = "English poet and playwright whose literary circle and conversations with Allingham are recorded in the London and later diary chapters."
+wikipedia = "https://en.wikipedia.org/wiki/Robert_Browning"
+
+[[people]]
+name = "Coventry Patmore"
+dates = "1823–1896"
+bio = "English poet and critic who introduced Allingham to Tennyson's circle and showed him the manuscript of In Memoriam in August 1849 (book p. 55, leaf 73)."
+wikipedia = "https://en.wikipedia.org/wiki/Coventry_Patmore"
+
+[[people]]
+name = "Arthur Hugh Clough"
+dates = "1819–1861"
+bio = "English poet and friend of Allingham during his early London journalism months in 1854 (editorial note, leaf 90)."
+wikipedia = "https://en.wikipedia.org/wiki/Arthur_Hugh_Clough"
+
+[[links]]
+label = "Internet Archive — Isaac Foot Library copy (williamallingham00alli)"
+url = "https://archive.org/details/williamallingham00alli"

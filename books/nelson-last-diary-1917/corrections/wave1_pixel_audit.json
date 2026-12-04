@@ -1,0 +1,70 @@
+{
+  "version": "correction-v2",
+  "book_id": "nelson-last-diary-1917",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "wave1-adversarial-pixel-audit",
+  "generated_by": "wave1-adversarial-pixel-audit",
+  "created_at": "2026-12-04T05:09:06.465253+00:00",
+  "corrections": [
+    {
+      "correction_id": "nel-seam-p23",
+      "page_number": 23,
+      "block_id": "p0023-b0002",
+      "anchor_text": "Nautilus Sloop from Vice Adl. Collingwood bound to England with dispatches. At n",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left continuation from p.22",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_from_prev": true
+    },
+    {
+      "correction_id": "nel-seam-p29",
+      "page_number": 29,
+      "block_id": "p0029-b0002",
+      "anchor_text": "Cadiz bearing ESE by compass distance 16 leagues. At three the Colossus made the",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left continuation from p.28",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_from_prev": true
+    },
+    {
+      "correction_id": "nel-p34-text-fnref",
+      "page_number": 34,
+      "block_id": "p0034-b0002",
+      "anchor_text": "and this Deponent says that during an Action on the day aforesaid between His sa",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Fix rising-space ı -> space and wrap 2nd/3rd * callouts",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "and this Deponent says that during an Action on the day aforesaid between His said Majesty's Squadron & the Combined Fleets of France & Spain off Trafalgar the said Lord Viscount Nelson having been mortally wounded in the said Action soon after the same happened addressed himself to this Deponent and sayd “I am dying Doctor remember me to Lady Hamilton remember me to Horatia tell Lady <fnref>*</fnref> [Ham]ilton I have made a will and left her & Horatia a legacy <fnref>*</fnref> [to my] Country” And this Deponent says that the said Deceased <fnref>*</fnref> [sever]al times in the course of the same Day made declaration in the hearing of and to this Deponent to the same effect and having on the same day departed this life he the Deponent was present on board the said Ship with Sir Thomas Masterman Hardy Baronet then Thomas Masterman Hardy Esquire Captain of the said Ship when they found in the escrutoire of the said Deceased a Book wherein amongst other things are the words following to wit October the Twenty first one thousand eight hundred and five then in sight of the Combined Fleets of France and Spain distant about ten miles also the words “I leave Emma Lady Hamilton therefore a legacy to my King and Country that they will give her an ample provision to maintain her Rank in life I also leave to the beneficence of my country my adopted daughter Horatia Nelson Thompson” and ending “my relations it is needless to mention they will of course be amply provided for” and thus subscribed “Nelson & Bronte” and this Deponent says that having carefully viewed the Book hereto annexed marked A wherein the"
+    },
+    {
+      "correction_id": "nel-p46-greek",
+      "page_number": 46,
+      "block_id": "p0046-b0003",
+      "anchor_text": "Τοὶ μὲν δαίμονες εἰσὶ, Διὸς μεγάλου διὰ βουλάς,\n᾿Εσθλοὶ, ἐπιχθόνιοι, φύλακες, θν",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Precomposed U+1F18 Ἐσθλοὶ",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "<i>Τοὶ μὲν δαίμονες εἰσὶ, Διὸς μεγάλου διὰ βουλάς,\nἘσθλοὶ, ἐπιχθόνιοι, φύλακες, θνητῶν ἀνθρώπων.</i>"
+    },
+    {
+      "correction_id": "nel-p46-quote",
+      "page_number": 46,
+      "block_id": "p0046-b0004",
+      "anchor_text": "[For gods they are, through high Jove's counsel good,\nHaunting the earth, the gu",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Remove spurious space before closing quote",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "[For gods they are, through high Jove's counsel good,\nHaunting the earth, the guardians of mankind.]\""
+    }
+  ]
+}

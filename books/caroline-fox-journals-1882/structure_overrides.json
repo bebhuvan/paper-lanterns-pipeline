@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "caroline-fox-journals-1882",
+  "notes": "Model-sourced Phase 4 pixel audit: merge false paragraph split on p.153 and start distinct April 1853 diary entry on p.384 above rule.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 384,
+        "block_id": "p0384-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "Deputation from the Commercial Community of London to the Empero",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1853-04"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 153,
+      "block_id": "p0153-b0003",
+      "bbox_y0": 612.0,
+      "anchor_text_prefix": "Returned with Harriet Mill from Carlyle's lecture to their house",
+      "source": "model"
+    }
+  ]
+}

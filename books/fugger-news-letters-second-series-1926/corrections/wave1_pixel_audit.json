@@ -1,0 +1,3081 @@
+{
+  "version": "correction-v2",
+  "book_id": "fugger-news-letters-second-series-1926",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "wave1-adversarial-pixel-audit",
+  "generated_by": "wave1-adversarial-pixel-audit",
+  "created_at": "2026-12-04T05:09:06.465253+00:00",
+  "corrections": [
+    {
+      "correction_id": "fug-ednote-p0064-b0008",
+      "page_number": 64,
+      "block_id": "p0064-b0008",
+      "anchor_text": "Fernando Alvarez de Toledo, Duke of Alva, 1508-1583, Spanish statesman and gener",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0064-b0009",
+      "page_number": 64,
+      "block_id": "p0064-b0009",
+      "anchor_text": "Giovanni Andrea Doria, Prince of Malfi, Spanish Admiral, d. 1606.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0066-b0010",
+      "page_number": 66,
+      "block_id": "p0066-b0010",
+      "anchor_text": "Thomas Percy, 7th Earl of Northumberland, was beheaded on Aug. 22, 1572, as a Ca",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0066-b0011",
+      "page_number": 66,
+      "block_id": "p0066-b0011",
+      "anchor_text": "Charles Neville, 6th Earl of Westmorland, was outlawed in 1571 for",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0068-b0006",
+      "page_number": 68,
+      "block_id": "p0068-b0006",
+      "anchor_text": "Henry, Count von Brederode, 1531-1568. First of all in Spanish service in the Ne",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0070-b0004",
+      "page_number": 70,
+      "block_id": "p0070-b0004",
+      "anchor_text": "This may mean Sir Thomas Gresham, 1519-1579, a well-known financier and founder ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0070-b0014",
+      "page_number": 70,
+      "block_id": "p0070-b0014",
+      "anchor_text": "Odet de Coligny, 1517-1571, brother of Admiral Coligny, the first victim of the ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0077-b0008",
+      "page_number": 77,
+      "block_id": "p0077-b0008",
+      "anchor_text": "Charles Philippe de Croy, Marquis de Havré, 1549-1613, one of the leaders in the",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0078-b0002",
+      "page_number": 78,
+      "block_id": "p0078-b0002",
+      "anchor_text": "commissioned by the governments of the Netherlands to negotiate with the Queen f",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0078-b0003",
+      "page_number": 78,
+      "block_id": "p0078-b0003",
+      "anchor_text": "Don John of Austria, 1547-1578, a natural son of Charles V. Under his leadership",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0080-b0008",
+      "page_number": 80,
+      "block_id": "p0080-b0008",
+      "anchor_text": "Don John of Austria, reinforced by his nephew Alexander Farnese with 20,000 vete",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0080-b0009",
+      "page_number": 80,
+      "block_id": "p0080-b0009",
+      "anchor_text": "Prince. The Prince of Orange.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0081-b0004",
+      "page_number": 81,
+      "block_id": "p0081-b0004",
+      "anchor_text": "Ernst von Mandelsloh was Colonel in the service of Albert, Margrave of Brandenbu",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0081-b0008",
+      "page_number": 81,
+      "block_id": "p0081-b0008",
+      "anchor_text": "Escobedo was Private Secretary to Don John of Austria. Antonio Perez, 1559-1611,",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0083-b0008",
+      "page_number": 83,
+      "block_id": "p0083-b0008",
+      "anchor_text": "Sir Henry Cobham, 1538-1605, an English diplomatist of distinction. Ambassador i",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0083-b0009",
+      "page_number": 83,
+      "block_id": "p0083-b0009",
+      "anchor_text": "Archduke Mathias of Austria, 1557-1619, subsequently Holy Roman Emperor, son of ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0087-b0004",
+      "page_number": 87,
+      "block_id": "p0087-b0004",
+      "anchor_text": "Maximilian Hennin, Count de Bossu, General, first in Spanish service, then in th",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0087-b0008",
+      "page_number": 87,
+      "block_id": "p0087-b0008",
+      "anchor_text": "Charles, Lord Howard of Effingham, Earl of Nottingham, 1536-1624, Lord High Admi",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0087-b0009",
+      "page_number": 87,
+      "block_id": "p0087-b0009",
+      "anchor_text": "Philip III de Croy, third Duke of Aerschote, Prince of Chimay, 1526-1595, played",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0087-b0010",
+      "page_number": 87,
+      "block_id": "p0087-b0010",
+      "anchor_text": "Philip, Count Egmont, b. 1558, son of Count Lamoral Egmont executed in 1568. At ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0089-b0004",
+      "page_number": 89,
+      "block_id": "p0089-b0004",
+      "anchor_text": "John Lesley, Bishop of Ross, an accomplice in the Ridolfi plot and one of the mo",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0089-b0005",
+      "page_number": 89,
+      "block_id": "p0089-b0005",
+      "anchor_text": "Henry I of Lorraine, third Duke of Guise, Prince of Joinville, 1550-1588. He was",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0090-b0004",
+      "page_number": 90,
+      "block_id": "p0090-b0004",
+      "anchor_text": "Robert Dudley, Earl of Leicester, 1532 or 1533-1588, the well-known favourite of",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0094-b0002",
+      "page_number": 94,
+      "block_id": "p0094-b0002",
+      "anchor_text": "hoisted the Papal banner at Smerwick and the small Spanish force held out agains",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0094-b0003",
+      "page_number": 94,
+      "block_id": "p0094-b0003",
+      "anchor_text": "James Fitgerald Fitzmaurice, known as the Archtraitor, d. 1579, second son of Ma",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0097-b0004",
+      "page_number": 97,
+      "block_id": "p0097-b0004",
+      "anchor_text": "See Fugger News-Letters (First Series), Letter 19, Censorship.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0097-b0008",
+      "page_number": 97,
+      "block_id": "p0097-b0008",
+      "anchor_text": "Fuenterrabia, a village in the Spanish Province of San Sebastian close to Irun.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0097-b0009",
+      "page_number": 97,
+      "block_id": "p0097-b0009",
+      "anchor_text": "Duke Charles of Aragon became Duke of Terra Nova in 1561, Prince of Castell-Vetr",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0101-b0004",
+      "page_number": 101,
+      "block_id": "p0101-b0004",
+      "anchor_text": "John Stubbs or Stubbes was a very zealous Puritan who in 1579 published a protes",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0116-b0006",
+      "page_number": 116,
+      "block_id": "p0116-b0006",
+      "anchor_text": "James Douglas, fourth Earl of Morton, born 1530. He was Chancellor of Scotland a",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0116-b0007",
+      "page_number": 116,
+      "block_id": "p0116-b0007",
+      "anchor_text": "Henry Howard, Earl of Northampton, younger brother of Thomas",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0122-b0003",
+      "page_number": 122,
+      "block_id": "p0122-b0003",
+      "anchor_text": "Bertrand de Salignac, Marquis de la Mothe-Fénelon, d. 1599. Well-known French di",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0122-b0004",
+      "page_number": 122,
+      "block_id": "p0122-b0004",
+      "anchor_text": "Barnabas Brisson, 1531-1591, Advocate-General under Henry III, President of the ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0123-b0009",
+      "page_number": 123,
+      "block_id": "p0123-b0009",
+      "anchor_text": "François de Bourbon, Duc de Montpensier, 1539-1592, a very brave soldier who fou",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0124-b0003",
+      "page_number": 124,
+      "block_id": "p0124-b0003",
+      "anchor_text": "Sir William Stewart lived during the period between 1575 and 1603. He was a sold",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0124-b0004",
+      "page_number": 124,
+      "block_id": "p0124-b0004",
+      "anchor_text": "Sir Edward Norris, Governor of Ostend, had long been in command of the English t",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0126-b0004",
+      "page_number": 126,
+      "block_id": "p0126-b0004",
+      "anchor_text": "Thomas Howard, fourth Duke of Norfolk, son of the executed Earl of Surrey, 1536-",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0126-b0005",
+      "page_number": 126,
+      "block_id": "p0126-b0005",
+      "anchor_text": "Archibald Douglas, eighth Earl of Angus, 1525-1588. He took part in a rising aga",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0126-b0006",
+      "page_number": 126,
+      "block_id": "p0126-b0006",
+      "anchor_text": "Edward de Vere, seventeenth Earl of Oxford, 1550-1604, played an important part ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0133-b0006",
+      "page_number": 133,
+      "block_id": "p0133-b0006",
+      "anchor_text": "Santa Maria is an island in the Azores group.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0139-b0005",
+      "page_number": 139,
+      "block_id": "p0139-b0005",
+      "anchor_text": "Edmund Campion, 1540-1581, an English Jesuit who was Fellow of St. John's at Oxf",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0139-b0006",
+      "page_number": 139,
+      "block_id": "p0139-b0006",
+      "anchor_text": "Robert Parsons or Persons, 1546-1610, an English Jesuit, was Fellow of Balliol a",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0147-b0007",
+      "page_number": 147,
+      "block_id": "p0147-b0007",
+      "anchor_text": "“The Queen herself, to doe him Honour, accompanied him as far as Canterbury, and",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0151-b0007",
+      "page_number": 151,
+      "block_id": "p0151-b0007",
+      "anchor_text": "In the sea-fight off the Azores in July 1582 the French fleet, under Philippo St",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0151-b0008",
+      "page_number": 151,
+      "block_id": "p0151-b0008",
+      "anchor_text": "Esmé Stuart, sixth Seigneur d'Aubigny, first Duke of Lennox, 1542-1583. He was s",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0152-b0002",
+      "page_number": 152,
+      "block_id": "p0152-b0002",
+      "anchor_text": "he was expelled the country for alleged Catholicism, went in 1583 to Paris, trie",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0152-b0003",
+      "page_number": 152,
+      "block_id": "p0152-b0003",
+      "anchor_text": "Arthur Cossé, Duke of Brissac, Grand Panetier and Marshal of France. He served u",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0158-b0006",
+      "page_number": 158,
+      "block_id": "p0158-b0006",
+      "anchor_text": "Arabella Stuart, 1575-1615, daughter of Charles Stuart, Earl of Lennox, younger ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0171-b0004",
+      "page_number": 171,
+      "block_id": "p0171-b0004",
+      "anchor_text": "Henry Stanley, fourth Earl of Derby, 1531-1593, Privy Councillor in 1585, one of",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0177-b0007",
+      "page_number": 177,
+      "block_id": "p0177-b0007",
+      "anchor_text": "Sir William Pelham, d. 1587. He was first Lord Justice of Ireland, where he succ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0177-b0008",
+      "page_number": 177,
+      "block_id": "p0177-b0008",
+      "anchor_text": "Terra Nova is Newfoundland.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0182-b0003",
+      "page_number": 182,
+      "block_id": "p0182-b0003",
+      "anchor_text": "William Davison, 1541-1608, Secretary to Queen Elizabeth. He brought about the e",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0183-b0007",
+      "page_number": 183,
+      "block_id": "p0183-b0007",
+      "anchor_text": "Arthur Grey, fourteenth Lord Grey de Wilton, 1536-1593. Made Lord Deputy of Irel",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0183-b0008",
+      "page_number": 183,
+      "block_id": "p0183-b0008",
+      "anchor_text": "Sir Philip Sidney, 1554-1586, nephew of Leicester, one of the most noted poets o",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0186-b0007",
+      "page_number": 186,
+      "block_id": "p0186-b0007",
+      "anchor_text": "Anne, Princess of Denmark, 1574-1619, married in 1589 James VI, King of Scots, l",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0195-b0007",
+      "page_number": 195,
+      "block_id": "p0195-b0007",
+      "anchor_text": "Karl von Mansfeld, 1543-1595, Prince of the Empire, son of the Imperial Prince P",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0195-b0011",
+      "page_number": 195,
+      "block_id": "p0195-b0011",
+      "anchor_text": "Carlo Lanfranchi, an Italian merchant resident at Antwerp, who maintained very g",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0202-b0005",
+      "page_number": 202,
+      "block_id": "p0202-b0005",
+      "anchor_text": "Florent, Comte de Barlaymont, d. 1626, Governor of the Provinces of Namur and Ar",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0207-b0007",
+      "page_number": 207,
+      "block_id": "p0207-b0007",
+      "anchor_text": "Sir William Stanley, 1548-1630, served first under Alva in the Netherlands, then",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0208-b0002",
+      "page_number": 208,
+      "block_id": "p0208-b0002",
+      "anchor_text": "Subsequently he went often again to Spain, where he passed the remainder of his ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0208-b0003",
+      "page_number": 208,
+      "block_id": "p0208-b0003",
+      "anchor_text": "Christopher Mondragon, 1510-1596, a Spanish General who became a Field Marshal i",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0209-b0004",
+      "page_number": 209,
+      "block_id": "p0209-b0004",
+      "anchor_text": "Cameroon. Not to be confused with the Portuguese settlement in West Africa.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0221-b0004",
+      "page_number": 221,
+      "block_id": "p0221-b0004",
+      "anchor_text": "Jean Grusset, called Richardot, 1540-1609, President-in-Chief of the Privy Counc",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0221-b0005",
+      "page_number": 221,
+      "block_id": "p0221-b0005",
+      "anchor_text": "Frédéric Perennot de Champagney, 1530-1595, son of the Chancellor Perennot de Gr",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0221-b0009",
+      "page_number": 221,
+      "block_id": "p0221-b0009",
+      "anchor_text": "In addition to Monsieur de Bellièvre, specially sent to London to save Mary Stua",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0222-b0003",
+      "page_number": 222,
+      "block_id": "p0222-b0003",
+      "anchor_text": "Françis Verdugo, 1531-1595, Admiral-at-Sea, Royal Spanish General-Field Marshal,",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0225-b0009",
+      "page_number": 225,
+      "block_id": "p0225-b0009",
+      "anchor_text": "Philipp, Count von Hohenlohe, 1550-1606, repeatedly called in these letters Coun",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0226-b0006",
+      "page_number": 226,
+      "block_id": "p0226-b0006",
+      "anchor_text": "Mr. Buckhurst. See note on 265.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0234-b0004",
+      "page_number": 234,
+      "block_id": "p0234-b0004",
+      "anchor_text": "Albert (Albrecht VII, the Pious), Archduke of Austria, 1559-1621, Governor of th",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0234-b0005",
+      "page_number": 234,
+      "block_id": "p0234-b0005",
+      "anchor_text": "Don Alfonso Perez de Guzman, Duke of Medina Sidonia, an entirely incapable Admir",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0234-b0006",
+      "page_number": 234,
+      "block_id": "p0234-b0006",
+      "anchor_text": "See Fugger News-Letters (First Series), Letter 80, Drake at Cadiz.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0237-b0005",
+      "page_number": 237,
+      "block_id": "p0237-b0005",
+      "anchor_text": "Thomas Sackville, first Earl of Dorset, Baron Buckhurst, 1536-1608, English stat",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0241-b0004",
+      "page_number": 241,
+      "block_id": "p0241-b0004",
+      "anchor_text": "Horazio Pallavicini (Sir Horatio Pallavicini), merchant and diplomatist, d. 1600",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0242-b0003",
+      "page_number": 242,
+      "block_id": "p0242-b0003",
+      "anchor_text": "Vespasiano Gonzaga, Duca di Sabionetta, an Italian-born General in Spanish servi",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0254-b0003",
+      "page_number": 254,
+      "block_id": "p0254-b0003",
+      "anchor_text": "Rome was suddenly taken and sacked by an Imperial army under Charles, Duke of Bo",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0254-b0004",
+      "page_number": 254,
+      "block_id": "p0254-b0004",
+      "anchor_text": "In 1585, Antwerp was captured by the Duke of Parma after a long siege.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0262-b0002",
+      "page_number": 262,
+      "block_id": "p0262-b0002",
+      "anchor_text": "Mansfeld, the Duke of Aerschote, the Count von Arenberg, and Monsieur Montigny.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0262-b0003",
+      "page_number": 262,
+      "block_id": "p0262-b0003",
+      "anchor_text": "Charles, Count von Arenberg, 1550-1616. He was entrusted with diplomatic mission",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0262-b0004",
+      "page_number": 262,
+      "block_id": "p0262-b0004",
+      "anchor_text": "François de la Grange de Montigny, Marshal of France, 1556-1617, fought against ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0262-b0005",
+      "page_number": 262,
+      "block_id": "p0262-b0005",
+      "anchor_text": "Peter Ernest, Count, later Prince, von Mansfeld, 1517-1604, Spanish General in t",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0262-b0006",
+      "page_number": 262,
+      "block_id": "p0262-b0006",
+      "anchor_text": "Aerschote. See note on 41.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0271-b0005",
+      "page_number": 271,
+      "block_id": "p0271-b0005",
+      "anchor_text": "This may mean May 11, 1588, the so-called Day of Barricades, on which the heads ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0283-b0004",
+      "page_number": 283,
+      "block_id": "p0283-b0004",
+      "anchor_text": "John Francis Morosini, Cardinal and Bishop of Brescia, Papal Legate in France, 1",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0288-b0004",
+      "page_number": 288,
+      "block_id": "p0288-b0004",
+      "anchor_text": "Maximilian III, Archduke of Austria, son of the Emperor Maximilian II, 1558-1620",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0295-b0004",
+      "page_number": 295,
+      "block_id": "p0295-b0004",
+      "anchor_text": "Muley Hamed, 1578-1603, was King of Fez.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0301-b0005",
+      "page_number": 301,
+      "block_id": "p0301-b0005",
+      "anchor_text": "Gomez Suarez of the Cordua family was made Duke of Feria by Philip II in 1567.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0330-b0003",
+      "page_number": 330,
+      "block_id": "p0330-b0003",
+      "anchor_text": "Pierre de Gondi, 1533-1616, Cardinal and Bishop of Paris. A zealous supporter of",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0330-b0004",
+      "page_number": 330,
+      "block_id": "p0330-b0004",
+      "anchor_text": "Philippe de Lenoncourt, Cardinal and Archbishop of Rheims, 1526-1591.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0330-b0005",
+      "page_number": 330,
+      "block_id": "p0330-b0005",
+      "anchor_text": "Charles, Cardinal of Vendôme, of the House of Bourbon, 1523-1590.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0332-b0014",
+      "page_number": 332,
+      "block_id": "p0332-b0014",
+      "anchor_text": "Azabra, a Spanish word meaning a Cantabrian brig of from 160 to 170 tons burthen",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0334-b0003",
+      "page_number": 334,
+      "block_id": "p0334-b0003",
+      "anchor_text": "The English alchemist Edward Kelley, 1555-1595, perhaps studied at Oxford, and w",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0337-b0010",
+      "page_number": 337,
+      "block_id": "p0337-b0010",
+      "anchor_text": "This Bishop of Évreux was Jacques du Perron, later a Cardinal, 1556-1618.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0337-b0011",
+      "page_number": 337,
+      "block_id": "p0337-b0011",
+      "anchor_text": "Sophi. See note on 8.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0337-b0012",
+      "page_number": 337,
+      "block_id": "p0337-b0012",
+      "anchor_text": "Philip Emanuel de Lorraine, Duc de Mercœur, often also called Mercurio, 1558-160",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0338-b0002",
+      "page_number": 338,
+      "block_id": "p0338-b0002",
+      "anchor_text": "Duke entered into Imperial service, fought the Turks as Lieutenant-General and d",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0338-b0003",
+      "page_number": 338,
+      "block_id": "p0338-b0003",
+      "anchor_text": "Charles of Lorraine, Duke of Mayenne, second son of Francis of Lorraine, Duke of",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0338-b0004",
+      "page_number": 338,
+      "block_id": "p0338-b0004",
+      "anchor_text": "Louviers, a small Norman town, captured for Henry IV by the Marshal de Biron on ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0338-b0005",
+      "page_number": 338,
+      "block_id": "p0338-b0005",
+      "anchor_text": "Charles of Lorraine, fourth Duke of Guise, Prince of Dombes, Admiral of the Seas",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0343-b0004",
+      "page_number": 343,
+      "block_id": "p0343-b0004",
+      "anchor_text": "Robert Devereux, second Earl of Essex, 1567-1601, the well-known favourite of El",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0348-b0003",
+      "page_number": 348,
+      "block_id": "p0348-b0003",
+      "anchor_text": "Juan de Vargas was brought to the Netherlands by Alva in 1567 and made President",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0348-b0004",
+      "page_number": 348,
+      "block_id": "p0348-b0004",
+      "anchor_text": "For participating in the rising which took place at Saragossa because of the arr",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0348-b0011",
+      "page_number": 348,
+      "block_id": "p0348-b0011",
+      "anchor_text": "Thomas Cavendish (Candis), 1560(?)-1592, a well-known freebooter",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0350-b0006",
+      "page_number": 350,
+      "block_id": "p0350-b0006",
+      "anchor_text": "The Turkish word chouse used to mean herald. In modern use it signifies non-comm",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0358-b0006",
+      "page_number": 358,
+      "block_id": "p0358-b0006",
+      "anchor_text": "The great ship Madre de Dios was taken by Sir John Burgh, 1562-1593.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0358-b0007",
+      "page_number": 358,
+      "block_id": "p0358-b0007",
+      "anchor_text": "Flores is one of the Azores.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0362-b0005",
+      "page_number": 362,
+      "block_id": "p0362-b0005",
+      "anchor_text": "François Savary, Comte de Brèves, 1560-1628, a well-known French diplomatist, wh",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0363-b0004",
+      "page_number": 363,
+      "block_id": "p0363-b0004",
+      "anchor_text": "Sir Martin Frobisher, 1535-1594, a renowned English sailor, who specially devote",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0367-b0005",
+      "page_number": 367,
+      "block_id": "p0367-b0005",
+      "anchor_text": "Blois. Presumably Blaze is meant.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0369-b0004",
+      "page_number": 369,
+      "block_id": "p0369-b0004",
+      "anchor_text": "Bailo or Baylo, Consul General and diplomatic representative of the Venetian Rep",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0369-b0005",
+      "page_number": 369,
+      "block_id": "p0369-b0005",
+      "anchor_text": "Friedrich von Kreckwitz, Imperial ambassador at Constantinople. After the defeat",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0378-b0008",
+      "page_number": 378,
+      "block_id": "p0378-b0008",
+      "anchor_text": "Large handsome bumpers of silver or gold were then called “heads.”",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0379-b0009",
+      "page_number": 379,
+      "block_id": "p0379-b0009",
+      "anchor_text": "This was the Van Verre Co., founded in 1593 and at the time the most important D",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0397-b0004",
+      "page_number": 397,
+      "block_id": "p0397-b0004",
+      "anchor_text": "Sir Francis Vere, 1560-1609, General of the English troops in the service of the",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0397-b0008",
+      "page_number": 397,
+      "block_id": "p0397-b0008",
+      "anchor_text": "See Fugger News-Letters (First Series), Letter 163, Drake.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0398-b0004",
+      "page_number": 398,
+      "block_id": "p0398-b0004",
+      "anchor_text": "George Everard, Count of Solms, Lord of Münsterberg, 1568-1602, second son of Co",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0413-b0012",
+      "page_number": 413,
+      "block_id": "p0413-b0012",
+      "anchor_text": "Sir Walter Raleigh, 1552-1618. He played an important part at the Court of Eliza",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0427-b0005",
+      "page_number": 427,
+      "block_id": "p0427-b0005",
+      "anchor_text": "Nicole de Neufville, Seigneur de Villeroi, 1542-1617, French Secretary of State,",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0427-b0012",
+      "page_number": 427,
+      "block_id": "p0427-b0012",
+      "anchor_text": "Michael I, the Brave, Prince of Wallachia, murdered 1601.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0446-b0005",
+      "page_number": 446,
+      "block_id": "p0446-b0005",
+      "anchor_text": "Duke Charles, 1550-1611, became King of Sweden in 1604 as Charles IX. He fought ",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0446-b0006",
+      "page_number": 446,
+      "block_id": "p0446-b0006",
+      "anchor_text": "Maurice, Landgrave of Hesse-Cassel, 1572-1632. He abdicated in 1626.",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0462-b0008",
+      "page_number": 462,
+      "block_id": "p0462-b0008",
+      "anchor_text": "Sir Anthony Shirley or Sherley, 1565-1633. He was at first a freebooter who made",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0470-b0009",
+      "page_number": 470,
+      "block_id": "p0470-b0009",
+      "anchor_text": "John, called The Monk, Count of Nassau and Siegen, 1561-1624, a soldier. He serv",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-ednote-p0349-b0003",
+      "page_number": 349,
+      "block_id": "p0349-b0003",
+      "anchor_text": "and the second Englishman to sail round the world. He died on one of his voyages",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Uncalled post-letter historical commentary note (0 inline callouts on scan)",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "editorial"
+    },
+    {
+      "correction_id": "fug-p13-richer",
+      "page_number": 13,
+      "block_id": "p0013-b0002",
+      "anchor_text": "At the Bavarian Court in Munich in May, 1560, was celebrated the wedding of the ",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Crisp 'richer' on scan",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "<sc>At</sc> the Bavarian Court in Munich in May, 1560, was celebrated the wedding of the wealthy Augsburg merchant Hans Fugger. He bore the Christian name of the first man of his family known to outside history, but vast was the gap between the modest hand-loom weaver Hans Fugger who followed his trade in Graben on the Lech meadow and this Hans Fugger who lived like a king and was certainly far richer than many kings of his time. During the two centuries which had passed since the first appearance of the Fugger family at Augsburg, the House had gathered vast wealth, had become banker to Popes and Emperors ; and, since money always has ruled the world, the Fuggers could count themselves among the mightiest upon earth, even though they only held the dearly purchased title of Counts of the Holy Roman Empire."
+    },
+    {
+      "correction_id": "fug-p34-drop",
+      "page_number": 34,
+      "block_id": "p0034-b0003",
+      "anchor_text": null,
+      "op": "drop_residue",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Aborted empty toc_entry duplicating p0034-b0004 bbox",
+      "created_at": "2026-12-04T05:09:06.465253+00:00"
+    },
+    {
+      "correction_id": "fug-p39-drop",
+      "page_number": 39,
+      "block_id": "p0039-b0004",
+      "anchor_text": null,
+      "op": "drop_residue",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Aborted empty toc_entry duplicating p0039-b0005 bbox",
+      "created_at": "2026-12-04T05:09:06.465253+00:00"
+    },
+    {
+      "correction_id": "fug-p72-res",
+      "page_number": 72,
+      "block_id": "p0072-b0002",
+      "anchor_text": "[faint show-through printing at foot of leaf]",
+      "op": "set_type",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Blank plate verso faint show-through",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_type": "scanner_residue"
+    },
+    {
+      "correction_id": "fug-seam-p90",
+      "page_number": 90,
+      "block_id": "p0090-b0011",
+      "anchor_text": "On the twenty-fourth of this month Duke John Casimir arrived in England and reac",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left continuation onto p.91",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": true
+    },
+    {
+      "correction_id": "fug-seam-p91",
+      "page_number": 91,
+      "block_id": "p0091-b0003",
+      "anchor_text": "The Queen has given orders that greater honour be shown to His Serene Highness t",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left continuation from p.90",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_from_prev": true
+    },
+    {
+      "correction_id": "fug-seam-p332",
+      "page_number": 332,
+      "block_id": "p0332-b0003",
+      "anchor_text": "Thus we shall have a strange summer and no mention of the long-desired peace.",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left mid-sentence continuation from p.331",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_from_prev": true
+    },
+    {
+      "correction_id": "fug-p99-aequorei",
+      "page_number": 99,
+      "block_id": "p0099-b0002",
+      "anchor_text": "Aemulus œquorei, admiratorque Draconis\nCommodiore via, et spacijs breuioribus Or",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Cavendish Latin epigram prints æquorei",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "<i>Aemulus æquorei, admiratorque Draconis\nCommodiore via, et spacijs breuioribus Orbem\nCircumagens, patriam multa cum laude reuiſi;\nPluraque Neptuno et dignißima Marte peregi.\nSi Mare Cretenſis nescit, tum neſciet Anglus\nOceanum, et viuet positis inglorius armis.</i>"
+    },
+    {
+      "correction_id": "fug-p113-chinasilk",
+      "page_number": 113,
+      "block_id": "p0113-b0019",
+      "anchor_text": "China silk | I·2",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Scan prints numeral 1·2, not I·2",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "China silk"
+        },
+        {
+          "text": "1·2"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0004",
+      "page_number": 41,
+      "block_id": "p0041-b0004",
+      "anchor_text": "297. | Municipal Food Control | 160",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "297. Municipal Food Control"
+        },
+        {
+          "text": "160"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0005",
+      "page_number": 41,
+      "block_id": "p0041-b0005",
+      "anchor_text": "298. | The Prince of Parma and the English Commissioners | 161",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "298. The Prince of Parma and the English Commissioners"
+        },
+        {
+          "text": "161"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0006",
+      "page_number": 41,
+      "block_id": "p0041-b0006",
+      "anchor_text": "299. | A Far Cry from Constantinople | 161",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "299. A Far Cry from Constantinople"
+        },
+        {
+          "text": "161"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0007",
+      "page_number": 41,
+      "block_id": "p0041-b0007",
+      "anchor_text": "300. | English Trade in the Elbe | 162",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "300. English Trade in the Elbe"
+        },
+        {
+          "text": "162"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0008",
+      "page_number": 41,
+      "block_id": "p0041-b0008",
+      "anchor_text": "301. | Hans Limburger sees the Armada at Sea | 163",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "301. Hans Limburger sees the Armada at Sea"
+        },
+        {
+          "text": "163"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0009",
+      "page_number": 41,
+      "block_id": "p0041-b0009",
+      "anchor_text": "302. | The Pope is in alliance with Spain | 163",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "302. The Pope is in alliance with Spain"
+        },
+        {
+          "text": "163"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0010",
+      "page_number": 41,
+      "block_id": "p0041-b0010",
+      "anchor_text": "303. | Impréssment of Foreign Sailors | 164",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "303. Impréssment of Foreign Sailors"
+        },
+        {
+          "text": "164"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0011",
+      "page_number": 41,
+      "block_id": "p0041-b0011",
+      "anchor_text": "304. | Rumoured Defeat of the Armada | 164",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "304. Rumoured Defeat of the Armada"
+        },
+        {
+          "text": "164"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0012",
+      "page_number": 41,
+      "block_id": "p0041-b0012",
+      "anchor_text": "305. | The Armada has joined the Prince of Parma | 165",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "305. The Armada has joined the Prince of Parma"
+        },
+        {
+          "text": "165"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0013",
+      "page_number": 41,
+      "block_id": "p0041-b0013",
+      "anchor_text": "306. | Perhaps the Armada will not sail | 165",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "306. Perhaps the Armada will not sail"
+        },
+        {
+          "text": "165"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0014",
+      "page_number": 41,
+      "block_id": "p0041-b0014",
+      "anchor_text": "307. | The Armada has been destroyed in a Storm | 165",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "307. The Armada has been destroyed in a Storm"
+        },
+        {
+          "text": "165"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0015",
+      "page_number": 41,
+      "block_id": "p0041-b0015",
+      "anchor_text": "308. | It has sailed home because of Plague | 166",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "308. It has sailed home because of Plague"
+        },
+        {
+          "text": "166"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0016",
+      "page_number": 41,
+      "block_id": "p0041-b0016",
+      "anchor_text": "309. | Anxiety to hear of the Success of the Armada | 166",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "309. Anxiety to hear of the Success of the Armada"
+        },
+        {
+          "text": "166"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0017",
+      "page_number": 41,
+      "block_id": "p0041-b0017",
+      "anchor_text": "310. | Peace Negotiations continue slowly | 167",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "310. Peace Negotiations continue slowly"
+        },
+        {
+          "text": "167"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0018",
+      "page_number": 41,
+      "block_id": "p0041-b0018",
+      "anchor_text": "311. | The Pope must raise Money for Spain | 168",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "311. The Pope must raise Money for Spain"
+        },
+        {
+          "text": "168"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0019",
+      "page_number": 41,
+      "block_id": "p0041-b0019",
+      "anchor_text": "312. | Hans Buttber's Account of the Armada | 168",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "312. Hans Buttber's Account of the Armada"
+        },
+        {
+          "text": "168"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0020",
+      "page_number": 41,
+      "block_id": "p0041-b0020",
+      "anchor_text": "313. | Armada beaten, English in pursuit | 169",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "313. Armada beaten, English in pursuit"
+        },
+        {
+          "text": "169"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0021",
+      "page_number": 41,
+      "block_id": "p0041-b0021",
+      "anchor_text": "314. | The Armada back at Corunna. No great damage | 169",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "314. The Armada back at Corunna. No great damage"
+        },
+        {
+          "text": "169"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0022",
+      "page_number": 41,
+      "block_id": "p0041-b0022",
+      "anchor_text": "315. | Wholesale Destruction in the North Sea | 170",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "315. Wholesale Destruction in the North Sea"
+        },
+        {
+          "text": "170"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0023",
+      "page_number": 41,
+      "block_id": "p0041-b0023",
+      "anchor_text": "316. | The Pope regrets the Armada is back at Corunna | 173",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "316. The Pope regrets the Armada is back at Corunna"
+        },
+        {
+          "text": "173"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0024",
+      "page_number": 41,
+      "block_id": "p0041-b0024",
+      "anchor_text": "317. | Prizes in English Harbours | 173",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "317. Prizes in English Harbours"
+        },
+        {
+          "text": "173"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0025",
+      "page_number": 41,
+      "block_id": "p0041-b0025",
+      "anchor_text": "318. | Philip II's Gout is much worse | 174",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "318. Philip II's Gout is much worse"
+        },
+        {
+          "text": "174"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0026",
+      "page_number": 41,
+      "block_id": "p0041-b0026",
+      "anchor_text": "319. | No Papal Favours till the Armada succeeds | 174",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "319. No Papal Favours till the Armada succeeds"
+        },
+        {
+          "text": "174"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0027",
+      "page_number": 41,
+      "block_id": "p0041-b0027",
+      "anchor_text": "320. | No Audiences at the Escorial | 174",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "320. No Audiences at the Escorial"
+        },
+        {
+          "text": "174"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0028",
+      "page_number": 41,
+      "block_id": "p0041-b0028",
+      "anchor_text": "321. | Rome hears the Armada has beaten the English | 174",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "321. Rome hears the Armada has beaten the English"
+        },
+        {
+          "text": "174"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0029",
+      "page_number": 41,
+      "block_id": "p0041-b0029",
+      "anchor_text": "322. | Prague rejoices over the Success of the Armada | 175",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "322. Prague rejoices over the Success of the Armada"
+        },
+        {
+          "text": "175"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0030",
+      "page_number": 41,
+      "block_id": "p0041-b0030",
+      "anchor_text": "323. | The Armada in the North of England | 175",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "323. The Armada in the North of England"
+        },
+        {
+          "text": "175"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0031",
+      "page_number": 41,
+      "block_id": "p0041-b0031",
+      "anchor_text": "324. | Prague gives details of the Spanish Victory | 175",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "324. Prague gives details of the Spanish Victory"
+        },
+        {
+          "text": "175"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0032",
+      "page_number": 41,
+      "block_id": "p0041-b0032",
+      "anchor_text": "325. | Liberation of Mohammedan Prisoners by France | 176",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "325. Liberation of Mohammedan Prisoners by France"
+        },
+        {
+          "text": "176"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0033",
+      "page_number": 41,
+      "block_id": "p0041-b0033",
+      "anchor_text": "326. | Illusory Peace Negotiations | 176",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "326. Illusory Peace Negotiations"
+        },
+        {
+          "text": "176"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0034",
+      "page_number": 41,
+      "block_id": "p0041-b0034",
+      "anchor_text": "327. | Lack of Powder prevents Pursuit | 178",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "327. Lack of Powder prevents Pursuit"
+        },
+        {
+          "text": "178"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0035",
+      "page_number": 41,
+      "block_id": "p0041-b0035",
+      "anchor_text": "328. | Philip sick of a Fever | 178",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "328. Philip sick of a Fever"
+        },
+        {
+          "text": "178"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0036",
+      "page_number": 41,
+      "block_id": "p0041-b0036",
+      "anchor_text": "329. | Leicester dead. Drake comes home | 179",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "329. Leicester dead. Drake comes home"
+        },
+        {
+          "text": "179"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0037",
+      "page_number": 41,
+      "block_id": "p0041-b0037",
+      "anchor_text": "330. | Constantinople still incredulous | 179",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "330. Constantinople still incredulous"
+        },
+        {
+          "text": "179"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0038",
+      "page_number": 41,
+      "block_id": "p0041-b0038",
+      "anchor_text": "331. | Spanish Wrecks in Ireland | 181",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "331. Spanish Wrecks in Ireland"
+        },
+        {
+          "text": "181"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0039",
+      "page_number": 41,
+      "block_id": "p0041-b0039",
+      "anchor_text": "332. | Rome ceases to pray for Success this year | 181",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "332. Rome ceases to pray for Success this year"
+        },
+        {
+          "text": "181"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0040",
+      "page_number": 41,
+      "block_id": "p0041-b0040",
+      "anchor_text": "333. | Philip II refuses to see Medina Sidonia | 182",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "333. Philip II refuses to see Medina Sidonia"
+        },
+        {
+          "text": "182"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0041",
+      "page_number": 41,
+      "block_id": "p0041-b0041",
+      "anchor_text": "334. | Don Antonio in England | 182",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "334. Don Antonio in England"
+        },
+        {
+          "text": "182"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0042",
+      "page_number": 41,
+      "block_id": "p0041-b0042",
+      "anchor_text": "335. | An alleged Traitor | 182",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "335. An alleged Traitor"
+        },
+        {
+          "text": "182"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0041-b0043",
+      "page_number": 41,
+      "block_id": "p0041-b0043",
+      "anchor_text": "336. | A Plot at Lisbon | 182",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "336. A Plot at Lisbon"
+        },
+        {
+          "text": "182"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0004",
+      "page_number": 48,
+      "block_id": "p0048-b0004",
+      "anchor_text": "569. | Unrest in Africa. Men and Munitions commandeered by Philip . . . . . . | ",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "569. Unrest in Africa. Men and Munitions commandeered by Philip . . . . . ."
+        },
+        {
+          "text": "281"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0005",
+      "page_number": 48,
+      "block_id": "p0048-b0005",
+      "anchor_text": "570. | Turkey will not last much longer | 282",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "570. Turkey will not last much longer"
+        },
+        {
+          "text": "282"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0006",
+      "page_number": 48,
+      "block_id": "p0048-b0006",
+      "anchor_text": "571. | Malays in Ceylon | 282",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "571. Malays in Ceylon"
+        },
+        {
+          "text": "282"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0007",
+      "page_number": 48,
+      "block_id": "p0048-b0007",
+      "anchor_text": "572. | Embargo on Navigation to Spain | 282",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "572. Embargo on Navigation to Spain"
+        },
+        {
+          "text": "282"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0008",
+      "page_number": 48,
+      "block_id": "p0048-b0008",
+      "anchor_text": "573. | Gold and Silver reaches San Lucar | 283",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "573. Gold and Silver reaches San Lucar"
+        },
+        {
+          "text": "283"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0009",
+      "page_number": 48,
+      "block_id": "p0048-b0009",
+      "anchor_text": "574. | English Alliance with France | 283",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "574. English Alliance with France"
+        },
+        {
+          "text": "283"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0010",
+      "page_number": 48,
+      "block_id": "p0048-b0010",
+      "anchor_text": "575. | Spanish Fleet against England | 283",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "575. Spanish Fleet against England"
+        },
+        {
+          "text": "283"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0011",
+      "page_number": 48,
+      "block_id": "p0048-b0011",
+      "anchor_text": "576. | Its Captures | 283",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "576. Its Captures"
+        },
+        {
+          "text": "283"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0012",
+      "page_number": 48,
+      "block_id": "p0048-b0012",
+      "anchor_text": "577. | The Turks in Hungary | 284",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "577. The Turks in Hungary"
+        },
+        {
+          "text": "284"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0013",
+      "page_number": 48,
+      "block_id": "p0048-b0013",
+      "anchor_text": "578. | The States General at Meaux | 284",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "578. The States General at Meaux"
+        },
+        {
+          "text": "284"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0014",
+      "page_number": 48,
+      "block_id": "p0048-b0014",
+      "anchor_text": "579. | Brescian and Milanese Munitions for Spain again | 285",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "579. Brescian and Milanese Munitions for Spain again"
+        },
+        {
+          "text": "285"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0015",
+      "page_number": 48,
+      "block_id": "p0048-b0015",
+      "anchor_text": "580. | King Philip defaults | 285",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "580. King Philip defaults"
+        },
+        {
+          "text": "285"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0016",
+      "page_number": 48,
+      "block_id": "p0048-b0016",
+      "anchor_text": "581. | Food Scarcity in London | 285",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "581. Food Scarcity in London"
+        },
+        {
+          "text": "285"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0017",
+      "page_number": 48,
+      "block_id": "p0048-b0017",
+      "anchor_text": "582. | Spanish Fleet for Ireland damaged in a Storm | 286",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "582. Spanish Fleet for Ireland damaged in a Storm"
+        },
+        {
+          "text": "286"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0018",
+      "page_number": 48,
+      "block_id": "p0048-b0018",
+      "anchor_text": "583. | English Cloth in the Low Countries | 286",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "583. English Cloth in the Low Countries"
+        },
+        {
+          "text": "286"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0019",
+      "page_number": 48,
+      "block_id": "p0048-b0019",
+      "anchor_text": "584. | English Troops for Ireland, France, the Low Countries | 286",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "584. English Troops for Ireland, France, the Low Countries"
+        },
+        {
+          "text": "286"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0020",
+      "page_number": 48,
+      "block_id": "p0048-b0020",
+      "anchor_text": "585. | A Wet Winter. Wheat brought to England from Holland | 287",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "585. A Wet Winter. Wheat brought to England from Holland"
+        },
+        {
+          "text": "287"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0021",
+      "page_number": 48,
+      "block_id": "p0048-b0021",
+      "anchor_text": "586. | The Debts of Philip II | 288",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "586. The Debts of Philip II"
+        },
+        {
+          "text": "288"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0022",
+      "page_number": 48,
+      "block_id": "p0048-b0022",
+      "anchor_text": "587. | London Bankruptcies, Deaths and Births | 289",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "587. London Bankruptcies, Deaths and Births"
+        },
+        {
+          "text": "289"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0023",
+      "page_number": 48,
+      "block_id": "p0048-b0023",
+      "anchor_text": "588. | The English Doctor of the Prince of Juliers | 289",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "588. The English Doctor of the Prince of Juliers"
+        },
+        {
+          "text": "289"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0024",
+      "page_number": 48,
+      "block_id": "p0048-b0024",
+      "anchor_text": "589. | Flour Prices up fourfold at London | 289",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "589. Flour Prices up fourfold at London"
+        },
+        {
+          "text": "289"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0025",
+      "page_number": 48,
+      "block_id": "p0048-b0025",
+      "anchor_text": "590. | The Queen's Gifts to the Sultan | 289",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "590. The Queen's Gifts to the Sultan"
+        },
+        {
+          "text": "289"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0026",
+      "page_number": 48,
+      "block_id": "p0048-b0026",
+      "anchor_text": "591. | House Tax in England | 290",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "591. House Tax in England"
+        },
+        {
+          "text": "290"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0027",
+      "page_number": 48,
+      "block_id": "p0048-b0027",
+      "anchor_text": "592. | The Queen tries to draw England, Ireland and Scotland together | 290",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "592. The Queen tries to draw England, Ireland and Scotland together"
+        },
+        {
+          "text": "290"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0028",
+      "page_number": 48,
+      "block_id": "p0048-b0028",
+      "anchor_text": "593. | The Queen's Designs in North Africa | 290",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "593. The Queen's Designs in North Africa"
+        },
+        {
+          "text": "290"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0029",
+      "page_number": 48,
+      "block_id": "p0048-b0029",
+      "anchor_text": "594. | £300,000 in Taxes | 291",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "594. £300,000 in Taxes"
+        },
+        {
+          "text": "291"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0030",
+      "page_number": 48,
+      "block_id": "p0048-b0030",
+      "anchor_text": "595. | The Prince of Juliers and the English Doctor | 291",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "595. The Prince of Juliers and the English Doctor"
+        },
+        {
+          "text": "291"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0031",
+      "page_number": 48,
+      "block_id": "p0048-b0031",
+      "anchor_text": "596. | Detention of Merchant Ships for War Purposes | 291",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "596. Detention of Merchant Ships for War Purposes"
+        },
+        {
+          "text": "291"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0032",
+      "page_number": 48,
+      "block_id": "p0048-b0032",
+      "anchor_text": "597. | Spanish Traitors | 291",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "597. Spanish Traitors"
+        },
+        {
+          "text": "291"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0033",
+      "page_number": 48,
+      "block_id": "p0048-b0033",
+      "anchor_text": "598. | The English Fleet to be ready for Sea | 292",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "598. The English Fleet to be ready for Sea"
+        },
+        {
+          "text": "292"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0034",
+      "page_number": 48,
+      "block_id": "p0048-b0034",
+      "anchor_text": "599. | Forty Ships have already sailed. London Bankruptcies | 292",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "599. Forty Ships have already sailed. London Bankruptcies"
+        },
+        {
+          "text": "292"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0035",
+      "page_number": 48,
+      "block_id": "p0048-b0035",
+      "anchor_text": "600. | London Bankruptcies. Fall in Price of Corn. | 293",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "600. London Bankruptcies. Fall in Price of Corn."
+        },
+        {
+          "text": "293"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0036",
+      "page_number": 48,
+      "block_id": "p0048-b0036",
+      "anchor_text": "601. | The Prince of Juliers incurable | 293",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "601. The Prince of Juliers incurable"
+        },
+        {
+          "text": "293"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0037",
+      "page_number": 48,
+      "block_id": "p0048-b0037",
+      "anchor_text": "602. | More Financial Distress in London | 293",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "602. More Financial Distress in London"
+        },
+        {
+          "text": "293"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0038",
+      "page_number": 48,
+      "block_id": "p0048-b0038",
+      "anchor_text": "603. | English Troops for France | 294",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "603. English Troops for France"
+        },
+        {
+          "text": "294"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0039",
+      "page_number": 48,
+      "block_id": "p0048-b0039",
+      "anchor_text": "604. | An immense English Fleet to sail with the first fair wind | 294",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "604. An immense English Fleet to sail with the first fair wind"
+        },
+        {
+          "text": "294"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0048-b0040",
+      "page_number": 48,
+      "block_id": "p0048-b0040",
+      "anchor_text": "605. | Junction of the Dutch and English Fleets with those of Jersey, La Rochell",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": "605. Junction of the Dutch and English Fleets with those of Jersey, La Rochelle and Bordeaux"
+        },
+        {
+          "text": "294"
+        }
+      ]
+    },
+    {
+      "correction_id": "fug-toc2col-p0052-b0002",
+      "page_number": 52,
+      "block_id": "p0052-b0002",
+      "anchor_text": "|  | PAGE",
+      "op": "set_cells",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Harmonize 3-col TOC row to 2-col [entry, page] matching Contents table",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_cells": [
+        {
+          "text": ""
+        },
+        {
+          "text": "PAGE"
+        }
+      ]
+    }
+  ]
+}

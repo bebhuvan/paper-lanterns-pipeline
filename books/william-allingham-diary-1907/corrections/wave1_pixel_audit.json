@@ -1,0 +1,120 @@
+{
+  "version": "correction-v2",
+  "book_id": "william-allingham-diary-1907",
+  "run_id": "canonical-sonnet55-batch-v1",
+  "reviewer": "wave1-adversarial-pixel-audit",
+  "generated_by": "wave1-adversarial-pixel-audit",
+  "created_at": "2026-12-04T05:09:06.465253+00:00",
+  "corrections": [
+    {
+      "correction_id": "all-seam-p195",
+      "page_number": 195,
+      "block_id": "p0195-b0011",
+      "anchor_text": "I go, meaning to walk to Chelsea and call on Rossetti. R. B. says he will walk w",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Flush-left continuation onto p.196",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": true
+    },
+    {
+      "correction_id": "all-seam-p175",
+      "page_number": 175,
+      "block_id": "p0175-b0008",
+      "anchor_text": "Tuesday, July 2.—Ned, Howell and I. Howell ‘ going to be married in August ’—I c",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Next page opens indented paragraph",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": false
+    },
+    {
+      "correction_id": "all-seam-p206",
+      "page_number": 206,
+      "block_id": "p0206-b0006",
+      "anchor_text": "Little Alamayu (means 'I have seen the world'), Theodore's son, is here at Fresh",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Next page opens indented paragraph",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": false
+    },
+    {
+      "correction_id": "all-seam-p395",
+      "page_number": 395,
+      "block_id": "p0395-b0011",
+      "anchor_text": "‘ Don't people want to see the old house ? ’",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Next page opens indented paragraph",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": false
+    },
+    {
+      "correction_id": "all-seam-p370",
+      "page_number": 370,
+      "block_id": "p0370-b0009",
+      "anchor_text": "We spoke of Lord Houghton, his kindly nature. I repeated a verse of ‘ I wandered",
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Complete paragraph before 4p Barnes facsimile",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": false
+    },
+    {
+      "correction_id": "all-seam-p371",
+      "page_number": 371,
+      "block_id": "p0371-b0001",
+      "anchor_text": null,
+      "op": "set_continuation",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Barnes manuscript facsimile leaf 1",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_continues_to_next": false
+    },
+    {
+      "correction_id": "all-p372-facsimile",
+      "page_number": 372,
+      "block_id": "p0372-b0001",
+      "anchor_text": "much changed in body by these last ten years. He walks 2 or 3 hours every day, a",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Barnes manuscript facsimile leaf 2 mistyped body",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "much changed in body by these last ten years. He walks 2 or 3 hours every day, and goes on writing — has lately done an Irish piece, & honoured me by much consultation about 'brogue'. But the truth is, I don't much like 'brogue' pieces, & have myself tried to manage Irish subjects with a minimum of that flavouring. A 'brogue' is not a dialect. I suppose the word has been transferred, to express a rustic & clumsy gait in speech, from its original meaning — a rough shoe.",
+      "replacement_type": "facsimile_plate",
+      "replacement_continues_from_prev": false
+    },
+    {
+      "correction_id": "all-p376-macron",
+      "page_number": 376,
+      "block_id": "p0376-b0002",
+      "anchor_text": "soothing, pleasant and coaxing. Her way of speēaking is very different from the ",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Scan prints spē-aking",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "soothing, pleasant and coaxing. Her way of spē-aking is very different from the way an ignorant Connaught or Munster peasant would <i>shpayke.</i> I could not bring myself to use the vulgar brogue in verse, unless it were for a broadly comic purpose."
+    },
+    {
+      "correction_id": "all-p427-aide",
+      "page_number": 427,
+      "block_id": "p0427-b0005",
+      "anchor_text": "Aïde, Hamilton, and Mrs. Aïde, 103, 109, 131, 170, 180, 200, 265",
+      "op": "set_text",
+      "source": "machine",
+      "reviewer": "wave1-adversarial-pixel-audit",
+      "note": "Scan prints Aïdé with acute on both occurrences",
+      "created_at": "2026-12-04T05:09:06.465253+00:00",
+      "replacement_tagged_text": "Aïdé, Hamilton, and Mrs. Aïdé, 103, 109, 131, 170, 180, 200, 265"
+    }
+  ]
+}

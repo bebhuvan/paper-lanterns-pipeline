@@ -1,0 +1,22 @@
+[book]
+book_id = "russell-diary-india-vol1-1860"
+title = "My Diary in India, in the Year 1858–9, Vol. I"
+author_or_editor = "William Howard Russell"
+authors = ["William Howard Russell"]
+publication_year = 1860
+subtitle = ""
+imprint = "London: Routledge, Warne, and Routledge, Farringdon Street, 1860"
+collection = "historical-diaries"
+genre = "diary"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "mydiaryinindiain01russuoft"
+source_pdf = "sources/mydiaryinindiain01russuoft/mydiaryinindiain01russuoft.originals.pdf"
+source_pdf_sha256 = "cc3d52d60bf84a81ac64f1b3baa8e21ebeb040545ed43b3dae8b39f93fe57577"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

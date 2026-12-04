@@ -1,0 +1,21 @@
+[book]
+book_id = "fugger-news-letters-second-series-1926"
+title = "The Fugger News-Letters, Second Series: Being a Further Selection from the Fugger Papers Specially Referring to Queen Elizabeth and Matters Relating to England During the Years 1568–1605"
+author_or_editor = "Victor von Klarwill (ed.); L. S. R. Byrne (tr.)"
+authors = ["Victor von Klarwill (ed.); L. S. R. Byrne (tr.)"]
+publication_year = 1926
+subtitle = ""
+imprint = "London: John Lane The Bodley Head Ltd., 1926"
+collection = "world-correspondence"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "fuggernewsletter0000lsrb"
+source_pdf = "sources/fuggernewsletter0000lsrb/fuggernewsletter0000lsrb.originals.pdf"
+source_pdf_sha256 = "1b875e1c28dff7eff7233b31cc05cc5d5b4ffc0fa0eeecca824e6dde74c7035d"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

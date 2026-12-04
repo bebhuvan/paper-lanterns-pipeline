@@ -1,0 +1,22 @@
+[book]
+book_id = "nelson-last-diary-1917"
+title = "Nelson's Last Diary"
+author_or_editor = "Horatio, Viscount Nelson"
+authors = ["Horatio, Viscount Nelson", "Gilbert Hudson (ed.)"]
+publication_year = 1917
+subtitle = "September 13–October 21, 1805"
+imprint = "London: Elkin Mathews, Cork Street, MCMXVII"
+collection = "historical-diaries"
+genre = "diary"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "nelsonslastdiary00nelsuoft"
+source_pdf = "sources/nelsonslastdiary00nelsuoft/nelsonslastdiary00nelsuoft.originals.pdf"
+source_pdf_sha256 = "726565ba84540321184c38d7919d2b5aaa84bcbb6df9dffaab02657ab8f5f6be"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

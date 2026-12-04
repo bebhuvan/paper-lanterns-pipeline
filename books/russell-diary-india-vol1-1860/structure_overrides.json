@@ -1,0 +1,667 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "russell-diary-india-vol1-1860",
+  "notes": "Model-sourced Phase 4 pixel audit: supply explicit 1858-MM-DD ISO chronology across 60 dated Vol. I diary entries where chapter/running headers omit the year.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 80,
+        "block_id": "p0080-b0004",
+        "bbox_y0": 370.0,
+        "anchor_text_prefix": "January 7th.—More flying-fish, less land, equal heat. There is a",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-07"
+    },
+    {
+      "anchor": {
+        "page_number": 105,
+        "block_id": "p0105-b0004",
+        "bbox_y0": 455.0,
+        "anchor_text_prefix": "January 21st.—Last night we went on shore—a lot of us. I can onl",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-21"
+    },
+    {
+      "anchor": {
+        "page_number": 110,
+        "block_id": "p0110-b0004",
+        "bbox_y0": 430.0,
+        "anchor_text_prefix": "January 22nd.—Purcell's gauze ramparts defended us from mosquito",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-22"
+    },
+    {
+      "anchor": {
+        "page_number": 113,
+        "block_id": "p0113-b0004",
+        "bbox_y0": 892.0,
+        "anchor_text_prefix": "January 27th.—The sea, by its colour, warned us that we were app",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-27"
+    },
+    {
+      "anchor": {
+        "page_number": 119,
+        "block_id": "p0119-b0003",
+        "bbox_y0": 448.0,
+        "anchor_text_prefix": "January 28th.—Last evening's sun set over a wide waste of yellow",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-28"
+    },
+    {
+      "anchor": {
+        "page_number": 136,
+        "block_id": "p0136-b0003",
+        "bbox_y0": 450.0,
+        "anchor_text_prefix": "January 29th.—Woke up about six, by a storm of “qui-hyes,” from ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-29"
+    },
+    {
+      "anchor": {
+        "page_number": 142,
+        "block_id": "p0142-b0004",
+        "bbox_y0": 940.0,
+        "anchor_text_prefix": "January 30th.—Went after breakfast with Hume (Dr.) formerly Prin",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-30"
+    },
+    {
+      "anchor": {
+        "page_number": 147,
+        "block_id": "p0147-b0003",
+        "bbox_y0": 138.0,
+        "anchor_text_prefix": "January 31st.—Had many visitors. Among them General Michell, who",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-01-31"
+    },
+    {
+      "anchor": {
+        "page_number": 153,
+        "block_id": "p0153-b0004",
+        "bbox_y0": 550.0,
+        "anchor_text_prefix": "February 1st.—This morning to Mr. Cecil Beadon, who gave me an o",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-01"
+    },
+    {
+      "anchor": {
+        "page_number": 156,
+        "block_id": "p0156-b0003",
+        "bbox_y0": 417.0,
+        "anchor_text_prefix": "February 2nd.—Busy making preparations for my start. The postmas",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-02"
+    },
+    {
+      "anchor": {
+        "page_number": 157,
+        "block_id": "p0157-b0005",
+        "bbox_y0": 797.0,
+        "anchor_text_prefix": "February 3rd.—An awful night with mosquitoes. Got up in the morn",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-03"
+    },
+    {
+      "anchor": {
+        "page_number": 158,
+        "block_id": "p0158-b0004",
+        "bbox_y0": 345.0,
+        "anchor_text_prefix": "February 4th.—Dawn saw me up, and busy. Finished my letters and ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-04"
+    },
+    {
+      "anchor": {
+        "page_number": 161,
+        "block_id": "p0161-b0004",
+        "bbox_y0": 922.0,
+        "anchor_text_prefix": "February 5th.—Breakfasted and lunched at the hospitable little m",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-05"
+    },
+    {
+      "anchor": {
+        "page_number": 168,
+        "block_id": "p0168-b0004",
+        "bbox_y0": 740.0,
+        "anchor_text_prefix": "February 7th.—Passed Shergotty about nine. Here a baboo, who spo",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-07"
+    },
+    {
+      "anchor": {
+        "page_number": 172,
+        "block_id": "p0172-b0004",
+        "bbox_y0": 460.0,
+        "anchor_text_prefix": "February 8th.—The same roll and rattle all night. I only wake up",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-08"
+    },
+    {
+      "anchor": {
+        "page_number": 177,
+        "block_id": "p0177-b0003",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "February 9th.—Left Benares early, without seeing anything of it,",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-09"
+    },
+    {
+      "anchor": {
+        "page_number": 178,
+        "block_id": "p0178-b0004",
+        "bbox_y0": 333.0,
+        "anchor_text_prefix": "February 10th.—Is it not hot this morning? But is not this tub, ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-10"
+    },
+    {
+      "anchor": {
+        "page_number": 184,
+        "block_id": "p0184-b0004",
+        "bbox_y0": 470.0,
+        "anchor_text_prefix": "February 11th.—Up early, preparing for our start, though the tra",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-11"
+    },
+    {
+      "anchor": {
+        "page_number": 191,
+        "block_id": "p0191-b0003",
+        "bbox_y0": 452.0,
+        "anchor_text_prefix": "February 12th.—It was actually chilly last night! Dallas said he",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-12"
+    },
+    {
+      "anchor": {
+        "page_number": 206,
+        "block_id": "p0206-b0003",
+        "bbox_y0": 439.0,
+        "anchor_text_prefix": "February 13th.—The tent-equipage not being quite complete, went ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-13"
+    },
+    {
+      "anchor": {
+        "page_number": 211,
+        "block_id": "p0211-b0004",
+        "bbox_y0": 297.0,
+        "anchor_text_prefix": "February 14th.—Sunday. All is ready in my tent, and I move up to",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-14"
+    },
+    {
+      "anchor": {
+        "page_number": 243,
+        "block_id": "p0243-b0003",
+        "bbox_y0": 438.0,
+        "anchor_text_prefix": "February 24th.—The enemy are becoming very uneasy at our gradual",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-24"
+    },
+    {
+      "anchor": {
+        "page_number": 244,
+        "block_id": "p0244-b0004",
+        "bbox_y0": 962.0,
+        "anchor_text_prefix": "February 25th.—Distant cannonading—a tele-",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-25"
+    },
+    {
+      "anchor": {
+        "page_number": 246,
+        "block_id": "p0246-b0004",
+        "bbox_y0": 287.0,
+        "anchor_text_prefix": "February 26th.—Busy writing and preparing for the march. Since d",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-26"
+    },
+    {
+      "anchor": {
+        "page_number": 250,
+        "block_id": "p0250-b0004",
+        "bbox_y0": 701.0,
+        "anchor_text_prefix": "February 27th.—When I entered my tent last night I found all my ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-27"
+    },
+    {
+      "anchor": {
+        "page_number": 262,
+        "block_id": "p0262-b0003",
+        "bbox_y0": 493.0,
+        "anchor_text_prefix": "February 28th.—The camels and the Kelassees began their abominab",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-02-28"
+    },
+    {
+      "anchor": {
+        "page_number": 265,
+        "block_id": "p0265-b0004",
+        "bbox_y0": 487.0,
+        "anchor_text_prefix": "March 1st.—Marched from Oonao to Nuwabgunj by moonlight early th",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-01"
+    },
+    {
+      "anchor": {
+        "page_number": 271,
+        "block_id": "p0271-b0004",
+        "bbox_y0": 576.0,
+        "anchor_text_prefix": "March 2nd.—This morning, ere full day, Sir Colin, taking with hi",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-02"
+    },
+    {
+      "anchor": {
+        "page_number": 290,
+        "block_id": "p0290-b0003",
+        "bbox_y0": 475.0,
+        "anchor_text_prefix": "March 4th.—This morning had very nearly seen the last of my penm",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-04"
+    },
+    {
+      "anchor": {
+        "page_number": 297,
+        "block_id": "p0297-b0005",
+        "bbox_y0": 805.0,
+        "anchor_text_prefix": "March 5th.—To get through my work in a profitable way, I took up",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-05"
+    },
+    {
+      "anchor": {
+        "page_number": 300,
+        "block_id": "p0300-b0005",
+        "bbox_y0": 790.0,
+        "anchor_text_prefix": "March 6th.—At dawn was up, and went down with Stewart and some o",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-06"
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0003",
+        "bbox_y0": 426.0,
+        "anchor_text_prefix": "March 10th.—Outram's success is greater than we had ventured to ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-10"
+    },
+    {
+      "anchor": {
+        "page_number": 336,
+        "block_id": "p0336-b0006",
+        "bbox_y0": 492.0,
+        "anchor_text_prefix": "March 11th.—Placidly, outside our tents last night, we walked up",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-11"
+    },
+    {
+      "anchor": {
+        "page_number": 348,
+        "block_id": "p0348-b0005",
+        "bbox_y0": 498.0,
+        "anchor_text_prefix": "March 13th.—It was pitch dark, I am quite sure, when the General",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-13"
+    },
+    {
+      "anchor": {
+        "page_number": 352,
+        "block_id": "p0352-b0003",
+        "bbox_y0": 449.0,
+        "anchor_text_prefix": "March 14th.—Capture of the Kaiserbagh.—Well, to be sure, how unc",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-14"
+    },
+    {
+      "anchor": {
+        "page_number": 369,
+        "block_id": "p0369-b0004",
+        "bbox_y0": 618.0,
+        "anchor_text_prefix": "March 15th.—To-day plundering is stopped by order. The place is ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-03-15"
+    },
+    {
+      "anchor": {
+        "page_number": 406,
+        "block_id": "p0406-b0004",
+        "bbox_y0": 222.0,
+        "anchor_text_prefix": "April 11th. (Low Sunday.)—Very hot; the well next my tent smells",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-11"
+    },
+    {
+      "anchor": {
+        "page_number": 408,
+        "block_id": "p0408-b0004",
+        "bbox_y0": 128.0,
+        "anchor_text_prefix": "Monday, April 12th.—This morning awoke very seedy; violent sickn",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-12"
+    },
+    {
+      "anchor": {
+        "page_number": 408,
+        "block_id": "p0408-b0005",
+        "bbox_y0": 324.0,
+        "anchor_text_prefix": "Tuesday, April 13th.—A night of great pain. Clifford came in to ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-13"
+    },
+    {
+      "anchor": {
+        "page_number": 408,
+        "block_id": "p0408-b0006",
+        "bbox_y0": 875.0,
+        "anchor_text_prefix": "Wednesday, April 14th.—At a quarter past 2 o'clock this morning,",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-14"
+    },
+    {
+      "anchor": {
+        "page_number": 411,
+        "block_id": "p0411-b0004",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "April 15th.—Buntheerah to Nuwabgunj.—At 2 this morning marched f",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-15"
+    },
+    {
+      "anchor": {
+        "page_number": 411,
+        "block_id": "p0411-b0005",
+        "bbox_y0": 632.0,
+        "anchor_text_prefix": "April 16th.—Nuwabgunj to Oonao.—Marched from Nuwabgunj at 3, and",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-16"
+    },
+    {
+      "anchor": {
+        "page_number": 412,
+        "block_id": "p0412-b0004",
+        "bbox_y0": 250.0,
+        "anchor_text_prefix": "April 17th.—Oonao to Cawnpore.—Left Oonao, which is famous as th",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-17"
+    },
+    {
+      "anchor": {
+        "page_number": 413,
+        "block_id": "p0413-b0004",
+        "bbox_y0": 938.0,
+        "anchor_text_prefix": "April 18th.—Sir Colin and Mansfield have arrived, and evil news ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-18"
+    },
+    {
+      "anchor": {
+        "page_number": 415,
+        "block_id": "p0415-b0004",
+        "bbox_y0": 205.0,
+        "anchor_text_prefix": "April 19th.—Cawnpore to Chowbeypore.—I got up perfectly well thi",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-19"
+    },
+    {
+      "anchor": {
+        "page_number": 415,
+        "block_id": "p0415-b0005",
+        "bbox_y0": 605.0,
+        "anchor_text_prefix": "April 20th.—Chowbeypore to Poorwah.—Oh, Sir Colin, this is very ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-20"
+    },
+    {
+      "anchor": {
+        "page_number": 416,
+        "block_id": "p0416-b0004",
+        "bbox_y0": 543.0,
+        "anchor_text_prefix": "April 21st.—From Poorwah to Urrowl, thirteen miles. Started at 2",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-21"
+    },
+    {
+      "anchor": {
+        "page_number": 417,
+        "block_id": "p0417-b0004",
+        "bbox_y0": 312.0,
+        "anchor_text_prefix": "April 22nd.—Left Urrowl at 3·15 and marched to Meerun-ke-serai, ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-22"
+    },
+    {
+      "anchor": {
+        "page_number": 418,
+        "block_id": "p0418-b0004",
+        "bbox_y0": 572.0,
+        "anchor_text_prefix": "April 23rd.—Meerun-ke-serai to Gooshaigunj near the Ganges. Slau",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-23"
+    },
+    {
+      "anchor": {
+        "page_number": 419,
+        "block_id": "p0419-b0004",
+        "bbox_y0": 169.0,
+        "anchor_text_prefix": "April 24th.—From Gooshaigunj to Kamalgunj. Left at 2 a.m., arriv",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-24"
+    },
+    {
+      "anchor": {
+        "page_number": 419,
+        "block_id": "p0419-b0005",
+        "bbox_y0": 549.0,
+        "anchor_text_prefix": "April 25th.—Marched into Futtehguhr this morning at 6·15. Passin",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-25"
+    },
+    {
+      "anchor": {
+        "page_number": 421,
+        "block_id": "p0421-b0003",
+        "bbox_y0": 452.0,
+        "anchor_text_prefix": "April 26th.—We returned this morning from the Maharajah's bath, ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-26"
+    },
+    {
+      "anchor": {
+        "page_number": 423,
+        "block_id": "p0423-b0004",
+        "bbox_y0": 274.0,
+        "anchor_text_prefix": "April 27th.—From Futtehguhr across the Ganges into Rohilcund.—We",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-27"
+    },
+    {
+      "anchor": {
+        "page_number": 426,
+        "block_id": "p0426-b0003",
+        "bbox_y0": 131.0,
+        "anchor_text_prefix": "April 28th.—The force was off before 2 a.m. this morning for Jel",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-28"
+    },
+    {
+      "anchor": {
+        "page_number": 428,
+        "block_id": "p0428-b0005",
+        "bbox_y0": 930.0,
+        "anchor_text_prefix": "April 29th.—“Dies carbone notanda.”—Left Jelalabad for Kanth at ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-29"
+    },
+    {
+      "anchor": {
+        "page_number": 432,
+        "block_id": "p0432-b0003",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "Friday, 30th April.—Kanth to Shahjehanpore.—Unable to mount a ho",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-04-30"
+    },
+    {
+      "anchor": {
+        "page_number": 435,
+        "block_id": "p0435-b0005",
+        "bbox_y0": 718.0,
+        "anchor_text_prefix": "May 1st.—We halted all day here, principally, I believe, to perm",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-05-01"
+    },
+    {
+      "anchor": {
+        "page_number": 437,
+        "block_id": "p0437-b0004",
+        "bbox_y0": 441.0,
+        "anchor_text_prefix": "May 2nd.—In great agony last night; up at 1 this morning, and le",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-05-02"
+    },
+    {
+      "anchor": {
+        "page_number": 438,
+        "block_id": "p0438-b0006",
+        "bbox_y0": 605.0,
+        "anchor_text_prefix": "May 3rd.—Marched from Tilhour to Futtehgunj, or the Place of Vic",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-05-03"
+    },
+    {
+      "anchor": {
+        "page_number": 439,
+        "block_id": "p0439-b0006",
+        "bbox_y0": 934.0,
+        "anchor_text_prefix": "May 4th.—On arriving at Furreedpore this morning, after a long a",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1858-05-04"
+    }
+  ]
+}

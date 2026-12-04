@@ -1,0 +1,22 @@
+[book]
+book_id = "gideon-welles-diary-vol1-1911"
+title = "Diary of Gideon Welles, Secretary of the Navy under Lincoln and Johnson, Vol. I (1861–March 30, 1864)"
+author_or_editor = "Gideon Welles"
+authors = ["Gideon Welles", "Edgar T. Welles (ed.)", "John T. Morse, Jr. (intro.)"]
+publication_year = 1911
+subtitle = ""
+imprint = "Boston and New York: Houghton Mifflin Company (The Riverside Press, Cambridge), 1911"
+collection = "historical-diaries"
+genre = "diary"
+language = "en"
+declared_scripts = []
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "diaryofgideonwel01welluoft"
+source_pdf = "sources/diaryofgideonwel01welluoft/diaryofgideonwel01welluoft.originals.pdf"
+source_pdf_sha256 = "3bb2ddcf249d88031fc2a841c26676a7d12692d16af6f8a52c62ad9922f70487"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

@@ -1,0 +1,156 @@
+# Curated scholarly overlay for The Fugger News-Letters, Second Series (1926).
+# Every fact is cited to this edition so readers can verify directly against the source pages.
+
+[edition]
+editors = ["Victor von Klarwill"]  # title page (leaf 9): "Edited by Victor von Klarwill"
+translators = ["L. S. R. Byrne"]  # title page (leaf 9): "Translated by L. S. R. Byrne, late Modern Language Master at Eton College"
+publisher = "London: John Lane The Bodley Head Ltd."  # title page (leaf 9); First published in 1926; printed by T. and A. Constable Ltd., Edinburgh (leaf 10)
+
+[about]
+paragraphs = [
+  "First published in 1926 by John Lane The Bodley Head Ltd. in London and printed by T. and A. Constable Ltd. in Edinburgh (title page, leaf 9; imprint, leaf 10), this Second Series of The Fugger News-Letters gathers 748 previously unpublished sixteenth- and early seventeenth-century manuscript dispatches from the Vienna State Library and allied archives specially concerning Queen Elizabeth and English affairs between June 1568 and December 1604 (Publishers' Note, pp. v–vi, leaves 11–12; Contents, pp. xxvii–xlvi, leaves 33–52; News-Letters 1–748, pp. 1–346, leaves 59–482).",
+  "Commissioned from Austrian scholar Victor von Klarwill (1873–1933) following the 1924 First Series—and originally titled This Queen by the editor from the phrase recurring across the dispatches (Publishers' Note, pp. v–vi, leaves 11–12)—the volume was translated by L. S. R. Byrne (1863–1948), late Modern Language Master at Eton College, with historical notes by Klarwill and Byrne checked for dates and spelling by H. E. Malden (1849–1931), Honorary Fellow of Trinity Hall, Cambridge. Klarwill's Introduction (pp. vii–xxv, leaves 13–31) traces how Count Philip Edward Fugger (1546–1618) assembled the Fugger-Zeitungen at Augsburg from agents across Antwerp, Cologne, Venice, Rome, Constantinople, Middelburg, London, and Madrid before Emperor Ferdinand III acquired the library in 1655 for Vienna, accompanied by archival portraits, engravings, and maps (List of Illustrations, pp. xlvii–l, leaves 53–56) and a chronological Appendix of rulers and governors (pp. 347–348, leaves 483–484).",
+  "This Paper Lanterns digital edition is transcribed with strict diplomatic fidelity from the Fulham Public Libraries continuous-tone copy on Internet Archive (fuggernewsletter0000lsrb, 360 PPI JP2 scans across 494 PDF leaves), preserving exact numbered dispatch headings, italicized place-and-date datelines, post-letter historical annotations, French and Latin quotations, authentic historical orthography, and tabular concordances."
+]
+
+[[correspondents]]
+name = "Queen Elizabeth I"
+printed = [
+  "Queen of England",
+  "Elizabeth",
+  "Queen Elizabeth",
+]
+
+[[correspondents]]
+name = "Count Philip Edward Fugger"
+printed = [
+  "Philip Fugger",
+  "Count Philip Edward Fugger",
+]
+
+[[correspondents]]
+name = "Sir Francis Walsingham"
+printed = [
+  "Walsingham",
+  "Sir Francis Walsingham",
+]
+
+[[correspondents]]
+name = "Sultan Murad III"
+printed = [
+  "Sultan Murad",
+  "Sultan",
+  "Sultan Amurath III",
+  "Amurath III",
+]
+
+[[correspondents]]
+name = "Archduke Matthias of Austria"
+printed = [
+  "Mathias, Archduke of Austria, Governor of the Netherlands",
+]
+
+[[correspondents]]
+name = "King Henry III of France"
+printed = [
+  "Henry, Emperor or Padishah of France",
+  "Henry III",
+]
+
+[[correspondents]]
+name = "Christopher Thanner"
+printed = [
+  "Christopher Thanner",
+]
+
+[[people]]
+name = "Victor von Klarwill"
+dates = "1873–1933"
+bio = "Austrian historian, bibliophile, and editor of The Fugger News-Letters (First and Second Series), who selected these 748 previously unpublished English-affairs dispatches from the Vienna State Library and wrote the Introduction and core historical annotations (title page, leaf 9; Publishers' Note, pp. v–vi, leaves 11–12; Introduction, leaves 13–31)."
+
+[[people]]
+name = "L. S. R. Byrne"
+dates = "1863–1948"
+bio = "Lionel Stanley Rice Byrne, late Modern Language Master at Eton College; English translator of this Second Series and contributor of supplemental historical notes (title page, leaf 9; Publishers' Note, p. vi, leaf 12)."
+
+[[people]]
+name = "H. E. Malden"
+dates = "1849–1931"
+bio = "Henry Elliot Malden, M.A., Honorary Fellow of Trinity Hall, Cambridge and historian; checked the volume's historical notes throughout for dates and spelling (Publishers' Note, p. vi, leaf 12)."
+wikipedia = "https://en.wikipedia.org/wiki/H._E._Malden"
+
+[[people]]
+name = "Philipp Eduard Fugger"
+dates = "1546–1618"
+bio = "Count Philip Edward Fugger of Augsburg, merchant-banker and book collector to whom the Fugger-Zeitungen news-letters of 1568–1605 were systematically despatched and whose library passed to Vienna in 1655 (Introduction, pp. ix–xiii, leaves 15–19)."
+wikipedia = "https://en.wikipedia.org/wiki/Fugger"
+
+[[people]]
+name = "Queen Elizabeth I"
+dates = "1533–1603"
+bio = "Queen of England and Ireland (reigned 1558–1603) and central subject ('This Queen') of the Second Series dispatches from European and Mediterranean capitals (Frontispiece, leaf 8; Publishers' Note, pp. v–vi, leaves 11–12; Appendix, p. 347, leaf 483)."
+wikipedia = "https://en.wikipedia.org/wiki/Elizabeth_I"
+
+[[people]]
+name = "Philip II of Spain"
+dates = "1527–1598"
+bio = "King of Spain (reigned 1556–1598) and chief Habsburg antagonist of Elizabethan England across the Low Countries, Ireland, the Atlantic, and the 1588 Armada campaign (List of Illustrations, p. xlvii, leaf 53; Appendix, p. 347, leaf 483)."
+wikipedia = "https://en.wikipedia.org/wiki/Philip_II_of_Spain"
+
+[[people]]
+name = "Mary, Queen of Scots"
+dates = "1542–1587"
+bio = "Queen of Scotland and Catholic claimant to the English throne, whose captivity, plots, trial, and execution recur throughout the 1568–1587 dispatches (List of Illustrations, p. xlviii, leaf 54; Index, p. 352, leaf 488)."
+wikipedia = "https://en.wikipedia.org/wiki/Mary,_Queen_of_Scots"
+
+[[people]]
+name = "Sir Francis Drake"
+dates = "c. 1540–1596"
+bio = "English navigator, privateer, and vice-admiral whose raids on Spanish shipping, Cadiz, the Indies, and the Armada dominate the maritime intelligence in the news-letters (Introduction, p. xxv, leaf 31; List of Illustrations, p. xlvii, leaf 53)."
+wikipedia = "https://en.wikipedia.org/wiki/Francis_Drake"
+
+[[people]]
+name = "William Cecil, 1st Baron Burghley"
+dates = "1520–1598"
+bio = "Elizabeth I's chief minister, Secretary of State, and Lord High Treasurer ('William Cecil, Lord Burleigh'), featured in the archival portraits and diplomatic reports (List of Illustrations, p. xlvii, leaf 53)."
+wikipedia = "https://en.wikipedia.org/wiki/William_Cecil,_1st_Baron_Burghley"
+
+[[people]]
+name = "Sir Francis Walsingham"
+dates = "c. 1532–1590"
+bio = "Principal Secretary to Queen Elizabeth I and head of her intelligence network, noted in both the diplomatic reports and Vienna portrait plates (List of Illustrations, p. xlvii, leaf 53)."
+wikipedia = "https://en.wikipedia.org/wiki/Francis_Walsingham"
+
+[[people]]
+name = "Robert Dudley, 1st Earl of Leicester"
+dates = "1532–1588"
+bio = "English statesman, royal favourite, and commander of the English expedition to the United Provinces in 1585–1587 (List of Illustrations, p. l, leaf 56)."
+wikipedia = "https://en.wikipedia.org/wiki/Robert_Dudley,_1st_Earl_of_Leicester"
+
+[[people]]
+name = "Francis, Duke of Anjou"
+dates = "1555–1584"
+bio = "Duke of Alençon and later Duke of Anjou, youngest son of Henry II of France, suitor to Queen Elizabeth I and contender for sovereignty in the Low Countries (Contents, p. xxix, leaf 35; List of Illustrations, p. xlvii, leaf 53)."
+wikipedia = "https://en.wikipedia.org/wiki/Francis,_Duke_of_Anjou"
+
+[[people]]
+name = "William the Silent"
+dates = "1533–1584"
+bio = "William I, Prince of Orange, Stadholder of Holland (1572–1584) and leader of the Dutch Revolt against Spanish rule (List of Illustrations, p. xlviii, leaf 54; Appendix, p. 348, leaf 484)."
+wikipedia = "https://en.wikipedia.org/wiki/William_the_Silent"
+
+[[people]]
+name = "Alexander Farnese, Duke of Parma"
+dates = "1545–1592"
+bio = "Governor of the Spanish Netherlands (1578–1592) and commander of Habsburg forces during the siege of Antwerp and the Armada preparations (Appendix, p. 348, leaf 484)."
+wikipedia = "https://en.wikipedia.org/wiki/Alexander_Farnese,_Duke_of_Parma"
+
+[[people]]
+name = "King James VI and I"
+dates = "1566–1625"
+bio = "King of Scotland (James VI) and from 1603 King of England and Ireland (James I), whose accession, coronation, and 1604 Anglo-Spanish peace close the volume (List of Illustrations, pp. xlviii, l, leaves 54, 56; News-Letters 651–748, leaves 443–482)."
+wikipedia = "https://en.wikipedia.org/wiki/James_VI_and_I"
+
+[[links]]
+label = "Internet Archive — Fulham Public Libraries copy (fuggernewsletter0000lsrb)"
+url = "https://archive.org/details/fuggernewsletter0000lsrb"

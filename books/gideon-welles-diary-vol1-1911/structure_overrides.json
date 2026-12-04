@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "gideon-welles-diary-vol1-1911",
+  "notes": "Model-sourced Phase 4 pixel audit: restore p.485–486 (folio 405–406) swallowed into Meade plate apparatus, keep Oct. 3, 1863 inline Admiralty Law memo + Oct. 6–31 entries inside Chapter XIII, fix Dec. 19/21 Wilkes plate date shift on p.573, and classify Aug. 4, 1863 Seward dispatch as letter.",
+  "section_overrides": [
+    {
+      "kind": "chapter",
+      "title_plain": "Chapter XIII",
+      "title_tagged": "Chapter XIII",
+      "start_anchor": {
+        "page_number": 529,
+        "block_id": "p0529-b0001",
+        "bbox_y0": 160.0,
+        "anchor_text_prefix": "XIII",
+        "source": "model"
+      },
+      "end_anchor": {
+        "page_number": 558,
+        "block_id": "p0558-b0002",
+        "bbox_y0": 185.0,
+        "anchor_text_prefix": "In this communication art and literary skill, on which he prides",
+        "source": "model"
+      }
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 498,
+        "block_id": "p0498-b0010",
+        "bbox_y0": 884.0,
+        "anchor_text_prefix": "Dep’t. of State, 4 Aug. 1863.",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "William H. Seward",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Gideon Welles",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1863-08-04"
+    },
+    {
+      "anchor": {
+        "page_number": 573,
+        "block_id": "p0573-b0003",
+        "bbox_y0": 462.0,
+        "anchor_text_prefix": "December 21, Monday. Wrote Commodore Wilkes that his denial was ",
+        "source": "model"
+      },
+      "kind": "diary_entry",
+      "date_iso": "1863-12-21"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 421,
+      "block_id": "p0421-b0001",
+      "bbox_y0": 200.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 423,
+      "block_id": "p0423-b0002",
+      "bbox_y0": 105.0,
+      "anchor_text_prefix": "He did not wish to supplant Du Pont, whom he admired, or take an",
+      "source": "model"
+    },
+    {
+      "page_number": 483,
+      "block_id": "p0483-b0001",
+      "bbox_y0": 240.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 541,
+      "block_id": "p0541-b0002",
+      "bbox_y0": 116.0,
+      "anchor_text_prefix": "APPENDIX",
+      "source": "model"
+    },
+    {
+      "page_number": 546,
+      "block_id": "p0546-b0008",
+      "bbox_y0": 930.0,
+      "anchor_text_prefix": "Commander Shufeldt called on me. Thinks the capture",
+      "source": "model"
+    },
+    {
+      "page_number": 571,
+      "block_id": "p0571-b0001",
+      "bbox_y0": 126.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 573,
+      "block_id": "p0573-b0002",
+      "bbox_y0": 106.0,
+      "anchor_text_prefix": "suffer in consequence, for Hale is well understood, and I must h",
+      "source": "model"
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "fugger-news-letters-second-series-1926",
+  "notes": "Model-sourced Phase 4 pixel audit: restore 6 numbered dispatches (#10, #45, #219, #288, #326, #742) from document to letter for 100% contiguous 1..748 numbering, reunite #726 post-plate paragraph on p.473, and lock senders/recipients=[] on editorial 'X to Y' headlines.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 66,
+        "block_id": "p0066-b0003",
+        "bbox_y0": 178.0,
+        "anchor_text_prefix": "10. The Northumberland Conspiracy",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "10"
+    },
+    {
+      "anchor": {
+        "page_number": 89,
+        "block_id": "p0089-b0006",
+        "bbox_y0": 619.0,
+        "anchor_text_prefix": "45. The Prince of Orange intervenes",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "45"
+    },
+    {
+      "anchor": {
+        "page_number": 199,
+        "block_id": "p0199-b0004",
+        "bbox_y0": 225.0,
+        "anchor_text_prefix": "219. A French Consular Report from Egypt",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "219"
+    },
+    {
+      "anchor": {
+        "page_number": 247,
+        "block_id": "p0247-b0009",
+        "bbox_y0": 758.0,
+        "anchor_text_prefix": "288. The Armada must sail and it cannot fail",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "288"
+    },
+    {
+      "anchor": {
+        "page_number": 284,
+        "block_id": "p0284-b0006",
+        "bbox_y0": 422.0,
+        "anchor_text_prefix": "326. Illusory Peace Negotiations",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "326"
+    },
+    {
+      "anchor": {
+        "page_number": 479,
+        "block_id": "p0479-b0004",
+        "bbox_y0": 180.0,
+        "anchor_text_prefix": "742. Articles of Peace",
+        "source": "model"
+      },
+      "kind": "letter",
+      "label": "742"
+    },
+    {
+      "anchor": {
+        "page_number": 114,
+        "block_id": "p0114-b0012",
+        "bbox_y0": 620.0,
+        "anchor_text_prefix": "90. Drake's Gifts to the Queen",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 126,
+        "block_id": "p0126-b0007",
+        "bbox_y0": 735.0,
+        "anchor_text_prefix": "106. A younger English Bride to be found for Alençon",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 129,
+        "block_id": "p0129-b0004",
+        "bbox_y0": 214.0,
+        "anchor_text_prefix": "112. Don Antonio in London, Alençon to go to the Low Countries",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 150,
+        "block_id": "p0150-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "137. Not to Bayona surely ?",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 154,
+        "block_id": "p0154-b0009",
+        "bbox_y0": 743.0,
+        "anchor_text_prefix": "148. Attempts to bring in Turkey against Spain",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 172,
+        "block_id": "p0172-b0007",
+        "bbox_y0": 453.0,
+        "anchor_text_prefix": "177. The Derby Embassy to Paris",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 197,
+        "block_id": "p0197-b0006",
+        "bbox_y0": 420.0,
+        "anchor_text_prefix": "214. Spanish Mission to Italy",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 224,
+        "block_id": "p0224-b0010",
+        "bbox_y0": 735.0,
+        "anchor_text_prefix": "257. Archduke Mathias to marry Arabella Stuart",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 254,
+        "block_id": "p0254-b0008",
+        "bbox_y0": 632.0,
+        "anchor_text_prefix": "290. The Armada to sail in the Spring",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 270,
+        "block_id": "p0270-b0007",
+        "bbox_y0": 790.0,
+        "anchor_text_prefix": "309. Anxiety to hear of the Success of the Armada",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 306,
+        "block_id": "p0306-b0002",
+        "bbox_y0": 84.0,
+        "anchor_text_prefix": "373. A further Appeal to the Turks for Help",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 314,
+        "block_id": "p0314-b0007",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "387. Hamburg Deputation to the Queen",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0007",
+        "bbox_y0": 335.0,
+        "anchor_text_prefix": "390. Appeal of the English Ambassador to the Turk",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 331,
+        "block_id": "p0331-b0009",
+        "bbox_y0": 465.0,
+        "anchor_text_prefix": "414. English Money to Hamburg for Mercenaries",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 333,
+        "block_id": "p0333-b0003",
+        "bbox_y0": 75.0,
+        "anchor_text_prefix": "419. No English to trade with the League Again more Prizes",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 334,
+        "block_id": "p0334-b0010",
+        "bbox_y0": 850.0,
+        "anchor_text_prefix": "424. English Ships bring Corn to Venice",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0005",
+        "bbox_y0": 205.0,
+        "anchor_text_prefix": "427. The Emperor forbids his Subjects to engage as Mercenaries",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 344,
+        "block_id": "p0344-b0002",
+        "bbox_y0": 85.0,
+        "anchor_text_prefix": "432. The English Ambassador urges the Turks to act",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 346,
+        "block_id": "p0346-b0003",
+        "bbox_y0": 806.0,
+        "anchor_text_prefix": "435. More Appeals to the Turks",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 350,
+        "block_id": "p0350-b0007",
+        "bbox_y0": 478.0,
+        "anchor_text_prefix": "446. Attempt to murder James VI",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 354,
+        "block_id": "p0354-b0006",
+        "bbox_y0": 410.0,
+        "anchor_text_prefix": "451. English Ships at Rouen to help Henry IV",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 354,
+        "block_id": "p0354-b0012",
+        "bbox_y0": 790.0,
+        "anchor_text_prefix": "453. Special English Envoy to the Turk",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 355,
+        "block_id": "p0355-b0004",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "454. The Spanish Envoy to Turkey refused admission",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 358,
+        "block_id": "p0358-b0008",
+        "bbox_y0": 772.0,
+        "anchor_text_prefix": "463. The Queen requires the Booty to be returned",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 359,
+        "block_id": "p0359-b0014",
+        "bbox_y0": 795.0,
+        "anchor_text_prefix": "467. Spanish Fleets to stay in Harbour for the Winter",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 368,
+        "block_id": "p0368-b0010",
+        "bbox_y0": 612.0,
+        "anchor_text_prefix": "485. Sinan Pasha takes 140,000 Men to Hungary",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 396,
+        "block_id": "p0396-b0005",
+        "bbox_y0": 272.0,
+        "anchor_text_prefix": "549. The Sultan to go to Adrianople",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 408,
+        "block_id": "p0408-b0009",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "572. Embargo on Navigation to Spain",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 417,
+        "block_id": "p0417-b0013",
+        "bbox_y0": 790.0,
+        "anchor_text_prefix": "590. The Queen's Gifts to the Sultan",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 420,
+        "block_id": "p0420-b0003",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "598. The English Fleet to be ready for Sea",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 422,
+        "block_id": "p0422-b0006",
+        "bbox_y0": 455.0,
+        "anchor_text_prefix": "604. An immense English Fleet to sail with the first fair wind",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 425,
+        "block_id": "p0425-b0004",
+        "bbox_y0": 190.0,
+        "anchor_text_prefix": "611. The Jesuits assign England and Scotland to the King of Spai",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 427,
+        "block_id": "p0427-b0006",
+        "bbox_y0": 400.0,
+        "anchor_text_prefix": "616. English Envoy to the Diet of Ratisbon",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 429,
+        "block_id": "p0429-b0009",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "622. Death of the English Envoy to Constantinople",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 441,
+        "block_id": "p0441-b0013",
+        "bbox_y0": 755.0,
+        "anchor_text_prefix": "647. Debts of the States General to England",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 443,
+        "block_id": "p0443-b0003",
+        "bbox_y0": 65.0,
+        "anchor_text_prefix": "651. James VI appointed Heir to the English Crown",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 449,
+        "block_id": "p0449-b0003",
+        "bbox_y0": 70.0,
+        "anchor_text_prefix": "668. The English must send Ships to India too",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 454,
+        "block_id": "p0454-b0002",
+        "bbox_y0": 78.0,
+        "anchor_text_prefix": "677. The Queen's Presents to the Sultan",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 454,
+        "block_id": "p0454-b0005",
+        "bbox_y0": 248.0,
+        "anchor_text_prefix": "678. Debts of Philip II to be paid by Philip III",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 456,
+        "block_id": "p0456-b0007",
+        "bbox_y0": 282.0,
+        "anchor_text_prefix": "685. Gifts from the Sultan to the Queen",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 459,
+        "block_id": "p0459-b0004",
+        "bbox_y0": 215.0,
+        "anchor_text_prefix": "695. Persia to be opened for Trade and Residence",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 462,
+        "block_id": "p0462-b0004",
+        "bbox_y0": 208.0,
+        "anchor_text_prefix": "705. Arabella Stuart to marry the Prince of Condé",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 469,
+        "block_id": "p0469-b0004",
+        "bbox_y0": 143.0,
+        "anchor_text_prefix": "719. Spaniards in Ireland to be starved out",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    },
+    {
+      "anchor": {
+        "page_number": 481,
+        "block_id": "p0481-b0003",
+        "bbox_y0": 78.0,
+        "anchor_text_prefix": "744. Spanish Attempt to separate France and the States General",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [],
+      "recipients": []
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 471,
+      "block_id": "p0471-b0001",
+      "bbox_y0": 135.0,
+      "anchor_text_prefix": "",
+      "source": "model"
+    },
+    {
+      "page_number": 473,
+      "block_id": "p0473-b0003",
+      "bbox_y0": 60.0,
+      "anchor_text_prefix": "Great preparations have been made for the entry of the King whic",
+      "source": "model"
+    }
+  ]
+}

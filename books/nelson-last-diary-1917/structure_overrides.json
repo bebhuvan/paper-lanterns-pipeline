@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "nelson-last-diary-1917",
+  "notes": "Model-sourced Phase 4 pixel audit: separate editorial intros from Oct. 19–20, 1805 letters to Lady Hamilton and Horatia on pp. 39–40.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 39,
+        "block_id": "p0039-b0008",
+        "bbox_y0": 596.0,
+        "anchor_text_prefix": "18. On the 19th Nelson wrote to Lady Hamilton :",
+        "source": "model"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 39,
+        "block_id": "p0039-b0009",
+        "bbox_y0": 636.0,
+        "anchor_text_prefix": "My Dearest Beloved Emma, the dear friend of my bosom, the signal",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Horatio, Viscount Nelson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Emma, Lady Hamilton",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1805-10-19"
+    },
+    {
+      "anchor": {
+        "page_number": 40,
+        "block_id": "p0040-b0006",
+        "bbox_y0": 720.0,
+        "anchor_text_prefix": "[This letter was found open on Lord Nelson's desk, and was broug",
+        "source": "model"
+      },
+      "kind": "editorial_bridge"
+    },
+    {
+      "anchor": {
+        "page_number": 40,
+        "block_id": "p0040-b0008",
+        "bbox_y0": 845.0,
+        "anchor_text_prefix": "My Dearest Angel,—I was made happy by the pleasure of receiving ",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Horatio, Viscount Nelson",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Horatia Nelson Thompson",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1805-10-19"
+    }
+  ]
+}

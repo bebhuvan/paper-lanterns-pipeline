@@ -1,0 +1,50 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Routledge, Warne, and Routledge"  # title leaf (PDF p. 11): "LONDON: / ROUTLEDGE, WARNE, AND ROUTLEDGE, / FARRINGDON STREET. / 1860." ; colophon (PDF p. 440, fol. 408): "Woodfall and Kinder, Printers, Angel Court, Skinner Street, London."
+
+[default_sender]
+name = "William Howard Russell"
+source = "title leaf (PDF p. 11): \"MY DIARY IN INDIA, / IN THE YEAR 1858-9. / BY / WILLIAM HOWARD RUSSELL, LL.D. / SPECIAL CORRESPONDENT OF 'THE TIMES.'\" and Preface signed \"WILLIAM HOWARD RUSSELL. / London, December, 1859.\" (PDF p. 16, fol. viii)."
+
+[about]
+paragraphs = [
+  "Published in London in 1860 by Routledge, Warne, and Routledge (printed by Woodfall and Kinder, Angel Court, Skinner Street; colophon PDF p. 440, fol. 408), this first volume of William Howard Russell's My Diary in India, in the Year 1858–9 records his journey and field dispatches as Special Correspondent of The Times during the suppression of the Indian Rebellion of 1857–1859. Prefaced from London in December 1859 (PDF pp. 13–16, fols. v–viii), the volume opens with his departure from England in late 1857 and passage via Malta, Alexandria, Cairo, Suez, and Aden to Calcutta (Chapters I–VII, fols. 1–132), before moving up-country to Allahabad, Cawnpore, and the camp of Sir Colin Campbell.",
+  "Across twenty-four chapters (fols. 1–408), Russell's dated daily entries chronicle his interviews with Governor-General Viscount Canning in Calcutta and Commander-in-Chief Sir Colin Campbell at Cawnpore, the advance upon Lucknow alongside Major-General Sir William Mansfield and Sir James Outram, the storming of the Martinière, Begum Kothi, and Kaiserbagh in March 1858, and the subsequent campaign into Rohilcund through April 1858. Throughout, Russell notes both military operations and civilian life, camp followers, prize-agent sales, and the toll of heat and fever on British and Indian troops alike.",
+  "Digitized from the 400 PPI continuous-tone University of Toronto Library copy (Internet Archive mydiaryinindiain01russuoft; library slip PDF p. 443), this Paper Lanterns edition preserves Russell's run-in italic diary dates, contemporary Anglo-Indian and military orthography, redaction dashes (e.g., D——), tinted lithograph plates after sketches by Egron Lundgren (acknowledged in the Preface, PDF p. 16, fol. viii), and original printer footnotes verbatim."
+]
+
+[[people]]
+name = "William Howard Russell"
+dates = "1820–1907"
+bio = "Irish-born journalist for The Times, widely regarded as one of the first modern war correspondents, whose dispatches from the Crimean War, the Indian Rebellion of 1857–1859, and the American Civil War shaped British public and military opinion."
+wikipedia = "https://en.wikipedia.org/wiki/William_Howard_Russell"
+
+[[people]]
+name = "Colin Campbell, 1st Baron Clyde"
+dates = "1792–1863"
+bio = "British Army field marshal who served as Commander-in-Chief, India (1857–1860), directing the second relief and final capture of Lucknow and the Rohilcund campaign described throughout Russell's diary."
+wikipedia = "https://en.wikipedia.org/wiki/Colin_Campbell,_1st_Baron_Clyde"
+
+[[people]]
+name = "Charles John Canning, 1st Earl Canning"
+dates = "1812–1862"
+bio = "British statesman who served as Governor-General of India (1856–1858) and first Viceroy of India (1858–1862), navigating the 1857 Rebellion and issuing the clemency policy that earned him the sobriquet 'Clemency Canning'."
+wikipedia = "https://en.wikipedia.org/wiki/Charles_Canning,_1st_Earl_Canning"
+
+[[people]]
+name = "Sir James Outram"
+dates = "1803–1863"
+bio = "British Indian Army lieutenant-general, famed as the 'Bayard of India', who held the Alambagh outside Lucknow and commanded the First Division during Sir Colin Campbell's March 1858 siege of the city."
+wikipedia = "https://en.wikipedia.org/wiki/Sir_James_Outram,_1st_Baronet"
+
+[[people]]
+name = "Sir William Rose Mansfield, 1st Baron Sandhurst"
+dates = "1819–1876"
+bio = "British Army general who served as Chief of Staff to Sir Colin Campbell during the Indian Rebellion (1857–1859), overseeing operational logistics and headquarters dispatches at Cawnpore, Lucknow, and Bareilly."
+wikipedia = "https://en.wikipedia.org/wiki/William_Mansfield,_1st_Baron_Sandhurst"
+
+[[links]]
+label = "Internet Archive Source Scan (mydiaryinindiain01russuoft)"
+url = "https://archive.org/details/mydiaryinindiain01russuoft"
