@@ -1,0 +1,22 @@
+[book]
+book_id = "john-locke-life-letters-1858"
+title = "The Life and Letters of John Locke, with Extracts from His Journals and Common-Place Books"
+author_or_editor = "Lord King"
+authors = ["Lord King"]
+publication_year = 1858
+subtitle = "New Edition, with a General Index"
+imprint = "London: Henry G. Bohn, York Street, Covent Garden, 1858"
+collection = "scientific-and-philosophical-letters"
+genre = "mixed"
+language = "en"
+declared_scripts = ["Latn", "Grek", "Hebr"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lifelettersofjo00king"
+source_pdf = "sources/lifelettersofjo00king/lifelettersofjo00king.originals.pdf"
+source_pdf_sha256 = "d4a8488e98589973e9ebb4b03196a78b906885547152371e58a3c9072791d5f1"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

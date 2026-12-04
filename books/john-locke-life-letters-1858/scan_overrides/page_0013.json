@@ -1,0 +1,111 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 13,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:40.987551+00:00",
+  "notes": "Pixel-verified lowercase roman folio 'v' on page_0013.png (Preface p. v).",
+  "wire": {
+    "printed_folio": "v",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "show_through"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          299,
+          49,
+          992,
+          67
+        ],
+        "text": "PREFACE.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          956,
+          49,
+          994,
+          67
+        ],
+        "text": "v",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          29,
+          115,
+          1000,
+          411
+        ],
+        "text": "work, as it were, at a heat, to write down his thoughts, <i>currente calamo</i>, without difficulty, hesitation, or impediment. Perhaps this decision of the author, proceeding from his habit of previous reflection, and from his devotion to the cause of truth, gives to his writings that peculiar spirit which distinguishes them. His works intended for publication had, of course, the advantage of revision and correction; but as many of the following were extemporaneous thoughts committed hastily to paper, and never afterwards corrected, the reader will make allowance for any inaccuracies that he may find in them.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          29,
+          413,
+          1000,
+          955
+        ],
+        "text": "Some persons may think that too many, and others that too few, of the letters have been published; the great difficulty was to make a selection, and to show, without fatiguing the reader, the interest which was felt by Mr Locke on so many different questions, the versatility of his genius, and the variety of his occupations. Of the letters from different correspondents found amongst Mr Locke's papers, the whole of those from Sir Isaac Newton, and the greater part of those from Lord Shaftesbury and Lord Peterborough, are now printed. Of the remainder, nearly one hundred are from Limborch; perhaps double that number from Monsieur Toinard, containing the scientific news of Paris from 1679 for several years following; many from Le Clerc; from M. Guenelon, of Amsterdam ; from Lord Ashley, afterwards the third Earl of Shaftesbury; from Mr Tyrrell and Dr Thomas, Mr Clark of Chipstead, to whom the Thoughts on Education were addressed; and from A. Collins, &c. &c.; amounting altogether to some thousands in number. The desire of keeping this publication within reasonable bounds, has prevented the publication of more than a very few of these letters.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          64,
+          979,
+          413,
+          1000
+        ],
+        "text": "<i>Ockham, April 24th,</i> 1829.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

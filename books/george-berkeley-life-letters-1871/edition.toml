@@ -1,0 +1,146 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Clarendon Press"  # series & volume title pages (scan pages 9, 11): "Oxford / AT THE CLARENDON PRESS / M.DCCC.LXXI" (London distributor Macmillan and Co. on scan page 8)
+
+[about]
+paragraphs = [
+  "Edited by Alexander Campbell Fraser, M.A., Professor of Logic and Metaphysics in the University of Edinburgh, as Volume IV of The Works of George Berkeley, D.D., Formerly Bishop of Cloyne, in four volumes (Oxford: At the Clarendon Press, 1871; series title page scan page 9, volume title page scan page 11), this volume combines Fraser's ten-chapter biographical Life and Letters of George Berkeley (1685–1753) and Account of his Philosophy (printed pp. 1–416, scan pages 27–442) with Berkeley's hitherto unpublished Commonplace Book of Occasional Metaphysical Thoughts (printed pp. 419–502, scan pages 445–528).",
+  "Digitized from the University of Illinois at Urbana-Champaign Library copy (Internet Archive worksofgeorgeber04berk_0; 500 PPI JP2 originals), the current edition covers scan pages 1–528 (Frontmatter, Preface pp. vii–xvi, Contents pp. xvii–xviii, Chapters I–X, and the complete Commonplace Book), while deferring the remaining six hitherto unpublished works listed on Contents (scan page 24, printed pp. 503–684 / scan pages 529–700: Description of the Cave of Dunmore, Journal of a Tour in Italy in 1717, 1718, Sermons preached in Trinity College, Dublin, and at Leghorn, Skeletons of Sermons preached in Rhode Island, Primary Visitation Charge at Cloyne, and Confirmation Charge at Cloyne), plus the Index (pp. 685–698) and tipped-in Errata and Addenda (p. 699). It preserves 1871 diplomatic orthography, Berkeley's eighteenth-century contractions ('wch', 'wt', '3d', 'shew', 'absurditys'), all nine outer-margin Commonplace Book sigla ('I.', 'M.', 'P.', 'E.', 'T.', 'S.', 'G.', 'Mo.', 'N.', scan page 445), polytonic Greek, Hebrew ('היה', scan page 447), and two-column apparatus footnotes verbatim."
+]
+
+[[correspondents]]
+name = "George Berkeley (Bishop of Cloyne)"
+printed = ["Berkeley", "George Berkeley", "GEORGE BERKELEY", "G. Berkeley", "G. BERKELEY", "Geor. Berkeley", "GEOR. BERKELEY", "G. B.", "G. Cloyne", "G. CLOYNE", "George Cloyne", "GEORGE CLOYNE", "GEOR. CLOYNE", "Bishop of Cloyne", "Mr. Dean", "The QUERIST", "EUBULUS", "A. B."]
+
+[[correspondents]]
+name = "Dr. George Berkeley (son of Bishop Berkeley, d. 1795)"
+printed = ["Dr. George Berkeley", "Dr. George Berkeley (son of Bishop Berkeley, d. 1795)", "George Berkeley (the younger)"]
+
+[[correspondents]]
+name = "Thomas Prior"
+printed = ["Tom", "Thomas Prior", "Prior"]
+
+[[correspondents]]
+name = "Isaac Gervais (Dean of Tuam)"
+printed = ["Gervais", "Dean Gervais", "Isaac Gervais"]
+
+[[correspondents]]
+name = "Dr. Samuel Johnson (President of King's College, New York)"
+printed = ["Johnson", "Samuel Johnson", "Dr. Johnson"]
+
+[[correspondents]]
+name = "Martin Benson (Bishop of Gloucester)"
+printed = ["M. GLOCESTER", "M. B.", "Martin Benson", "Bishop Benson"]
+
+[[correspondents]]
+name = "Rev. Mervyn Archdall"
+printed = ["Mervyn Archdall"]
+
+[[correspondents]]
+name = "Alexander Pope"
+printed = ["A. Pope", "Pope"]
+
+[[correspondents]]
+name = "Jonathan Swift"
+printed = ["Swift", "Jonathan Swift"]
+
+[[correspondents]]
+name = "John, 2nd Lord Carteret (Earl Granville)"
+printed = ["Lord Carteret", "John, 2nd Lord Carteret"]
+
+[[correspondents]]
+name = "Robert Nelson"
+printed = ["Nelson", "Robert Nelson"]
+
+[[correspondents]]
+name = "Colonel Thomas Evans"
+printed = ["Thomas Evans", "Colonel Thomas Evans"]
+
+[[correspondents]]
+name = "Richard Dalton"
+printed = ["Dalton", "Richard Dalton"]
+
+[[correspondents]]
+name = "Sir John James"
+printed = ["Sir John James"]
+
+[[correspondents]]
+name = "Thomas Secker (Archbishop of Canterbury)"
+printed = ["Tho. Bristol", "Thomas Secker"]
+
+[[correspondents]]
+name = "Edmund Gibson (Bishop of London)"
+printed = ["EDM. LONDON", "Edm. London"]
+
+[[correspondents]]
+name = "Nicholas Forster (Bishop of Raphoe)"
+printed = ["N. RAPHO"]
+
+[[correspondents]]
+name = "Jemmett Browne (Bishop of Cork)"
+printed = ["Jemmett Browne"]
+
+[[correspondents]]
+name = "Dr. John Arbuthnot"
+printed = ["John Arbuthnot"]
+
+[[correspondents]]
+name = "Sir Thomas Hanmer"
+printed = ["Sir Thomas Hanmer"]
+
+[[correspondents]]
+name = "John Smibert"
+printed = ["Mr. Smibert"]
+
+[[correspondents]]
+name = "Thomas Clap (Rector of Yale College)"
+printed = ["Clap", "Rector of Yale College"]
+
+[[correspondents]]
+name = "Anne Berkeley"
+printed = ["Anne Berkeley"]
+
+[[correspondents]]
+name = "Bishop Benson or Lord Egmont (uncertain)"
+printed = ["Bishop Benson or Lord Egmont"]
+
+[[correspondents]]
+name = "The Publisher (periodical press)"
+printed = ["Publisher", "the Publisher"]
+
+[[people]]
+name = "George Berkeley"
+dates = "1685–1753"
+bio = "Irish philosopher, Fellow of Trinity College Dublin, Dean of Derry, and Bishop of Cloyne; born 12 March 1685 near Kilkenny and died at Oxford in January 1753 (scan pages 9, 11, 23–24, 29, 378–380)."
+
+[[people]]
+name = "Dr. George Berkeley (the younger)"
+dates = "d. 1795"
+bio = "Son of Bishop George Berkeley; inherited the Berkeley Papers after his father's death in January 1753 and wrote to Bishop Thomas Secker from Oxford on 1 February 1753 (scan page 17; scan pages 379–380)."
+
+[[people]]
+name = "Alexander Campbell Fraser"
+bio = "Professor of Logic and Metaphysics in the University of Edinburgh and editor of the 1871 Clarendon Press collected Works of George Berkeley, D.D., in four volumes (scan pages 9, 11)."
+
+[[people]]
+name = "Thomas Prior"
+bio = "Lifelong friend, Dublin agent, and primary correspondent of George Berkeley, whose letters to Prior form the largest epistolary series in the volume (scan pages 15, 140)."
+
+[[people]]
+name = "Joseph Stock (Bishop of Killala and Waterford)"
+dates = "1741–1813"
+bio = "Intimate friend of the Berkeley family and author of the 1776 Life of Berkeley, republished in 1780 and 1784 with extracts from Berkeley's letters to Prior and Gervais (scan page 13, footnote 1)."
+
+[[people]]
+name = "Isaac Gervais"
+bio = "Dean of Tuam and regular Cloyne-era correspondent of Bishop Berkeley, introduced in November 1738 (scan page 13, footnote 1; scan page 285)."
+
+[[people]]
+name = "Dr. Samuel Johnson"
+bio = "Episcopal missionary at Stratford, Connecticut, and later first President of King's College, New York (founded 1754), who corresponded with Berkeley during and after his Rhode Island residence (scan page 200; scan page 348, footnote 80)."
+
+[[links]]
+label = "The Works of George Berkeley, D.D., Vol. IV (1871) at Internet Archive"
+url = "https://archive.org/details/worksofgeorgeber04berk_0"

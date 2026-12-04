@@ -1,0 +1,226 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 379,
+  "reviewer": "phase4-verifier-3-gemini-4-neon",
+  "checked_at": "2026-12-04T19:27:27.031052+00:00",
+  "notes": "Ordered complete nested fn a before continuing 2-col fn 29 so p. 380 Synge condolence letter (p0380-b0011..b0017) stitches cleanly onto fn 29 instead of fn a.",
+  "wire": {
+    "printed_folio": "353",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "two_tier_apparatus",
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          40,
+          58,
+          880,
+          83
+        ],
+        "text": "x.]    <i>The Family Dissolution.</i>    353",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          35,
+          95,
+          880,
+          140
+        ],
+        "text": "such. ‘Help, Lord, for the godly man ceaseth; for the faithful fail among the children of men.’",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          35,
+          140,
+          880,
+          368
+        ],
+        "text": "We heartily wish that we were nearer you, to give you such poor consolation as we could. But you have the truest support within yourselves, the knowledge and the imitation of his piety: and God grant you, in this severest of trials, to experience the full [strength] of it. If we can possibly be of service to you at this distance, if a retreat at Cuddesden would be a relief, if a supply of m[oney] on this most sad emergency would be a convenience, if in anything small [or great], we can give a proof of that sympathy which we feel in the highest degree * * * * * * But at least let us hear some way, as soon as you are able, from yourselves, how you are. In the meanwhile we will hope it is as well as your melancholy situation will permit.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "valediction",
+        "bbox": [
+          300,
+          368,
+          780,
+          409
+        ],
+        "text": "I am, dear Madam,\nYour most faithful, humble servant,",
+        "alignment": "cascading",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          570,
+          405,
+          820,
+          434
+        ],
+        "text": "THOS. OXFORD.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "postscript",
+        "bbox": [
+          30,
+          438,
+          880,
+          529
+        ],
+        "text": "Since I wrote this I have received good Mr. Berkeley’s letter. God be thanked, who hath enabled him to think so immediately, in so reasonable and religious a manner. Our most fervent prayers are offered up for you, and him, and dear Miss Berkeley.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "editorial",
+        "bbox": [
+          30,
+          541,
+          880,
+          591
+        ],
+        "text": "The next, apparently in answer to a letter which has been lost, is from young Berkeley to Secker<fnref>29</fnref>:—",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          30,
+          913,
+          435,
+          959
+        ],
+        "text": "He died in 1758, and was succeeded by his son, the second Lord Mornington, the celebrated musician and composer.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "a",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          30,
+          599,
+          435,
+          876
+        ],
+        "text": "Among the letters of condolence preserved in the collection of <i>Berkeley Papers</i>, the following, addressed to the son George by Lord Mornington<fnref>a</fnref>, the grandfather of the Duke of Wellington, has a certain adventitious interest:— Sir, I have the favour of yours, for which I am much obliged to you, and heartily wish it had been upon some better occasion, as the melancholy subject of it is too affecting. The loss of so great and good a man as the late Bishop of Cloyne must be sensibly felt by the public (to whom his learned labours had been of such general use), as well as by his particular friends, of whom I had the honour and great pleasure of being one, with no less esteem and value for him than the most zealous of them. But instances of mortality are so common,",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "29",
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          470,
+          599,
+          880,
+          835
+        ],
+        "text": "and every day before our eyes, that we should be prepared for, rather than surprised at them. Though I confess when they come so near as to our own family, grief and affliction for a while is not to be avoided, as I well know by what I have suffered in my own case more than once. However, as submission to the Will of God is a necessary duty, and that by the course of nature we must all part with this life in the time Providence has allotted for us, it is incumbent on us to bear our misfortunes with patience, which I hope and doubt not but you and the good lady your mother will consider for your own sakes and the rest. Pray be pleased to make my best compliments of condolence to Mrs. Berkeley, and believe me to be, with great respect, Sir, Your most obedient humble servant, MORNINGTON. <i>Dublin, Jan.</i> 29, 1753. There is also, in the same collection, the",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          60,
+          975,
+          460,
+          1000
+        ],
+        "text": "VOL. IV.    A a",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

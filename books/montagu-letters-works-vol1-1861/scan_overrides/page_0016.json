@@ -1,0 +1,586 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 16,
+  "reviewer": "phase4-verifier-2-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:44.294725+00:00",
+  "notes": "Pixel-verified page_0016.png: lowercase Roman folio 'x' (not 'X') and right-aligned 'PAGE' column label retyped from toc_entry (with degenerate bbox) to running_header.",
+  "wire": {
+    "printed_folio": "x",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          85,
+          78,
+          535,
+          95
+        ],
+        "text": "x",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          400,
+          78,
+          535,
+          95
+        ],
+        "text": "CONTENTS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          810,
+          103,
+          860,
+          113
+        ],
+        "text": "PAGE",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          115,
+          860,
+          140
+        ],
+        "text": "From Miss Anne Wortley, Aug. 1709.—Exchange of pearl for glass—Fashion—Wit and beauty . . . . . . . . . . . . 160",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          143,
+          860,
+          167
+        ],
+        "text": "To Miss Anne Wortley, Aug. 8, 1709.—Delays of the post—Study of dictionaries and grammars—Nature seldom in the wrong . . . 161",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          170,
+          860,
+          208
+        ],
+        "text": "From Miss Anne Wortley, Aug. 15, 1709.—Inconstancy of Lady Mary—Nottingham races—Hinchinbrook air—Lord Sandwich—Nicolini at Nottingham . . . . . . . . . . . . 162",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          212,
+          860,
+          236
+        ],
+        "text": "From the same, Aug. 20, 1709.—The Cambridge Doctor—Wit and learning of Cowley—The ploughman and the emperor . . . . . . 164",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          240,
+          860,
+          278
+        ],
+        "text": "To Miss Wortley, Aug. 21, 1709.—Imaginary wit and beauty, and imaginary passions—Love according to order and rule—Good and bad qualities—Denial of dissimulation or inconstancy—Stoicism . . . . . 166",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          282,
+          860,
+          306
+        ],
+        "text": "To the same, Aug. 21, 1709.—The cost of writing tenderly—Learning by printed rules—Friendship . . . . . . . . . . . 167",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          310,
+          860,
+          334
+        ],
+        "text": "From Miss Anne Wortley, Sept. 3, 1709.—Uncertainty of human happiness—Apprehensions of a rival—Learning of languages . . . . . 169",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          338,
+          860,
+          362
+        ],
+        "text": "To Miss Anne Wortley, Sept 5, 1709.—Heretic and Christian—Tenderness and esteem . . . . . . . . . . . . 171",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          170,
+          392,
+          790,
+          412
+        ],
+        "text": "CORRESPONDENCE WITH MR. WORTLEY MONTAGU.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          418,
+          860,
+          456
+        ],
+        "text": "To Mr. Wortley Montagu, March 28, 1710.—Friendship and love—The Tatler and the fair sex—Contempt of the world—General notions generally wrong—Ignorance and folly the best foundations for virtue . . . . 172",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          460,
+          860,
+          484
+        ],
+        "text": "To the same, April 25, 1710.—Hazard of writing—Esteem, friendship, and love—Pleasures of travelling—Personal charms—Conduct for a wife . 173",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          488,
+          860,
+          526
+        ],
+        "text": "To the same, Aug. 1710.—Uncertainty of the post—Love and affection—Mr. Steele—Money of more value than a woman—Extravagance in dress—The world's indulgence to its own follies—Nuns and happiness . . . 175",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          530,
+          860,
+          554
+        ],
+        "text": "To the same, Nov. 14, 1710.—Disinterestedness—Making of settlements—Women and slaves . . . . . . . . . . . . 177",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          558,
+          860,
+          582
+        ],
+        "text": "To the same, about Nov. 1710.—Absence and forgetfulness—The secrets of the heart—Man a paradox—Variety of acquaintance . . . . 178",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          586,
+          860,
+          610
+        ],
+        "text": "To the same, Feb. 26, 1711.—Resolutions broken—Imaginary pleasures—Dryden—Biddy Tipkin—Sincerity and generosity . . . . . . 179",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          614,
+          860,
+          638
+        ],
+        "text": "From Mr. Wortley Montagu, March 3, 1711.—Proposals to meet again—Recrimination—Mrs. Steele—Youth and beauty . . . . . . 181",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          642,
+          860,
+          666
+        ],
+        "text": "To Mr. Wortley Montagu, March 13, 1711.—Anxieties—Inconstancy of mankind in general . . . . . . . . . . . . 182",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          670,
+          860,
+          694
+        ],
+        "text": "To the same, March 24, 1711.—The Ring, Hyde Park—Happiness and retirement—Friendship and love—Modesty . . . . . . . 183",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          698,
+          860,
+          712
+        ],
+        "text": "To the same, April 9, 1711.—Assurance of friendship—Desire of pleasing . 185",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          716,
+          860,
+          740
+        ],
+        "text": "To the same, July 4, 1712.—Marriage without love—Interview with her father—Accused of disobedience—Marriage settlements—Happiness in privacy . 186",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          744,
+          860,
+          758
+        ],
+        "text": "To the same, August, 1712.—Partiality of a relation—Proffers of assistance . 189",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          762,
+          860,
+          800
+        ],
+        "text": "To the same, August, 1712.—Writing in a passion—Lady Mary's fortune—Four hundred pounds spent in wedding clothes—Submission to her father—Plans for an elopement . . . . . . . . . . . . 190",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          804,
+          860,
+          842
+        ],
+        "text": "To the same, August, 1712.—Imaginary faults—Clandestine meetings—Pinmoney—Eternal love—Cheerfulness of temper—The friend and companion—Opinion of country life—Self-examination—The Spectator . . . 192",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          846,
+          860,
+          870
+        ],
+        "text": "To the same, Aug. 15, 1712.—Hopes and fears—Conduct open to blame—Resolution taken . . . . . . . . . . . . 196",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          874,
+          860,
+          898
+        ],
+        "text": "To the same, Oct. 22, 1712.—Proper matrimonial style—Charms of a nursery—Pleasures in prospect . . . . . . . . . . . . 197",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          902,
+          860,
+          926
+        ],
+        "text": "To the same. No date.—Dismal apprehensions—Complaints—A woman's and a lover's fears . . . . . . . . . . . . 198",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          85,
+          930,
+          860,
+          954
+        ],
+        "text": "To the same, Nov. 12, 1712.—Ill health and uneasiness of mind—Want of money . . . . . . . . . . . . 199",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

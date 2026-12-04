@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "montagu-letters-works-vol1-1861",
+  "notes": "Phase 4 Plane-2 boundary & correspondent adjudication: merge Mary Astell's 1724/1725 Preface tail (p. 250) back into unit-0089 (195 -> 194 letters); reclassify Memoir continuation unit-0008 (pp. 41-51) from editorial_bridge to narrative; lock explicit Lady Mary Wortley Montagu sender on 4 Embassy letters whose valedictions ('Your, &c.' / 'Yours, &c.') were previously misread as signatures.",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 41,
+        "block_id": "p0041-b0003",
+        "bbox_y0": 118.0,
+        "anchor_text_prefix": "Ap. 1, 1717.",
+        "source": "model"
+      },
+      "kind": "narrative"
+    },
+    {
+      "anchor": {
+        "page_number": 274,
+        "block_id": "p0274-b0006",
+        "bbox_y0": 636.0,
+        "anchor_text_prefix": "TO MRS. T***T [THISTLETHWAYTE].",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Lady Mary Wortley Montagu",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "MRS. T***T [THISTLETHWAYTE]",
+          "kind": "person"
+        }
+      ],
+      "place": "Vienna",
+      "date_raw": "Sept 26, O.S. [1716]",
+      "date_iso": "1716-09-26"
+    },
+    {
+      "anchor": {
+        "page_number": 287,
+        "block_id": "p0287-b0006",
+        "bbox_y0": 570.0,
+        "anchor_text_prefix": "To the Lady R. [Rich].",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Lady Mary Wortley Montagu",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Lady R. [Rich]",
+          "kind": "person"
+        }
+      ],
+      "place": "Hanover",
+      "date_raw": "Dec. 1, O.S. [1716]",
+      "date_iso": "1716-12-01"
+    },
+    {
+      "anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0005",
+        "bbox_y0": 195.0,
+        "anchor_text_prefix": "TO THE ABBOT —— [THE ABBE CONTI].2",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Lady Mary Wortley Montagu",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "THE ABBOT —— [THE ABBE CONTI]",
+          "kind": "person"
+        }
+      ],
+      "place": "Adrianople",
+      "date_raw": "April 1, O.S. [1717]",
+      "date_iso": "1717-04-01"
+    },
+    {
+      "anchor": {
+        "page_number": 337,
+        "block_id": "p0337-b0006",
+        "bbox_y0": 531.0,
+        "anchor_text_prefix": "To Mrs. T—— [Thistlethwayte].",
+        "source": "model"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Lady Mary Wortley Montagu",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mrs. T—— [Thistlethwayte]",
+          "kind": "person"
+        }
+      ],
+      "place": "Adrianople",
+      "date_raw": "April 1, O.S. [1717]",
+      "date_iso": "1717-04-01"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 250,
+      "block_id": "p0250-b0005",
+      "bbox_y0": 232.0,
+      "anchor_text_prefix": "December 18, 1724.",
+      "source": "model"
+    }
+  ],
+  "enclosure_spans": [],
+  "section_overrides": []
+}

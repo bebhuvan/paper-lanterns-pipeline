@@ -1,0 +1,133 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 315,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:41.017853+00:00",
+  "notes": "Pixel-verified physical pressroom folded-corner overprint from p. 301 onto folio 299 (page_0315.png): restored printed_folio='299', full heading 'MISCELLANEOUS PAPERS.', quarantined p. 301 overprint block, marked occluded spans honestly with [...].",
+  "wire": {
+    "printed_folio": "299",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "scanner_residue",
+      "clipped_margin",
+      "illegible_region",
+      "show_through"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          285,
+          39,
+          945,
+          66
+        ],
+        "text": "MISCELLANEOUS PAPERS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          835,
+          36,
+          885,
+          66
+        ],
+        "text": "299",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          180,
+          105,
+          885,
+          224
+        ],
+        "text": "MISCELLANEOUS PAPERS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          330,
+          66,
+          890,
+          289
+        ],
+        "text": "",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          205,
+          260,
+          700,
+          280
+        ],
+        "text": "<sc>Judging—Election—Resolution.</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          35,
+          286,
+          890,
+          1000
+        ],
+        "text": "<sc>Judging</sc> is a bare action of the understand[ing ...] man, several objects being proposed to him, takes [...] to be best for him.\n\nBut this is not Election ?\n\nElection then is, when a man, judging anything to be best for him, ceases to consider, examine, and inquire any further concerning that matter ; for, till a man comes to this, he has not chosen, the matter still remains with him under deliberation, and not determined. Here, then, comes in the will, and makes Election voluntary, by stopping in the mind any further inquiry and examination. This Election sometimes proceeds further to\n\nFirm Resolution, which is not barely a stop to further inquiry by Election at that time, but the predetermination, as much as in him lies, of his will not to take the matter into any further deliberation ; i. e. not to employ his thoughts any more about the eligibility, i. e. the suitableness, of that which he has chosen to himself as making a part of his happiness. For example, a man who would be married has several wives proposed to him. He considers which would be fittest for him, and judges Mary best ; afterwards, upon that continued judgment, makes choice of her ; this choice ends his deliberation ; he stops all further consideration whether she be best or no, and resolves to fix here, which is not any more to examine whether she be best or fittest for him of all proposed ; and consequently pursues the means of obtaining her, sees, frequents, and falls desperately in love with her, and then we may see Resolution at the highest ; which is an act of the will, whereby he not only supersedes all further examination, but will not admit of any information or suggestion, will not hear anything that can be offered against the pursuit of this match.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

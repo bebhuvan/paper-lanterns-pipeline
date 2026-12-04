@@ -1,0 +1,22 @@
+[book]
+book_id = "montagu-letters-works-vol1-1861"
+title = "The Letters and Works of Lady Mary Wortley Montagu, Vol. I"
+author_or_editor = "Lady Mary Wortley Montagu (ed. Lord Wharncliffe & W. Moy Thomas)"
+authors = ["Lady Mary Wortley Montagu", "Lord Wharncliffe (ed.)", "W. Moy Thomas (ed.)"]
+publication_year = 1861
+subtitle = "Third Edition, with Additions and Corrections Derived from the Original Manuscripts, Illustrative Notes, and a New Memoir"
+imprint = "London: Henry G. Bohn, York Street, Covent Garden, 1861"
+collection = "world-correspondence"
+genre = "mixed"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersworksofla01inmont"
+source_pdf = "sources/lettersworksofla01inmont/lettersworksofla01inmont.originals.pdf"
+source_pdf_sha256 = "25d521f1b479246d3f3d69b93935a66f3b216781ce13a8fc16346c6555a53fb1"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

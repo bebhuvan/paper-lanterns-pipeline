@@ -1,0 +1,1576 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "david-hume-letters-strahan-1888",
+  "notes": "Phase 4 Plane-2 boundary & CMIF correspondent overrides: collapse 22 promoted Hill commentary excerpts + 2 bridges back into Letters XXIII/XXV/XXVI; reattach Letter LXXXVIII postscript across p. 395 plate; lock exact senders/recipients verified against TOC pp. 15-20 and letter headers (fixing LVII, LXXXVI bogus recipients, LX/LXX/LXXV/LXXVII Strahan->Hume, LXIV Hume->Cadell, LXXXIX/XCV-XCVII John Home of Ninewells, XCIV David Hume the nephew, and all missing Strahan recipients).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 117,
+        "block_id": "p0117-b0002",
+        "bbox_y0": 115.0,
+        "anchor_text_prefix": "LETTER XXII. The King’s Birth-day kept in Paris.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXII",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Paris",
+      "date_raw": "6th of June, 1765",
+      "date_iso": "1765-06-06"
+    },
+    {
+      "anchor": {
+        "page_number": 121,
+        "block_id": "p0121-b0005",
+        "bbox_y0": 402.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXIII",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Compeigne",
+      "date_raw": "4 of Augt., 1765",
+      "date_iso": "1765-08-04"
+    },
+    {
+      "anchor": {
+        "page_number": 126,
+        "block_id": "p0126-b0006",
+        "bbox_y0": 425.0,
+        "anchor_text_prefix": "LETTER XXV.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXV",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "London",
+      "date_raw": "[London, July 15, 1766.]",
+      "date_iso": "1766-07-15"
+    },
+    {
+      "anchor": {
+        "page_number": 136,
+        "block_id": "p0136-b0004",
+        "bbox_y0": 378.0,
+        "anchor_text_prefix": "LETTER XXVI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXVI",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "[Edinburgh, Oct. 1766.]",
+      "date_iso": "1766-10"
+    },
+    {
+      "anchor": {
+        "page_number": 149,
+        "block_id": "p0149-b0006",
+        "bbox_y0": 565.0,
+        "anchor_text_prefix": "LETTER XXVII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXVII",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Edinburgh, 4 of Nov., 1766",
+      "date_iso": "1766-11-04"
+    },
+    {
+      "anchor": {
+        "page_number": 151,
+        "block_id": "p0151-b0003",
+        "bbox_y0": 455.0,
+        "anchor_text_prefix": "LETTER XXVIII. Millar’s Complaint of Neglect.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXVIII",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 153,
+        "block_id": "p0153-b0004",
+        "bbox_y0": 405.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXIX",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "13 Novr., 1766",
+      "date_iso": "1766-11-13"
+    },
+    {
+      "anchor": {
+        "page_number": 155,
+        "block_id": "p0155-b0004",
+        "bbox_y0": 415.0,
+        "anchor_text_prefix": "LETTER XXXI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXXI",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "[Spring of 1767.]",
+      "date_iso": "1767"
+    },
+    {
+      "anchor": {
+        "page_number": 158,
+        "block_id": "p0158-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "LETTER XXXII. An Appointment sought for Strahan.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XXXII",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "[Spring of 1767.]",
+      "date_iso": "1767"
+    },
+    {
+      "anchor": {
+        "page_number": 234,
+        "block_id": "p0234-b0003",
+        "bbox_y0": 342.0,
+        "anchor_text_prefix": "LETTER XLVII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XLVII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Edinburgh, 25 of March, 1771.",
+      "date_iso": "1771-03-25"
+    },
+    {
+      "anchor": {
+        "page_number": 251,
+        "block_id": "p0251-b0007",
+        "bbox_y0": 757.0,
+        "anchor_text_prefix": "LETTER XLVIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XLVIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Edinburgh, 25 of June, 1771.",
+      "date_iso": "1771-06-25"
+    },
+    {
+      "anchor": {
+        "page_number": 264,
+        "block_id": "p0264-b0008",
+        "bbox_y0": 562.0,
+        "anchor_text_prefix": "LETTER XLIX.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XLIX.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Edinburgh, 22 of July, 1771.",
+      "date_iso": "1771-07-22"
+    },
+    {
+      "anchor": {
+        "page_number": 268,
+        "block_id": "p0268-b0005",
+        "bbox_y0": 248.0,
+        "anchor_text_prefix": "LETTER L.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER L.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Edinburgh, 19th of Augst., 1771.",
+      "date_iso": "1771-08-19"
+    },
+    {
+      "anchor": {
+        "page_number": 273,
+        "block_id": "p0273-b0004",
+        "bbox_y0": 276.0,
+        "anchor_text_prefix": "LETTER LI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Inverara",
+      "date_raw": "Inverara, 23 Augst., 1771.",
+      "date_iso": "1771-08-23"
+    },
+    {
+      "anchor": {
+        "page_number": 275,
+        "block_id": "p0275-b0004",
+        "bbox_y0": 262.0,
+        "anchor_text_prefix": "LETTER LII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edr.",
+      "date_raw": "Edr., 4 of Septr., 1771.",
+      "date_iso": "1771-09-04"
+    },
+    {
+      "anchor": {
+        "page_number": 276,
+        "block_id": "p0276-b0005",
+        "bbox_y0": 510.0,
+        "anchor_text_prefix": "LETTER LIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edr.",
+      "date_raw": "Edr., 18 of Septr., 1771.",
+      "date_iso": "1771-09-18"
+    },
+    {
+      "anchor": {
+        "page_number": 278,
+        "block_id": "p0278-b0007",
+        "bbox_y0": 590.0,
+        "anchor_text_prefix": "LETTER LV. Variety in Folly: Pitt’s Gout: Posterity.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LV.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "2d Jany., 1772.",
+      "date_iso": "1772-01-02"
+    },
+    {
+      "anchor": {
+        "page_number": 282,
+        "block_id": "p0282-b0002",
+        "bbox_y0": 120.0,
+        "anchor_text_prefix": "LETTER LVI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LVI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Jany. 25, 1772.",
+      "date_iso": "1772-01-25"
+    },
+    {
+      "anchor": {
+        "page_number": 285,
+        "block_id": "p0285-b0003",
+        "bbox_y0": 742.0,
+        "anchor_text_prefix": "LETTER LVII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LVII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "7 of Feby., 1772.",
+      "date_iso": "1772-02-07"
+    },
+    {
+      "anchor": {
+        "page_number": 286,
+        "block_id": "p0286-b0008",
+        "bbox_y0": 765.0,
+        "anchor_text_prefix": "LETTER LVIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LVIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "Feby. II, 1772.",
+      "date_iso": "1772-02-11"
+    },
+    {
+      "anchor": {
+        "page_number": 287,
+        "block_id": "p0287-b0008",
+        "bbox_y0": 490.0,
+        "anchor_text_prefix": "LETTER LIX.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LIX.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Edinburgh, 22 of Feby., 1772.",
+      "date_iso": "1772-02-22"
+    },
+    {
+      "anchor": {
+        "page_number": 294,
+        "block_id": "p0294-b0005",
+        "bbox_y0": 732.0,
+        "anchor_text_prefix": "[William Strahan to David Hume.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LX.",
+      "senders": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "place": "London",
+      "date_raw": "London, Feby. 27, 1772.",
+      "date_iso": "1772-02-27"
+    },
+    {
+      "anchor": {
+        "page_number": 299,
+        "block_id": "p0299-b0002",
+        "bbox_y0": 172.0,
+        "anchor_text_prefix": "LETTER LXI. The Licentiousness of Patriots.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "3 of March, 1772",
+      "date_iso": "1772-03-03"
+    },
+    {
+      "anchor": {
+        "page_number": 300,
+        "block_id": "p0300-b0002",
+        "bbox_y0": 155.0,
+        "anchor_text_prefix": "LETTER LXII. The proposed Continuation of the History.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "5 of March, 1772",
+      "date_iso": "1772-03-05"
+    },
+    {
+      "anchor": {
+        "page_number": 301,
+        "block_id": "p0301-b0004",
+        "bbox_y0": 258.0,
+        "anchor_text_prefix": "LETTER LXIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "St. Andrews Square",
+      "date_raw": "3 of June, 1772",
+      "date_iso": "1772-06-03"
+    },
+    {
+      "anchor": {
+        "page_number": 304,
+        "block_id": "p0304-b0002",
+        "bbox_y0": 160.0,
+        "anchor_text_prefix": "(Letter enclosed to Mr. Cadell.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXIV.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Thomas Cadell",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "3 of June, 1772",
+      "date_iso": "1772-06-03"
+    },
+    {
+      "anchor": {
+        "page_number": 304,
+        "block_id": "p0304-b0012",
+        "bbox_y0": 788.0,
+        "anchor_text_prefix": "LETTER LXV.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXV.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "16 of Jany., 1773",
+      "date_iso": "1773-01-16"
+    },
+    {
+      "anchor": {
+        "page_number": 307,
+        "block_id": "p0307-b0002",
+        "bbox_y0": 163.0,
+        "anchor_text_prefix": "LETTER LXVI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXVI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "30 Jany, 1773",
+      "date_iso": "1773-01-30"
+    },
+    {
+      "anchor": {
+        "page_number": 313,
+        "block_id": "p0313-b0007",
+        "bbox_y0": 745.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXVII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "22 of Feby., 1773",
+      "date_iso": "1773-02-22"
+    },
+    {
+      "anchor": {
+        "page_number": 314,
+        "block_id": "p0314-b0007",
+        "bbox_y0": 796.0,
+        "anchor_text_prefix": "LETTER LXVIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXVIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "15 of March, 1773",
+      "date_iso": "1773-03-15"
+    },
+    {
+      "anchor": {
+        "page_number": 316,
+        "block_id": "p0316-b0004",
+        "bbox_y0": 160.0,
+        "anchor_text_prefix": "LETTER LXIX.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXIX.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "20 of March, 1773",
+      "date_iso": "1773-03-20"
+    },
+    {
+      "anchor": {
+        "page_number": 318,
+        "block_id": "p0318-b0005",
+        "bbox_y0": 700.0,
+        "anchor_text_prefix": "[William Strahan to David Hume1.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXX.",
+      "senders": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "place": "London",
+      "date_raw": "March 19, 1773",
+      "date_iso": "1773-03-19"
+    },
+    {
+      "anchor": {
+        "page_number": 322,
+        "block_id": "p0322-b0008",
+        "bbox_y0": 630.0,
+        "anchor_text_prefix": "LETTER LXXI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "24th of March, 1773",
+      "date_iso": "1773-03-24"
+    },
+    {
+      "anchor": {
+        "page_number": 326,
+        "block_id": "p0326-b0009",
+        "bbox_y0": 715.0,
+        "anchor_text_prefix": "LETTER LXXIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "[Spring of 1774.]",
+      "date_iso": "1774"
+    },
+    {
+      "anchor": {
+        "page_number": 332,
+        "block_id": "p0332-b0003",
+        "bbox_y0": 222.0,
+        "anchor_text_prefix": "LXXIV.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LXXIV.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "St. Andrews Square",
+      "date_raw": "2 of April, 1774",
+      "date_iso": "1774-04-02"
+    },
+    {
+      "anchor": {
+        "page_number": 335,
+        "block_id": "p0335-b0004",
+        "bbox_y0": 244.0,
+        "anchor_text_prefix": "[Strahan to Hume.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXV.",
+      "senders": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "April 9, 1774",
+      "date_iso": "1774-04-09"
+    },
+    {
+      "anchor": {
+        "page_number": 339,
+        "block_id": "p0339-b0005",
+        "bbox_y0": 317.0,
+        "anchor_text_prefix": "LETTER LXXVI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXVI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "26 of Octr., 1775",
+      "date_iso": "1775-10-26"
+    },
+    {
+      "anchor": {
+        "page_number": 356,
+        "block_id": "p0356-b0006",
+        "bbox_y0": 305.0,
+        "anchor_text_prefix": "[William Strahan to David Hume.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXVII.",
+      "senders": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "place": "London",
+      "date_raw": "Oct. 30, 1775",
+      "date_iso": "1775-10-30"
+    },
+    {
+      "anchor": {
+        "page_number": 359,
+        "block_id": "p0359-b0004",
+        "bbox_y0": 360.0,
+        "anchor_text_prefix": "LETTER LXXVIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXVIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "13 of Novr., 1775",
+      "date_iso": "1775-11-13"
+    },
+    {
+      "anchor": {
+        "page_number": 363,
+        "block_id": "p0363-b0003",
+        "bbox_y0": 172.0,
+        "anchor_text_prefix": "LETTER LXXIX. Last Corrections of the History: Smith’s Wealth of",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXIX.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "11 of Feby., 1776.",
+      "date_iso": "1776-02-11"
+    },
+    {
+      "anchor": {
+        "page_number": 366,
+        "block_id": "p0366-b0004",
+        "bbox_y0": 112.0,
+        "anchor_text_prefix": "LETTER LXXX.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXX.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "8 of April, 1776.",
+      "date_iso": "1776-04-08"
+    },
+    {
+      "anchor": {
+        "page_number": 373,
+        "block_id": "p0373-b0006",
+        "bbox_y0": 630.0,
+        "anchor_text_prefix": "LETTER LXXXII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Brewer Street",
+      "date_raw": "2 of May, 1776.",
+      "date_iso": "1776-05-02"
+    },
+    {
+      "anchor": {
+        "page_number": 375,
+        "block_id": "p0375-b0005",
+        "bbox_y0": 355.0,
+        "anchor_text_prefix": "LETTER LXXXIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Bath",
+      "date_raw": "10 of May, 1776.",
+      "date_iso": "1776-05-10"
+    },
+    {
+      "anchor": {
+        "page_number": 380,
+        "block_id": "p0380-b0006",
+        "bbox_y0": 665.0,
+        "anchor_text_prefix": "LETTER LXXXIV.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXIV.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Bath",
+      "date_raw": "8 of June, 1776.",
+      "date_iso": "1776-06-08"
+    },
+    {
+      "anchor": {
+        "page_number": 389,
+        "block_id": "p0389-b0003",
+        "bbox_y0": 122.0,
+        "anchor_text_prefix": "LETTER LXXXV. The Cause of Hume’s Illness discovered.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXV.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Bath",
+      "date_raw": "12 of June, 1776.",
+      "date_iso": "1776-06-12"
+    },
+    {
+      "anchor": {
+        "page_number": 391,
+        "block_id": "p0391-b0005",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "LETTER LXXXVI.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXVI.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "27 of July, 1776.",
+      "date_iso": "1776-07-27"
+    },
+    {
+      "anchor": {
+        "page_number": 393,
+        "block_id": "p0393-b0005",
+        "bbox_y0": 401.0,
+        "anchor_text_prefix": "LETTER LXXXVII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXVII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "30 of July, 1776.",
+      "date_iso": "1776-07-30"
+    },
+    {
+      "anchor": {
+        "page_number": 394,
+        "block_id": "p0394-b0012",
+        "bbox_y0": 497.0,
+        "anchor_text_prefix": "LETTER LXXXVIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXVIII.",
+      "senders": [
+        {
+          "name": "David Hume",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "12 of August, 1776.",
+      "date_iso": "1776-08-12"
+    },
+    {
+      "anchor": {
+        "page_number": 399,
+        "block_id": "p0399-b0004",
+        "bbox_y0": 284.0,
+        "anchor_text_prefix": "[John Home of Ninewells to William Strahan.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXXXIX.",
+      "senders": [
+        {
+          "name": "John Home of Ninewells",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "St. Andrews, Edinbrugh",
+      "date_raw": "Sepbr. 2d, 1776.",
+      "date_iso": "1776-09-02"
+    },
+    {
+      "anchor": {
+        "page_number": 409,
+        "block_id": "p0409-b0002",
+        "bbox_y0": 146.0,
+        "anchor_text_prefix": "[David Hume, the nephew of the historian, to William Strahan.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XCIV.",
+      "senders": [
+        {
+          "name": "David Hume (the nephew)",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Glasgow",
+      "date_raw": "Jany. 30th, 1777.",
+      "date_iso": "1777-01-30"
+    },
+    {
+      "anchor": {
+        "page_number": 412,
+        "block_id": "p0412-b0005",
+        "bbox_y0": 513.0,
+        "anchor_text_prefix": "[John Home to William Strahan.]",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XCV.",
+      "senders": [
+        {
+          "name": "John Home of Ninewells",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinburgh",
+      "date_raw": "Feby. 17th, 1777.",
+      "date_iso": "1777-02-17"
+    },
+    {
+      "anchor": {
+        "page_number": 415,
+        "block_id": "p0415-b0002",
+        "bbox_y0": 125.0,
+        "anchor_text_prefix": "[John Home to William Strahan.] LETTER XCVI. The separate Public",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XCVI.",
+      "senders": [
+        {
+          "name": "John Home of Ninewells",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinr.",
+      "date_raw": "Feby. 25th, 1777.",
+      "date_iso": "1777-02-25"
+    },
+    {
+      "anchor": {
+        "page_number": 416,
+        "block_id": "p0416-b0006",
+        "bbox_y0": 508.0,
+        "anchor_text_prefix": "",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XCVII.",
+      "senders": [
+        {
+          "name": "John Home of Ninewells",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "William Strahan",
+          "kind": "person"
+        }
+      ],
+      "place": "Edinbrugh",
+      "date_raw": "March 13th, 1777.",
+      "date_iso": "1777-03-13"
+    }
+  ],
+  "forbid_unit_splits": [
+    {
+      "page_number": 123,
+      "block_id": "p0123-b0005",
+      "bbox_y0": 512.0,
+      "anchor_text_prefix": "London, February 10th, 1764.",
+      "source": "human"
+    },
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0005",
+      "bbox_y0": 463.0,
+      "anchor_text_prefix": "Hume to the Countess de Boufflers.",
+      "source": "human"
+    },
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0007",
+      "bbox_y0": 620.0,
+      "anchor_text_prefix": "Hume to Elliot.",
+      "source": "human"
+    },
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0009",
+      "bbox_y0": 748.0,
+      "anchor_text_prefix": "Hume to the Countess de Boufflers.",
+      "source": "human"
+    },
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0002",
+      "bbox_y0": 100.0,
+      "anchor_text_prefix": "Hume to the Countess de Boufflers.",
+      "source": "human"
+    },
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0004",
+      "bbox_y0": 222.0,
+      "anchor_text_prefix": "Hume to the Marchioness de Barbantane.",
+      "source": "human"
+    },
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0006",
+      "bbox_y0": 584.0,
+      "anchor_text_prefix": "Hume to his brother John Home.",
+      "source": "human"
+    },
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0008",
+      "bbox_y0": 782.0,
+      "anchor_text_prefix": "Hume to the Countess de Boufflers.",
+      "source": "human"
+    },
+    {
+      "page_number": 132,
+      "block_id": "p0132-b0005",
+      "bbox_y0": 291.0,
+      "anchor_text_prefix": "Hume to M.——. (A French friend.)",
+      "source": "human"
+    },
+    {
+      "page_number": 132,
+      "block_id": "p0132-b0007",
+      "bbox_y0": 523.0,
+      "anchor_text_prefix": "Hume to the Countess de Boufflers.",
+      "source": "human"
+    },
+    {
+      "page_number": 138,
+      "block_id": "p0138-b0006",
+      "bbox_y0": 213.0,
+      "anchor_text_prefix": "Note 1. Hume returned to Edinburgh late in this summer. Millar w",
+      "source": "human"
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0003",
+      "bbox_y0": 158.0,
+      "anchor_text_prefix": "Favart to Garrick.",
+      "source": "human"
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0005",
+      "bbox_y0": 205.0,
+      "anchor_text_prefix": "The Countess de Boufflers to Hume.",
+      "source": "human"
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0007",
+      "bbox_y0": 484.0,
+      "anchor_text_prefix": "Horace Walpole to Hume.",
+      "source": "human"
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0009",
+      "bbox_y0": 620.0,
+      "anchor_text_prefix": "Mme. Riccoboni to Garrick.",
+      "source": "human"
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0011",
+      "bbox_y0": 709.0,
+      "anchor_text_prefix": "Hume to the Abbé Le Blanc.",
+      "source": "human"
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0003",
+      "bbox_y0": 132.0,
+      "anchor_text_prefix": "Lord Marischal to Hume.",
+      "source": "human"
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0005",
+      "bbox_y0": 225.0,
+      "anchor_text_prefix": "Hume to Adam Smith.",
+      "source": "human"
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0007",
+      "bbox_y0": 370.0,
+      "anchor_text_prefix": "Hume to the Marchioness de Barbantane.",
+      "source": "human"
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0009",
+      "bbox_y0": 565.0,
+      "anchor_text_prefix": "Rousseau to Lord Marischal.",
+      "source": "human"
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0011",
+      "bbox_y0": 694.0,
+      "anchor_text_prefix": "Voltaire to Damilaville.",
+      "source": "human"
+    },
+    {
+      "page_number": 142,
+      "block_id": "p0142-b0002",
+      "bbox_y0": 96.0,
+      "anchor_text_prefix": "Baron Grimm.",
+      "source": "human"
+    },
+    {
+      "page_number": 143,
+      "block_id": "p0143-b0003",
+      "bbox_y0": 166.0,
+      "anchor_text_prefix": "Bishop Warburton to Hurd.",
+      "source": "human"
+    },
+    {
+      "page_number": 143,
+      "block_id": "p0143-b0005",
+      "bbox_y0": 432.0,
+      "anchor_text_prefix": "Hume to Horace Walpole.",
+      "source": "human"
+    },
+    {
+      "page_number": 395,
+      "block_id": "p0395-b0001",
+      "bbox_y0": 170.0,
+      "anchor_text_prefix": "",
+      "source": "human"
+    },
+    {
+      "page_number": 397,
+      "block_id": "p0397-b0002",
+      "bbox_y0": 92.0,
+      "anchor_text_prefix": "P.S.—My Brother will inform you of my Destination with regard to",
+      "source": "human"
+    }
+  ],
+  "enclosure_spans": [
+    {
+      "kind": "enclosure",
+      "title": "Daniel O'Conor to David Hume (February 10, 1764)",
+      "start_anchor": {
+        "page_number": 123,
+        "block_id": "p0123-b0005",
+        "bbox_y0": 512.0,
+        "anchor_text_prefix": "London, February 10th, 1764.",
+        "source": "human"
+      },
+      "end_anchor": {
+        "page_number": 124,
+        "block_id": "p0124-b0012",
+        "bbox_y0": 925.0,
+        "anchor_text_prefix": "‘Daniel O’Conor.’",
+        "source": "human"
+      }
+    }
+  ]
+}

@@ -1,0 +1,921 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 133,
+  "reviewer": "phase4-verifier-3-gemini-4-neon",
+  "checked_at": "2026-12-04T19:27:27.016458+00:00",
+  "notes": "Split collapsed 2-col Subscriptions for Bermuda table into 27 structured 2-cell table_rows in reading order; preserved Archibald Hutchinson & unaccented Abbe Gualteri verbatim.",
+  "wire": {
+    "printed_folio": "107",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          30,
+          51,
+          870,
+          67
+        ],
+        "text": "IV.]  <i>In London—Enthusiasm about America.</i>  107",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          290,
+          103,
+          610,
+          119
+        ],
+        "text": "<i>Subscriptions for Bermuda.</i>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          126,
+          440,
+          141
+        ],
+        "text": "Dean of York and his brother | £300",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dean of York and his brother",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "£300",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          141,
+          440,
+          157
+        ],
+        "text": "Earl of Oxford | 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Earl of Oxford",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          157,
+          440,
+          173
+        ],
+        "text": "Dr. Strafford | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dr. Strafford",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          173,
+          440,
+          189
+        ],
+        "text": "Sir Matthew Decker | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Sir Matthew Decker",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          189,
+          440,
+          205
+        ],
+        "text": "Lady, who desires to be unknown | 500",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lady, who desires to be unknown",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "500",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          205,
+          440,
+          220
+        ],
+        "text": "Lord Bateman | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lord Bateman",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          220,
+          440,
+          236
+        ],
+        "text": "— Archer, Esq., of Soho Square | 500",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "— Archer, Esq., of Soho Square",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "500",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          236,
+          440,
+          252
+        ],
+        "text": "Dr. Rundle | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dr. Rundle",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          252,
+          440,
+          268
+        ],
+        "text": "Dr. Grandorge | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dr. Grandorge",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          268,
+          440,
+          284
+        ],
+        "text": "Lord Pembroke | 300",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lord Pembroke",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "300",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          284,
+          440,
+          299
+        ],
+        "text": "Lord Peterborough | 105",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lord Peterborough",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "105",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          299,
+          440,
+          315
+        ],
+        "text": "Lord Arran | 300",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lord Arran",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "300",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          315,
+          440,
+          331
+        ],
+        "text": "Lord Percival | 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lord Percival",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          331,
+          440,
+          347
+        ],
+        "text": "Archibald Hutchinson | 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Archibald Hutchinson",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          30,
+          347,
+          440,
+          363
+        ],
+        "text": "John Wolfe, Esq. | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "John Wolfe, Esq.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          126,
+          870,
+          145
+        ],
+        "text": "Edward Harley, Esq. | £100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Edward Harley, Esq.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "£100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          145,
+          870,
+          165
+        ],
+        "text": "Benjamin Hoare, Esq. | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Benjamin Hoare, Esq.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          165,
+          870,
+          185
+        ],
+        "text": "Lady Betty Hastings | 500",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lady Betty Hastings",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "500",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          185,
+          870,
+          205
+        ],
+        "text": "Sir Robert Walpole | 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Sir Robert Walpole",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          205,
+          870,
+          224
+        ],
+        "text": "Duke of Chandos | 200",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Duke of Chandos",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          224,
+          870,
+          244
+        ],
+        "text": "Thomas Stanhope, Esq. | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Thomas Stanhope, Esq.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          244,
+          870,
+          264
+        ],
+        "text": "Mrs. Drelincourt | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Mrs. Drelincourt",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          264,
+          870,
+          284
+        ],
+        "text": "Dr. Pelling | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dr. Pelling",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          284,
+          870,
+          303
+        ],
+        "text": "Another clergyman (<i>added in another hand</i>, Bp. Berkeley) | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Another clergyman (<i>added in another hand</i>, Bp. Berkeley)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          303,
+          870,
+          323
+        ],
+        "text": "Mrs. Road | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Mrs. Road",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          323,
+          870,
+          343
+        ],
+        "text": "Lady, who desires to be unknown | 100",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lady, who desires to be unknown",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          462,
+          343,
+          870,
+          363
+        ],
+        "text": "Gentleman, who desires to be unknown | 160",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Gentleman, who desires to be unknown",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "160",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          30,
+          381,
+          870,
+          696
+        ],
+        "text": "Berkeley’s endeavour from the first was to obtain a Charter. He found a way to the ear of George I. It is said that for this he was indebted to a distinguished Venetian, the Abbe Gualteri, whom he met in Italy, and who was afterwards in Court circles in London—one of the scientific foreigners whose conversation the king occasionally found pleasure in. By Lord Egmont and other common friends he was recommended to Sir Robert Walpole, then in supreme power. The favourable disposition of the king, and Berkeley’s own persuasive eloquence, secured the professed neutrality of the Prime Minister. As early as June 1725, ‘a Patent passed the seals for erecting a College in the Island of Bermudas, for propagation of the Gospel among the Indians and other Heathens on the Continent of America, and constituting Dr. Berkeley, Dean of Londonderry, Principal of the said College<fnref>22</fnref>.’",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          30,
+          700,
+          870,
+          974
+        ],
+        "text": "Not satisfied with this, Berkeley contrived other plans. The island of St. Christopher, one of the Caribbee cluster, had for years been in dispute between the English and French, who had both established settlements upon it at the same time, in 1625. This island was at last ceded to Great Britain, by the treaty of Utrecht, in 1713. Berkeley made a minute search of its value, and formed a plan for the improvement of the lands. He asked",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          150,
+          985,
+          720,
+          1000
+        ],
+        "text": "<i>Historical Register</i>—‘Chronological Diary’ for June, 1725.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "22",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

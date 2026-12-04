@@ -1,0 +1,171 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 316,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:41.031614+00:00",
+  "notes": "Pixel-verified physical pressroom folded-corner overprint from p. 298 onto folio 300 (page_0316.png): restored printed_folio='300' and excised p. 298 ghost fusion ('Fato ; Hierocles...') from p0316-b0002, marking occluded left-margin spans honestly with [...].",
+  "wire": {
+    "printed_folio": "300",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column",
+      "dense_apparatus",
+      "clipped_margin",
+      "archaic_orthography"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          100,
+          53,
+          860,
+          71
+        ],
+        "text": "300 LIFE AND LETTERS OF JOHN LOCKE.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          88,
+          960,
+          389
+        ],
+        "text": "[...] itself with these ac-[...] ; viz. that all it does is [...] operative faculties ; in all [...]ess vigorously, as the uneasiness [...] or less. At first, let us suppose [...] in general to be excited only by [...] some moderate convenience offered to [...] but moderate desires, and thence mo-[...] [...] leaves his will almost indifferent ; he is [...ch]oice amongst the matches offered, pursues coolly [...] grows upon him, and with it uneasiness proportion-[...] [...a]nd that quickens his will ; he approaches nearer, he is [in lo]ve—is set on fire—the flame scorches—this makes him [un]easy with a witness ; then his will, acted by that pressing uneasiness, vigorously and steadily employs all the operative faculties of body and mind for the attainment of the beloved object, without which he cannot be happy.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          100,
+          442,
+          960,
+          522
+        ],
+        "text": "<sc>ON THE DIFFERENCE BETWEEN CIVIL AND ECCLESIASTICAL POWER, INDORSED EXCOMMUNICATION.</sc> Dated 1673-4.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          540,
+          960,
+          637
+        ],
+        "text": "There is a twofold society, of which almost all men in the world are members, and that from the twofold concernment they have to attain a twofold happiness : viz. that of this world and that of the other : and hence there arises these two following societies, viz. religious and civil.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          130,
+          673,
+          480,
+          735
+        ],
+        "text": "<sc>CIVIL SOCIETY, OR THE STATE.</sc>",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          752,
+          510,
+          1000
+        ],
+        "text": "1. The end of civil society is civil peace and prosperity, or the preservation of the society and every member thereof in a free and peaceable enjoyment of all the good things of this life that belong to each of them ; but beyond the concernments of this life, this society hath nothing to do at all.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          540,
+          673,
+          960,
+          735
+        ],
+        "text": "<sc>RELIGIOUS SOCIETY, OR THE CHURCH.</sc>",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          540,
+          752,
+          960,
+          876
+        ],
+        "text": "1. The end of religious society is the attaining happiness after this life in another world.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

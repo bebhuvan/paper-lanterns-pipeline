@@ -1,0 +1,21 @@
+[book]
+book_id = "spinoza-correspondence-1891"
+title = "The Correspondence of Benedict de Spinoza"
+author_or_editor = "Benedict de Spinoza (tr. R. H. M. Elwes)"
+authors = ["Benedict de Spinoza", "R. H. M. Elwes (tr.)"]
+publication_year = 1891
+subtitle = "From The Chief Works of Benedict de Spinoza, Vol. II (Bohn's Philosophical Library)"
+imprint = "London: George Bell and Sons, 1891"
+collection = "scientific-and-philosophical-letters"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "chiefworksofbene02spin"
+source_pdf = "sources/chiefworksofbene02spin/chiefworksofbene02spin.originals.pdf"
+source_pdf_sha256 = "f67534c5b5146f5d56945bbb220534e4438a7680f9f343227bcfe49d1044ea67"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

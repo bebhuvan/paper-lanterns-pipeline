@@ -1,0 +1,35 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "george-berkeley-life-letters-1871",
+  "updated_at": "2026-12-04T19:49:30.422682+00:00",
+  "pages": {
+    "133": {
+      "page_number": 133,
+      "status": "machine_reread",
+      "signoff_method": "scan_check",
+      "p1_reviewer_id": null,
+      "p1_verified_at": null,
+      "p2_verifier_id": null,
+      "p2_verified_at": null,
+      "reviewer": "phase4-verifier-3-gemini-4-neon",
+      "verified_at": "2026-12-04T19:49:30.422643+00:00",
+      "source_page_sha256": "60fd7a4de67d054dab5af8f3e261d8d2de78abf2a34f525b5f305a4d37ab5f03",
+      "page_text_sha256": null,
+      "attestation": null,
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-p0133",
+        "reread_block_ids": [
+          "p0133-b0003",
+          "p0133-b0016",
+          "p0133-b0030"
+        ],
+        "confirmed_block_ids": [
+          "p0133-b0016",
+          "p0133-b0030"
+        ]
+      },
+      "notes": null
+    }
+  }
+}

@@ -1,0 +1,76 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Clarendon Press"  # title page (scan page 7): "Oxford / AT THE CLARENDON PRESS / 1888 / [All rights reserved]"
+
+[about]
+paragraphs = [
+  "Edited in 1888 by George Birkbeck Hill, D.C.L. and dedicated to Archibald Philip, Fifth Earl of Rosebery—who purchased the autograph collection from dealer F. Barker at Hill's solicitation to save it from dispersion (scan pages 7, 9, 11)—this volume brings together 100 letters: Adam Smith's celebrated November 9, 1776 frontmatter letter to William Strahan on Hume's final illness (scan pages 15, 38–44) and ninety-nine numbered letters spanning 1756–1777 (scan pages 15–20, 53–423). Centered on David Hume's correspondence with his London publisher William Strahan, the numbered series also includes four letters from Strahan to Hume (Letters LX, LXX, LXXV, LXXVII), one from Hume to Thomas Cadell (Letter LXIV), and closing 1776–1777 letters from John Home of Ninewells, Adam Smith, William Strahan, David Hume the nephew, and James Hutton concerning Hume's death, will, and posthumous Dialogues Concerning Natural Religion (scan pages 18–20, 399–423).",
+  "Digitized from the 500 PPI JP2 originals of the University of Toronto Library copy (Internet Archive lettersofdavidhu00humeuoft; 440 book leaves from front flyleaf through 'THE END.' on scan page 440, excluding 46 pages of Clarendon Press publisher advertisements beginning on scan page 441), this edition preserves eighteenth- and nineteenth-century orthography ('ill humor', 'offerd', 'us'd', 'rais'd', 'shoud', 'coud', 'shews', 'burthen'/'Burthen'), French accents and period spellings ('embrassemens', 'honnêtetés', 'Génevois'), redacted initials ('M.——'), unaccented Greek quotations ('νομω πολεως', 'αιμος', 'ρηγνυμι'), and Birkbeck Hill's extensive historical and bibliographical commentary verbatim (scan pages 20, 53, 132, 134, 270, 351, 374, 394)."
+]
+
+[[correspondents]]
+name = "David Hume"
+printed = ["David Hume", "D. H.", "Hume"]
+
+[[correspondents]]
+name = "William Strahan"
+printed = ["William Strahan", "Strahan", "Will. Strahan", "W. S.", "William Strahan, Esq."]
+
+[[correspondents]]
+name = "Thomas Cadell"
+printed = ["Thomas Cadell", "Mr. Cadell"]
+
+[[correspondents]]
+name = "Adam Smith"
+printed = ["Adam Smith", "Adam Smith, LL.D."]
+
+[[correspondents]]
+name = "John Home of Ninewells"
+printed = ["John Home of Ninewells", "John Home"]
+
+[[correspondents]]
+name = "David Hume (the nephew)"
+printed = ["David Hume (the nephew)", "David Hume, the nephew of the historian", "David Hume the nephew"]
+
+[[correspondents]]
+name = "James Hutton"
+printed = ["James Hutton"]
+
+[[people]]
+name = "David Hume"
+dates = "1711–1776"
+bio = "Scottish philosopher, historian, and essayist; author of Treatise of Human Nature (1738), Essays Moral and Political (1741–1742), The History of Great Britain (1754, 1756), and History of England (1759, 1761) (Chief Events, scan pages 45–46)."
+
+[[people]]
+name = "William Strahan"
+bio = "Edinburgh-born London printer (b. 1715), King's Printer (1770), and Member of Parliament for Malmesbury (1774); longtime publisher and close friend of David Hume (Account of William Strahan, scan pages 15, 47–48)."
+
+[[people]]
+name = "George Birkbeck Hill"
+bio = "D.C.L.; editor of Boswell's Life of Johnson and of this 1888 Clarendon Press edition of Hume's letters to Strahan (scan pages 7, 11)."
+
+[[people]]
+name = "Adam Smith"
+bio = "LL.D. and close friend of Hume; author of the November 9, 1776 frontmatter letter to William Strahan recounting Hume's last illness and character (scan pages 15, 38–44) and of Letters XC, XCII–XCIII (scan pages 20, 401–408)."
+
+[[people]]
+name = "John Home of Ninewells"
+bio = "David Hume's elder brother (distinct from John Home, author of Douglas, scan page 15); correspondent with Strahan in Letters LXXXIX and XCV–XCVII on Hume's death, will, and posthumous publications (scan pages 20, 399–401, 412–418)."
+
+[[people]]
+name = "David Hume (the nephew)"
+bio = "Son of John Home of Ninewells and nephew of the historian; adopted the spelling 'Hume' and wrote Letter XCIV (Jan. 30, 1777) to Strahan concerning the publication of his uncle's manuscripts (scan pages 20, 409–411)."
+
+[[people]]
+name = "Jean-Jacques Rousseau"
+bio = "Genevan philosopher whom Hume brought to England in 1766; their subsequent public rupture is documented extensively in Hume's letters and Hill's commentary (scan pages 16, 126–154)."
+
+[[people]]
+name = "Archibald Philip, Fifth Earl of Rosebery"
+bio = "Dedicatee of this edition, who purchased the Hume–Strahan autograph letters from dealer F. Barker at Birkbeck Hill's solicitation to save them from dispersion (scan pages 9, 11)."
+
+[[links]]
+label = "Letters of David Hume to William Strahan (1888) at Internet Archive"
+url = "https://archive.org/details/lettersofdavidhu00humeuoft"

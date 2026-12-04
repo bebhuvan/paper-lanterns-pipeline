@@ -1,0 +1,605 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 21,
+  "reviewer": "phase4-verifier-2-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:44.294725+00:00",
+  "notes": "Pixel-verified page_0021.png: lowercase Roman folio 'xv' (not 'XV').",
+  "wire": {
+    "printed_folio": "xv",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          430,
+          68,
+          885,
+          82
+        ],
+        "text": "CONTENTS.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          853,
+          68,
+          885,
+          82
+        ],
+        "text": "xv",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          143,
+          120,
+          850,
+          132
+        ],
+        "text": "LETTERS FROM POPE TO LADY MARY WORTLEY MONTAGU.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          435,
+          146,
+          553,
+          158
+        ],
+        "text": "1716—1721.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          830,
+          162,
+          880,
+          172
+        ],
+        "text": "PAGE",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          173,
+          880,
+          185
+        ],
+        "text": "July, 1716.—Desire to please . . . . . . . . . . . 404",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          187,
+          880,
+          213
+        ],
+        "text": "Aug. 18, 1716.—Thinking aloud—The prudes of this world—Female wisdom—Regret at parting . . . . . . . . . . . 405",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          215,
+          880,
+          241
+        ],
+        "text": "Aug. 20, 1716.—Brutus and his evil genius—An attendant spirit—Health of Mr. Congreve—Praises of the Duke of Buckingham . . . . 409",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          243,
+          880,
+          269
+        ],
+        "text": "No date.—An odd compliment—Pleasant news—Freedom of correspondence—Hate of the king and his government . . . . . . . . 411",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          271,
+          880,
+          297
+        ],
+        "text": "No date.—Pleasant wishes—J. B. Rousseau's works—Addison, Spenser, and Congreve . . . . . . . . . . . . . . 414",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          299,
+          880,
+          325
+        ],
+        "text": "October, 1716.—Dreams by night and reveries by day—Guardian angels—Truths of the heart—Request for a Circassian slave—Friendly advice . 416",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          327,
+          880,
+          367
+        ],
+        "text": "Nov. 10, 1716.—Pleasure in reveries—Mrs. Macfarlane and her lover—Love is blind—Articles of faith—The epitaph of Tibullus—Fontenelle—Visit to York and Bath—Lady Rich . . . . . . . . . . 419",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          369,
+          880,
+          395
+        ],
+        "text": "Feb. 3, 1717.—Unquietness of mind—Pleasures of Italy—Ravings of an enthusiast . . . . . . . . . . . . . . 424",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          397,
+          880,
+          450
+        ],
+        "text": "June, 1717.—Pleasures of memory—Letters from Mr. Congreve and Lady Rich—Failure of eyesight—Ill-health and ill-fortune—Homer—The Iliad—The Epistle of Eloisa to Abelard—The theatre in the Haymarket—Lady Mohun's marriage—Political parties—Walpole and Stanhope . . . 426",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          452,
+          880,
+          504
+        ],
+        "text": "October, 1717.—Poetical descriptions—Endymion and Cynthia—Pitt's diamond—Jeffery Rudel and the Countess of Tripoly—The Town Eclogues—The fair Circassian—Mr. Congreve, Dr. Garth, Sir Robert Rich, Mr. Craggs, and the Duke of Buckingham . . . . . . . . . 430",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          506,
+          880,
+          546
+        ],
+        "text": "No date.—Severe illness and recovery—Death of his father—Desire for Lady Mary's return—Marriage of Molyneux—Rupture of the two courts—Solitude of Hampton Court . . . . . . . . . . . . 433",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          548,
+          880,
+          588
+        ],
+        "text": "September 1, 1718.—Another dangerous illness—True nature and simplicity of manners—Accident at Lord Harcourt's—John Hewet and Sarah Drew killed by lightning—Epitaphs written on the occasion . . . . 436",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          590,
+          880,
+          602
+        ],
+        "text": "No date.—Joy at Lady Mary's return.—Description of an old country-house . 440",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          604,
+          880,
+          616
+        ],
+        "text": "No date.—Esteem for Lady Mary . . . . . . . . . . 444",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          618,
+          880,
+          630
+        ],
+        "text": "No date.—Desire for Lady Mary's portrait to be painted . . . . 444",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          632,
+          880,
+          644
+        ],
+        "text": "No date.—Kindness of Sir Godfrey Kneller . . . . . . . . 445",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          646,
+          880,
+          672
+        ],
+        "text": "March 16, 1720.—Wish for Lady Mary's residence at Twickenham—Lord Coventry's house—Lord Bathurst—The Town Eclogues . . . . 445",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          674,
+          880,
+          686
+        ],
+        "text": "Aug. 22, 1720.—Fall in South Sea Stock . . . . . . . . 446",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          688,
+          880,
+          714
+        ],
+        "text": "Sept. 15, 1721.—Loan of an harpsichord—Musical company—Invitation to Twickenham—Lady Godolphin . . . . . . . 447",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          275,
+          735,
+          715,
+          748
+        ],
+        "text": "LETTERS TO THE COUNTESS OF MAR.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          435,
+          763,
+          553,
+          775
+        ],
+        "text": "1721—1727.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": 3,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          781,
+          880,
+          821
+        ],
+        "text": "1721.—Good nature and credulity—M. Rémond and the South Sea Stock—Fall in price—Correspondence with M. Rémond—False accusations—Anxiety regarding her letters . . . . . . . . . . . . 449",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          823,
+          880,
+          835
+        ],
+        "text": "No date.—Mental anguish—M. Rémond's affairs . . . . . . 452",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          837,
+          880,
+          863
+        ],
+        "text": "No date.—Residence at Twickenham—Lady Stafford—Falsehoods of M. Rémond . . . . . . . . . . . . . . 453",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          865,
+          880,
+          891
+        ],
+        "text": "June, 1721.—M. Rémond's letter to Mr. Wortley—Proposals for settling the affair—Mind ill at ease—Mr. Strickland's good fortune . . . . 454",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          110,
+          893,
+          880,
+          919
+        ],
+        "text": "No date.—Infamy of M. Rémond's proceedings—Fear of Mr. Wortley's becoming acquainted with the business—Expressions of uneasiness . . 454",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

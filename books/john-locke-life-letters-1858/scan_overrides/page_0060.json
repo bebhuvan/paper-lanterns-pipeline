@@ -1,0 +1,225 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 60,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:41.001882+00:00",
+  "notes": "Pixel-verified printed folio '44' (chipped crossbar on second 4, misread as '41') on page_0060.png.",
+  "wire": {
+    "printed_folio": "44",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "archaic_orthography"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          82,
+          66,
+          118,
+          92
+        ],
+        "text": "44",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          245,
+          66,
+          770,
+          92
+        ],
+        "text": "LIFE AND LETTERS OF JOHN LOCKE.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          860,
+          66,
+          940,
+          92
+        ],
+        "text": "[1678.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          118,
+          950,
+          262
+        ],
+        "text": "of my days to obtain her good graces and keep her in good humour. She has of late been very wayward, but I hope is now coming about again. I shall be glad that my constant addresses should at last prevail with her, that I might be in a better condition and enjoy and serve you. Being with all sincerity,",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "valediction",
+        "bbox": [
+          420,
+          245,
+          900,
+          300
+        ],
+        "text": "Dear Sir,\nYour most humble servant,",
+        "alignment": "cascading",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "signature",
+        "bbox": [
+          730,
+          298,
+          900,
+          330
+        ],
+        "text": "J. <sc>Locke</sc>.”",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          345,
+          950,
+          680
+        ],
+        "text": "“My service, I beseech you, to all my friends in your walks, particularly Dr Sydenham: the spell held till I had left Montpellier, for by all the art and industry I could use, I could not get a book of his to Montpellier till the week after I had left it. I shall be glad to hear that it every day gains ground, though that be not always the fate of useful truth, especially at first setting out. I shall perhaps be able to give him an account of what some ingenious men think of it here: though I imagine he is too well satisfied with the truth in it, and the design that made him publish it, that he matters not much what men think, yet there is usually a very great and allowable pleasure to see the tree take and thrive in our time which we ourselves have planted.”",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "letter_header",
+        "bbox": [
+          415,
+          712,
+          620,
+          735
+        ],
+        "text": "TO THE SAME.",
+        "alignment": "center",
+        "epistolary_transition": "starts_new_letter",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "dateline",
+        "bbox": [
+          640,
+          742,
+          950,
+          770
+        ],
+        "text": "“Lyon, 8 November, 78.",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "salutation",
+        "bbox": [
+          82,
+          772,
+          300,
+          800
+        ],
+        "text": "“ <sc>Dear Sir</sc>,",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          800,
+          950,
+          1000
+        ],
+        "text": "“If all the world should go to Rome, I think I should never, having been twice firmly bent upon it, the time set, the company agreed, and as many times defeated. I came hither in all haste from Montpellier (from whence I write to you) with the same design; but old Father Winter, armed with all his snow and icicles, keeps guard on Mount Cenis, and will not let me pass. But since I cannot get over the hill, I desire your letters may not: they may now keep their old road to M. Charas’s, where I hope in a few days to see and be acquainted with your friend Dr Badgen; and so having seen the winter over at Paris, return to you early in the spring. Were I not accustomed to have Fortune to dispose of me contrary to my design and expectation, I should be very angry to be thus turned out of my way, when I imagined myself almost at the suburbs of Rome, and made sure in a few days to mount the Capitol and trace the footsteps of the Scipios and",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

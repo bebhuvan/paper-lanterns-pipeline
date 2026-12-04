@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "spinoza-correspondence-1891",
+  "notes": "Phase 4 Plane-2 boundary overrides separating 6 merged/stranded correspondence units verified on 400-PPI scans (pp. 311, 314-315, 388, 390, 410-411, 415).",
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 311,
+        "block_id": "p0311-b0002",
+        "bbox_y0": 125.0,
+        "anchor_text_prefix": "LETTER VI. (VI.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER VI. (VI.)",
+      "senders": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Oldenburg",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 311,
+        "block_id": "p0311-b0006",
+        "bbox_y0": 335.0,
+        "anchor_text_prefix": "LETTER VII. (VII.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER VII. (VII.)",
+      "senders": [
+        {
+          "name": "Oldenburg",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 314,
+        "block_id": "p0314-b0004",
+        "bbox_y0": 810.0,
+        "anchor_text_prefix": "LETTERS X.—XIV.1",
+        "source": "human"
+      },
+      "kind": "editorial_bridge",
+      "label": "LETTERS X.—XIV.",
+      "senders": [],
+      "recipients": [],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 315,
+        "block_id": "p0315-b0002",
+        "bbox_y0": 120.0,
+        "anchor_text_prefix": "LETTER XIII.a.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XIII.a.",
+      "senders": [
+        {
+          "name": "Oldenburg",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "date_raw": "September, 1665",
+      "date_iso": "1665-09"
+    },
+    {
+      "anchor": {
+        "page_number": 388,
+        "block_id": "p0388-b0006",
+        "bbox_y0": 318.0,
+        "anchor_text_prefix": "LETTERS XLIV., XLV., XLVI. (XXXIX., XL., XLI.)",
+        "source": "human"
+      },
+      "kind": "editorial_bridge",
+      "label": "LETTERS XLIV., XLV., XLVI. (XXXIX., XL., XLI.)",
+      "senders": [],
+      "recipients": [],
+      "place": null,
+      "date_raw": null,
+      "date_iso": null
+    },
+    {
+      "anchor": {
+        "page_number": 388,
+        "block_id": "p0388-b0009",
+        "bbox_y0": 540.0,
+        "anchor_text_prefix": "LETTER XLVII. (XLIV.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XLVII. (XLIV.)",
+      "senders": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "I. I.",
+          "kind": "person"
+        }
+      ],
+      "place": "The Hague",
+      "date_raw": "17 Feb., 1671",
+      "date_iso": "1671-02-17"
+    },
+    {
+      "anchor": {
+        "page_number": 390,
+        "block_id": "p0390-b0005",
+        "bbox_y0": 247.0,
+        "anchor_text_prefix": "LETTER XLVIII.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER XLVIII.",
+      "senders": [
+        {
+          "name": "Lambert de Velthuysen",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Isaac Orobio",
+          "kind": "person"
+        }
+      ],
+      "place": "Utrecht",
+      "date_raw": "January 24th, 1671",
+      "date_iso": "1671-01-24"
+    },
+    {
+      "anchor": {
+        "page_number": 410,
+        "block_id": "p0410-b0005",
+        "bbox_y0": 458.0,
+        "anchor_text_prefix": "LETTER LIX. (LV.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LIX. (LV.)",
+      "senders": [
+        {
+          "name": "Hugo Boxel",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "1674",
+      "date_iso": "1674"
+    },
+    {
+      "anchor": {
+        "page_number": 411,
+        "block_id": "p0411-b0003",
+        "bbox_y0": 200.0,
+        "anchor_text_prefix": "LETTER LX. (LVI.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LX. (LVI.)",
+      "senders": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Hugo Boxel",
+          "kind": "person"
+        }
+      ],
+      "place": "The Hague",
+      "date_raw": "1674",
+      "date_iso": "1674"
+    },
+    {
+      "anchor": {
+        "page_number": 415,
+        "block_id": "p0415-b0002",
+        "bbox_y0": 105.0,
+        "anchor_text_prefix": "LETTER LXI. (LVII.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXI. (LVII.)",
+      "senders": [
+        {
+          "name": "Tschirnhausen",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "place": null,
+      "date_raw": "8th October, 1674",
+      "date_iso": "1674-10-08"
+    },
+    {
+      "anchor": {
+        "page_number": 415,
+        "block_id": "p0415-b0005",
+        "bbox_y0": 455.0,
+        "anchor_text_prefix": "LETTER LXII. (LVIII.)",
+        "source": "human"
+      },
+      "kind": "letter",
+      "label": "LETTER LXII. (LVIII.)",
+      "senders": [
+        {
+          "name": "Spinoza",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "G. H. Schaller",
+          "kind": "person"
+        }
+      ],
+      "place": "The Hague",
+      "date_raw": "October, 1674",
+      "date_iso": "1674-10"
+    }
+  ]
+}

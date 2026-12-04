@@ -1,0 +1,929 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 515,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:41.051622+00:00",
+  "notes": "Pixel-verified full 2-column Index restoration on page_0515.png (folio 499): fixed 'Condé', restored 4 dropped left-column entries (Morality..Murray) + signature '2 K 2' + entire dropped right column (Muscat wine, N [Nassau..Newton, Sir Isaac..Nunnery], O [Oates..Orange, the little town of, 51 ;]).",
+  "wire": {
+    "printed_folio": "499",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column",
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          440,
+          55,
+          540,
+          78
+        ],
+        "text": "INDEX.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          860,
+          55,
+          915,
+          78
+        ],
+        "text": "499",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          100,
+          480,
+          155
+        ],
+        "text": "312 ; remarks on his recreations, 330.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          160,
+          480,
+          190
+        ],
+        "text": "Mappletoft, Dr, letters of Locke to, 43, 44.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          190,
+          480,
+          225
+        ],
+        "text": "Marius, triumphal arch of, at Orange, 51.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          225,
+          480,
+          260
+        ],
+        "text": "Marriage, on the thoughts of, 299, 300.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          260,
+          480,
+          305
+        ],
+        "text": "Marseilles, some account of the town of, 67.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          305,
+          480,
+          330
+        ],
+        "text": "Marvel, Mr, 41.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          330,
+          480,
+          385
+        ],
+        "text": "Masham, Lady, 217, 219, 221, 224, 258 ; her agreeable manners, 251.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          385,
+          480,
+          415
+        ],
+        "text": "Masham, Sir Francis, 218, 229.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          415,
+          480,
+          445
+        ],
+        "text": "Matter, ideas respecting, 315.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          445,
+          480,
+          470
+        ],
+        "text": "Meary, Dr, 2.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          470,
+          480,
+          515
+        ],
+        "text": "Memory, help to the, 107 ; remarks on, 333.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          515,
+          480,
+          560
+        ],
+        "text": "Mercury, changes its colours and properties, 222.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          560,
+          480,
+          590
+        ],
+        "text": "Metals, multiplication of, 224.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          590,
+          480,
+          665
+        ],
+        "text": "Mind, human, its constitution, 87 ; its labours, 99; its sympathies and antipathies, 100 ; ideas of the, 378.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          665,
+          480,
+          695
+        ],
+        "text": "Minutol, letter of Bayle to, 267.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          695,
+          480,
+          740
+        ],
+        "text": "Miracles, remarks on, 125 ; in ancient times, 225.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          740,
+          480,
+          785
+        ],
+        "text": "Modesty, the great virtue of woman, 293.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          785,
+          480,
+          835
+        ],
+        "text": "Monmouth, the Earl of, 217, 218, 221 ; his letters to Locke, 237—240. <i>See</i> Peterborough.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          835,
+          480,
+          865
+        ],
+        "text": "Montaigne, Essays of, 159.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          865,
+          480,
+          890
+        ],
+        "text": "Montejo, Condé de, 490.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          890,
+          480,
+          915
+        ],
+        "text": "Montespan, Madame, 75.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          690,
+          480,
+          770
+        ],
+        "text": "Montpellier, town of, and its environs, 54; its population, 59; the Consistory of, 60 ; Carnival at, ib. ; police at, 61 ; murders at, 64, 66.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          772,
+          480,
+          804
+        ],
+        "text": "Morality, the plain duties of, 103 ; capable of demonstration, 121.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          805,
+          480,
+          864
+        ],
+        "text": "Mordaunt, Lord (afterwards Earl of Peterborough), letter of Locke to, declining to become Envoy at one of the German courts, 172.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          865,
+          480,
+          882
+        ],
+        "text": "Munster, Bishop of, 164.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          60,
+          883,
+          480,
+          914
+        ],
+        "text": "Murray, Lord George, his petition to the King, 437",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          230,
+          915,
+          310,
+          935
+        ],
+        "text": "2 <sc>k</sc> 2",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          85,
+          920,
+          120
+        ],
+        "text": "Muscat wine, its goodness dependent on two causes, 63.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          685,
+          138,
+          725,
+          158
+        ],
+        "text": "N",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          165,
+          920,
+          215
+        ],
+        "text": "Nassau, Prince of, married to the Princess of Anhault, 163 ; entertainment given to, 164.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          216,
+          920,
+          248
+        ],
+        "text": "Nature, phenomena of, 106 ; on the law of, 198, 201.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          249,
+          920,
+          362
+        ],
+        "text": "Newcastle, Duke of, 438, 439, 441—444, 447, 456, 470—472, 483, 484 ; letters of Lord Townshend to, 473, 474, 476 ; meeting at his house, 480 ; his letters to Lord Waldegrave, 484, 486, 487 ; letter of Mr Broglio to, 487.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          363,
+          920,
+          505
+        ],
+        "text": "Newton, Sir Isaac, 209 ; his demonstration of Kepler’s observation that the planets move in ellipses, 210 ; his Account of the Corruptions of Scripture, 216 ; his letters to Locke, 217—219, 221, 224, 225, 227, 228 ; remarks on three of them, 229 ; visits Locke, 262 ; his great knowledge, 263.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          506,
+          920,
+          524
+        ],
+        "text": "Nimegen, town of, 165.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          525,
+          920,
+          543
+        ],
+        "text": "Niort, troops quartered at, 78.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          544,
+          920,
+          590
+        ],
+        "text": "Nismes, the Amphitheatre at, described, 53 ; the Protestants of, 54.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          591,
+          920,
+          609
+        ],
+        "text": "Nonconformity, defence of, 346.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          610,
+          920,
+          626
+        ],
+        "text": "Normoutier, the great Abbey of, 78",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          627,
+          920,
+          656
+        ],
+        "text": "Nottingham, Lord, petition against him, 239.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          657,
+          920,
+          676
+        ],
+        "text": "Nunnery at Hyeres, 68.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          695,
+          688,
+          725,
+          710
+        ],
+        "text": "O",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          718,
+          920,
+          768
+        ],
+        "text": "Oates, near Ongar, retirement of Locke to, in consequence of ill health, 251.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          769,
+          920,
+          816
+        ],
+        "text": "Opinions, planted in man by education, 101 ; difference and contrariety of, 102.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          817,
+          920,
+          864
+        ],
+        "text": "Orange, Prince of, camels presented to, 164 ; his stay at the Hague, 465 ; affairs of, 466.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          865,
+          920,
+          895
+        ],
+        "text": "Orange, Princess of, her marriage, 12.",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          500,
+          896,
+          920,
+          918
+        ],
+        "text": "Orange, the little town of, 51 ;",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

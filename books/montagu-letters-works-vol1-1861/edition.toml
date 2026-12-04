@@ -1,0 +1,133 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "Henry G. Bohn"  # title page (scan page 7): "LONDON: HENRY G. BOHN, YORK STREET, COVENT GARDEN. MDCCCLXI."
+editors = ["Lord Wharncliffe", "W. Moy Thomas"]  # title page (scan page 7): "EDITED BY HER GREAT-GRANDSON LORD WHARNCLIFFE. ... AND A NEW MEMOIR BY W. MOY THOMAS."
+
+[default_sender]
+name = "Lady Mary Wortley Montagu"
+source = "title page (scan page 7) and section headings (scan pages 15–23)"
+
+[about]
+paragraphs = [
+  "This digital edition presents Volume I of the Third Edition of The Letters and Works of Lady Mary Wortley Montagu (London: Henry G. Bohn, 1861; scan page 7), edited by her great-grandson Lord Wharncliffe with additions, corrections from the original manuscripts, illustrative notes, and a new Memoir by W. Moy Thomas. As outlined in the Preface (scan page 9) and Contents (scan pages 15–23), this volume opens with Thomas's Memoir (printed pp. 1–48), Lady Louisa Stuart's Introductory Anecdotes (printed pp. 49–121; scan page 73), and three historical pieces—'The Death of Queen Anne' (p. 122), 'Account of the Court of George the First at his Accession' (pp. 123–134), and 'Mr. Wortley Montagu on the State of Affairs when the King entered' (pp. 135–141).",
+  "The epistolary corpus (printed pp. 142–514; scan pages 166–542) comprises Lady Mary's early letters to Mrs. Hewet, her correspondence with Miss Anne Wortley and Edward Wortley Montagu (1709–1715), the celebrated Turkish Embassy Letters (1716–1718) to the Countess of Mar, the Countess of Bristol, Mrs. Thistlethwayte, Sarah Chiswell, the Abbé Conti, and Alexander Pope, Pope's letters to Lady Mary (1716–1721), and her later letters to the Countess of Mar (1721–1727), closing with the printer colophon 'C. WHITING, BEAUFORT HOUSE, STRAND.' (scan page 542).",
+  "Digitized from the 400 PPI JP2 camera originals of Internet Archive lettersworksofla01inmont (546 scan pages), the edition preserves diplomatic orthography, French, Italian, Latin (e.g. scan page 422), Greek, and Ottoman/Turkish terms, redacted initials ('Mr. P——', 'Countess of —— [Mar]', 'Mrs. T***t'), and the editorial footnotes signed 'D.' (Dallaway), 'W.' (Wharncliffe), and 'T.' (W. Moy Thomas)."
+]
+
+[[correspondents]]
+name = "Lady Mary Wortley Montagu"
+printed = ["Lady Mary Wortley Montagu", "Lady Mary Pierrepont"]
+
+[[correspondents]]
+name = "Frances Pierrepont, Countess of Mar"
+printed = [
+  "COUNTESS OF MAR",
+  "Countess of Mar",
+  "COUNTESS OF —— [MAR]",
+  "COUNTESS OF —— [Mar]",
+  "COUNTESS OF ——— [MAR]",
+  "COUNTESS OF ——— [Mar]",
+  "Countess ——— [of Mar]"
+]
+
+[[correspondents]]
+name = "Edward Wortley Montagu"
+printed = ["Mr. Wortley Montagu", "MR. WORTLEY MONTAGU", "Edward Wortley Montagu", "Ed. Wortley"]
+
+[[correspondents]]
+name = "Mrs. Hewet"
+printed = ["MRS. HEWET", "Mrs. Hewet"]
+
+[[correspondents]]
+name = "Anne Wortley"
+printed = ["Miss Anne Wortley"]
+
+[[correspondents]]
+name = "Alexander Pope"
+printed = [
+  "Alexander Pope",
+  "Pope",
+  "A. Pope",
+  "MR. P—— [POPE]",
+  "MR. P——",
+  "Mr. P——",
+  "MR. P. [POPE]",
+  "MR. P. [POPE.]",
+  "Mr. P. [Pope]",
+  "MR. P."
+]
+
+[[correspondents]]
+name = "Abbé Conti"
+printed = [
+  "THE ABBOT —— [THE ABBE CONTI]",
+  "ABBOT —— [THE ABBÉ CONTI]",
+  "Abbot ——— [Abbé Conti]",
+  "Abbot of —— [Abbé Conti]",
+  "COUNT ——— [ABBÉ CONTI]",
+  "ABBOT OF —— [ABBÉ CONTI]",
+  "Abbot —— [Abbé Conti]"
+]
+
+[[correspondents]]
+name = "Caroline, Princess of Wales"
+printed = ["Princess of Wales"]
+
+[[correspondents]]
+name = "Elizabeth, Countess of Bristol"
+printed = ["COUNTESS OF B. [BRISTOL]"]
+
+[[correspondents]]
+name = "Mrs. Thistlethwayte"
+printed = [
+  "MRS. T. [THISTLETHWAYTE]",
+  "Mrs. T—— [Thistlethwayte]",
+  "MRS. T—— [THISTLETHWAYTE]",
+  "MRS. T***T [THISTLETHWAYTE]"
+]
+
+[[correspondents]]
+name = "Lady Rich"
+printed = ["Lady R. [Rich]", "LADY R—— [RICH]"]
+
+[[correspondents]]
+name = "Sarah Chiswell"
+printed = ["Mrs. S. C. [Sarah Chiswell]", "MRS. S. C—— [MISS SARAH CHISWELL]"]
+
+[[correspondents]]
+name = "Mrs. Smith"
+printed = ["MRS. S—— [SMITH]"]
+
+[[people]]
+name = "Lady Mary Wortley Montagu"
+bio = "English aristocrat, essayist, poet, and letter-writer (née Pierrepont), whose early correspondence, Turkish Embassy letters (1716–1718), and letters to her sister the Countess of Mar form the core of Vol. I (scan pages 7, 15–23, 166–542)."
+
+[[people]]
+name = "Lord Wharncliffe"
+bio = "Great-grandson of Lady Mary Wortley Montagu and editor of the 1837 three-volume edition whose contents, illustrative notes ('—W.'), and arrangement form the basis of this 1861 edition (scan pages 7, 9, 542)."
+
+[[people]]
+name = "W. Moy Thomas"
+bio = "Editor of the 1861 Third Edition, author of the new Memoir (printed pp. 1–48; scan page 25), collator of the Wortley manuscripts at Sandon (scan page 14) and the Sowden manuscript of the Turkish Letters (scan pages 11, 253), and contributor of textual notes signed '—T.' (scan pages 7, 9–14, 25, 253)."
+
+[[people]]
+name = "Lady Louisa Stuart"
+bio = "Granddaughter of Lady Mary Wortley Montagu whose 'Introductory Anecdotes' (published in 1837; printed pp. 49–121) open the preliminary historical matter following the Memoir (scan pages 9, 15, 73)."
+
+[[people]]
+name = "Frances Pierrepont, Countess of Mar"
+bio = "Lady Mary's sister and principal correspondent in the Turkish Embassy series and in the final section of letters written between 1721 and 1727 (scan pages 18–23, 542)."
+
+[[people]]
+name = "Edward Wortley Montagu"
+bio = "Husband of Lady Mary and British Ambassador to the Ottoman Porte, represented in this volume by his courtship correspondence (1710–1715) and his political tract on the accession of George I (scan pages 15–17, 165)."
+
+[[people]]
+name = "Alexander Pope"
+bio = "Poet and correspondent of Lady Mary during the Embassy period (1716–1718), whose own letters to her (1716–1721) appear as a dedicated section (scan pages 21, 432)."
+
+[[links]]
+label = "The Letters and Works of Lady Mary Wortley Montagu, Vol. I (1861) at Internet Archive"
+url = "https://archive.org/details/lettersworksofla01inmont"

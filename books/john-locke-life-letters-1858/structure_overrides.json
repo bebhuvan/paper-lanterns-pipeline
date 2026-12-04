@@ -1,0 +1,1950 @@
+{
+  "schema_version": "structure-overrides-v1",
+  "book_id": "john-locke-life-letters-1858",
+  "notes": "Phase 4 pixel-verified Plane-2 boundary and CMIF identity overrides: (1) merged Burnett postscript (p. 419, unit-0322) back into unit-0321 and Limborch bottom dateline/Tillotson postscript (pp. 449-450, unit-0345) back into unit-0344; (2) disambiguated Anthony Ashley Cooper, 3rd Earl of Shaftesbury (unit-0202/0203) from the 1st Earl; (3) repaired missing/garbled senders, recipients, and dates across Stringer (T. Stringer), Locke (1678, Somers, Cudworth, Peter King), Newton (12 letters incl. Sept 16, 1693 apology), Pembroke, Peterborough, Somers, Trumbull, and Limborch; (4) attributed all 64 diary_entry memoranda in sec-13 (1725-1733) to Sir Peter King (1st Baron King).",
+  "forbid_unit_splits": [
+    {
+      "page_number": 419,
+      "block_id": "p0419-b0002",
+      "bbox_y0": 88.0,
+      "anchor_text_prefix": "“ Sir, I thought once of sending this packet with Mr Cunningham,",
+      "source": "human"
+    },
+    {
+      "page_number": 449,
+      "block_id": "p0449-b0006",
+      "bbox_y0": 664.0,
+      "anchor_text_prefix": "“ Amstelodami, 12 Decemb. 16 94.”",
+      "source": "human"
+    }
+  ],
+  "force_unit_starts": [
+    {
+      "anchor": {
+        "page_number": 54,
+        "block_id": "p0054-b0014",
+        "bbox_y0": 931.0,
+        "anchor_text_prefix": "“ Dear Sir,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Thomas Stringer",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 130,
+        "block_id": "p0130-b0008",
+        "bbox_y0": 717.0,
+        "anchor_text_prefix": "“ Sir, ———— 1678.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1678",
+      "date_raw": "1678"
+    },
+    {
+      "anchor": {
+        "page_number": 174,
+        "block_id": "p0174-b0004",
+        "bbox_y0": 204.0,
+        "anchor_text_prefix": "“London, Aug. 20, 1685.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Thomas Herbert, 8th Earl of Pembroke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 174,
+        "block_id": "p0174-b0008",
+        "bbox_y0": 599.0,
+        "anchor_text_prefix": "“London, Nov. 25, 1687.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Thomas Herbert, 8th Earl of Pembroke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 198,
+        "block_id": "p0198-b0003",
+        "bbox_y0": 274.0,
+        "anchor_text_prefix": "Lord Ashley to Mr Locke.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Anthony Ashley Cooper, 3rd Earl of Shaftesbury",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 201,
+        "block_id": "p0201-b0005",
+        "bbox_y0": 795.0,
+        "anchor_text_prefix": "“ St Giles’s, Sept. 29, 1694.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Anthony Ashley Cooper, 3rd Earl of Shaftesbury",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 233,
+        "block_id": "p0233-b0002",
+        "bbox_y0": 135.0,
+        "anchor_text_prefix": "“Nov. 14, 1690.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 233,
+        "block_id": "p0233-b0007",
+        "bbox_y0": 635.0,
+        "anchor_text_prefix": "“Cambridge, Feb. 7, 1690-1.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 234,
+        "block_id": "p0234-b0007",
+        "bbox_y0": 551.0,
+        "anchor_text_prefix": "“ Sir,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 235,
+        "block_id": "p0235-b0002",
+        "bbox_y0": 119.0,
+        "anchor_text_prefix": "“ Cambridge, June 30th, 1691.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 237,
+        "block_id": "p0237-b0007",
+        "bbox_y0": 329.0,
+        "anchor_text_prefix": "“Cambridge, Jan. 26th, 1691⁄2.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 237,
+        "block_id": "p0237-b0013",
+        "bbox_y0": 734.0,
+        "anchor_text_prefix": "“Cambridge, Feb. 16th, 1691⁄2.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 238,
+        "block_id": "p0238-b0006",
+        "bbox_y0": 420.0,
+        "anchor_text_prefix": "“ August 2nd, 1692.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 240,
+        "block_id": "p0240-b0006",
+        "bbox_y0": 408.0,
+        "anchor_text_prefix": "“Cambridge, Dec. 13, 1691.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 241,
+        "block_id": "p0241-b0002",
+        "bbox_y0": 93.0,
+        "anchor_text_prefix": "“ Cambridge, May 3rd, 1692.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 242,
+        "block_id": "p0242-b0005",
+        "bbox_y0": 299.0,
+        "anchor_text_prefix": "“ Sir,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1693-09-16",
+      "date_raw": "Sept. 16th, 1693",
+      "place": "At the Bull, in Shoreditch, London"
+    },
+    {
+      "anchor": {
+        "page_number": 243,
+        "block_id": "p0243-b0005",
+        "bbox_y0": 671.0,
+        "anchor_text_prefix": "“ Sir,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 244,
+        "block_id": "p0244-b0003",
+        "bbox_y0": 208.0,
+        "anchor_text_prefix": "“London, May 15, 1703.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir Isaac Newton",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 257,
+        "block_id": "p0257-b0013",
+        "bbox_y0": 753.0,
+        "anchor_text_prefix": "“ Dec. 26th, 1702.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Mordaunt, Earl of Monmouth and Peterborough",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 258,
+        "block_id": "p0258-b0006",
+        "bbox_y0": 343.0,
+        "anchor_text_prefix": "“ 27th Jan., 1703",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Charles Mordaunt, Earl of Monmouth and Peterborough",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 259,
+        "block_id": "p0259-b0007",
+        "bbox_y0": 828.0,
+        "anchor_text_prefix": "“November, 95.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Somers, Lord Keeper Somers",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 261,
+        "block_id": "p0261-b0006",
+        "bbox_y0": 770.0,
+        "anchor_text_prefix": "“Whitehall, May 19, 1696.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Sir William Trumbull",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 262,
+        "block_id": "p0262-b0007",
+        "bbox_y0": 535.0,
+        "anchor_text_prefix": "“ My Lord,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Somers, Lord Keeper Somers",
+          "kind": "person"
+        }
+      ],
+      "date_iso": "1697-01-07",
+      "date_raw": "7th Jan., 1696-7"
+    },
+    {
+      "anchor": {
+        "page_number": 264,
+        "block_id": "p0264-b0002",
+        "bbox_y0": 138.0,
+        "anchor_text_prefix": "Draft of Locke’s Answer to Lord Keeper Somers.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Somers, Lord Keeper Somers",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 265,
+        "block_id": "p0265-b0004",
+        "bbox_y0": 381.0,
+        "anchor_text_prefix": "“Jan. 28, 1697-8.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Somers, Lord Keeper Somers",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 267,
+        "block_id": "p0267-b0004",
+        "bbox_y0": 573.0,
+        "anchor_text_prefix": "“London, 27th April, 1683.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mr Cudworth",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 270,
+        "block_id": "p0270-b0010",
+        "bbox_y0": 770.0,
+        "anchor_text_prefix": "“ Oates, March 1st, 1701.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 271,
+        "block_id": "p0271-b0005",
+        "bbox_y0": 718.0,
+        "anchor_text_prefix": "“Jan. 27, 1700",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 272,
+        "block_id": "p0272-b0004",
+        "bbox_y0": 229.0,
+        "anchor_text_prefix": "“ Oates, Jan. 31, 1700.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 273,
+        "block_id": "p0273-b0006",
+        "bbox_y0": 618.0,
+        "anchor_text_prefix": "“ Feb. 7th, 1700.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 274,
+        "block_id": "p0274-b0005",
+        "bbox_y0": 341.0,
+        "anchor_text_prefix": "“Oates, Feb. 29th, 1701.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 275,
+        "block_id": "p0275-b0006",
+        "bbox_y0": 481.0,
+        "anchor_text_prefix": "“ Oates, March 3rd.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 276,
+        "block_id": "p0276-b0002",
+        "bbox_y0": 111.0,
+        "anchor_text_prefix": "“ Oates, 3rd Jan. 1701-2.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 276,
+        "block_id": "p0276-b0007",
+        "bbox_y0": 522.0,
+        "anchor_text_prefix": "“ Oates, 27th Feb. 1701-2.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 276,
+        "block_id": "p0276-b0012",
+        "bbox_y0": 885.0,
+        "anchor_text_prefix": "“ Oates, 5th April, 1701.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 277,
+        "block_id": "p0277-b0004",
+        "bbox_y0": 361.0,
+        "anchor_text_prefix": "“ Oates, 4th Nov. 1702.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 278,
+        "block_id": "p0278-b0007",
+        "bbox_y0": 228.0,
+        "anchor_text_prefix": "“Oates, 23rd Nov. 1702.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 278,
+        "block_id": "p0278-b0012",
+        "bbox_y0": 658.0,
+        "anchor_text_prefix": "“ Oates, April 30th, 1703.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 280,
+        "block_id": "p0280-b0004",
+        "bbox_y0": 354.0,
+        "anchor_text_prefix": "“ Oates, April 23, 1703.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 281,
+        "block_id": "p0281-b0004",
+        "bbox_y0": 225.0,
+        "anchor_text_prefix": "“ Dec. 4, 1703.",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 428,
+        "block_id": "p0428-b0005",
+        "bbox_y0": 175.0,
+        "anchor_text_prefix": "“ Vir Amplissime,",
+        "source": "human"
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Philippus van Limborch",
+          "kind": "person"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "John Locke",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 452,
+        "block_id": "p0452-b0006",
+        "bbox_y0": 498.0,
+        "anchor_text_prefix": "1725.—Tuesday, June 1. Monday the 31st May being the last day of",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 452,
+        "block_id": "p0452-b0007",
+        "bbox_y0": 620.0,
+        "anchor_text_prefix": "2nd.—In the morning I received the visits of several lords and o",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 452,
+        "block_id": "p0452-b0009",
+        "bbox_y0": 771.0,
+        "anchor_text_prefix": "3rd.—About ten o’clock I waited on the King, to have two Bills s",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 452,
+        "block_id": "p0452-b0010",
+        "bbox_y0": 975.0,
+        "anchor_text_prefix": "8th.—News being come of the King’s safe arrival in Holland, the",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 453,
+        "block_id": "p0453-b0003",
+        "bbox_y0": 223.0,
+        "anchor_text_prefix": "9th.—The Duke of Athol was with my secretary, to desire the name",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 453,
+        "block_id": "p0453-b0004",
+        "bbox_y0": 341.0,
+        "anchor_text_prefix": "12th.—Went to Ockham, and returned Monday morning.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 453,
+        "block_id": "p0453-b0005",
+        "bbox_y0": 379.0,
+        "anchor_text_prefix": "14th.—Returned from Ockham, and sat in the Court of Chancery.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 453,
+        "block_id": "p0453-b0006",
+        "bbox_y0": 415.0,
+        "anchor_text_prefix": "15th.—A Regency, where, amongst other things, was read a Petitio",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 454,
+        "block_id": "p0454-b0005",
+        "bbox_y0": 152.0,
+        "anchor_text_prefix": "16th.—Mr Scroop came to me from Mr Walpole, to let me know that ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 454,
+        "block_id": "p0454-b0006",
+        "bbox_y0": 573.0,
+        "anchor_text_prefix": "17th.—Mr Stewart, a Scotch member of the House of Commons, was w",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 454,
+        "block_id": "p0454-b0007",
+        "bbox_y0": 814.0,
+        "anchor_text_prefix": "30th.—An express came from General Wade, of a tumult that had be",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 455,
+        "block_id": "p0455-b0002",
+        "bbox_y0": 100.0,
+        "anchor_text_prefix": "July 1st.—There was a meeting of the Regency: present, Archbisho",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 455,
+        "block_id": "p0455-b0003",
+        "bbox_y0": 908.0,
+        "anchor_text_prefix": "24th.—Sir Robert Walpole went with me to my house at Ockham,",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 457,
+        "block_id": "p0457-b0003",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "26th.—Received by Lord Townshend from the King a warrant to pass",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 457,
+        "block_id": "p0457-b0004",
+        "bbox_y0": 384.0,
+        "anchor_text_prefix": "29th.—The Duke of Newcastle was with me to explain the meaning o",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 457,
+        "block_id": "p0457-b0005",
+        "bbox_y0": 528.0,
+        "anchor_text_prefix": "Aug. 11th.—At Sir Robert Walpole’s ; dined there with Lord Harco",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 457,
+        "block_id": "p0457-b0006",
+        "bbox_y0": 670.0,
+        "anchor_text_prefix": "12th.—At a Regency, some of the Regents being then gone, Mr Stro",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 458,
+        "block_id": "p0458-b0003",
+        "bbox_y0": 490.0,
+        "anchor_text_prefix": "Sept. 7th.—Tuesday night a messenger came to me from Mr Delafaye",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 458,
+        "block_id": "p0458-b0004",
+        "bbox_y0": 662.0,
+        "anchor_text_prefix": "8th.—Wednesday, at night, I came to town. The Duke of Somerset c",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 458,
+        "block_id": "p0458-b0005",
+        "bbox_y0": 887.0,
+        "anchor_text_prefix": "9th.—In the morning, the Duke of Newcastle came to me, and showe",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 461,
+        "block_id": "p0461-b0007",
+        "bbox_y0": 880.0,
+        "anchor_text_prefix": "Thursday, March 10, 1726.—At the desire of Lord Townshend I was ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 462,
+        "block_id": "p0462-b0005",
+        "bbox_y0": 835.0,
+        "anchor_text_prefix": "Thursday in Easter week, 14th April, I was at Ockham, where the ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 463,
+        "block_id": "p0463-b0003",
+        "bbox_y0": 164.0,
+        "anchor_text_prefix": "June 20th.—The Duke of Newcastle communicated to me the informat",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 464,
+        "block_id": "p0464-b0007",
+        "bbox_y0": 463.0,
+        "anchor_text_prefix": "July 28th.—Received the King’s orders by the Duke of Newcastle, ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 464,
+        "block_id": "p0464-b0010",
+        "bbox_y0": 629.0,
+        "anchor_text_prefix": "Wednesday, June 14th, 1727.—About five in the evening, I had a l",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 465,
+        "block_id": "p0465-b0003",
+        "bbox_y0": 511.0,
+        "anchor_text_prefix": "Thursday, 15th.—A little after ten, I came to Leicester-House, a",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 466,
+        "block_id": "p0466-b0003",
+        "bbox_y0": 149.0,
+        "anchor_text_prefix": "Friday, 16th.—A Council in the evening, wherein I delivered up t",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 466,
+        "block_id": "p0466-b0004",
+        "bbox_y0": 215.0,
+        "anchor_text_prefix": "Saturday, 17th.—I was sworn Chancellor in the Chancery Court in ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 466,
+        "block_id": "p0466-b0005",
+        "bbox_y0": 282.0,
+        "anchor_text_prefix": "Sunday, 18th.—Received the Sacrament at Ockham, to qualify mysel",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 466,
+        "block_id": "p0466-b0006",
+        "bbox_y0": 321.0,
+        "anchor_text_prefix": "Tuesday, 20th.—Took the oaths in the King’s Bench; went to Kensi",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 466,
+        "block_id": "p0466-b0007",
+        "bbox_y0": 391.0,
+        "anchor_text_prefix": "Saturday, 24th.—At a Cabinet Council at Lord Townshend’s office,",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 466,
+        "block_id": "p0466-b0008",
+        "bbox_y0": 494.0,
+        "anchor_text_prefix": "Monday, 26th.—At Lord Townshend’s in the morning, where were pre",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 470,
+        "block_id": "p0470-b0004",
+        "bbox_y0": 492.0,
+        "anchor_text_prefix": "Sunday, July 16th.—I then saw him again: he seemed now very plea",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 471,
+        "block_id": "p0471-b0004",
+        "bbox_y0": 544.0,
+        "anchor_text_prefix": "November 24th, Friday.—Sir R. Walpole came to my house, and info",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0003",
+        "bbox_y0": 264.0,
+        "anchor_text_prefix": "25th.—Lord Townshend sent me the French draught of the intended ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0004",
+        "bbox_y0": 300.0,
+        "anchor_text_prefix": "Sunday, 26th.—At Court. Sir R. Walpole desired me to be at home ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0005",
+        "bbox_y0": 427.0,
+        "anchor_text_prefix": "27th.—I was at home all the evening to expect Sir R. Walpole ; b",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0006",
+        "bbox_y0": 483.0,
+        "anchor_text_prefix": "28th.—Sir R. Walpole came to me in the evening, and talked to me",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0007",
+        "bbox_y0": 541.0,
+        "anchor_text_prefix": "29th.—This being the day in term when I had resolved to go to Oc",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0008",
+        "bbox_y0": 674.0,
+        "anchor_text_prefix": "30th.—Received at Ockham a letter from the Duke of Newcastle, da",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 472,
+        "block_id": "p0472-b0009",
+        "bbox_y0": 929.0,
+        "anchor_text_prefix": "Dec. 1st.—Received a letter from the Duke of Newcastle, dated 30",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 473,
+        "block_id": "p0473-b0003",
+        "bbox_y0": 308.0,
+        "anchor_text_prefix": "January 2nd, 1728.—In the evening at the Duke of Devonshire’s, t",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 479,
+        "block_id": "p0479-b0003",
+        "bbox_y0": 230.0,
+        "anchor_text_prefix": "May 19th.—At Lord Townshend’s; met himself, the Duke of Devonshi",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 479,
+        "block_id": "p0479-b0004",
+        "bbox_y0": 448.0,
+        "anchor_text_prefix": "Monday, November.—A letter came from Fontainbleau, dated 8th, N.",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 480,
+        "block_id": "p0480-b0003",
+        "bbox_y0": 628.0,
+        "anchor_text_prefix": "March 19th, 1728-9.—Lord Townshend sent me some letters from Lor",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 484,
+        "block_id": "p0484-b0003",
+        "bbox_y0": 601.0,
+        "anchor_text_prefix": "25th March, 1729, N. S.—The Earl of Chesterfield writes from the",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 486,
+        "block_id": "p0486-b0003",
+        "bbox_y0": 183.0,
+        "anchor_text_prefix": "Monday, March 24th.—Lord Townshend desired me to come to his hou",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 486,
+        "block_id": "p0486-b0004",
+        "bbox_y0": 800.0,
+        "anchor_text_prefix": "Friday, May 16th.—In the evening at the Duke of Devonshire’s : t",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 487,
+        "block_id": "p0487-b0003",
+        "bbox_y0": 435.0,
+        "anchor_text_prefix": "Thursday, June 6th.—About eleven in the forenoon was at Lord God",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 487,
+        "block_id": "p0487-b0004",
+        "bbox_y0": 712.0,
+        "anchor_text_prefix": "Wednesday 11th, and Friday 13th,—were meetings of the Select Lor",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 488,
+        "block_id": "p0488-b0004",
+        "bbox_y0": 645.0,
+        "anchor_text_prefix": "Tuesday, 17th.—At Lord Godolphin’s about eleven o’clock in the m",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 492,
+        "block_id": "p0492-b0005",
+        "bbox_y0": 362.0,
+        "anchor_text_prefix": "1729, August 7th, Thursday.—On a letter from Sir Robert Walpole,",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 495,
+        "block_id": "p0495-b0006",
+        "bbox_y0": 615.0,
+        "anchor_text_prefix": "Sunday, 17th.—I went in the evening from Ockham to visit the Duk",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 496,
+        "block_id": "p0496-b0005",
+        "bbox_y0": 142.0,
+        "anchor_text_prefix": "Sunday, 24th.—At the Duke of Newcastle’s, present the Duke, myse",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 496,
+        "block_id": "p0496-b0008",
+        "bbox_y0": 920.0,
+        "anchor_text_prefix": "Monday, 2nd September, 1729, went to town.—The next day saw the ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 497,
+        "block_id": "p0497-b0004",
+        "bbox_y0": 667.0,
+        "anchor_text_prefix": "Tuesday, 3rd.—News came from the King, that he desired to return",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 497,
+        "block_id": "p0497-b0005",
+        "bbox_y0": 742.0,
+        "anchor_text_prefix": "Sunday, 7th.—At noon, the Duke of Newcastle sent a letter to me ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 498,
+        "block_id": "p0498-b0003",
+        "bbox_y0": 650.0,
+        "anchor_text_prefix": "November 5th, 1730.—On a summons of the Cabinet Council, there m",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 499,
+        "block_id": "p0499-b0003",
+        "bbox_y0": 293.0,
+        "anchor_text_prefix": "November 8th, 1730.—At Lord Harrington’s, present myself, Duke o",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 499,
+        "block_id": "p0499-b0004",
+        "bbox_y0": 810.0,
+        "anchor_text_prefix": "Wednesday, Nov. 11th.—The same persons as before were at Lord Ha",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 500,
+        "block_id": "p0500-b0003",
+        "bbox_y0": 460.0,
+        "anchor_text_prefix": "Friday, Nov. 13th.—In the evening at Lord Harrington’s; present ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 500,
+        "block_id": "p0500-b0004",
+        "bbox_y0": 549.0,
+        "anchor_text_prefix": "Monday, Nov. 16th.—At Lord Harrington’s; present myself, Lord Wi",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 500,
+        "block_id": "p0500-b0005",
+        "bbox_y0": 819.0,
+        "anchor_text_prefix": "Wednesday, 25th. The Duke of Newcastle sent me a copy of the let",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 505,
+        "block_id": "p0505-b0003",
+        "bbox_y0": 395.0,
+        "anchor_text_prefix": "1732.—In the beginning of October, 1732, in an evening I was at ",
+        "source": "human"
+      },
+      "kind": "diary_entry",
+      "senders": [
+        {
+          "name": "Sir Peter King (1st Baron King)",
+          "kind": "person"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[book]
+book_id = "david-hume-letters-strahan-1888"
+title = "Letters of David Hume to William Strahan"
+author_or_editor = "David Hume (ed. G. Birkbeck Hill)"
+authors = ["David Hume", "G. Birkbeck Hill (ed.)"]
+publication_year = 1888
+subtitle = "Now First Edited with Notes, Index, etc."
+imprint = "Oxford: At the Clarendon Press, 1888"
+collection = "scientific-and-philosophical-letters"
+language = "en"
+declared_scripts = ["Latn", "Grek"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "lettersofdavidhu00humeuoft"
+source_pdf = "sources/lettersofdavidhu00humeuoft/lettersofdavidhu00humeuoft.originals.pdf"
+source_pdf_sha256 = "1a265b9bc689926a76dfed7f5ccc46d320d4288a738c5ecba4fa210f9c14c93f"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

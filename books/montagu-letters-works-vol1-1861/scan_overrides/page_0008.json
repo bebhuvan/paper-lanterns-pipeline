@@ -1,0 +1,16 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 8,
+  "reviewer": "phase4-verifier-2-gemini-4-neon",
+  "checked_at": "2026-12-04T18:59:44.294725+00:00",
+  "notes": "Pixel-verified blank title-page verso (page_0008.png): faint mirrored title show-through and erased pencil smudge only; cleared ghost heading p0008-b0001 and VLM meta-commentary noise p0008-b0002.",
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "blank_page",
+      "tissue_guard"
+    ],
+    "blocks": []
+  }
+}

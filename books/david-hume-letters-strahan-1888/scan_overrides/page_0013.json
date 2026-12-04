@@ -1,0 +1,320 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 13,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:21:55.639169+00:00",
+  "notes": "Pixel-verified Preface footnotes 1-12 on page_0013.png; normalize alignment to left so reading order preserves exact 1..12 sequence instead of column-first inversion.",
+  "wire": {
+    "printed_folio": "ix",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          405,
+          60,
+          880,
+          80
+        ],
+        "text": "<i>PREFACE.</i>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          840,
+          60,
+          870,
+          80
+        ],
+        "text": "ix",
+        "alignment": "right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          92,
+          880,
+          735
+        ],
+        "text": "any way concerned<fnref>1</fnref>. The violence of Hume's feelings towards the English which is shown in many of his letters<fnref>2</fnref> is curious enough to justify a long note<fnref>3</fnref>. It was due it is clear partly to a deep sense of slighted merit, and partly to anger at what he describes as 'the mad and wicked rage against the Scots<fnref>4</fnref>.' Violent as he was towards Englishmen in general, still more violent was he towards the most famous Englishman of his time<fnref>5</fnref>. Why Lord Chatham roused his anger I have attempted to explain<fnref>6</fnref>. The confidence of Hume's belief that the country was on the eve of bankruptcy<fnref>7</fnref>, is one more proof how fallible may be the judgment of even the first historian and the first economist of his age<fnref>8</fnref>. His no less confident expectations about the war with our American colonies were however speedily justified by the event. From the outset he saw that conquest was impossible<fnref>9</fnref>. It will be seen that a few months after his death some of these letters were shown to George III<fnref>10</fnref>. We may wonder whether the king's obstinacy was for a moment shaken, when he read the lines in which his highly-pensioned Tory historian proved that only 'the oppressive arm of arbitrary power' could crush the rebels<fnref>11</fnref>. How much it were to be wished that he had seen also that other letter where Hume tells how he had found the First Lord of the Admiralty, with some loose associates, fishing for trout 'with incredible satisfaction, at a time when the fate of the British Empire was in dependence, and in dependence on him<fnref>12</fnref>.'",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          732,
+          880,
+          752
+        ],
+        "text": "If these Letters exhibit, as they too often do, Hume's",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          760,
+          320,
+          780
+        ],
+        "text": "<i>Post</i>, pp. 86-92.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          480,
+          760,
+          880,
+          780
+        ],
+        "text": "<i>Post</i>, pp. 114, 151, 247, 248, 255.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          775,
+          320,
+          795
+        ],
+        "text": "<i>Post</i>, pp. 50-58.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          480,
+          775,
+          740,
+          795
+        ],
+        "text": "<i>Post</i>, pp. 49, 58-63.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          790,
+          440,
+          810
+        ],
+        "text": "<i>Post</i>, pp. 113, 134, 185, 289.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          480,
+          790,
+          720,
+          810
+        ],
+        "text": "<i>Post</i>, p. 195, <i>n.</i> 29.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          805,
+          560,
+          825
+        ],
+        "text": "<i>Post</i>, pp. 114, 161, 173, 185, 201, 217.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "7",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          95,
+          826,
+          880,
+          880
+        ],
+        "text": "<i>The Decline and Fall of the Roman Empire</i> and <i>The Wealth of Nations</i> were not published till the last year of Hume's life (<i>post</i>, p. 314).",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "8",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          878,
+          400,
+          898
+        ],
+        "text": "<i>Post</i>, pp. 174, 288, 308.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "9",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          660,
+          878,
+          830,
+          898
+        ],
+        "text": "<i>Post</i>, p. 367.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "10",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          893,
+          300,
+          913
+        ],
+        "text": "<i>Post</i>, p. 289.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "11",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          660,
+          893,
+          830,
+          913
+        ],
+        "text": "<i>Post</i>, p. 324.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "12",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

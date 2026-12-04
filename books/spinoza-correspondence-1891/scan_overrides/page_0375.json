@@ -1,0 +1,130 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 375,
+  "reviewer": "wave-phase4-verifier",
+  "checked_at": "2026-12-04T15:58:01.802068+00:00",
+  "notes": "Pixel-verified clipped folio '349' on page_0375.png (Sonnet 5.5 read '34C').",
+  "wire": {
+    "printed_folio": "349",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          65,
+          45,
+          930,
+          65
+        ],
+        "text": "LETTER XXXVI.]    CORRESPONDENCE.    349",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          85,
+          925,
+          395
+        ],
+        "text": "lished), necessarily derives its origin in the pious from the clear knowledge which they possess, of God and of themselves. As a thief has no desire of the kind, he is necessarily without the knowledge of God and of himself—in other words, without the chief element of our blessedness. If you further ask, What causes you to perform a given action, which I call virtuous, rather than another ? I reply, that I cannot know which method, out of the infinite methods at His disposal, God employs to determine you to the said action. It may be, that God has impressed you with a clear idea of Himself, so that you forget the world for love of Him, and love your fellow-men as yourself; it is plain that such a disposition is at variance with those dispositions which are called bad, and, therefore, could not co-exist with them in the same man.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          400,
+          925,
+          475
+        ],
+        "text": "However, this is not the place to expound all the foundations of my Ethics, or to prove all that I have advanced; I am now only concerned in answering your questions, and defending myself against them.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          480,
+          925,
+          780
+        ],
+        "text": "Lastly, as to your third question, it assumes a contradiction, and seems to me to be, as though one asked: If it agreed better with a man's nature that he should hang himself, could any reasons be given for his not hanging himself? Can such a nature possibly exist? If so, I maintain (whether I do or do not grant free will), that such an one, if he sees that he can live more conveniently on the gallows than sitting at his own table, would act most foolishly, if he did not hang himself. So anyone who clearly saw that, by committing crimes, he would enjoy a really more perfect and better life and existence, than he could attain by the practice of virtue, would be foolish if he did not act on his convictions. For, with such a perverse human nature as his, crime would become virtue.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          785,
+          925,
+          885
+        ],
+        "text": "As to the other question, which you add in your postscript, seeing that one might ask a hundred such in an hour, without arriving at a conclusion about any, and seeing that you yourself do not press for an answer, I will send none.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "valediction",
+        "bbox": [
+          85,
+          888,
+          650,
+          915
+        ],
+        "text": "I will now only subscribe myself, &c.",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

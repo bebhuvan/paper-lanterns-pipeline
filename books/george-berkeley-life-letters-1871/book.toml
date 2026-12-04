@@ -1,0 +1,22 @@
+[book]
+book_id = "george-berkeley-life-letters-1871"
+title = "Life and Letters of George Berkeley, D.D."
+author_or_editor = "Alexander Campbell Fraser"
+authors = ["George Berkeley", "Alexander Campbell Fraser (ed.)"]
+publication_year = 1871
+subtitle = "Works of George Berkeley, Vol. IV (with Commonplace Book and Hitherto Unpublished Writings)"
+imprint = "Oxford: At the Clarendon Press, 1871"
+collection = "scientific-and-philosophical-letters"
+genre = "mixed"
+language = "en"
+declared_scripts = ["Latn", "Grek", "Hebr"]
+profile = "claude_sonnet_epistolary"
+active_run_id = "canonical-sonnet55-batch-v1"
+
+[source]
+archive_id = "worksofgeorgeber04berk_0"
+source_pdf = "sources/worksofgeorgeber04berk_0/worksofgeorgeber04berk_0.originals.pdf"
+source_pdf_sha256 = "7589d4c75f136115ad8823628c0d424286f25d102cb76fb85e6e1e67df0ced0c"
+
+[extraction]
+profile = "claude_sonnet_epistolary"

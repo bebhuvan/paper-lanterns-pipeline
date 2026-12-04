@@ -1,0 +1,152 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+# Note: [default_sender] is intentionally omitted because this mixed volume (genre = "mixed") combines
+# Lord King's biographical narrative, Locke's outgoing letters, incoming letters to Locke (e.g., Newton,
+# Shaftesbury, Somers, Limborch, Tyrrell), Locke's Journals and Common-Place Books, and Lord Chancellor
+# Sir Peter King's own "Notes of Domestic and Foreign Affairs" (1725–1733).
+
+[edition]
+publisher = "Henry G. Bohn"  # title page (scan page 9): "LONDON: / HENRY G. BOHN, YORK STREET, COVENT GARDEN. / MDCCCLVIII."; printer imprint (scan page 10): "JOHN CHILDS AND SON, PRINTERS"
+
+[about]
+paragraphs = [
+  "Compiled by Lord King (title page, scan page 9; original Preface dated Ockham, April 24th, 1829, scan pages 11–13) from the manuscripts, correspondence, journals, and common-place books preserved in John Locke's scrutoir and inherited by his near relation and sole executor Sir Peter King (Preface, scan page 11), this 1858 Bohn edition combines Locke's early biography and correspondence (pp. 1–46), extracts from his French travel journals (pp. 47–132), subsequent biography, Dutch exile, major correspondence with Newton, Shaftesbury, Somers, Peterborough, Tyrrell, and Peter King, and death (pp. 133–281), his Common-Place Book, Miscellaneous Papers, Defence of Nonconformity, and Abstract of the Essay on Human Understanding (pp. 282–399), an Appendix of letters from Thomas Burnett, David Thomas, and Philippus van Limborch (pp. 400–434), and Lord Chancellor Sir Peter King's shorthand memoranda on domestic and foreign affairs during 1725–1733 (pp. 435–490, scan pages 451–506).",
+  "Published in 1858 by Henry G. Bohn, York Street, Covent Garden, London, and printed by John Childs and Son (University of Toronto Library copy, 400 DPI originals, 526 pages: title page scan page 9, printer imprint scan page 10, Preface pp. iii–v scan pages 11–13, Contents pp. vi–viii scan pages 14–16, text pp. 1–490, and General Index pp. 491–503 scan pages 507–519), the edition preserves nineteenth-century diplomatic orthography, original double-dated Old/New Style headers (e.g., 'Feb. 7, 1690-1', scan page 233), Latin and French correspondence, Greek quotations, inline Hebrew ('אלהים', scan page 445), and contemporary footnotes verbatim. On physical leaf pp. 299–300 (scan pages 315–316), an original pressroom folded-corner double-impression from pp. 301 and 298 partially occludes the upper margins of 'Judging—Election—Resolution'; the overprint residue has been quarantined and physically occluded spans are transparently marked '[...]'."
+]
+
+[[correspondents]]
+name = "John Locke"
+printed = ["J. L.", "J. Locke", "John Locke", "John Locke, Esq.", "Locke", "Mr Locke", "Mr. Locke", "LOCKE", "MR LOCKE", "Joannes Locke", "Joanni Locke"]
+
+[[correspondents]]
+name = "John Strachy"
+printed = ["MR. JOHN STRACHY", "Mr Strachy"]
+
+[[correspondents]]
+name = "Sir Isaac Newton"
+printed = ["Is. Newton", "NEWTON"]
+
+[[correspondents]]
+name = "Philippus van Limborch"
+printed = ["Philippus a Limborch", "P. a Limborch", "Philippum a Limborch", "Phillippo a Limborch"]
+
+[[correspondents]]
+name = "Anthony Ashley Cooper, 1st Earl of Shaftesbury"
+printed = ["Shaftesbury", "Earl of Shaftesbury"]
+
+[[correspondents]]
+name = "Anthony Ashley Cooper, 3rd Earl of Shaftesbury"
+printed = ["A. Ashley", "Lord Ashley"]
+
+[[correspondents]]
+name = "John Somers, Lord Keeper Somers"
+printed = ["J. Somers", "Lord Keeper Somers", "Lord Chancellor Somers"]
+
+[[correspondents]]
+name = "Charles Mordaunt, Earl of Monmouth and Peterborough"
+printed = ["Lord Mordaunt", "Monmouth", "Peterborow"]
+
+[[correspondents]]
+name = "Robert Spencer, 2nd Earl of Sunderland"
+printed = ["Sunderland", "Earl of Sunderland"]
+
+[[correspondents]]
+name = "Thomas Herbert, 8th Earl of Pembroke"
+printed = ["Pembroke", "Thomas Herbert"]
+
+[[correspondents]]
+name = "James Tyrrell"
+printed = ["Tyrrell", "T. Tyrrell", "Mr Tyrrell"]
+
+[[correspondents]]
+name = "John Fell, Bishop of Oxford"
+printed = ["J. Oxon.", "John Oxon.", "J. Fell", "Bishop of Oxford"]
+
+[[correspondents]]
+name = "Sir Peter King (1st Baron King)"
+printed = ["Peter King", "P. King", "Sir Peter King"]
+
+[[correspondents]]
+name = "Dr. John Mappletoft"
+printed = ["Dr John Mappletoft"]
+
+[[correspondents]]
+name = "Thomas Stringer"
+printed = ["T. Stringer"]
+
+[[correspondents]]
+name = "John Wynne"
+printed = ["John Wynne", "J. Wynne"]
+
+[[correspondents]]
+name = "Sir William Trumbull"
+printed = ["William Trumbull"]
+
+[[correspondents]]
+name = "Jean Le Clerc"
+printed = ["J. Le Clerc"]
+
+[[correspondents]]
+name = "Thomas Burnett"
+printed = ["THOMAS BURNETT"]
+
+[[correspondents]]
+name = "David Thomas"
+printed = ["David Thomas"]
+
+[[correspondents]]
+name = "King Charles II"
+printed = ["Charles R."]
+
+[[correspondents]]
+name = "Sir George Downing"
+printed = ["Sir George Downing"]
+
+[[correspondents]]
+name = "John Locke (Senior)"
+printed = ["Father"]
+
+[[correspondents]]
+name = "Bishop of Lincoln (G. Lincoln)"
+printed = ["G. Lincoln"]
+
+[[correspondents]]
+name = "Mr Cudworth"
+printed = ["Mr Cudworth"]
+
+[[correspondents]]
+name = "D. G."
+printed = ["Mr G.", "D. G."]
+
+[[people]]
+name = "John Locke"
+dates = "1632–1704"
+bio = "English philosopher born at Wrington, Somersetshire, in 1632 (scan page 17); author of the Essay concerning Human Understanding. His papers, correspondence, journals, and common-place books passed to his near relation and sole executor Sir Peter King (scan page 11)."
+
+[[people]]
+name = "Lord King"
+bio = "Biographer and editor of this volume (title page, scan page 9; Preface dated Ockham, April 24th, 1829, scan pages 11–13), who compiled Locke's papers and correspondence alongside Le Clerc's 1716 'Bibliothèque Choisie' account (scan page 12)."
+
+[[people]]
+name = "Sir Peter King (1st Baron King)"
+bio = "Near relation and sole executor of John Locke (Preface, scan page 11); later Lord Chief Justice of the Common Pleas and Lord Chancellor from 1725 to 1733, whose shorthand 'Notes of Domestic and Foreign Affairs' appear at the end of the volume (scan page 451)."
+
+[[people]]
+name = "Sir Isaac Newton"
+bio = "Natural philosopher and correspondent of Locke (1690–1703 letters on 1 John v. 7, 1st Tim. iii. 16, prophetic interpretation, and 1 Cor. vii. 14; Contents scan page 15, scan pages 233–245)."
+
+[[people]]
+name = "Philippus van Limborch"
+bio = "Remonstrant theologian in Holland and frequent Latin correspondent of Locke (Appendix, scan pages 16, 420–450)."
+
+[[people]]
+name = "Anthony Ashley Cooper, 1st Earl of Shaftesbury"
+bio = "Statesman (Lord Ashley, later 1st Earl of Shaftesbury) to whom Locke served as secretary and household physician/friend (Contents scan page 14; letters on scan pages 50–54, 153–154)."
+
+[[people]]
+name = "Anthony Ashley Cooper, 3rd Earl of Shaftesbury"
+bio = "Styled Lord Ashley ('A. Ashley'), afterwards third Earl of Shaftesbury and author of the 'Characteristics' (Preface, scan page 13; letters to Locke of Aug. 1689 and Sept. 29, 1694, footnote on scan page 201)."
+
+[[links]]
+label = "The Life and Letters of John Locke (1858) at Internet Archive"
+url = "https://archive.org/details/lifelettersofjo00king"

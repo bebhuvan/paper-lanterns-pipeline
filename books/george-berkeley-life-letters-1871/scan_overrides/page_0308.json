@@ -1,0 +1,150 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 308,
+  "reviewer": "phase4-verifier-3-gemini-4-neon",
+  "checked_at": "2026-12-04T19:27:27.023980+00:00",
+  "notes": "De-interleaved fn 33 and nested sub-footnote a; fixed Bishop<sup>a</sup> -> Bishop<fnref>a</fnref>; ordered complete fn a before continuing fn 33 so p. 309 Diary continuation stitches onto fn 33 with 0 orphans.",
+  "wire": {
+    "printed_folio": "282",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "two_tier_apparatus",
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          100,
+          57,
+          940,
+          85
+        ],
+        "text": "282 <i>Life and Letters of Berkeley.</i> [CH.",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          97,
+          950,
+          281
+        ],
+        "text": "not be measured by your success. It is an old remark, that the race is not always to the swift. But at present who wins it, matters little; for all protestant clergymen are like soon to be at par, if that old priest<fnref>32</fnref>, your countryman, continues to carry on his schemes with the same policy and success he has hitherto done. The accounts you send agree with what I hear from other parts; they are all alike dismal. Reserve yourself, however, for future times, and mind the main chance. I would say, shun late hours, drink tar-water, and bring back (I wish a good deanery, but at least) a good stock of health and spirits to grace our little parties in Imokilly<fnref>33</fnref>, where we hope, ere it be long, to see you and the sun",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          100,
+          293,
+          510,
+          364
+        ],
+        "text": "Cardinal Fleury, who was prime minister of France from 1726 till he died, in January 1743, in his 90th year. He ruled France while Walpole ruled England, both of them in the interest of peace.",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "32",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          100,
+          932,
+          950,
+          1000
+        ],
+        "text": "Charles Agar, D.D., was Bishop of Cloyne, 1768–79, when he was translated to Cashel, and in 1801 to Dublin. He was created Baron Somerton in 1795, and Earl of Normanton in 1806.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "a",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          100,
+          366,
+          510,
+          591
+        ],
+        "text": "I have no actual picture of those 'little parties' as they were in Berkeley's time, but I have now before me a distinct one of very similar social ongoings at and around Cloyne, about twenty years after Berkeley's death, in the form of a daily MS. Diary for the year 1773, kept at Ballinacurra by the Rev. William Berkeley, curate of Midleton, mentioned in the note before the last. The Diary contains a careful daily register of the weather in the neighbourhood of Cloyne, and anecdotes of the families in Imokilly (those whom Bishop Berkeley was in the way of visiting, and being visited by,) and their little parties—the Inchiquins, Shannons, Longfields, Lumleys, Fitzgeralds, Haymans, Berkeleys of Ballinacurra, &c. I venture to offer a few extracts taken at random :—",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "33",
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          100,
+          594,
+          510,
+          923
+        ],
+        "text": "'<i>Jan.</i> 1st. At home busy at a sermon. Mary and Betty [his sisters] at Aghada [Dr. Atterbury's]. 4th. Out shooting with J. Hanning at Castle Mary. 6th. Set out for Lismore at half past 10 a.m.—the day remarkably fine and clear. [Then an account of the visit to Lismore, on that and the following days.] 9th. Set out in the little chaise between 9 and 10, and got to Cork quarter before 11—finished my business and left by 2 [for Ballinacurra]. 10th. Large congregation at church. Heard from Stock [afterwards Bishop Stock]. <i>Feb.</i> 2nd. Lord Inchiquin dangerously ill. 4th. Dined at Cloyne with the Registrar [Hanning]. 10th. Dined at Lord Shannon's, where we met Atterbury, Mary, Julia, Mrs. Pigot, &c. 18th. Out sailing in a new boat with Wat. Hayman. Nancy and Julia came to",
+        "alignment": "two_column_left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          535,
+          293,
+          950,
+          923
+        ],
+        "text": "dinner from Castlemartyr. 18th. Dined at Mocklers, where we met the Bishop<fnref>a</fnref>, Bushe, Kingston, &c. 19th. Dined at the Bishop of Cloyne's—wind very high going there. 26th. Dined at Castle Mary, where were Mr. Lumley [Ballimaloe], Mr. Lawless, &c. 27th. This day eleven years taken prisoner by the French. 28th. Mrs. Dawson and her daughters went to Cloyne Church. Lambert preached for me at Midleton. <i>March</i> 1st. We heard of poor Capt. Rugge's having had an attack of apoplexy. 2nd. Dined at Ballymaloe. 7th. Yesterday sent down the yawl to look for the vessel in which George [his brother] is coming [from England], but without success. 9th. Sent down the boat to Cove to enquire whether the vessel be come. About 2 p.m. the boat returned with George. He arrived in the harbour at 5 a.m., having sailed from Bristol on Saturday [this was written on Tuesday] about 9 o'clock, and had a most agreeable passage. 10th. The Bishop dined here. 15th. Rode to Ballymaloe and met Mr. Longfield hunting with J. Hanning, &c. Met Mr. Lumley and Mr. Breviter on Cloyne hill. 17th. George read prayers for me at Midleton. All dined at Rostellan. Mrs. Longfield, Miss Uniake, and the Bishop of Cloyne there. 28th. Dined at the Bishop's. 30th. Heard from Stock—a farewell letter on his setting-out to take the grand tour. 31st. Atterbury and Mary here. The Bishop of Cloyne dined here. <i>April</i> 8th. Went in the morning to Cloyne to the Bishop's Court. We all dined at the Bishop's. Grand Concert. 9th. My father [Dr. Robert Berkeley] went to Castle Mary after we came from church. 10th. Set out about 7 a.m. for Cork, and got there to breakfast, returning through Blarney, and dined at Glanmire. The",
+        "alignment": "two_column_right",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

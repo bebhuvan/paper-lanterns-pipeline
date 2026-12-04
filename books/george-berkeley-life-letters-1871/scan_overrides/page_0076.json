@@ -1,0 +1,207 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 76,
+  "reviewer": "phase4-verifier-3-gemini-4-neon",
+  "checked_at": "2026-12-04T19:48:06.670720+00:00",
+  "notes": "Ordered complete nested fn a before continuing 2-col fn 13 so p. 77 continuation (p0077-b0003..b0005) stitches cleanly onto fn 13 instead of fn a.",
+  "wire": {
+    "printed_folio": "50",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "two_tier_apparatus",
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          80,
+          50,
+          930,
+          72
+        ],
+        "text": "50 <i>Life and Letters of Berkeley.</i> [<sc>ch.</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          86,
+          930,
+          391
+        ],
+        "text": "his common-places in the College Chapel at Dublin, Sacheverell had preached his notorious sermons at Derby and in St. Paul's. Sacheverell's trial had raised a hot controversy and turned out a Whig ministry. It is not very surprising that the Dublin sermons should in these circumstances have given rise to suspicion. The 'false accounts that were gone abroad' regarding their meaning were mentioned by him as a reason for publishing the <i>Discourse.</i> The publication does not seem to have put an end to the rumours. Years afterwards his political opinions were referred to by Lord Galway as an objection to his claim for ecclesiastical promotion, and the sermons on Passive Obedience were vaguely mentioned in confirmation. But Berkeley could not be a mere party politician, and his loyalty to the House of Hanover was attested by Samuel Molyneux, who is said to have first introduced him to the Princess of Wales, and to have produced the <i>Discourse</i>, as a proof that its author taught nothing disloyal. It kept him, however, for a while in the shade <fnref>13</fnref>.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          964,
+          930,
+          1000
+        ],
+        "text": "He says this friend had an exact knowledge of our engagements and interests. He was therefore probably connected with the Ministry.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "a",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          412,
+          495,
+          663
+        ],
+        "text": "The Berkeley Papers contain what seems to be a draft or sketch of a letter written by Berkeley to a friend. It is entitled <i>Thoughts on Alliances in War.</i> Its tone is not that of the Jacobite party, about this time, on the subject of which it treats; and while its political morality is lofty, its diplomatic tact is deficient. It does not appear who the friend was for whom it was intended. It seems to have been written, however, about 1712. It refers to the 'Union with Hanover' as future; and the question with which it deals was one discussed in the years which preceded the Peace of Utrecht. The following are some passages:—",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": "13",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          663,
+          495,
+          717
+        ],
+        "text": "' Sir,",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          717,
+          495,
+          903
+        ],
+        "text": "I do not wonder that you or any true Englishman should be no less jealous for the honour than for the safety of his country, and offended at anything which has the face of baseness or treachery, however advantageous it may be thought to the Public; nor, by consequence, that you should scrupulously inquire into the justice of a separate Peace, as being apprehensive the necessity of our affairs, together with the backwardness of the allies, may oblige our Ministry to enter upon some such measures. . . .",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          903,
+          495,
+          953
+        ],
+        "text": "[Berkeley then, after deprecating the task of giving an opinion on a subject he is not acquainted with, and saying that he feels",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          510,
+          412,
+          930,
+          634
+        ],
+        "text": "himself obliged to comply with the commands of his friend <fnref>a</fnref>, adds that he will give all the satisfaction he is able by laying down some general theorems and reasonings upon the sacredness of Treaties and Alliances, and considering when, or on what accounts they may be broken without guilt.] . . .",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          510,
+          634,
+          930,
+          724
+        ],
+        "text": "I lay it down in the first place for a fundamental axiom, that no Law of . . . ought to be violated either for the obtaining any advantage or [escaping any] inconvenience whatever. . . .",
+        "alignment": "indented",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          510,
+          724,
+          930,
+          953
+        ],
+        "text": "From these principles it clearly follows that Public Faith ought not to be sacrificed to private regards, nor even to the most pressing wants of a whole People. The violation therefore of a compact with foreign nations can never be justified on any pretext of that kind. Hence one nation having solemnly entered into articles of alliance with another, in case they afterwards perceive it highly for their advantage to break these articles; yet a breach upon that score must certainly be looked upon as unjust and dishonourable. Nor doth it alter the case that the Alliance having been made under a former Ministry is disliked and condemned by the succeeding. For though the administration of affairs pass through several hands, yet the Prince and the nation continue still the same; every Ministry therefore is in duty",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

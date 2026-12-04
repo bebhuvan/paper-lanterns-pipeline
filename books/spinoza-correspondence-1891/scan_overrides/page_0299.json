@@ -1,0 +1,71 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 299,
+  "reviewer": "wave-phase4-verifier",
+  "checked_at": "2026-12-04T15:58:01.811187+00:00",
+  "notes": "Pixel-verified half-title page_0299.png has no printed folio; bottom 'II.' and 'T' are binder volume/gathering marks, not page numbers.",
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          145,
+          448,
+          838,
+          530
+        ],
+        "text": "SPINOZA'S CORRESPONDENCE.\n<sc>[Abridged.]</sc>",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          97,
+          929,
+          130,
+          947
+        ],
+        "text": "II.",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          477,
+          929,
+          495,
+          947
+        ],
+        "text": "T",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}

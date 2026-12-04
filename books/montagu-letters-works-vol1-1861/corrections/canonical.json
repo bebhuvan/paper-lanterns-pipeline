@@ -1,0 +1,266 @@
+{
+  "version": "correction-v2",
+  "book_id": "montagu-letters-works-vol1-1861",
+  "created_at": "2026-12-04T19:05:28.362259+00:00",
+  "corrections": [
+    {
+      "correction_id": "p4-p0020-page-hdr",
+      "page_number": 20,
+      "block_id": "p0020-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_type": "running_header",
+      "note": "Pixel-verified page_0020.png: 'PAGE' column label on Contents page (no table present); retype table_caption -> running_header."
+    },
+    {
+      "correction_id": "p4-remond-01",
+      "page_number": 22,
+      "block_id": "p0022-b0003",
+      "anchor_text": "No date.—Renewal of M. Remond's threats—Desire to be rid of hearing from him—Ind",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "No date.—Renewal of M. Rémond's threats—Desire to be rid of hearing from him—Indolence at Twickenham . . . . . . . . . 456",
+      "note": "Pixel-verified page_0022.png: 1861 print clearly shows acute 'Rémond'."
+    },
+    {
+      "correction_id": "p4-remond-02",
+      "page_number": 22,
+      "block_id": "p0022-b0005",
+      "anchor_text": "No date.—Designs of M. Remond—Plans to be pursued . . . . . 458",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "No date.—Designs of M. Rémond—Plans to be pursued . . . . . 458",
+      "note": "Pixel-verified page_0022.png: 1861 print clearly shows acute 'Rémond'."
+    },
+    {
+      "correction_id": "p4-remond-03",
+      "page_number": 22,
+      "block_id": "p0022-b0007",
+      "anchor_text": "Sept. 6, 1721.—An admirer of concerts—Mrs. Robinson and Senesino—Legal advice re",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Sept. 6, 1721.—An admirer of concerts—Mrs. Robinson and Senesino—Legal advice respecting M. Rémond's affairs—Willingness to abandon her letters—Mrs. Stoner . . . . . . . . . . . . 459",
+      "note": "Pixel-verified page_0022.png: 1861 print clearly shows acute 'Rémond'."
+    },
+    {
+      "correction_id": "p4-remond-04",
+      "page_number": 22,
+      "block_id": "p0022-b0008",
+      "anchor_text": "No date.—Threatening letter from M. Remond—Groundless accusations of ill consequ",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "No date.—Threatening letter from M. Rémond—Groundless accusations of ill consequence to women . . . . . . . . . . . . 460",
+      "note": "Pixel-verified page_0022.png: 1861 print clearly shows acute 'Rémond'."
+    },
+    {
+      "correction_id": "p4-remond-05",
+      "page_number": 23,
+      "block_id": "p0023-b0026",
+      "anchor_text": "No date.—Air, exercise, and company the best of medicines—M. Remond's history—Fa",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "No date.—Air, exercise, and company the best of medicines—M. Rémond's history—Family matters—A diverting story . . . . . . . 508",
+      "note": "Pixel-verified page_0023.png: 1861 print clearly shows acute 'Rémond'."
+    },
+    {
+      "correction_id": "p4-remond-06",
+      "page_number": 398,
+      "block_id": "p0398-b0009",
+      "anchor_text": "This was probably addressed to the Abbé Conti, and was, I suppose, the letter re",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "This was probably addressed to the Abbé Conti, and was, I suppose, the letter referred to in the following advertisement which appeared several times in the newspapers in 1719: “Lately published, the second edition of the genuine Copy of a Letter written from Constantinople by an English lady who was lately in Turkey, and who was no less distinguished by her wit than by her quality, to a Venetian nobleman, one of the Prince Virtuosi of the age. Sold by J. Roberts, in Warwick-lane, and A. Dod, without Temple Bar. Price 3d.” In one of the letters of Rémond there is an allusion to the indiscretion of the Abbé Conti in permitting one of Lady Mary's letters to be made public. The letter is not to be found in the manuscript book. The editor of the “Additional Volume” of 1767, from which it is now printed, had no doubt obtained a copy of the publication referred to.—T.",
+      "note": "Pixel-verified page_0398.png: 1861 print clearly shows acute 'Rémond'."
+    },
+    {
+      "correction_id": "p4-p0024-colspan3",
+      "page_number": 24,
+      "block_id": "p0024-b0002",
+      "anchor_text": "<sc>Lady Mary Wortley Montagu</sc>—<i>Frontispiece.</i>",
+      "op": "set_cells",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_cells": [
+        {
+          "text": "<sc>Lady Mary Wortley Montagu</sc>—<i>Frontispiece.</i>",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "note": "Pixel-verified page_0024.png: LIST OF PORTRAITS. has 3 columns on rows 2-3; set row 1 colspan=3 to resolve table_column_mismatch."
+    },
+    {
+      "correction_id": "p4-p0250-b0005-trans",
+      "page_number": 250,
+      "block_id": "p0250-b0005",
+      "anchor_text": "December 18, 1724.",
+      "op": "set_transition",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_transition": "none",
+      "note": "Pixel-verified page_0250.png: 'December 18, 1724.' is bottom dateline of Mary Astell's PREFACE., not a new letter."
+    },
+    {
+      "correction_id": "p4-p0250-b0006-sound",
+      "page_number": 250,
+      "block_id": "p0250-b0006",
+      "anchor_text": "Charm'd into love of what obscures my fame,\nIf I had wit, I'd celebrate her name",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Charm'd into love of what obscures my fame,\nIf I had wit, I'd celebrate her name,\nAnd all the beauties of her mind proclaim :\nTill Malice, deafen'd with the mighty sound,\nIts ill-concerted calumnies confound ;\nLet fall the mask, and with pale Envy meet,\nTo ask, and find, their pardon at her feet.",
+      "note": "Pixel-verified page_0250.png: 'mighty sound,' is clearly legible (rhymes with 'confound')."
+    },
+    {
+      "correction_id": "p4-p0250-b0008-trans",
+      "page_number": 250,
+      "block_id": "p0250-b0008",
+      "anchor_text": "May 31, 1725.",
+      "op": "set_transition",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_transition": "none",
+      "note": "Pixel-verified page_0250.png: 'May 31, 1725.' is closing postscript dateline of Mary Astell's PREFACE., not a new letter."
+    },
+    {
+      "correction_id": "p4-p0276-valed",
+      "page_number": 276,
+      "block_id": "p0276-b0005",
+      "anchor_text": "Your, &c.",
+      "op": "set_type",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_type": "valediction",
+      "note": "Pixel-verified page_0276.png: 'Your, &c.' is a closing valediction formula, not a personal signature."
+    },
+    {
+      "correction_id": "p4-p0289-valed",
+      "page_number": 289,
+      "block_id": "p0289-b0004",
+      "anchor_text": "Your, &c.",
+      "op": "set_type",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_type": "valediction",
+      "note": "Pixel-verified page_0289.png: 'Your, &c.' is a closing valediction formula, not a personal signature."
+    },
+    {
+      "correction_id": "p4-p0320-valed",
+      "page_number": 320,
+      "block_id": "p0320-b0005",
+      "anchor_text": "Yours, &c.",
+      "op": "set_type",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_type": "valediction",
+      "note": "Pixel-verified page_0320.png: 'Yours, &c.' is a closing valediction formula, not a personal signature."
+    },
+    {
+      "correction_id": "p4-p0341-valed",
+      "page_number": 341,
+      "block_id": "p0341-b0005",
+      "anchor_text": "Yours, &c.",
+      "op": "set_type",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_type": "valediction",
+      "note": "Pixel-verified page_0341.png: 'Yours, &c.' is a closing valediction formula, not a personal signature."
+    },
+    {
+      "correction_id": "p4-p0332-greek",
+      "page_number": 332,
+      "block_id": "p0332-b0008",
+      "anchor_text": "Sir W. Jones, in the preface to his Persian Grammar, objects to this translation",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Sir W. Jones, in the preface to his Persian Grammar, objects to this translation. The expression is merely analogous to the “Βουωπις” of Homer.—D.",
+      "note": "Pixel-verified page_0332.png fn. 1: 1861 print shows unaccented 'Βουωπις' (no circumflex ῶ)."
+    },
+    {
+      "correction_id": "p4-p0388-asmack",
+      "page_number": 388,
+      "block_id": "p0388-b0002",
+      "anchor_text": "gret; but I am used to the air, and have learnt the language. I am easy here; an",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "gret; but I am used to the air, and have learnt the language. I am easy here; and as much as I love travelling, I tremble at the inconveniences attending so great a journey with a numerous family, and a little infant hanging at the breast. However, I endeavour upon this occasion to do as I have hitherto done in all the odd turns of my life; turn them, if I can, to my diversion. In order to this, I ramble every day, wrapped up in my <i>ferigée</i> and <i>asmáck</i>, about Constantinople, and amuse myself with seeing all that is curious in it.",
+      "note": "Pixel-verified page_0388.png line 7: clearly prints italic acute 'asmáck' (not macron ā)."
+    },
+    {
+      "correction_id": "p4-p0422-shy",
+      "page_number": 422,
+      "block_id": "p0422-b0003",
+      "anchor_text": "“ Ubi Rhodanus ingens amne præra­pido fluit\nArarque dubitans quo suos fluctus ag",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "“ Ubi Rhodanus ingens amne prærapido fluit\nArarque dubitans quo suos fluctus agat.”",
+      "note": "Pixel-verified page_0422.png line 1: 'prærapido' prints unbroken on one line with zero hyphen; strip invisible U+00AD."
+    },
+    {
+      "correction_id": "p4-p0306-fn1-echo",
+      "page_number": 306,
+      "block_id": "p0306-b0006",
+      "anchor_text": "<sup>1</sup> Lord Paget, in 1698, had made a similar procession to Belgrade on t",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Lord Paget, in 1698, had made a similar procession to Belgrade on the frontiers of Turkey, in which nothing was omitted to impress the Turks with ideas of the splendour of the nation he represented, the expense of that single mission amounting to three thousand pounds. Both these ambassadors travelled with three hundred horses, and had their tents placed nearest to that of the Grand Vizier.— <i>Dallaway's Memoir of Lady Mary.</i>—T.",
+      "note": "Pixel-verified page_0306.png: strip redundant leading <sup>1</sup> echo already carried in note_label."
+    },
+    {
+      "correction_id": "p4-p0388-fn1-echo",
+      "page_number": 388,
+      "block_id": "p0388-b0007",
+      "anchor_text": "<sup>1</sup> Aaron Hill travelled to Constantinople at the age of fifteen, and w",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Aaron Hill travelled to Constantinople at the age of fifteen, and was received",
+      "note": "Pixel-verified page_0388.png: strip redundant leading <sup>1</sup> echo already carried in note_label."
+    },
+    {
+      "correction_id": "p4-p0490-fn1-echo",
+      "page_number": 490,
+      "block_id": "p0490-b0008",
+      "anchor_text": "<sup>1</sup> Lady Mary copied these lines into a common-place book, but they are",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Lady Mary copied these lines into a common-place book, but they are there headed in her handwriting, “ Pope to Arbuthnot.” The words appear, from the colour of the ink, to have been written later than the verses. It will be observed that the name in the sixth line is only designated by the initial “ W——.” Lady Mary undoubtedly believed the lines referred to her, and it must be so assumed ; but it is remarkable that the opening lines could hardly be applied to a lady who, like Lady Mary, was a neighbour of Pope, and spent, as appears by these letters, much of her time at Twickenham.—T.",
+      "note": "Pixel-verified page_0490.png: strip redundant leading <sup>1</sup> echo already carried in note_label."
+    },
+    {
+      "correction_id": "p4-p0490-fn2-echo",
+      "page_number": 490,
+      "block_id": "p0490-b0009",
+      "anchor_text": "<sup>2</sup> Colonel Charles Churchill. He went to Paris in May, 1722, and his r",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Colonel Charles Churchill. He went to Paris in May, 1722, and his return is mentioned in the papers of June 9. The Jacobites maintained that his mission was to concert with Lord Mar and General Dillon for the betrayal of Atterbury. Mar was certainly the cause, and, as Atterbury always asserted, the wilful cause of the bishop’s ruin. This letter, at all events, shows that Churchill when in Paris was in communication with Lady Mar. It must have been written between the date of Churchill’s return (June) and the coronation of the French king, 14th of October, 1722.—T.",
+      "note": "Pixel-verified page_0490.png: strip redundant leading <sup>2</sup> echo already carried in note_label."
+    },
+    {
+      "correction_id": "p4-p0493-tempted",
+      "page_number": 493,
+      "block_id": "p0493-b0010",
+      "anchor_text": "Waters was a banker and agent for the Pretender and the Jacobites. Lady Mary had",
+      "op": "set_text",
+      "source": "machine",
+      "created_at": "2026-12-04T19:03:50.118334+00:00",
+      "replacement_tagged_text": "Waters was a banker and agent for the Pretender and the Jacobites. Lady Mary had good reason for her suspicions: for Mar was at this time deeply distrusted by the Jacobites on account of the Atterbury affair, which was approaching its crisis in the trial of Atterbury; and they, or Waters, whose name figures frequently in the evidence, would naturally be tempted to waylay, in the hopes of information, letters from the Whig sister.—T.",
+      "note": "Pixel-verified page_0493.png fn. 3 line 5: 'tempted to waylay' is crisp and legible."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+# Editorial overlay for the website (pipeline D25/D29). Kept out of book.toml, which BookConfig.save() rewrites.
+# Every value is cited to the scans of this edition so a reader can verify it.
+
+[edition]
+publisher = "George Bell and Sons"  # title page (scan page 7): "LONDON: GEORGE BELL AND SONS, YORK STREET, COVENT GARDEN. 1891."
+translators = ["R. H. M. Elwes"]    # title page (scan page 7): "TRANSLATED FROM THE LATIN, WITH AN INTRODUCTION BY R. H. M. ELWES."
+
+[about]
+paragraphs = [
+  "This edition isolates the abridged Correspondence of Benedict de Spinoza (Letters I–LXXV, 1661–1676) from Vol. II of R. H. M. Elwes's English translation of The Chief Works of Benedict de Spinoza (Bohn's Philosophical Library, revised edition, London: George Bell and Sons, 1891; scan pages 5, 7, 25–26, 299–446). The volume's earlier treatises—De Intellectus Emendatione and Ethica (pp. 1–271)—and the trailing publisher's catalogue ('Alphabetical List of Bohn's Libraries. April, 1893.', scan page 447) are excluded so the digital edition presents the complete Correspondence slice (printed pp. 273–420) together with its volume half-title, title page, Chiswick Press imprint (scan pages 8, 446), and Contents leaves (folios xxi–xxii, scan pages 25–26).",
+  "Digitized from the 400 PPI JP2 originals of Internet Archive chiefworksofbene02spin (153 extracted leaves covering scan pages 5, 7–8, 25–26, and 299–446), the text preserves Elwes's diplomatic typography verbatim: Van Vloten's cross-referenced letter numbers in parentheses, editorial summaries in italic square brackets, Latin and Greek quotations ('Nempe quia statuo...', scan page 318; Greek 'εὖ πράττειν.' in Letter XXIV, scan page 330), redacted correspondent initials ('* * * * *', '* * * *', 'I. B.', 'I. v. M.', 'I. I.'), and translator footnotes."
+]
+
+[[correspondents]]
+name = "Benedict de Spinoza"
+printed = ["Benedict de Spinoza", "B. de Spinoza", "B. de. S.", "Spinoza"]
+
+[[correspondents]]
+name = "Henry Oldenburg"
+printed = ["Henry Oldenburg", "Oldenburg"]
+
+[[correspondents]]
+name = "Simon de Vries"
+printed = ["Simon de Vries"]
+
+[[correspondents]]
+name = "Lewis Meyer"
+printed = ["L. M. (Lewis Meyer)", "Lewis Meyer", "L. M."]
+
+[[correspondents]]
+name = "Peter Balling"
+printed = ["Peter Balling"]
+
+[[correspondents]]
+name = "William de Blyenbergh"
+printed = ["William de Blyenbergh", "William Blyenbergh", "Blyenbergh"]
+
+[[correspondents]]
+name = "Christian Huyghens"
+printed = ["Christian Huyghens"]
+
+[[correspondents]]
+name = "John Bresser"
+printed = ["John Bresser", "J. Bresser", "I. B."]
+
+[[correspondents]]
+name = "I. v. M."
+printed = ["I. v. M."]
+
+[[correspondents]]
+name = "Jarig Jellis"
+printed = ["Jarig Jellis", "I. I."]
+
+[[correspondents]]
+name = "Isaac Orobio"
+printed = ["Isaac Orobio"]
+
+[[correspondents]]
+name = "Godfrey Leibnitz"
+printed = ["Godfrey Leibnitz", "Leibnitz"]
+
+[[correspondents]]
+name = "Johann Ludwig Fabritius"
+printed = ["I. Lewis Fabritius", "Fabritius"]
+
+[[correspondents]]
+name = "Hugo Boxel"
+printed = ["Hugo Boxel"]
+
+[[correspondents]]
+name = "Ehrenfried Walther von Tschirnhausen"
+printed = ["Ehrenfried Walter von Tschirnhausen", "E. W. von Tschirnhausen", "Tschirnhausen", "* * * * *", "* * * *"]
+
+[[correspondents]]
+name = "Georg Hermann Schaller"
+printed = ["G. H. Schaller", "Schaller"]
+
+[[correspondents]]
+name = "Albert Burgh"
+printed = ["Albert Burgh"]
+
+[[correspondents]]
+name = "Lambert van Velthuysen"
+printed = ["Lambert van Velthuysen", "Lambert de Velthuysen"]
+
+[[people]]
+name = "Benedict de Spinoza"
+bio = "Author of De Intellectus Emendatione, Ethica, and the Tractatus Theologico-Politicus, whose philosophical correspondence (1661–1676) forms the final section of Vol. II of Elwes's Chief Works (scan pages 7, 25–26, 299–446)."
+
+[[people]]
+name = "R. H. M. Elwes"
+bio = "English translator of The Chief Works of Benedict de Spinoza for Bohn's Philosophical Library (revised edition, London: George Bell and Sons, 1891), who supplied the English translation, bracketed letter summaries, and translator's notes (scan pages 5, 7, 301, 318)."
+
+[[people]]
+name = "Henry Oldenburg"
+bio = "Spinoza's earliest and most frequent correspondent in this selection, writing from London on Robert Boyle, the Royal Society, and Spinoza's treatises (Letters I–XXV.A., 1661–1676; scan pages 25, 301–335)."
+
+[[people]]
+name = "William de Blyenbergh"
+bio = "Correspondent of Spinoza in 1664–1665 on evil, sin, and divine providence (Letters XXXI–XXXVIII; scan pages 25, 353–377)."
+
+[[people]]
+name = "Ehrenfried Walther von Tschirnhausen"
+bio = "Bohemian nobleman and Spinoza's anonymous correspondent ('* * * * *' / '* * * *') identified in Elwes's footnotes to Letters LXI, LXIII–LXIV, LXVI–LXVIII, and LXIX–LXXII (1674–1676) on freedom, method, the infinite, and the attributes of substance (scan pages 26, 415–436)."
+
+[[people]]
+name = "Georg Hermann Schaller"
+bio = "Amsterdam intermediary and correspondent of Spinoza in Letters LXII, LXV, LXVIII.a, and LXVIII.b (1674–1675), who forwarded Tschirnhausen's inquiries and Leibnitz's request to see Spinoza's unpublished writings (scan pages 26, 415–418, 422–424, 428–432)."
+
+[[links]]
+label = "The Chief Works of Benedict de Spinoza, Vol. II (1891) at Internet Archive"
+url = "https://archive.org/details/chiefworksofbene02spin"

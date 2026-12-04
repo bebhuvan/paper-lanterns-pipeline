@@ -1,0 +1,111 @@
+{
+  "version": "scan-check-v1",
+  "page_number": 8,
+  "reviewer": "phase4-verifier-gemini-4-neon",
+  "checked_at": "2026-12-04T18:21:55.625395+00:00",
+  "notes": "Pixel-verified blank verso page_0008.png: mirrored bleed-through LETTERS and pencil accession '5390 / 29/9/90' reclassified as scanner_residue without <unclear>.",
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "tissue_guard"
+    ],
+    "blocks": [
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          30,
+          50,
+          360,
+          260
+        ],
+        "text": "UNIVERSITY OF TORONTO LIBRARY",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          360,
+          70,
+          680,
+          260
+        ],
+        "text": "LETTERS",
+        "alignment": "center",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          290,
+          430,
+          470,
+          480
+        ],
+        "text": "5390\n29/9/90",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          560,
+          490,
+          620,
+          520
+        ],
+        "text": "G",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": false,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          560,
+          490,
+          680,
+          620
+        ],
+        "text": "B\n1497\nA48\n1888",
+        "alignment": "left",
+        "epistolary_transition": "none",
+        "line_breaks_preserved": true,
+        "heading_level": null,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "table_role": null,
+        "cells": null
+      }
+    ]
+  }
+}
