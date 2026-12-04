@@ -249,7 +249,38 @@
     "output_per_million": 0.47,
     "thoughts_per_million": 0.47,
     "cached_input_per_million": 0.016,
-    "batch_discount_multiplier": 0.5
+    "regional_rates": {
+      "cn-beijing": {
+        "input_per_million": 0.113,
+        "output_per_million": 0.382,
+        "thoughts_per_million": 0.382,
+        "cached_input_per_million": 0.014
+      },
+      "eu-central-1": {
+        "input_per_million": 0.113,
+        "output_per_million": 0.382,
+        "thoughts_per_million": 0.382,
+        "cached_input_per_million": 0.014
+      },
+      "cn-hongkong": {
+        "input_per_million": 0.113,
+        "output_per_million": 0.382,
+        "thoughts_per_million": 0.382,
+        "cached_input_per_million": 0.014
+      },
+      "ap-northeast-1": {
+        "input_per_million": 0.113,
+        "output_per_million": 0.382,
+        "thoughts_per_million": 0.382,
+        "cached_input_per_million": 0.014
+      },
+      "us-east-1": {
+        "input_per_million": 0.113,
+        "output_per_million": 0.382,
+        "thoughts_per_million": 0.382,
+        "cached_input_per_million": 0.014
+      }
+    }
   },
   "qwen_cloud/qwen3.8-2.4t-a95b": {
     "input_per_million": 0.8,

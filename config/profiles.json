@@ -132,6 +132,26 @@
     "use_scanline_prefix": false,
     "enable_context_cache": true
   },
+  "qwen38_omni_flash": {
+    "description": "Qwen 3.8 Omni Flash multimodal extraction via QwenCloud Singapore ($0.15/$0.47 per 1M, $0.016 implicit cache, enable_thinking=False, vl_high_resolution_images=True, json_object mode) with cross-family fallbacks.",
+    "primary": "qwen_cloud/qwen3.8-omni-flash",
+    "primary_provider": "qwen_cloud",
+    "primary_model": "qwen3.8-omni-flash",
+    "fallback_chain": [
+      "qwen_cloud/qwen4-max",
+      "gemini/gemini-4-hydrogen",
+      "anthropic/claude-sonnet-5-5"
+    ],
+    "hotspot_model": "anthropic/claude-opus-5-5",
+    "boundary_model": "qwen_cloud/qwen4-max",
+    "decision_model": "gemini/gemini-decision-1",
+    "media_resolution": "MEDIA_RESOLUTION_HIGH",
+    "render_dpi": 350,
+    "enable_thinking": false,
+    "vl_high_resolution_images": true,
+    "use_scanline_prefix": false,
+    "enable_context_cache": true
+  },
   "claude_opus_scholarly": {
     "description": "Maximum-accuracy scholarly diplomatic extraction on Claude Opus 5.5 with constrained JSON schema decoding and prompt caching.",
     "primary": "anthropic/claude-opus-5-5",

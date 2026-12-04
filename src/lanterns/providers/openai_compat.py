@@ -120,6 +120,15 @@ _QWEN4_EFFORT_MAP = {
     "max": "xhigh",
 }
 
+_QWEN38_OMNI_EFFORT_MAP = {
+    "minimal": "low",
+    "low": "low",
+    "medium": "medium",
+    "high": "xhigh",
+    "xhigh": "xhigh",
+    "max": "xhigh",
+}
+
 _DISABLED_THINKING_LEVELS = frozenset({"none", "off", "false", "disabled"})
 _QWEN_TTL_CAPABLE_MODELS = frozenset({"qwen4-max", "qwen4-35b-a3b"})
 
@@ -137,6 +146,11 @@ def _canonical_qwen_model(model: str) -> str:
 def is_qwen4_model(model: str) -> bool:
     """Return True when `model` belongs to the Qwen 4 family (`qwen4-max`, `qwen4-35b-a3b`, `qwen/qwen4*`)."""
     return _canonical_qwen_model(model).startswith("qwen4")
+
+
+def is_qwen38_omni_model(model: str) -> bool:
+    """Return True when `model` is Qwen3.8-Omni (`qwen3.8-omni-flash`, `json_object` + `reasoning_effort`)."""
+    return _canonical_qwen_model(model).startswith("qwen3.8-omni")
 
 
 def normalize_qwen_cloud_region(raw: str) -> str:
@@ -260,21 +274,24 @@ def _thinking_explicitly_disabled(settings: dict[str, Any]) -> bool:
 
 
 def _apply_qwen_cloud_params(body: dict[str, Any], model: str, settings: dict[str, Any]) -> None:
-    """Configure Qwen 4 & Qwen 3.x vision resolution, completion cap, and thinking controls."""
+    """Configure Qwen 4, Qwen3.8-Omni, and Qwen 3.x vision resolution, completion cap, and thinking controls."""
     body["vl_high_resolution_images"] = bool(settings.get("vl_high_resolution_images", True))
     max_comp = body.pop("max_tokens", None) or settings.get("max_output_tokens")
-    default_cap = 16384 if is_qwen4_model(model) else 12288
+    q4 = is_qwen4_model(model)
+    omni = is_qwen38_omni_model(model)
+    default_cap = 16384 if (q4 or omni) else 12288
     body["max_completion_tokens"] = int(max_comp or default_cap)
 
     disabled = _thinking_explicitly_disabled(settings)
-    if is_qwen4_model(model):
+    if q4 or omni:
         body.pop("thinking_budget", None)
         if disabled:
             body["enable_thinking"] = False
             body.pop("reasoning_effort", None)
             return
+        effort_map = _QWEN4_EFFORT_MAP if q4 else _QWEN38_OMNI_EFFORT_MAP
         level = str(settings.get("thinking_level") or "low").strip().lower()
-        body["reasoning_effort"] = str(settings.get("reasoning_effort") or _QWEN4_EFFORT_MAP.get(level, "low"))
+        body["reasoning_effort"] = str(settings.get("reasoning_effort") or effort_map.get(level, "low"))
         return
 
     explicit_et = settings.get("enable_thinking")
@@ -293,7 +310,12 @@ def _qwen_cache_control(
     *,
     is_batch: bool,
 ) -> dict[str, str] | None:
-    if provider_name != "qwen_cloud" or is_batch or not settings.get("enable_context_cache", True):
+    if (
+        provider_name != "qwen_cloud"
+        or is_batch
+        or is_qwen38_omni_model(model)
+        or not settings.get("enable_context_cache", True)
+    ):
         return None
     marker: dict[str, str] = {"type": "ephemeral"}
     raw_ttl = settings.get("context_cache_ttl")
@@ -484,13 +506,20 @@ class OpenAICompatProvider:
             multimodal=multimodal,
         )
 
+    def _schema_mode_order(self, has_schema: bool) -> list[str]:
+        if not has_schema:
+            return ["plain"]
+        if self.name == "qwen_cloud" and is_qwen38_omni_model(self.model):
+            return ["json_object", "plain"]
+        return ["json_schema", "json_object", "plain"]
+
     def generate(self, request: ProviderRequest) -> ProviderResult:
         if not self.api_key:
             return ProviderError(ProviderErrorKind.AUTH, f"API key missing for {self.name}")
 
         started = time.time()
         has_schema = bool(request.schema_name or request.schema_dict)
-        mode_order = ["json_schema", "json_object", "plain"] if has_schema else ["plain"]
+        mode_order = self._schema_mode_order(has_schema)
         mode_idx = 0
         payload = self._build_payload(request, response_mode=mode_order[mode_idx])
         headers = self._build_headers()

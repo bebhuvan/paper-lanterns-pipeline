@@ -29,6 +29,7 @@ from lanterns.providers.openai_compat import (
     QWEN_CLOUD_REGIONS,
     OpenAICompatProvider,
     is_qwen4_model,
+    is_qwen38_omni_model,
     qwen_cloud_supports_batch,
 )
 from lanterns.providers.router import FallbackRouter, build_provider
@@ -191,6 +192,90 @@ class TestQwenCloudRoutingAndPayloadContracts:
         assert "cache_control" not in batch_line["body"]["messages"][0]["content"][0]
         assert batch_line["body"]["enable_thinking"] is False
         assert is_qwen4_model("qwen4-max") is True
+
+    def test_qwen38_omni_flash_wiring_thinking_json_object_implicit_cache_pricing_and_profile(
+        self, tmp_path: Path
+    ) -> None:
+        img = _make_sample_png(tmp_path / "omni_page.png")
+        assert is_qwen38_omni_model("qwen3.8-omni-flash") is True
+        assert is_qwen38_omni_model("qwen3.8-flash") is False
+        assert is_qwen38_omni_model("qwen4-max") is False
+
+        omni = OpenAICompatProvider("qwen_cloud", "qwen3.8-omni-flash", api_key="test-key", region="ap-southeast-1")
+        # Non-thinking mode: enable_thinking=False, no reasoning_effort/thinking_budget, no explicit cache_control
+        nt_req = ProviderRequest(
+            prompt="Static archival instructions",
+            schema_name="page_extract_wire",
+            image_paths=[str(img)],
+            settings={
+                "enable_thinking": False,
+                "vl_high_resolution_images": True,
+                "enable_context_cache": True,
+            },
+        )
+        nt_body = omni._build_payload(nt_req, response_mode="json_object")
+        assert nt_body["enable_thinking"] is False
+        assert "reasoning_effort" not in nt_body
+        assert "thinking_budget" not in nt_body
+        assert nt_body["vl_high_resolution_images"] is True
+        assert nt_body["max_completion_tokens"] == 16384
+        assert "cache_control" not in nt_body["messages"][0]["content"][0]
+
+        # Thinking mode effort mapping: low -> low, medium -> medium, high -> xhigh
+        for lvl, expected_eff in (("low", "low"), ("medium", "medium"), ("high", "xhigh")):
+            t_req = ProviderRequest(
+                prompt="P",
+                schema_name="page_extract_wire",
+                image_paths=[str(img)],
+                settings={"thinking_level": lvl},
+            )
+            t_body = omni._build_payload(t_req, response_mode="json_object")
+            assert t_body["reasoning_effort"] == expected_eff
+            assert "thinking_budget" not in t_body
+
+        # generate() starts directly at json_object (skipping json_schema 400 roundtrip)
+        modes_seen: list[str] = []
+
+        class _OmniClient:
+            def post(self, _url: str, *, json: dict[str, Any], **_kw: Any) -> httpx.Response:
+                modes_seen.append(json.get("response_format", {}).get("type", "plain"))
+                return httpx.Response(
+                    200,
+                    json={
+                        "choices": [{"finish_reason": "stop", "message": {"content": _valid_page_wire_json("5")}}],
+                        "usage": {
+                            "prompt_tokens": 1000,
+                            "completion_tokens": 200,
+                            "prompt_tokens_details": {"cached_tokens": 400},
+                        },
+                    },
+                )
+
+        omni._http_client = _OmniClient()  # type: ignore[assignment]
+        res = omni.generate(nt_req)
+        assert isinstance(res, ProviderSuccess)
+        assert modes_seen == ["json_object"]
+
+        # Batch unsupported across all regions for qwen3.8-omni-flash
+        for reg in QWEN_CLOUD_REGIONS:
+            assert qwen_cloud_supports_batch(reg, "qwen3.8-omni-flash")[0] is False
+
+        # Pricing: SG ($0.15/$0.47/$0.016) vs Beijing/EU/HK/Tokyo/US ($0.113/$0.382/$0.014)
+        sg_cost = estimate_cost_usd(
+            "qwen_cloud", "qwen3.8-omni-flash", 1_000_000, 1_000_000, region="ap-southeast-1"
+        )
+        assert sg_cost == pytest.approx(0.62, abs=1e-6)
+        for reg in ("cn-beijing", "eu-central-1", "cn-hongkong", "ap-northeast-1", "us-east-1"):
+            reg_cost = estimate_cost_usd("qwen_cloud", "qwen3.8-omni-flash", 1_000_000, 1_000_000, region=reg)
+            assert reg_cost == pytest.approx(0.495, abs=1e-6)
+
+        # Profile wired cleanly
+        profiles = load_profiles()
+        assert "qwen38_omni_flash" in profiles
+        op = profiles["qwen38_omni_flash"]
+        assert op["primary"] == "qwen_cloud/qwen3.8-omni-flash"
+        assert op["enable_thinking"] is False
+        assert op["vl_high_resolution_images"] is True
 
 
 class TestQwenCloudErrorsRetriesAndUsage:

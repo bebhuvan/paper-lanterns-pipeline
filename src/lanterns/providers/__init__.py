@@ -35,6 +35,7 @@ from lanterns.providers.openai_compat import (
     QWEN_CLOUD_REGIONS,
     OpenAICompatProvider,
     is_qwen4_model,
+    is_qwen38_omni_model,
     qwen_cloud_supports_batch,
     resolve_qwen_cloud_endpoint,
 )
@@ -79,6 +80,7 @@ __all__ = [
     "gemini_supports_explicit_cache",
     "gemini_uses_default_sampling",
     "is_qwen4_model",
+    "is_qwen38_omni_model",
     "load_native_scan_check",
     "make_failed_closed_page_ir",
     "merge_two_band_wires",
