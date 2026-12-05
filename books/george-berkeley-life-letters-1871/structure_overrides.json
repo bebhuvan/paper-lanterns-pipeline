@@ -21,7 +21,7 @@
       "page_number": 157,
       "block_id": "p0157-b0005",
       "bbox_y0": 271.0,
-      "anchor_text_prefix": "I have heard from Mr. M‘Manus; and by this post have wrote an an",
+      "anchor_text_prefix": "I have heard from Mr. M\u2018Manus; and by this post have wrote an an",
       "source": "model"
     },
     {
@@ -254,6 +254,235 @@
       "place": "Oxford",
       "date_raw": "Oxford, Feb. 1, 1753.",
       "date_iso": "1753-02-01"
+    },
+    {
+      "anchor": {
+        "page_number": 91,
+        "block_id": "p0091-b0004",
+        "anchor_text_prefix": "Anne R.",
+        "bbox_y0": 408
+      },
+      "kind": "document",
+      "title": "Royal Warrant of Queen Anne (Sept. 9, 1713)"
+    },
+    {
+      "anchor": {
+        "page_number": 96,
+        "block_id": "p0096-b0005",
+        "anchor_text_prefix": "Leghorn, May 1, 1714.",
+        "bbox_y0": 677
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "George Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Pope"
+        }
+      ],
+      "date_iso": "1714-05-01"
+    },
+    {
+      "anchor": {
+        "page_number": 98,
+        "block_id": "p0098-b0006",
+        "anchor_text_prefix": "July 7, 1715.",
+        "bbox_y0": 804
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "George Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Pope"
+        }
+      ],
+      "date_iso": "1715-07-07"
+    },
+    {
+      "anchor": {
+        "page_number": 108,
+        "block_id": "p0108-b0006",
+        "anchor_text_prefix": "Naples, Oct. 22, N. S. 1717.",
+        "bbox_y0": 573
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "George Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Pope"
+        }
+      ],
+      "date_iso": "1717-10-22"
+    },
+    {
+      "anchor": {
+        "page_number": 342,
+        "block_id": "p0342-b0002",
+        "anchor_text_prefix": "Cloyne, May 20, 1746.",
+        "bbox_y0": 118
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "G. Cloyne"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Prior"
+        }
+      ],
+      "date_iso": "1746-05-20"
+    },
+    {
+      "anchor": {
+        "page_number": 345,
+        "block_id": "p0345-b0009",
+        "anchor_text_prefix": "Cloyne, Feb. 2, 1749.",
+        "bbox_y0": 879
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Prior"
+        }
+      ],
+      "date_iso": "1749-02-02"
+    },
+    {
+      "anchor": {
+        "page_number": 353,
+        "block_id": "p0353-b0002",
+        "anchor_text_prefix": "Rev. Sir,",
+        "bbox_y0": 69
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "G. CLOYNE"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Rector of Yale College"
+        }
+      ],
+      "date_iso": "1751-07-25"
+    },
+    {
+      "anchor": {
+        "page_number": 353,
+        "block_id": "p0353-b0010",
+        "anchor_text_prefix": "Cloyne, 30th of March, 1751.",
+        "bbox_y0": 695
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Thomas Prior"
+        }
+      ],
+      "date_iso": "1751-03-30"
+    },
+    {
+      "anchor": {
+        "page_number": 356,
+        "block_id": "p0356-b0007",
+        "anchor_text_prefix": "Cloyne, Dec. 8, 1751.",
+        "bbox_y0": 492
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mervyn Archdall"
+        }
+      ],
+      "date_iso": "1751-12-08"
+    },
+    {
+      "anchor": {
+        "page_number": 356,
+        "block_id": "p0356-b0012",
+        "anchor_text_prefix": "Cloyne, Dec. 22, 1751.",
+        "bbox_y0": 702
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mervyn Archdall"
+        }
+      ],
+      "date_iso": "1751-12-22"
+    },
+    {
+      "anchor": {
+        "page_number": 357,
+        "block_id": "p0357-b0002",
+        "anchor_text_prefix": "[Undated, but sent at this time.]",
+        "bbox_y0": 105
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mervyn Archdall"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "page_number": 357,
+        "block_id": "p0357-b0005",
+        "anchor_text_prefix": "Cloyne, Jan. 7, 1752.",
+        "bbox_y0": 300
+      },
+      "kind": "letter",
+      "senders": [
+        {
+          "name": "Berkeley"
+        }
+      ],
+      "recipients": [
+        {
+          "name": "Mervyn Archdall"
+        }
+      ],
+      "date_iso": "1752-01-07"
     }
   ],
   "enclosure_spans": [],

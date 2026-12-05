@@ -1,7 +1,7 @@
 {
   "version": "correction-v2",
   "book_id": "george-berkeley-life-letters-1871",
-  "created_at": "2026-12-04T19:40:19.941843+00:00",
+  "created_at": "2026-12-05T04:52:24.334762+00:00",
   "corrections": [
     {
       "correction_id": "p4-p0023-toc-page",
@@ -1138,6 +1138,105 @@
       "note": "Clear starts_new_letter on 'Dear Tom,' so prefixed verse (letter-0113) and letter body (letter-0114) merge into one letter (verified pp. 323-324 scans).",
       "created_at": "2026-12-04T19:40:17.513605+00:00",
       "replacement_transition": "none"
+    },
+    {
+      "correction_id": "p4-p0562-cyrillic-rarae",
+      "page_number": 562,
+      "block_id": "p0562-b0005",
+      "anchor_text": "A Capua nova ad antiquam iter continuatum est per ½ hor. in planitie ex utravis ",
+      "op": "set_text",
+      "replacement_tagged_text": "A Capua nova ad antiquam iter continuatum est per ½ hor. in planitie ex utravis parte frumentum, cannabe, ulmi et vites, sed rariores, tuguria seu domus raræ.",
+      "source": "machine",
+      "note": "Pixel-verified Latin 'raræ' on page_0562.png (replaced Cyrillic 'а'/'р' homoglyphs).",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0567-marble",
+      "page_number": 567,
+      "block_id": "p0567-b0003",
+      "anchor_text": "fellow reading a book that he knew not a word of out of devotion. From Canusium ",
+      "op": "set_text",
+      "replacement_tagged_text": "fellow reading a book that he knew not a word of out of devotion. From Canusium to Cannæ, about six miles by the side of the Aufidus; this a river that would be thought small in England, with deep banks. Cannæ, its few ruins on a small hill, being fragments of white marble pillars, bits of walls, wrought stones, &c., nothing great. Field of battle must have been the plain between Cannæ and Canosa, on the bank of the Aufidus; on the other side the plain a gentle rising ground; land between Cannæ and Barletta planted with corn on the side next the sea: the Spur of Italy in view.",
+      "source": "machine",
+      "note": "Pixel-verified legible 'marble' on page_0567.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0543-10",
+      "page_number": 543,
+      "block_id": "p0543-b0003",
+      "anchor_text": "IO.",
+      "op": "set_text",
+      "replacement_tagged_text": "10.",
+      "source": "machine",
+      "note": "Pixel-verified Clarendon Press old-style figure '10.' on page_0543.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0544-11",
+      "page_number": 544,
+      "block_id": "p0544-b0003",
+      "anchor_text": "II.",
+      "op": "set_text",
+      "replacement_tagged_text": "11.",
+      "source": "machine",
+      "note": "Pixel-verified Clarendon Press old-style figure '11.' on page_0544.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0544-12",
+      "page_number": 544,
+      "block_id": "p0544-b0005",
+      "anchor_text": "I2.",
+      "op": "set_text",
+      "replacement_tagged_text": "12.",
+      "source": "machine",
+      "note": "Pixel-verified Clarendon Press old-style figure '12.' on page_0544.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0545-13",
+      "page_number": 545,
+      "block_id": "p0545-b0004",
+      "anchor_text": "I3.",
+      "op": "set_text",
+      "replacement_tagged_text": "13.",
+      "source": "machine",
+      "note": "Pixel-verified Clarendon Press old-style figure '13.' on page_0545.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0663-greek",
+      "page_number": 663,
+      "block_id": "p0663-b0005",
+      "anchor_text": "4. Regular government necessary to every society upon earth: 12 patriarchs and 1",
+      "op": "set_text",
+      "replacement_tagged_text": "4. Regular government necessary to every society upon earth: 12 patriarchs and 12 φύλαρχαι, so 12 Apostles; 70 in the Sanhedrin, so 70 disciples appointed by our Lord; [‘He gave some, apostles; and some, prophets; and some, evangelists; and some, pastors and teachers; for the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ,’ Eph. iv. 11, 12;] at first, indeed, illiterate men and mechanics were pastors, but then they were inspired and miraculously gifted, Ephes. iv. 11, 12; bishops, priests, and deacons; ‘The Lord gave the word: great was the company of those that published it,’ Ps. [lxviii. 11.]",
+      "source": "machine",
+      "note": "Pixel-verified upright Oxford Porson Greek 'φύλαρχαι' on page_0663.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0697-greek",
+      "page_number": 697,
+      "block_id": "p0697-b0026",
+      "anchor_text": "ὕλη, 366 n.",
+      "op": "set_text",
+      "replacement_tagged_text": "ὕλη, 366 <i>n.</i>",
+      "source": "machine",
+      "note": "Pixel-verified upright Oxford Porson Greek 'ὕλη' on page_0697.png.",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
+    },
+    {
+      "correction_id": "p4-p0670-inline-refs",
+      "page_number": 670,
+      "block_id": "p0670-b0005",
+      "anchor_text": "4. Job1 and Balaam2 before the Jews; [uncertainty of ancients in expressions3;] ",
+      "op": "set_text",
+      "replacement_tagged_text": "4. Job<sup>1</sup> and Balaam<sup>2</sup> before the Jews; [uncertainty of ancients in expressions<sup>3</sup>;] of these David, Ezekiel<sup>4</sup>, Solomon, and Daniel<sup>5</sup>. [<sup>1</sup> Job xix. 25, ‘I know that my redeemer liveth, and that he shall stand at the latter day upon the earth: and though after my skin worms destroy this my body, yet in my flesh shall I see God.’ <sup>2</sup> ‘Let me die the death of the righteous, and may my latter end be like his.’ <sup>3</sup> Job xiv. 7, 10, ‘There is hope of a tree, if it be cut down, that it will sprout again, and that the tender branch thereof will not cease . . but man dieth, and wasteth away: yea, man giveth up the ghost, and where is he?’ <sup>4</sup> Eccles. xii. 7, ‘The dust shall return to the earth, and the spirit to God who gave it.’ <sup>5</sup> Dan. xii. 2, ‘Many of them that sleep in the dust of the earth shall awake, some to everlasting life, and some to shame and everlasting contempt.’]",
+      "source": "machine",
+      "note": "Pixel-verified on page_0670.png: superscripts 1-5 refer to inline bracketed scripture quotations inside the same paragraph (0 page-bottom footnotes).",
+      "created_at": "2026-12-05T04:52:21.441083+00:00"
     }
   ]
 }

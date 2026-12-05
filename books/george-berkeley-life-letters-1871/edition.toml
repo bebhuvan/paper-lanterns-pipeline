@@ -6,8 +6,8 @@ publisher = "Clarendon Press"  # series & volume title pages (scan pages 9, 11):
 
 [about]
 paragraphs = [
-  "Edited by Alexander Campbell Fraser, M.A., Professor of Logic and Metaphysics in the University of Edinburgh, as Volume IV of The Works of George Berkeley, D.D., Formerly Bishop of Cloyne, in four volumes (Oxford: At the Clarendon Press, 1871; series title page scan page 9, volume title page scan page 11), this volume combines Fraser's ten-chapter biographical Life and Letters of George Berkeley (1685–1753) and Account of his Philosophy (printed pp. 1–416, scan pages 27–442) with Berkeley's hitherto unpublished Commonplace Book of Occasional Metaphysical Thoughts (printed pp. 419–502, scan pages 445–528).",
-  "Digitized from the University of Illinois at Urbana-Champaign Library copy (Internet Archive worksofgeorgeber04berk_0; 500 PPI JP2 originals), the current edition covers scan pages 1–528 (Frontmatter, Preface pp. vii–xvi, Contents pp. xvii–xviii, Chapters I–X, and the complete Commonplace Book), while deferring the remaining six hitherto unpublished works listed on Contents (scan page 24, printed pp. 503–684 / scan pages 529–700: Description of the Cave of Dunmore, Journal of a Tour in Italy in 1717, 1718, Sermons preached in Trinity College, Dublin, and at Leghorn, Skeletons of Sermons preached in Rhode Island, Primary Visitation Charge at Cloyne, and Confirmation Charge at Cloyne), plus the Index (pp. 685–698) and tipped-in Errata and Addenda (p. 699). It preserves 1871 diplomatic orthography, Berkeley's eighteenth-century contractions ('wch', 'wt', '3d', 'shew', 'absurditys'), all nine outer-margin Commonplace Book sigla ('I.', 'M.', 'P.', 'E.', 'T.', 'S.', 'G.', 'Mo.', 'N.', scan page 445), polytonic Greek, Hebrew ('היה', scan page 447), and two-column apparatus footnotes verbatim."
+  "Edited by Alexander Campbell Fraser, M.A., Professor of Logic and Metaphysics in the University of Edinburgh, as Volume IV of The Works of George Berkeley, D.D., Formerly Bishop of Cloyne, in four volumes (Oxford: At the Clarendon Press, 1871; series title page scan page 9, volume title page scan page 11), this volume combines Fraser's ten-chapter biographical Life and Letters of George Berkeley (1685–1753) and Account of his Philosophy (printed pp. 1–416, scan pages 27–442) with Berkeley's hitherto unpublished writings: the Commonplace Book of Occasional Metaphysical Thoughts (pp. 419–502, scan pages 445–528), Description of the Cave of Dunmore (pp. 503–511, scan pages 529–537), Journal of a Tour in Italy in 1717, 1718 (pp. 512–594, scan pages 538–620), Sermons and Skeletons of Sermons (pp. 595–649, scan pages 621–675), Primary Visitation Charge and Confirmation Charge at Cloyne (pp. 650–658, scan pages 676–684), General Index (pp. 659–672, scan pages 685–698), and tipped-in Errata and Addenda (scan page 699).",
+  "Digitized in full from the University of Illinois at Urbana-Champaign Library copy (Internet Archive worksofgeorgeber04berk_0; 500 PPI JP2 originals, all 706 scan pages), this edition preserves 1871 diplomatic orthography, Berkeley's eighteenth-century contractions ('wch', 'wt', '3d', 'shew', 'absurditys'), all nine outer-margin Commonplace Book sigla ('I.', 'M.', 'P.', 'E.', 'T.', 'S.', 'G.', 'Mo.', 'N.', scan page 445), polytonic Greek, Hebrew ('היה', scan page 447), Latin and Italian travel notes, and two-column apparatus footnotes verbatim."
 ]
 
 [[correspondents]]
@@ -109,6 +109,14 @@ printed = ["Bishop Benson or Lord Egmont"]
 [[correspondents]]
 name = "The Publisher (periodical press)"
 printed = ["Publisher", "the Publisher"]
+
+[[correspondents]]
+name = "Dr. Timothy Cutler"
+printed = ["Dr. Cutler"]
+
+[[correspondents]]
+name = "Dr. Zachary Grey"
+printed = ["Dr. Zachary Grey"]
 
 [[people]]
 name = "George Berkeley"
